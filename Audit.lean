@@ -126,3 +126,20 @@ example : MixedCounterexampleOver 2 ℂ_[2] := problem2_C2
 #print axioms LocalPerfectoid.ScottishBook.problem28_stable_Cp
 #print axioms LocalPerfectoid.ScottishBook.problem28_stable_C2
 -- The geometric statement uses actual restrictions of pre-adic spaces.
+#print axioms LocalPerfectoid.ScottishBook.problem4
+#print axioms LocalPerfectoid.ScottishBook.problem4_three
+#print axioms LocalPerfectoid.ScottishBook.problem6_and_21
+#print axioms LocalPerfectoid.ScottishBook.problem6_and_21_three
+#print axioms LocalPerfectoid.ScottishBook.NoPerfectoidSplitting.no_banach_split
+#print axioms LocalPerfectoid.Fibres.problem34
+#print axioms LocalPerfectoid.Fibres.problem34_three
+#print axioms LocalPerfectoid.ScottishBook.Tower.problem40
+#print axioms LocalPerfectoid.ScottishBook.Tower.problem40_three
+open LocalPerfectoid.ScottishBook in
+example : DensePerfectoidOpen 3 := problem4_three
+open LocalPerfectoid.ScottishBook in
+example : StableFieldExample.{0} 3 := problem6_and_21_three
+open LocalPerfectoid.Fibres in
+example : FibreCounterexample 3 := problem34_three
+open LocalPerfectoid.ScottishBook.Tower in
+example : IdentityTowerCounterexample 3 := problem40_three

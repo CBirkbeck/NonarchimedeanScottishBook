@@ -74,7 +74,16 @@
     "LocalPerfectoid.ScottishBook.problem2_mixed_geometric",
     "LocalPerfectoid.ScottishBook.problem2_geometric_C2",
     "LocalPerfectoid.ScottishBook.problem28_stable_Cp",
-    "LocalPerfectoid.ScottishBook.problem28_stable_C2"
+    "LocalPerfectoid.ScottishBook.problem28_stable_C2",
+    "LocalPerfectoid.ScottishBook.problem4",
+    "LocalPerfectoid.ScottishBook.problem4_three",
+    "LocalPerfectoid.ScottishBook.problem6_and_21",
+    "LocalPerfectoid.ScottishBook.problem6_and_21_three",
+    "LocalPerfectoid.ScottishBook.NoPerfectoidSplitting.no_banach_split",
+    "LocalPerfectoid.Fibres.problem34",
+    "LocalPerfectoid.Fibres.problem34_three",
+    "LocalPerfectoid.ScottishBook.Tower.problem40",
+    "LocalPerfectoid.ScottishBook.Tower.problem40_three"
   ],
   "pp_to_stdout": true,
   "print_success_message": true
