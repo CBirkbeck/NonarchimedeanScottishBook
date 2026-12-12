@@ -10,6 +10,7 @@ import LocalPerfectoid.CarryReduction
 import LocalPerfectoid.SharpCarry
 import LocalPerfectoid.SharpDigit
 import LocalPerfectoid.MixedOuter
+import LocalPerfectoid.MixedResults
 import LocalPerfectoid.Translation
 import LocalPerfectoid.ReducedFibres
 import LocalPerfectoid.Fibres

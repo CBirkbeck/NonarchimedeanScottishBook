@@ -105,3 +105,8 @@ example : StrictVanishing 2 := problem28_two
 #print axioms LocalPerfectoid.Fibres.recover_root
 #print axioms LocalPerfectoid.Fibres.perfect_residue
 #print axioms LocalPerfectoid.ScottishBook.problem22
+#print axioms LocalPerfectoid.Sparse.exists_mixed_perfectoid_comparisons
+#print axioms LocalPerfectoid.ScottishBook.problem28_over
+#print axioms LocalPerfectoid.ScottishBook.problem28_Cp
+#print axioms LocalPerfectoid.ScottishBook.problem28_C2
+#print axioms LocalPerfectoid.ScottishBook.problem2_mixed_of_stability

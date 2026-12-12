@@ -198,6 +198,7 @@ Mathlib.Algebra.Polynomial.Smeval
 Mathlib.Algebra.Polynomial.Taylor
 Mathlib.Algebra.QuadraticDiscriminant
 Mathlib.Algebra.Regular.Pi
+Mathlib.Algebra.Regular.SMul
 Mathlib.Algebra.Ring.Action.Pointwise.Set
 Mathlib.Algebra.Ring.Action.Submonoid
 Mathlib.Algebra.Ring.Commute
@@ -260,8 +261,10 @@ Mathlib.Analysis.Normed.Group.Defs
 Mathlib.Analysis.Normed.Group.Ultra
 Mathlib.Analysis.Normed.Module.Completion
 Mathlib.Analysis.Normed.Module.Seminorm.Norm
+Mathlib.Analysis.Normed.Operator.Banach
 Mathlib.Analysis.Normed.Ring.Basic
 Mathlib.Analysis.Normed.Ring.Ultra
+Mathlib.Analysis.Normed.Ring.Units
 Mathlib.Analysis.Normed.Ring.WithAbs
 Mathlib.Analysis.Normed.Unbundled.RingSeminorm
 Mathlib.Analysis.Normed.Unbundled.SpectralNorm
@@ -343,6 +346,7 @@ Mathlib.Data.Finset.BooleanAlgebra
 Mathlib.Data.Finset.Card
 Mathlib.Data.Finset.Defs
 Mathlib.Data.Finset.Image
+Mathlib.Data.Finset.Order
 Mathlib.Data.Finset.Pi
 Mathlib.Data.Finset.Piecewise
 Mathlib.Data.Finset.Sum
@@ -475,6 +479,7 @@ Mathlib.LinearAlgebra.Dimension.Free
 Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 Mathlib.LinearAlgebra.DirectSum.Finsupp
 Mathlib.LinearAlgebra.Dual.Lemmas
+Mathlib.LinearAlgebra.FiniteDimensional.Basic
 Mathlib.LinearAlgebra.FiniteDimensional.Defs
 Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 Mathlib.LinearAlgebra.Finsupp.LinearCombination
@@ -521,6 +526,7 @@ Mathlib.LinearAlgebra.Span.Defs
 Mathlib.LinearAlgebra.SpecialLinearGroup
 Mathlib.LinearAlgebra.TensorProduct.Associator
 Mathlib.LinearAlgebra.TensorProduct.Basis
+Mathlib.LinearAlgebra.TensorProduct.Finiteness
 Mathlib.LinearAlgebra.TensorProduct.Lift
 Mathlib.LinearAlgebra.TensorProduct.Pi
 Mathlib.LinearAlgebra.TensorProduct.Prod
@@ -537,6 +543,7 @@ Mathlib.Logic.Equiv.PartialEquiv
 Mathlib.Logic.Equiv.Set
 Mathlib.Logic.Function.DependsOn
 Mathlib.Logic.Function.Iterate
+Mathlib.NumberTheory.Padics.Complex
 Mathlib.Order.CompleteBooleanAlgebra
 Mathlib.Order.Directed
 Mathlib.Order.Filter.AtTopBot.Archimedean
@@ -556,6 +563,7 @@ Mathlib.Order.Quotient
 Mathlib.Order.SuccPred.Fin
 Mathlib.Order.SuccPred.IntervalSucc
 Mathlib.Order.UpperLower.Basic
+Mathlib.Order.WellFoundedSet
 Mathlib.Order.Zorn
 Mathlib.RingTheory.AdicCompletion.Algebra
 Mathlib.RingTheory.AdicCompletion.Basic
@@ -711,6 +719,7 @@ Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 Mathlib.RingTheory.Spectrum.Prime.Noetherian
 Mathlib.RingTheory.Spectrum.Prime.RingHom
 Mathlib.RingTheory.Spectrum.Prime.Topology
+Mathlib.RingTheory.Teichmuller
 Mathlib.RingTheory.TensorProduct.Basic
 Mathlib.RingTheory.TensorProduct.Maps
 Mathlib.RingTheory.TensorProduct.Nontrivial
@@ -780,6 +789,7 @@ Mathlib.Topology.Algebra.Ring.Real
 Mathlib.Topology.Algebra.SeparationQuotient.Basic
 Mathlib.Topology.Algebra.Star
 Mathlib.Topology.Algebra.TopologicallyNilpotent
+Mathlib.Topology.Algebra.UniformConvergence
 Mathlib.Topology.Algebra.UniformFilterBasis
 Mathlib.Topology.Algebra.UniformMulAction
 Mathlib.Topology.Algebra.UniformRing
@@ -828,6 +838,7 @@ Mathlib.Topology.MetricSpace.Ultra.Basic
 Mathlib.Topology.Metrizable.CompletelyMetrizable
 Mathlib.Topology.Order
 Mathlib.Topology.Order.IntermediateValue
+Mathlib.Topology.Piecewise
 Mathlib.Topology.Separation.Connected
 Mathlib.Topology.Separation.DisjointCover
 Mathlib.Topology.Separation.Hausdorff
@@ -848,5 +859,6 @@ Mathlib.Topology.UniformSpace.CompleteSeparated
 Mathlib.Topology.UniformSpace.Completion
 Mathlib.Topology.UniformSpace.DiscreteUniformity
 Mathlib.Topology.UniformSpace.Pi
+Mathlib.Topology.UniformSpace.UniformApproximation
 Mathlib.Topology.UniformSpace.UniformConvergence
 Mathlib.Topology.WithTopology

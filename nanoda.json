@@ -59,7 +59,12 @@
     "LocalPerfectoid.Fibres.away_ext",
     "LocalPerfectoid.Fibres.recover_root",
     "LocalPerfectoid.Fibres.perfect_residue",
-    "LocalPerfectoid.ScottishBook.problem22"
+    "LocalPerfectoid.ScottishBook.problem22",
+    "LocalPerfectoid.Sparse.exists_mixed_perfectoid_comparisons",
+    "LocalPerfectoid.ScottishBook.problem28_over",
+    "LocalPerfectoid.ScottishBook.problem28_Cp",
+    "LocalPerfectoid.ScottishBook.problem28_C2",
+    "LocalPerfectoid.ScottishBook.problem2_mixed_of_stability"
   ],
   "pp_to_stdout": true,
   "print_success_message": true

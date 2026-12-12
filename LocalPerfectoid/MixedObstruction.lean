@@ -223,9 +223,9 @@ variable (g : GaussMap K ℚ L) (h : GaussMap L (ℚ × ℚ × ℚ) F)
 
 include g h in
 /-- Construct all five coordinates using the actual two Gauss embeddings. -/
-theorem mixed_model [CharZero K] [IsAlgClosed K] [IsUltrametricDist L] [CompleteSpace L]
+theorem mixed_model_corrected [CharZero K] [IsAlgClosed K] [IsUltrametricDist L] [CompleteSpace L]
     (hp : ‖(p:K)‖ < 1) :
-    ∃ A : Coords F p, Nonempty A.MixedModel := by
+    ∃ (π : Powers K p) (q : Powers L p), g.Corrected π q ∧ Nonempty (g.coords h q).MixedModel := by
   obtain ⟨w,hw⟩ := IsAlgClosed.exists_pow_nat_eq (p:K) (n := 4) (by decide)
   have hw0 : w ≠ 0 := by
     intro h0
@@ -249,7 +249,7 @@ theorem mixed_model [CharZero K] [IsAlgClosed K] [IsUltrametricDist L] [Complete
   obtain ⟨q,hn,hsum,hq⟩ := g.exists_Q_mixed π (hπ.symm ▸ hl) (hπ.symm ▸ hs)
   have hpn : ‖(p : F)‖ = ‖(p : K)‖ := by
     rw [← map_natCast h.C, ← map_natCast g.C, h.norm_C, g.norm_C]
-  refine ⟨g.coords h q, ⟨{
+  refine ⟨π,q,hq, ⟨{
     w := h.C (g.C w)
     mem := RingHom.mem_fieldRange.mpr ⟨w, rfl⟩
     ne := (map_ne_zero_iff _ (h.C.comp g.C).injective).mpr hw0
@@ -273,6 +273,14 @@ theorem mixed_model [CharZero K] [IsAlgClosed K] [IsUltrametricDist L] [Complete
   · intro x hx
     obtain ⟨c, rfl⟩ := RingHom.mem_fieldRange.mp hx
     exact ⟨(h.C.comp g.C) (f c), RingHom.mem_fieldRange.mpr ⟨_, rfl⟩, by rw [← map_pow, hf]⟩
+
+include g h in
+/-- Construct all five coordinates using the actual two Gauss embeddings. -/
+theorem mixed_model [CharZero K] [IsAlgClosed K] [IsUltrametricDist L] [CompleteSpace L]
+    (hp : ‖(p:K)‖ < 1) :
+    ∃ A : Coords F p, Nonempty A.MixedModel := by
+  obtain ⟨_,q,_,hM⟩ := g.mixed_model_corrected h hp
+  exact ⟨g.coords h q,hM⟩
 
 end GaussMap
 
