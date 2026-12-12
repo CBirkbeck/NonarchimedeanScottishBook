@@ -1,0 +1,77 @@
+theorem LocalPerfectoid.ScottishBook.problem5 (p : Nat) :
+  forall [inst._@.LocalPerfectoid.FiveMain.1331649888._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  Not (ScottishBookQuestions.Question5 p) :=
+  _
+
+theorem ScottishFive.complete_example (p : Nat) :
+  forall [inst._@.LocalPerfectoid.FiveMain.3412287995._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  Exists
+    (fun (A : Type 0) =>
+    Exists
+      (fun (x._@.LocalPerfectoid.FiveMain.3412287995._hygCtx._hyg.21 : CommRing A) =>
+      Exists
+        (fun (x._@.LocalPerfectoid.FiveMain.3412287995._hygCtx._hyg.29 : UniformSpace A) =>
+        Exists
+          (fun (x._@.LocalPerfectoid.FiveMain.3412287995._hygCtx._hyg.37 : IsUniformAddGroup A) =>
+          Exists
+            (fun (x._@.LocalPerfectoid.FiveMain.3412287995._hygCtx._hyg.45 : IsTopologicalRing A) =>
+            Exists
+              (fun (x._@.LocalPerfectoid.FiveMain.3412287995._hygCtx._hyg.53 : TauCeti.Huber.IsTateRing A) =>
+              Exists
+                (fun (x._@.LocalPerfectoid.FiveMain.3412287995._hygCtx._hyg.61 : CompleteSpace A) =>
+                Exists
+                  (fun (x._@.LocalPerfectoid.FiveMain.3412287995._hygCtx._hyg.69 : T2Space A) =>
+                  Exists
+                    (fun (x._@.LocalPerfectoid.FiveMain.3412287995._hygCtx._hyg.77 : Algebra (Padic p) A) =>
+                    Exists
+                      (fun (x._@.LocalPerfectoid.FiveMain.3412287995._hygCtx._hyg.89 : ContinuousSMul (Padic p) A) =>
+                      Exists
+                        (fun (R : Type 0) =>
+                        Exists
+                          (fun (x._@.LocalPerfectoid.FiveMain.3412287995._hygCtx._hyg.107 : CommRing R) =>
+                          Exists
+                            (fun (x._@.LocalPerfectoid.FiveMain.3412287995._hygCtx._hyg.115 : UniformSpace R) =>
+                            Exists
+                              (fun (x._@.LocalPerfectoid.FiveMain.3412287995._hygCtx._hyg.123 : IsUniformAddGroup R) =>
+                              Exists
+                                (fun (x._@.LocalPerfectoid.FiveMain.3412287995._hygCtx._hyg.131 :
+                                    IsTopologicalRing R) =>
+                                Exists
+                                  (fun (x._@.LocalPerfectoid.FiveMain.3412287995._hygCtx._hyg.139 :
+                                      TauCeti.Huber.IsTateRing R) =>
+                                  Exists
+                                    (fun (x._@.LocalPerfectoid.FiveMain.3412287995._hygCtx._hyg.147 :
+                                        CompleteSpace R) =>
+                                    Exists
+                                      (fun (x._@.LocalPerfectoid.FiveMain.3412287995._hygCtx._hyg.155 : T2Space R) =>
+                                      Exists
+                                        (fun (x._@.LocalPerfectoid.FiveMain.3412287995._hygCtx._hyg.163 : CharP R p) =>
+                                        Exists
+                                          (fun (S : TauCeti.Huber.Pair R) =>
+                                          And (TauCeti.Huber.IsStablyUniform A)
+                                            (And (TauCeti.Perfectoid.IsPerfectoidTateRing p R)
+                                              (Not
+                                                (TauCeti.Huber.IsStablyUniform
+                                                  (ScottishBookQuestions.hansenRing p A S)))))))))))))))))))))))) :=
+  _
+
+theorem ScottishFive.int_universallyJapanese : TauCeti.Ring.IsUniversallyJapanese Int := _
+
+theorem ScottishFive.completed_tensor_equiv (p : Nat) :
+  forall [inst._@.LocalPerfectoid.FiveTensor.1937409832._hygCtx._hyg.23 : Fact (Nat.Prime p)] (W : Type 0)
+    [inst._@.LocalPerfectoid.FiveTensor.1937409832._hygCtx._hyg.27 : CommRing W]
+    [inst._@.LocalPerfectoid.FiveTensor.1937409832._hygCtx._hyg.30 : Algebra (PadicInt p) W] {H C : Type 0}
+    [inst._@.LocalPerfectoid.FiveTensor.1937409832._hygCtx._hyg.39 : CommRing H]
+    [inst._@.LocalPerfectoid.FiveTensor.1937409832._hygCtx._hyg.42 : CommRing C]
+    [inst._@.LocalPerfectoid.FiveTensor.1937409832._hygCtx._hyg.45 : Algebra (PadicInt p) C],
+  RingEquiv (ScottishFive.Hat p H) C → Nonempty
+    (RingEquiv (ScottishFive.Hat p (TensorProduct Int W H)) (ScottishFive.Hat p (TensorProduct (PadicInt p) W C))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 71989 declarations with no errors

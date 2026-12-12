@@ -765,6 +765,7 @@ Mathlib.Logic.Function.Iterate
 Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
 Mathlib.NumberTheory.Padics.Complex
 Mathlib.NumberTheory.Padics.PadicNumbers
+Mathlib.NumberTheory.Padics.RingHoms
 Mathlib.Order.Bounds.OrderIso
 Mathlib.Order.Cofinal
 Mathlib.Order.CompactlyGenerated.Basic
@@ -828,6 +829,8 @@ Mathlib.RingTheory.Binomial
 Mathlib.RingTheory.Congruence.Hom
 Mathlib.RingTheory.Coprime.Basic
 Mathlib.RingTheory.Coprime.Lemmas
+Mathlib.RingTheory.DedekindDomain.Basic
+Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 Mathlib.RingTheory.DedekindDomain.IntegralClosure
 Mathlib.RingTheory.DiscreteValuationRing.Basic
 Mathlib.RingTheory.EssentialFiniteness
@@ -864,16 +867,19 @@ Mathlib.RingTheory.GradedAlgebra.RingHom
 Mathlib.RingTheory.HahnSeries.Multiplication
 Mathlib.RingTheory.Henselian
 Mathlib.RingTheory.HopkinsLevitzki
+Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
 Mathlib.RingTheory.Ideal.Colon
 Mathlib.RingTheory.Ideal.Defs
 Mathlib.RingTheory.Ideal.GoingUp
 Mathlib.RingTheory.Ideal.IdempotentFG
 Mathlib.RingTheory.Ideal.IsPrincipal
+Mathlib.RingTheory.Ideal.IsPrincipalPowQuotient
 Mathlib.RingTheory.Ideal.Maps
 Mathlib.RingTheory.Ideal.MinimalPrime.Basic
 Mathlib.RingTheory.Ideal.MinimalPrime.Localization
 Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
 Mathlib.RingTheory.Ideal.Nonunits
+Mathlib.RingTheory.Ideal.Norm.AbsNorm
 Mathlib.RingTheory.Ideal.Oka
 Mathlib.RingTheory.Ideal.Operations
 Mathlib.RingTheory.Ideal.Over
@@ -1050,6 +1056,11 @@ Mathlib.RingTheory.Valuation.RankOne
 Mathlib.RingTheory.Valuation.ValuationRing
 Mathlib.RingTheory.Valuation.ValuationSubring
 Mathlib.RingTheory.Valuation.ValuativeRel.Basic
+Mathlib.RingTheory.WittVector.Compare
+Mathlib.RingTheory.WittVector.Complete
+Mathlib.RingTheory.WittVector.DiscreteValuationRing
+Mathlib.RingTheory.WittVector.Frobenius
+Mathlib.RingTheory.WittVector.Teichmuller
 Mathlib.RingTheory.ZariskisMainTheorem
 Mathlib.SetTheory.Cardinal.ENat
 Mathlib.SetTheory.Cardinal.Finite
@@ -1160,6 +1171,7 @@ Mathlib.Topology.Constructions.SumProd
 Mathlib.Topology.Continuous
 Mathlib.Topology.ContinuousMap.Basic
 Mathlib.Topology.ContinuousMap.Bounded.Basic
+Mathlib.Topology.ContinuousMap.Bounded.Normed
 Mathlib.Topology.ContinuousMap.Compact
 Mathlib.Topology.ContinuousMap.LocallyConstant
 Mathlib.Topology.ContinuousMap.ZeroAtInfty

@@ -20,6 +20,7 @@ Both presentations fail the sheaf condition and stable uniformity. [SCOPE.md](SC
 | 2 | [`problem2_sheafy` and `problem2_stably_uniform`](LocalPerfectoid/StableDescent.lean) | In characteristic $p$, the unique local roots glue on a sheafy presentation. |
 | 3 | [`problem3`](LocalPerfectoid/InvariantFixed.lean) | For a complete Hausdorff perfectoid Tate ring, the fixed ring of a continuous finite group action is perfectoid. [Orbit coefficients](LocalPerfectoid/InvariantRoots.lean) treat groups of order divisible by $p$. |
 | 4 | [`problem4_three`](LocalPerfectoid/FibreStableOpen.lean) | There exists a nonperfectoid stably uniform sheafy Tate domain with a proper dense principal Zariski open covered by perfectoid affinoids. |
+| 5 | [`problem5` and `complete_example`](LocalPerfectoid/FiveMain.lean) | Stable uniformity can fail after extension by Witt vectors and $p$-adic completion, for every prime. Both inputs are complete Hausdorff. [Proof](notes/Problem5.pdf). |
 | 6 | [`problem6_and_21_three`](LocalPerfectoid/FibreStableResults.lean) | There exists a stably uniform Tate domain which is not sousperfectoid. Even a scalar-compatible retraction without additivity or continuity is impossible. |
 | 7 | [Birkbeck–Torzewski](Problem7/README.md) | Two uniform strongly sheafy domains fail stable uniformity. The second offending chart is still a domain. The [pinned Lean project](Problem7/upstream) has a separate toolchain and verification procedure. |
 | 8 | [`problem8_sheafy` and `problem8_stablyUniform`](LocalPerfectoid/OtherProblem8.lean) | Independence from the ring of integral elements for general Huber rings, including comparison of rational sections across presentations. |
@@ -125,7 +126,7 @@ The project does not require modifying a Tau Ceti checkout. The manifest pins al
 
 ## Proof checks
 
-The [latest build and axiom audit](problem26-verification.log) checked all 293 modules in the main project. There are 4,295 declarations, of which 3,211 are theorem declarations including generated ones. The [audit source](Audit.lean) checks both the propositions and their dependencies. The [earlier clean build](verification.log) predates the three field questions. The audit rejects project axioms and transitive dependencies outside `propext`, `Classical.choice` and `Quot.sound`. It inspects declarations by their originating module. Problem 7 has [its own check](Problem7/README.md).
+The [latest build and axiom audit](problem5-verification.log) checked all 317 modules in the main project. There are 4,674 declarations, of which 3,517 are theorem declarations including generated ones. The [audit source](Audit.lean) checks both the propositions and their dependencies. The [earlier clean build](verification.log) predates the three field questions. The audit rejects project axioms and transitive dependencies outside `propext`, `Classical.choice` and `Quot.sound`. It inspects declarations by their originating module. Problem 7 has [its own check](Problem7/README.md).
 
 Run the following command after building. It uses one temporary export file at a time.
 
@@ -133,7 +134,7 @@ Run the following command after building. It uses one temporary export file at a
 bash replay.sh
 ```
 
-The replay uses eight separate exports. Each group was checked when its roots were added to the project. Nanoda verifies the dependency closures under the same three-axiom policy. The counts overlap. The last column records the result from `leanchecker-paranoid --from-export`.
+The replay uses nine separate exports. Each group was checked when its roots were added to the project. Nanoda verifies the dependency closures under the same three-axiom policy. The counts overlap. The last column records the result from `leanchecker-paranoid --from-export`.
 
 | Configuration | Selected roots | Nanoda declarations | Lean kernel |
 | --- | ---: | ---: | --- |
@@ -145,6 +146,7 @@ The replay uses eight separate exports. Each group was checked when its roots we
 | [Problem 9](problem9.json) | 3 | [63,545](problem9-nanoda.log) | [Accepted](problem9-paranoid.log) |
 | [Problem 11](problem11.json) | 4 | [55,423](problem11-nanoda.log) | [Accepted](problem11-paranoid.log) |
 | [Problem 26](problem26.json) | 4 | [83,599](problem26-nanoda.log) | [Accepted](problem26-paranoid.log) |
+| [Problem 5](problem5.json) | 4 | [71,989](problem5-nanoda.log) | [Accepted](problem5-paranoid.log) |
 
 The byte counts and digests identify the exports used for these logs. Declaration order can change between exports.
 
@@ -158,6 +160,7 @@ The byte counts and digests identify the exports used for these logs. Declaratio
 | Problem 9 | 560,614,987 | `e272e1a443e516115feaf430aaf2404711ee9b48344155d09d449ee279973f96` |
 | Problem 11 | 422,558,858 | `c2e32cf8e4fd537053e0a4f0a247e0beb2c82e0b501a922fa9c45c1813e2b5a9` |
 | Problem 26 | 778,992,478 | `3b146790681d1a4f919d1de77f3d413f905d56a197137b4792a84fb42cdd218c` |
+| Problem 5 | 634,204,978 | `db6e361602cce389f8eeabaaf420ac3eb41b0ba4d1b45587af61f28787c25fa5` |
 
 [SHA256SUMS](SHA256SUMS) covers all tracked regular files except itself. The Problem 7 submodule is pinned by its Git commit and [REVISION](Problem7/REVISION). The [audit script](Problem7/audit.sh) compares these identifiers with the checked-out submodule.
 

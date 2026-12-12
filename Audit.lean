@@ -315,3 +315,11 @@ example : ScottishBookQuestions.Question26 := ScottishBookQuestions.question26
 #print axioms ScottishTwentySix.exists_quasicoherent
 #print axioms ScottishTwentySix.Data.not_affinoid
 #print axioms ScottishTwentySix.Data.restriction_iso
+
+-- Problem 5. The tensor product with the prescribed scalar actions.
+example (p : ℕ) [Fact p.Prime] : ¬ ScottishBookQuestions.Question5 p :=
+  LocalPerfectoid.ScottishBook.problem5 p
+#print axioms LocalPerfectoid.ScottishBook.problem5
+#print axioms ScottishFive.complete_example
+#print axioms ScottishFive.int_universallyJapanese
+#print axioms ScottishFive.completed_tensor_equiv
