@@ -108,7 +108,13 @@
     "LocalPerfectoid.ScottishBook.problem21_powers",
     "LocalPerfectoid.ScottishBook.problem21_fixed_precision",
     "LocalPerfectoid.ScottishBook.problem21_ring",
-    "LocalPerfectoid.ScottishBook.problem21_space"
+    "LocalPerfectoid.ScottishBook.problem21_space",
+    "LocalPerfectoid.ScottishBook.problem34_finite_completed_reduced",
+    "LocalPerfectoid.ScottishBook.problem34_finite",
+    "LocalPerfectoid.ScottishBook.problem34_finite_space",
+    "LocalPerfectoid.ScottishBook.problem34_nonfinite",
+    "LocalPerfectoid.ScottishBook.problem34_nonfinite_three",
+    "LocalPerfectoid.ScottishBook.Tower.approximation_eq_colimit_image"
   ],
   "pp_to_stdout": true,
   "print_success_message": true

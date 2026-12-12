@@ -173,3 +173,11 @@ example : NoStableReplacement.{0} := problem35
 #print axioms LocalPerfectoid.ScottishBook.problem21_space
 open LocalPerfectoid.ScottishBook in
 example : MixedObstructionOver 2 ℂ_[2] := problem2_obstruction_C2
+#print axioms LocalPerfectoid.ScottishBook.problem34_finite_completed_reduced
+#print axioms LocalPerfectoid.ScottishBook.problem34_finite
+#print axioms LocalPerfectoid.ScottishBook.problem34_finite_space
+#print axioms LocalPerfectoid.ScottishBook.problem34_nonfinite
+#print axioms LocalPerfectoid.ScottishBook.problem34_nonfinite_three
+#print axioms LocalPerfectoid.ScottishBook.Tower.approximation_eq_colimit_image
+open LocalPerfectoid.ScottishBook in
+example : NonfiniteFibreCounterexample 3 := problem34_nonfinite_three
