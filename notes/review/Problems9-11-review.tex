@@ -1,0 +1,450 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,longtable,calc}
+\usepackage[margin=26mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr,titlesec,enumitem,needspace}
+\definecolor{ink}{HTML}{153248}
+\definecolor{sea}{HTML}{00655F}
+\usepackage[unicode,bookmarksopen=false,colorlinks=true,linkcolor=sea,urlcolor=sea,%
+ pdftitle={The Nonarchimedean Scottish Book | Problems 9 and 11 for review}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}\fancyhead[L]{\color{ink}\footnotesize\sffamily NONARCHIMEDEAN SCOTTISH BOOK}
+\fancyhead[R]{\color{sea}\footnotesize\sffamily\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\color{ink}\sffamily DRAFT FOR REVIEW\quad /\quad 12 DECEMBER 2026}
+\fancyfoot[R]{\sffamily\thepage}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em plus 0.12em minus 0.10em}
+\setlength{\emergencystretch}{3em}
+\setlist[itemize]{leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\titleformat{\section}{\color{ink}\bfseries\LARGE}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\bfseries\large}{}{0pt}{}
+\titleformat{\subsubsection}{\color{ink}\bfseries}{}{0pt}{}
+\titlespacing{\section}{0pt}{0pt}{7pt}
+\titlespacing{\subsection}{0pt}{10pt plus 2pt minus 2pt}{3pt}
+\titlespacing{\subsubsection}{0pt}{8pt}{2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\linespread{1.08}
+\providecommand{\passthrough}[1]{#1}
+\begin{document}
+\markboth{Problem 9}{}\section{Problem 9. A counterexample for nonanalytic Huber
+pairs}\label{problem-9.-a-counterexample-for-nonanalytic-huber-pairs}
+
+\textbf{Draft for review. No Lean verification.}
+
+\textbf{Proposed counterexample.} There is a complete stably uniform
+Huber pair \((A,A)\) over \(\mathbf F_2\) such that its finite étale
+extension \((B,B)\) obtained by extending constants to \(\mathbf F_4\)
+is not stably uniform. Both rings have the adic topology of a principal
+ideal \((\pi)\). This gives a proposed negative answer to the
+\href{https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book}{original
+Question 9}. The example depends on the nonanalytic locus. It leaves the
+Tate case separate.
+
+Here uniform means that the power-bounded elements form a bounded set.
+Stable uniformity requires uniformity after every completed rational
+localisation. These are the general Huber-pair conventions of the
+question. The construction below uses neither a Banach norm on the Huber
+ring nor the stronger condition of being a Tate ring.
+
+\subsection{1. A module that detects the new
+denominator}\label{a-module-that-detects-the-new-denominator}
+
+Let \(k=\mathbf F_2\), \(k'=\mathbf F_4=k(\alpha)\), and put
+
+\[
+ X=x+\alpha y,\qquad Y=x+\alpha^2 y.
+\]
+
+These are independent variables over \(k'\), interchanged by the
+nonidentity element of \(\operatorname{Gal}(k'/k)\). Write
+\(R_*=k[[x,y]]\), \(S_*=k'[[X,Y]]=k'[[x,y]]\). Define
+
+\[
+ P=k'((Y))/k'[[Y]],\qquad M=P[[X]]=\prod_{i\ge0} P X^i.
+\]
+
+The ordinary convolution action makes \(M\) an \(S_*\)-module. Every
+element of \(P\) is killed by a power of \(Y\), and multiplication by
+every nonzero series in \(k'[[Y]]\) is surjective on \(P\).
+Multiplication by \(X\) on \(M\) is injective and its cokernel is \(P\).
+
+\textbf{Lemma.} For every \(a\in R_*\), the map \(M\to M[1/a]\) is
+surjective.
+
+\emph{Proof.} For \(a=0\) the target vanishes. Write \(a=X^e b\) with
+\(X\nmid b\). Multiplication by \(b\) is surjective on \(M\), by solving
+coefficient by coefficient in \(X\) using surjectivity of \(b(0,Y)\) on
+\(P\). If \(e=0\), this proves the assertion. If \(e>0\), conjugation
+implies \(Y\mid a\), hence \(Y\mid b\). Thus \(X\) is invertible on the
+module \(M[1/b]\). Indeed, after inverting \(b\), its kernel remains
+zero and its cokernel \(P[1/b]\) vanishes. It follows that
+\(M[1/a]=M[1/b]\) canonically. This too is a quotient of \(M\).
+\(\square\)
+
+Over \(k'\) the map \(M\to M[1/X]\) is not surjective, as witnessed by
+\(u/X\) for any \(u\notin XM\).
+
+\subsection{2. The complete rings}\label{the-complete-rings}
+
+Let \(R=R_*[[\pi]]\) and \(S=S_*[[\pi]]\), both with their \(\pi\)-adic
+topology. Set
+
+\[
+ M_l=M[\pi]/\pi^l M[\pi]\quad(l\ge1),\quad
+ N=\{(m_l)\in\prod_{l\ge1}M_l:\ \forall r\ge1,\ m_l\in \pi^r M_l
+                       \text{ for all but finitely many }l\}.
+\]
+
+Use the \(R\)-module structure obtained by restricting the
+coordinatewise \(S\)-action. Then \(N\) is the separated \(\pi\)-adic
+completion of the direct sum of the \(M_l\). Indeed the sequences lying
+coordinatewise in \(\pi^r M_l\) are exactly \(\pi^r N\), by shifting the
+coefficients down by \(r\). Consequently
+\(N/\pi^rN=\bigoplus_l M_l/\pi^rM_l\), and passage to the inverse limit
+recovers \(N\).
+
+\clearpage\subsection{The finite étale map} Form the square-zero extensions
+
+\[
+ A=R\ltimes N,\qquad B=A\otimes_k k'= S\ltimes (N\otimes_k k').
+\]
+
+Here \((r,m)(s,n)=(rs,rn+sm)\). Both rings are separated and complete
+for the \(\pi\)-adic topology, since \(B\) is finite free over \(A\).
+Their whole rings are bounded open rings of definition and may serve as
+their plus rings. The map \((A,A)\to(B,B)\) is finite étale by base
+change from the finite separable field extension \(k'/k\). The topology
+on \(B\) is its finite-module topology, and the integral closure of
+\(A\) in \(B\) is all of \(B\).
+
+There are nonanalytic points, for instance the trivial valuations
+obtained by quotienting by the square-zero ideal and then by
+\((\pi,x,y)\). In particular neither ring is Tate.
+
+\subsection{3. A test for completed
+charts}\label{a-test-for-completed-charts}
+
+A rational localisation of a \(\pi\)-adic pair \((C,C)\), with
+denominator \(h\) and numerators \(a_1,\dots,a_s\) generating an open
+ideal together with \(h\), is the separated completion of
+
+\[
+ J=C[1/h],\qquad D=C[a_1/h,\dots,a_s/h]\subset J,
+ \qquad\text{with neighbourhoods }\pi^rD.
+\]
+
+One has \(\pi^d/h\in D\) for some \(d\ge1\) by openness. In particular
+each element of \(J\) is carried into \(D\) by a power of \(\pi\). We
+use the image of \(C\) when writing \(D\), even if localisation kills
+elements of \(C\).
+
+Write \(D'\) for the closure of \(D\) in \(\widehat J\). This is an open
+bounded subring, and its preimage in \(J\) is precisely \(D\), since the
+discrete quotient \(J/D\) is unchanged by separated completion. More
+generally the closures of the \(\pi^rD\) form a neighbourhood basis.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(E\subset\widehat J\) is bounded, then \(\pi^n E\subset D'\) for
+  some \(n\). Indeed some neighbourhood \(V\) satisfies
+  \(VE\subset D'\), and \(\pi^n\to0\).
+\item
+  Conversely if \(\pi^n E\subset D'\), multiplication by \(E\) sends the
+  closure of \(\pi^{n+r}D\) into the closure of \(\pi^rD\), so \(E\) is
+  bounded.
+\end{itemize}
+
+To prove uniformity it therefore suffices to bound by one fixed \(n\)
+the denominators of those \(z\in J\) satisfying
+
+\[
+                 \exists d\ge0\quad\forall m\ge0,\qquad \pi^d z^m\in D. \tag{1}
+\]
+
+More precisely one must show \(\pi^n z\in D\) for all such \(z\). For a
+power-bounded \(w\in\widehat J\), choose \(z\in J\) whose image differs
+from \(w\) by an element of \(D'\). Its image is power-bounded, since
+\(D'\) is bounded and power-bounded elements form a subring. Applying
+the first observation to its powers and taking preimages gives (1). The
+fixed bound for \(z\) gives \(\pi^n w\in D'\), as desired.
+
+\subsection{4. All rational localisations of A are
+uniform}\label{all-rational-localisations-of-a-are-uniform}
+
+Write \(h=(g,\nu)\) and \(a_i=(f_i,\mu_i)\). If \(g=0\), localisation
+gives the zero ring. Otherwise, as \(h\) and \(g\) differ by a
+square-zero element, inverting either inverts both, and
+
+\[
+ J=R[1/g]\ltimes N[1/g],\qquad D_0=R[f_i/g:1\le i\le s].
+\]
+
+We claim \(D=D_0\ltimes N[1/g]\).
+
+First, for each \(l\), \(M_l\to M_l[1/g]\) is surjective. Its cokernel
+modulo \(\pi\) vanishes by the lemma applied to \(g\bmod\pi\), since
+localisation commutes with reduction. The cokernel is killed by
+\(\pi^l\), so vanishes. This applies even when \(g\bmod\pi=0\).
+
+\clearpage\subsection{Bounding the denominators} Take \(m/g^j\in N[1/g]\), and choose \(d\ge1\) with
+\(\pi^d/h\in D\). Write \(m=m'+\pi^{dj}m''\) where \(m'\) has finite
+support. Then
+
+\[
+ (0,m/g^j)=(0,m'/g^j)+(\pi^d/h)^j(0,m'')
+\]
+
+belongs to \(D\), using the preceding surjectivity for \(m'\) and the
+fact that the square-zero ideal annihilates itself. Only finitely many
+coordinates of \(m'\) occur, so one power of \(g\) clears all the
+componentwise localisation equalities. The projection of \(D\) to
+\(R[1/g]\) is exactly \(D_0\), proving the claim.
+
+Finally \(D_0\) is a domain of finite type over the complete Noetherian
+local ring \(R\). Here the algebraic fact that \(R\) is complete local
+for its maximal ideal is independent of our choice of Huber topology.
+Its normalisation \(\widetilde D_0\) in its fraction field is finite
+over \(D_0\), since such a domain is Nagata. See the
+\href{https://stacks.math.columbia.edu/tag/0359}{Stacks Project, Section
+29.18} and \href{https://stacks.math.columbia.edu/tag/035S}{Lemma
+29.55.11}.
+
+For \(z\) satisfying (1), write \(b\) for its projection to \(R[1/g]\).
+Then \(D_0[b]\subset\pi^{-d}D_0\) for some \(d\), so is finite over
+\(D_0\) by Noetherianity. Therefore
+
+\[
+ b\in \widetilde D_0\cap D_0[1/\pi].
+\]
+
+This intersection is a finite \(D_0\)-module too. Clearing denominators
+of a finite generating set gives a single \(n\) with \(\pi^n b\in D_0\)
+for every such \(b\). As the full square-zero summand is already in
+\(D\), this proves the fixed bound of Section 3. Thus \(A\) is stably
+uniform.
+
+\subsection{5. A nonuniform rational localisation of
+B}\label{a-nonuniform-rational-localisation-of-b}
+
+Use denominator \(X\) and numerator \(\pi\). This is a rational chart
+since the numerator alone generates an open ideal. We obtain
+
+\[
+                    J=B[1/X],\qquad D=B[\pi/X].
+\]
+
+For each \(l\ge1\) the map \(N\otimes_k k'\to M_l\) sending
+\(m\otimes c\) to \(c\,m_l\) is a surjective \(S\)-linear map. Hence we
+may project the algebraic chart to
+
+\[
+ (S\ltimes M_l)[1/X],\qquad D\longmapsto (S\ltimes M_l)[\pi/X].
+\]
+
+Choose \(u=[Y^{-1}]\in P\) as a nonzero constant series in \(M\), so
+\(u\notin XM\). Let \(w_l\in N\otimes_k k'\) project to the constant
+\(\pi\)-coefficient \(u\in M_l\), and put \(z_l=(0,w_l)/X^l\in J\).
+These elements are square-zero and remain power-bounded in the completed
+chart.
+
+For \(L\ge0\), take \(l=L+1\). We have \(\pi^L z_l\notin D\). Indeed the
+square-zero part of the projected model consists of finite sums of
+\((\pi/X)^j m_j\) with \(m_j\in M_l\). Its coefficient at \(\pi^L\) lies
+in \(X^{-L}M\subset M[1/X]\). But the corresponding coefficient of the
+projection of \(\pi^L z_l\) is \(X^{-L-1}u\), which does not lie there
+because \(X\) acts injectively on \(M\) and \(u\notin XM\).
+
+Since the preimage of the closed model in the separated completion is
+\(D\), this obstruction persists in the completed rational localisation.
+No fixed \(\pi^L\) carries all these power-bounded elements into the
+closed model, so the chart is not uniform. Therefore \(B\) is not stably
+uniform. \(\square\)
+
+\subsection{Scope of the example}\label{scope-of-the-example}
+
+The result addresses the unrestricted Huber-pair question. It uses a
+square-zero module with dense \(\pi\)-power torsion of unbounded
+exponent. On any rational chart where \(\pi\) becomes invertible, that
+dense torsion disappears under separated completion. The problematic
+chart above allows \(\pi\) to vanish. Restricting to Tate or analytic
+Huber pairs therefore changes the problem materially.
+
+\clearpage\markboth{Problem 11}{}\section{Problem 11. A rigid open immersion after scalar
+extension}\label{problem-11.-a-rigid-open-immersion-after-scalar-extension}
+
+\textbf{Draft for review. No Lean verification.}
+
+\textbf{Proposed answer.} No, in the classical Tate category. Over
+\(\mathbf Q_p\) we construct an admissible open in the closed bidisc
+whose defining affinoid cover fails the admissibility test on a new disc
+after a change of ground field. Both spaces are separated.
+
+\subsection{Which notion of admissibility is
+used?}\label{which-notion-of-admissibility-is-used}
+
+For a classical rigid affinoid \(X\), an affinoid subdomain cover of a
+subset \(U\) of its classical points exhibits \(U\) as an admissible
+open if every morphism \(V\to X\) from an affinoid over the same field
+with classical image in \(U\) has image covered by finitely many
+members. The cover is then admissible. See
+\href{https://archive.math.arizona.edu/swc/aws/2007/ConradNotes11Mar.pdf\#page=14}{Conrad,
+\emph{Several approaches to non-archimedean geometry}, Definition
+2.2.6}.
+
+Scalar extension of a separated rigid space is constructed by gluing the
+scalar extensions of its affinoid charts along the extended
+intersections. Those charts constitute an admissible cover of the
+extended source. The issue in this problem is whether their images give
+the same admissible open structure in the extended target. See
+\href{https://math.stanford.edu/~conrad/papers/irredpaper.pdf\#page=18}{Conrad,
+\emph{Irreducible components of rigid spaces}, §3.1}.
+
+\subsection{Construction}\label{construction}
+
+Take \(k=\mathbf Q_p\) and \(0<r<1\) outside \(p^{\mathbf Q}\). Choose
+nested closed intervals \([a_n,b_n]\) in \((0,1)\) with endpoints in
+\(p^{\mathbf Q}\) and intersection \(\{r\}\), indexed by \(n\ge1\). Let
+
+\[
+ X=\operatorname{Sp} k\langle Y,Z\rangle,\qquad
+ P_n(Z)=Z^{p^{n!}}-Z.
+\]
+
+The polynomials \(P_n\) divide \(P_{n+1}\) over \(\mathbf Z\), because
+\(p^{n!}-1\) divides \(p^{(n+1)!}-1\). Hence their absolute values are
+nonincreasing on the closed unit disc. Define
+
+\[
+ U_n=\{a_n\le |Y|\le b_n,\quad |P_n(Z)|^n\le |p|\},\qquad
+ U=\bigcup_{n\ge1}U_n.
+\]
+
+Each \(U_n\) is a strict Laurent subdomain after clearing denominators
+in the two radius inequalities. All pairwise intersections are again
+Laurent subdomains.
+
+\subsection{The affinoid test over the original
+field}\label{the-affinoid-test-over-the-original-field}
+
+Let \(V\to X\) be any morphism from a strict \(k\)-affinoid with
+classical image in \(U\). Use \(Y,Z,P_n\) also for the pulled-back
+functions. Suppose there is no finite subcover of the image. Choose a
+classical point \(x_N\) of \(V\) outside the inverse images of
+\(U_1,\ldots,U_N\). Its image belongs to some \(U_j\) with \(j>N\), so
+
+\[
+ a_N\le|Y(x_N)|\le b_N,\qquad
+ |P_N(Z(x_N))|>|p|^{1/N}.
+\]
+
+Thus \(|Y(x_N)|\to r\) and \(|P_i(Z(x_N))|\to1\) for every fixed \(i\).
+
+\clearpage\subsection{The reduction argument} Let \(R=\mathcal O(V)\) with supremum seminorm \(\|\cdot\|\) on
+classical points. We use three standard facts for strict affinoids. A
+function attains its supremum at a classical point. A nonzero supremum
+has a positive integral power in \(|k^\times|\), by finiteness of the
+residue field extension of a classical point. The canonical reduction
+
+\[
+ \widetilde R=\{g\in R:\|g\|\le1\}/\{g\in R:\|g\|<1\}
+\]
+
+is a reduced finitely generated algebra over the residue field, hence
+noetherian. Reducedness also follows directly from power
+multiplicativity of the supremum seminorm. Nilpotents in \(R\) cause no
+problem. For finite generation see
+\href{https://arxiv.org/pdf/1010.2235\#page=19}{Temkin,
+\emph{Introduction to Berkovich analytic spaces}, Fact 3.4.1.1 and
+Exercise 3.4.1.2}. For the maximum modulus argument in the affinoid
+admissibility test see
+\href{https://archive.math.arizona.edu/swc/aws/2007/ConradNotes11Mar.pdf\#page=15}{Conrad,
+\emph{Several approaches to non-archimedean geometry}, Example 2.2.8}.
+
+Divisibility gives an increasing chain of ideals
+\(\operatorname{Ann}_{\widetilde R}(\overline{P_n})\). Let \(L\) be a
+stabilisation index, \(B=P_L\) and
+\(I=\operatorname{Ann}_{\widetilde R}(\bar B)\). Lift a finite set of
+generators of \(I\) to \(h_1,\dots,h_m\) of norm at most one. Each
+\(\|h_i B\|<1\). Choose a positive integer \(D\) such that
+\(\|h_iB\|^D<r\) for every \(i\).
+
+Set \(s=\|B^D Y\|\). The sequence \(x_N\) shows that \(s\ge r\). Since
+\(s\in p^{\mathbf Q}\) and \(r\notin p^{\mathbf Q}\), in fact \(s>r\).
+Choose \(e\ge1\) and \(c\in k^\times\) with \(s^e=|c|\). The element
+
+\[
+ A=\frac{(B^D Y)^e}{c}
+\]
+
+has norm one. We will show that its nonzero reduction both belongs to
+and annihilates \(I\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For each \(i\), \[
+  \|A h_i^{De}\|
+     =\frac{\|((B h_i)^D Y)^e\|}{s^e}
+     \le \left(\frac{\|B h_i\|^D}{s}\right)^e<1 .
+  \] Thus \(\bar A\bar h_i^{De}=0\). Raising \(\bar A\bar h_i\) to the
+  power \(De\) shows that it too vanishes by reducedness. Hence
+  \(\bar A I=0\).
+\item
+  Choose \(M\ge L\) so large that \(b_n<s\) for \(n>M\). Every classical
+  point with \(|A|=1\) has \(|Y|\ge s\), since \(|B|\le1\). It belongs
+  to some \(U_n\) with \(n\le M\), so \(|P_M|\le |P_n|<1\) there. At all
+  other points \(|A|<1\). Hence \(|AP_M|<1\) everywhere, and the maximum
+  modulus principle gives \(\|AP_M\|<1\). This means
+  \(\bar A\in\operatorname{Ann}(\overline{P_M})=I\).
+\end{enumerate}
+
+Now \(\bar A^2=0\), contradicting \(\bar A\ne0\) and reducedness. This
+proves the required finiteness for every \(V\). Consequently
+\(U\hookrightarrow X\) is an open immersion with admissible affinoid
+cover \((U_n)\). The source is separated since it is an open subspace of
+a separated space.
+
+\clearpage\subsection{The new disc after
+extension}\label{the-new-disc-after-extension}
+
+Take \(k'\) to be the completion of \(k(y)\) with the radius-\(r\) Gauss
+absolute value and \(y\) an indeterminate. Distinct nonzero monomials of
+a polynomial in \(y\) have distinct absolute values since
+\(r\notin p^{\mathbf Q}\). In a rational function of absolute value one
+the two dominant monomials must have equal degree, so the residue is the
+quotient of their coefficients modulo the maximal ideal, after a common
+scaling. Thus the residue field of \(k(y)\) is \(\mathbf F_p\).
+Completion preserves it. Every finite extension of \(k'\) has finite
+residue field.
+
+In \(X_{k'}\) consider the affinoid disc \(D=\{Y=y\}\). Every classical
+point of \(D\) belongs to some \((U_n)_{k'}\). Indeed its
+\(Z\)-coordinate lies in the valuation ring of a finite extension, so
+\(|P_i(Z)|<1\) once \(i!\) is a multiple of the residue degree. As
+\(|P_n(Z)|\le |P_i(Z)|\) for \(n\ge i\), the inequality
+\(|P_n(Z)|^n\le|p|\) follows for all sufficiently large \(n\). The
+radius conditions hold automatically.
+
+Yet no finite number of these charts covers the disc. Given \(N\),
+choose a root \(z\) of \(P_N(T)-1\) in a finite extension of \(k'\).
+This root has \(|z|\le1\) by monicity and integrality of the
+coefficients. Then \(|P_i(z)|=1\) for all \(1\le i\le N\) by
+divisibility and \(P_N(z)=1\). Thus \((y,z)\) escapes the first \(N\)
+charts.
+
+If the scalar extension of \(U\hookrightarrow X\) were an open
+immersion, the admissible affinoid cover of \(U_{k'}\) by its extended
+charts would identify with an admissible cover of its image. The
+morphism \(D\to X_{k'}\) has classical image in that image, so the
+affinoid test would give a finite subcover. This is a contradiction.
+
+The argument concerns admissibility in the classical rigid category. In
+the adic or Berkovich category the new disc has additional points, and
+the same classical covering argument does not apply.
+\end{document}

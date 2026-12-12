@@ -38,6 +38,10 @@ Both presentations fail the sheaf condition and stable uniformity. [SCOPE.md](SC
 
 The examples for 4, 6, 21, 34 and 40 work for every odd prime. For 34 and 40 the fibre means a categorical pullback in adic spaces along the spectrum of the completed residue field with the valuation ring at the given point, including higher ranks. Under this convention 34 contradicts the proposer’s affinoid comment as written. See the [fibre and tower argument](notes/AdicFibresLean.md). The identity tower addresses the general question in 40. The motivating abelian-variety example has additional structure.
 
+## Arguments for review
+
+The [drafts for Problems 9 and 11](notes/review/Problems9-11-review.pdf) contain proposed counterexamples. The [additional argument for analytic Huber pairs](notes/review/Problem9Analytic.md) treats a restricted variant of 9. These mathematical arguments have no Lean verification. [Question9.lean](notes/review/Question9.lean) states the unrestricted finite étale question and proves equivalence with a chart formulation. Run `lake env lean notes/review/Question9.lean` after building. It is separate from the theorem table and the main audit.
+
 ## Problem 32
 
 The main theorem [`LocalPerfectoid.ScottishBook.problem32`](LocalPerfectoid/IndMain32.lean) takes a continuous structure map $K\to A$. It uses Tau Ceti's `IsPerfectoidField` and `IsPerfectoidTateRing` at the same prime and requires no choice of norm on $A$. The conclusion `IsSheafyRing (CompletedTensor K A B)` quantifies over all rings of integral elements. Both characteristics are covered. The Lean statements use `Type 0`.
