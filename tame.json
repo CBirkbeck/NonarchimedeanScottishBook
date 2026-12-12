@@ -1,0 +1,29 @@
+{
+  "use_stdin": true,
+  "num_threads": 2,
+  "stack_size_bytes": 67108864,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "LocalPerfectoid.ScottishBook.problem23",
+    "LocalPerfectoid.ScottishBook.problem23_endomorphism",
+    "LocalPerfectoid.ScottishBook.problem36",
+    "LocalPerfectoid.ScottishBook.problem36_criterion",
+    "LocalPerfectoid.ScottishBook.problem36_abstract",
+    "ScottishBookTame.Model.completedTame_eq_closure_index",
+    "ScottishBookTame.Model.completedTame_eq_closure_separable",
+    "LocalPerfectoid.ScottishBook.problem36_topological",
+    "LocalPerfectoid.ScottishBook.problem36_abstract_criterion",
+    "LocalPerfectoid.ScottishBook.problem36_no_parameter_criterion",
+    "LocalPerfectoid.ScottishBook.problems23_36",
+    "LocalPerfectoid.ScottishBook.answers23_36"
+  ],
+  "pp_to_stdout": true,
+  "print_success_message": true
+}

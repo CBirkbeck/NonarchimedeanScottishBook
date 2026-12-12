@@ -1,0 +1,69 @@
+theorem LocalPerfectoid.ScottishBook.problem1.{u_1} (A : Type u_1) :
+  forall [inst._@.LocalPerfectoid.UniformMain.1009848164._hygCtx._hyg.3 : NormedCommRing A]
+    [inst._@.LocalPerfectoid.UniformMain.1009848164._hygCtx._hyg.6 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.UniformMain.1009848164._hygCtx._hyg.9 : IsUltrametricDist A],
+  IsField A → Exists
+      (fun (M : RingNorm A) =>
+      And (IsPowMul (DFunLike.coe M))
+        (Eq (inferInstance UniformSpace.toTopologicalSpace) (ScottishBookUniform.normTopology M))) →
+  Exists
+    (fun (v : MulRingNorm A) =>
+    And (IsNonarchimedean (DFunLike.coe v))
+      (And
+        (Eq (inferInstance UniformSpace.toTopologicalSpace)
+          (ScottishBookUniform.normTopology (MulRingNorm.toRingNorm v))) (CompleteSpace A))) :=
+  _
+
+theorem ScottishBookUniform.rigidity.{u_1 u_2} :
+  forall {A : Type u_1} {ι : Type u_2} [inst._@.LocalPerfectoid.UniformProduct.2035810508._hygCtx._hyg.4 : Field A]
+    [inst._@.LocalPerfectoid.UniformProduct.2035810508._hygCtx._hyg.7 : MetricSpace A]
+    [inst._@.LocalPerfectoid.UniformProduct.2035810508._hygCtx._hyg.10 : CompleteSpace A]
+    (v : ι → MulRingSeminorm A),
+  (forall (i : ι), IsNonarchimedean (DFunLike.coe (v i))) → (forall (a b : A),
+    IsGreatest (Set.range (fun (i : ι) => DFunLike.coe (v i) (HSub.hSub a b))) (Dist.dist a b)) →
+  (forall (π : A),
+  (forall (i : ι), Eq (DFunLike.coe (v i) π) (OfNat.ofNat 2)) → (forall (i j : ι) (a : A),
+  Eq (DFunLike.coe (v i) a) (DFunLike.coe (v j) a))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem1_nondiscrete.{u_1} (A : Type u_1) :
+  forall [inst._@.LocalPerfectoid.UniformStatements.4270064593._hygCtx._hyg.3 : NormedCommRing A]
+    [inst._@.LocalPerfectoid.UniformStatements.4270064593._hygCtx._hyg.6 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.UniformStatements.4270064593._hygCtx._hyg.9 : IsUltrametricDist A],
+  IsField A → Exists
+      (fun (M : RingNorm A) =>
+      And (IsPowMul (DFunLike.coe M))
+        (Eq (inferInstance UniformSpace.toTopologicalSpace) (ScottishBookUniform.normTopology M))) →
+  Not (DiscreteTopology A) → Exists
+    (fun (v : MulRingNorm A) =>
+    And (IsNonarchimedean (DFunLike.coe v))
+      (And
+        (Eq (inferInstance UniformSpace.toTopologicalSpace)
+          (ScottishBookUniform.normTopology (MulRingNorm.toRingNorm v)))
+        (And (CompleteSpace A)
+          (Exists
+            (fun (x : A) =>
+            And (LT.lt (OfNat.ofNat 0) (DFunLike.coe v x)) (LT.lt (DFunLike.coe v x) (OfNat.ofNat 1))))))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.answer1.{u_1} : ScottishBookQuestions.Question1 := _
+
+theorem LocalPerfectoid.ScottishBook.problem1_huber.{u_2} (A : Type u_2) :
+  forall [inst._@.LocalPerfectoid.UniformHuber.136323315._hygCtx._hyg.7 : NormedCommRing A]
+    [inst._@.LocalPerfectoid.UniformHuber.136323315._hygCtx._hyg.10 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.UniformHuber.136323315._hygCtx._hyg.13 : IsUltrametricDist A],
+  IsField A → TauCeti.Huber.IsUniform A UniformSpace.toTopologicalSpace → Exists
+    (fun (v : MulRingNorm A) =>
+    And (IsNonarchimedean (DFunLike.coe v))
+      (And
+        (Eq (inferInstance UniformSpace.toTopologicalSpace)
+          (ScottishBookUniform.normTopology (MulRingNorm.toRingNorm v))) (CompleteSpace A))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 20255 declarations with no errors

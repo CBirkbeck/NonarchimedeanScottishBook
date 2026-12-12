@@ -2,6 +2,8 @@
 
 This Lean 4 project uses [Tau Ceti](https://github.com/TauCetiProject/TauCeti) and Mathlib. Problem numbers refer to [Kedlaya’s list](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book). The [research notes](notes/ScottishBookNotes.pdf) give the mathematics. The theorem statements linked below specify exactly what is verified.
 
+**Problems 1, 23 and 36.** The [five-page proof](notes/Problems1-23-36.pdf) covers the uniform Banach field theorem and endomorphisms of the completed algebraic closure of $\mathbf F_p((t))$. The [question file](LocalPerfectoid/FieldQuestions.lean) states the comparison targets before the solutions are imported. The [statement review](STATEMENTS.md) records the conventions and remaining limitations for these and the earlier entries.
+
 **Problem 2 has uniform counterexamples both in characteristic $p$ and over $\mathbf C_p$.** The source is a complete Hausdorff uniform Tate domain with nonempty adic spectrum. Its rational cover is indexed by eight opens. Every completed rational localisation in that cover is perfectoid, for every pair of definition. On each nonempty member, Lean constructs an isomorphism of pre-adic spaces to a sheafy affinoid perfectoid model. The source fails to be perfectoid at any prime.
 
 Both presentations fail the sheaf condition and stable uniformity. [SCOPE.md](SCOPE.md) explains the convention on a perfectoid rational cover of a nonsheafy presentation. The comparison with the functor obtained by sheafification is given in prose. The positive descent result for sheafy or stably uniform presentations is proved in characteristic $p$. The corresponding mixed-characteristic question with those extra assumptions remains unresolved here.
@@ -12,6 +14,7 @@ Both presentations fail the sheaf condition and stable uniformity. [SCOPE.md](SC
 
 | Problem | Lean entry point | Conclusion |
 | --- | --- | --- |
+| 1 | [`problem1`](LocalPerfectoid/UniformMain.lean), [`answer1`](LocalPerfectoid/UniformStatements.lean), [`problem1_huber`](LocalPerfectoid/UniformHuber.lean) | A uniform Banach field has a complete multiplicative nonarchimedean norm inducing the given topology. Both formulations of uniformity are covered. [Proof](notes/Problem1.md). |
 | 2 | [`solution`](LocalPerfectoid/Solution.lean), [`uniform_counterexample`](LocalPerfectoid/ScottishBook.lean) | Uniform counterexamples at every prime in equal characteristic. See the [construction](PROOF.md) and [failure of sheafiness](LocalPerfectoid/Descent.lean). |
 | 2 | [`problem2_mixed_obstruction`](LocalPerfectoid/MixedGluing.lean), [`problem2_mixed`](LocalPerfectoid/MixedResults.lean) | Uniform counterexamples over every $\mathbf C_p$. [Rational stability](LocalPerfectoid/PerfectoidStable.lean) is proved for arbitrary perfectoid Tate rings. See the [proof](notes/MixedGluingLean.md). |
 | 2 | [`problem2_sheafy` and `problem2_stably_uniform`](LocalPerfectoid/StableDescent.lean) | In characteristic $p$, the unique local roots glue on a sheafy presentation. |
@@ -25,10 +28,12 @@ Both presentations fail the sheaf condition and stable uniformity. [SCOPE.md](SC
 | 17 | [Strongly noetherian](LocalPerfectoid/OtherNoetherian.lean) and [perfectoid](LocalPerfectoid/OtherPerfectoid.lean) | A maximal ideal on a completed rational chart can contract to the nonmaximal zero ideal in each class. |
 | 21 | [Field test](LocalPerfectoid/FibreStableResults.lean), [`problem21_ring` and `problem21_space`](LocalPerfectoid/ResidueCriterion.lean) | All completed residue fields can be perfectoid on a stably uniform nonperfectoid domain. In characteristic $p$, simultaneous approximation of their roots at one fixed precision gives an exact criterion for complete uniform Tate rings, and for the space when sheafy. The suggested finite étale tower case is separate. |
 | 22 | [`problem22`](LocalPerfectoid/FinitePreservation.lean) | A continuous map of perfectoid Tate rings at a common prime is module finite iff its tilt is module finite. See the [direct proof](notes/Problem22Lean.md). |
+| 23 | [`problem23` and `problem23_endomorphism`](LocalPerfectoid/TameMain.lean) | For every prime an isometric automorphism sends $t$ to an element transcendental over the completed maximal tame field. [Proof](notes/Problems23and36.md). |
 | 24 and 28 | [`problem28`](LocalPerfectoid/Problem28.lean), [`problem28_stable_Cp`](LocalPerfectoid/MixedSpace.lean) | Multiplication by a nonzero element of a perfectoid Tate domain is an isometry with closed image. The element dies on a nonempty rational open. The completed rational localisation is nonzero and nonflat. The examples exist in every prime characteristic and over each $\mathbf C_p$. |
 | 32 | [`problem32` and `problem32_quotient`](LocalPerfectoid/IndMain32.lean) | Sheafiness for arbitrary affinoid coefficients, including nonreduced and singular algebras. |
 | 34 | [`problem34_three`](LocalPerfectoid/AdicFibreResults.lean), [`problem34_nonfinite_three` and `problem34_finite`](LocalPerfectoid/FiniteAdicFibres.lean) | An affinoid perfectoid base and perfectoid completed fibres do not suffice, even with a stably uniform affinoid total space. The morphism is not finite. The completed fibre criterion holds for finite maps in characteristic $p$ under the stated uniformity assumptions. |
 | 35 | [`problem35`](LocalPerfectoid/Problem35.lean) | A complete Hausdorff uniform Tate pair admits no map to a stably uniform pair inducing a bijection on spectra and isomorphisms of completed residue fields. [Proof by glued discs](notes/Problem35Lean.md). |
+| 36 | [`answers23_36` and `problem36_topological`](LocalPerfectoid/TameStatements.lean), [`problem36_criterion`](LocalPerfectoid/TameMain.lean) | Algebraicity over the completed tame field is sufficient for continuous endomorphisms and unnecessary even for isometric automorphisms. Without continuity it is insufficient, and no criterion depending only on the parameter image can work. |
 | 40 | [`Tower.problem40_three`](LocalPerfectoid/AdicTowerResults.lean) | The identity tower on the example for 34 has perfectoid tilde-limits on every fibre and no perfectoid tilde-limit globally. The proof checks both topology and [density from the ring colimit](LocalPerfectoid/AdicTowerRingImage.lean). |
 
 The examples for 4, 6, 21, 34 and 40 work for every odd prime. For 34 and 40 the fibre means a categorical pullback in adic spaces along the spectrum of the completed residue field with the valuation ring at the given point, including higher ranks. Under this convention 34 contradicts the proposer’s affinoid comment as written. See the [fibre and tower argument](notes/AdicFibresLean.md). The identity tower addresses the general question in 40. The motivating abelian-variety example has additional structure.
@@ -61,6 +66,12 @@ open LocalPerfectoid.ScottishBook
 #print NoStableReplacement
 #print NonfiniteFibreCounterexample
 #print Tower.IdentityTowerCounterexample
+#print ScottishBookQuestions.Question1
+#print ScottishBookQuestions.IsCompletedTame
+#print ScottishBookQuestions.Question23
+#check answer1
+#check answers23_36
+#check problem36_criterion
 #check problem3
 #check problem12_cont
 #check LocalPerfectoid.NonTate.problem10_pair
@@ -107,7 +118,7 @@ The project does not require modifying a Tau Ceti checkout. The manifest pins al
 
 ## Proof checks
 
-The [clean build](verification.log) and [axiom audit](Audit.lean) check all 214 modules in the main Lean project, including the umbrella import. There are 3,478 declarations, of which 2,571 are theorem declarations including generated ones. The audit rejects project axioms and transitive dependencies outside `propext`, `Classical.choice` and `Quot.sound`. It inspects declarations by their originating module. Problem 7 has [its own check](Problem7/README.md).
+The [latest build and axiom audit](fields-verification.log) rebuilt the 37 new modules and the umbrella import and checked all 251 modules in the main project. There are 3,762 declarations, of which 2,816 are theorem declarations including generated ones. The [audit source](Audit.lean) checks both the propositions and their dependencies. The [earlier clean build](verification.log) predates the three field questions. The audit rejects project axioms and transitive dependencies outside `propext`, `Classical.choice` and `Quot.sound`. It inspects declarations by their originating module. Problem 7 has [its own check](Problem7/README.md).
 
 Run the following command after building. It uses one temporary export file at a time.
 
@@ -115,13 +126,15 @@ Run the following command after building. It uses one temporary export file at a
 bash replay.sh
 ```
 
-The replay uses three separate exports. The third selects the four Problem 32 entry points and four supporting results. Nanoda verifies the dependency closures under the same three-axiom policy. The counts overlap. The last column records the result from `leanchecker-paranoid --from-export`.
+The replay uses five separate exports. The first three logs are from the earlier build. The two new exports include the direct comparisons with the standalone field questions. Nanoda verifies the dependency closures under the same three-axiom policy. The counts overlap. The last column records the result from `leanchecker-paranoid --from-export`.
 
 | Configuration | Selected roots | Nanoda declarations | Lean kernel |
 | --- | ---: | ---: | --- |
 | [Main](nanoda.json) | 132 | [82,493](nanoda.log) | [Accepted](paranoid.log) |
 | [Supplement](supplement.json) | 9 | [70,115](supplement-nanoda.log) | [Accepted](supplement-paranoid.log) |
 | [Problem 32](problem32.json) | 8 | [68,996](problem32-nanoda.log) | [Accepted](problem32-paranoid.log) |
+| [Problems 23 and 36](tame.json) | 12 | [45,737](tame-nanoda.log) | [Accepted](tame-paranoid.log) |
+| [Problem 1](uniform.json) | 5 | [20,255](uniform-nanoda.log) | [Accepted](uniform-paranoid.log) |
 
 The byte counts and digests identify the exports used for these logs. Declaration order can change between exports.
 
@@ -130,6 +143,8 @@ The byte counts and digests identify the exports used for these logs. Declaratio
 | Main | 836,406,228 | `72b31edbdc8954c5b2b5f579e47847eeaaa9d04de168c662060e549be1adadc5` |
 | Supplement | 641,264,958 | `3bc6cefcdea9969504e9c6785740dd05d2a658088f319f63e881fb477ed600a3` |
 | Problem 32 | 642,041,855 | `05b84c94b637b4c72e70a0145dc745477bce1561caf845c401dbe5ad7a7f9f0a` |
+| Problems 23 and 36 | 287,912,553 | `2a3dbaded80a6b11612aff516a987b3aa7c5d39d183f809d485abfbde4175483` |
+| Problem 1 | 91,764,806 | `e8188f02894ca677d1d2ee0145fb833855d3dc0ceca403a9e984549efc28d8ea` |
 
 [SHA256SUMS](SHA256SUMS) covers all tracked regular files except itself. The Problem 7 submodule is pinned by its Git commit and [REVISION](Problem7/REVISION). The [audit script](Problem7/audit.sh) compares these identifiers with the checked-out submodule.
 

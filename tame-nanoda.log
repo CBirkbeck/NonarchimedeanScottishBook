@@ -1,0 +1,254 @@
+theorem LocalPerfectoid.ScottishBook.problem23 (p : Nat) :
+  forall [inst._@.LocalPerfectoid.TameMain.2315433926._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  Exists
+    (fun (f : RingEquiv (ScottishBookTame.Model.K p) (ScottishBookTame.Model.K p)) =>
+    And (Isometry (DFunLike.coe f))
+      (And
+        (Not
+          (IsAlgebraic
+            (Subtype
+              (fun (x : ScottishBookTame.Model.K p) => Membership.mem (ScottishBookTame.Model.completedTame p) x))
+            (DFunLike.coe f (ScottishBookTame.Model.t p))))
+        (Exists
+          (fun (s : Nat → ScottishBookTame.Model.K p) =>
+          And (Eq (s (OfNat.ofNat 0)) (ScottishBookTame.Model.t p))
+            (And
+              (forall (n : Nat),
+              Eq
+                (HPow.hPow (HSub.hSub (s (HAdd.hAdd n (OfNat.ofNat 1))) (s n))
+                  (HPow.hPow p (HAdd.hAdd n (OfNat.ofNat 1))))
+                (HPow.hPow (ScottishBookTame.Model.t p)
+                  (HAdd.hAdd
+                    (HMul.hMul (HPow.hPow (OfNat.ofNat 4) (HAdd.hAdd n (OfNat.ofNat 1)))
+                      (HPow.hPow p (HAdd.hAdd n (OfNat.ofNat 1)))) (OfNat.ofNat 1))))
+              (Filter.Tendsto s Filter.atTop (nhds (DFunLike.coe f (ScottishBookTame.Model.t p))))))))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem23_endomorphism (p : Nat) :
+  forall [inst._@.LocalPerfectoid.TameMain.1165102897._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  Exists
+    (fun (f : RingHom (ScottishBookTame.Model.K p) (ScottishBookTame.Model.K p)) =>
+    And (Continuous (DFunLike.coe f))
+      (And
+        (Not
+          (IsIntegral
+            (Subtype
+              (fun (x : ScottishBookTame.Model.K p) => Membership.mem (ScottishBookTame.Model.completedTame p) x))
+            (DFunLike.coe f (ScottishBookTame.Model.t p)))) (Function.Surjective (DFunLike.coe f)))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem36 (p : Nat) :
+  forall [inst._@.LocalPerfectoid.TameMain.4289089550._hygCtx._hyg.5 : Fact (Nat.Prime p)]
+    (f : RingHom (ScottishBookTame.Model.K p) (ScottishBookTame.Model.K p)),
+  Continuous (DFunLike.coe f) → IsAlgebraic
+      (Subtype (fun (x : ScottishBookTame.Model.K p) => Membership.mem (ScottishBookTame.Model.completedTame p) x))
+      (DFunLike.coe f (ScottishBookTame.Model.t p)) →
+  Function.Bijective (DFunLike.coe f) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem36_criterion (p : Nat) :
+  forall [inst._@.LocalPerfectoid.TameMain.738535929._hygCtx._hyg.5 : Fact (Nat.Prime p)]
+    (f : RingHom (ScottishBookTame.Model.K p) (ScottishBookTame.Model.K p)),
+  Continuous (DFunLike.coe f) → Iff (Function.Bijective (DFunLike.coe f))
+    (forall (r : Real),
+    LT.lt (OfNat.ofNat 0) r → (let E : Subfield (ScottishBookTame.Model.K p) :=
+      Subfield.closure (Singleton.singleton (DFunLike.coe f (ScottishBookTame.Model.t p)));
+    Exists
+      (fun (P : Polynomial (Subtype (fun (x : ScottishBookTame.Model.K p) => Membership.mem E x))) =>
+      And (Ne P (OfNat.ofNat 0))
+        (Exists
+          (fun (n : Nat) =>
+          And (LT.lt (OfNat.ofNat 0) n)
+            (LT.lt (Norm.norm (DFunLike.coe (Polynomial.aeval (ScottishBookTame.Model.t p)) P))
+              (HMul.hMul
+                (Norm.norm
+                  (DFunLike.coe
+                    (AddMonoidAlgebra.coeff
+                      (DFunLike.coe (Polynomial.taylor (ScottishBookTame.Model.t p))
+                        (Polynomial.map
+                          (Algebra.algebraMap (Subtype (fun (x : ScottishBookTame.Model.K p) => Membership.mem E x))
+                            (ScottishBookTame.Model.K p)) P))) n)) (HPow.hPow r n)))))))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem36_abstract (p : Nat) :
+  forall [inst._@.LocalPerfectoid.TameMain.3986882866._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  Exists
+    (fun (f : RingHom (ScottishBookTame.Model.K p) (ScottishBookTame.Model.K p)) =>
+    And (Eq (DFunLike.coe f (ScottishBookTame.Model.t p)) (ScottishBookTame.Model.t p))
+      (And
+        (IsAlgebraic
+          (Subtype (fun (x : ScottishBookTame.Model.K p) => Membership.mem (ScottishBookTame.Model.completedTame p) x))
+          (DFunLike.coe f (ScottishBookTame.Model.t p)))
+        (And (Not (Function.Surjective (DFunLike.coe f))) (Not (Continuous (DFunLike.coe f)))))) :=
+  _
+
+theorem ScottishBookTame.Model.completedTame_eq_closure_index (p : Nat) :
+  forall [inst._@.LocalPerfectoid.TameIndex.3477763049._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  Eq (SetLike.coe (ScottishBookTame.Model.completedTame p))
+    (closure
+      (Set.ofPred
+        (fun (z : ScottishBookTame.Model.K p) =>
+        Exists
+          (fun (L :
+              IntermediateField
+                (Subtype
+                  (fun (x : ScottishBookTame.Model.K p) =>
+                  Membership.mem (RingHom.fieldRange (ScottishBookTame.Model.baseMap p)) x))
+                (ScottishBookTame.Model.K p)) =>
+          And
+            (FiniteDimensional
+              (Subtype
+                (fun (x : ScottishBookTame.Model.K p) =>
+                Membership.mem (RingHom.fieldRange (ScottishBookTame.Model.baseMap p)) x))
+              (Subtype (fun (x : ScottishBookTame.Model.K p) => Membership.mem L x)))
+            (And (Membership.mem L z)
+              (Nat.Coprime
+                (ScottishBookTame.normIndex (RingHom.fieldRange (ScottishBookTame.Model.baseMap p))
+                  (IntermediateField.toSubfield L)) p)))))) :=
+  _
+
+theorem ScottishBookTame.Model.completedTame_eq_closure_separable (p : Nat) :
+  forall [inst._@.LocalPerfectoid.TameSeparable.1606343251._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  Eq (SetLike.coe (ScottishBookTame.Model.completedTame p))
+    (closure
+      (Set.ofPred
+        (fun (z : ScottishBookTame.Model.K p) =>
+        Exists
+          (fun (L :
+              IntermediateField
+                (Subtype
+                  (fun (x : ScottishBookTame.Model.K p) =>
+                  Membership.mem (RingHom.fieldRange (ScottishBookTame.Model.baseMap p)) x))
+                (ScottishBookTame.Model.K p)) =>
+          And
+            (FiniteDimensional
+              (Subtype
+                (fun (x : ScottishBookTame.Model.K p) =>
+                Membership.mem (RingHom.fieldRange (ScottishBookTame.Model.baseMap p)) x))
+              (Subtype (fun (x : ScottishBookTame.Model.K p) => Membership.mem L x)))
+            (And
+              (Algebra.IsSeparable
+                (Subtype
+                  (fun (x : ScottishBookTame.Model.K p) =>
+                  Membership.mem (RingHom.fieldRange (ScottishBookTame.Model.baseMap p)) x))
+                (Subtype (fun (x : ScottishBookTame.Model.K p) => Membership.mem L x)))
+              (And (Membership.mem L z)
+                (Nat.Coprime
+                  (ScottishBookTame.normIndex (RingHom.fieldRange (ScottishBookTame.Model.baseMap p))
+                    (IntermediateField.toSubfield L)) p))))))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem36_topological (p : Nat) :
+  forall [inst._@.LocalPerfectoid.TameStatements.1704185724._hygCtx._hyg.5 : Fact (Nat.Prime p)]
+    (f : RingHom (ScottishBookTame.Model.K p) (ScottishBookTame.Model.K p)),
+  Continuous (DFunLike.coe f) → IsAlgebraic
+      (Subtype (fun (x : ScottishBookTame.Model.K p) => Membership.mem (ScottishBookTame.Model.completedTame p) x))
+      (DFunLike.coe f (ScottishBookTame.Model.t p)) →
+  Exists
+    (fun (e : RingEquiv (ScottishBookTame.Model.K p) (ScottishBookTame.Model.K p)) =>
+    And (Eq (RingEquiv.toRingHom e) f)
+      (And (Continuous (DFunLike.coe e)) (Continuous (DFunLike.coe (RingEquiv.symm e))))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem36_abstract_criterion (p : Nat) :
+  forall [inst._@.LocalPerfectoid.TameStatements.1795234852._hygCtx._hyg.5 : Fact (Nat.Prime p)]
+    (f : RingHom (ScottishBookTame.Model.K p) (ScottishBookTame.Model.K p)) (S : Set (ScottishBookTame.Model.K p)),
+  (forall (x : ScottishBookTame.Model.K p),
+    IsAlgebraic (Subtype (fun (x : ScottishBookTame.Model.K p) => Membership.mem (Subfield.closure S) x)) x) →
+  Iff (Function.Bijective (DFunLike.coe f))
+    (forall (x : ScottishBookTame.Model.K p),
+    IsAlgebraic
+      (Subtype
+        (fun (x : ScottishBookTame.Model.K p) => Membership.mem (Subfield.closure (Set.image (DFunLike.coe f) S)) x))
+      x) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem36_no_parameter_criterion (p : Nat) :
+  forall [inst._@.LocalPerfectoid.TameStatements.2873912276._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  Not
+    (Exists
+      (fun (P : ScottishBookTame.Model.K p → Prop) =>
+      forall (f : RingHom (ScottishBookTame.Model.K p) (ScottishBookTame.Model.K p)),
+      Iff (Function.Bijective (DFunLike.coe f)) (P (DFunLike.coe f (ScottishBookTame.Model.t p))))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problems23_36 (p : Nat) :
+  forall [inst._@.LocalPerfectoid.TameStatements.2022434886._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  Exists
+    (fun (E : Subfield (ScottishBookTame.Model.K p)) =>
+    And
+      (Eq (SetLike.coe E)
+        (closure
+          (Set.ofPred
+            (fun (x : ScottishBookTame.Model.K p) =>
+            Exists
+              (fun (L :
+                  IntermediateField
+                    (Subtype
+                      (fun (x : ScottishBookTame.Model.K p) =>
+                      Membership.mem (RingHom.fieldRange (ScottishBookTame.Model.baseMap p)) x))
+                    (ScottishBookTame.Model.K p)) =>
+              And
+                (FiniteDimensional
+                  (Subtype
+                    (fun (x : ScottishBookTame.Model.K p) =>
+                    Membership.mem (RingHom.fieldRange (ScottishBookTame.Model.baseMap p)) x))
+                  (Subtype (fun (x : ScottishBookTame.Model.K p) => Membership.mem L x)))
+                (And
+                  (Algebra.IsSeparable
+                    (Subtype
+                      (fun (x : ScottishBookTame.Model.K p) =>
+                      Membership.mem (RingHom.fieldRange (ScottishBookTame.Model.baseMap p)) x))
+                    (Subtype (fun (x : ScottishBookTame.Model.K p) => Membership.mem L x)))
+                  (And (Membership.mem L x)
+                    (Nat.Coprime
+                      (Subgroup.relIndex
+                        (ScottishBookTame.normGroup (RingHom.fieldRange (ScottishBookTame.Model.baseMap p)))
+                        (ScottishBookTame.normGroup (IntermediateField.toSubfield L))) p))))))))
+      (And
+        (Exists
+          (fun (f : RingHom (ScottishBookTame.Model.K p) (ScottishBookTame.Model.K p)) =>
+          And (Continuous (DFunLike.coe f))
+            (And
+              (Not
+                (IsIntegral (Subtype (fun (x : ScottishBookTame.Model.K p) => Membership.mem E x))
+                  (DFunLike.coe f (ScottishBookTame.Model.t p))))
+              (And
+                (Not
+                  (IsAlgebraic (Subtype (fun (x : ScottishBookTame.Model.K p) => Membership.mem E x))
+                    (DFunLike.coe f (ScottishBookTame.Model.t p)))) (Function.Surjective (DFunLike.coe f))))))
+        (And
+          (forall (f : RingHom (ScottishBookTame.Model.K p) (ScottishBookTame.Model.K p)),
+          Continuous (DFunLike.coe f) → IsAlgebraic
+              (Subtype (fun (x : ScottishBookTame.Model.K p) => Membership.mem E x))
+              (DFunLike.coe f (ScottishBookTame.Model.t p)) →
+          Exists
+            (fun (e : RingEquiv (ScottishBookTame.Model.K p) (ScottishBookTame.Model.K p)) =>
+            And (Eq (RingEquiv.toRingHom e) f)
+              (And (Continuous (DFunLike.coe e)) (Continuous (DFunLike.coe (RingEquiv.symm e))))))
+          (Exists
+            (fun (f : RingHom (ScottishBookTame.Model.K p) (ScottishBookTame.Model.K p)) =>
+            And (Eq (DFunLike.coe f (ScottishBookTame.Model.t p)) (ScottishBookTame.Model.t p))
+              (And
+                (IsAlgebraic (Subtype (fun (x : ScottishBookTame.Model.K p) => Membership.mem E x))
+                  (DFunLike.coe f (ScottishBookTame.Model.t p)))
+                (And (Not (Function.Surjective (DFunLike.coe f))) (Not (Continuous (DFunLike.coe f)))))))))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.answers23_36 (p : Nat) :
+  forall [inst._@.LocalPerfectoid.TameStatements.87021979._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  And (ExistsUnique (fun (E : Subfield (ScottishBookTame.Model.K p)) => ScottishBookQuestions.IsCompletedTame p E))
+    (forall (E : Subfield (ScottishBookTame.Model.K p)),
+    ScottishBookQuestions.IsCompletedTame p E → And (Not (ScottishBookQuestions.Question23 p E))
+      (And (Not (ScottishBookQuestions.Necessary36 p E))
+        (And (ScottishBookQuestions.ContinuousSufficiency36 p E)
+          (Not (ScottishBookQuestions.AbstractSufficiency36 p E))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 45737 declarations with no errors

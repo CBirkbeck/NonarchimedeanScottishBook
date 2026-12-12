@@ -295,8 +295,12 @@ Mathlib.Analysis.MeanInequalitiesPow
 Mathlib.Analysis.Normed.Algebra.Basic
 Mathlib.Analysis.Normed.Algebra.GelfandRadius
 Mathlib.Analysis.Normed.Algebra.Ultra
+Mathlib.Analysis.Normed.Field.Approximation
 Mathlib.Analysis.Normed.Field.Basic
+Mathlib.Analysis.Normed.Field.Dense
 Mathlib.Analysis.Normed.Field.Instances
+Mathlib.Analysis.Normed.Field.Krasner
+Mathlib.Analysis.Normed.Field.Lemmas
 Mathlib.Analysis.Normed.Field.Ultra
 Mathlib.Analysis.Normed.Field.UnitBall
 Mathlib.Analysis.Normed.Field.WithAbs
@@ -307,6 +311,7 @@ Mathlib.Analysis.Normed.Group.Defs
 Mathlib.Analysis.Normed.Group.Indicator
 Mathlib.Analysis.Normed.Group.InfiniteSum
 Mathlib.Analysis.Normed.Group.Quotient
+Mathlib.Analysis.Normed.Group.Seminorm
 Mathlib.Analysis.Normed.Group.Tannery
 Mathlib.Analysis.Normed.Group.Ultra
 Mathlib.Analysis.Normed.Group.Uniform
@@ -323,12 +328,15 @@ Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
 Mathlib.Analysis.Normed.Operator.NNNorm
 Mathlib.Analysis.Normed.Ring.Basic
+Mathlib.Analysis.Normed.Ring.Finite
 Mathlib.Analysis.Normed.Ring.InfiniteSum
 Mathlib.Analysis.Normed.Ring.Ultra
 Mathlib.Analysis.Normed.Ring.Units
 Mathlib.Analysis.Normed.Ring.WithAbs
+Mathlib.Analysis.Normed.Unbundled.IsPowMulFaithful
 Mathlib.Analysis.Normed.Unbundled.RingSeminorm
 Mathlib.Analysis.Normed.Unbundled.SeminormFromBounded
+Mathlib.Analysis.Normed.Unbundled.SeminormFromConst
 Mathlib.Analysis.Normed.Unbundled.SmoothingSeminorm
 Mathlib.Analysis.Normed.Unbundled.SpectralNorm
 Mathlib.Analysis.Real.Sqrt
@@ -505,6 +513,7 @@ Mathlib.Data.ZMod.QuotientRing
 Mathlib.Dynamics.Newton
 Mathlib.Dynamics.PeriodicPts.Defs
 Mathlib.Dynamics.PeriodicPts.Lemmas
+Mathlib.FieldTheory.AlgebraicClosure
 Mathlib.FieldTheory.Finite.Basic
 Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
@@ -513,12 +522,15 @@ Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 Mathlib.FieldTheory.IsAlgClosed.Basic
 Mathlib.FieldTheory.IsAlgClosed.Spectrum
 Mathlib.FieldTheory.IsSepClosed
+Mathlib.FieldTheory.KummerPolynomial
 Mathlib.FieldTheory.Minpoly.Basic
 Mathlib.FieldTheory.Minpoly.Field
 Mathlib.FieldTheory.Perfect
 Mathlib.FieldTheory.PrimitiveElement
 Mathlib.FieldTheory.PurelyInseparable.Basic
+Mathlib.FieldTheory.RatFunc.AsPolynomial
 Mathlib.FieldTheory.Separable
+Mathlib.FieldTheory.SeparableClosure
 Mathlib.FieldTheory.Tower
 Mathlib.Geometry.RingedSpace.OpenImmersion
 Mathlib.Geometry.RingedSpace.PresheafedSpace
@@ -689,6 +701,9 @@ Mathlib.RingTheory.Adjoin.Polynomial.Basic
 Mathlib.RingTheory.AdjoinRoot
 Mathlib.RingTheory.Algebraic.Defs
 Mathlib.RingTheory.Algebraic.Integral
+Mathlib.RingTheory.AlgebraicIndependent.Adjoin
+Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
+Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 Mathlib.RingTheory.Artinian.Defs
 Mathlib.RingTheory.Artinian.Instances
 Mathlib.RingTheory.Artinian.Module
@@ -895,6 +910,7 @@ Mathlib.SetTheory.Cardinal.ENat
 Mathlib.SetTheory.Cardinal.Finite
 Mathlib.SetTheory.Cardinal.NatCard
 Mathlib.SetTheory.Cardinal.Order
+Mathlib.SetTheory.Cardinal.Subfield
 Mathlib.Tactic.Abel
 Mathlib.Tactic.ComputeDegree
 Mathlib.Tactic.FieldSimp
@@ -918,6 +934,7 @@ Mathlib.Topology.Algebra.Algebra.Equiv
 Mathlib.Topology.Algebra.ClopenNhdofOne
 Mathlib.Topology.Algebra.ConstMulAction
 Mathlib.Topology.Algebra.ContinuousMonoidHom
+Mathlib.Topology.Algebra.Field
 Mathlib.Topology.Algebra.Group.Neighborhood
 Mathlib.Topology.Algebra.Group.Pointwise
 Mathlib.Topology.Algebra.Group.Quotient
@@ -927,6 +944,7 @@ Mathlib.Topology.Algebra.GroupWithZero
 Mathlib.Topology.Algebra.InfiniteSum.Module
 Mathlib.Topology.Algebra.InfiniteSum.NatInt
 Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
+Mathlib.Topology.Algebra.InfiniteSum.Order
 Mathlib.Topology.Algebra.InfiniteSum.Ring
 Mathlib.Topology.Algebra.IsUniformGroup.Basic
 Mathlib.Topology.Algebra.IsUniformGroup.Constructions
@@ -959,6 +977,7 @@ Mathlib.Topology.Algebra.SeparationQuotient.Basic
 Mathlib.Topology.Algebra.Star
 Mathlib.Topology.Algebra.TopologicallyNilpotent
 Mathlib.Topology.Algebra.UniformConvergence
+Mathlib.Topology.Algebra.UniformField
 Mathlib.Topology.Algebra.UniformFilterBasis
 Mathlib.Topology.Algebra.UniformMulAction
 Mathlib.Topology.Algebra.UniformRing
@@ -1033,6 +1052,7 @@ Mathlib.Topology.Order.IntermediateValue
 Mathlib.Topology.Order.LiminfLimsup
 Mathlib.Topology.Order.OrderClosed
 Mathlib.Topology.Piecewise
+Mathlib.Topology.Semicontinuity.Basic
 Mathlib.Topology.Separation.Connected
 Mathlib.Topology.Separation.DisjointCover
 Mathlib.Topology.Separation.Hausdorff

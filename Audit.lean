@@ -258,3 +258,33 @@ theorem structureSheaf (K A : Type)
 
 #print axioms structureSheaf
 end Problem32Check
+
+#print axioms LocalPerfectoid.ScottishBook.problem23
+#print axioms LocalPerfectoid.ScottishBook.problem23_endomorphism
+#print axioms LocalPerfectoid.ScottishBook.problem36
+#print axioms LocalPerfectoid.ScottishBook.problem36_criterion
+#print axioms LocalPerfectoid.ScottishBook.problem36_abstract
+#print axioms ScottishBookTame.Model.completedTame_eq_closure_index
+#print axioms LocalPerfectoid.ScottishBook.problem1
+#print axioms LocalPerfectoid.ScottishBook.problem1_nondiscrete
+#print axioms LocalPerfectoid.ScottishBook.answer1
+#print axioms LocalPerfectoid.ScottishBook.problem36_topological
+#print axioms LocalPerfectoid.ScottishBook.problem36_abstract_criterion
+#print axioms LocalPerfectoid.ScottishBook.problem36_no_parameter_criterion
+#print axioms LocalPerfectoid.ScottishBook.problems23_36
+#print axioms LocalPerfectoid.ScottishBook.answers23_36
+
+-- Check the exact propositions from the standalone question file.
+-- The only project import it needs is the concrete field construction.
+open ScottishBookQuestions LocalPerfectoid.ScottishBook in
+example : Question1.{0} := answer1
+open ScottishBookQuestions LocalPerfectoid.ScottishBook in
+example : Question1.{1} := answer1
+open ScottishBookQuestions LocalPerfectoid.ScottishBook in
+example : ∀ (p : ℕ) [Fact p.Prime],
+    (∃! E, IsCompletedTame p E) ∧
+    ∀ E, IsCompletedTame p E →
+      ¬ Question23 p E ∧ ¬ Necessary36 p E ∧ ContinuousSufficiency36 p E ∧
+      ¬ AbstractSufficiency36 p E := answers23_36
+#print axioms LocalPerfectoid.ScottishBook.problem1_huber
+#print axioms ScottishBookTame.Model.completedTame_eq_closure_separable

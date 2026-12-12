@@ -1,3 +1,8 @@
+import LocalPerfectoid.UniformHuber
+import LocalPerfectoid.TameStatements
+import LocalPerfectoid.UniformStatements
+import LocalPerfectoid.UniformMain
+import LocalPerfectoid.TameMain
 import LocalPerfectoid.Solution
 import LocalPerfectoid.ScottishBook
 import LocalPerfectoid.Problem28

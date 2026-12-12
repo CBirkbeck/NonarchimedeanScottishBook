@@ -1,0 +1,61 @@
+# Comparing the Lean statements with the Scottish Book
+
+This review uses [Kedlaya’s numbered entries](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book), including the proposers’ comments. The comparison of the English with mathematics is a human-readable argument. The comparisons between the Lean propositions below are kernel-checked. An axiom audit alone cannot determine whether an English question has been translated faithfully.
+
+## The field questions
+
+[FieldQuestions.lean](LocalPerfectoid/FieldQuestions.lean) isolates the propositions. Its sole local import is [TameModel.lean](LocalPerfectoid/TameModel.lean), which constructs the ambient field. It imports none of the proposed solutions, the sparse series or the explicit presentation of the tame field. The solutions are compared with these propositions in [UniformStatements.lean](LocalPerfectoid/UniformStatements.lean) and [TameStatements.lean](LocalPerfectoid/TameStatements.lean). [Audit.lean](Audit.lean) also checks the combined signatures after importing the project.
+
+### 1. Does a multiplicative norm induce the given topology?
+
+| Book condition | Lean formulation |
+| --- | --- |
+| Commutative nonarchimedean Banach ring | `NormedCommRing`, `IsUltrametricDist` and `CompleteSpace` on the original structure. |
+| Underlying ring is a field | `IsField A`. The input norm need only be submultiplicative. No multiplicative field norm or continuity of inversion is supplied. |
+| Uniformity | A ring norm with the original topology and the power identity for **every** positive integer. Topological equivalence suffices even if equivalence is read more strongly. [UniformHuber.lean](LocalPerfectoid/UniformHuber.lean) derives this hypothesis separately from boundedness of the power-bounded elements. |
+| Conclusion | A separating real ring norm with value one on one, the multiplication identity and the ultrametric inequality, inducing exactly the given topology. The conclusion also asserts completeness for this new norm. |
+
+The theorem `answer1` is universe-polymorphic. No ground field, scalar homogeneity, characteristic or density condition on the value group is assumed. The discrete case uses the trivial absolute value. The [paper, Definition 1.6](https://arxiv.org/pdf/1602.09004#page=2) reserves “nonarchimedean field” for the nondiscrete case. In that case `problem1_nondiscrete` proves the existence of an element with new norm strictly between zero and one. The topology of a discretely valued field can of course be nondiscrete.
+
+### 23 and 36. Which field, which maps and which tame extension?
+
+For each prime $p$, including $2$, the base is literally `LaurentSeries (ZMod p)`. The parameter is the image of the rational function $X$, whose additive order is one. Expressing the norm with base $2$ gives the usual topology. The ambient field is the uniform completion of the algebraic closure with its extended norm. The construction proves algebraic closedness of that completion and density of the algebraic elements over $\mathbf F_p(t)$. The concrete statements use this canonical model. They do not include a transport theorem for separately presented isometric copies.
+
+The reference proposition `IsCompletedTame` takes the topological closure of a union inside this field. Each extension in that union is finite **and separable** over the embedded Laurent series field, with relative index of multiplicative value groups coprime to $p$. The base residue field is finite, hence perfect, so the residual separability condition is automatic. The index is $[|L^\times|:|F^\times|]$, with zero for infinite index, which cannot be coprime to a prime. No condition of prime-to-$p$ **extension degree** is imposed. Unramified extensions of degree $p$ are allowed.
+
+The solution uses the completion of the field obtained by adjoining algebraic constants and all roots of the parameter of order prime to $p$. [TameIndex.lean](LocalPerfectoid/TameIndex.lean) proves equality with the closure defined by indices. [TameSeparable.lean](LocalPerfectoid/TameSeparable.lean) proves equality even when separability is explicit. The theorem `answers23_36` proves existence and uniqueness of the field in the reference proposition and checks all four implications for every field satisfying it.
+
+| Question | Quantifiers and outcome |
+| --- | --- |
+| 23 | The universal implication uses continuity and `IsIntegral` over the completed **field**. Lean proves its negation. The witness in `problem23` is even an isometric automorphism with transcendental parameter image. |
+| 36, necessary? | False even with continuity, by the same witness. |
+| 36, sufficient? | True for continuous endomorphisms. An actual ring equivalence is supplied with the specified forward map and continuity in both directions. The proof assumes no isometry. |
+| 36 without continuity | False even for an endomorphism fixing $t$. Comparing it with the identity rules out every characterisation depending only on $f(t)$. |
+| 36, general criteria | For continuous maps, `problem36_criterion` is an equivalence using Taylor coefficients over $\mathbf F_p(f(t))$. For abstract maps, `problem36_abstract_criterion` tests algebraic generation by the image of any algebraically generating set. |
+
+A field endomorphism is unital. It need not be linear over the Laurent series field. Such linearity would force the parameter to be fixed. Problem 23 says continuous, while 36 leaves continuity implicit or absent. This is why both categories are covered.
+
+## Scope of earlier entries
+
+The links lead to statements and their underlying definitions. The parent project's axiom audit covers these modules except for the separately pinned development for 7. The scope comparison below does not independently formalise alternative conventions.
+
+| Entry | What the formalisation establishes and where the interpretation matters |
+| --- | --- |
+| [2](SCOPE.md) | The source is uniform and Tate. The perfectoid rational charts cover all points. Each nonempty restriction is isomorphic as a pre-adic space to a sheafy affinoid perfectoid model. The original presheaf fails the sheaf condition. The passage to the associated sheaf of functors is explained in prose. Neither counterexample is stably uniform. Sheafy or stably uniform descent in mixed characteristic remains separate. |
+| [3](LocalPerfectoid/InvariantFixed.lean) | Group elements act by continuous ring automorphisms on a complete Hausdorff perfectoid Tate ring. The group order may be divisible by $p$. |
+| [4](LocalPerfectoid/FibreStableOpen.lean) | The dense perfectoid locus is an actual proper principal Zariski open in a sheafy affinoid. |
+| [6](LocalPerfectoid/FibreStableResults.lean) | The obstruction to splitting is stronger than the required obstruction to a continuous Banach module splitting. |
+| [7](Problem7/README.md) | Birkbeck–Torzewski’s finite-jet example supplies a sheafy uniform Tate pair and a nonuniform rational localisation. The separate upstream Lean version was not replayed during this review. |
+| [8](LocalPerfectoid/OtherProblem8.lean) | The general Huber-ring comparison uses uniformity of all completed rational sections. For Tate rings the result identifies this with the named stable uniformity predicate. |
+| [10](LocalPerfectoid/OtherProblem10.lean) | The spectrum is nonempty and analytic. The ring has no topologically nilpotent unit. |
+| [12](LocalPerfectoid/InvariantSpectra.lean) | The orbit spaces have quotient topology, the maps are restriction of valuations and the action preserves the plus ring for the adic spectrum. |
+| [17](LocalPerfectoid/OtherContraction.lean) | The maximal ideal contracts to a nonmaximal zero ideal for both requested classes. The theorem uses the canonical map into the completed rational chart. Plus rings are implicit in this ring-level formulation. |
+| [21](LocalPerfectoid/ResidueCriterion.lean) | The completed residue field test alone fails, even for the space by [34](LocalPerfectoid/AdicFibreResults.lean). The criteria involve simultaneous global approximations. The proposed finite étale tower case is still open in this project. |
+| [22](LocalPerfectoid/FinitePreservation.lean) | Module finiteness is compared with that of the actual tilted map for continuous morphisms of perfectoid Tate rings at a common prime. The integral perfectoid setting lies outside this statement. |
+| [24 and 28](LocalPerfectoid/Problem28.lean) | A strict inclusion by multiplication with closed image becomes zero on a nonempty rational open. The completed ring there is nonzero and the map explicitly fails flatness. |
+| [32](LocalPerfectoid/IndMain32.lean) | The strict Tate convention allows every quotient of a finite-variable unit Tate algebra by **any** ideal. [The direct check](Audit.lean) gives the sheaf condition for every ring of integral elements and compatible pair of definition. No reducedness or seminormality is assumed. Arbitrary real polyradii are outside this convention. |
+| [34](LocalPerfectoid/AdicFibreSpace.lean) | Fibres are categorical adic pullbacks along the completed residue pair at **every** point, retaining its valuation ring. Higher ranks are included. Such a point spectrum can itself contain generalisations. The nonfinite affinoid counterexample contradicts the affinoid comment under this convention. |
+| [35](LocalPerfectoid/Problem35.lean) | The counterexample even rules out a bijection on spectra with the required compatible bicontinuous residue field isomorphisms. A continuous unital map from a Tate ring forces its target to be Tate. |
+| [40](LocalPerfectoid/AdicTowerTilde.lean) | The constant identity tower is allowed by the general question. The tilde-limit test includes compatible projections, topology and local density from the [ring colimit](LocalPerfectoid/AdicTowerRingImage.lean). The motivating tower of abelian varieties is a separate case. |
+
+For background on these conventions see [Buzzard–Verberkmoes, Proposition 13](https://arxiv.org/pdf/1404.7020#page=8), [Kedlaya–Liu, Definition 2.2.15](https://arxiv.org/pdf/1301.0792#page=33) and [Blakestad et al., Definition 2.1](https://arxiv.org/pdf/1804.04455#page=4).
