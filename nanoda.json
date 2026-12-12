@@ -88,7 +88,20 @@
     "LocalPerfectoid.ScottishBook.Obstruction.rankPreserving_of_residueIsos",
     "LocalPerfectoid.ScottishBook.Obstruction.Branch.schwarz",
     "LocalPerfectoid.ScottishBook.problem35_of_discs",
-    "LocalPerfectoid.ScottishBook.problem35"
+    "LocalPerfectoid.ScottishBook.problem35",
+    "LocalPerfectoid.PerfectPoly.perfectoid",
+    "LocalPerfectoid.ScottishBook.Summand.stablyUniform",
+    "LocalPerfectoid.ScottishBook.RationalExponents.exists_splitting",
+    "LocalPerfectoid.ScottishBook.problem32_disc",
+    "LocalPerfectoid.ScottishBook.problem32_polydisc",
+    "LocalPerfectoid.ScottishBook.problem32_disc_all",
+    "LocalPerfectoid.ScottishBook.problem32_polydisc_all",
+    "LocalPerfectoid.ScottishBook.problem32_gauss_all",
+    "LocalPerfectoid.ScottishBook.problem32_semistable",
+    "LocalPerfectoid.ScottishBook.problem32_chart",
+    "LocalPerfectoid.ScottishBook.problem32_squarefree",
+    "LocalPerfectoid.ScottishBook.problem32_field",
+    "LocalPerfectoid.ScottishBook.problem32_noetherian"
   ],
   "pp_to_stdout": true,
   "print_success_message": true

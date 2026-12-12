@@ -23,6 +23,7 @@ import LocalPerfectoid.FibreStableOpen
 import LocalPerfectoid.AdicTowerResults
 import LocalPerfectoid.ConcreteObstruction
 import LocalPerfectoid.Problem35
+import LocalPerfectoid.AnalyticTranslationMixed
 
 /-!
 # Perfectoid rings and the Nonarchimedean Scottish Book

@@ -150,3 +150,17 @@ example : IdentityTowerCounterexample 3 := problem40_three
 #print axioms LocalPerfectoid.ScottishBook.problem35
 open LocalPerfectoid.ScottishBook in
 example : NoStableReplacement.{0} := problem35
+#print axioms LocalPerfectoid.PerfectPoly.perfectoid
+#print axioms LocalPerfectoid.ScottishBook.Summand.stablyUniform
+#print axioms LocalPerfectoid.ScottishBook.RationalExponents.exists_splitting
+#print axioms LocalPerfectoid.ScottishBook.problem32_disc
+#print axioms LocalPerfectoid.ScottishBook.problem32_polydisc
+#print axioms LocalPerfectoid.ScottishBook.problem32_disc_all
+#print axioms LocalPerfectoid.ScottishBook.problem32_polydisc_all
+#print axioms LocalPerfectoid.ScottishBook.problem32_gauss_all
+#print axioms LocalPerfectoid.ScottishBook.problem32_semistable
+#print axioms LocalPerfectoid.ScottishBook.problem32_chart
+#print axioms LocalPerfectoid.ScottishBook.problem32_squarefree
+#print axioms LocalPerfectoid.ScottishBook.problem32_field
+#print axioms LocalPerfectoid.ScottishBook.problem32_noetherian
+-- Arbitrary characteristic for the full unit polydisc and field case.
