@@ -62,12 +62,20 @@ private theorem not_flat_of_kill {A B : Type} [CommRing A] [IsDomain A]
   intro h
   exact (smul_ne_zero hz (one_ne_zero : (1 : B) ≠ 0)) (by rw [Algebra.smul_def, he, zero_mul])
 
-theorem of_divisibility (p : ℕ) [Fact p.Prime] (A : Type)
-    [NormedCommRing A] [IsDomain A] [CharP A p] [IsUltrametricDist A] [CompleteSpace A]
-    [IsTateRing A] [PerfectRing A p]
+/-- The strict multiplier argument is independent of the characteristic and
+of the perfectoidness of the input. -/
+theorem strict_data (A : Type) [NormedCommRing A] [IsDomain A]
+    [IsUltrametricDist A] [CompleteSpace A] [IsTateRing A]
     (x z : A) (hx : ¬ IsUnit x) (hz : z ≠ 0) (hi : Isometry fun a : A ↦ z * a)
     (hd : ∀ n : ℕ, ∃ y : A, ‖y‖ ≤ 1 ∧ z = x ^ n * y) :
-    StrictVanishing p := by
+    ∃ (T : Finset A) (s : A),
+      IsClosed (Ideal.span ({z} : Set A) : Set A) ∧
+      Ideal.span (T : Set A) = ⊤ ∧ IsUnit s ∧
+      (rationalSubset (powerBoundedSubring A) T s).Nonempty ∧
+      ∀ P : PairOfDefinition A,
+        ∃ h : P.HasDenominatorPower T s (Localization.Away s),
+          Nontrivial (ratLoc P T s h) ∧ algebraMap A (ratLoc P T s h) z = 0 ∧
+          ¬ Module.Flat A (ratLoc P T s h) := by
   classical
   obtain ⟨w, hw⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
   let u := hw.isUnit.unit
@@ -94,22 +102,33 @@ theorem of_divisibility (p : ℕ) [Fact p.Prime] (A : Type)
     · exact (mem_supp_iff v _).not.mp
         ((isUnit_iff_forall_mem_spa_notMem_supp _ (isRingOfIntegralElements_powerBoundedSubring A)
           (u : A)).mp u.isUnit v hv)
-  have hp0 := CharP.cast_eq_zero A p
-  refine ⟨A, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
-    inferInstance, IsPerfectoidTateRing.of_perfectRing, isStablyUniform_of_perfectRing hp0,
-    isSheafyRing_of_perfectRing hp0, z, T, u, hz, hi, hc, ht, u.isUnit, hne, ?_⟩
-  intro P
+  refine ⟨T,u,hc,ht,u.isUnit,hne,fun P ↦ ?_⟩
   have h := P.hasDenominatorPower_of_isOpen_span T (u : A) (Localization.Away (u : A))
     (by simp [ht])
   have hn := nonzero_localisation P T (u : A) h hne
   have hv := kill_on_small u hw.isTopologicallyNilpotent x z hd P h
-  have : PerfectRing (ratLoc P T (u : A) h) p :=
-    P.perfectRing_completion_locTopology T (u : A) _ h hp0
-  have : CharP (ratLoc P T (u : A) h) p :=
+  exact ⟨h,hn,hv,not_flat_of_kill hz hv⟩
+
+theorem of_divisibility (p : ℕ) [Fact p.Prime] (A : Type)
+    [NormedCommRing A] [IsDomain A] [CharP A p] [IsUltrametricDist A] [CompleteSpace A]
+    [IsTateRing A] [PerfectRing A p]
+    (x z : A) (hx : ¬ IsUnit x) (hz : z ≠ 0) (hi : Isometry fun a : A ↦ z * a)
+    (hd : ∀ n : ℕ, ∃ y : A, ‖y‖ ≤ 1 ∧ z = x ^ n * y) :
+    StrictVanishing p := by
+  obtain ⟨T,s,hc,ht,hu,hne,hl⟩ := strict_data A x z hx hz hi hd
+  have hp0 := CharP.cast_eq_zero A p
+  refine ⟨A, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+    inferInstance, IsPerfectoidTateRing.of_perfectRing, isStablyUniform_of_perfectRing hp0,
+    isSheafyRing_of_perfectRing hp0, z, T, s, hz, hi, hc, ht, hu, hne, ?_⟩
+  intro P
+  obtain ⟨h,hn,hv,hf⟩ := hl P
+  have : PerfectRing (ratLoc P T s h) p :=
+    P.perfectRing_completion_locTopology T s _ h hp0
+  have : CharP (ratLoc P T s h) p :=
     (CharP.charP_iff_prime_eq_zero Fact.out).mpr (by
       simpa only [map_natCast, map_zero] using
-        congrArg (algebraMap A (ratLoc P T (u : A) h)) hp0)
-  exact ⟨h, hn, IsPerfectoidTateRing.of_perfectRing, hv, not_flat_of_kill hz hv⟩
+        congrArg (algebraMap A (ratLoc P T s h)) hp0)
+  exact ⟨h, hn, IsPerfectoidTateRing.of_perfectRing, hv, hf⟩
 
 end LocalPerfectoid.ScottishBook
 
@@ -118,8 +137,8 @@ namespace LocalPerfectoid.ScottishBook
 open LocalPerfectoid.Sparse TauCeti.Huber TauCeti.Perfectoid
 
 /-- In the outer comparison algebra, all the P^{-n} Z have norm one. -/
-private theorem bounded_quotient {p : ℕ} [Fact p.Prime] {F : Type}
-    [NontriviallyNormedField F] {A : Coords F p} (M : A.Model) (n : ℕ) :
+theorem bounded_quotient {p : ℕ} [Fact p.Prime] {F : Type}
+    [NontriviallyNormedField F] {A : Coords F p} (M : A.UnitNorms) (n : ℕ) :
     ∃ y : (A.extended true).topologicalClosure,
       ‖y‖ ≤ 1 ∧ A.Z.val 1 = (A.P.val 1)^n * (y : F) := by
   have h0 : InGrid p 0 := by simpa using InGrid.of_nat p 0
@@ -131,7 +150,7 @@ private theorem bounded_quotient {p : ℕ} [Fact p.Prime] {F : Type}
   have ht : A.good true t := ⟨hg, Or.inr rfl, fun e ↦ absurd e one_ne_zero⟩
   have hem : A.value t ∈ A.extended true := A.expansion_term _ ht
   refine ⟨⟨A.value t, (A.extended true).le_topologicalClosure hem⟩, ?_, ?_⟩
-  · exact (M.norms.norm_value t hg).le.trans (norm_one.le)
+  · exact (M.norm_value t hg).le.trans (norm_one.le)
   · have hp : A.P.val (n:ℚ) = A.P.val 1 ^ n := by simpa using (A.P.pow h1 n).2
     change A.Z.val 1 = _ * A.value t
     simp only [t, Coords.value, Coords.coeff, Powers.zero, one_mul, mul_one]
@@ -170,7 +189,7 @@ theorem problem28 (p : ℕ) (hp : p.Prime) : StrictVanishing p := by
     change dist ((z : F) * (a : F)) ((z : F) * (b : F)) = dist (a : F) (b : F)
     rw [dist_eq_norm, dist_eq_norm, ← mul_sub, norm_mul, hz, one_mul]
   · intro n
-    obtain ⟨y,hy,he⟩ := bounded_quotient M n
+    obtain ⟨y,hy,he⟩ := bounded_quotient M.norms n
     exact ⟨y,hy,Subtype.ext he⟩
 
 theorem problem28_two : StrictVanishing 2 := problem28 2 Nat.prime_two

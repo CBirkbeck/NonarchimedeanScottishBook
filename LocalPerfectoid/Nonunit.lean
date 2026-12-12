@@ -16,7 +16,7 @@ namespace LocalPerfectoid.Sparse.Coords
 
 variable {p : ℕ} [Fact p.Prime] {F : Type*} [NontriviallyNormedField F] {A : Coords F p}
 
-private theorem mulP_bound (M : A.Model) {x : F} (hx : A.expansion true x) :
+private theorem mulP_bound (M : A.Gauss) {x : F} (hx : A.expansion true x) :
     1 ≤ ‖-1 + A.P.val 1 * x‖ := by
   obtain ⟨l, hl, rfl⟩ := hx
   have h0 : InGrid p 0 := by simpa using InGrid.of_nat p 0
@@ -52,14 +52,14 @@ private theorem mulP_bound (M : A.Model) {x : F} (hx : A.expansion true x) :
     have hm := ((Mem.zero_iff (Fact.out : p.Prime).two_le).mp h.1).2.2.2
     have hn := ((Mem.zero_iff (Fact.out : p.Prime).two_le).mp h.2).2.2.2
     exact ⟨add_pos_of_pos_of_nonneg zero_lt_one hm, hn⟩
-  have hproj := M.gauss.projection (u :: l.map shift) (by
+  have hproj := M.projection (u :: l.map shift) (by
     intro t ht
     rcases List.mem_cons.mp ht with rfl | ht
     · exact hu
     · exact hg t ht) 0 0 0
   have hblock : block 0 0 0 (u :: l.map shift) = u :: s := by simp [block, s, u]
   rw [hblock] at hproj
-  obtain ⟨π, heval⟩ := M.gauss.evaluate
+  obtain ⟨π, heval⟩ := M.evaluate
   have hev := heval (u :: s) (by
     intro t ht
     rcases List.mem_cons.mp ht with rfl | ht
@@ -77,15 +77,18 @@ private theorem mulP_bound (M : A.Model) {x : F} (hx : A.expansion true x) :
     List.map_cons, List.sum_cons, hvu, hval] at h
 
 /-- The inverse of P in the ambient field does not belong to the closed outer ring. -/
-theorem invP_not_mem (M : A.Model) : (A.P.val 1)⁻¹ ∉ (A.extended true).topologicalClosure := by
+theorem invP_not_mem_of_gauss (M : A.Gauss) (hn : A.UnitNorms) : (A.P.val 1)⁻¹ ∉ (A.extended true).topologicalClosure := by
   intro hinv
   have h : 1 ≤ ‖-1 + A.P.val 1 * (A.P.val 1)⁻¹‖ :=
     closure_minimal (s := (A.extended true : Set F))
       (t := {x | 1 ≤ ‖-1 + A.P.val 1 * x‖}) (fun _ hx => mulP_bound M hx)
       (isClosed_le continuous_const (by fun_prop)) hinv
   have h1 : InGrid p 1 := by simpa using InGrid.of_nat p 1
-  have hne : A.P.val 1 ≠ 0 := norm_pos_iff.mp (by rw [M.norms.P _ h1]; exact zero_lt_one)
+  have hne : A.P.val 1 ≠ 0 := norm_pos_iff.mp (by rw [hn.P _ h1]; exact zero_lt_one)
   rw [mul_inv_cancel₀ hne, neg_add_cancel, norm_zero] at h
   exact zero_lt_one.not_ge h
+
+theorem invP_not_mem (M : A.Model) : (A.P.val 1)⁻¹ ∉ (A.extended true).topologicalClosure :=
+  invP_not_mem_of_gauss M.gauss M.norms
 
 end LocalPerfectoid.Sparse.Coords
