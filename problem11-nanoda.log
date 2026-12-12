@@ -1,0 +1,68 @@
+theorem ScottishEleven.problem11 :
+  Exists
+    (fun (K : Type 0) =>
+    Exists
+      (fun (x._@.LocalPerfectoid.ElevenMain.4137461431._hygCtx._hyg.42 : NontriviallyNormedField K) =>
+      Exists
+        (fun (x._@.LocalPerfectoid.ElevenMain.4137461431._hygCtx._hyg.50 : IsUltrametricDist K) =>
+        Exists
+          (fun (x._@.LocalPerfectoid.ElevenMain.4137461431._hygCtx._hyg.58 : CompleteSpace K) =>
+          Exists
+            (fun (L : Type 0) =>
+            Exists
+              (fun (x._@.LocalPerfectoid.ElevenMain.4137461431._hygCtx._hyg.72 : NontriviallyNormedField L) =>
+              Exists
+                (fun (x._@.LocalPerfectoid.ElevenMain.4137461431._hygCtx._hyg.80 : IsUltrametricDist L) =>
+                Exists
+                  (fun (x._@.LocalPerfectoid.ElevenMain.4137461431._hygCtx._hyg.88 : CompleteSpace L) =>
+                  Exists
+                    (fun (x._@.LocalPerfectoid.ElevenMain.4137461431._hygCtx._hyg.96 : NormedAlgebra K L) =>
+                    Exists
+                      (fun (C : Nat → ScottishEleven.Chart K (OfNat.ofNat 2)) =>
+                      And (ScottishEleven.SeparatedDisc K (OfNat.ofNat 2))
+                        (And (ScottishEleven.Separated C)
+                          (And (ScottishEleven.IsOpenImmersion C)
+                            (And (ScottishEleven.ScalarExtension C L)
+                              (And (ScottishEleven.SeparatedDisc L (OfNat.ofNat 2))
+                                (And
+                                  (ScottishEleven.Separated (fun (n : Nat) => ScottishEleven.Chart.baseChange L (C n)))
+                                  (Not
+                                    (ScottishEleven.IsOpenImmersion
+                                      (fun (n : Nat) => ScottishEleven.Chart.baseChange L (C n))))))))))))))))))) :=
+  _
+
+theorem ScottishEleven.isOpenImmersion_iff.{u} :
+  forall {K : Type u} [inst._@.LocalPerfectoid.ElevenAtlas.1285848677._hygCtx._hyg.3 : NontriviallyNormedField K]
+    [inst._@.LocalPerfectoid.ElevenAtlas.1285848677._hygCtx._hyg.6 : IsUltrametricDist K]
+    [inst._@.LocalPerfectoid.ElevenAtlas.1285848677._hygCtx._hyg.9 : CompleteSpace K] {d : Nat}
+    {C : Nat → ScottishEleven.Chart K d},
+  Iff (ScottishEleven.IsOpenImmersion C) (ScottishEleven.AffinoidTest C) :=
+  _
+
+theorem ScottishEleven.scalarExtension.{u} :
+  forall {K L : Type u} [inst._@.LocalPerfectoid.ElevenMain.2789978316._hygCtx._hyg.4 : NontriviallyNormedField K]
+    [inst._@.LocalPerfectoid.ElevenMain.2789978316._hygCtx._hyg.7 : IsUltrametricDist K]
+    [inst._@.LocalPerfectoid.ElevenMain.2789978316._hygCtx._hyg.10 : CompleteSpace K]
+    [inst._@.LocalPerfectoid.ElevenMain.2789978316._hygCtx._hyg.13 : NontriviallyNormedField L]
+    [inst._@.LocalPerfectoid.ElevenMain.2789978316._hygCtx._hyg.16 : IsUltrametricDist L]
+    [inst._@.LocalPerfectoid.ElevenMain.2789978316._hygCtx._hyg.19 : CompleteSpace L]
+    [inst._@.LocalPerfectoid.ElevenMain.2789978316._hygCtx._hyg.22 : NormedAlgebra K L] {d : Nat}
+    (C : Nat → ScottishEleven.Chart K d),
+  ScottishEleven.ScalarExtension C L :=
+  _
+
+theorem ScottishEleven.separated.{u} :
+  forall {K : Type u} [inst._@.LocalPerfectoid.ElevenSeparated.3402338280._hygCtx._hyg.3 : NontriviallyNormedField K]
+    [inst._@.LocalPerfectoid.ElevenSeparated.3402338280._hygCtx._hyg.6 : IsUltrametricDist K]
+    [inst._@.LocalPerfectoid.ElevenSeparated.3402338280._hygCtx._hyg.9 : CompleteSpace K] {d : Nat}
+    (C : Nat → ScottishEleven.Chart K d),
+  ScottishEleven.Separated C :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 55423 declarations with no errors

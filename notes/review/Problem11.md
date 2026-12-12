@@ -1,6 +1,6 @@
 # Problem 11. A rigid open immersion after scalar extension
 
-**Draft for review. No Lean verification.**
+**Historical draft.** See [the proof matching the Lean formalisation](../Problem11Lean.md) for the revised choice of functions and the classical atlas conventions.
 
 **Proposed answer.** No, in the classical Tate category. Over $\mathbf Q_p$ we construct an admissible open in the closed bidisc whose defining affinoid cover fails the admissibility test on a new disc after a change of ground field. Both spaces are separated.
 

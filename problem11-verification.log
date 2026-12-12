@@ -1,0 +1,259 @@
+Lean (version 4.37.0-rc2, x86_64-unknown-linux-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)
+$ lake build LocalPerfectoid
+✔ [10529/10716] Built LocalPerfectoid.ElevenReduction (1.3s)
+✔ [10678/11032] Built LocalPerfectoid.ElevenField (1.6s)
+✔ [11265/11287] Built LocalPerfectoid.ElevenCover (959ms)
+✔ [11267/11287] Built LocalPerfectoid.ElevenResidue (1.4s)
+✔ [11269/11287] Built LocalPerfectoid.ElevenDisc (1.3s)
+✔ [11271/11287] Built LocalPerfectoid.ElevenLaurent (1.0s)
+✔ [11273/11287] Built LocalPerfectoid.ElevenAdmissibility (1.3s)
+✔ [11275/11287] Built LocalPerfectoid.ElevenAtlas (1.0s)
+✔ [11277/11287] Built LocalPerfectoid.ElevenBaseChange (5.7s)
+✔ [11279/11287] Built LocalPerfectoid.ElevenSeparated (3.0s)
+✔ [11281/11287] Built LocalPerfectoid.ElevenCompatibility (2.8s)
+✔ [11283/11287] Built LocalPerfectoid.ElevenMain (1.8s)
+✔ [11285/11287] Built LocalPerfectoid (3.0s)
+Build completed successfully (11287 jobs).
+$ lake env lean Audit.lean
+Checked 4145 declarations (3101 theorem declarations, including generated ones) across 279 project modules.
+All transitive axioms belong to {propext, Classical.choice, Quot.sound}.
+'LocalPerfectoid.Sparse.exists_scalar_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Sparse.exists_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Sparse.Coords.no_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Sparse.Coords.Model.perfectoid_innerP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Sparse.Coords.Model.perfectoid_innerQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Sparse.Coords.Model.perfectoid_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Sparse.CoverData.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.exists_uniform_locally_perfectoid_not_perfectoid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.solution_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.not_sheaf_and_not_stably_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.model_of_ratLoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.uniform_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.uniform_counterexample_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem28_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem2_sheafy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem2_stably_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem22_charP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem22_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.finite_iff_familyDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.finite_iff_denseRange_familyTensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.finite_iff_denseRange_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.familyRing_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.familyRing_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.sharpCarry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.sharpDigit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.lift_on_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.lift_after_clearing' depends on axioms: [propext, Quot.sound]
+'LocalPerfectoid.ScottishBook.perfectoid_of_continuous_retract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.perfectoid_chart_of_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem34_finite_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem34_finite_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Translation.Shifts.eventually_exact_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.Translation.Coordinates.finite_leaders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.Translation.uniform_neumann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Translation.translate_then_evaluate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.Translation.descend_primitives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Translation.laurent_quotient_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.Obstruction.Disc.not_stablyUniform_of_continuous_lifts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.Obstruction.Disc.not_stablyUniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.Obstruction.Disc.uniform_of_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.Obstruction.Disc.complete_of_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.Tower.eventually_constant_fibres' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.Tower.lift_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Tower.no_clopen_stable_atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Tower.bounded_factorisation_levels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.Tower.not_dense_at_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Mixed.mixed_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Sparse.mixed_sparse_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Sparse.Coords.MixedModel.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Sparse.Coords.MixedModel.perfectoid_charts_of_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.Fibres.gauss_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Fibres.gauss_example_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Fibres.origin_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Fibres.away_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Fibres.recover_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Fibres.perfect_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Sparse.exists_mixed_perfectoid_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem28_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem28_Cp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem28_C2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Step.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem2_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem2_mixed_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem2_C2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Step.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Step.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Step.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem2_mixed_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem2_geometric_C2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem28_stable_Cp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem28_stable_C2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem4_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem6_and_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem6_and_21_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.NoPerfectoidSplitting.no_banach_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.Fibres.problem34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Fibres.problem34_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Tower.problem40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Tower.problem40_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Obstruction.Disc.complexCurves_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.Obstruction.rankPreserving_of_residueIsos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.Obstruction.Branch.schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem35_of_discs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.PerfectPoly.perfectoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Summand.stablyUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.RationalExponents.exists_splitting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_polydisc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_disc_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_polydisc_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_gauss_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_semistable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_noetherian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem2_mixed_obstruction_over' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.problem2_mixed_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem2_obstruction_C2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem21_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem21_fixed_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem21_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem21_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem34_finite_completed_reduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.problem34_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem34_finite_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem34_nonfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem34_nonfinite_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Tower.approximation_eq_colimit_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.SplitNil.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.SplitNil.sheafy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.SplitNil.exists_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.SplitNil.base_change_sheafy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.NilTensor.pi_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_thickened_polydisc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem12_spa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem12_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Quot32.tensor_quotient_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Desc32.gauss_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Gen32.span_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Taylor32.principal_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Desc32.one_variable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_hypersurface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_one_variable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_hypersurface_presentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_one_variable_presentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_thickened_hypersurface' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_finite_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_all_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Maximal.problem17_stronglyNoetherian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Maximal.problem17_perfectoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.IntegralChoice.problem8_sheafy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.IntegralChoice.problem8_stablyUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_affinoid_hypersurface' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_affinoid_one_variable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.Desc32.affinoid_of_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Desc32.ideal_of_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Desc32.tor_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Desc32.closed_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.NonTate.problem10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.NonTate.problem10_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.IntegralChoice.uniform_iff_intrinsic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem32_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Ind32.ideals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.Ind32.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.IndAlg32.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.IndWeier32.change_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Problem32Check.structureSheaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem23_endomorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem36_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem36_abstract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScottishBookTame.Model.completedTame_eq_closure_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem1_nondiscrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.answer1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem36_topological' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem36_abstract_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem36_no_parameter_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.ScottishBook.problems23_36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.answers23_36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem1_huber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScottishBookTame.Model.completedTame_eq_closure_separable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem9_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScottishBookQuestions.question9_iff_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScottishEleven.problem11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScottishEleven.isOpenImmersion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScottishEleven.scalarExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScottishEleven.separated' depends on axioms: [propext, Classical.choice, Quot.sound]

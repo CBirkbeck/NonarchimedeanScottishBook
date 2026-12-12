@@ -294,3 +294,17 @@ example : ¬ ScottishBookQuestions.Question9.{0} := LocalPerfectoid.ScottishBook
 #print axioms LocalPerfectoid.ScottishBook.problem9
 #print axioms LocalPerfectoid.ScottishBook.problem9_complete
 #print axioms ScottishBookQuestions.question9_iff_charts
+
+-- Direct comparison with the inclusion of a separated Laurent atlas.
+open ScottishEleven in
+example :
+    ∃ (K : Type) (_ : NontriviallyNormedField K) (_ : IsUltrametricDist K) (_ : CompleteSpace K)
+      (L : Type) (_ : NontriviallyNormedField L) (_ : IsUltrametricDist L) (_ : CompleteSpace L)
+      (_ : NormedAlgebra K L) (C : ℕ → Chart K 2),
+      SeparatedDisc K 2 ∧ Separated C ∧ IsOpenImmersion C ∧ ScalarExtension C L ∧
+      SeparatedDisc L 2 ∧ Separated (fun n ↦ (C n).baseChange L) ∧
+      ¬ IsOpenImmersion (fun n ↦ (C n).baseChange L) := problem11
+#print axioms ScottishEleven.problem11
+#print axioms ScottishEleven.isOpenImmersion_iff
+#print axioms ScottishEleven.scalarExtension
+#print axioms ScottishEleven.separated
