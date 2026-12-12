@@ -31,7 +31,7 @@
 \markboth{Scope and verification}{}
 {\fontsize{26}{30}\selectfont\bfseries\color{ink} Perfectoid rings and the\\[3pt] Nonarchimedean Scottish Book\par}
 \vspace{5pt}
-{\large\sffamily\color{sea} Seven arguments and three further consequences\par}
+{\large\sffamily\color{sea} Proofs, examples and the remaining tensor product problem\par}
 \vspace{12pt}
 These notes address the formulations in \href{https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book}{Kedlaya's list}. Problem 2 requires care about the distinction between a perfectoid rational cover and a sheafy global presentation. A different example gives a strict multiplier that vanishes on a nonempty rational open, even in a perfectoid domain.
 \subsection*{Results and level of verification}
@@ -41,15 +41,14 @@ These notes address the formulations in \href{https://scripts.mit.edu/~kedlaya/w
 \midrule
 28 and 24 & A strict multiplier dies on a nonempty rational open. The localisation is nonflat. Lean verifies existence in characteristic $p$ and over $\mathbf C_p$. & \pageref{p28}\\[6pt]
 22 & Module finiteness for a morphism of perfectoid Tate rings is equivalent to module finiteness after tilting. & \pageref{p22}\\[6pt]
-40 & A proposed tower with perfectoid tilde-limits on every fibre and no global perfectoid tilde-limit. & \pageref{p40}\\[6pt]
-2 & A proposed uniform counterexample over $\mathbf C_p$. The original presentation is nonsheafy. & \pageref{p2}\\[6pt]
-34 & A proposed counterexample over a perfectoid disc. The proposer's comment warrants scrutiny. Includes consequences for 4, 6 and 21. & \pageref{p34}\\[6pt]
-35 & A proposed obstruction to preserving the spectrum and completed residue fields under passage to a stably uniform ring. & \pageref{p35}\\[6pt]
-32 & A proposed proof of sheafiness after completed tensor product with a Tate affinoid algebra, including nonreduced quotients. & \pageref{p32}\\
+2 & The uniform rational-cover question has a negative answer in characteristic $p$ and over $\mathbf C_p$. & \pageref{p2}\\[6pt]
+34 and 40 & One affinoid example gives negative answers to the fibre and tower questions. It also treats Problems 4, 6 and 21. & \pageref{p34}\\[6pt]
+35 & No stably uniform target preserves the spectrum and completed residue fields of the glued-disc example. & \pageref{p35}\\[6pt]
+32 & Verified families of completed tensor products and a proposed argument for arbitrary Tate affinoids. & \pageref{p32}\\
 \bottomrule
 \end{tabular}
 \subsection*{How to read the claims}
-Lean verifies the characteristic-$p$ results for 2, the equivalence for 22 in all characteristics and the existence results for 24 and 28. The other arguments are proposals for review. The README records the precise partial results. No claim of priority is made.
+The Lean project proves the stated conclusions for 2, 4, 6, 22, 24, 28, 34, 35 and 40 under the conventions given here. Problem 21 has a counterexample to the field test and a simultaneous approximation criterion. For 32 the general argument remains a proposal. The repository records the precise theorem statements and distinguishes alternative mathematical proofs from the arguments checked in Lean.
 \par
 The stable variant of Problem 2 assumes uniformity of \emph{every} completed rational localisation. In characteristic $p$ this implies sheafiness, and the unique local roots glue. See \href{https://arxiv.org/pdf/1301.0792\#page=71}{Kedlaya--Liu, Proposition 3.1.16}. The mixed-characteristic argument in these notes addresses uniformity alone. It gives no counterexample with stable uniformity imposed.
 
@@ -152,69 +151,12 @@ The first result identifies the tilt of \(\mu_I\) with \[
 
 The boundedness in the lemma is crucial. Merely approximating each element separately with an uncontrolled coefficient bound would not justify summing the coefficient series. Using one family indexed by the entire unit ball provides the single bound required.
 
-\clearpage
-\markboth{Problem 40}{}
-{\color{sea}\sffamily\bfseries PROBLEM 40}\par\vspace{3pt}
-\section{A tower with perfectoid limits on every fibre}\label{p40}
-\textbf{Negative answer for the stated question.} We construct a tower with quasi-compact, quasi-separated, surjective transition maps over an affinoid perfectoid base. Every fibre tower is eventually constant with a perfectoid value. The obstruction to a global perfectoid tilde-limit is the absence of an affinoid neighbourhood of one point.
-
-We use the definition of tilde-limit in Blakestad et al. {[}1, Definition 2.1{]}, including the homeomorphism on underlying topological spaces. The argument also uses restriction to an open at a finite stage and uniqueness of a \emph{perfectoid} tilde-limit {[}1, Proposition 2.4 and Corollary 2.6{]}.
-
-\subsection{The base and the fixed component}\label{the-base-and-the-fixed-component}
-
-Take an algebraically closed perfectoid field \(K\) with valuation ring \(K^\circ\). Put \[
-D=\{1,2,3,\ldots\}\cup\{\infty\}
-\] with the topology of the one-point compactification of the positive integers. This is profinite. At level \(n\) take the partition into \(n\) singletons and the tail containing \(\infty\). Put \[
-S=\operatorname{Spa}\big(C(D,K),C(D,K^\circ)\big)
-\] with the supremum norm. The profinite-set construction {[}1, Lemma 2.7{]} makes \(S\) affinoid perfectoid with \(|S|=D\). More explicitly, each finite partition gives a finite disjoint union of copies of \(\operatorname{Spa}(K,K^\circ)\), each a single point. Locally constant functions form a dense subring of the continuous functions. Evaluation at any point of \(D\) induces the corresponding valuation and the completed residue field is \(K\), since evaluation is onto. Write \(s_k\) for the point indexed by \(k\) and \(S_{>n}\) for the clopen tail including \(s_\infty\).
-
-Fix the perfectoid projective line \(Y\) over \(K\) {[}2, Definition 3.1{]}. It is the union of the two perfectoid closed unit discs with coordinates \(T^{1/p^\infty}\) and \(T^{-1/p^\infty}\), glued along the perfectoid unit circle. These three affinoids show that \(Y\) is quasi-compact and quasi-separated. It has at least two points, but \[
-\Gamma(Y,\mathcal O_Y)=
-K\langle T^{1/p^\infty}\rangle
-\cap K\langle T^{-1/p^\infty}\rangle
-=K
-\quad\text{in }K\langle T^{\pm1/p^\infty}\rangle.
-\] Indeed the Laurent expansions have unique coefficients, and an exponent which is both nonnegative and nonpositive must be zero. Hence \(Y\) is not affinoid perfectoid. If it were, its global ring would be \(K\) and its plus ring would be \(K^\circ\), since the map is over \((K,K^\circ)\). Its spectrum would have only one point.
-
-\subsection{The tower}\label{the-tower}
-
-For \(n\ge 0\) put \[
-X_n=\left(\coprod_{1\le k\le n} Y_k\right)\amalg S_{>n},
-\] where \(Y_k\) is a copy of \(Y\) mapping to \(s_k\) via its structure morphism. In particular \(X_0=S\). Define \(X_{n+1}\to X_n\) by the identity on the first \(n\) components, the structure map \(Y_{n+1}\to s_{n+1}\), and the inclusion of \(S_{>n+1}\) into \(S_{>n}\). This is a morphism over \(S\). The target decomposes into finitely many clopen pieces on which the transition is an identity or the map from \(Y\) to a point. Hence the transitions are quasi-compact, quasi-separated and surjective. All \(X_n\) are perfectoid spaces.
-
-Over \(s_k\), for \(k\) finite, the system consists of the point up to stage \(k-1\) and the constant identity system on \(Y\) from stage \(k\) onwards. Over \(s_\infty\) the fibre is always the point. Indeed the base change of the clopen tail along \(s_\infty\to S\) is the point and the other components have empty base change. These are all the points of \(S\). Each fibre system thus admits a perfectoid tilde-limit.
-
-\subsection{The contradiction}\label{the-contradiction}
-
-Suppose \(Z\) is a perfectoid tilde-limit of this tower, with projections \(q_n\). There is a point \(z_\infty\) given by the compatible sequence of points at infinity. Choose an affinoid perfectoid open neighbourhood \(U\) of \(z_\infty\). Under the required homeomorphism \[
-|Z|\simeq\varprojlim_n|X_n|
-\] a neighbourhood of \(z_\infty\) contains \(q_N^{-1}(V)\) for some \(N\) and some open neighbourhood \(V\) of infinity in \(X_N\). Indeed, finitely many constraints on projections can be pulled back to a single stage. In \(S_{>N}\) the neighbourhood \(V\) contains all but finitely many isolated points. Consequently, for all sufficiently large \(k\), \[
-Z_k=q_k^{-1}(Y_k)\subset U.
-\]
-
-Now \(Z_k\) is clopen in \(Z\), so also clopen in \(U\). A clopen subspace of an affinoid perfectoid space is affinoid perfectoid. The sections \(1\) on the subspace and \(0\) on its complement glue to an idempotent, and the subspace is the corresponding direct factor. On the other hand, restricting the tilde-limit to the open \(Y_k\subset X_k\) identifies \(Z_k\) as a perfectoid tilde-limit of the constant identity tower on \(Y_k\). By uniqueness, \(Z_k\simeq Y_k\), contradicting the nonaffinoidness proved above.
-
-The transition which introduces a component is not finite. For a second argument using identity transitions, see the note on Problem 34. Neither argument treats the specific abelian schemes motivating the question.
-
-\subsection{Sources}\label{sources}
-
-\begin{itemize}
-\tightlist
-\item
-  \href{https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book\#Problem_40}{Kedlaya, \emph{The Nonarchimedean Scottish Book}, Problem 40}, 26 April 2022.
-\item
-  {[}1{]} Blakestad, Gvirtz-Chen, Heuer, Shchedrina, Shimizu, Wear and Yao, \href{https://arxiv.org/pdf/1804.04455\#page=4}{\emph{Perfectoid covers of abelian varieties}, §2.1}.
-\item
-  {[}2{]} Dorfsman-Hopkins, \href{https://arxiv.org/pdf/1910.05487\#page=9}{\emph{Projective Geometry for Perfectoid Spaces}, §3}.
-\end{itemize}
-
-\clearpage
 \markboth{Problem 2}{}
 {\color{sea}\sffamily\bfseries PROBLEM 2}\par\vspace{3pt}
 \section{Local perfectoidness over \texorpdfstring{$\mathbf C_p$}{Cp}}\label{p2}
 \textbf{Theorem.} For any prime \(p\) there is a complete Hausdorff uniform Tate domain \(A\) over \(K=\mathbf C_p\) such that \(\operatorname{Spa}(A,A^\circ)\) has an eight-member rational cover by nonempty affinoid perfectoid spaces, yet \(A\) is not perfectoid. In fact, the original structure presheaf fails the sheaf condition and \(A\) is not stably uniform.
 
-This is a mathematical proof of the uniform rational-cover variant of \href{https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book\#Problem_2}{Nonarchimedean Scottish Book Problem 2}. The relevant formulation appears immediately after Proposition 13 of \href{https://arxiv.org/pdf/1404.7020\#page=8}{Buzzard--Verberkmoes, §4.2}. It allows a nonsheafy presentation. The Lean proof over $\mathbf C_p$ is conditional on stability of perfectoidness under rational localisation.
+This is a mathematical proof of the uniform rational-cover variant of \href{https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book\#Problem_2}{Nonarchimedean Scottish Book Problem 2}. The relevant formulation appears immediately after Proposition 13 of \href{https://arxiv.org/pdf/1404.7020\#page=8}{Buzzard--Verberkmoes, §4.2}. It allows a nonsheafy presentation. The Lean proof over $\mathbf C_p$ includes rational localisation stability. Its statement gives a cover indexed by eight opens, with a perfectoid affinoid model on each nonempty member. The separate checks of nonemptiness of all eight below are unnecessary for that theorem. The last comparison with the associated functor uses the definitions cited there.
 
 \subsection{1. Two functions with compatible roots}\label{two-functions-with-compatible-roots}
 
@@ -343,241 +285,441 @@ On an inner \(P\) domain the entire positive-degree part of \(B\) maps to zero i
 The inverse images of the eight opens cover \(\operatorname{Spa}(B,B^\circ)\), and the canonical map is an isomorphism on each of these charts, compatibly on intersections. It follows by gluing that the associated space of the original presentation is the affinoid perfectoid space \(\operatorname{Spa}(B,B^\circ)\). Its global sections are \(B\). The original complete ring \(A\) is strictly smaller, as witnessed by \(Z^{1/p}\). This explains exactly why an extra assumption on the original structure presheaf changes the question.
 
 \clearpage
-\markboth{Problem 34}{}
-{\color{sea}\sffamily\bfseries PROBLEM 34}\par\vspace{3pt}
-\section{Perfectoid fibres over a perfectoid base}\label{p34}
-\textbf{Proposed negative answer.} Let \(p\) be an odd prime. We construct a morphism \(Y\to X\) in characteristic \(p\) with \(X\) affinoid perfectoid and \(Y\) affinoid and stably uniform. The fibre over every point, taken by base change to its completed residue field with the induced plus ring, is affinoid perfectoid. Nevertheless \(Y\) is not a perfectoid space.
+\markboth{Rational localisations}{}
+{\color{sea}\sffamily\bfseries PROBLEM 2}\par\vspace{3pt}
+\section{Rational localisation in the Lean proof}
+For every prime \(p\), MixedGluing.lean proves the following statement over \(K=\mathbf C_p\).
 
-This contradicts the \emph{proposer\textquotesingle s comment} attached to \href{https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book\#Problem_34}{Problem 34}, under the stated hypotheses. The construction uses a nonfinite algebra. It is worth checking both the precise convention for the fibres and whether the comment had additional hypotheses in mind. The argument below has not been machine-checked.
+There is a complete uniform Tate domain \(A\) with an isometric embedding of \(K\) whose nonempty spectrum \(\operatorname{Spa}(A,A^\circ)\) has a cover indexed by eight rational opens. The restriction to each nonempty member is isomorphic as a pre-adic space to a sheafy, stably uniform affinoid perfectoid model. The ring \(A\) is not perfectoid at any prime. For every pair of definition the original structure presheaf fails the sheaf condition. In particular \(A\) is neither sheafy nor stably uniform.
 
-\subsection{The rings}\label{the-rings}
+This is the uniform case of Scottish Book Problem 2 in mixed characteristic. The result leaves open the mixed-characteristic question with a sheaf or stable uniformity hypothesis on the source. The geometric assertion concerns the rational restrictions of the original presentation. No assertion about the identification of a sheafification is needed.
 
-Fix a perfectoid field \(K\) of characteristic \(p\), for instance the completed algebraic closure of \(\mathbb F_p((u))\). Write \(G=\mathbb Z[1/p]\) and \(L=\tfrac12G\). Let \[
-A=K\langle T^{G_{\ge0}}\rangle,\qquad
-D=K\langle T^{L_{\ge0}}\rangle,\qquad
-I=\ker(A\xrightarrow{T=0}K),\qquad
-U=T^{1/2}\in D.
-\] The brackets denote completion of the monoid algebras in the Gauss norm. Elements of \(D\) are series whose coefficients tend to zero off finite subsets of \(L_{\ge0}\). The norm is multiplicative, first on each polynomial ring at a common denominator and then by continuity. Both \(A\) and \(D\) are perfectoid. Frobenius is bijective by taking roots of coefficients and dividing exponents by \(p\).
+The proof also establishes that all completed rational localisations of an arbitrary perfectoid Tate ring are perfectoid. The first three sections give that argument, including the treatment of a denominator without prescribed roots. The last section describes how the example and its gluing obstruction use these results.
 
-Set \[
-B=A\oplus UI\subset D.
-\] This is a closed subring since \(U^2=T\), and the two summands have disjoint exponent sets. Its allowed exponents form the monoid \[
-M=G_{\ge0}\ \cup\ \big(\tfrac12+G_{>0}\big).
-\] In particular \(U\) itself is absent. The norm on \(B\) is multiplicative and its power-bounded subring is the closed unit ball. Thus \(B\) is a complete uniform Tate domain. A useful inclusion is \[
-TD\subset B,\qquad TD^\circ\subset B^\circ.\tag{1}
-\] Indeed \(L/G\) has two elements, and every exponent of \(L\) at least \(1\) belongs to \(M\).
+\subsection{1. A single fraction with compatible roots}\label{a-single-fraction-with-compatible-roots}
 
-The element \(UT^{1/p}\) lies in \(B\). Its unique \(p\)-th root in \(D\) has exponent \[
-\frac{1/2+1/p}{p}\in L\setminus G,\qquad 0<\frac{1/2+1/p}{p}<\frac12 .
-\] This exponent is missing from \(M\). Thus \(B\) is not perfect.
+Let \(A\) now denote an arbitrary perfectoid Tate ring at \(p\) and let \(R=A^\circ\) be its power-bounded subring. Choose compatible sequences \(f_n,g_n\in R\) with \[
+ f_{n+1}^p=f_n,\qquad g_{n+1}^p=g_n,
+\] where at least one of \(f_0,g_0\) is a unit of \(A\). Work first in \(S=A[1/g_0]\) with the rational localisation topology for \(f_0/g_0\). There is no separatedness assumption on \(S\). Write \(x_n=f_n/g_n\) in \(S\), suppressing the structure maps. Define \[
+ D=\bigcup_{n\geq 0} R[x_n]\ \subset S.
+\] Here \(R[x_n]\) denotes an image ring. The rings are nested because \(x_{n+1}^p=x_n\). The subring \(D\) is open because it contains \(R[x_0]\). For \(i=mp^n+r\) with \(0\leq r<p^n\), \[
+ g_0 x_n^i=g_n^{p^n-r} f_n^r x_0^m .
+\] Consequently \(g_0D\subset R[x_0]\). The latter is bounded, by boundedness of the image of \(R\) and of the powers of \(x_0\). Since \(g_0\) is a unit of \(S\), this bounds \(D\) simultaneously at all levels. See FractionBounds.lean.
 
-\subsection{Stable uniformity of the source}\label{stable-uniformity-of-the-source}
+\subsubsection{Clearing relations}\label{clearing-relations}
 
-Take any rational presentation \(R\) on \((B,B^\circ)\) with numerators \(f_1,\ldots,f_m\) and denominator \(g\). We can suppose \(g\ne0\), since otherwise the localisation is zero. Write \(B_R,D_R\) for the completed rational localisations using these same elements. Since \(D\) is perfect uniform, \(D_R\) is perfect uniform by {[}1, Proposition 3.1.7{]}.
+Suppose \(f,g\in R\) with one of them a unit of \(A\). If \(e\in R[X]\) vanishes at \(f/g\) in \(A[1/g]\), then \[
+ f e,\ g e \ \in (gX-f)R[X].
+\] First \(e=(gX-f)b\) in \(A[X]\), since \(g\) becomes a unit in the quotient by \(gX-f\) and the map from \(A[1/g]\) to the quotient takes \(f/g\) to \(X\). The integral coefficient estimate works even with zero divisors. Write \(b=\sum b_i X^i\), \(u_i=g b_i\). Then \(f b_0\in R\) and \(c_i=u_i-fb_{i+1}\in R\). The finite \(R\)-module spanned by \(1\) and the \(u_i\) is closed under multiplication, by induction on the first index in \[
+ u_0u_j=c_j u_0+f b_0 u_{j+1},\qquad
+ u_{i+1}u_j=c_j u_{i+1}+u_i u_{j+1}-c_i u_{j+1}.
+\] Each \(u_i\) is therefore integral over \(R\), hence belongs to \(R\). The same follows for \(f b_i\). This proves the estimate in GaussRelation.lean.
 
-There are continuous \(K\)-linear maps \[
-j:B_R\longrightarrow D_R,\qquad \psi:D_R\longrightarrow B_R,
-\] where \(j\) is the ring map and \(\psi\) extends multiplication by \(T\). Before completion the two maps are inclusion and multiplication by \(T\) on the localisations away from \(g\). To see continuity of \(\psi\), (1) gives \[
-T D^\circ[f_1/g,\ldots,f_m/g]\subseteq B^\circ[f_1/g,\ldots,f_m/g].
-\] These subrings define the rational localisation topologies by scaling with powers of a fixed topologically nilpotent unit of \(K\). Both composites are multiplication by \(T\). We have not assumed that completion preserves the injection.
+Choose a pseudouniformiser \(w\in R\) with \(w^{4p}\mid p\) in \(R\). One can use the second compatible root of a pseudouniformiser \(\pi\) with \(\pi^p\mid p\). If \(f_0\) is a unit in \(A\), then \(f_0\mid w^m\) in \(R\) for some \(m\) by topological nilpotence. For large \(n\), \(f_n^{p^n}=f_0\) divides \((w^p)^{p^n}\). Since \(w^p/f_n\) lies in \(A\) and its \(p^n\)-th power belongs to \(R\), we have \(f_n\mid w^p\) in \(R\). The same argument applies if \(g_0\) is a unit. For all sufficiently large \(n\) the estimate gives \[
+ e(x_n)=0\quad\Longrightarrow\quad w^p e\in (g_nX-f_n)R[X].
+\] The level threshold is independent of \(e\).
 
-\subsubsection{\texorpdfstring{When \(R\) misses the origin}{When R misses the origin}}\label{when-r-misses-the-origin}
+\subsubsection{The estimate on inverse Frobenius}\label{the-estimate-on-inverse-frobenius}
 
-There is an element \(h\in B\) with \(h(0)=0\) that becomes a unit in \(B_R\). If \(g(0)=0\), take \(h=g\). Otherwise some \(|f_i(0)|>|g(0)|\), and for \(a=f_i(0)/g(0)\) take \(h=f_i-ag\). This works because \(f_i/g\) is power-bounded and \(|a|>1\), so \(1-f_i/(ag)\) is invertible by a geometric series.
+We claim that \[
+ a\in D,\quad a^p\in w^{2p}D\quad\Longrightarrow\quad a\in wD. \tag{1}
+\] Choose a common sufficiently high level so that \(a=E(x_n)\) and \(a^p=w^{2p}H(x_n)\) with \(E,H\in R[X]\). Clearing relations gives \[
+ w^p(E^p-w^{2p}H)=(g_nX-f_n)C,\qquad C\in R[X].
+\] Frobenius induces an isomorphism \(R/(w^2)\to R/(w^{2p})\). Surjectivity follows from Frobenius surjectivity modulo \(p\). Injectivity follows since \((a/w^2)^p\in R\) implies \(a/w^2\in R\). Compose reduction modulo \(w^{2p}\) with its inverse and then with the map into \(D/(w^2)\). The resulting ring map sends \(r^p\) to the class of \(r\). Extend it to polynomials by sending \(X\) to the class of \(x_{n+1}\). The right side vanishes since \(g_{n+1}x_{n+1}=f_{n+1}\), and the left side gives \(wE(x_n)\) modulo \(w^2\). Multiplication by \(w\) is injective in \(D\) because \(w\) is a unit in \(S\). This proves (1). See RootPolynomial.lean and FractionStep.lean.
 
-Approximate \(h\) by finite polynomials in the allowed exponents, each with zero constant term. Since the unit group is open in the Banach ring \(B_R\), one such polynomial is a unit there. Every such polynomial is divisible in \(B\) by \(T^{1/p^n}\) for \(n\) sufficiently large. In the nontrivial coset of \(G\) this uses the strict inequality \(q>1/2\) for the finitely many exponents \(q\) involved. It follows that \(T\) is a unit in \(B_R\) and hence in \(D_R\). Now \(T^{-1}\psi\) inverts \(j\) continuously. This proves uniformity in this case.
+For power-bounded \(z\in S\), choose \(N\) with \(w^Nz^j\in D\) for all \(j\geq 0\). If \(N>3\), then \(pN\geq 2p+N\) and \[
+ (w^N z^j)^p=w^{pN-N}(w^Nz^{pj})\in w^{2p}D.
+\] By (1) we can decrease \(N\) by one. Thus \(w^3 S^\circ\subset D\), proving uniformity of \(S\). Frobenius is surjective on \(D/pD\) by moving one level up for \(x_n\) and taking roots of the coefficients modulo \(p\). Applied to \(w^{3p}z\in D\) this gives \(b\in D\) with \(w^{3p}z-b^p\in w^{4p}D\). Hence \[
+ z-(b/w^3)^p\in w^pD .
+\] The quotient \(b/w^3\) is power-bounded since its \(p\)-th power is. Density extends the approximation to the separated completion. Its power-bounded elements can be approximated modulo \(w^p\) in the unit ball by elements of \(S^\circ\), since power-boundedness of elements of \(S\) is detected in the completion. This gives the perfectoid criterion in AlmostStep.lean.
 
-\subsubsection{\texorpdfstring{When \(R\) contains the origin}{When R contains the origin}}\label{when-r-contains-the-origin}
+\subsection{2. From a single fraction to arbitrary rational data}\label{from-a-single-fraction-to-arbitrary-rational-data}
 
-Here \(g(0)\ne0\) and \(|f_i(0)|\le |g(0)|\) for every \(i\). Choose \(r\in|K^\times|\), \(0<r<1\), sufficiently small that in the radius-\(r\) Gauss norm \[
-\|g-g(0)\|_r<|g(0)|,\qquad
-\|f_i-f_i(0)\|_r\le |g(0)| .
-\] Such an \(r\) exists by approximation by finite polynomials with the same constant terms. Let \(D_r\) be the completion of \(K[T^{L_{\ge0}}]\) for \(\|\sum a_qT^q\|_r=\sup_q |a_q|r^q\). The map \(D\to D_r\) extends to \(D_R\) since \(g\) becomes a unit and all \(f_i/g\) have norm at most one. In particular the radius-\(r\) Gauss seminorm gives a point of the Berkovich spectrum of \(D_R\).
+Call an element a sharp if it admits a compatible sequence of \(p\)-power roots. The Lean predicate \texttt{Good} also permits multiplication by a unit whose two directions are power-bounded. For a single fraction of such elements, simultaneous scaling by a large power of \(\pi\) makes both sequences integral. The ratio changes by a power-bounded unit with power-bounded inverse, so the same universal bounds apply.
 
-Consider \(c\in B[1/g]\) whose image in \(D_R\) has spectral norm at most \(1\). Expand \(c\) in \(D_r\). Its norm there is at most \(1\) and all its exponents belong to \(M\), since the inverse of \(g\) can be expanded by the geometric series at \(g(0)\). Truncate this expansion to exponents \(q<1\), obtaining \(c_0\). Although the truncation can be infinite, \(c_0\in B\) with \(\|c_0\|\le r^{-1}\). Indeed \(r^q\ge r\) on this range, so the unweighted coefficients still tend to zero off finite sets.
+For a finite list of these fractions with common denominator \(g\), first impose the single fraction \(\pi^k/g\) with \(k\) large enough that this is power-bounded on the given completed localisation. Such a \(k\) exists because \(g\) is invertible there. Now \(g\) is a unit, so the other fractions can be imposed one at a time. At each step the map to the given completed localisation extends by the universal property. At the end the prescribed bounds also give a map from the given localisation into the tower. Their composite on the given localisation is the identity, by uniqueness. A continuous retract of a perfectoid Tate ring is perfectoid in this setting. Indeed both maps preserve power-bounded elements, so boundedness and the Frobenius approximation pass to the retract. See SingleFraction.lean, ManyFractions.lean and PerfectoidRetract.lean.
 
-Write \(c=b/g^n\). The element \(b-g^n c_0\in B\) has no exponents below \(1\), as seen by expanding in \(D_r\). The map \(D\to D_r\) preserves coefficients. Dividing this numerator by \(T\) therefore gives an element of \(D\). Consequently \[
-d=\frac{c-c_0}{T}\in D[1/g],\qquad c=c_0+\psi(d)\text{ in }B_R.\tag{2}
-\] Its norm in \(D_r\) is at most \(r^{-1}\) by the series expansion. For any bounded multiplicative seminorm \(v\) of \(D_R\) restricting to the given norm of \(K\), if \(v(T)\le r\), then \(v(d)\le r^{-1}\). In fact \(v\) on \(D\) is bounded by the radius-\(r\) Gauss norm and extends to \(D_r\), where the same expression for \(d\) holds since \(g\) is a unit. If \(v(T)>r\), then \[
-v(d)\le\frac{\max\{v(c),v(c_0)\}}{v(T)}\le r^{-2}.
-\] These seminorms compute the spectral norm {[}1, Theorem 2.3.10{]}. Thus \(d\) ranges over a bounded subset of \(D_R\) by uniformity {[}1, Definition 2.8.1{]}. Equation (2) and continuity of \(\psi\) prove a uniform bound in \(B_R\) for all such \(c\).
+\subsubsection{A sharp approximation that works before uniformity}\label{a-sharp-approximation-that-works-before-uniformity}
 
-Finally, for any \(x\in B_R^\circ\), its image \(j(x)\) is power-bounded and hence has spectral norm at most one. Approximate \(x\) in \(B_R\) by elements of \(B[1/g]\). The images of all sufficiently close approximants have spectral norm at most one, by continuity and the ultrametric inequality. The preceding bound, independent of \(x\), passes to \(x\). Hence \(B_R^\circ\) is bounded, as required.
+Fix an integral sharp pseudouniformiser \(\pi\) with \(\pi^p\mid p\). The central estimate in SharpApproximation.lean has the following form. Given \(a\in A\) and \(k\geq 0\), we can choose a sharp \(a'\) such that for every continuous homomorphism \(\rho:A\to B\) to a Tate ring and every unit \(b\in B\), \[
+ \frac{\rho(a)}b,\ \frac{\rho(\pi^k)}b\in B^\circ
+ \quad\Longrightarrow\quad
+ \frac{\rho(a-a')}{\rho(\pi)b}\in B^\circ. \tag{2}
+\] The statement of \texttt{Step.approximate} asks for \texttt{Good} and the proof supplies the compatible roots explicitly. The bound tests power-boundedness directly, so it applies to a target whose uniformity has yet to be established.
 
-This proves stable uniformity on every rational presentation. The Buzzard--Verberkmoes theorem {[}1, Theorem 2.8.10{]} now gives sheafiness. In particular \[
-Y=\operatorname{Spa}(B,B^\circ)\longrightarrow X=\operatorname{Spa}(A,A^\circ)
-\] is a morphism of adic spaces with \(\Gamma(Y,\mathcal O_Y)=B\). Uniformity also holds on any affinoid open of \(Y\), since its ring of sections embeds topologically in the product of the rings on a finite rational cover, and the restriction of a power-bounded element is power-bounded. One can obtain the topological embedding from the sheaf equaliser and the open mapping theorem for Banach spaces over \(K\).
+First suppose \(a\in R\). For \(m\geq0\) define \(W_m\) as the ideal of \(R\) generated by the integral sharps \(z\) satisfying \[
+ \frac{\rho(z)}b\in B^\circ
+ \quad\text{whenever}\quad
+ \frac{\rho(a)}b,\ \frac{\rho(\pi^m)}b\in B^\circ .
+\] Every element of \(W_m\) satisfies the same bound. We have \(W_0=R\) and \(\pi^m\in W_m\). Also \(\pi W_m\subset W_{m+1}\), by testing a generator against \(b/\rho(\pi)\) and using that its product with \(\pi\) is again sharp.
 
-\subsection{Computing the actual fibres}\label{computing-the-actual-fibres}
+Every \(u\in W_m\) can be written \[
+ u=z+p v,\qquad z\text{ an integral sharp},\quad v\in W_m. \tag{3}
+\] For multiplication by a coefficient in \(R\), approximate the coefficient by a sharp modulo \(p\), which is possible by surjectivity of sharp modulo \(p\). For addition, take two sharps \(x,y\in W_m\) with compatible roots \(x_i,y_i\). If \(z\) is the sharp of their sum in the tilt, then \[
+ z\equiv (x_m+y_m)^{p^m}\pmod {p^{m+1}R}.
+\] This follows from additivity on the \(m\)-th coordinates modulo \(p\), followed by \(m\) successive \(p\)-th powers. Each mixed binomial coefficient is divisible by \(p\). For \(N=p^m\) the mixed monomial \(v_i=x_m^i y_m^{N-i}\) is sharp and satisfies the defining bound of \(W_m\) because \[
+ \left(\frac{\rho(v_i)}b\right)^N=
+ \left(\frac{\rho(x)}b\right)^i
+ \left(\frac{\rho(y)}b\right)^{N-i}.
+\] The remaining error lies in \(pW_m\) since \(p^m\in W_m\). Thus \(x+y-z\in pW_m\), proving (3) by induction over the ideal span.
 
-Fix any \(x\in X\). Write \((H,H^+)\) for the completed residue field with its valuation subring, and \(t\) for the image of \(T\). This convention includes points of higher rank. The field \(H\) is perfectoid. Indeed \(A\) is perfect, so the fraction field of \(A/\operatorname{supp}(x)\) is perfect, and roots of a Cauchy sequence are Cauchy in the characteristic-\(p\) rank-one norm used for completion. The field contains \(K\).
+Now \(a\in W_m\) for all \(m\). Starting from \(W_0=R\), write \(a=z+pv\) by (3). Since \(pv\in\pi W_m\subset W_{m+1}\) and \(a\) satisfies the defining bound for \(W_{m+1}\), the sharp \(z\) satisfies it too. It is therefore a generator of \(W_{m+1}\). Applying (3) at \(m=k\) proves (2) because \(\pi\mid p\). For arbitrary \(a\), apply the integral case to \(\pi^n a\) at level \(n+k\), then divide the sharp by \(\pi^n\) and use the test unit \(\rho(\pi)^n b\).
 
-We compute the base change to \(\operatorname{Spa}(H,H^+)\). To verify the fibre product in adic spaces it suffices to check compatible continuous maps of Huber pairs on complete affinoid test objects and then glue {[}2, Proposition 8.19{]}. Equivalently, one computes the completed tensor product and its integral plus ring {[}1, Definition 2.4.1{]}. In both cases below the resulting pair is sheafy.
+\subsection{3. Changing the chart}\label{changing-the-chart}
 
-\textbf{If \(t=0\)}, the map \(A\to H\) annihilates \(I\), since every positive monomial vanishes and finite sums are dense in \(I\). In any compatible pair of maps from \(B\) and \(H\) to a complete Hausdorff test ring, the map on \(B\) kills \(I\cdot UI\). This product is dense in \(UI\). For \(q\in G_{>0}\) write \(UT^q=T^{q/p}(UT^{q-q/p})\). By continuity the entire odd summand dies. The quotient by \(I\oplus UI\) is \(K\), and the fibre pair is exactly \((H,H^+)\). There is no surviving nilpotent at the origin. This is why the construction uses \(UI\) instead of \(UA\).
+In a complete separated Tate target, the estimate (2) is symmetric in \(a\) and \(a'\). Suppress \(\rho\). Suppose \(a'/b\) and \(\pi^k/b\) are power-bounded. For sufficiently large \(n\), so is \(\pi^n a/b\). If \(n>0\), apply (2) with denominator \(b/\pi^n\). It gives power-boundedness of \(\pi^{n-1}(a-a')/b\), hence also of \(\pi^{n-1}a/b\). Descend to \(n=0\) and use (2) once more.
 
-\textbf{If \(t\ne0\)}, put \[
-E=H[W]/(W^2-t),\qquad E^+=\text{integral closure of }H^+\text{ in }E.
-\] This is a finite étale algebra because \(2t\) is a unit. Give it its finite-dimensional topology. The plus ring contains the open subring \(H^+[W]\) and is contained in \(E^\circ\). The map \(B\to E\) sends \(a+Ui\) to \(a(x)+Wi(x)\) for \(a\in A, i\in I\). It is continuous and respects plus rings since \(W\) is integral and \(B^\circ=A^\circ\oplus U(I\cap A^\circ)\).
+Choose \(k\) as above for a chart with arbitrary denominator \(g\) and numerators \(f_i\). Approximate all of them with this same \(k\) and form the new chart with denominator \(g'\) and numerators \(f_i',\pi^k\). On the original chart, (2) shows that \(g'/g\) differs from \(1\) by a topologically nilpotent element. Its inverse is power-bounded by the geometric series. The bounds for \(f_i'/g'\) and \(\pi^k/g'\) follow. Symmetry yields the reverse comparison. The same retraction argument now proves perfectoidness of the original chart. This proves stable uniformity, as the numerators of a rational chart in a Tate ring generate the unit ideal whenever their ideal is open.
 
-For any compatible maps into a test pair \((C,C^+)\) the image of \(W\) is forced to equal the image of \(TU\in B\) divided by the image of \(t\in H^\times\). Its square is the image of \(t\) because \((TU)^2=T^3\). The identity \(T(Ui)=(TU)i\) forces the entire map on \(UI\). Conversely this gives a unique continuous map from \(E\), by its finite-dimensional topology. It sends \(E^+\) into \(C^+\) by integral closedness. Thus the fibre is the indicated affinoid, a finite disjoint union of perfectoid field spectra.
-
-All point fibres are therefore affinoid perfectoid. But if \(Y\) were a perfectoid space, characteristic \(p\) would make Frobenius bijective on its structure sheaf. More explicitly, any section has unique local roots on perfectoid affinoids, which agree on overlaps by restricting to a perfectoid affinoid basis. They glue to a global root. This contradicts the missing root in \(B\).
-
-\subsection{Related questions 4, 6 and 21}\label{related-questions-4-6-and-21}
-
-There are three consequences of the same ring calculation. The book already records related examples for 4 and 21, and points to seminormality for 6. The arguments here give direct verifications.
-
-\begin{itemize}
-\tightlist
-\item
-  \textbf{Problem 4.} The locus \(T\ne0\) is Zariski open and dense, and is perfectoid. Indeed each point there admits a rational neighbourhood \(|T|\ge |a|\) for a sufficiently small \(a\in K^\times\), by continuity. Its algebra agrees with the rational localisation of \(D\) by the conductor argument above. The complement is the single origin, since every positive-degree monomial has a power divisible by \(T\) in \(B\) and the support is closed. Every rational neighbourhood of the origin contains points with nonzero \(T\), by the small-radius argument. Also \(B\) is a domain and the Gauss point has zero support. The global ring is nevertheless imperfect.
-\item
-  \textbf{Problem 6.} Suppose a perfectoid Tate ring \(E\) under \(B\) admits a \(B\)-linear retraction \(s:E\to B\). This forces \(E\) to be nonzero of characteristic \(p\), hence perfect. The element \(U^p=UT^{(p-1)/2}\) belongs to \(B\). Take its unique \(p\)-th root \(v\) in \(E\). Then \(Tv=TU\) in \(E\) by injectivity of Frobenius, with the right side denoting the image of the element \(TU\in B\). Applying \(s\) gives \(Ts(v)=TU\) in \(B\). Cancellation in \(D\) gives \(s(v)=U\), impossible. Thus the stably uniform ring \(B\) is not sousperfectoid. Continuity of the putative splitting was not needed.
-\item
-  \textbf{Problem 21.} At every point of \(Y\) the completed residue field is perfectoid. Away from the origin this follows from the perfectoid neighbourhoods just exhibited, and at the origin the field is \(K\). This rules out stable uniformity alone as a sufficient additional condition. It does not address the finite étale tower case.
-\end{itemize}
-
-\subsection{Why finiteness matters}\label{why-finiteness-matters}
-
-The module \(I\) is not finitely generated over \(A\). If generators \(a_1,\dots,a_m\) existed, the open mapping theorem applied to \(A^m\to I\) would give a common bound on the norms of coefficients expressing \(T^{1/p^n}\) in those generators. But in each \(a_j\) the supremum of the coefficients in degrees \(0<q\le1/p^n\) tends to zero as \(n\to\infty\). The coefficient at \(1/p^n\) in such an expression would tend to zero instead of being one. Hence \(B\) is not finite over \(A\). The example makes no claim about a theorem with a finite morphism hypothesis.
-
-In fact there is a positive statement for finite morphisms in this equal-characteristic setting. Let \(A'\to B'\) be a continuous finite morphism of complete uniform Tate algebras over \(K\), with \(A'\) perfect. Assume all the completed point-fibre algebras are perfect. For any analytic point \(x\) of the base with completed residue field \(H\), the algebraic tensor \(B'\otimes_{A'}H\) already computes the completed fibre algebra. To see this, take a finite generating surjection \((A')^n\to B'\). This is an open map of Banach spaces over \(K\). The tensor is the quotient of \(H^n\) by the span of the relations, a closed subspace in finite dimension. The maps from \(B'\) and \(H\) into this quotient are continuous by openness, and the induced map to the completed tensor is continuous by finite-dimensionality. The two comparison maps are inverse on simple tensors and hence everywhere by density.
-
-The finite \(A'\)-module \(N=B'/(B')^p\), taken additively, now satisfies \(N\otimes_{A'}H=0\) for every \(x\). Indeed every element of the fibre is a \(p\)-th power and thus an \(H\)-linear combination of images of \(p\)-th powers in \(B'\). If \(N\) were nonzero, take a maximal ideal \(\mathfrak m\) in its support. Every maximal ideal of a unital Banach algebra is closed because the units form an open neighbourhood of \(1\). Berkovich nonemptiness applied to \(A'/\mathfrak m\) supplies an analytic point with support \(\mathfrak m\). Nakayama\textquotesingle s lemma gives \(N/\mathfrak m N\ne0\), which survives extension to \(H\), a contradiction. Thus \(B'\) is perfect, since uniformity also implies reducedness.
-
-\subsection{Consequence for Problem 40 with identity transition maps}\label{consequence-for-problem-40-with-identity-transition-maps}
-
-The same example yields a second obstruction to fibrewise perfectoid tilde-limits, different from the nonaffinoid components in the separate proof of Problem 40. Use the constant tower on \(Y\) over the affinoid perfectoid base \(X\), with every transition map the identity. Every fibre tower is constant on an affinoid perfectoid space. Here even the transition maps are finite étale, although \(Y\to X\) is not finite.
-
-Suppose \(Z\) were a perfectoid tilde-limit, and let \(f:Z\to Y\) denote the common projection. The map \(W=\operatorname{Spa}(D,D^\circ)\to Y\) induced by the inclusion lifts to \(\ell:W\to Z\), by the universal property on affinoid perfectoid test objects {[}4, Proposition 2.5{]}. Choose an affinoid open \(V\subset Z\) from the defining density cover {[}4, Definition 2.1{]} that contains the image of the origin of \(W\). For some sufficiently small \(r\in |K^\times|\), the entire closed disc \(W_r=\{|T|\le r\}\subset W\) maps into \(V\). Indeed the inverse image of \(V\) contains a rational neighbourhood of zero, and the small-radius estimates on the finitely many numerator and denominator series give this inclusion. The ring of \(W_r\) is \(D_r\) as above, by the Gauss description of the perfectoid closed disc.
-
-Let \(z=UT^{1/p}\in B\). The characteristic-\(p\) perfectoid space \(Z\) has a unique \(p\)-th root of \(f^*z\) on \(V\). Its image in \(D_r\) under \(\ell\) is the monomial of exponent \(e=(1/2+1/p)/p\notin M\). Consider the continuous functional extracting the coefficient of \(T^e\) in \(D_r\). Composing with restriction from \(V\) gives a continuous functional taking value \(1\) on this root.
-
-On the other hand, consider any affinoid open \(V'\subset Y\) through which \(V\to Y\) factors. A section on \(V'\) pulls back to \(D_r\). Its coefficient at \(e\) is zero. To see this, take a rational neighbourhood \(R\) of the origin in \(Y\) contained in \(V'\). There is some \(0<r'\le r\) with \(W_{r'}\) mapping to \(R\). We can shrink \(r'\) so the denominator is invertible in \(D_{r'}\) by its geometric expansion at zero. Then every element of \(B_R\) pulls back to a series supported in \(M\), first for \(B[1/g]\) and then by continuity. The map \(D_r\to D_{r'}\) preserves all coefficients, so this also proves the assertion in \(D_r\).
-
-Thus the functional annihilates the image of the entire direct limit in the density condition, although it is nonzero on the root. This contradiction rules out a perfectoid tilde-limit. The argument uses the full local density requirement, since failure of density on global sections alone would not suffice.
-
-\subsection{References}\label{references}
+The relevant Lean results are in ChangeBound.lean, ChangeChart.lean and PerfectoidStable.lean. They impose no common coefficient field and no hypothesis on a chosen presentation of a completed rational localisation.
+\clearpage
+\markboth{Problems 34 and 40}{}
+{\color{sea}\sffamily\bfseries PROBLEMS 34 AND 40}\par\vspace{3pt}
+\section{Perfectoid fibres and the identity tower}\label{p34}\label{p40}
+Let \(p\) be any odd prime. There is a morphism \(Y\to X\) of affinoid adic spaces in characteristic \(p\) with the following properties.
 
 \begin{itemize}
 \tightlist
 \item
-  {[}1{]} Kedlaya and Liu, \href{https://arxiv.org/pdf/1301.0792}{\emph{Relative p-adic Hodge theory: Foundations}}, especially Theorem 2.3.10, Definition 2.4.1, Definition 2.8.1, Theorem 2.8.10 and Proposition 3.1.7.
+  The base \(X\) is affinoid perfectoid. The total space \(Y\) is stably uniform, and its ring of sections on every open is uniform.
 \item
-  {[}2{]} Wedhorn, \href{https://arxiv.org/pdf/1910.05934\#page=79}{\emph{Adic Spaces}, Proposition 8.19}.
+  Every completed fibre \(Y_x\) is affinoid perfectoid, including the fibres over higher-rank points. The space \(Y\) admits no perfectoid atlas.
 \item
-  {[}3{]} Buzzard and Verberkmoes, \href{https://arxiv.org/pdf/1404.7020}{\emph{Stably uniform affinoids are sheafy}}.
-\item
-  {[}4{]} Blakestad et al., \href{https://arxiv.org/pdf/1804.04455\#page=4}{\emph{Perfectoid covers of abelian varieties}, §2.1}.
+  Take \(Y_n=Y\) at every stage, with all transitions equal to the identity. Each fibre tower has a perfectoid tilde-limit. The tower over \(X\) has no perfectoid tilde-limit.
 \end{itemize}
 
+This gives negative answers to \href{https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book\#Problem_34}{Problem 34} and \href{https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book\#Problem_40}{Problem 40} with the following convention for a point. For \(x\in X\) we take \[
+Y_x=Y\times_X\operatorname{Spa}(H(x),H(x)^+),
+\] where \(H(x)\) is the completed residue field and \(H(x)^+\) is the valuation ring of the extended valuation at \(x\). The square is a pullback in adic spaces. The use of the actual valuation ring retains the higher-rank data. The theorem also establishes that every completed residue field of \(Y\) is perfectoid.
+
+The proposer's comment on Problem 34 asserts an affirmative answer with affinoid perfectoid base, affinoid uniform source and affinoid perfectoid fibres. The example satisfies all three hypotheses with this convention for the fibres, so it contradicts that assertion as written. The structure map comes from an inclusion of complete Gauss algebras with infinitely many allowed exponents. The proof uses no finiteness condition on the structure map. For Problem 40 the transitions are identities, hence even finite étale. The conclusion concerns the general question and leaves the motivating family of multiplication maps on abelian varieties for separate study.
+
+\subsection{The three rings}\label{the-three-rings}
+
+Take a perfect nontrivially valued ultrametric field \(K\) of characteristic \(p\). In Lean one can take the algebraic closure of \(\mathbb F_p((u))\) with the extended norm. All the following algebras include completion of the coefficients. Put \(G=\mathbb Z[1/p]\), use \(U\) for the exponent coordinate, and write \(T=U^2\). Define \[
+M=(2G)_{\geq 0}\ \cup\ \{q\in G:q>1\}.
+\] Inside a complete valued field containing the Gauss group algebra on rational exponents, form the closures \[
+ A=K\langle U^q:q\in (2G)_{\geq0}\rangle,\quad
+ B=K\langle U^q:q\in M\rangle,\quad
+ D=K\langle U^q:q\in G_{\geq0}\rangle .
+\] The Gauss norm of a finite sum is the largest coefficient norm. It is multiplicative, as is seen by clearing denominators and using the polynomial Gauss norm. Each ring is a complete uniform Tate domain with unit ball equal to its ring of power-bounded elements. The inclusions \(A\subset B\subset D\) are isometries.
+
+Frobenius on \(A\) and on \(D\) is bijective. On finite sums one takes roots of the coefficients and divides the exponents by \(p\). The identity \(\|a^p-b^p\|=\|a-b\|^p\) gives the extension to the completion. The characteristic-\(p\) criterion gives perfectoidness. Also \[
+ TD\subset B,\qquad TD^\circ\subset B^\circ
+\] since shifting any nonnegative exponent by \(2\) lands in \(M\).
+
+Oddness of \(p\) gives \(1\notin 2G\). Every element of \(B\) has coefficient zero at exponent \(1\), by continuity of coefficient extraction. Thus \(U\notin B\). Yet \(T,TU,U^p\) all belong to \(B\), and \[
+ (TU)^p=T^p U^p.
+\] In a perfect characteristic-\(p\) target the root \(y\) of the image of \(U^p\) must satisfy \(Ty=TU\), by injectivity of Frobenius. In \(B\) this is impossible by cancellation in \(D\). This one equation will also obstruct density on every candidate limit.
+
+\subsection{Stable uniformity}\label{stable-uniformity}
+
+Here is the algebraic estimate used before completion. Fix rational data with denominator \(s\) and finite list of numerators \(f_i\). Put \(C\) equal to the completed rational localisation of \(B\). If \(T\) becomes a unit in \(C\), the coefficient map extends continuously to \(D\) by sending \(d\) to the image of \(Td\) divided by the image of \(T\). Multiplication is respected by cancellation. The completed rational localisation of \(D\) with the same data now maps back to \(C\), since the denominator is a unit and the prescribed fractions are power-bounded there. The two rational localisations are isomorphic by uniqueness on the dense algebraic localisations and the formula for the extension on \(D\). This case gives a perfectoid chart.
+
+Suppose \(T\) is a nonunit in \(C\), so \(s\ne0\). Let \(J=\sqrt{TB}\). Each positive monomial of \(B\) lies in \(J\) since some power has exponent greater than \(3\). Consequently each \(b\in B\) can be written modulo \(J\) as \(c+e\) with \(c\in K\) and \(e\in B\) of arbitrarily small norm, by finite approximation. No member of \(J\) becomes a unit in \(C\).
+
+First choose the approximation to \(s\) with \(\|e\|<\delta\), where \(\delta>0\) is small enough that any element of norm below \(\delta\) divided by \(s\) becomes topologically nilpotent in \(C\). Then \(|c|\geq\delta\), since otherwise \(s-c-e\in J\) would become a unit. Thus \(c+e\) is a unit of \(B\) and its inverse \(u\) satisfies \(1-su\in J\). Next approximate \(f_i u\) modulo \(J\) by \(a_i=c_i+e_i\) with \(\|e_i\|<1\). This gives \(f_i-sa_i\in J\). If \(|c_i|>1\), the element \[
+ 1-c_i^{-1}(f_i/s-e_i)
+\] is a unit in \(C\) by power-boundedness of \(f_i/s\). This would make \(f_i-sa_i\) a unit there. Hence \(a_i\in B^\circ\).
+
+Work inside \(D[1/s]\) with the algebraic rings of definition \[
+ W=B^\circ[f_i/s],\qquad V=D^\circ[f_i/s],\qquad E=D^\circ+TV .
+\] Let \(w\in K\) satisfy \(0<|w|<1\). We claim there is a single integer \(N\geq0\) such that \[
+ w^N (V\cap B[1/s])\subset W. \tag{1}
+\] Indeed \(1-su\in J\) implies that \(s\) has an inverse modulo \(TB\), by a finite geometric sum. Every element of \(B[1/s]\) therefore belongs to \(B+TB[1/s]\) and so belongs to \(E\) after multiplying by a suitable power of \(w\).
+
+For \(x=f_i/s\), write \((x-a_i)^m=Tz\) for some \(m>0\) and \(z\in B[1/s]\). One power of \(w\) takes \(z\) into \(V\). This same power takes \((x-a_i)^k\) into \(TV\) for all \(k\geq m\). Increase it to take the finitely many lower powers into \(E\). Expanding \(x^k\) now gives the same bound for all powers of \(x\). Multiplying the finitely many bounds for the generators gives \(w^N V\subset E\). Since \(TD^\circ\subset B^\circ\), we have \(TV\subset W\). Finally \(D^\circ\cap B[1/s]=B^\circ\). To see this, write such an element as \(b/s^k=d\in D^\circ\). Choose \(v\in B\) with \(1-s^k v\in TB\). Then \(d=bv+(1-s^kv)d\in B\) and its norm is at most one. Subtracting the \(TV\) term proves (1).
+
+The rational localisation of \(D\) is uniform, and uniformity is equivalent before and after separated completion. Thus one common power of \(w\) takes all power-bounded elements of the algebraic rational localisation of \(D\) into \(V\). The map from \(B[1/s]\) preserves power-boundedness. Estimate (1) gives uniformity there and then in \(C\). This argument avoids any need for injectivity after completion.
+
+Stable uniformity yields sheafiness. Write \(Y=\operatorname{Spa}(B,B^\circ)\) and \(X=\operatorname{Spa}(A,A^\circ)\). On any open of \(Y\) the sheaf equaliser for a rational cover induces the section topology from the product of the rational section rings. Power-bounded elements restrict to power-bounded elements. Each coordinate is therefore bounded, and the induced topology gives boundedness on the original open.
+
+\subsection{The completed fibres}\label{the-completed-fibres}
+
+Fix \(x\in X\), abbreviate its completed pair by \((H,H^+)\), and form the completed pushout of Huber pairs of \(B\) and \(H\) over \(A\). Write \((F,F^+)\) for this pair with structural maps \(a\) and \(j\), respectively. The field \(H\) is perfect. Indeed the fraction field of the quotient of \(A\) by the support of \(x\) is perfect, and taking roots preserves Cauchy families by the valuation identity for \(p\)-th powers.
+
+We produce ring homomorphisms whose \(p\)-th powers are the maps \(a\) and \(j\). The map \(j\) has this property by composing with inverse Frobenius on \(H\). Write \(t\) for the image of \(T\) in \(H\).
+
+\begin{itemize}
+\tightlist
+\item
+  If \(t\ne0\), then \(a(T)\) is a unit and the same formula \(d\mapsto a(Td)/a(T)\) extends \(a\) continuously to \(D\). Inverse Frobenius on \(D\) now gives the required homomorphism on \(B\).
+\item
+  If \(t=0\), every positive monomial of \(A\) vanishes in \(H\) since some \(p\)-power is a positive power of \(T\). For \(q>1\) with \(q\in G\), choose \(r\in 2G\) with \(0<r<q-1\). Then \(U^q=U^r U^{q-r}\) with the first factor a positive monomial of \(A\) and the second in \(B\). Thus \(a\) kills every positive monomial of \(B\), and by continuity factors through the constant term in \(H\). Again inverse Frobenius on \(H\) suffices. This calculation excludes surviving nilpotents coming from the extra monomials at \(t=0\).
+\end{itemize}
+
+The root maps are continuous and preserve the plus rings by integral closedness. They agree on \(A\) because every element of \(A\) is a \(p\)-th power. The universal property of the completed pushout gives an endomorphism \(k\) of the pair \((F,F^+)\). Its composite with Frobenius is the identity since this holds on both structural maps. Ring homomorphisms commute with Frobenius, so \(k\) is a two-sided inverse. This proves perfectoidness and sheafiness of the completed pair. The affinoid pullback theorem then identifies its space with \(Y_x\) in the category of adic spaces.
+
+If \(Y\) admitted a perfectoid atlas, each chart would have characteristic \(p\) via its structural map from \(B\). Its section rings on every open would be perfect, using rational perfectoid localisations and sheaf gluing. For any global section, the local \(p\)-th roots agree on all overlaps by uniqueness, so they glue. Injectivity is local as well. Thus \(B=\Gamma(Y,\mathcal O_Y)\) would be perfect, contradicting the missing monomial.
+
+\subsection{Removing the origin and testing splittings}\label{removing-the-origin-and-testing-splittings}
+
+For Problem 4 the principal Zariski open \(T\ne0\) is dense in the adic topology. Its complement is just the origin. Indeed a valuation killing \(T\) kills every positive monomial. Continuity reduces its values on \(B\) to values on the completed scalar field. The integral subring contains the valuation ring of that field, and continuity excludes the trivial coarsening. To see density, take any rational neighbourhood of the origin. Its denominator has nonzero constant term. Replacing \(U\) by a sufficiently small nonzero scalar multiple of \(U\) makes the Gauss norms of the positive-degree tails of the finitely many defining functions strictly smaller than the norm of that constant term. This gives a point in the same rational open where \(T\) is nonzero.
+
+Each point of the principal open belongs to a rational neighbourhood on which \(T\) is invertible. The comparison with \(D\) above makes every such neighbourhood perfectoid. Thus FibreStableOpen.lean gives a proper dense perfectoid open in a sheafy affinoid with nonperfectoid global ring.
+
+For Problem 6 suppose \(f:B\to E\) were a map into a perfectoid Tate ring with a retraction \(s\) satisfying \(s(f(b)y)=b\,s(y)\). The retraction implies that \(E\) is nonzero, hence the prime is \(p\) and \(E\) is perfect. Let \(y^p=f(U^p)\). The identity \((TU)^p=T^pU^p\) forces \(f(T)y=f(TU)\). Applying \(s\) gives \(T s(y)=TU\), which contradicts the missing coefficient of exponent one in \(B\). This proves the obstruction to a splitting without using additivity or continuity of \(s\).
+
+\subsection{The identity tower and local density}\label{the-identity-tower-and-local-density}
+
+Use \href{https://arxiv.org/pdf/1804.04455\#page=4}{Blakestad et al., Definition 2.1}. For the identity tower on \(Y\) the compatible maps \(Z\to Y_n\) all equal a single \(f\). The space of compatible sequences in the product is homeomorphic to \(|Y|\) by projection to level zero. A tilde-limit must therefore give a homeomorphism \(|f|\). On a covering by open affinoids \(V=\operatorname{Spa}(R,R^+)\subset Z\), the ring map from the direct limit of the section rings of all affinoid opens at all levels through which \(V\) factors must have dense image in \(R\).
+
+The image of a colimit of commutative rings in \(R\) is the subring generated by the individual images. AdicTowerRingImage.lean constructs the diagram indexed by increasing level and reverse inclusion of factoring affinoids. The theorem \texttt{approximation\_eq\_colimit\_image} identifies the approximation subring in the limit definition with the image of the canonical map from this categorical colimit. Indeed every structural map factors through this subring, so the colimit map does as well. Conversely every generator is in its image. In our tower, any finite ring expression in pulled back sections comes from a section on a single open of \(Y\) containing \(f(V)\), by restricting all sections to the intersection of their opens.
+
+Each fibre tower has the fibre itself as a perfectoid tilde-limit. For the global tower suppose \(Z\) were perfectoid, and take a density chart \(V\) above the origin \(o\) of \(Y\) given by evaluation at \(U=0\). Its ring \(R\) is perfect by applying the preceding gluing argument on the intersections of \(V\) with a perfectoid atlas of \(Z\). This allows the density chart to be chosen independently of the atlas. The set \(f(V)\) is open, so choose a rational neighbourhood \(L\) of \(o\) contained in \(f(V)\).
+
+Choose \(\lambda\in K\) with \(0<|\lambda|<1\). Scaling \(U^q\mapsto\lambda^{nq}U^q\) defines contractions \(\sigma_n\) on \(B\), using the compatible roots in \(K\). They converge pointwise in norm to the constant term by polynomial approximation. Eventually the entire induced image of \(Y\) lies in \(L\). Indeed the denominator tends to a nonzero constant and each numerator tends to a constant of at most its norm. After division by that denominator constant the numerator images lie in \(B^\circ\), and the denominator image is a unit of \(B^\circ\) with inverse in \(B^\circ\). These bounds hold at every adic point.
+
+Fix such an \(n\), put \(d=\lambda^n\), and let \(v\) be the image of the Gauss point under this contraction. Sections over \(L\) pull back by the contraction to elements of \(B\). For every \(b\in B\), \[
+ \|\sigma_n(T)b-\sigma_n(TU)\|
+   = |d|^3\,\|d^{-1}b-U\|\ \geq\ |d|^3\delta
+\] for a fixed \(\delta>0\) since \(B\) is closed and \(U\notin B\). Choose \(c\in K^\times\) with \(|c|\leq |d|^3\delta\). It follows that \(|Ts-TU|_v\geq |c|_v\) for every section \(s\) from any open containing \(f(V)\), by restriction to \(L\) and pullback. At a point \(v'\in V\) above \(v\), compatibility of the stalk valuations transfers the inequality to \(R\).
+
+Write \(j\) for the map \(B\to R\). All direct-limit approximants avoid the open subset \[
+ \{r\in R: |j(T)r-j(TU)|_{v'}<|j(c)|_{v'}\}.
+\] This subset is nonempty because \(R\) is perfect and solves \(j(T)y=j(TU)\). Openness follows from continuity of the valuation. This contradicts the required density.
+
+\subsection{Lean entry points}\label{lean-entry-points}
+
+\begin{itemize}
+\tightlist
+\item
+  AdicFibreResults.lean contains \texttt{LocalPerfectoid.Fibres.problem34} for every odd prime and \texttt{problem34\_three} with no parameters. Its predicate \texttt{FibreCounterexample} includes completed pushouts, adic pullbacks, uniformity of all section rings and failure of \texttt{PerfectoidAtlas}.
+\item
+  AdicTowerResults.lean contains \texttt{Tower.problem40} and \texttt{problem40\_three}. The predicate \texttt{IdentityTowerCounterexample} quantifies over every completed fibre and rules out any global perfectoid tilde-limit for the identity tower.
+\item
+  AdicTowerTilde.lean spells out the compatible projections, product topology and dense approximation rings. AdicTowerObstruction.lean produces a chart from a putative limit, and AdicTowerLimit.lean proves the contradiction on such a chart.
+\end{itemize}
+
+\subsection{Where finiteness matters}\label{where-finiteness-matters}
+
+See FiniteAdicFibres.lean. The theorem \texttt{problem34\_nonfinite\_three} includes the failure of module finiteness. There is a positive result with that extra assumption. For a finite continuous map from a perfectoid Tate ring to a complete Hausdorff uniform Tate ring in characteristic \(p\), \texttt{problem34\_finite} identifies perfectoidness of the target with perfectoidness of its completed Huber-pair fibres. For a sheafy target \texttt{problem34\_finite\_space} gives the corresponding criterion for a perfectoid atlas. The argument uses injectivity of the algebraic fibre into the completed fibre over each maximal support. It proves that reducedness of those completed fibres already suffices.
+
+For Problem 21 the field test by itself fails on \(B\). One additional condition admits a precise formulation. Suppose the ring is complete, Hausdorff and uniform of characteristic \(p\), and all its completed residue fields are perfectoid. Fix any pseudouniformizer \(w\). For each power-bounded \(a\) require a single power-bounded \(b\) whose value differs from the unique \(p\)-th root of \(a\) in each completed residue field by at most \(|w|\) there. This one simultaneous approximation for each \(a\) is necessary and sufficient, by ResidueCriterion.lean. Taking \(p\)-th powers turns the bound into divisibility of \(a-b^p\) by \(w^p\) in the power-bounded subring. One can iterate at that same precision. The criterion works for the space as well when the pair is sheafy.
 \clearpage
 \markboth{Problem 35}{}
 {\color{sea}\sffamily\bfseries PROBLEM 35}\par\vspace{3pt}
-\section{An obstruction to stable uniformity}\label{p35}
-\emph{Mathematical argument for review.}
+\section{Two discs glued at increasingly many points}\label{p35}
+\textbf{Theorem.} There exists a complete Hausdorff uniform Tate ring \(A\) for which no morphism of Huber pairs
 
-\href{https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book\#Problem_35}{Problem 35 of the Nonarchimedean Scottish Book} asks whether one can always map a Tate Huber pair to a stably uniform Huber pair while preserving the adic spectrum and its completed residue fields.
-
-\textbf{Claim.} There is a complete uniform Tate Huber pair \((A,A^\circ)\) over \(K=\mathbf C_p\) for which no morphism \[
-  f:(A,A^\circ)\longrightarrow(B,B^+)
-\] to a stably uniform Huber pair induces both a bijection on adic spectra and isomorphisms on all completed residue fields. A bijection is all the argument needs from the asserted homeomorphism.
-
-The idea is to put infinitely many smooth rigid curves in a single bounded product. Shrinking a fixed coordinate makes the comparison between the quotient norm and the spectral norm arbitrarily bad as one varies the curve. The key to the argument is that every smooth rigid test of \(A\) still receives analytic functions from \(B\). Thus passing to \(B\) cannot evade all of these norm estimates.
-
-\subsection{1. A rigidity lemma for smooth tests}\label{a-rigidity-lemma-for-smooth-tests}
-
-Write \(\mathcal H(x)\) for the completed residue field of an adic point, with its distinguished valuation subring \(\mathcal H(x)^+\) for the full valuation. The topological field alone need not remember the higher-rank valuation.
-
-\textbf{Lemma.} Suppose \(f:(A,A^+)\to(B,B^+)\) is a morphism of complete uniform Tate Huber pairs over \(K=\mathbf C_p\) inducing a bijection of adic spectra and isomorphisms of completed residue fields. For every smooth affinoid rigid \(K\)-space \(X=\operatorname{Spa}(D,D^\circ)\) and morphism \[
-  \alpha:(A,A^+)\longrightarrow (D,D^\circ)
-\] of Huber pairs over \(K\), there exists a continuous \(K\)-algebra homomorphism \(\beta:B\to D\) with \(\beta f=\alpha\) and \(\beta(B^+)\subseteq D^\circ\).
-
-Here the map \(\alpha\) is an ordinary continuous ring map respecting the indicated plus rings. We need no sheaf condition on the presentation by \(A\).
-
-\subsubsection{Lifting to valued fields}\label{lifting-to-valued-fields}
-
-For any complete nonarchimedean field \(C\) over \(K\) and an open bounded valuation subring \(C^+\subseteq C^\circ\) containing \(\mathcal O_K\), every given Huber-pair map \((A,A^+)\to(C,C^+)\) over \(K\) admits a unique extension to \((B,B^+)\). Indeed the valuation with ring \(C^+\) induces a point \(x\) of \(\operatorname{Spa}(A,A^+)\), over which there is exactly one point \(y\) of \(\operatorname{Spa}(B,B^+)\). Use the composite \[
- B\longrightarrow \mathcal H(y)
-  \xrightarrow{\ \sim\ } \mathcal H(x)\longrightarrow C,
-\] where the middle arrow is the inverse of the map induced by \(f\). The last arrow extends the given embedding of the fraction field of \(A/\operatorname{supp}(x)\). The topology on this fraction field is the one induced by its valuation. The full valuation subrings agree under the middle identification. In fact the valuation of \(x\) is the restriction of that of \(y\), and the corresponding valuation subrings in the completed fields are the closures of those in the dense residue fields. Equivalently, the full valuation subring is clopen, so membership is detected on sufficiently close approximations. This also proves that the composite respects plus rings. Any extension has point \(y\) and induces the same field map on the dense residue field of \(x\), hence the same map on \(\mathcal H(y)\).
-
-Two extensions to an affinoid perfectoid test \((R,R^+)\) of a fixed map from \(A\) therefore coincide. Evaluate at all points of \(\operatorname{Spa}(R,R^+)\) and use the injectivity of \(R\to\prod_t\mathcal H(t)\), which follows from uniformity and separatedness of the perfectoid ring \(R\).
-
-\subsubsection{Existence on perfectoid tests by v-descent}\label{existence-on-perfectoid-tests-by-v-descent}
-
-Fix an affinoid perfectoid space \(T=\operatorname{Spa}(R,R^+)\) over \(K\) and a map \(T\to X\). We show that the composite \(A\to D\to R\) admits an extension \((B,B^+)\to(R,R^+)\). We can suppose that \(T\) is nonempty.
-
-For every point \(t\in T\) choose a completed algebraic closure \(C_t\) of \(\mathcal H(t)\) and extend its full valuation to \(C_t\), with ring \(C_t^+\). One can first complete the algebraic closure for the rank-one norm and then extend the refinement on the residue field. In particular \(\mathfrak m_{C_t}\subseteq C_t^+\subseteq\mathcal O_{C_t}\), where the outside rings refer to the rank-one norm. Normalize that norm on each \(C_t\) by its restriction to \(K\). Put \(\pi=p\) and set \[
-  S^\circ=\prod_t\mathcal O_{C_t},\qquad S=S^\circ[1/\pi],
-  \qquad S^+=\prod_t C_t^+ .
-\] The ring \(S\) is the Banach algebra of bounded families with its supremum norm. This is an affinoid perfectoid pair. Indeed the norm is power-multiplicative and complete, Frobenius on \(S^\circ/p\) is surjective coordinatewise, and \(S^+\) is integrally closed, lies in the power-bounded subring and contains \(\pi S^\circ\).
-
-The maps \(R\to C_t\) give a continuous map \(R\to S\) respecting plus rings. By the field argument the maps from \(A\) to the \(C_t\) extend to \(B\) and these also give a continuous map \((B,B^+)\to(S,S^+)\). To check boundedness and continuity in both assertions, observe that \(R^+\) and \(B^+\) map into \(S^+\), and for a uniform Tate ring over \(K\) the powers of \(\pi\) times its open bounded plus ring form a basis of neighbourhoods of zero. Inverting \(\pi\) recovers the whole ring.
-
-The morphism \(V=\operatorname{Spa}(S,S^+)\to T\) is surjective since each projection to \(C_t\) exhibits a point over \(t\). It is quasicompact since inverse images of rational opens are rational opens and the target has a basis of quasicompact rational opens. Thus it is a v-cover by \href{https://arxiv.org/pdf/1709.07343\#page=39}{Scholze, \emph{Étale cohomology of diamonds}, Definition 8.1(iii)}.
-
-For any two morphisms from an affinoid perfectoid space \(Q\) to \(V\) that induce the same morphism to \(T\), the resulting maps \(B\to\mathcal O(Q)\) agree. They agree on \(A\), so this follows from the uniqueness on perfectoid tests proved above. Hence the images of the elements of \(B\) and \(B^+\) descend along the v-cover by \href{https://arxiv.org/pdf/1709.07343\#page=43}{Scholze, Theorem 8.7}, which gives the sheaf property for both \(\mathcal O\) and \(\mathcal O^+\). The descended map is a ring homomorphism by uniqueness of descent. It is continuous since it carries \(B^+\) to \(R^+\) and fixes \(\pi\). It extends the prescribed map from \(A\). Uniqueness on perfectoid tests gives functoriality in \(T\to X\) without making any functorial choices of the fields \(C_t\).
-
-\subsubsection{Recovering analytic functions}\label{recovering-analytic-functions}
-
-For \(b\in B^+\) this functorial construction defines a morphism \(X^\diamond\to(\mathbb B_K^1)^\diamond\) over \(\operatorname{Spd}K\), where \(\mathbb B_K^1\) is the closed unit disc. Indeed on perfectoid spaces over \(K\) it assigns to every \(T\to X\) the section of \(\mathcal O^+(T)\) defined by \(b\). Affinoid perfectoids suffice by gluing, and equivalently a test over \(\operatorname{Spd}K\) carries its specified untilt over \(K\).
-
-Since \(X\) and the disc are smooth and hence seminormal, \href{https://www.math.uni-bonn.de/people/scholze/Berkeley.pdf\#page=88}{Scholze--Weinstein, \emph{Berkeley Lectures on p-adic Geometry}, Proposition 10.2.3} gives a unique rigid map \(X\to\mathbb B_K^1\). Its coordinate is an element of \(D^\circ\). Addition, multiplication and the prescribed restriction to \(A^+\) can be checked on the perfectoid tests, using faithfulness. This gives \(B^+\to D^\circ\). Inverting \(\pi\) proves the lemma.
-
-The characteristic-zero hypothesis enters here. The proof does not apply the full faithfulness theorem to either \(A\) or \(B\).
-
-\subsection{2. A bounded product of smooth affinoids}\label{a-bounded-product-of-smooth-affinoids}
-
-Let \(n\) run over positive odd integers and write \(m_n=(n-1)/2\). Define \[
- D_n=K\langle W,X\rangle/(X^2-W^n-\pi^n).
-\] Each \(D_n\) is smooth over \(K\). The two partial derivatives cannot vanish simultaneously on the curve, since \(W=X=0\) fails the equation and \(K\) has characteristic zero.
-
-By division by the monic polynomial in \(X\) the normal form is \(a(W)+Xb(W)\), with norm \[
- \|a+Xb\|_n=\max(\|a\|_{\mathrm G},\|b\|_{\mathrm G}).
-\] For clarity, the relation \(X^2=W^n+\pi^n\) replaces each power of \(X\) by a term of norm at most one. Thus reduction to normal form is contractive, extends from polynomials to restricted power series and gives exactly the quotient norm. Uniqueness also follows from Weierstrass division.
-
-This norm is multiplicative. Its unit ball modulo elements of norm less than one is \(k[W,X]/(X^2-W^n)\), where \(k\) is the residue field of \(K\). This is a domain since \(n\) is odd, including when \(p=2\). Rescale each nonzero normal form to norm one by a coefficient of maximal absolute value, and apply the domain property to the product of the reductions. Consequently \(D_n^\circ\) is its closed unit ball.
-
-Take \[
-  A=\{(a_n)\in\prod_n D_n:\sup_n\|a_n\|_n<\infty\},
-  \qquad A^+=A^\circ=\prod_n D_n^\circ .
-\] The supremum norm is complete and power-multiplicative. The ring \(A\) is a uniform Tate \(K\)-algebra with topologically nilpotent unit \(\pi\). The unit ball is an open integrally closed ring of integral elements. Write \(w\) for the bounded family with coordinate \(W\) everywhere, \(e_n\) for the idempotent of the \(n\)th factor, and \(x_n\) for the element supported on that factor with value \(X\). Then \[
-  x_n^2=e_n(w^n+\pi^n).
+\[
+  f\colon (A,A^\circ)\longrightarrow (B,B^+)
 \]
 
-\subsection{3. One rational chart rules out every proposed target}\label{one-rational-chart-rules-out-every-proposed-target}
+to a stably uniform Tate ring induces both a bijection on adic spectra and isomorphisms on all completed residue fields.
 
-Suppose a morphism to \((B,B^+)\) as in the claim exists. The image of \(\pi\) makes \(B\) Tate. We may replace \(B\) by its separated completion. Completion preserves the adic spectrum and the completed residue fields, and the completed rational localisations agree before and after completion by their universal property. See \href{https://arxiv.org/pdf/1910.05934\#page=68}{Wedhorn, \emph{Adic Spaces}, Proposition 7.48} for invariance of the spectrum. Stable uniformity, applied to the whole rational open, now gives uniformity of \(B\). We use the same letters for elements and their images.
+This gives a negative answer to \href{https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book\#Problem_35}{Problem 35 of the Nonarchimedean Scottish Book}, since a homeomorphism would in particular give a bijection. The theorem is \texttt{problem35} in \texttt{LocalPerfectoid/Problem35.lean}. The definition \texttt{NoStableReplacement} allows arbitrary target universes and imposes no completeness assumption on \(B\). A continuous unital map from a Tate ring to any Huber ring sends a topologically nilpotent unit to a topologically nilpotent unit, so the Tate hypothesis on the target is automatic. The isomorphisms in \texttt{ResidueIsos} are topological field isomorphisms compatible with the maps of the source ring into the completed residue fields.
 
-Apply the lemma to each projection \(A\to D_n\). We obtain extensions \(\beta_n:B\to D_n\) carrying \(B^+\) into \(D_n^\circ\). This step does not require classifying the additional points of the adic spectrum of a bounded product.
+The obstruction occurs on one rational subdomain. We construct a sequence of elements that become power-bounded there. If the target were stably uniform, we could clear their denominators modulo one coordinate using a single exponent. We detect the failure of this bound by comparing values at the origins of two discs. The main estimate is a Schwarz inequality derived from approximation in individual residue fields.
 
-Consider the single rational open \(|w|\le|\pi|\) with denominator \(\pi\) and numerators \(w,\pi\). The numerators generate the unit ideal. The completed coordinate ring is \[
-  C=B\langle w/\pi\rangle,\qquad C_0=\overline{\operatorname{im}(B^+[w/\pi]\to C)} .
-\] Here \(B^+\) is an open bounded ring of definition, so the sets \(\pi^r C_0\) form a basis of neighbourhoods of zero. For each \(n\) put \(g_n=\pi^{-m_n}x_n\in C\). Then \[
- g_n^2=\pi e_n\big(1+(w/\pi)^n\big)\in\pi C_0.
-\] In particular all \(g_n\) are power-bounded, since even powers lie in \(C_0\) and odd powers in \(g_nC_0\). Uniformity of \(C\) would give a single integer \(N\ge0\) such that \(g_n\in\pi^{-N}C_0\) for all \(n\).
+\subsection{1. The ring and its test elements}\label{the-ring-and-its-test-elements}
 
-But \(\beta_n\) followed by \(W\mapsto\pi Y\), \(X\mapsto X\) extends continuously to a map \[
- C\longrightarrow E_n=K\langle Y,X\rangle/(X^2-\pi^n(1+Y^n)).
-\] Give \(E_n\) the quotient norm, again the maximum of the Gauss norms of the two coefficients in the monic normal form. This norm is complete and submultiplicative. No multiplicativity on \(E_n\) is asserted. Substitution takes \(D_n^\circ\) into its closed unit ball, and \(w/\pi\) goes to \(Y\). Therefore \(C_0\) maps into that same unit ball. This proves continuity for the localisation topology and justifies extension to its separated completion.
+Let \(K\) be an algebraically closed nonarchimedean normed field and choose \(\pi\in K\) with \(0<\rho=|\pi|<1\). We will take \(K=\mathbf{C}_3\) and \(\pi=3\). For each \(i\geq 0\) choose a set \(S_i\subset K\) of size \(m_i=2(i+1)\) such that
 
-The image of \(g_n\) is \(\pi^{-m_n}X\), of quotient norm \(|\pi|^{-m_n}\). The purported common bound would imply \(m_n\le N\) for every odd \(n\), a contradiction. Thus \(C\) fails uniformity, contradicting stable uniformity of the proposed target.
+\[
+ |a|=\rho \quad(a\in S_i),\qquad
+ |a-b|=\rho \quad(a,b\in S_i,\ a\ne b).
+\]
 
-\subsection{4. Optional domain variant}\label{optional-domain-variant}
+To construct such sets, first build finite sets of units at pairwise distance one. Given such a set \(E\), choose a root of \(X\prod_{e\in E}(X-e)=1\). Its norm cannot exceed one, since then all factors would have norm greater than one. Thus every factor has norm at most one, and the product forces equality for each factor. Adjoin this root and repeat. Scaling by \(\pi\) gives the desired sets (\texttt{GluedDisc.unitPoints} and \texttt{GluedDisc.Data.ofAlgClosed} in \texttt{GluedDiscPoints.lean}).
 
-One can remove the idempotents. Take the norm completion of the increasing union over finite subsets \(F\) of the positive odd integers of \[
- A_F=K\langle W,T_i,X_i\ (i\in F)\rangle/
-       (X_i^2-W^iT_i-\pi^i\ (i\in F)).
-\] Use the maximum coefficient norm in the monic basis of squarefree products of the \(X_i\) over \(K\langle W,T_i\rangle\). The reductions are free over \(k[W,T_i]\) and therefore inject into their localisations at \(W\). After inverting \(W\) one can eliminate all \(T_i\), leaving \(k[W,W^{-1},X_i]\). This proves multiplicativity at each stage by the same reduction argument. The transitions are isometric, and multiplicativity passes to the completion, giving a uniform Tate domain.
+Let \(D\) be the set of real-valued multiplicative nonarchimedean seminorms \(v\) on \(K[T]\) extending \(|\cdot|\) with \(v(T)\leq 1\). Give it the topology of pointwise convergence. Write \([a]\) for evaluation at \(a\) followed by \(|\cdot|\), whenever \(|a|\leq 1\).
 
-For each \(n\) map to \(D_n\) by \(W\mapsto W\), \(T_n\mapsto1\), \(X_n\mapsto X\) and \(T_i\mapsto0\), \(X_i\mapsto\pi^{i/2}\) for \(i\ne n\), choosing square roots in \(K\). These compatible maps on the finite stages are contractive. The lemma and the proof in §3 apply with \(w=W\) and \(x_n=X_n\). The square of \(g_n\) is now \(\pi(1+(W/\pi)^nT_n)\), again in \(\pi C_0\), and its image in \(E_n\) is unchanged.
+Form the ring \(L\) of families \((P_i,Q_i)_{i\geq 0}\) of pairs of polynomials in \(K[T]\) subject to
 
+\[
+ P_i(a)=Q_i(a)\quad(a\in S_i),\qquad
+ v(P_i),v(Q_i)\leq 1\quad(v\in D).
+\]
+
+Write \(u\) for the diagonal scalar \(\pi\) and \(w\) for the diagonal variable \(T\). Put \(R=L[1/u]\), with neighbourhood basis \(u^nL\) at zero, and \(A=\widehat R\). Inverting \(u\) gives one common denominator for the entire family. The coordinate maps \(\ell_i,r_i\colon R\to K[T]\) still agree after evaluation at every point of \(S_i\).
+
+The open subring \(L\) is bounded, so \(L\subseteq R^\circ\). If \(z\in R^\circ\), there is an \(n\) such that \(u^nz^j\in L\) for all \(j\geq 0\). For \(\alpha=\ell_i\) or \(r_i\), we get \(\rho^n v(\alpha z)^j\leq 1\) for all \(j\), hence \(v(\alpha z)\leq 1\). This proves \(L=R^\circ\) and uniformity. The unit Gauss norm separates nonzero polynomials, so \(\bigcap_n u^nL=0\). The completion is a complete Hausdorff uniform Tate ring, with \(A^\circ\) the closure of \(R^\circ\). See \texttt{GluedDiscRing.lean}, \texttt{GluedDisc.Data.mem\_L\_iff} in \texttt{GluedDiscUniform.lean} and the completion instances used in \texttt{problem35\_of\_discs}.
+
+Put \(F_i(T)=\prod_{a\in S_i}(T-a)\). Let \(x_i\in L\) be supported at index \(i\) with pair \((0,F_i)\) there. Define \(z_i=u^{-(i+1)}x_i\). Since \(x_i^2=x_iF_i(w)\) and \(m_i=2(i+1)\), we have
+
+\[
+ z_i^2=x_i\prod_{a\in S_i}\left(\frac wu-\frac a\pi\right),
+ \qquad
+ |(\ell_i z_i)(0)-(r_i z_i)(0)|=\rho^{i+1}.
+ \tag{1}
+\]
+
+These are the calculations in \texttt{GluedDiscWitness.lean}, including \texttt{GluedDisc.Data.z\_sq} and \texttt{GluedDisc.Data.eval\_gap}.
+
+\subsection{2. A bound forced by stable uniformity}\label{a-bound-forced-by-stable-uniformity}
+
+Suppose a morphism \(f\) as in the theorem exists. Write \(g\colon R\to B\) for its restriction and \(U=g(u)\), \(W=g(w)\). The element \(U\) is a topologically nilpotent unit. Consider the completed rational localisation \(C=B\langle W/U\rangle\) with numerators \(U,W\) and denominator \(U\). In \(C\), the element \(W/U\) is power-bounded, as are the images of \(x_i\) and the constants \(a/\pi\) in (1). Thus the image of \(z_i^2\) is power-bounded, hence so is that of \(z_i\). This is \texttt{GluedDisc.Data.z\_powerBounded}.
+
+Fix a ring of definition \(B_0\) from a pair of definition of \(B\). Stable uniformity makes \(C^\circ\) bounded. Consequently a single \(N\geq 0\) puts \(U^N C^\circ\) inside the ring of definition of \(C\) obtained from \(B_0[W/U]\). Here the algebraic localisation at \(U\) identifies with \(B\) because \(U\) is a unit. The inverse image in this localisation of the completed ring of definition is exactly \(B_0[W/U]\). Indeed this is an open, hence closed, additive subgroup in the localisation topology, and the completed ring of definition is its closure in the completion. This inverse image argument also works if the localisation topology is nonseparated.
+
+The subring \(B^\circ+WB\) contains \(B_0\) and \(W/U\), so for every \(z\in R\) with power-bounded image in \(C\) we have
+
+\[
+ g(u^Nz)=b+Wx,\qquad b\in B^\circ,\quad x\in B.
+ \tag{2}
+\]
+
+The pullback uses \texttt{PairOfDefinition.coe\_mem\_completionRingOfDefinition\_iff} in the proof of \texttt{common\_bound} in \texttt{Obstruction.lean}. The last subring is \texttt{Branch.mod\_coordinate} in \texttt{ConcreteObstructionEnd.lean}. We will show that, for every \(i\), (2) implies
+
+\[
+ \rho^N |(\ell_i z)(0)-(r_i z)(0)|\leq \rho^{m_i}.
+ \tag{3}
+\]
+
+\subsection{3. Lifting real seminorms and approximating by fractions}\label{lifting-real-seminorms-and-approximating-by-fractions}
+
+Call a real-valued multiplicative nonarchimedean seminorm \textbf{integral} if it is at most one on power-bounded elements. Such a seminorm \(v\) on \(R\) is uniformly continuous whenever it takes a unit \(t\) to a value less than one. Indeed the open sets \(t^nR^\circ\) give the required small values at zero, and \(|v(c)-v(d)|\leq v(c-d)\). The same argument works in any Tate ring.
+
+We need the following two consequences of the hypotheses on \(f\), formalised as \texttt{RankPreserving} in \texttt{ConcreteObstructionRank.lean}.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Each integral \(v\) on \(R\) with \(0<v(u)<1\) has a unique integral extension \(\lambda\) to \(B\) along \(g\), with \(\lambda(g(a))=v(a)\) for all \(a\in R\).
+\item
+  Given any integral \(\lambda\) on \(B\) with \(0<\lambda(U)<1\), any \(b\in B\) and any \(\delta>0\), there exist \(a,c\in R\) with
+
+  \[
+    \lambda(b\,g(c)-g(a))<\delta\,\lambda(g(c)).
+    \tag{4}
+  \]
+\end{enumerate}
+
+First prove the assertions for \(A\) and \(f\). If \(y\in\operatorname{Spa}(B,B^+)\) lies over \(x\), the fractions from \(A/\operatorname{supp}(x)\) are dense in the completed residue field at \(y\) by the assumed isomorphism. For every \(d\in B\) of nonzero value we can therefore find \(a,c\in A\) with
+
+\[
+ |b f(c)-f(a)|_y < |d f(c)|_y.
+\]
+
+This uses the open valuation ball of radius \(|d|_y\) around the image of \(b\) and holds for valuations of arbitrary rank (\texttt{ResidueIsos.approx} in \texttt{ResidueApprox.lean}).
+
+For the first assertion, \(v\) on \(A\) defines an adic point \(x\) by continuity and integrality. Let \(y\) be the unique point over it. For \(|b|_y\ne 0\) take \(d=b\) in the last inequality. The ultrametric inequality gives \(|b|_y=|f(a)|_y/|f(c)|_y\). Assign \(\lambda(b)=v(a)/v(c)\), and assign zero on the support of \(y\). Cross multiplication shows that the correspondence preserves and reflects order, since the restriction of \(y\) represents \(x\). It respects products by multiplying representatives. Thus it gives a real seminorm representing \(y\) and extending \(v\). For each \(b\in B^\circ\) some \(U^k\) places all powers of \(b\) in the open plus ring \(B^+\). Hence \(\lambda(U)^k\lambda(b)^j\leq 1\) for every \(j\), proving integrality. Any other integral extension defines a point over \(x\) and so represents \(y\) as well. The same fractions determine all its values. For the second assertion, apply the density inequality at the point defined by \(\lambda\), taking \(d=U^n\) with \(\lambda(U)^n<\delta\). See \texttt{RealLift.extension} in \texttt{ResidueReal.lean} and \texttt{rankPreserving\_of\_residueIsos} in \texttt{RankTransfer.lean}.
+
+Finally an integral \(v\) on \(R\) as above extends uniquely to \(A\) by uniform continuity, and its extension is integral since \(A^\circ\) is the closure of \(R^\circ\). Uniqueness of lifts descends by continuity. The strict inequality (4) defines an open condition on the pair \((a,c)\) in \(A^2\), so density permits both entries to be taken in \(R\). This is \texttt{RankPreserving.of\_completion} in \texttt{RankCompletion.lean}.
+
+\subsection{4. Comparing the two discs}\label{comparing-the-two-discs}
+
+Fix \(i\) and abbreviate \(\ell=\ell_i\), \(r=r_i\), \(S=S_i\), \(m=m_i\), \(\varepsilon=\rho^m\). For each \(\alpha\in\{\ell,r\}\) and \(v\in D\), the seminorm \(v\circ\alpha\) is integral by the description of \(R^\circ\) and takes \(u\) to \(\rho\). Denote its unique lift to \(B\) by \(\lambda^\alpha_v\).
+
+These lifts vary continuously in \(v\) for the pointwise topology. Indeed \(D\) is compact Hausdorff, since its defining conditions are closed and the values on each polynomial are bounded by the maximum of its coefficient norms. Likewise the integral seminorms on \(B\) taking \(U\) to \(\rho\) form a compact Hausdorff space. For each \(b\in B\), choose \(n\) with \(U^nb\in B^\circ\), giving the bound \(\lambda(b)\leq\rho^{-n}\). In both cases compactness follows from compactness of products of closed bounded intervals. The graph of the lift is closed by the equations \(\lambda(g(a))=v(\alpha a)\) for \(a\in R\). Projection of the graph onto \(D\) is a continuous bijection from a compact space to a Hausdorff space and hence a homeomorphism (\texttt{compact\_disc}, \texttt{compact\_target} and \texttt{exists\_lift} in \texttt{ConcreteObstructionLift.lean}).
+
+Take \(b\in B^\circ\) from (2). At \(v\), choose a pair \((a_\alpha,c_\alpha)\) as in (4) for each \(\lambda^\alpha_v\) with precision \(\delta=\varepsilon\). Write \(p_\alpha=\alpha(a_\alpha)\) and \(q_\alpha=\alpha(c_\alpha)\). In the fraction field of \(K[T]/\ker v\), the two fractions \(p_\alpha/q_\alpha\) are defined because (4) forces nonzero denominators. Each has norm at most one by (4) and \(\lambda^\alpha_v(b)\leq 1\). Define
+
+\[
+ h(v)=\max\left\{\varepsilon,
+   \frac{v(p_\ell q_r-p_r q_\ell)}{v(q_\ell q_r)}
+   \right\}.
+ \tag{5}
+\]
+
+For a fixed side \(\alpha\), any two choices give fractions differing by less than \(\varepsilon\) in this field. Indeed the corresponding fractions in the residue field of \(\lambda^\alpha_v\) are both within \(\varepsilon\) of \(b\). Clearing denominators and using the restriction equation transfers the inequality to \(v\). Thus changing either choice leaves (5) unchanged by the ultrametric inequality. In particular this argument never requires subtracting elements from two different completed residue fields.
+
+By continuity of the lifts, the same choices satisfy (4) on an open neighbourhood of \(v\). We have constructed a continuous function \(h\colon D\to[\varepsilon,1]\), locally given by \(\max\{\varepsilon,v(P)/v(Q)\}\) for polynomials \(P,Q\) with \(v(Q)>0\). Compactness supplies a finite subcover of such neighbourhoods. Let \(F\) be the finite set of all roots of their denominators. See \texttt{FractionPair.clip}, \texttt{Lift.compare} and \texttt{Branch.profile} in \texttt{ConcreteObstructionApprox.lean}.
+
+At \([a]\) for \(a\in S\), the two coordinate maps give identical evaluations on \(R\), so uniqueness gives identical lifts. We can choose the same approximating pair on both sides, giving \(h([a])=\varepsilon\). At \([0]\) both lifts kill \(W\), so (2) permits the choice \((u^Nz,1)\) on each side. Consequently
+
+\[
+ h([0])=\max\{\varepsilon,\rho^N |(\ell z)(0)-(r z)(0)|\}.
+\]
+
+This computation is formalised in \texttt{ConcreteObstructionEnd.lean}. To prove (3) it remains to establish \(h([0])\leq\varepsilon\).
+
+\subsection{5. A Schwarz inequality on the disc}\label{a-schwarz-inequality-on-the-disc}
+
+We now use only the properties of \(h\) proved above. For \(|a|\leq 1\) and \(0\leq t\leq 1\), let \(v_{a,t}\) be the Gauss seminorm of radius \(t\) in the variable \(T-a\), taking \(v_{a,0}=[a]\). Put \(H(a,t)=h(v_{a,t})\). For each nonzero polynomial \(P\), factorisation gives
+
+\[
+ v_{a,t}(P)=|\operatorname{lc}(P)|
+ \prod_{\beta\text{ root of }P}\max\{t,|a-\beta|\},
+ \tag{6}
+\]
+
+with multiplicities. This proves continuity along each radius and \(v_{a,t}=v_{b,t}\) when \(|a-b|\leq t\). The Gauss seminorms exist for every real radius, including radii outside the value group (\texttt{exists\_discGauss} in \texttt{GluedDiscGauss.lean} and \texttt{Paths.path\_polynomial} in \texttt{ConcreteObstructionPaths.lean}).
+
+\textbf{Local exponents.} Suppose \(H(a,t)>\varepsilon\) and \(0<t<1\). Choose one local description \(h(v)=v(P)/v(Q)\) near \(v_{a,t}\), which is possible by continuity since the value exceeds the cutoff. Define \(k\) to be the number of roots of \(P\) minus the number of roots of \(Q\) in \(|X-a|\leq t\). For \(|b-a|\leq t\), define \(k_b\) in the same way using \(|X-b|<t\). For \(s\) sufficiently close to \(t\), formula (6) gives
+
+\[
+ \begin{aligned}
+ H(a,s)&=H(a,t)(s/t)^k &&(s>t),\\
+ H(b,s)&=H(a,t)(s/t)^{k_b} &&(s<t).
+ \end{aligned}
+ \tag{7}
+\]
+
+Indeed for each fixed centre in (6), roots at distance exactly \(t\) from that centre contribute a varying factor only when the radius increases. Closeness on the inner side may depend on \(b\). When \(t=0\) and \(H(a,0)>\varepsilon\), the local numerator and denominator are nonzero at \(a\), so (6) gives constancy for small positive radii. These facts are \texttt{Paths.has\_slopes}.
+
+The closed ball \(|X-a|\leq t\) is partitioned into open balls \(|X-b|<t\), which we call its inward directions. The exponent \(k_b\) depends only on this direction. Summing the inward exponents over distinct directions gives \(k\), since only finitely many contain roots. In particular, if each direction containing a root of \(Q\) has nonnegative exponent, then \(k\) is at least the sum over any chosen distinct directions. This is the counting inequality \texttt{Paths.count\_out} in \texttt{ConcreteObstructionCount.lean}.
+
+\textbf{Monotonicity.} Fix \(a\) and \(0\leq T_0\leq 1\). Maximise \(H(b,t)\) for \(0\leq t\leq T_0\) on the finitely many paths with centres
+
+\[
+ b\in(\{a\}\cup F)\cap\{x:|x-a|\leq T_0\}.
+\]
+
+Choose a maximiser with the largest radius. If the maximum exceeded \(H(a,T_0)\), it would exceed \(\varepsilon\), and its radius would be less than \(T_0\) because all these paths agree at \(T_0\). Local constancy at zero excludes radius zero. At the maximiser, each direction containing a denominator root can be tested using that root as centre, since the root lies in the displayed finite set. Its inward exponent must be nonnegative by (7), as a negative exponent would increase the value on moving to a smaller radius. Thus \(k\geq 0\). Moving to a slightly larger radius on the same path now gives at least the maximum, contradicting the choice of largest radius. This proves \(H(a,s)\leq H(a,T_0)\) for \(0\leq s\leq T_0\) (\texttt{Paths.Slopes.mono}). In particular, all inward exponents in (7) are nonnegative.
+
+\textbf{Marked directions.} If \(c\in S\) and \(H(c,t)>\varepsilon\), then \(H(c,s)<H(c,t)\) for every \(0\leq s<t\). Indeed let \(t_0\) be the first radius in \([0,t]\) attaining \(H(c,t)\). It exists by continuity and is positive since \(H(c,0)=\varepsilon\). If \(t_0<t\), the inward exponent towards \(c\) at \(t_0\) is positive by (7) and the strict inequality at earlier radii. All other inward exponents are nonnegative, so the outward exponent is positive. This forces values just after \(t_0\) to exceed \(H(c,t)\), contradicting monotonicity (\texttt{Paths.Slopes.strict}). Thus whenever (7) applies at a disc containing \(c\), the inward exponent in the direction of \(c\) is at least one.
+
+\textbf{The estimate.} Suppose \(H(0,0)>\varepsilon=\rho^m\). Choose the largest radius \(t\) maximising
+
+\[
+ J(s)=\frac{H(0,s)}{s^m}\qquad (\rho\leq s\leq 1).
+\]
+
+By monotonicity \(J(\rho)>1\), whereas \(J(1)\leq 1\). Hence \(t<1\) and \(H(0,t)>\varepsilon\). We claim that the outward exponent \(k\) at \(t\) satisfies \(k\geq m\).
+
+\begin{itemize}
+\tightlist
+\item
+  If \(t=\rho\), the \(m\) marked centres of \(S\) give distinct inward directions because their mutual distances are \(\rho\). Each contributes at least one.
+\item
+  If \(t>\rho\), then for \(s<t\) sufficiently close to \(t\) we have \(J(s)\leq J(t)\). By (7) this says \((s/t)^{k_0}\leq(s/t)^m\), so \(k_0\geq m\).
+\end{itemize}
+
+In both cases the remaining inward exponents are nonnegative, proving the claim. Formula (7) now gives \(J(s)\geq J(t)\) for some \(s>t\), contrary to the choice of \(t\). We conclude \(h([0])\leq\varepsilon\). This is \texttt{Paths.Slopes.schwarz\_bound} in \texttt{ConcreteObstructionMaximum.lean}, applied in \texttt{Branch.schwarz} in \texttt{ConcreteObstructionSchwarz.lean}.
+
+\subsection{6. Contradiction}\label{contradiction}
+
+Together, (2) and the Schwarz inequality give (3) for one \(N\) valid simultaneously for every index \(i\) and every \(z\) with power-bounded image in \(C\) (\texttt{Branch.endpoint}). Take \(i=N\) and \(z=z_N\). By (1) and (3),
+
+\[
+  \rho^{2N+1}=\rho^N\rho^{N+1}\leq\rho^{2(N+1)},
+\]
+
+which is impossible for \(0<\rho<1\). This is \texttt{GluedDisc.Data.failure} in \texttt{GluedDisc.lean}. The theorem \texttt{problem35\_of\_discs} applies this contradiction to the completed source \((A,A^\circ)\), and \texttt{problem35} supplies the field \(\mathbf{C}_3\) and the scalar \(3\).
 \clearpage
 \markboth{Problem 32}{}
 {\color{sea}\sffamily\bfseries PROBLEM 32}\par\vspace{3pt}
-\section{Sheafiness after extension of coefficients}\label{p32}
+\section{Verified tensor product results}\label{p32}
+Write $T_n=K\langle X_1,\ldots,X_n\rangle$. For a complete ultrametric normed perfectoid algebra $A$, Lean verifies stable uniformity and sheafiness of the completed tensor with $T_n$ and its rational subdomains, in any characteristic. For a strongly noetherian left factor all quotients $T_n/J$ are covered. Over a perfectoid field of characteristic $p$, squarefree monomial quotients and certain hypersurfaces are also covered. See \texttt{TensorLean.md} for the exact scope.
+\subsection{Nonreduced examples in either characteristic}\label{nonreduced-examples-in-either-characteristic}
+
+NilResults.lean proves the following additional cases of sheafiness for arbitrary perfectoid coefficients.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{problem32\_local} applies to any finite local \(K\)-algebra whose residue field is \(K\) via the structure map.
+\item
+  \texttt{problem32\_finite} applies to \textbf{every} finite \(K\)-algebra over an algebraically closed complete \(K\), including nonreduced rings of arbitrary nilpotence index.
+\item
+  \texttt{problem32\_thickened\_polydisc} applies to split nilpotent thickenings of the polydisc with a continuous finite projective module splitting.
+\end{itemize}
+
+Here is the proof. Suppose \(C\) is a ring with \(A\widehat\otimes_K C\) stably uniform. Let \(C\to B\to C\) be continuous homomorphisms with composite the identity. Assume the kernel of the second map is nil and that \(B\) admits a continuous finite dual family as a \(C\)-module. Thus there are finitely many \(v_i\) and continuous \(C\)-linear coordinates \(l_i\) with \[
+  b=\sum_i l_i(b)v_i.
+\] NilTensor.lean extends this formula to completed tensors. Nilpotence survives because the kernel is generated by the differences between finitely many generators and their projected images. Each difference is nilpotent already before completion.
+
+NilLocalization.lean localises the coordinates on every completed rational chart. The base chart uses the projected numerator and denominator data. Nilpotent perturbations preserve invertibility and power-boundedness. Thus the charts on both sides carry compatible section and projection maps. Localising the module coordinates algebraically and proving continuity for the rational topologies gives the dual family after completion. For every Laurent pair on a chart the base restriction map is a closed embedding by uniformity. Taking finite products and using the coordinate maps shows that the restriction on the extension induces its topology, hence is a closed embedding by completeness. The Laurent gluing criterion gives sheafiness.
+
+For finite \(B\) over algebraically closed \(K\), apply the Chinese remainder theorem to sufficiently high powers of the maximal ideals. The product of the residue fields is \(K^I\) for finite \(I\), and the inclusion of constants on each local factor splits the quotient. A basis of \(B\) over \(K\) supplies the dual coordinates after applying the corresponding idempotents. The base tensor is \(A^I\), which is perfectoid. This proves the finite case without any restriction on the ranks of the individual summands.
+\clearpage
+\markboth{Problem 32. Proposed general argument}{}
+{\color{sea}\sffamily\bfseries PROBLEM 32 \quad / \quad PROPOSAL FOR REVIEW}\par\vspace{3pt}
+\section{Extension to arbitrary affinoid quotients}
+The argument below is not verified in Lean. In particular the construction of the local translation data for arbitrary rational charts and the passage from local solutions to global exactness require further work.
+
 \textbf{Proposed proof for review.} Let \(K\) be a perfectoid field, \(A\) a perfectoid \(K\)-algebra, and \(B\) a \(K\)-affinoid algebra in the Tate sense, so \(B=K\langle T_1,\ldots,T_n\rangle/J\). The claim is that \(A\widehat\otimes_K B\) is sheafy. This gives a positive answer to \href{https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book\#Problem_32}{Problem 32} in this setting, allowing arbitrary \(J\), including nonradical ideals.
 
 Set \(T=K\langle T_1,\ldots,T_n\rangle\) and \(C=A\langle T_1,\ldots,T_n\rangle\). What matters about \(A\) is that \(C\) is stably uniform. This follows from Scholze--Weinstein, \href{https://www.math.uni-bonn.de/people/scholze/Berkeley.pdf\#page=57}{\emph{Berkeley Lectures on p-adic Geometry}, Propositions 6.3.3--4}. Fix a ring of integral elements of \(C\) and let \(X\) be the resulting adic spectrum. Its structure sheaf is acyclic on rational opens by stable uniformity and \href{https://arxiv.org/pdf/1301.0792\#page=46}{Kedlaya--Liu, \emph{Foundations}, Theorem 2.4.23}. Write \(D_V=\mathcal O_X(V)\) for a rational open. Use the spectral norm, equivalent to its Banach norm by uniformity. Restriction to smaller rational opens is norm nonincreasing.
@@ -631,6 +773,12 @@ For \(i\ge1\) consider \[
 
 \textbf{Passing the last identity to a neighbourhood.} This step needs control of operators on infinitely many monomials. Each \(H_i\) is a finite sum of shifts of monomial indices, with fixed coordinate masks and scalar coefficients, since the \(v_j\) were chosen polynomial before the scalar normalisation. The matrices \(d_i\) are uniform limits of such finite sums by truncation of series. Coordinate projections are masks. Finite sums of masked shifts are closed under composition, with a missing or negative output position read as zero. By truncating the geometric series defining the inverses, \(1-G_iT_i\) can therefore be uniformly approximated in operator norm by such sums, with the error estimate valid over every smaller neighbourhood and at the field point. All field evaluations here have coefficients in \(H_0\).
 
+More explicitly, put \(E=1-PdH\) for the correction in any one inverse. Its norm is at most \(q<1\) on the initial neighbourhood, on every restriction and at the field point. Thus
+\[
+ \left\|(1-E)^{-1}-\sum_{k=0}^N E^k\right\|\leq q^{N+1}.
+\]
+There are only finitely many operators in the products, each with a uniform bound on these same rings. After choosing \(N\), truncating the finitely many matrix entries gives an arbitrarily small further error by their weighted coefficient decay.
+
 Choose a finite approximant with error less than \(1/3\). After collecting contributions to the same output for each input, only finitely many scalar sums and weight ratios occur. In fact a fixed shift by \(\beta\) from component \(l\) to \(k\) has ratio \(r^\beta w_k/w_l\), independent of the input exponent. Masks only select subsets of finitely many contributions. Each occurring weighted coefficient has norm less than \(1/3\) at the field point, since \(1-G_iT_i=0\) there and the norm can be tested on individual monomials. After shrinking, all these finitely many weighted coefficients have norm less than \(2/3\). The ultrametric inequality and density of polynomials bound the operator norm by \(2/3\). Therefore \(\|1-G_iT_i\|<1\) on this neighbourhood. Since \(1-G_iT_i\) is idempotent, it vanishes there.
 
 Do this for all the finitely many relevant degrees. We have \(\ker d_i=\mathrm{im}(d_{i+1} S_{i+1})\) for \(i\ge1\), by applying the injectivity of \(T_i\) to \(Q_i z\) for a cycle \(z\). Also \(d_i z=d_i Q_i z=d_iG_iP_{i-1}d_i z=d_i S_iP_{i-1}d_i z\) for \(i\ge1\), so every image is the range of a bounded projection. This proves (2). In the projective case apply this calculation through degree \(a\) of the split continuation and take the original complex as a direct summand.
@@ -639,7 +787,9 @@ Do this for all the finitely many relevant degrees. We have \(\ker d_i=\mathrm{i
 
 By Section 1 the complex of finite free sheaves on \(X\) is exact in positive degrees. For a final finite projective term use the corresponding direct summand of a finite free sheaf. All terms are acyclic on each rational \(V\). Starting at the left end, the short exact sequences of successive images give by dimension shifting that the image sheaves are acyclic on \(V\), and sections of each term surject onto the sections of its image sheaf. In particular the complex of sections over \(V\) is exact in positive degrees. Its images are closed because each element in their closure locally belongs to the image by Section 1, hence globally belongs to it by this surjectivity. This proves (1), using the ideal criterion for flatness and allowing every ideal \(J\) of the noetherian ring \(T\).
 
-The completed tensor product in the question is \(D=C/JC\), by the quotient description of the completed tensor product and closedness in (1). This description follows also by taking a finite Banach presentation of \(T/J\) over \(T\) and completing the right-exact tensor product. Let \(U\) be any rational open for \(D\) with any chosen ring of integral elements. Lift its numerator and denominator data to \(C\) and add generators of \(J\) to the numerator list, giving an admissible rational open \(V\) on \(X\). The lifted numerators generate the unit ideal since their images do so in \(D\). The universal property of completed rational localisation identifies \(\mathcal O(U)=D_V/JD_V\), where (1) removes the need to close the ideal. The same reasoning applies to any further simple Laurent cover and its intersection, after lifting the Laurent parameter from \(\mathcal O(U)\) to \(D_V\).
+First identify the completed tensor product in the question with \(D=C/JC\). A compatible pair of continuous homomorphisms from \(A\) and \(T/J\) into a complete Hausdorff Tate ring amounts to a homomorphism from \(C\) annihilating \(JC\). This gives the topological isomorphism with \(C/\overline{JC}\), and (1) shows that \(JC\) is closed.
+
+Let \(U\) be a rational open for \(D\), with any chosen ring of integral elements. Append the denominator to the numerator list if necessary so that the numerators alone generate the unit ideal. Lift all these data to \(C\) and add generators of \(J\) to the numerator list. Their span in \(C\) contains \(JC\) and maps onto \(D\), so they define an admissible rational open \(V\). Continuous homomorphisms out of \(D_V/\overline{JD_V}\) into a complete Hausdorff Tate ring are exactly the continuous homomorphisms out of \(D\) making the denominator invertible and the original fractions power-bounded. The added fractions from \(J\) vanish. This gives a topological isomorphism \(\mathcal O(U)\simeq D_V/JD_V\) by (1). These comparisons commute with restriction by uniqueness. Applying the argument after lifting a Laurent parameter from \(\mathcal O(U)\) to \(D_V\) also treats both Laurent pieces and their intersection.
 
 The exact augmented Laurent sequence for \(V\) stays exact after tensoring over \(T\) with \(T/J\), since its last term is \(T\)-flat by (1). This is the Laurent sequence on \(U\). \href{https://arxiv.org/pdf/1301.0792\#page=45}{Kedlaya--Liu, \emph{Foundations}, Proposition 2.4.21} therefore gives the sheaf property for \(D\), as claimed.
 

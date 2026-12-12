@@ -1178,10 +1178,1086 @@ theorem LocalPerfectoid.ScottishBook.problem28_C2 :
   LocalPerfectoid.ScottishBook.StrictVanishingOver (OfNat.ofNat 2) (PadicComplex (OfNat.ofNat 2)) :=
   _
 
-theorem LocalPerfectoid.ScottishBook.problem2_mixed_of_stability (p : Nat) :
-  forall [inst._@.LocalPerfectoid.MixedResults.1914072593._hygCtx._hyg.5 : Fact (Nat.Prime p)],
-  LocalPerfectoid.ScottishBook.RationalPerfectoidStability p → LocalPerfectoid.ScottishBook.MixedCounterexampleOver p
-    (PadicComplex p) :=
+theorem LocalPerfectoid.ScottishBook.Step.many (p : Nat) :
+  forall [inst._@.LocalPerfectoid.ManyFractions.2399437652._hygCtx._hyg.37 : Fact (Nat.Prime p)] {A : Type 0}
+    [inst._@.LocalPerfectoid.ManyFractions.2399437652._hygCtx._hyg.41 : CommRing A]
+    [inst._@.LocalPerfectoid.ManyFractions.2399437652._hygCtx._hyg.44 : UniformSpace A]
+    [inst._@.LocalPerfectoid.ManyFractions.2399437652._hygCtx._hyg.47 : IsUniformAddGroup A]
+    [inst._@.LocalPerfectoid.ManyFractions.2399437652._hygCtx._hyg.50 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.ManyFractions.2399437652._hygCtx._hyg.53 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.ManyFractions.2399437652._hygCtx._hyg.56 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.ManyFractions.2399437652._hygCtx._hyg.59 : T2Space A]
+    [inst._@.LocalPerfectoid.ManyFractions.2399437652._hygCtx._hyg.62 : TauCeti.Perfectoid.IsPerfectoidTateRing p A]
+    (c : LocalPerfectoid.Sparse.RationalChart A) (P : TauCeti.Huber.PairOfDefinition A),
+  LocalPerfectoid.ScottishBook.Step.Good p (LocalPerfectoid.Sparse.RationalChart.den c) → (forall (t : A),
+    Membership.mem (LocalPerfectoid.Sparse.RationalChart.nums c) t → LocalPerfectoid.ScottishBook.Step.Good p t) →
+  LocalPerfectoid.Sparse.RationalChart.Perfectoid c P p :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem2_mixed (p : Nat) :
+  forall [inst._@.LocalPerfectoid.MixedResults.1333316652._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  LocalPerfectoid.ScottishBook.MixedCounterexampleOver p (PadicComplex p) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem2_mixed_over (p : Nat) :
+  forall [inst._@.LocalPerfectoid.MixedResults.3797316885._hygCtx._hyg.5 : Fact (Nat.Prime p)] (K : Type 0)
+    [inst._@.LocalPerfectoid.MixedResults.3797316885._hygCtx._hyg.9 : NontriviallyNormedField K]
+    [inst._@.LocalPerfectoid.MixedResults.3797316885._hygCtx._hyg.12 : IsUltrametricDist K]
+    [inst._@.LocalPerfectoid.MixedResults.3797316885._hygCtx._hyg.15 : CharZero K]
+    [inst._@.LocalPerfectoid.MixedResults.3797316885._hygCtx._hyg.18 : IsAlgClosed K],
+  LT.lt (Norm.norm (Nat.cast p)) (OfNat.ofNat 1) → LocalPerfectoid.ScottishBook.MixedCounterexampleOver p K :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem2_C2 :
+  LocalPerfectoid.ScottishBook.MixedCounterexampleOver (OfNat.ofNat 2) (PadicComplex (OfNat.ofNat 2)) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.Step.approximate (p : Nat) :
+  forall [inst._@.LocalPerfectoid.SharpApproximation.2094276238._hygCtx._hyg.5 : Fact (Nat.Prime p)] {A : Type 0}
+    [inst._@.LocalPerfectoid.SharpApproximation.2094276238._hygCtx._hyg.9 : CommRing A]
+    [inst._@.LocalPerfectoid.SharpApproximation.2094276238._hygCtx._hyg.12 : UniformSpace A]
+    [inst._@.LocalPerfectoid.SharpApproximation.2094276238._hygCtx._hyg.15 : IsUniformAddGroup A]
+    [inst._@.LocalPerfectoid.SharpApproximation.2094276238._hygCtx._hyg.18 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.SharpApproximation.2094276238._hygCtx._hyg.21 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.SharpApproximation.2094276238._hygCtx._hyg.24 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.SharpApproximation.2094276238._hygCtx._hyg.27 : T2Space A]
+    [inst._@.LocalPerfectoid.SharpApproximation.2094276238._hygCtx._hyg.30 :
+      TauCeti.Perfectoid.IsPerfectoidTateRing p A] (x : A) (π : TauCeti.Perfectoid.PseudoUniformizerRoots p A)
+    (k : Nat),
+  Exists
+    (fun (y : A) =>
+    And (LocalPerfectoid.ScottishBook.Step.Good p y)
+      (forall {B : Type 0} [inst._@.LocalPerfectoid.SharpApproximation.2094276238._hygCtx._hyg.58 : CommRing B]
+        [inst._@.LocalPerfectoid.SharpApproximation.2094276238._hygCtx._hyg.61 : TopologicalSpace B]
+        [inst._@.LocalPerfectoid.SharpApproximation.2094276238._hygCtx._hyg.64 : IsTopologicalRing B]
+        [inst._@.LocalPerfectoid.SharpApproximation.2094276238._hygCtx._hyg.67 : TauCeti.Huber.IsTateRing B]
+        (ρ : RingHom A B),
+      Continuous (DFunLike.coe ρ) → (forall (b : Units B),
+      TauCeti.Huber.IsPowerBounded (HMul.hMul (DFunLike.coe ρ x) (Units.val (Inv.inv b))) →
+      TauCeti.Huber.IsPowerBounded
+          (HMul.hMul (DFunLike.coe ρ (HPow.hPow (TauCeti.Perfectoid.PseudoUniformizerRoots.root π (OfNat.ofNat 0)) k))
+            (Units.val (Inv.inv b))) →
+      TauCeti.Huber.IsPowerBounded
+        (HMul.hMul (HMul.hMul (DFunLike.coe ρ (HSub.hSub x y)) (Units.val (Inv.inv b)))
+          (DFunLike.coe ρ (Units.val (Inv.inv (IsUnit.unit _)))))))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.Step.rational (p : Nat) :
+  forall [inst._@.LocalPerfectoid.PerfectoidStable.4158626803._hygCtx._hyg.5 : Fact (Nat.Prime p)] {A : Type 0}
+    [inst._@.LocalPerfectoid.PerfectoidStable.4158626803._hygCtx._hyg.9 : CommRing A]
+    [inst._@.LocalPerfectoid.PerfectoidStable.4158626803._hygCtx._hyg.12 : UniformSpace A]
+    [inst._@.LocalPerfectoid.PerfectoidStable.4158626803._hygCtx._hyg.15 : IsUniformAddGroup A]
+    [inst._@.LocalPerfectoid.PerfectoidStable.4158626803._hygCtx._hyg.18 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.PerfectoidStable.4158626803._hygCtx._hyg.21 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.PerfectoidStable.4158626803._hygCtx._hyg.24 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.PerfectoidStable.4158626803._hygCtx._hyg.27 : T2Space A]
+    [inst._@.LocalPerfectoid.PerfectoidStable.4158626803._hygCtx._hyg.30 : TauCeti.Perfectoid.IsPerfectoidTateRing p A]
+    (c : LocalPerfectoid.Sparse.RationalChart A) (P : TauCeti.Huber.PairOfDefinition A),
+  LocalPerfectoid.Sparse.RationalChart.Perfectoid c P p :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.Step.stable (p : Nat) :
+  forall [inst._@.LocalPerfectoid.PerfectoidStable.677484551._hygCtx._hyg.5 : Fact (Nat.Prime p)] (A : Type 0)
+    [inst._@.LocalPerfectoid.PerfectoidStable.677484551._hygCtx._hyg.9 : CommRing A]
+    [inst._@.LocalPerfectoid.PerfectoidStable.677484551._hygCtx._hyg.12 : UniformSpace A]
+    [inst._@.LocalPerfectoid.PerfectoidStable.677484551._hygCtx._hyg.15 : IsUniformAddGroup A]
+    [inst._@.LocalPerfectoid.PerfectoidStable.677484551._hygCtx._hyg.18 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.PerfectoidStable.677484551._hygCtx._hyg.21 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.PerfectoidStable.677484551._hygCtx._hyg.24 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.PerfectoidStable.677484551._hygCtx._hyg.27 : T2Space A]
+    [inst._@.LocalPerfectoid.PerfectoidStable.677484551._hygCtx._hyg.30 : TauCeti.Perfectoid.IsPerfectoidTateRing p A],
+  TauCeti.Huber.IsStablyUniform A :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem2_mixed_geometric (p : Nat) :
+  forall [inst._@.LocalPerfectoid.MixedSpace.2550683719._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  LocalPerfectoid.ScottishBook.MixedGeometricOver p (PadicComplex p) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem2_geometric_C2 :
+  LocalPerfectoid.ScottishBook.MixedGeometricOver (OfNat.ofNat 2) (PadicComplex (OfNat.ofNat 2)) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem28_stable_Cp (p : Nat) :
+  forall [inst._@.LocalPerfectoid.MixedSpace.3274771344._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  LocalPerfectoid.ScottishBook.StableVanishingOver p (PadicComplex p) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem28_stable_C2 :
+  LocalPerfectoid.ScottishBook.StableVanishingOver (OfNat.ofNat 2) (PadicComplex (OfNat.ofNat 2)) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem4 (p : Nat) :
+  forall [inst._@.LocalPerfectoid.FibreStableOpen.3904136757._hygCtx._hyg.21 : Fact (Nat.Prime p)],
+  Odd p → LocalPerfectoid.ScottishBook.DensePerfectoidOpen p :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem4_three :
+  LocalPerfectoid.ScottishBook.DensePerfectoidOpen (OfNat.ofNat 3) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem6_and_21.{u} (p : Nat) :
+  forall [inst._@.LocalPerfectoid.FibreStableResults.1271171020._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  Odd p → LocalPerfectoid.ScottishBook.StableFieldExample p :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem6_and_21_three.{u} :
+  LocalPerfectoid.ScottishBook.StableFieldExample (OfNat.ofNat 3) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.NoPerfectoidSplitting.no_banach_split.{u} :
+  forall {R : Type 0} [inst._@.LocalPerfectoid.FibreStableResults.4041644973._hygCtx._hyg.3 : CommRing R]
+    [inst._@.LocalPerfectoid.FibreStableResults.4041644973._hygCtx._hyg.6 : TopologicalSpace R],
+  LocalPerfectoid.ScottishBook.NoPerfectoidSplitting R → (forall (E : Type u)
+    [inst._@.LocalPerfectoid.FibreStableResults.4041644973._hygCtx._hyg.12 : CommRing E]
+    [inst._@.LocalPerfectoid.FibreStableResults.4041644973._hygCtx._hyg.15 : UniformSpace E]
+    [inst._@.LocalPerfectoid.FibreStableResults.4041644973._hygCtx._hyg.18 : IsUniformAddGroup E]
+    [inst._@.LocalPerfectoid.FibreStableResults.4041644973._hygCtx._hyg.21 : IsTopologicalRing E]
+    [inst._@.LocalPerfectoid.FibreStableResults.4041644973._hygCtx._hyg.24 : TauCeti.Huber.IsTateRing E]
+    [inst._@.LocalPerfectoid.FibreStableResults.4041644973._hygCtx._hyg.27 : CompleteSpace E]
+    [inst._@.LocalPerfectoid.FibreStableResults.4041644973._hygCtx._hyg.30 : T2Space E] (q : Nat)
+    [inst._@.LocalPerfectoid.FibreStableResults.4041644973._hygCtx._hyg.36 : Fact (Nat.Prime q)]
+    [inst._@.LocalPerfectoid.FibreStableResults.4041644973._hygCtx._hyg.39 :
+      TauCeti.Perfectoid.IsPerfectoidTateRing q E]
+    [inst._@.LocalPerfectoid.FibreStableResults.4041644973._hygCtx._hyg.43 : Algebra R E]
+    (s : ContinuousLinearMap (RingHom.id R) E R),
+  Function.LeftInverse (DFunLike.coe s) (DFunLike.coe (Algebra.algebraMap R E)) → False) :=
+  _
+
+theorem LocalPerfectoid.Fibres.problem34 (p : Nat) (h : Nat.Prime p) (hne : Ne p (OfNat.ofNat 2)) :
+  LocalPerfectoid.Fibres.FibreCounterexample p :=
+  _
+
+theorem LocalPerfectoid.Fibres.problem34_three : LocalPerfectoid.Fibres.FibreCounterexample (OfNat.ofNat 3) := _
+
+theorem LocalPerfectoid.ScottishBook.Tower.problem40 (p : Nat) (h : Nat.Prime p) (hne : Ne p (OfNat.ofNat 2)) :
+  LocalPerfectoid.ScottishBook.Tower.IdentityTowerCounterexample p :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.Tower.problem40_three :
+  LocalPerfectoid.ScottishBook.Tower.IdentityTowerCounterexample (OfNat.ofNat 3) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.Obstruction.Disc.complexCurves_obstruction :
+  LocalPerfectoid.ScottishBook.Obstruction.Disc.AnalyticObstruction
+    LocalPerfectoid.ScottishBook.Obstruction.Disc.complexCurves :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.Obstruction.rankPreserving_of_residueIsos.{u_1 u_2} :
+  forall {A : Type u_1} {B : Type u_2} [inst._@.LocalPerfectoid.RankTransfer.1728222310._hygCtx._hyg.4 : CommRing A]
+    [inst._@.LocalPerfectoid.RankTransfer.1728222310._hygCtx._hyg.7 : CommRing B]
+    [inst._@.LocalPerfectoid.RankTransfer.1728222310._hygCtx._hyg.10 : TopologicalSpace A]
+    [inst._@.LocalPerfectoid.RankTransfer.1728222310._hygCtx._hyg.13 : TopologicalSpace B]
+    [inst._@.LocalPerfectoid.RankTransfer.1728222310._hygCtx._hyg.16 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.RankTransfer.1728222310._hygCtx._hyg.19 : IsTopologicalRing B]
+    [inst._@.LocalPerfectoid.RankTransfer.1728222310._hygCtx._hyg.22 : TauCeti.Huber.IsHuberRing A]
+    [inst._@.LocalPerfectoid.RankTransfer.1728222310._hygCtx._hyg.25 : TauCeti.Huber.IsHuberRing B]
+    {P : TauCeti.Huber.Pair A} {Q : TauCeti.Huber.Pair B} (f : TauCeti.Huber.Pair.Hom P Q),
+  Function.Bijective (TauCeti.Huber.Pair.Hom.spaComap f) → LocalPerfectoid.ScottishBook.Obstruction.ResidueIsos f →
+  (forall (u : Units A),
+  IsTopologicallyNilpotent (Units.val u) → LocalPerfectoid.ScottishBook.Obstruction.RankPreserving
+    (TauCeti.Huber.Pair.Hom.toRingHom f) u) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.Obstruction.Branch.schwarz :
+  forall {K : Type 0}
+    [inst._@.LocalPerfectoid.ConcreteObstructionSchwarz.3902936265._hygCtx._hyg.3 : NontriviallyNormedField K]
+    [inst._@.LocalPerfectoid.ConcreteObstructionSchwarz.3902936265._hygCtx._hyg.6 : IsUltrametricDist K]
+    [inst._@.LocalPerfectoid.ConcreteObstructionSchwarz.3902936265._hygCtx._hyg.9 : IsAlgClosed K] {A : Type 0}
+    [inst._@.LocalPerfectoid.ConcreteObstructionSchwarz.3902936265._hygCtx._hyg.13 : CommRing A]
+    [inst._@.LocalPerfectoid.ConcreteObstructionSchwarz.3902936265._hygCtx._hyg.16 : TopologicalSpace A] {u : Units A}
+    {w : A} {π : K} (d : LocalPerfectoid.ScottishBook.Obstruction.Branch u w π),
+  LT.lt (OfNat.ofNat 0) (Norm.norm π) → LT.lt (Norm.norm π) (OfNat.ofNat 1) → (forall (h :
+      LocalPerfectoid.ScottishBook.Obstruction.DiscSpace K → Real),
+  LocalPerfectoid.ScottishBook.Obstruction.Profile
+      (HPow.hPow (Norm.norm π) (Finset.card (LocalPerfectoid.ScottishBook.Obstruction.Branch.S d))) h →
+  (forall (a : K),
+    Membership.mem (LocalPerfectoid.ScottishBook.Obstruction.Branch.S d) a → (forall (ha :
+        LE.le (Norm.norm a) (OfNat.ofNat 1)),
+    Eq (h (LocalPerfectoid.ScottishBook.Obstruction.classical a _))
+      (HPow.hPow (Norm.norm π) (Finset.card (LocalPerfectoid.ScottishBook.Obstruction.Branch.S d))))) →
+  LE.le (h (LocalPerfectoid.ScottishBook.Obstruction.classical (OfNat.ofNat 0) _))
+    (HPow.hPow (Norm.norm π) (Finset.card (LocalPerfectoid.ScottishBook.Obstruction.Branch.S d)))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem35_of_discs.{u} :
+  forall {K : Type 0} [inst._@.LocalPerfectoid.Problem35.2632879689._hygCtx._hyg.3 : NontriviallyNormedField K]
+    [inst._@.LocalPerfectoid.Problem35.2632879689._hygCtx._hyg.6 : IsUltrametricDist K]
+    [inst._@.LocalPerfectoid.Problem35.2632879689._hygCtx._hyg.9 : IsAlgClosed K],
+  LocalPerfectoid.ScottishBook.Obstruction.GluedDisc.Data K → LocalPerfectoid.ScottishBook.NoStableReplacement :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem35.{u} : LocalPerfectoid.ScottishBook.NoStableReplacement := _
+
+theorem LocalPerfectoid.PerfectPoly.perfectoid.{u_1 u_2} (A : Type u_1) (M : Type u_2) :
+  forall [inst._@.LocalPerfectoid.PerfectPolyCompletion.533663716._hygCtx._hyg.4 : CommRing A]
+    [inst._@.LocalPerfectoid.PerfectPolyCompletion.533663716._hygCtx._hyg.7 : AddCommMonoid M]
+    [inst._@.LocalPerfectoid.PerfectPolyCompletion.533663716._hygCtx._hyg.10 : UniformSpace A]
+    [inst._@.LocalPerfectoid.PerfectPolyCompletion.533663716._hygCtx._hyg.13 : IsUniformAddGroup A]
+    [inst._@.LocalPerfectoid.PerfectPolyCompletion.533663716._hygCtx._hyg.16 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.PerfectPolyCompletion.533663716._hygCtx._hyg.19 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.PerfectPolyCompletion.533663716._hygCtx._hyg.22 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.PerfectPolyCompletion.533663716._hygCtx._hyg.25 : T2Space A] (p : Nat)
+    [inst._@.LocalPerfectoid.PerfectPolyCompletion.533663716._hygCtx._hyg.31 : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.PerfectPolyCompletion.533663716._hygCtx._hyg.34 :
+      TauCeti.Perfectoid.IsPerfectoidTateRing p A],
+  Function.Bijective (fun (m : M) => HSMul.hSMul p m) → TauCeti.Perfectoid.IsPerfectoidTateRing p
+    (UniformSpace.Completion (AddMonoidAlgebra A M)) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.Summand.stablyUniform.{u_1 u_2} :
+  forall {A : Type u_1} {D : Type u_2}
+    [inst._@.LocalPerfectoid.AnalyticTranslationSummand.4147474872._hygCtx._hyg.6 : CommRing A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSummand.4147474872._hygCtx._hyg.9 : CommRing D] (e : RingHom A D)
+    (r : AddMonoidHom D A),
+  Eq (DFunLike.coe r (OfNat.ofNat 1)) (OfNat.ofNat 1) → (forall (a : A) (b : D),
+    Eq (DFunLike.coe r (HMul.hMul (DFunLike.coe e a) b)) (HMul.hMul a (DFunLike.coe r b))) →
+  (forall [inst._@.LocalPerfectoid.AnalyticTranslationSummand.4147474872._hygCtx._hyg.108 : TopologicalSpace A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSummand.4147474872._hygCtx._hyg.111 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSummand.4147474872._hygCtx._hyg.114 : TopologicalSpace D]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSummand.4147474872._hygCtx._hyg.117 : IsTopologicalRing D]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSummand.4147474872._hygCtx._hyg.120 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSummand.4147474872._hygCtx._hyg.123 : TauCeti.Huber.IsTateRing D]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSummand.4147474872._hygCtx._hyg.126 : TauCeti.Huber.IsStablyUniform D],
+  Continuous (DFunLike.coe e) → Continuous (DFunLike.coe r) → TauCeti.Huber.IsStablyUniform A) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.RationalExponents.exists_splitting.{u_1 u_2} :
+  forall {σ : Type u_1} {A : Type u_2}
+    [inst._@.LocalPerfectoid.AnalyticTranslationRational.2518834881._hygCtx._hyg.4 : NormedCommRing A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationRational.2518834881._hygCtx._hyg.7 : IsUltrametricDist A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationRational.2518834881._hygCtx._hyg.10 :
+      UniformSpace (AddMonoidAlgebra A (Finsupp σ NNRat))]
+    [inst._@.LocalPerfectoid.AnalyticTranslationRational.2518834881._hygCtx._hyg.27 :
+      IsUniformAddGroup (AddMonoidAlgebra A (Finsupp σ NNRat))],
+  Filter.HasBasis (nhds (OfNat.ofNat 0)) (fun (U : Set A) => Membership.mem (nhds (OfNat.ofNat 0)) U)
+      (fun (U : Set A) =>
+      Set.ofPred
+        (fun (f : AddMonoidAlgebra A (Finsupp σ NNRat)) =>
+        forall (m : Finsupp σ NNRat),
+        Membership.mem U (DFunLike.coe (AddMonoidAlgebra.coeff f) m))) →
+  (forall [inst._@.LocalPerfectoid.AnalyticTranslationRational.2518834881._hygCtx._hyg.104 :
+      IsTopologicalRing (AddMonoidAlgebra A (Finsupp σ NNRat))]
+    [inst._@.LocalPerfectoid.AnalyticTranslationRational.2518834881._hygCtx._hyg.121 : CompleteSpace A],
+  Exists
+    (fun (e :
+        RingHom
+          (Subtype
+            (fun (x : MvPowerSeries σ A) =>
+            Membership.mem
+              (MvPowerSeries.IsRestricted.subring
+                (fun (x._@.LocalPerfectoid.AnalyticTranslationRational.1647736613._hygCtx._hyg.180 : σ) =>
+                OfNat.ofNat 1)) x)) (UniformSpace.Completion (AddMonoidAlgebra A (Finsupp σ NNRat)))) =>
+    Exists
+      (fun (r :
+          AddMonoidHom (UniformSpace.Completion (AddMonoidAlgebra A (Finsupp σ NNRat)))
+            (Subtype
+              (fun (x : MvPowerSeries σ A) =>
+              Membership.mem
+                (MvPowerSeries.IsRestricted.subring
+                  (fun (x._@.LocalPerfectoid.AnalyticTranslationRational.1647736613._hygCtx._hyg.114 : σ) =>
+                  OfNat.ofNat 1)) x))) =>
+      And (Continuous (DFunLike.coe e))
+        (And (Continuous (DFunLike.coe r))
+          (And (Eq (DFunLike.coe r (OfNat.ofNat 1)) (OfNat.ofNat 1))
+            (forall (a :
+                Subtype
+                  (fun (x : MvPowerSeries σ A) =>
+                  Membership.mem
+                    (MvPowerSeries.IsRestricted.subring
+                      (fun (x._@.LocalPerfectoid.AnalyticTranslationRational.1647736613._hygCtx._hyg.114 : σ) =>
+                      OfNat.ofNat 1)) x)) (b : UniformSpace.Completion (AddMonoidAlgebra A (Finsupp σ NNRat))),
+            Eq (DFunLike.coe r (HMul.hMul (DFunLike.coe e a) b)) (HMul.hMul a (DFunLike.coe r b)))))))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem32_disc.{u_1 u_2} :
+  forall {A : Type u_1} [inst._@.LocalPerfectoid.AnalyticTranslationDisc.4238918414._hygCtx._hyg.9 : NormedCommRing A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationDisc.4238918414._hygCtx._hyg.12 : IsUltrametricDist A] (σ : Type u_2)
+    [inst._@.LocalPerfectoid.AnalyticTranslationDisc.4238918414._hygCtx._hyg.16 : TauCeti.Huber.IsTateRing A] (p : Nat)
+    [inst._@.LocalPerfectoid.AnalyticTranslationDisc.4238918414._hygCtx._hyg.22 : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.AnalyticTranslationDisc.4238918414._hygCtx._hyg.25 : CharP A p]
+    [inst._@.LocalPerfectoid.AnalyticTranslationDisc.4238918414._hygCtx._hyg.29 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationDisc.4238918414._hygCtx._hyg.32 :
+      TauCeti.Perfectoid.IsPerfectoidTateRing p A],
+  And
+    (TauCeti.Huber.IsStablyUniform
+      (Subtype
+        (fun (x : MvPowerSeries σ A) =>
+        Membership.mem
+          (MvPowerSeries.IsRestricted.subring
+            (fun (x._@.LocalPerfectoid.AnalyticTranslationRational.698922268._hygCtx._hyg.45 : σ) => OfNat.ofNat 1))
+          x)))
+    (TauCeti.Huber.IsSheafyRing
+      (Subtype
+        (fun (x : MvPowerSeries σ A) =>
+        Membership.mem
+          (MvPowerSeries.IsRestricted.subring
+            (fun (x._@.LocalPerfectoid.AnalyticTranslationRational.698922268._hygCtx._hyg.45 : σ) => OfNat.ofNat 1))
+          x))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem32_polydisc.{u} (K : Type u) :
+  forall [inst._@.LocalPerfectoid.AnalyticTranslationTensor.1621644043._hygCtx._hyg.3 : NontriviallyNormedField K]
+    [inst._@.LocalPerfectoid.AnalyticTranslationTensor.1621644043._hygCtx._hyg.6 : IsUltrametricDist K] (A : Type u)
+    [inst._@.LocalPerfectoid.AnalyticTranslationTensor.1621644043._hygCtx._hyg.10 : NormedCommRing A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationTensor.1621644043._hygCtx._hyg.13 : IsUltrametricDist A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationTensor.1621644043._hygCtx._hyg.16 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationTensor.1621644043._hygCtx._hyg.19 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationTensor.1621644043._hygCtx._hyg.22 : NormedAlgebra K A] (p : Nat)
+    [inst._@.LocalPerfectoid.AnalyticTranslationTensor.1621644043._hygCtx._hyg.29 : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.AnalyticTranslationTensor.1621644043._hygCtx._hyg.32 : CharP A p]
+    [inst._@.LocalPerfectoid.AnalyticTranslationTensor.1621644043._hygCtx._hyg.36 :
+      TauCeti.Perfectoid.IsPerfectoidTateRing p A] (n : Nat),
+  TauCeti.Huber.IsSheafyRing
+    (TauCeti.Huber.CompletedTensor K A (TauCeti.Huber.restrictedMvPowerSeriesCompletion n K)) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem32_disc_all :
+  forall {A : Type 0} [inst._@.LocalPerfectoid.AnalyticTranslationMixed.1309319381._hygCtx._hyg.3 : NormedCommRing A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMixed.1309319381._hygCtx._hyg.6 : IsUltrametricDist A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMixed.1309319381._hygCtx._hyg.9 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMixed.1309319381._hygCtx._hyg.12 : TauCeti.Huber.IsTateRing A]
+    (σ : Type 0) (p : Nat)
+    [inst._@.LocalPerfectoid.AnalyticTranslationMixed.1309319381._hygCtx._hyg.19 : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMixed.1309319381._hygCtx._hyg.22 :
+      TauCeti.Perfectoid.IsPerfectoidTateRing p A],
+  And
+    (TauCeti.Huber.IsStablyUniform
+      (Subtype
+        (fun (x : MvPowerSeries σ A) =>
+        Membership.mem
+          (MvPowerSeries.IsRestricted.subring
+            (fun (x._@.TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Basic.2911054566._hygCtx._hyg.35 : σ) =>
+            OfNat.ofNat 1)) x)))
+    (TauCeti.Huber.IsSheafyRing
+      (Subtype
+        (fun (x : MvPowerSeries σ A) =>
+        Membership.mem
+          (MvPowerSeries.IsRestricted.subring
+            (fun (x._@.TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Basic.2911054566._hygCtx._hyg.35 : σ) =>
+            OfNat.ofNat 1)) x))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem32_polydisc_all :
+  forall {A : Type 0} [inst._@.LocalPerfectoid.AnalyticTranslationMixed.3404069257._hygCtx._hyg.3 : NormedCommRing A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMixed.3404069257._hygCtx._hyg.6 : IsUltrametricDist A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMixed.3404069257._hygCtx._hyg.9 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMixed.3404069257._hygCtx._hyg.12 : TauCeti.Huber.IsTateRing A]
+    (K : Type 0)
+    [inst._@.LocalPerfectoid.AnalyticTranslationMixed.3404069257._hygCtx._hyg.16 : NontriviallyNormedField K]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMixed.3404069257._hygCtx._hyg.19 : IsUltrametricDist K]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMixed.3404069257._hygCtx._hyg.22 : NormedAlgebra K A] (p : Nat)
+    [inst._@.LocalPerfectoid.AnalyticTranslationMixed.3404069257._hygCtx._hyg.29 : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMixed.3404069257._hygCtx._hyg.32 :
+      TauCeti.Perfectoid.IsPerfectoidTateRing p A] (n : Nat),
+  And
+    (TauCeti.Huber.IsStablyUniform
+      (TauCeti.Huber.CompletedTensor K A (TauCeti.Huber.restrictedMvPowerSeriesCompletion n K)))
+    (TauCeti.Huber.IsSheafyRing
+      (TauCeti.Huber.CompletedTensor K A (TauCeti.Huber.restrictedMvPowerSeriesCompletion n K))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem32_gauss_all :
+  forall {A : Type 0} [inst._@.LocalPerfectoid.AnalyticTranslationMixed.2572156303._hygCtx._hyg.3 : NormedCommRing A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMixed.2572156303._hygCtx._hyg.6 : IsUltrametricDist A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMixed.2572156303._hygCtx._hyg.9 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMixed.2572156303._hygCtx._hyg.12 : TauCeti.Huber.IsTateRing A]
+    (K : Type 0)
+    [inst._@.LocalPerfectoid.AnalyticTranslationMixed.2572156303._hygCtx._hyg.16 : NontriviallyNormedField K]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMixed.2572156303._hygCtx._hyg.19 : IsUltrametricDist K]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMixed.2572156303._hygCtx._hyg.22 : CompleteSpace K]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMixed.2572156303._hygCtx._hyg.25 : NormedAlgebra K A] (p : Nat)
+    [inst._@.LocalPerfectoid.AnalyticTranslationMixed.2572156303._hygCtx._hyg.32 : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMixed.2572156303._hygCtx._hyg.35 :
+      TauCeti.Perfectoid.IsPerfectoidTateRing p A] (n : Nat),
+  And
+    (TauCeti.Huber.IsStablyUniform
+      (TauCeti.Huber.CompletedTensor K A
+        (Subtype
+          (fun (x : MvPowerSeries (Fin n) K) =>
+          Membership.mem
+            (MvPowerSeries.IsRestricted.subring
+              (fun (x._@.LocalPerfectoid.AnalyticTranslationDisc.1929833650._hygCtx._hyg.37 : Fin n) => OfNat.ofNat 1))
+            x))))
+    (TauCeti.Huber.IsSheafyRing
+      (TauCeti.Huber.CompletedTensor K A
+        (Subtype
+          (fun (x : MvPowerSeries (Fin n) K) =>
+          Membership.mem
+            (MvPowerSeries.IsRestricted.subring
+              (fun (x._@.LocalPerfectoid.AnalyticTranslationDisc.1929833650._hygCtx._hyg.37 : Fin n) => OfNat.ofNat 1))
+            x)))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem32_semistable.{u_1 u_2} (K : Type u_1) :
+  forall [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.3947866530._hygCtx._hyg.3 : NontriviallyNormedField K]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.3947866530._hygCtx._hyg.6 : IsUltrametricDist K]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.3947866530._hygCtx._hyg.9 : CompleteSpace K] (A : Type u_2)
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.3947866530._hygCtx._hyg.13 : NormedCommRing A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.3947866530._hygCtx._hyg.16 : IsUltrametricDist A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.3947866530._hygCtx._hyg.19 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.3947866530._hygCtx._hyg.22 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.3947866530._hygCtx._hyg.25 : NormedAlgebra K A] (p : Nat)
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.3947866530._hygCtx._hyg.32 : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.3947866530._hygCtx._hyg.35 : CharP K p]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.3947866530._hygCtx._hyg.39 :
+      TauCeti.Perfectoid.IsPerfectoidTateRing p K]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.3947866530._hygCtx._hyg.43 : CharP A p]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.3947866530._hygCtx._hyg.47 :
+      TauCeti.Perfectoid.IsPerfectoidTateRing p A] {n : Nat} (i : Fin n) (m : Finsupp (Fin n) Nat),
+  Eq (DFunLike.coe m i) (OfNat.ofNat 1) → (forall (j : Fin n), LE.le (DFunLike.coe m j) (OfNat.ofNat 1)) →
+  (forall (g :
+      Subtype
+        (fun (x : MvPowerSeries (Fin n) K) =>
+        Membership.mem
+          (MvPowerSeries.IsRestricted.subring
+            (fun (x._@.TauCeti.RingTheory.Huber.Restricted.Gauss.Norm.1596453446._hygCtx._hyg.44 : Fin n) =>
+            OfNat.ofNat 1)) x)),
+  (forall (d : Finsupp (Fin n) Nat),
+    Ne (DFunLike.coe (MvPowerSeries.coeff d) (Subtype.val g)) (OfNat.ofNat 0) → Eq (DFunLike.coe d i)
+      (OfNat.ofNat 0)) →
+  TauCeti.Huber.IsSheafyRing
+    (TauCeti.Huber.CompletedTensor K A
+      (HasQuotient.Quotient
+        (Subtype
+          (fun (x : MvPowerSeries (Fin n) K) =>
+          Membership.mem
+            (MvPowerSeries.IsRestricted.subring
+              (fun (x._@.TauCeti.RingTheory.Huber.Restricted.Gauss.Norm.1578390127._hygCtx._hyg.46 : Fin n) =>
+              OfNat.ofNat 1)) x))
+        (Ideal.span
+          (Singleton.singleton
+            (HAdd.hAdd (LocalPerfectoid.ScottishBook.Cartier.mono (Fin n) m (OfNat.ofNat 1)) g)))))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem32_chart.{u_1 u_2} (K : Type u_1) :
+  forall [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.1730817433._hygCtx._hyg.3 : NontriviallyNormedField K]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.1730817433._hygCtx._hyg.6 : IsUltrametricDist K]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.1730817433._hygCtx._hyg.9 : CompleteSpace K] (A : Type u_2)
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.1730817433._hygCtx._hyg.13 : NormedCommRing A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.1730817433._hygCtx._hyg.16 : IsUltrametricDist A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.1730817433._hygCtx._hyg.19 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.1730817433._hygCtx._hyg.22 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.1730817433._hygCtx._hyg.25 : NormedAlgebra K A] (p : Nat)
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.1730817433._hygCtx._hyg.32 : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.1730817433._hygCtx._hyg.35 : CharP K p]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.1730817433._hygCtx._hyg.39 :
+      TauCeti.Perfectoid.IsPerfectoidTateRing p K]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.1730817433._hygCtx._hyg.43 : CharP A p]
+    [inst._@.LocalPerfectoid.AnalyticTranslationSemistable.1730817433._hygCtx._hyg.47 :
+      TauCeti.Perfectoid.IsPerfectoidTateRing p A] (n : Nat) (a : K),
+  TauCeti.Huber.IsSheafyRing
+    (TauCeti.Huber.CompletedTensor K A
+      (HasQuotient.Quotient
+        (Subtype
+          (fun (x : MvPowerSeries (Fin (HAdd.hAdd n (OfNat.ofNat 1))) K) =>
+          Membership.mem
+            (MvPowerSeries.IsRestricted.subring
+              (fun (x._@.LocalPerfectoid.AnalyticTranslationSemistable.2739354799._hygCtx._hyg.46 :
+                  Fin (HAdd.hAdd n (OfNat.ofNat 1))) =>
+              OfNat.ofNat 1)) x)) (LocalPerfectoid.ScottishBook.chartIdeal K n a))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem32_squarefree.{u_1 u_2} (K : Type u_1) :
+  forall [inst._@.LocalPerfectoid.AnalyticTranslationMonomial.3861014678._hygCtx._hyg.3 : NontriviallyNormedField K]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMonomial.3861014678._hygCtx._hyg.6 : IsUltrametricDist K] (A : Type u_2)
+    [inst._@.LocalPerfectoid.AnalyticTranslationMonomial.3861014678._hygCtx._hyg.10 : NormedCommRing A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMonomial.3861014678._hygCtx._hyg.13 : IsUltrametricDist A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMonomial.3861014678._hygCtx._hyg.16 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMonomial.3861014678._hygCtx._hyg.19 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMonomial.3861014678._hygCtx._hyg.22 : NormedAlgebra K A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMonomial.3861014678._hygCtx._hyg.26 : CompleteSpace K] (p : Nat)
+    [inst._@.LocalPerfectoid.AnalyticTranslationMonomial.3861014678._hygCtx._hyg.32 : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMonomial.3861014678._hygCtx._hyg.35 : CharP K p]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMonomial.3861014678._hygCtx._hyg.39 :
+      TauCeti.Perfectoid.IsPerfectoidTateRing p K]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMonomial.3861014678._hygCtx._hyg.43 : CharP A p]
+    [inst._@.LocalPerfectoid.AnalyticTranslationMonomial.3861014678._hygCtx._hyg.47 :
+      TauCeti.Perfectoid.IsPerfectoidTateRing p A] (n : Nat) (M : Set (Finsupp (Fin n) Nat)),
+  (forall (m : Finsupp (Fin n) Nat),
+    Membership.mem M m → (forall (j : Fin n),
+    LE.le (DFunLike.coe m j) (OfNat.ofNat 1))) →
+  TauCeti.Huber.IsSheafyRing
+    (TauCeti.Huber.CompletedTensor K A
+      (HasQuotient.Quotient
+        (Subtype
+          (fun (x : MvPowerSeries (Fin n) K) =>
+          Membership.mem
+            (MvPowerSeries.IsRestricted.subring
+              (fun (x._@.TauCeti.RingTheory.Huber.Restricted.Gauss.Norm.1841889008._hygCtx._hyg.25 : Fin n) =>
+              OfNat.ofNat 1)) x)) (LocalPerfectoid.ScottishBook.Cartier.monomialIdeal K M))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem32_field.{u_1 u_2} (K : Type u_1) :
+  forall [inst._@.LocalPerfectoid.AnalyticTranslationField.543097764._hygCtx._hyg.3 : NontriviallyNormedField K]
+    [inst._@.LocalPerfectoid.AnalyticTranslationField.543097764._hygCtx._hyg.6 : IsUltrametricDist K]
+    [inst._@.LocalPerfectoid.AnalyticTranslationField.543097764._hygCtx._hyg.9 : CompleteSpace K] (L : Type u_2)
+    [inst._@.LocalPerfectoid.AnalyticTranslationField.543097764._hygCtx._hyg.13 : NontriviallyNormedField L]
+    [inst._@.LocalPerfectoid.AnalyticTranslationField.543097764._hygCtx._hyg.16 : IsUltrametricDist L]
+    [inst._@.LocalPerfectoid.AnalyticTranslationField.543097764._hygCtx._hyg.19 : CompleteSpace L]
+    [inst._@.LocalPerfectoid.AnalyticTranslationField.543097764._hygCtx._hyg.22 : NormedAlgebra K L] (n : Nat)
+    (J :
+      Ideal
+        (Subtype
+          (fun (x : MvPowerSeries (Fin n) K) =>
+          Membership.mem
+            (MvPowerSeries.IsRestricted.subring
+              (fun (x._@.LocalPerfectoid.AnalyticTranslationDisc.1929833650._hygCtx._hyg.37 : Fin n) => OfNat.ofNat 1))
+            x))),
+  TauCeti.Huber.IsSheafyRing
+    (TauCeti.Huber.CompletedTensor K L
+      (HasQuotient.Quotient
+        (Subtype
+          (fun (x : MvPowerSeries (Fin n) K) =>
+          Membership.mem
+            (MvPowerSeries.IsRestricted.subring
+              (fun (x._@.LocalPerfectoid.AnalyticTranslationDisc.1911977014._hygCtx._hyg.32 : Fin n) => OfNat.ofNat 1))
+            x)) J)) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem32_noetherian.{u_1 u_2} (K : Type u_1) :
+  forall [inst._@.LocalPerfectoid.AnalyticTranslationField.2656196865._hygCtx._hyg.3 : NontriviallyNormedField K]
+    [inst._@.LocalPerfectoid.AnalyticTranslationField.2656196865._hygCtx._hyg.6 : IsUltrametricDist K]
+    [inst._@.LocalPerfectoid.AnalyticTranslationField.2656196865._hygCtx._hyg.9 : CompleteSpace K] (A : Type u_2)
+    [inst._@.LocalPerfectoid.AnalyticTranslationField.2656196865._hygCtx._hyg.13 : CommRing A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationField.2656196865._hygCtx._hyg.16 : UniformSpace A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationField.2656196865._hygCtx._hyg.19 : IsUniformAddGroup A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationField.2656196865._hygCtx._hyg.22 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationField.2656196865._hygCtx._hyg.25 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationField.2656196865._hygCtx._hyg.28 : TauCeti.Huber.IsStronglyNoetherian A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationField.2656196865._hygCtx._hyg.31 : Algebra K A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationField.2656196865._hygCtx._hyg.35 :
+      TauCeti.Huber.IsAdicHom (Algebra.algebraMap K A)] (n : Nat)
+    (J :
+      Ideal
+        (Subtype
+          (fun (x : MvPowerSeries (Fin n) K) =>
+          Membership.mem
+            (MvPowerSeries.IsRestricted.subring
+              (fun (x._@.LocalPerfectoid.AnalyticTranslationDisc.1929833650._hygCtx._hyg.37 : Fin n) => OfNat.ofNat 1))
+            x))),
+  TauCeti.Huber.IsSheafyRing
+    (TauCeti.Huber.CompletedTensor K A
+      (HasQuotient.Quotient
+        (Subtype
+          (fun (x : MvPowerSeries (Fin n) K) =>
+          Membership.mem
+            (MvPowerSeries.IsRestricted.subring
+              (fun (x._@.LocalPerfectoid.AnalyticTranslationDisc.1911977014._hygCtx._hyg.32 : Fin n) => OfNat.ofNat 1))
+            x)) J)) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem2_mixed_obstruction_over (p : Nat) :
+  forall [inst._@.LocalPerfectoid.MixedGluing.1688758966._hygCtx._hyg.5 : Fact (Nat.Prime p)] (K : Type 0)
+    [inst._@.LocalPerfectoid.MixedGluing.1688758966._hygCtx._hyg.9 : NontriviallyNormedField K]
+    [inst._@.LocalPerfectoid.MixedGluing.1688758966._hygCtx._hyg.12 : IsUltrametricDist K]
+    [inst._@.LocalPerfectoid.MixedGluing.1688758966._hygCtx._hyg.15 : CharZero K]
+    [inst._@.LocalPerfectoid.MixedGluing.1688758966._hygCtx._hyg.18 : IsAlgClosed K],
+  LT.lt (Norm.norm (Nat.cast p)) (OfNat.ofNat 1) → LocalPerfectoid.ScottishBook.MixedObstructionOver p K :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem2_mixed_obstruction (p : Nat) :
+  forall [inst._@.LocalPerfectoid.MixedGluing.2676366070._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  LocalPerfectoid.ScottishBook.MixedObstructionOver p (PadicComplex p) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem2_obstruction_C2 :
+  LocalPerfectoid.ScottishBook.MixedObstructionOver (OfNat.ofNat 2) (PadicComplex (OfNat.ofNat 2)) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem21_powers :
+  forall {A : Type 0} [inst._@.LocalPerfectoid.ResidueCriterion.2908820586._hygCtx._hyg.3 : CommRing A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.2908820586._hygCtx._hyg.6 : UniformSpace A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.2908820586._hygCtx._hyg.9 : IsUniformAddGroup A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.2908820586._hygCtx._hyg.12 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.2908820586._hygCtx._hyg.15 : TauCeti.Huber.IsTateRing A]
+    (S : TauCeti.Huber.Pair A) (p : Nat) [hp : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.ResidueCriterion.2908820586._hygCtx._hyg.25 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.2908820586._hygCtx._hyg.28 : T2Space A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.2908820586._hygCtx._hyg.31 : TauCeti.Huber.IsUniform A],
+  Iff (TauCeti.Perfectoid.IsPerfectoidTateRing p A)
+    (Exists
+      (fun (π : Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x)) =>
+      And (TauCeti.Huber.IsPseudoUniformizer (Subtype.val π))
+        (And (Dvd.dvd (HPow.hPow π p) (Nat.cast p))
+          (LocalPerfectoid.ScottishBook.SimultaneousPowers S p (Subtype.val π))))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem21_fixed_precision :
+  forall {A : Type 0} [inst._@.LocalPerfectoid.ResidueCriterion.485275136._hygCtx._hyg.3 : CommRing A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.485275136._hygCtx._hyg.6 : UniformSpace A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.485275136._hygCtx._hyg.9 : IsUniformAddGroup A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.485275136._hygCtx._hyg.12 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.485275136._hygCtx._hyg.15 : TauCeti.Huber.IsTateRing A]
+    (S : TauCeti.Huber.Pair A) (p : Nat) [hp : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.ResidueCriterion.485275136._hygCtx._hyg.25 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.485275136._hygCtx._hyg.28 : T2Space A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.485275136._hygCtx._hyg.31 : TauCeti.Huber.IsUniform A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.485275136._hygCtx._hyg.34 : CharP A p] (π : A),
+  TauCeti.Huber.IsPseudoUniformizer π → Iff (TauCeti.Perfectoid.IsPerfectoidTateRing p A)
+    (LocalPerfectoid.ScottishBook.SimultaneousPowers S p π) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem21_ring :
+  forall {A : Type 0} [inst._@.LocalPerfectoid.ResidueCriterion.873766174._hygCtx._hyg.3 : CommRing A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.873766174._hygCtx._hyg.6 : UniformSpace A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.873766174._hygCtx._hyg.9 : IsUniformAddGroup A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.873766174._hygCtx._hyg.12 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.873766174._hygCtx._hyg.15 : TauCeti.Huber.IsTateRing A]
+    (S : TauCeti.Huber.Pair A) (p : Nat) [hp : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.ResidueCriterion.873766174._hygCtx._hyg.25 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.873766174._hygCtx._hyg.28 : T2Space A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.873766174._hygCtx._hyg.31 : TauCeti.Huber.IsUniform A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.873766174._hygCtx._hyg.34 : CharP A p],
+  LocalPerfectoid.ScottishBook.PerfectoidResidues S p → (forall (π : A),
+  TauCeti.Huber.IsPseudoUniformizer π → Iff (TauCeti.Perfectoid.IsPerfectoidTateRing p A)
+    (LocalPerfectoid.ScottishBook.SimultaneousRoots S p π)) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem21_space :
+  forall {A : Type 0} [inst._@.LocalPerfectoid.ResidueCriterion.2427036838._hygCtx._hyg.3 : CommRing A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.2427036838._hygCtx._hyg.6 : UniformSpace A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.2427036838._hygCtx._hyg.9 : IsUniformAddGroup A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.2427036838._hygCtx._hyg.12 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.2427036838._hygCtx._hyg.15 : TauCeti.Huber.IsTateRing A]
+    (S : TauCeti.Huber.Pair A) (p : Nat) [hp : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.ResidueCriterion.2427036838._hygCtx._hyg.25 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.2427036838._hygCtx._hyg.28 : T2Space A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.2427036838._hygCtx._hyg.31 : TauCeti.Huber.IsUniform A]
+    [inst._@.LocalPerfectoid.ResidueCriterion.2427036838._hygCtx._hyg.34 : CharP A p]
+    (hs : TauCeti.Huber.IsSheafyForEveryPresentation (TauCeti.Huber.Pair.plus S)),
+  LocalPerfectoid.ScottishBook.PerfectoidResidues S p → (forall (π : A),
+  TauCeti.Huber.IsPseudoUniformizer π → Iff
+    (LocalPerfectoid.Fibres.PerfectoidAtlas
+      (CategoryTheory.ObjectProperty.FullSubcategory.obj (TauCeti.AdicSpace.ofPair S _)))
+    (LocalPerfectoid.ScottishBook.SimultaneousRoots S p π)) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem34_finite_completed_reduced :
+  forall {A B : Type 0} [inst._@.LocalPerfectoid.FiniteAdicFibres.1460865207._hygCtx._hyg.4 : CommRing A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1460865207._hygCtx._hyg.7 : CommRing B]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1460865207._hygCtx._hyg.10 : UniformSpace A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1460865207._hygCtx._hyg.13 : IsUniformAddGroup A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1460865207._hygCtx._hyg.16 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1460865207._hygCtx._hyg.19 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1460865207._hygCtx._hyg.22 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1460865207._hygCtx._hyg.25 : T2Space A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1460865207._hygCtx._hyg.28 : UniformSpace B]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1460865207._hygCtx._hyg.31 : IsUniformAddGroup B]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1460865207._hygCtx._hyg.34 : IsTopologicalRing B]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1460865207._hygCtx._hyg.37 : TauCeti.Huber.IsTateRing B]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1460865207._hygCtx._hyg.40 : CompleteSpace B]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1460865207._hygCtx._hyg.43 : T2Space B] {P : TauCeti.Huber.Pair A}
+    {Q : TauCeti.Huber.Pair B} (p : Nat)
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1460865207._hygCtx._hyg.53 : Fact (Nat.Prime p)]
+    (u : TauCeti.Huber.Pair.Hom P Q) [inst._@.LocalPerfectoid.FiniteAdicFibres.1460865207._hygCtx._hyg.59 : CharP A p]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1460865207._hygCtx._hyg.63 : CharP B p]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1460865207._hygCtx._hyg.67 : TauCeti.Perfectoid.IsPerfectoidTateRing p A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1460865207._hygCtx._hyg.71 : TauCeti.Huber.IsUniform B],
+  RingHom.Finite (TauCeti.Huber.Pair.Hom.toRingHom u) → LocalPerfectoid.ScottishBook.ReducedCompletedFibres u →
+  TauCeti.Perfectoid.IsPerfectoidTateRing p B :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem34_finite :
+  forall {A B : Type 0} [inst._@.LocalPerfectoid.FiniteAdicFibres.1479913143._hygCtx._hyg.4 : CommRing A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1479913143._hygCtx._hyg.7 : CommRing B]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1479913143._hygCtx._hyg.10 : UniformSpace A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1479913143._hygCtx._hyg.13 : IsUniformAddGroup A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1479913143._hygCtx._hyg.16 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1479913143._hygCtx._hyg.19 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1479913143._hygCtx._hyg.22 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1479913143._hygCtx._hyg.25 : T2Space A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1479913143._hygCtx._hyg.28 : UniformSpace B]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1479913143._hygCtx._hyg.31 : IsUniformAddGroup B]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1479913143._hygCtx._hyg.34 : IsTopologicalRing B]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1479913143._hygCtx._hyg.37 : TauCeti.Huber.IsTateRing B]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1479913143._hygCtx._hyg.40 : CompleteSpace B]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1479913143._hygCtx._hyg.43 : T2Space B] {P : TauCeti.Huber.Pair A}
+    {Q : TauCeti.Huber.Pair B} (p : Nat)
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1479913143._hygCtx._hyg.53 : Fact (Nat.Prime p)]
+    (u : TauCeti.Huber.Pair.Hom P Q) [inst._@.LocalPerfectoid.FiniteAdicFibres.1479913143._hygCtx._hyg.59 : CharP A p]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1479913143._hygCtx._hyg.63 : CharP B p]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1479913143._hygCtx._hyg.67 : TauCeti.Perfectoid.IsPerfectoidTateRing p A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.1479913143._hygCtx._hyg.71 : TauCeti.Huber.IsUniform B],
+  RingHom.Finite (TauCeti.Huber.Pair.Hom.toRingHom u) → Iff (TauCeti.Perfectoid.IsPerfectoidTateRing p B)
+    (LocalPerfectoid.Fibres.PerfectFibres p u) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem34_finite_space :
+  forall {A B : Type 0} [inst._@.LocalPerfectoid.FiniteAdicFibres.3431128198._hygCtx._hyg.4 : CommRing A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.3431128198._hygCtx._hyg.7 : CommRing B]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.3431128198._hygCtx._hyg.10 : UniformSpace A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.3431128198._hygCtx._hyg.13 : IsUniformAddGroup A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.3431128198._hygCtx._hyg.16 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.3431128198._hygCtx._hyg.19 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.3431128198._hygCtx._hyg.22 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.3431128198._hygCtx._hyg.25 : T2Space A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.3431128198._hygCtx._hyg.28 : UniformSpace B]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.3431128198._hygCtx._hyg.31 : IsUniformAddGroup B]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.3431128198._hygCtx._hyg.34 : IsTopologicalRing B]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.3431128198._hygCtx._hyg.37 : TauCeti.Huber.IsTateRing B]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.3431128198._hygCtx._hyg.40 : CompleteSpace B]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.3431128198._hygCtx._hyg.43 : T2Space B] {P : TauCeti.Huber.Pair A}
+    {Q : TauCeti.Huber.Pair B} (p : Nat)
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.3431128198._hygCtx._hyg.53 : Fact (Nat.Prime p)]
+    (u : TauCeti.Huber.Pair.Hom P Q) [inst._@.LocalPerfectoid.FiniteAdicFibres.3431128198._hygCtx._hyg.59 : CharP A p]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.3431128198._hygCtx._hyg.63 : CharP B p]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.3431128198._hygCtx._hyg.67 : TauCeti.Perfectoid.IsPerfectoidTateRing p A]
+    [inst._@.LocalPerfectoid.FiniteAdicFibres.3431128198._hygCtx._hyg.71 : TauCeti.Huber.IsUniform B],
+  RingHom.Finite (TauCeti.Huber.Pair.Hom.toRingHom u) → (forall (hQ :
+      TauCeti.Huber.IsSheafyForEveryPresentation (TauCeti.Huber.Pair.plus Q)),
+  Iff
+    (LocalPerfectoid.Fibres.PerfectoidAtlas
+      (CategoryTheory.ObjectProperty.FullSubcategory.obj (TauCeti.AdicSpace.ofPair Q _)))
+    (LocalPerfectoid.Fibres.PerfectFibres p u)) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem34_nonfinite (p : Nat) (h : Nat.Prime p) (hne : Ne p (OfNat.ofNat 2)) :
+  LocalPerfectoid.ScottishBook.NonfiniteFibreCounterexample p :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem34_nonfinite_three :
+  LocalPerfectoid.ScottishBook.NonfiniteFibreCounterexample (OfNat.ofNat 3) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.Tower.approximation_eq_colimit_image :
+  forall {R : Type 0} [inst._@.LocalPerfectoid.AdicTowerRingImage.1285702151._hygCtx._hyg.10 : CommRing R]
+    [inst._@.LocalPerfectoid.AdicTowerRingImage.1285702151._hygCtx._hyg.13 : UniformSpace R]
+    [inst._@.LocalPerfectoid.AdicTowerRingImage.1285702151._hygCtx._hyg.16 : IsUniformAddGroup R]
+    [inst._@.LocalPerfectoid.AdicTowerRingImage.1285702151._hygCtx._hyg.19 : IsTopologicalRing R]
+    [inst._@.LocalPerfectoid.AdicTowerRingImage.1285702151._hygCtx._hyg.22 : TauCeti.Huber.IsTateRing R]
+    [inst._@.LocalPerfectoid.AdicTowerRingImage.1285702151._hygCtx._hyg.25 : CompleteSpace R]
+    [inst._@.LocalPerfectoid.AdicTowerRingImage.1285702151._hygCtx._hyg.28 : T2Space R] (S : TauCeti.Huber.Pair R)
+    (Q : TauCeti.Huber.PairOfDefinition R)
+    (hQ : LE.le (TauCeti.Huber.PairOfDefinition.ringOfDefinition Q) (TauCeti.Huber.Pair.plus S))
+    {Z W : TauCeti.AdicSpace} (π : Nat → Quiver.Hom Z W),
+  (forall (n : Nat),
+    Eq (CategoryTheory.CategoryStruct.comp (π (HAdd.hAdd n (OfNat.ofNat 1))) (CategoryTheory.CategoryStruct.id W))
+      (π n)) →
+  (forall (i :
+      Quiver.Hom (LocalPerfectoid.ScottishBook.Tower.chart Q (TauCeti.Huber.Pair.plus S) _ _)
+        (CategoryTheory.ObjectProperty.FullSubcategory.obj Z)),
+  Eq (LocalPerfectoid.ScottishBook.Tower.approximation π S Q _ i)
+    (RingHom.range
+      (CommRingCat.Hom.hom
+        (CategoryTheory.Limits.colimit.desc
+          (LocalPerfectoid.ScottishBook.Tower.densityDiagram
+            (CategoryTheory.CategoryStruct.comp i (CategoryTheory.InducedCategory.Hom.hom (π (OfNat.ofNat 0)))))
+          (LocalPerfectoid.ScottishBook.Tower.densityCocone S Q _
+            (CategoryTheory.CategoryStruct.comp i (CategoryTheory.InducedCategory.Hom.hom (π (OfNat.ofNat 0))))))))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem32_rational (K A : Type 0) :
+  forall [inst._@.LocalPerfectoid.AnalyticTranslationDomains.3142661408._hygCtx._hyg.4 : NontriviallyNormedField K]
+    [inst._@.LocalPerfectoid.AnalyticTranslationDomains.3142661408._hygCtx._hyg.7 : IsUltrametricDist K]
+    [inst._@.LocalPerfectoid.AnalyticTranslationDomains.3142661408._hygCtx._hyg.10 : CompleteSpace K]
+    [inst._@.LocalPerfectoid.AnalyticTranslationDomains.3142661408._hygCtx._hyg.13 : NormedCommRing A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationDomains.3142661408._hygCtx._hyg.16 : IsUltrametricDist A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationDomains.3142661408._hygCtx._hyg.19 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationDomains.3142661408._hygCtx._hyg.22 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.AnalyticTranslationDomains.3142661408._hygCtx._hyg.25 : NormedAlgebra K A] (p : Nat)
+    [inst._@.LocalPerfectoid.AnalyticTranslationDomains.3142661408._hygCtx._hyg.32 : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.AnalyticTranslationDomains.3142661408._hygCtx._hyg.35 :
+      TauCeti.Perfectoid.IsPerfectoidTateRing p A] {n : Nat}
+    (P :
+      TauCeti.Huber.PairOfDefinition
+        (Subtype
+          (fun (x : MvPowerSeries (Fin n) K) =>
+          Membership.mem
+            (MvPowerSeries.IsRestricted.subring
+              (fun (x._@.LocalPerfectoid.AnalyticTranslationDisc.1929833650._hygCtx._hyg.37 : Fin n) => OfNat.ofNat 1))
+            x)))
+    (T :
+      Finset
+        (Subtype
+          (fun (x : MvPowerSeries (Fin n) K) =>
+          Membership.mem
+            (MvPowerSeries.IsRestricted.subring
+              (fun (x._@.LocalPerfectoid.AnalyticTranslationDisc.1911977014._hygCtx._hyg.32 : Fin n) => OfNat.ofNat 1))
+            x)))
+    (s :
+      Subtype
+        (fun (x : MvPowerSeries (Fin n) K) =>
+        Membership.mem
+          (MvPowerSeries.IsRestricted.subring
+            (fun (x._@.TauCeti.RingTheory.Huber.Restricted.Gauss.Norm.1841889008._hygCtx._hyg.25 : Fin n) =>
+            OfNat.ofNat 1)) x)) (hT : IsOpen (SetLike.coe (Ideal.span (SetLike.coe T)))),
+  let S : Type 0 := Localization.Away s;
+  let d : TauCeti.Huber.PairOfDefinition.HasDenominatorPower P (SetLike.coe T) s S := _;
+  And (TauCeti.Huber.IsStablyUniform (TauCeti.Huber.CompletedTensor K A (UniformSpace.Completion S)))
+    (TauCeti.Huber.IsSheafyRing (TauCeti.Huber.CompletedTensor K A (UniformSpace.Completion S))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.SplitNil.localize.{u_1 u_2 u_3} :
+  forall {A : Type u_1} {D : Type u_2} {ι : Type u_3}
+    [inst._@.LocalPerfectoid.NilLocalization.3535741261._hygCtx._hyg.5 : CommRing A]
+    [inst._@.LocalPerfectoid.NilLocalization.3535741261._hygCtx._hyg.8 : CommRing D]
+    [inst._@.LocalPerfectoid.NilLocalization.3535741261._hygCtx._hyg.11 : Fintype ι]
+    [inst._@.LocalPerfectoid.NilLocalization.3535741261._hygCtx._hyg.14 : TopologicalSpace A]
+    [inst._@.LocalPerfectoid.NilLocalization.3535741261._hygCtx._hyg.17 : TopologicalSpace D]
+    [inst._@.LocalPerfectoid.NilLocalization.3535741261._hygCtx._hyg.20 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.NilLocalization.3535741261._hygCtx._hyg.23 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.NilLocalization.3535741261._hygCtx._hyg.26 : IsTopologicalRing D]
+    (d : LocalPerfectoid.ScottishBook.SplitNil A D ι) (c : LocalPerfectoid.Sparse.RationalChart D)
+    (P : TauCeti.Huber.PairOfDefinition A) (Q : TauCeti.Huber.PairOfDefinition D),
+  Exists
+    (fun (e :
+        LocalPerfectoid.ScottishBook.SplitNil
+          (LocalPerfectoid.Sparse.RationalChart.model
+            (LocalPerfectoid.Sparse.RationalChart.push c (LocalPerfectoid.ScottishBook.SplitNil.proj d)) P)
+          (LocalPerfectoid.Sparse.RationalChart.model c Q) ι) =>
+    And
+      (forall (i : ι) (y : D),
+      Eq
+        (DFunLike.coe (LocalPerfectoid.ScottishBook.SplitNil.l e i)
+          (DFunLike.coe (LocalPerfectoid.Sparse.RationalChart.ι c Q) y))
+        (DFunLike.coe
+          (LocalPerfectoid.Sparse.RationalChart.ι
+            (LocalPerfectoid.Sparse.RationalChart.push c (LocalPerfectoid.ScottishBook.SplitNil.proj d)) P)
+          (DFunLike.coe (LocalPerfectoid.ScottishBook.SplitNil.l d i) y)))
+      (And
+        (forall (x : A),
+        Eq
+          (DFunLike.coe (LocalPerfectoid.ScottishBook.SplitNil.inc e)
+            (DFunLike.coe
+              (LocalPerfectoid.Sparse.RationalChart.ι
+                (LocalPerfectoid.Sparse.RationalChart.push c (LocalPerfectoid.ScottishBook.SplitNil.proj d)) P) x))
+          (DFunLike.coe (LocalPerfectoid.Sparse.RationalChart.ι c Q)
+            (DFunLike.coe (LocalPerfectoid.ScottishBook.SplitNil.inc d) x)))
+        (forall (y : D),
+        Eq
+          (DFunLike.coe (LocalPerfectoid.ScottishBook.SplitNil.proj e)
+            (DFunLike.coe (LocalPerfectoid.Sparse.RationalChart.ι c Q) y))
+          (DFunLike.coe
+            (LocalPerfectoid.Sparse.RationalChart.ι
+              (LocalPerfectoid.Sparse.RationalChart.push c (LocalPerfectoid.ScottishBook.SplitNil.proj d)) P)
+            (DFunLike.coe (LocalPerfectoid.ScottishBook.SplitNil.proj d) y))))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.SplitNil.sheafy.{u v} :
+  forall {ι : Type u} [inst._@.LocalPerfectoid.NilSheafy.1155241517._hygCtx._hyg.3 : Fintype ι] {S : Type v}
+    [inst._@.LocalPerfectoid.NilSheafy.1155241517._hygCtx._hyg.7 : CommRing S]
+    [inst._@.LocalPerfectoid.NilSheafy.1155241517._hygCtx._hyg.10 : UniformSpace S]
+    [inst._@.LocalPerfectoid.NilSheafy.1155241517._hygCtx._hyg.13 : IsTopologicalRing S]
+    [inst._@.LocalPerfectoid.NilSheafy.1155241517._hygCtx._hyg.16 : TauCeti.Huber.IsTateRing S]
+    [inst._@.LocalPerfectoid.NilSheafy.1155241517._hygCtx._hyg.19 : IsUniformAddGroup S]
+    [inst._@.LocalPerfectoid.NilSheafy.1155241517._hygCtx._hyg.22 : CompleteSpace S]
+    [inst._@.LocalPerfectoid.NilSheafy.1155241517._hygCtx._hyg.25 : T2Space S] {R : Type v}
+    [inst._@.LocalPerfectoid.NilSheafy.1155241517._hygCtx._hyg.29 : CommRing R]
+    [inst._@.LocalPerfectoid.NilSheafy.1155241517._hygCtx._hyg.32 : UniformSpace R]
+    [inst._@.LocalPerfectoid.NilSheafy.1155241517._hygCtx._hyg.35 : IsUniformAddGroup R]
+    [inst._@.LocalPerfectoid.NilSheafy.1155241517._hygCtx._hyg.38 : IsTopologicalRing R]
+    [inst._@.LocalPerfectoid.NilSheafy.1155241517._hygCtx._hyg.41 : TauCeti.Huber.IsTateRing R]
+    [inst._@.LocalPerfectoid.NilSheafy.1155241517._hygCtx._hyg.44 : CompleteSpace R]
+    [inst._@.LocalPerfectoid.NilSheafy.1155241517._hygCtx._hyg.47 : T2Space R]
+    [inst._@.LocalPerfectoid.NilSheafy.1155241517._hygCtx._hyg.50 : TauCeti.Huber.IsStablyUniform R],
+  LocalPerfectoid.ScottishBook.SplitNil R S ι → TauCeti.Huber.IsSheafyRing S :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.SplitNil.exists_tensor.{u_1 u_2 u_3 u_4 u_5} (K : Type u_1) (A : Type u_2) :
+  forall {C : Type u_3} {B : Type u_4} {ι : Type u_5}
+    [inst._@.LocalPerfectoid.NilTensor.3018615756._hygCtx._hyg.7 : CommRing K]
+    [inst._@.LocalPerfectoid.NilTensor.3018615756._hygCtx._hyg.10 : CommRing A]
+    [inst._@.LocalPerfectoid.NilTensor.3018615756._hygCtx._hyg.13 : CommRing C]
+    [inst._@.LocalPerfectoid.NilTensor.3018615756._hygCtx._hyg.16 : CommRing B]
+    [inst._@.LocalPerfectoid.NilTensor.3018615756._hygCtx._hyg.19 : Algebra K A]
+    [inst._@.LocalPerfectoid.NilTensor.3018615756._hygCtx._hyg.23 : Algebra K C]
+    [inst._@.LocalPerfectoid.NilTensor.3018615756._hygCtx._hyg.27 : Algebra K B]
+    [inst._@.LocalPerfectoid.NilTensor.3018615756._hygCtx._hyg.31 : TopologicalSpace K]
+    [inst._@.LocalPerfectoid.NilTensor.3018615756._hygCtx._hyg.34 : TopologicalSpace A]
+    [inst._@.LocalPerfectoid.NilTensor.3018615756._hygCtx._hyg.37 : TopologicalSpace C]
+    [inst._@.LocalPerfectoid.NilTensor.3018615756._hygCtx._hyg.40 : TopologicalSpace B]
+    [inst._@.LocalPerfectoid.NilTensor.3018615756._hygCtx._hyg.43 : IsTopologicalRing K]
+    [inst._@.LocalPerfectoid.NilTensor.3018615756._hygCtx._hyg.46 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.NilTensor.3018615756._hygCtx._hyg.49 : IsTopologicalRing C]
+    [inst._@.LocalPerfectoid.NilTensor.3018615756._hygCtx._hyg.52 : IsTopologicalRing B]
+    [inst._@.LocalPerfectoid.NilTensor.3018615756._hygCtx._hyg.55 : TauCeti.Huber.IsAdicHom (Algebra.algebraMap K A)]
+    [inst._@.LocalPerfectoid.NilTensor.3018615756._hygCtx._hyg.62 : TauCeti.Huber.IsAdicHom (Algebra.algebraMap K C)]
+    [inst._@.LocalPerfectoid.NilTensor.3018615756._hygCtx._hyg.69 : TauCeti.Huber.IsAdicHom (Algebra.algebraMap K B)]
+    [inst._@.LocalPerfectoid.NilTensor.3018615756._hygCtx._hyg.76 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.NilTensor.3018615756._hygCtx._hyg.79 : TauCeti.Huber.IsTateRing B]
+    [inst._@.LocalPerfectoid.NilTensor.3018615756._hygCtx._hyg.82 : Fintype ι]
+    (d : LocalPerfectoid.ScottishBook.SplitNil C B ι),
+  (forall (x : K),
+    Eq (DFunLike.coe (LocalPerfectoid.ScottishBook.SplitNil.inc d) (DFunLike.coe (Algebra.algebraMap K C) x))
+      (DFunLike.coe (Algebra.algebraMap K B) x)) →
+  Exists
+    (fun (D :
+        LocalPerfectoid.ScottishBook.SplitNil (TauCeti.Huber.CompletedTensor K A C)
+          (TauCeti.Huber.CompletedTensor K A B) ι) =>
+    And
+      (forall (a : A),
+      Eq
+        (DFunLike.coe (LocalPerfectoid.ScottishBook.SplitNil.inc D)
+          (DFunLike.coe (TauCeti.Huber.CompletedTensor.inl K A C) a))
+        (DFunLike.coe (TauCeti.Huber.CompletedTensor.inl K A B) a))
+      (And
+        (forall (c : C),
+        Eq
+          (DFunLike.coe (LocalPerfectoid.ScottishBook.SplitNil.inc D)
+            (DFunLike.coe (TauCeti.Huber.CompletedTensor.inr K A C) c))
+          (DFunLike.coe (TauCeti.Huber.CompletedTensor.inr K A B)
+            (DFunLike.coe (LocalPerfectoid.ScottishBook.SplitNil.inc d) c)))
+        (And
+          (forall (a : A),
+          Eq
+            (DFunLike.coe (LocalPerfectoid.ScottishBook.SplitNil.proj D)
+              (DFunLike.coe (TauCeti.Huber.CompletedTensor.inl K A B) a))
+            (DFunLike.coe (TauCeti.Huber.CompletedTensor.inl K A C) a))
+          (And
+            (forall (b : B),
+            Eq
+              (DFunLike.coe (LocalPerfectoid.ScottishBook.SplitNil.proj D)
+                (DFunLike.coe (TauCeti.Huber.CompletedTensor.inr K A B) b))
+              (DFunLike.coe (TauCeti.Huber.CompletedTensor.inr K A C)
+                (DFunLike.coe (LocalPerfectoid.ScottishBook.SplitNil.proj d) b)))
+            (And
+              (forall (i : ι),
+              Eq (LocalPerfectoid.ScottishBook.SplitNil.v D i)
+                (DFunLike.coe (TauCeti.Huber.CompletedTensor.inr K A B) (LocalPerfectoid.ScottishBook.SplitNil.v d i)))
+              (forall (i : ι) (a : A) (b : B),
+              Eq
+                (DFunLike.coe (LocalPerfectoid.ScottishBook.SplitNil.l D i)
+                  (HMul.hMul (DFunLike.coe (TauCeti.Huber.CompletedTensor.inl K A B) a)
+                    (DFunLike.coe (TauCeti.Huber.CompletedTensor.inr K A B) b)))
+                (HMul.hMul (DFunLike.coe (TauCeti.Huber.CompletedTensor.inl K A C) a)
+                  (DFunLike.coe (TauCeti.Huber.CompletedTensor.inr K A C)
+                    (DFunLike.coe (LocalPerfectoid.ScottishBook.SplitNil.l d i) b))))))))) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.SplitNil.base_change_sheafy (K : Type 0) :
+  forall [inst._@.LocalPerfectoid.NilResults.4293687409._hygCtx._hyg.3 : NontriviallyNormedField K]
+    [inst._@.LocalPerfectoid.NilResults.4293687409._hygCtx._hyg.6 : IsUltrametricDist K] (A : Type 0)
+    [inst._@.LocalPerfectoid.NilResults.4293687409._hygCtx._hyg.13 : CommRing A]
+    [inst._@.LocalPerfectoid.NilResults.4293687409._hygCtx._hyg.16 : UniformSpace A]
+    [inst._@.LocalPerfectoid.NilResults.4293687409._hygCtx._hyg.22 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.NilResults.4293687409._hygCtx._hyg.31 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.NilResults.4293687409._hygCtx._hyg.34 : Algebra K A]
+    [inst._@.LocalPerfectoid.NilResults.4293687409._hygCtx._hyg.38 : TauCeti.Huber.IsAdicHom (Algebra.algebraMap K A)]
+    (B : Type 0) [inst._@.LocalPerfectoid.NilResults.4293687409._hygCtx._hyg.46 : CommRing B]
+    [inst._@.LocalPerfectoid.NilResults.4293687409._hygCtx._hyg.49 : TopologicalSpace B]
+    [inst._@.LocalPerfectoid.NilResults.4293687409._hygCtx._hyg.52 : IsTopologicalRing B]
+    [inst._@.LocalPerfectoid.NilResults.4293687409._hygCtx._hyg.55 : TauCeti.Huber.IsTateRing B]
+    [inst._@.LocalPerfectoid.NilResults.4293687409._hygCtx._hyg.58 : Algebra K B]
+    [inst._@.LocalPerfectoid.NilResults.4293687409._hygCtx._hyg.62 : TauCeti.Huber.IsAdicHom (Algebra.algebraMap K B)]
+    {C ι : Type 0} [inst._@.LocalPerfectoid.NilResults.4293687409._hygCtx._hyg.71 : CommRing C]
+    [inst._@.LocalPerfectoid.NilResults.4293687409._hygCtx._hyg.74 : TopologicalSpace C]
+    [inst._@.LocalPerfectoid.NilResults.4293687409._hygCtx._hyg.77 : IsTopologicalRing C]
+    [inst._@.LocalPerfectoid.NilResults.4293687409._hygCtx._hyg.80 : TauCeti.Huber.IsTateRing C]
+    [inst._@.LocalPerfectoid.NilResults.4293687409._hygCtx._hyg.83 : Algebra K C]
+    [inst._@.LocalPerfectoid.NilResults.4293687409._hygCtx._hyg.87 : TauCeti.Huber.IsAdicHom (Algebra.algebraMap K C)]
+    [inst._@.LocalPerfectoid.NilResults.4293687409._hygCtx._hyg.94 : Fintype ι]
+    (d : LocalPerfectoid.ScottishBook.SplitNil C B ι),
+  (forall (x : K),
+    Eq (DFunLike.coe (LocalPerfectoid.ScottishBook.SplitNil.inc d) (DFunLike.coe (Algebra.algebraMap K C) x))
+      (DFunLike.coe (Algebra.algebraMap K B) x)) →
+  TauCeti.Huber.IsStablyUniform (TauCeti.Huber.CompletedTensor K A C) → TauCeti.Huber.IsSheafyRing
+    (TauCeti.Huber.CompletedTensor K A B) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.NilTensor.pi_stable (K A ι : Type 0) :
+  forall [inst._@.LocalPerfectoid.NilTensorPi.3887948005._hygCtx._hyg.5 : CommRing K]
+    [inst._@.LocalPerfectoid.NilTensorPi.3887948005._hygCtx._hyg.8 : CommRing A]
+    [inst._@.LocalPerfectoid.NilTensorPi.3887948005._hygCtx._hyg.11 : TopologicalSpace K]
+    [inst._@.LocalPerfectoid.NilTensorPi.3887948005._hygCtx._hyg.14 : UniformSpace A]
+    [inst._@.LocalPerfectoid.NilTensorPi.3887948005._hygCtx._hyg.17 : IsUniformAddGroup A]
+    [inst._@.LocalPerfectoid.NilTensorPi.3887948005._hygCtx._hyg.20 : IsTopologicalRing K]
+    [inst._@.LocalPerfectoid.NilTensorPi.3887948005._hygCtx._hyg.23 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.NilTensorPi.3887948005._hygCtx._hyg.26 : Algebra K A]
+    [inst._@.LocalPerfectoid.NilTensorPi.3887948005._hygCtx._hyg.30 : TauCeti.Huber.IsAdicHom (Algebra.algebraMap K A)]
+    [inst._@.LocalPerfectoid.NilTensorPi.3887948005._hygCtx._hyg.37 :
+      TauCeti.Huber.IsAdicHom (Algebra.algebraMap K (ι → K))]
+    [inst._@.LocalPerfectoid.NilTensorPi.3887948005._hygCtx._hyg.48 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.NilTensorPi.3887948005._hygCtx._hyg.51 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.NilTensorPi.3887948005._hygCtx._hyg.54 : T2Space A]
+    [inst._@.LocalPerfectoid.NilTensorPi.3887948005._hygCtx._hyg.57 : Fintype ι] (p : Nat)
+    [inst._@.LocalPerfectoid.NilTensorPi.3887948005._hygCtx._hyg.63 : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.NilTensorPi.3887948005._hygCtx._hyg.66 : TauCeti.Perfectoid.IsPerfectoidTateRing p A],
+  TauCeti.Huber.IsStablyUniform (TauCeti.Huber.CompletedTensor K A (ι → K)) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem32_local (K : Type 0) :
+  forall [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.3 : NontriviallyNormedField K]
+    [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.6 : IsUltrametricDist K]
+    [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.9 : CompleteSpace K] (A : Type 0)
+    [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.13 : CommRing A]
+    [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.16 : UniformSpace A]
+    [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.19 : IsUniformAddGroup A]
+    [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.22 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.25 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.28 : T2Space A]
+    [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.31 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.34 : Algebra K A]
+    [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.38 : TauCeti.Huber.IsAdicHom (Algebra.algebraMap K A)]
+    (B : Type 0) [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.46 : CommRing B]
+    [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.49 : TopologicalSpace B]
+    [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.52 : IsTopologicalRing B]
+    [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.55 : TauCeti.Huber.IsTateRing B]
+    [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.58 : Algebra K B]
+    [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.62 : TauCeti.Huber.IsAdicHom (Algebra.algebraMap K B)]
+    [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.69 : T2Space B]
+    [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.72 : ContinuousSMul K B]
+    [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.76 : Module.Finite K B]
+    [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.80 : IsLocalRing B],
+  Function.Bijective (DFunLike.coe (Algebra.algebraMap K (IsLocalRing.ResidueField B))) → (forall (p : Nat)
+    [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.96 : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.NilResults.2621325849._hygCtx._hyg.99 : TauCeti.Perfectoid.IsPerfectoidTateRing p A],
+  TauCeti.Huber.IsSheafyRing (TauCeti.Huber.CompletedTensor K A B)) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem32_finite (K : Type 0) :
+  forall [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.3 : NontriviallyNormedField K]
+    [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.6 : IsUltrametricDist K]
+    [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.9 : CompleteSpace K] (A : Type 0)
+    [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.13 : CommRing A]
+    [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.16 : UniformSpace A]
+    [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.19 : IsUniformAddGroup A]
+    [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.22 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.25 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.28 : T2Space A]
+    [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.31 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.34 : Algebra K A]
+    [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.38 : TauCeti.Huber.IsAdicHom (Algebra.algebraMap K A)]
+    (B : Type 0) [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.46 : CommRing B]
+    [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.49 : TopologicalSpace B]
+    [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.52 : IsTopologicalRing B]
+    [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.55 : TauCeti.Huber.IsTateRing B]
+    [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.58 : Algebra K B]
+    [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.62 : TauCeti.Huber.IsAdicHom (Algebra.algebraMap K B)]
+    [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.69 : T2Space B]
+    [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.72 : ContinuousSMul K B]
+    [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.76 : Module.Finite K B]
+    [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.80 : IsAlgClosed K] (p : Nat)
+    [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.86 : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.NilResults.777752365._hygCtx._hyg.89 : TauCeti.Perfectoid.IsPerfectoidTateRing p A],
+  TauCeti.Huber.IsSheafyRing (TauCeti.Huber.CompletedTensor K A B) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem32_thickened_polydisc (L : Type 0) :
+  forall [inst._@.LocalPerfectoid.NilResults.3001236261._hygCtx._hyg.81 : NontriviallyNormedField L]
+    [inst._@.LocalPerfectoid.NilResults.3001236261._hygCtx._hyg.84 : IsUltrametricDist L]
+    [inst._@.LocalPerfectoid.NilResults.3001236261._hygCtx._hyg.87 : CompleteSpace L] (R : Type 0)
+    [inst._@.LocalPerfectoid.NilResults.3001236261._hygCtx._hyg.91 : NormedCommRing R]
+    [inst._@.LocalPerfectoid.NilResults.3001236261._hygCtx._hyg.94 : IsUltrametricDist R]
+    [inst._@.LocalPerfectoid.NilResults.3001236261._hygCtx._hyg.97 : CompleteSpace R]
+    [inst._@.LocalPerfectoid.NilResults.3001236261._hygCtx._hyg.100 : TauCeti.Huber.IsTateRing R]
+    [inst._@.LocalPerfectoid.NilResults.3001236261._hygCtx._hyg.103 : NormedAlgebra L R] (p : Nat)
+    [inst._@.LocalPerfectoid.NilResults.3001236261._hygCtx._hyg.110 : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.NilResults.3001236261._hygCtx._hyg.113 : TauCeti.Perfectoid.IsPerfectoidTateRing p R]
+    (S : Type 0) [inst._@.LocalPerfectoid.NilResults.3001236261._hygCtx._hyg.118 : CommRing S]
+    [inst._@.LocalPerfectoid.NilResults.3001236261._hygCtx._hyg.121 : TopologicalSpace S]
+    [inst._@.LocalPerfectoid.NilResults.3001236261._hygCtx._hyg.124 : IsTopologicalRing S]
+    [inst._@.LocalPerfectoid.NilResults.3001236261._hygCtx._hyg.127 : TauCeti.Huber.IsTateRing S]
+    [inst._@.LocalPerfectoid.NilResults.3001236261._hygCtx._hyg.130 : Algebra L S]
+    [inst._@.LocalPerfectoid.NilResults.3001236261._hygCtx._hyg.134 : TauCeti.Huber.IsAdicHom (Algebra.algebraMap L S)]
+    (n : Nat) {ι : Type 0} [inst._@.LocalPerfectoid.NilResults.3001236261._hygCtx._hyg.145 : Fintype ι]
+    (d : LocalPerfectoid.ScottishBook.SplitNil (TauCeti.Huber.restrictedMvPowerSeriesCompletion n L) S ι),
+  (forall (x : L),
+    Eq
+      (DFunLike.coe (LocalPerfectoid.ScottishBook.SplitNil.inc d)
+        (DFunLike.coe (Algebra.algebraMap L (TauCeti.Huber.restrictedMvPowerSeriesCompletion n L)) x))
+      (DFunLike.coe (Algebra.algebraMap L S) x)) →
+  TauCeti.Huber.IsSheafyRing (TauCeti.Huber.CompletedTensor L R S) :=
   _
 
 axiom propext {a b : Prop} : Iff a b → Eq a b
@@ -1190,4 +2266,4 @@ axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b �
 
 axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
 
-Checked 72834 declarations with no errors
+Checked 78982 declarations with no errors
