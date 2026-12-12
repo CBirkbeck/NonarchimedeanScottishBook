@@ -108,7 +108,7 @@ The replay uses separate exports for the main batch and a supplement. Nanoda ver
 | Configuration | Selected roots | Nanoda declarations | Lean kernel |
 | --- | ---: | ---: | --- |
 | [Main](nanoda.json) | 132 | [82,493](nanoda.log) | [Accepted](paranoid.log) |
-| [Supplement](supplement.json) | 9 | [70,115](supplement-nanoda.log) | Replay in progress |
+| [Supplement](supplement.json) | 9 | [70,115](supplement-nanoda.log) | [Accepted](supplement-paranoid.log) |
 
 The main batch was exported before adding the six modules for Problem 10 and the additional affinoid, prime-ideal and algebraic induction lemmas for Problem 32. Those extensions are included in the supplement and in the clean build. The 132 main roots use unchanged proof sources. Reproducing either export can change the order of declarations.
 
