@@ -2,15 +2,16 @@ module
 
 public import LocalPerfectoid.MixedVanishing
 public import LocalPerfectoid.MixedBase
+public import LocalPerfectoid.MixedCharts
 
 /-!
 # Mixed-characteristic results
 
 Problems 28 and 24 have unconditional witnesses over the p-adic complex
 numbers. For Problem 2 we construct the two perfectoid comparison rings
-and all the factorisations. The transfer to the eight original completed
-rational charts is conditional on the rational localisation theorem for
-mixed-characteristic perfectoid rings, stated explicitly below.
+and all the factorisations. The eight completed rational charts are perfectoid
+by the single-fraction argument, applied successively to the corresponding
+charts on the comparison rings and then passed to continuous retracts.
 -/
 
 @[expose] public section
@@ -32,14 +33,6 @@ theorem problem28_Cp (p : ℕ) [Fact p.Prime] : StrictVanishingOver p ℂ_[p] :=
 
 theorem problem28_C2 : StrictVanishingOver 2 ℂ_[2] := problem28_Cp 2
 
-/-- Standard stability statement required below, restricted to Tate
-domains of characteristic zero and the rational charts used here. -/
-def RationalPerfectoidStability (p : ℕ) [Fact p.Prime] : Prop :=
-  ∀ (R : Type) [NormedCommRing R] [IsDomain R] [CharZero R]
-    [IsUltrametricDist R] [CompleteSpace R] [IsTateRing R],
-    IsPerfectoidTateRing p R → ∀ (P : PairOfDefinition R) (c : RationalChart R),
-      c.Perfectoid P p
-
 /-- The uniform rational-cover conclusion over a specified normed field. -/
 def MixedCounterexampleOver (p : ℕ) [Fact p.Prime]
     (K : Type) [NontriviallyNormedField K] : Prop :=
@@ -53,12 +46,12 @@ def MixedCounterexampleOver (p : ℕ) [Fact p.Prime]
       spa (powerBoundedSubring R) =
         ⋃ i, rationalSubset (powerBoundedSubring R) (c i).nums (c i).den
 
-/-- A direct reduction of mixed-characteristic Problem 2 to the rational
-localisation theorem, with no additional hypothesis on the construction. -/
-theorem problem2_mixed_of_stability (p : ℕ) [Fact p.Prime]
-    (hs : RationalPerfectoidStability p) : MixedCounterexampleOver p ℂ_[p] := by
-  obtain ⟨F,_,_,_,_,A,M,σ,hσ,hK,h⟩ :=
-    exists_mixed_perfectoid_comparisons p ℂ_[p] (norm_p_Complex_lt_one p)
+/-- The uniform rational-cover counterexample over an algebraically closed
+ultrametric field of characteristic zero with p topologically nilpotent. -/
+theorem problem2_mixed_over (p : ℕ) [Fact p.Prime] (K : Type)
+    [NontriviallyNormedField K] [IsUltrametricDist K] [CharZero K] [IsAlgClosed K]
+    (hp : ‖(p : K)‖ < 1) : MixedCounterexampleOver p K := by
+  obtain ⟨F,_,_,_,_,A,M,σ,hσ,hK,h⟩ := exists_mixed_perfectoid_comparisons p K hp
   have := A.tate M.param
   have := A.complete
   let j := σ.codRestrict A.ring (fun a ↦ A.scalar_mem (hK a))
@@ -72,11 +65,7 @@ theorem problem2_mixed_of_stability (p : ℕ) [Fact p.Prime]
         ((spa_eq_empty_iff_subsingleton _
           (isRingOfIntegralElements_powerBoundedSubring A.ring)).mp he)
   · intro P i
-    apply M.perfectoid_charts_of_comparison _ P (e i)
-    intro b ht Q d
-    have := complete_comparison (A := A) b
-    have : CharZero (comparisonRing A b) := (comparisonRing A b).subtype.charZero
-    exact hs _ (h b) Q d
+    exact M.perfectoid_charts h P (e i)
   · apply M.cover.trans
     ext v
     simp only [Set.mem_iUnion, Function.comp_apply]
@@ -85,5 +74,12 @@ theorem problem2_mixed_of_stability (p : ℕ) [Fact p.Prime]
       exact ⟨e.symm i, by simpa only [e.apply_symm_apply] using hi⟩
     · rintro ⟨i,hi⟩
       exact ⟨e i, hi⟩
+
+/-- Mixed-characteristic Problem 2 with the specified ground field and
+perfectoidness on every actual completed rational chart. -/
+theorem problem2_mixed (p : ℕ) [Fact p.Prime] : MixedCounterexampleOver p ℂ_[p] :=
+  problem2_mixed_over p ℂ_[p] (norm_p_Complex_lt_one p)
+
+theorem problem2_C2 : MixedCounterexampleOver 2 ℂ_[2] := problem2_mixed 2
 
 end LocalPerfectoid.ScottishBook

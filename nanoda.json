@@ -64,7 +64,10 @@
     "LocalPerfectoid.ScottishBook.problem28_over",
     "LocalPerfectoid.ScottishBook.problem28_Cp",
     "LocalPerfectoid.ScottishBook.problem28_C2",
-    "LocalPerfectoid.ScottishBook.problem2_mixed_of_stability"
+    "LocalPerfectoid.ScottishBook.Step.many",
+    "LocalPerfectoid.ScottishBook.problem2_mixed",
+    "LocalPerfectoid.ScottishBook.problem2_mixed_over",
+    "LocalPerfectoid.ScottishBook.problem2_C2"
   ],
   "pp_to_stdout": true,
   "print_success_message": true

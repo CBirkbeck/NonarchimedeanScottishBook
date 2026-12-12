@@ -109,4 +109,12 @@ example : StrictVanishing 2 := problem28_two
 #print axioms LocalPerfectoid.ScottishBook.problem28_over
 #print axioms LocalPerfectoid.ScottishBook.problem28_Cp
 #print axioms LocalPerfectoid.ScottishBook.problem28_C2
-#print axioms LocalPerfectoid.ScottishBook.problem2_mixed_of_stability
+#print axioms LocalPerfectoid.ScottishBook.Step.many
+#print axioms LocalPerfectoid.ScottishBook.problem2_mixed
+#print axioms LocalPerfectoid.ScottishBook.problem2_mixed_over
+#print axioms LocalPerfectoid.ScottishBook.problem2_C2
+
+open LocalPerfectoid.ScottishBook in
+example (p : ℕ) [Fact p.Prime] : MixedCounterexampleOver p ℂ_[p] := problem2_mixed p
+open LocalPerfectoid.ScottishBook in
+example : MixedCounterexampleOver 2 ℂ_[2] := problem2_C2
