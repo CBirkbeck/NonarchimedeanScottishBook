@@ -39,9 +39,9 @@ These notes address the formulations in \href{https://scripts.mit.edu/~kedlaya/w
 \toprule
 \textbf{Problem} & \textbf{Conclusion in the stated setting} & \textbf{Page}\\
 \midrule
-28 and 24 & A strict multiplier dies on a nonempty rational open. The localisation is nonflat. The existence theorem in characteristic $p$ is checked in Lean. & \pageref{p28}\\[6pt]
+28 and 24 & A strict multiplier dies on a nonempty rational open. The localisation is nonflat. Lean verifies existence in characteristic $p$ and over $\mathbf C_p$. & \pageref{p28}\\[6pt]
 22 & Module finiteness for a morphism of perfectoid Tate rings is equivalent to module finiteness after tilting. & \pageref{p22}\\[6pt]
-40 & Perfectoid tilde-limits on all fibres do not suffice for a global perfectoid tilde-limit. & \pageref{p40}\\[6pt]
+40 & A proposed tower with perfectoid tilde-limits on every fibre and no global perfectoid tilde-limit. & \pageref{p40}\\[6pt]
 2 & A proposed uniform counterexample over $\mathbf C_p$. The original presentation is nonsheafy. & \pageref{p2}\\[6pt]
 34 & A proposed counterexample over a perfectoid disc. The proposer's comment warrants scrutiny. Includes consequences for 4, 6 and 21. & \pageref{p34}\\[6pt]
 35 & A proposed obstruction to preserving the spectrum and completed residue fields under passage to a stably uniform ring. & \pageref{p35}\\[6pt]
@@ -49,7 +49,7 @@ These notes address the formulations in \href{https://scripts.mit.edu/~kedlaya/w
 \bottomrule
 \end{tabular}
 \subsection*{How to read the claims}
-The accompanying Lean project verifies the equal-characteristic existence results for 2, 24 and 28. The arguments here for the other questions, for mixed characteristic, and for the explicit two-variable model are mathematical proofs for review. No claim of bibliographic priority is made.
+Lean verifies the characteristic-$p$ results for 2, the equivalence for 22 in all characteristics and the existence results for 24 and 28. The other arguments are proposals for review. The README records the precise partial results. No claim of priority is made.
 \par
 The stable variant of Problem 2 assumes uniformity of \emph{every} completed rational localisation. In characteristic $p$ this implies sheafiness, and the unique local roots glue. See \href{https://arxiv.org/pdf/1301.0792\#page=71}{Kedlaya--Liu, Proposition 3.1.16}. The mixed-characteristic argument in these notes addresses uniformity alone. It gives no counterexample with stable uniformity imposed.
 
@@ -96,12 +96,13 @@ For every element of \(C\), the degree-zero coefficients \(a_m\) in this expansi
 
 \subsection{Relation to the Lean theorem}\label{relation-to-the-lean-theorem}
 
-The checked statement is the existence result in \textbf{every prime characteristic}, including the failure of ordinary flatness. It is named \texttt{LocalPerfectoid.ScottishBook.problem28} in the source archive. The formal proof uses the larger perfect outer comparison algebra of the equal-characteristic Problem 2 construction. It contains the same norm-one elements \(P^{-n}Z\). The proof that \(P\) is a nonunit uses the constant block and evaluation at \(P=0\). The adic support criterion then supplies a point of the rational open. The closed-ideal, vanishing and nonflatness assertions all concern this same ring and its actual completed rational localisation. The two-variable presentation and the mixed-characteristic argument above are mathematical proofs.
+The theorems \texttt{problem28} in every prime characteristic and \texttt{problem28\_Cp} over $\mathbf C_p$ include the failure of ordinary flatness. Both proofs use the larger outer comparison algebra of the corresponding Problem 2 construction. It contains the same norm-one elements \(P^{-n}Z\). The proof that \(P\) is a nonunit uses the constant block and evaluation at \(P=0\). The adic support criterion then supplies a point of the rational open. The closed-ideal, vanishing and nonflatness assertions all concern this same ring and its actual completed rational localisation. The explicit two-variable presentation remains a separate argument for review.
 
 \clearpage
 \markboth{Problem 22}{}
 {\color{sea}\sffamily\bfseries PROBLEM 22}\par\vspace{3pt}
 \section{Finiteness under tilting}\label{p22}
+\emph{Lean proves the equivalence by a direct argument. See \texttt{Problem22Lean.md} for that proof.}
 \textbf{Claim.} Let \(f:A\to B\) be a continuous morphism of perfectoid Tate rings at the same prime \(p\), with tilt \(g:R=A^\flat\to S=B^\flat\). Then \(B\) is finite as an \(A\)-module if and only if \(S\) is finite as an \(R\)-module.
 
 This is the Tate-ring formulation of \href{https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book\#Problem_22}{Problem 22 in the Nonarchimedean Scottish Book}. There is no assumption of étaleness, flatness, finite presentation or a perfectoid ground field. The argument is an ordinary mathematical proof.
@@ -213,7 +214,7 @@ The transition which introduces a component is not finite. For a second argument
 \section{Local perfectoidness over \texorpdfstring{$\mathbf C_p$}{Cp}}\label{p2}
 \textbf{Theorem.} For any prime \(p\) there is a complete Hausdorff uniform Tate domain \(A\) over \(K=\mathbf C_p\) such that \(\operatorname{Spa}(A,A^\circ)\) has an eight-member rational cover by nonempty affinoid perfectoid spaces, yet \(A\) is not perfectoid. In fact, the original structure presheaf fails the sheaf condition and \(A\) is not stably uniform.
 
-This is a mathematical proof of the uniform rational-cover variant of \href{https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book\#Problem_2}{Nonarchimedean Scottish Book Problem 2}. The relevant formulation appears immediately after Proposition 13 of \href{https://arxiv.org/pdf/1404.7020\#page=8}{Buzzard--Verberkmoes, §4.2}. It allows a nonsheafy presentation. This mixed-characteristic argument has not been formalised in Lean.
+This is a mathematical proof of the uniform rational-cover variant of \href{https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book\#Problem_2}{Nonarchimedean Scottish Book Problem 2}. The relevant formulation appears immediately after Proposition 13 of \href{https://arxiv.org/pdf/1404.7020\#page=8}{Buzzard--Verberkmoes, §4.2}. It allows a nonsheafy presentation. The Lean proof over $\mathbf C_p$ is conditional on stability of perfectoidness under rational localisation.
 
 \subsection{1. Two functions with compatible roots}\label{two-functions-with-compatible-roots}
 
