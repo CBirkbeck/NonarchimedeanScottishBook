@@ -16,6 +16,8 @@ import LocalPerfectoid.ReducedFibres
 import LocalPerfectoid.Fibres
 import LocalPerfectoid.Obstruction
 import LocalPerfectoid.Tower
+import LocalPerfectoid.PerfectoidStable
+import LocalPerfectoid.MixedSpace
 
 /-!
 # Perfectoid rings and the Nonarchimedean Scottish Book

@@ -67,7 +67,14 @@
     "LocalPerfectoid.ScottishBook.Step.many",
     "LocalPerfectoid.ScottishBook.problem2_mixed",
     "LocalPerfectoid.ScottishBook.problem2_mixed_over",
-    "LocalPerfectoid.ScottishBook.problem2_C2"
+    "LocalPerfectoid.ScottishBook.problem2_C2",
+    "LocalPerfectoid.ScottishBook.Step.approximate",
+    "LocalPerfectoid.ScottishBook.Step.rational",
+    "LocalPerfectoid.ScottishBook.Step.stable",
+    "LocalPerfectoid.ScottishBook.problem2_mixed_geometric",
+    "LocalPerfectoid.ScottishBook.problem2_geometric_C2",
+    "LocalPerfectoid.ScottishBook.problem28_stable_Cp",
+    "LocalPerfectoid.ScottishBook.problem28_stable_C2"
   ],
   "pp_to_stdout": true,
   "print_success_message": true

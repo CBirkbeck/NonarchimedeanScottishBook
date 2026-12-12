@@ -118,3 +118,11 @@ open LocalPerfectoid.ScottishBook in
 example (p : ℕ) [Fact p.Prime] : MixedCounterexampleOver p ℂ_[p] := problem2_mixed p
 open LocalPerfectoid.ScottishBook in
 example : MixedCounterexampleOver 2 ℂ_[2] := problem2_C2
+#print axioms LocalPerfectoid.ScottishBook.Step.approximate
+#print axioms LocalPerfectoid.ScottishBook.Step.rational
+#print axioms LocalPerfectoid.ScottishBook.Step.stable
+#print axioms LocalPerfectoid.ScottishBook.problem2_mixed_geometric
+#print axioms LocalPerfectoid.ScottishBook.problem2_geometric_C2
+#print axioms LocalPerfectoid.ScottishBook.problem28_stable_Cp
+#print axioms LocalPerfectoid.ScottishBook.problem28_stable_C2
+-- The geometric statement uses actual restrictions of pre-adic spaces.
