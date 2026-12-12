@@ -1,0 +1,27 @@
+theorem LocalPerfectoid.ScottishBook.problem9 : Not ScottishBookQuestions.Question9 := _
+
+theorem LocalPerfectoid.ScottishBook.problem9_complete : ScottishNine.CompleteCounterexample := _
+
+theorem ScottishBookQuestions.question9_iff_charts.{u} :
+  Iff ScottishBookQuestions.Question9
+    (forall {A B : Type u} [inst._@.LocalPerfectoid.NineQuestion.2421397809._hygCtx._hyg.10 : CommRing A]
+      [inst._@.LocalPerfectoid.NineQuestion.2421397809._hygCtx._hyg.13 : TopologicalSpace A]
+      [inst._@.LocalPerfectoid.NineQuestion.2421397809._hygCtx._hyg.16 : IsTopologicalRing A]
+      [inst._@.LocalPerfectoid.NineQuestion.2421397809._hygCtx._hyg.19 : TauCeti.Huber.IsHuberRing A]
+      [inst._@.LocalPerfectoid.NineQuestion.2421397809._hygCtx._hyg.22 : CommRing B]
+      [inst._@.LocalPerfectoid.NineQuestion.2421397809._hygCtx._hyg.25 : TopologicalSpace B]
+      [inst._@.LocalPerfectoid.NineQuestion.2421397809._hygCtx._hyg.28 : IsTopologicalRing B]
+      [inst._@.LocalPerfectoid.NineQuestion.2421397809._hygCtx._hyg.31 : TauCeti.Huber.IsHuberRing B]
+      (S : TauCeti.Huber.Pair A) (T : TauCeti.Huber.Pair B) (f : TauCeti.Huber.Pair.Hom S T),
+    TauCeti.Huber.Pair.Hom.IsFiniteEtale f → (forall (P : TauCeti.Huber.PairOfDefinition A)
+      (Q : TauCeti.Huber.PairOfDefinition B),
+    ScottishBookQuestions.UniformCharts P → ScottishBookQuestions.UniformCharts Q)) :=
+  _
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 63545 declarations with no errors

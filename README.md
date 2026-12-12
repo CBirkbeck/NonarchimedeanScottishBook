@@ -23,6 +23,7 @@ Both presentations fail the sheaf condition and stable uniformity. [SCOPE.md](SC
 | 6 | [`problem6_and_21_three`](LocalPerfectoid/FibreStableResults.lean) | There exists a stably uniform Tate domain which is not sousperfectoid. Even a scalar-compatible retraction without additivity or continuity is impossible. |
 | 7 | [Birkbeck–Torzewski](Problem7/README.md) | Two uniform strongly sheafy domains fail stable uniformity. The second offending chart is still a domain. The [pinned Lean project](Problem7/upstream) has a separate toolchain and verification procedure. |
 | 8 | [`problem8_sheafy` and `problem8_stablyUniform`](LocalPerfectoid/OtherProblem8.lean) | Independence from the ring of integral elements for general Huber rings, including comparison of rational sections across presentations. |
+| 9 | [`problem9` and `problem9_complete`](LocalPerfectoid/NineMain.lean) | A finite étale map of complete Hausdorff Huber pairs with full plus rings has stably uniform source and non-stably-uniform target. [Three-page proof](notes/Problem9.pdf). |
 | 10 | [`problem10_pair`](LocalPerfectoid/OtherProblem10.lean) | A complete Huber domain with a nonempty analytic adic spectrum and no topologically nilpotent unit. |
 | 12 | [`problem12_spa` and `problem12_cont`](LocalPerfectoid/InvariantSpectra.lean) | Restriction identifies both valuation orbit spaces with the corresponding spectra of invariants as topological spaces. Uses Tau Ceti's version of Hansen's quotient theorem. |
 | 17 | [Strongly noetherian](LocalPerfectoid/OtherNoetherian.lean) and [perfectoid](LocalPerfectoid/OtherPerfectoid.lean) | A maximal ideal on a completed rational chart can contract to the nonmaximal zero ideal in each class. |
@@ -40,7 +41,7 @@ The examples for 4, 6, 21, 34 and 40 work for every odd prime. For 34 and 40 the
 
 ## Arguments for review
 
-The [drafts for Problems 9 and 11](notes/review/Problems9-11-review.pdf) contain proposed counterexamples. The [additional argument for analytic Huber pairs](notes/review/Problem9Analytic.md) treats a restricted variant of 9. These mathematical arguments have no Lean verification. [Question9.lean](notes/review/Question9.lean) states the unrestricted finite étale question and proves equivalence with a chart formulation. Run `lake env lean notes/review/Question9.lean` after building. It is separate from the theorem table and the main audit.
+The [original drafts](notes/review/Problems9-11-review.pdf) use different models. The characteristic-two draft for 9 and the [analytic variant](notes/review/Problem9Analytic.md) are informal arguments. The verified negative answer to 9 uses complexification of a square-zero extension. See the [proof](notes/Problem9Lean.md) and the [independent formulation](LocalPerfectoid/NineQuestion.lean).
 
 ## Problem 32
 
@@ -122,7 +123,7 @@ The project does not require modifying a Tau Ceti checkout. The manifest pins al
 
 ## Proof checks
 
-The [latest build and axiom audit](fields-verification.log) rebuilt the 37 new modules and the umbrella import and checked all 251 modules in the main project. There are 3,762 declarations, of which 2,816 are theorem declarations including generated ones. The [audit source](Audit.lean) checks both the propositions and their dependencies. The [earlier clean build](verification.log) predates the three field questions. The audit rejects project axioms and transitive dependencies outside `propext`, `Classical.choice` and `Quot.sound`. It inspects declarations by their originating module. Problem 7 has [its own check](Problem7/README.md).
+The [latest build and axiom audit](problem9-verification.log) checked all 267 modules in the main project. There are 3,906 declarations, of which 2,935 are theorem declarations including generated ones. The [audit source](Audit.lean) checks both the propositions and their dependencies. The [earlier clean build](verification.log) predates the three field questions. The audit rejects project axioms and transitive dependencies outside `propext`, `Classical.choice` and `Quot.sound`. It inspects declarations by their originating module. Problem 7 has [its own check](Problem7/README.md).
 
 Run the following command after building. It uses one temporary export file at a time.
 
@@ -130,7 +131,7 @@ Run the following command after building. It uses one temporary export file at a
 bash replay.sh
 ```
 
-The replay uses five separate exports. The first three logs are from the earlier build. The two new exports include the direct comparisons with the standalone field questions. Nanoda verifies the dependency closures under the same three-axiom policy. The counts overlap. The last column records the result from `leanchecker-paranoid --from-export`.
+The replay uses six separate exports. Each group was checked when its roots were added to the project. Nanoda verifies the dependency closures under the same three-axiom policy. The counts overlap. The last column records the result from `leanchecker-paranoid --from-export`.
 
 | Configuration | Selected roots | Nanoda declarations | Lean kernel |
 | --- | ---: | ---: | --- |
@@ -139,6 +140,7 @@ The replay uses five separate exports. The first three logs are from the earlier
 | [Problem 32](problem32.json) | 8 | [68,996](problem32-nanoda.log) | [Accepted](problem32-paranoid.log) |
 | [Problems 23 and 36](tame.json) | 12 | [45,737](tame-nanoda.log) | [Accepted](tame-paranoid.log) |
 | [Problem 1](uniform.json) | 5 | [20,255](uniform-nanoda.log) | [Accepted](uniform-paranoid.log) |
+| [Problem 9](problem9.json) | 3 | [63,545](problem9-nanoda.log) | [Accepted](problem9-paranoid.log) |
 
 The byte counts and digests identify the exports used for these logs. Declaration order can change between exports.
 
@@ -149,6 +151,7 @@ The byte counts and digests identify the exports used for these logs. Declaratio
 | Problem 32 | 642,041,855 | `05b84c94b637b4c72e70a0145dc745477bce1561caf845c401dbe5ad7a7f9f0a` |
 | Problems 23 and 36 | 287,912,553 | `2a3dbaded80a6b11612aff516a987b3aa7c5d39d183f809d485abfbde4175483` |
 | Problem 1 | 91,764,806 | `e8188f02894ca677d1d2ee0145fb833855d3dc0ceca403a9e984549efc28d8ea` |
+| Problem 9 | 560,614,987 | `e272e1a443e516115feaf430aaf2404711ee9b48344155d09d449ee279973f96` |
 
 [SHA256SUMS](SHA256SUMS) covers all tracked regular files except itself. The Problem 7 submodule is pinned by its Git commit and [REVISION](Problem7/REVISION). The [audit script](Problem7/audit.sh) compares these identifiers with the checked-out submodule.
 

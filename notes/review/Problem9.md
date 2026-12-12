@@ -1,6 +1,6 @@
 # Problem 9. A counterexample for nonanalytic Huber pairs
 
-**Draft for review. No Lean verification.**
+**Historical draft.** The [verified solution](../Problem9Lean.md) uses real and complex coefficients. This characteristic-two construction is informal.
 
 **Proposed counterexample.** There is a complete stably uniform Huber pair $(A,A)$ over $\mathbf F_2$ such that its finite étale extension $(B,B)$ obtained by extending constants to $\mathbf F_4$ is not stably uniform. Both rings have the adic topology of a principal ideal $(\pi)$. This gives a proposed negative answer to the [original Question 9](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book). The example depends on the nonanalytic locus. It leaves the Tate case separate.
 

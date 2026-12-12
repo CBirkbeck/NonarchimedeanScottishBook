@@ -288,3 +288,9 @@ example : ∀ (p : ℕ) [Fact p.Prime],
       ¬ AbstractSufficiency36 p E := answers23_36
 #print axioms LocalPerfectoid.ScottishBook.problem1_huber
 #print axioms ScottishBookTame.Model.completedTame_eq_closure_separable
+
+-- Problem 9 uses precisely the question about all Huber pairs.
+example : ¬ ScottishBookQuestions.Question9.{0} := LocalPerfectoid.ScottishBook.problem9
+#print axioms LocalPerfectoid.ScottishBook.problem9
+#print axioms LocalPerfectoid.ScottishBook.problem9_complete
+#print axioms ScottishBookQuestions.question9_iff_charts

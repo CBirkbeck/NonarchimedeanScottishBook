@@ -59,3 +59,9 @@ The links lead to statements and their underlying definitions. The parent projec
 | [40](LocalPerfectoid/AdicTowerTilde.lean) | The constant identity tower is allowed by the general question. The tilde-limit test includes compatible projections, topology and local density from the [ring colimit](LocalPerfectoid/AdicTowerRingImage.lean). The motivating tower of abelian varieties is a separate case. |
 
 For background on these conventions see [Buzzard–Verberkmoes, Proposition 13](https://arxiv.org/pdf/1404.7020#page=8), [Kedlaya–Liu, Definition 2.2.15](https://arxiv.org/pdf/1301.0792#page=33) and [Blakestad et al., Definition 2.1](https://arxiv.org/pdf/1804.04455#page=4).
+
+## 9. Finite étale morphisms and stable uniformity
+
+[NineQuestion.lean](LocalPerfectoid/NineQuestion.lean) states the general question before importing the construction. The source and target range over Huber pairs. `Pair.Hom.IsFiniteEtale` checks module finiteness, algebraic étaleness, the finite module topology and equality of the target plus ring with the integral closure of the image of the source plus ring. The condition on rational sections quantifies over all rational opens. The comparison `question9_iff_charts` checks the formulation using all completed rational localisations with numerators generating an open ideal.
+
+[NineMain.lean](LocalPerfectoid/NineMain.lean) negates that question in universe zero. Its stronger witness `problem9_complete` includes both Hausdorff and completeness hypotheses and both plus rings are the whole rings. The source proof covers arbitrary denominators and arbitrary finite sets of numerators. The failure uses one numerator, the parameter defining the topology. There is no Tate hypothesis in the book statement. The example is nonanalytic and gives no negative answer for Tate rings. The proof also makes no claim about commutation of stable uniformity with arbitrary base change.
