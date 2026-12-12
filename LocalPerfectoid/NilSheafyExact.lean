@@ -97,7 +97,7 @@ private theorem exists_mul_algebraMap_eq_add {c : S₁₂}
       (Set.mul_mem_mul (algebraMap_mem_locIdealImage P _ _ _ hb) hq)
 
 -- The decomposition at each basic neighbourhood: `image(J₁₂ⁿ) = image(J₁ⁿ) + image(J₂ⁿ)`.
-private theorem exists_eq_add_of_mem_locIdealImage (n : ℕ) {e : S₁₂}
+theorem exists_eq_add_of_mem_locIdealImage (n : ℕ) {e : S₁₂}
     (he : e ∈ locIdealImage P ({f * f, f, 1} : Finset A) (1 * f) S₁₂ n) :
     ∃ p : A, algebraMap A S₁ p ∈ locIdealImage P ({f, 1} : Finset A) 1 S₁ n ∧ ∃ q ∈ locIdealImage P
       ({1} : Finset A) f S₂ n,

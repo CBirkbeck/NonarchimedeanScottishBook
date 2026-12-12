@@ -29,6 +29,17 @@ import LocalPerfectoid.MixedGluing
 import LocalPerfectoid.FiniteAdicFibres
 import LocalPerfectoid.AdicTowerRingImage
 import LocalPerfectoid.NilResults
+import LocalPerfectoid.InvariantFixed
+import LocalPerfectoid.InvariantSpectra
+import LocalPerfectoid.OtherPerfectoid
+import LocalPerfectoid.OtherNoetherian
+import LocalPerfectoid.OtherProblem8
+import LocalPerfectoid.Desc32Principal
+import LocalPerfectoid.Quot32AllFinite
+import LocalPerfectoid.OtherProblem10
+import LocalPerfectoid.Desc32Tor
+import LocalPerfectoid.Desc32Oka
+import LocalPerfectoid.Desc32Affinoid
 
 /-!
 # Perfectoid rings and the Nonarchimedean Scottish Book
