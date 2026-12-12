@@ -101,7 +101,14 @@
     "LocalPerfectoid.ScottishBook.problem32_chart",
     "LocalPerfectoid.ScottishBook.problem32_squarefree",
     "LocalPerfectoid.ScottishBook.problem32_field",
-    "LocalPerfectoid.ScottishBook.problem32_noetherian"
+    "LocalPerfectoid.ScottishBook.problem32_noetherian",
+    "LocalPerfectoid.ScottishBook.problem2_mixed_obstruction_over",
+    "LocalPerfectoid.ScottishBook.problem2_mixed_obstruction",
+    "LocalPerfectoid.ScottishBook.problem2_obstruction_C2",
+    "LocalPerfectoid.ScottishBook.problem21_powers",
+    "LocalPerfectoid.ScottishBook.problem21_fixed_precision",
+    "LocalPerfectoid.ScottishBook.problem21_ring",
+    "LocalPerfectoid.ScottishBook.problem21_space"
   ],
   "pp_to_stdout": true,
   "print_success_message": true

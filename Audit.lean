@@ -164,3 +164,12 @@ example : NoStableReplacement.{0} := problem35
 #print axioms LocalPerfectoid.ScottishBook.problem32_field
 #print axioms LocalPerfectoid.ScottishBook.problem32_noetherian
 -- Arbitrary characteristic for the full unit polydisc and field case.
+#print axioms LocalPerfectoid.ScottishBook.problem2_mixed_obstruction_over
+#print axioms LocalPerfectoid.ScottishBook.problem2_mixed_obstruction
+#print axioms LocalPerfectoid.ScottishBook.problem2_obstruction_C2
+#print axioms LocalPerfectoid.ScottishBook.problem21_powers
+#print axioms LocalPerfectoid.ScottishBook.problem21_fixed_precision
+#print axioms LocalPerfectoid.ScottishBook.problem21_ring
+#print axioms LocalPerfectoid.ScottishBook.problem21_space
+open LocalPerfectoid.ScottishBook in
+example : MixedObstructionOver 2 ℂ_[2] := problem2_obstruction_C2
