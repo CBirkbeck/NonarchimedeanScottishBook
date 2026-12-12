@@ -83,7 +83,12 @@
     "LocalPerfectoid.Fibres.problem34",
     "LocalPerfectoid.Fibres.problem34_three",
     "LocalPerfectoid.ScottishBook.Tower.problem40",
-    "LocalPerfectoid.ScottishBook.Tower.problem40_three"
+    "LocalPerfectoid.ScottishBook.Tower.problem40_three",
+    "LocalPerfectoid.ScottishBook.Obstruction.Disc.complexCurves_obstruction",
+    "LocalPerfectoid.ScottishBook.Obstruction.rankPreserving_of_residueIsos",
+    "LocalPerfectoid.ScottishBook.Obstruction.Branch.schwarz",
+    "LocalPerfectoid.ScottishBook.problem35_of_discs",
+    "LocalPerfectoid.ScottishBook.problem35"
   ],
   "pp_to_stdout": true,
   "print_success_message": true

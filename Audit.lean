@@ -143,3 +143,10 @@ open LocalPerfectoid.Fibres in
 example : FibreCounterexample 3 := problem34_three
 open LocalPerfectoid.ScottishBook.Tower in
 example : IdentityTowerCounterexample 3 := problem40_three
+#print axioms LocalPerfectoid.ScottishBook.Obstruction.Disc.complexCurves_obstruction
+#print axioms LocalPerfectoid.ScottishBook.Obstruction.rankPreserving_of_residueIsos
+#print axioms LocalPerfectoid.ScottishBook.Obstruction.Branch.schwarz
+#print axioms LocalPerfectoid.ScottishBook.problem35_of_discs
+#print axioms LocalPerfectoid.ScottishBook.problem35
+open LocalPerfectoid.ScottishBook in
+example : NoStableReplacement.{0} := problem35
