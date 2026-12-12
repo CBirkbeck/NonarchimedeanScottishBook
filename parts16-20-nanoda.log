@@ -1,0 +1,94 @@
+theorem LocalPerfectoid.ScottishBook.problem20_charP (p : Nat) :
+  forall [inst._@.LocalPerfectoid.TwentyMain.2135004742._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  ScottishBookQuestions.Question20CharP p :=
+  _
+
+theorem ScottishTwenty.perfectoid_of_integral_swan (p : Nat) :
+  forall [hp : Fact (Nat.Prime p)] (A : Type 0)
+    [inst._@.LocalPerfectoid.TwentyMain.1801887500._hygCtx._hyg.8 : CommRing A]
+    [inst._@.LocalPerfectoid.TwentyMain.1801887500._hygCtx._hyg.11 : UniformSpace A]
+    [inst._@.LocalPerfectoid.TwentyMain.1801887500._hygCtx._hyg.14 : IsUniformAddGroup A]
+    [inst._@.LocalPerfectoid.TwentyMain.1801887500._hygCtx._hyg.17 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.TwentyMain.1801887500._hygCtx._hyg.20 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.TwentyMain.1801887500._hygCtx._hyg.23 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.TwentyMain.1801887500._hygCtx._hyg.26 : T2Space A]
+    [inst._@.LocalPerfectoid.TwentyMain.1801887500._hygCtx._hyg.29 : CharP A p]
+    [inst._@.LocalPerfectoid.TwentyMain.1801887500._hygCtx._hyg.33 : TauCeti.Perfectoid.IsPerfectoidTateRing p A]
+    (B : Type 0) [inst._@.LocalPerfectoid.TwentyMain.1801887500._hygCtx._hyg.38 : CommRing B]
+    [inst._@.LocalPerfectoid.TwentyMain.1801887500._hygCtx._hyg.41 : Algebra A B]
+    [inst._@.LocalPerfectoid.TwentyMain.1801887500._hygCtx._hyg.45 : Algebra.IsIntegral A B],
+  ScottishTwenty.SwanSeminormal B → (forall (w :
+      Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x))
+    (hw : TauCeti.Huber.IsPseudoUniformizer (Subtype.val w)),
+  ScottishTwenty.PerfectoidCompletion B w p _) :=
+  _
+
+theorem ScottishTwenty.perfectRing_of_residue_perfect :
+  forall {B : Type 0} [inst._@.LocalPerfectoid.TwentyAlgebra.3651274176._hygCtx._hyg.7 : CommRing B] (p : Nat)
+    [inst._@.LocalPerfectoid.TwentyAlgebra.3651274176._hygCtx._hyg.13 : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.TwentyAlgebra.3651274176._hygCtx._hyg.16 : CharP B p]
+    [inst._@.LocalPerfectoid.TwentyAlgebra.3651274176._hygCtx._hyg.20 : IsReduced B],
+  ScottishTwenty.SwanSeminormal B → (forall (q : Ideal B)
+      [inst._@.LocalPerfectoid.TwentyAlgebra.4231129940._hygCtx._hyg.29 : Ideal.IsPrime q],
+    PerfectField (Ideal.ResidueField q)) →
+  PerfectRing B p :=
+  _
+
+theorem ScottishSixteen.kernel_obstruction.{u u_1} :
+  forall {V : Type u} [inst._@.LocalPerfectoid.SixteenMain.2850985493._hygCtx._hyg.3 : TopologicalSpace V]
+    [inst._@.LocalPerfectoid.SixteenMain.2850985493._hygCtx._hyg.6 : CompactSpace V] (f : V → ScottishSixteen.A)
+    {Y : Type u_1} (q : ScottishSixteen.X → Y),
+  Continuous f → Function.Surjective f → (forall (h :
+      (forall (z : ScottishSixteen.X), Eq (q (ScottishSixteen.act z)) (q z)))
+    [inst._@.LocalPerfectoid.SixteenMain.2850985493._hygCtx._hyg.40 : TopologicalSpace (ScottishSixteen.Kernel f q)]
+    [inst._@.LocalPerfectoid.SixteenMain.2850985493._hygCtx._hyg.47 : LocallyCompactSpace (ScottishSixteen.Kernel f q)],
+  Continuous (ScottishSixteen.kernelDiagonal f q) → (forall (n : Nat),
+    Continuous (ScottishSixteen.kernelRow f q _ n)) →
+  Exists
+    (fun (k : Nat → Nat) =>
+    Not
+      (Exists
+        (fun (c : ScottishSixteen.Kernel f q → ScottishSixteen.Arrow k) =>
+        And (Continuous c)
+          (forall (x : ScottishSixteen.Kernel f q),
+          Eq (ScottishSixteen.endpoints (c x))
+            (Prod.mk (f (Prod.fst (Subtype.val x))) (f (Prod.snd (Subtype.val x))))))))) :=
+  _
+
+theorem ScottishSixteen.no_common_comparison.{u v} :
+  forall {V : Type u} [inst._@.LocalPerfectoid.SixteenMain.2940462648._hygCtx._hyg.3 : TopologicalSpace V]
+    [inst._@.LocalPerfectoid.SixteenMain.2940462648._hygCtx._hyg.6 : CompactSpace V] {L : Type v}
+    [inst._@.LocalPerfectoid.SixteenMain.2940462648._hygCtx._hyg.10 : TopologicalSpace L]
+    [inst._@.LocalPerfectoid.SixteenMain.2940462648._hygCtx._hyg.13 : LocallyCompactSpace L]
+    (f : V → ScottishSixteen.A),
+  Continuous f → Function.Surjective f → (forall (d : ScottishSixteen.Diagonal f → L),
+  Continuous d → (forall (r : (forall (n : Nat), ScottishSixteen.RowPairs f n → L)),
+  (forall (n : Nat), Continuous (r n)) → (forall (n : Nat) (x : ScottishSixteen.RowPairs f n),
+    Eq (Prod.snd (Subtype.val x)) OnePoint.infty → Membership.mem (Set.range d) (r n x)) →
+  Exists
+    (fun (k : Nat → Nat) =>
+    Not
+      (Exists
+        (fun (c : L → ScottishSixteen.Arrow k) =>
+        And (Continuous c)
+          (forall (n : Nat) (x : ScottishSixteen.RowPairs f n),
+          Eq (ScottishSixteen.endpoints (c (r n x)))
+            (Prod.mk (f (Prod.fst (Prod.fst (Subtype.val x)))) (f (Prod.snd (Prod.fst (Subtype.val x))))))))))) :=
+  _
+
+theorem ScottishSixteen.not_quasiSeparated : Not (QuasiSeparatedSpace ScottishSixteen.X) := _
+
+theorem ScottishSixteen.act_involutive : Function.Involutive ScottishSixteen.act := _
+
+theorem ScottishSixteen.act_nontrivial :
+  Ne (ScottishSixteen.act (ScottishSixteen.chart Bool.false OnePoint.infty))
+    (ScottishSixteen.chart Bool.false OnePoint.infty) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 29509 declarations with no errors

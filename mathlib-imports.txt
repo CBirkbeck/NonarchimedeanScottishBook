@@ -1419,6 +1419,7 @@ Mathlib.Topology.Category.TopCommRingCat
 Mathlib.Topology.Clopen
 Mathlib.Topology.ClusterPt
 Mathlib.Topology.CompactOpen
+Mathlib.Topology.Compactification.OnePoint.Basic
 Mathlib.Topology.Compactness.Compact
 Mathlib.Topology.Compactness.LocallyCompact
 Mathlib.Topology.Compactness.SigmaCompact
@@ -1476,6 +1477,7 @@ Mathlib.Topology.Order.IntermediateValue
 Mathlib.Topology.Order.LiminfLimsup
 Mathlib.Topology.Order.OrderClosed
 Mathlib.Topology.Piecewise
+Mathlib.Topology.QuasiSeparated
 Mathlib.Topology.Semicontinuity.Basic
 Mathlib.Topology.Separation.Connected
 Mathlib.Topology.Separation.DisjointCover

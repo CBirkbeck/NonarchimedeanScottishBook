@@ -332,3 +332,15 @@ example : ¬ ScottishBookQuestions.Question37 :=
 #print axioms ScottishThirtySeven.excellent_field
 #print axioms ScottishThirtySeven.strong_of_squared_norm_mul
 #print axioms ScottishThirtySeven.not_gring_series
+
+-- Characteristic p in Problem 20 and the topological obstruction in 16.
+example (p : ℕ) [Fact p.Prime] : ScottishBookQuestions.Question20CharP p :=
+  LocalPerfectoid.ScottishBook.problem20_charP p
+#print axioms LocalPerfectoid.ScottishBook.problem20_charP
+#print axioms ScottishTwenty.perfectoid_of_integral_swan
+#print axioms ScottishTwenty.perfectRing_of_residue_perfect
+#print axioms ScottishSixteen.kernel_obstruction
+#print axioms ScottishSixteen.no_common_comparison
+#print axioms ScottishSixteen.not_quasiSeparated
+#print axioms ScottishSixteen.act_involutive
+#print axioms ScottishSixteen.act_nontrivial

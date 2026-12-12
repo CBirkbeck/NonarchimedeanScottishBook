@@ -1,3 +1,5 @@
+import LocalPerfectoid.SixteenMain
+import LocalPerfectoid.TwentyMain
 import LocalPerfectoid.ThirtySeven
 import LocalPerfectoid.FiveMain
 import LocalPerfectoid.TwentySixMain

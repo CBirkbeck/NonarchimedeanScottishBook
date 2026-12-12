@@ -1,0 +1,231 @@
+# Problem 20. Uniform completion after Swan seminormalization
+
+The [characteristic-p Lean proof](../Problem20CharP.md) covers arbitrary integral Swan-seminormal algebras in positive characteristic.
+
+**Research argument for review.** We give an affirmative answer to the uniform-completion question for every perfectoid Tate ring. The general argument below is mathematical. The mixed-characteristic part has not been checked in Lean. It uses a quantitative part of the proof of Fresnel and de Mathan, finite étale almost purity, and the existence of perfectoidizations of finite integral algebras. The topology on an infinite seminormalization requires some care. The statement below specifies the uniform topology intrinsically. It does not assert anything about the ordinary completion for an independently chosen, possibly nonuniform topology.
+
+Let $A$ be a perfectoid Tate ring at the prime $p$, let $C$ be a module-finite commutative $A$-algebra and let $B=C^{\mathrm{sn}}$ be its seminormalization in the sense of Swan. Fix a topologically nilpotent unit $\pi$ of $A$ with $\pi^p\mid p$ in $A^\circ$. As usual, after replacing it by a unit multiple in $A^\circ$, take $\pi$ to have compatible $p$-power roots. Write
+$$
+ B^+ = \text{integral closure of }A^\circ\text{ in }B,\qquad
+ B^{\widehat u}=\widehat{B^+}_{\,\pi}[1/\pi].
+$$
+
+**Theorem.** $B^{\widehat u}$ is perfectoid.
+
+This is the usual uniform completion. Indeed, $B$ is integral over $A$, so $B=B^+[1/\pi]$ by clearing denominators in monic equations. For every map to a complete uniform Tate ring extending a continuous map on $A$, $B^+$ maps into the power-bounded elements by integral closedness. The displayed completion has the universal property of uniform completion. Its uniformity also follows from the more precise identification in the proof below. Equivalently one can use bounded multiplicative seminorms extending those of $A$, normalized at $\pi$. This interpretation does not require $B$ to be finite over $A$.
+
+The proof has two parts. We first show that closed radicals of ideals in a perfectoid Tate ring can be computed by taking the closure of the ordinary radical. We then use the ordered roots of a polynomial to construct enough honest subintegral elements before passage to the uniform completion. In particular, identifying an integral perfectoidization alone would leave a gap.
+
+## 1. Characteristic $p$
+
+Here there is an independent short proof. The ring $A$ is perfect, so every residue field of $A$ is perfect. All residue fields of $C$ are finite extensions of such fields and hence perfect. Thus $C\to C^{\mathrm{perf}}$ is integral, bijective on spectra and induces isomorphisms on all residue fields. The target is perfect and hence seminormal. Consequently $C^{\mathrm{sn}}=C^{\mathrm{perf}}$. One may also argue by observing that $C^{\mathrm{sn}}$ has the same perfect residue fields and its own perfection is a reduced subintegral extension, hence trivial. This uses the residue fields of **all** primes.
+
+The integral closure $B^+$ is perfect, since any $p$-th root in $B$ of an element integral over $A^\circ$ is again integral. Frobenius and its inverse extend to the completion (the filtrations $\pi^n$ and $\pi^{pn}$ are cofinal). A complete perfect Tate ring of characteristic $p$ is perfectoid. This also handles ordinary completion for a topology in which both Frobenius and its inverse are continuous.
+
+## 2. A quantitative Fourier input
+
+Write $H=\mathbf Z[1/p]/\mathbf Z$, $H_s=p^{-s}\mathbf Z/\mathbf Z$ and $E=\widehat{\mathbf Q_p(\mu_{p^\infty})}$. Use $v(p)=1$, $|p|=p^{-1}$. For $a\in E[H_s]$ write
+$$
+ \|a\|_c=\max_{t\in H_s}|a_t|,\qquad
+ M(a)=\max_{\chi:H_s\to\mu_{p^s}} \left|\sum_t a_t\chi(t)\right|.
+$$
+The inclusions $E[H_s]\to E[H_{s+1}]$ preserve both norms. The completion in coefficient norm is $c_0(H,E)$ with convolution.
+
+**Lemma 1.** Fix $0<b<1/(p-1)$. There exist $d\ge 2$, $s_j\to\infty$, and $a_j\in \mathbf Q_p(\mu_{p^\infty})[H_{s_j}]$, Cauchy in coefficient norm, such that
+$$
+ \|a_j-(\delta_{1/p}-1)\|_c\le p^{-b},
+ \qquad p^{s_j} M(a_j)^d \longrightarrow 0.
+ \tag{1}
+$$
+
+**Proof.** Use [Fresnel and de Mathan, *Algèbres $L^1$ p-adiques*, Bull. Soc. Math. France **106** (1978), 225–260](https://www.numdam.org/item/BSMF_1978__106__225_0/), especially Theorem 3, the proof of Theorem 2, and pp. 249–250 in the proof of Theorem 6(b). The coefficient-norm quotient by the Fourier kernel is isometric to the Fourier image for a complete coefficient field containing all the $p$-power roots of unity. The Fourier norm of $\delta_{1/p}-1$ is $p^{-1/(p-1)}$. Hence it is within distance strictly less than $p^{-b}$ of some kernel element. In the notation of [printed pp. 249–250](https://www.numdam.org/article/BSMF_1978__106__225_0.pdf#page=26) the union of the $M_d$ is dense in the kernel. These are precisely limits of elements supported at levels $s_j$ with $p^{s_j}M(a_j)^d\to 0$ for one fixed $d$. The condition on p. 250 is written there as $\|\widehat{a_j}\|p^{s_j/d}\to0$. This last estimate, stronger than density of nilpotents, is important. Apply it within the same open ball, discard initial terms, then approximate the finitely many coefficients of each $a_j$ by algebraic cyclotomic coefficients with error $\le p^{-2s_j}$. This leaves (1) intact. The cyclotomic coefficient level can greatly exceed $s_j$.
+
+For any $d$ independently chosen transforms $a_j^{(1)},\ldots,a_j^{(d)}$ obtained by Galois conjugation of coefficients and multiplication by characters of $H_{s_j}$, finite Fourier inversion gives
+$$
+ \big\|a_j^{(1)}\cdots a_j^{(d)}\big\|_c
+ \le p^{s_j}\prod_{\ell=1}^d M(a_j^{(\ell)})
+ = p^{s_j}M(a_j)^d.
+ \tag{2}
+$$
+Indeed conjugation permutes the characters up to conjugating the values, and the only denominator is the order of $H_{s_j}$. In particular there is no dependence on the coefficient field degree. $\square$
+
+## 3. An algebraic approximation lemma
+
+Call an integral perfectoid ring simply integral perfectoid here, to distinguish it from a Tate ring.
+
+**Lemma 2.** There are integers $d,k>0$, depending only on $p$, with the following property. In any integral perfectoid ring $S$, if $x,z\in S$ and $f=x^p+pz$, there is $h\in S$ with
+$$
+                  h^d\in fS,\qquad (h-x)^{p^k}\in pS.
+ \tag{3}
+$$
+
+**Preliminaries.** By [Česnavičius–Scholze, *Purity for flat cohomology*, Prop. 2.1.12](https://arxiv.org/abs/1912.10932), we may lift $x,z$ to a $p$-torsion-free integral perfectoid ring surjecting onto $S$, defining $f$ upstairs by the same formula. We can also assume that $fS$ is $p$-adically closed and $p$-saturated. In fact replace $S$ by $S\langle X^{1/p^\infty}\rangle$, completed $p$-adically, and replace $f$ by $f+X$ and $x$ by $x+X^{1/p}$. The new difference is a multiple of $p$, and we specialize $X^{1/p^n}\mapsto0$ at the end. Multiplication by $f+X$ is injective modulo $p^r$ for every $r>0$, by looking at the largest exponent in a finite polynomial. Consequently, if $(f+X)b_j$ is Cauchy, so is $b_j$, which proves closedness by completeness. If $py=(f+X)b$, reduction modulo $p$ shows that $b$ is divisible by $p$. Cancellation of $p$ gives saturation. After this replacement, writing $S,f$ again for the auxiliary ring and its modified element, we have $fS[1/p]\cap S=fS$. Thus $fS[1/p]$ is closed in $S[1/p]$, since it has closed intersection with the open lattice $S$. This auxiliary ring is integral perfectoid by Prop. 2.1.11(a) of the same paper.
+
+Choose $\omega\in S$ a unit multiple of $p$ with compatible $p$-power roots, as in §2.1.2 of that paper. Write $R=S[1/p]$, a perfectoid Tate $\mathbf Q_p$-algebra endowed with its spectral norm. Then $S\subset R^\circ$ and $\omega^\delta R^\circ\subset S$ for every positive $\delta\in\mathbf Z[1/p]$. For the latter inclusion, take $t=\omega^{1/p}$. Suppose $z^p\in S$ with $z\in S[1/p]$, and let $m\ge0$ be minimal with $t^m z\in S$. If $m>0$, then $(t^m z)^p\in t^p S$, so injectivity of Frobenius $S/tS\to S/t^p S$ forces $t^m z\in tS$, contradicting minimality. Thus $S$ is closed under $p$-th roots in $S[1/p]$. For a power-bounded $w$, its powers lie in a fixed $p^{-N}S$, so $(\omega^\delta w)^{p^r}\in S$ for large $r$. Iterating root closure proves the inclusion. The notation for spectral norms below uses the normalization $\|\omega^\delta\|=p^{-\delta}$, valid pointwise since $\omega/p$ is a unit of $S$.
+
+Choose $a=1/p$, $\lambda=\omega^a$ and $u=1+\lambda f$, a unit in $S$. Choose $1/p<b<1/(p-1)$ in Lemma 1. In $R$ form the tower of **full** finite étale algebras
+$$
+ R_0=R,\quad
+ R_n=R[Z_n,U_n]/(\Phi_{p^n}(Z_n),\,U_n^{p^n}-u)\quad(n\ge1)
+$$
+with both variables sent to the $p$-th powers of the next ones. This uses all primitive roots and all choices of the Kummer root, even when some of them already belong to $R$. At level $n$, $R_n/R$ is a torsor for the group acting by $Z_n\mapsto Z_n^r,\ U_n\mapsto Z_n^t U_n$, where $r\in(\mathbf Z/p^n)^\times,\ t\in\mathbf Z/p^n$; this follows on geometric fibres. The tower maps are finite étale and faithfully flat as well. All $R_n$ are perfectoid. Their spectral norms are compatible since the maps on spectra are surjective. Both $U_n$ and $U_n^{-1}$ have norm at most one.
+
+**Compatible bounded traces.** Fix $0<\epsilon<(1-a)/p$. Choose elements $v_n\in R_n$ with
+$$
+    \mathrm{Tr}_{R_n/R_{n-1}} v_n=1,\qquad
+    \|v_n\|\le p^{\epsilon_n},\qquad
+    \epsilon_n\in\mathbf Z[1/p]_{>0},\quad\sum_n\epsilon_n<\epsilon .
+ \tag{4}
+$$
+Here is a justification of the trace bound. For a step $D/F$ of constant rank $e$, finite étale almost purity gives almost finite projectivity of $D^\circ$ over $F^\circ$ and almost perfection of the trace pairing, with respect to the ideal generated by $\omega^\eta$, $\eta>0$ in $\mathbf Z[1/p]$. See [Kedlaya–Liu, *Relative p-adic Hodge theory I*, Thm. 3.6.21, Def. 5.5.8 and Thm. 5.5.9](https://arxiv.org/abs/1301.0792). The units $\omega^{-\eta}$ give the required norms arbitrarily close to one from above, with reciprocal inverse norms. The almost trace pairing agrees with the ordinary trace pairing after inverting $p$. Ordinary traces carry $D^\circ$ into $F^\circ$ by the geometric fiber formula, and both lattices are $p$-torsion-free. Thus this pairing on the lattices induces the almost trace pairing. Let $I=\mathrm{Tr}_{D/F}(D^\circ)\subset F^\circ$. Factor $\omega^\eta\mathrm{id}_{D^\circ}$ through a finite free module, evaluate at 1, and multiply by another $\omega^\eta$ to express the resulting functionals as traces. This gives $\omega^{2\eta}\in I D^\circ$. Taking the norm polynomial of an expression $\omega^{2\eta}=\sum_i c_i w_i$ with $c_i\in I,\ w_i\in D^\circ$ gives $\omega^{2e\eta}\in I^e$. Indeed the polynomial $\mathrm N_{D/F}(\sum_i X_i w_i)$ is homogeneous of degree $e$ with coefficients in $F^\circ$, as one sees pointwise by splitting the étale algebra. Taking $\eta$ small proves (4).
+
+Put $w_n=\prod_{i=1}^n v_i$ and $T_n(y)=\mathrm{Tr}_{R_n/R}(w_n y)$. These $R$-linear maps fix $R$, agree on overlaps by transitivity, and have operator norm at most $p^\epsilon$ by the sum-over-the-group formula. They therefore define a bounded projector on the completion of the union.
+
+**The projected approximants.** Choose a strictly increasing sequence $N_j\ge s_j$ so the coefficients of $a_j$ lie in $\mathbf Q_p(\mu_{p^{N_j}})$. Use compatible embeddings into $R_{N_j}$ sending the chosen member of a compatible sequence of primitive roots to $Z_{N_j}$. With $0\le m<p^{s_j}$, form
+$$
+ Y_j=\sum_m(a_j)_{m/p^{s_j}} U_{s_j}^m,\qquad
+ h_j=\lambda^{-1/p} T_{N_j}(Y_j).
+$$
+The $Y_j$ are Cauchy because the representative exponents are always in $[0,1)$ and the maps from the coefficient normed spaces are contractions compatible with increasing the level. Thus $h_j$ tends to some $h\in R$. By (1),
+$$
+ \|Y_j-(U_1-1)\|\le p^{-b},\qquad
+ \|(U_1-1)-\lambda^{1/p}x\|\le p^{-1/p}.
+$$
+For the second inequality take the $p$-th power and reduce modulo $p R_1^\circ$, using $U_1^p=1+\lambda f$. Consequently
+$$
+ \|h-x\|\le p^{-(1-a)/p+\epsilon}<1.
+$$
+By the almost inclusion for $R^\circ$ above, $h-x\in\omega^\delta S$ for any $0<\delta<(1-a)/p-\epsilon$ in $\mathbf Z[1/p]$. This proves the second part of (3) and $h\in S$.
+
+Expand $T_{N_j}(Y_j)^d$ as a sum of products of $d$ conjugates, with weights the corresponding conjugates of $w_{N_j}$. Modulo $f R_{N_j}$ one has $U_{s_j}^{p^{s_j}}=1$. Thus a product of $d$ conjugates of $Y_j$ is congruent to the evaluation of a group algebra product as in (2). Its representative obtained by folding exponents at $p^{s_j}$ has norm at most $p^{s_j}M(a_j)^d$. All weights have norm at most $p^\epsilon$. The nonarchimedean triangle inequality gives
+$$
+ h_j^d\in fR_{N_j}+
+ \{y:\|y\|\le p^{ad/p+d\epsilon+s_j} M(a_j)^d\}.
+$$
+Apply $T_{N_j}$ once more. It fixes $h_j^d$, carries the principal ideal into $fR$ and costs at most $p^\epsilon$. There is no factor involving $[R_{N_j}:R]$. The resulting error is bounded by $p^{ad/p+(d+1)\epsilon}p^{s_j}M(a_j)^d$, tending to zero by (1). Hence $h^d\in fR$ by the closedness arranged at the start, and $h^d\in f S$ by saturation. This proves (3). $\square$
+
+
+## 4. The closed radical and its ideal lattice
+
+**Proposition 3.** For any ideal $I$ of a perfectoid Tate ring $A$, the quotient $A/\overline{\sqrt I}$, with its quotient topology, is perfectoid. The closure $\overline{\sqrt I}$ is the intersection of the kernels of the bounded rank-one multiplicative seminorms vanishing on $I$.
+
+**Proof.** Put $S=A^\circ$, $L=\sqrt I\cap S$. For $f\in L$ choose $x\in S$ with $x^p\equiv f\bmod pS$. This uses [Scholze, *Étale cohomology of diamonds*, Remark 3.2](https://www.math.uni-bonn.de/people/scholze/EtCohDiamonds.pdf), which gives Frobenius surjectivity modulo $p$ even when $p$ is not a pseudouniformizer. Apply (3). We get $h\in L$ and $(h-x)^{p^k}\in pS\subseteq \pi^p S$. Enlarging $k$ if needed, we deduce $h-x\in\pi^{1/p^{k-1}}S$ since $S$ is power-root closed in $A$. Put $\beta=1/p^{k-1}$. Then
+$$
+                    f=h^p+\pi^{p\beta} f_1,\qquad f_1\in L .
+$$
+In fact $p\in\pi^p S$, and $L$ is saturated for division by any power or fractional power of $\pi$ that is a unit in $A$. Repeating the construction $1/\beta$ times and adding the roots with weights $1,\pi^\beta,\pi^{2\beta},\ldots$ gives $f\equiv h_0^p\bmod\pi^p S$ with $h_0\in L$.
+
+For clarity, this also implies that for all $n,r\ge1$, the image of $L$ modulo $\pi^r S$ is generated as an ideal by the $p^n$-th powers of its elements. Indeed $f=h_0^p+\pi^p f'$ with $f'\in L$, so repeated substitution proves the assertion for $n=1$ at all precisions. To pass to $n+1$, let $M$ be the ideal generated by $p^{n+1}$-st powers of elements of $L$. Expressing each $g\in L$ as $y^p+\pi^p g'$, we have $g^{p^n}\in M+\pi^p L$. Using the inductive assertion modulo $\pi^p$ gives $L\subset M+\pi^p L$, since $L$ is $\pi$-saturated. Iteration gives the assertion for every $r$.
+
+Thus [Česnavičius–Scholze, Prop. 2.1.11(c)](https://arxiv.org/abs/1912.10932) shows that the $\pi$-adic completion of $S/L$ is integral perfectoid. It equals $S/\overline L$. Since $S$ is open, $\overline L=S\cap\overline{\sqrt I}$ inside $A$. This shows that $\overline L$ is $\pi$-saturated because $\pi$ is invertible in $A$, so $S/\overline L$ is $\pi$-torsion-free. Inverting $\pi$ gives the claim by the integral-to-Tate criterion. A uniform Tate ring is separated by its bounded rank-one seminorms. All such kernels in $A$ containing $I$ contain $\overline{\sqrt I}$, giving the equality. $\square$
+
+In particular a closed radical ideal is spectrally reduced. This would answer [Dine, *Topological spectrum and perfectoid Tate rings*, Question 2.20](https://arxiv.org/abs/2009.01813) in the perfectoid Tate case. Proposition 3 also gives the stronger assertion for radicals that are not assumed closed.
+
+**Lemma 4.** Closed radical ideals in $A$ are closed under finite sums and finite intersections. Their lattice is distributive.
+
+**Proof.** Intersections are clear. For two such ideals $I,J$, the diagonal
+$$
+                  A/(I\cap J)\longrightarrow A/I\times A/J
+$$
+has closed image. In fact take the spectral norms normalized at $\pi$. Every bounded multiplicative seminorm killing $I\cap J$ kills $I$ or $J$, so the map is isometric for the maximum norm, and the source is complete by Proposition 3. The inverse image of this diagonal under $a\mapsto(a\bmod I,0)$ is $I+J$, so $I+J$ is closed. To check radicality set $I_0=I\cap S,\ J_0=J\cap S$. The $\pi$-adic completion of $S/(I_0+J_0)$ is integral perfectoid by [Česnavičius–Scholze, Prop. 2.1.11(b)](https://arxiv.org/abs/1912.10932), applied to $S/I_0$ and $S/J_0$. These two rings are integral perfectoid by the preceding proof. Since $I+J$ is closed, $\overline{I_0+J_0}\subseteq (I+J)\cap S$. After inverting $\pi$ this inclusion is an equality because $I_0[1/\pi]=I$ and $J_0[1/\pi]=J$. Thus the completed tensor product after inversion is $A/(I+J)$. This ring is reduced. The usual distributivity for radical ideals with join given by the radical of the sum now yields the assertion. $\square$
+
+## 5. Ordered roots and perfectoidization
+
+Here are details of the standard perfectoid constructions used in the remaining argument. Given an integral finite model $F_0$ over $A^\circ$, first take its integral perfectoidization by [Bhatt–Scholze, *Prisms and prismatic cohomology*, Thms. 1.17 and 10.11](https://arxiv.org/abs/1905.08229). Complete for $\pi$, then invert $\pi$; write $P(F_0)$ for the resulting Tate ring. The $\pi$-adic completion is integral perfectoid by [Česnavičius–Scholze, Prop. 2.1.11(e)](https://arxiv.org/abs/1912.10932), since we chose compatible roots. Any $\pi$-power torsion can first be removed before inverting $\pi$. Indeed it is killed by $\pi$ in the reduced completed ring, and its quotient is again perfectoid by the torsion-free quotient property of integral perfectoid rings, as in [Česnavičius–Scholze, §2.1.3](https://arxiv.org/abs/1912.10932). The resulting Tate ring is perfectoid by the integral-to-Tate criterion. Equip it with the integral closure of the image of the completed model as plus ring.
+
+In particular, for a perfectoid valued field pair $(K,K^+)$ over $(A,A^\circ)$, maps of this affinoid pair to $(K,K^+)$ in the ring direction correspond to $A^\circ$-algebra maps $F_0\to K^+$. This follows from universality once we check that $K^+$ is integral perfectoid and $\pi$-adically complete. The inclusions $\pi K^\circ\subseteq K^+\subseteq K^\circ$ imply completeness. For $y\in K^+$, write $y=a^p+\pi^p b$ with $a,b\in K^\circ$. Then $a^p\in K^+$, so $a\in K^+$ by integral closedness. Choose $c\in K^\circ$ with $b-c^p\in\pi^p K^\circ$. We have $a+\pi c\in K^+$, and
+$$
+                      (a+\pi c)^p\equiv y\pmod{\pi^p K^+}.
+$$
+Indeed, the cross terms lie in $p\pi K^\circ\subseteq\pi^p K^+$, and $\pi^p(b-c^p)\in\pi^{2p}K^\circ\subseteq\pi^p K^+$. Injectivity of $K^+/\pi\to K^+/\pi^p$ follows by dividing by $\pi$ and using integral closedness. The integral perfectoid criterion in Česnavičius–Scholze §2.1.2 applies.
+
+Passing to $K^\circ$ gives the same assertion for rank-one points with the maximal plus ring. A map of the original base to a valued field may be extended to a completed algebraic closure, with an extension of the valuation subring in higher rank. These algebraically closed field pairs suffice to test surjectivity on points.
+
+A consequence used below is that every perfectoid Tate ring is seminormal. Indeed given $b^2=a^3$, scale by powers of $\pi$ so $a,b$ are power-bounded. Apply the construction to $F_0=A^\circ[T]/(T^2-a,T^3-b)$. The perfectoid cover obtained is surjective on adic points since over a field there is a unique solution. It is an affinoid $v$-cover. The two pullbacks of $T$ agree on all valued field points of the fibre product by uniqueness, hence agree as functions. By [Scholze, *Étale cohomology of diamonds*, Def. 8.1 and Thm. 8.7](https://arxiv.org/abs/1709.07343) the structure sheaf satisfies $v$-descent on the site of all perfectoid spaces, including mixed characteristic. Descend $T$ and undo the scaling. Uniqueness follows from reducedness.
+
+Choose monic polynomials $f_\ell\in A^\circ[T]$ of positive degrees $n_\ell$, $1\le \ell\le m$. Write
+$$
+ D_0=A^\circ[T_1,\ldots,T_m]/(f_1(T_1),\ldots,f_m(T_m)), \qquad D=D_0[1/\pi].
+$$
+Let $E_0$ be the finite algebra representing simultaneous ordered factorizations of all the $f_\ell$ into linear factors. It is obtained by adjoining one root at a time and dividing out that monic linear factor. Set $P=P(E_0)$ and $Q=P(D_0)$. Let $x_{\ell,i}\in P$ be the ordered roots. The finite group $G=\prod_\ell S_{n_\ell}$ acts by permutations, transitively on
+$$
+                  \Omega=\prod_\ell\{1,\ldots,n_\ell\}.
+$$
+Here $i\in\Omega$ picks a root $x_{\ell,i_\ell}$ for each polynomial. Write $o=(1,\ldots,1)$ and $H=\operatorname{Stab}_G(o)$. The natural maps identify
+$$
+                       P^G=A,\qquad P^H=Q.
+ \tag{5}
+$$
+To see this, the ordered splitting space covers both the base and the space of chosen roots in the $v$-topology. Indeed these are maps of affinoid perfectoids and are surjective on adic points, by extending to algebraically closed fields and factoring the polynomials there. On pairs of points over the same field with the same image, their orderings differ by a permutation in $G$, respectively $H$, including when there are repetitions. The valued-field universal property just proved identifies the maps on the entire perfectoidization when the ordered roots agree. Thus invariant functions have equal pullbacks on the fibre product, as can be checked on field points, and descend by the same $v$-sheaf theorem. Conversely the descended functions are invariant. The identifications respect the topology by the rank-one sup norms.
+
+For $i,j\in\Omega$ define ideals of $P$
+$$
+ I_{ij}=(\,x_{\ell,i_\ell}-x_{\ell,j_\ell}:1\le\ell\le m\,),\quad
+ L_{ij}=\sqrt{I_{ij}},\quad K_{ij}=\overline{L_{ij}} .
+$$
+By Proposition 3 and Lemma 4 the $K_{ij}$ are closed radical ideals, with $K_{ij}\subset K_{ik}+K_{kj}$. Indeed the latter sum is closed radical and contains $I_{ij}$.
+
+## 6. Approximation while preserving root collisions
+
+If $q\in Q$, denote by $q_i\in P$ the image under the map picking the roots labeled by $i$. Then $q_i-q_j\in K_{ij}$. In fact the two choices agree on field points of $P$ where all the selected roots coincide, so use the universal property and Proposition 3. The tuple $(q_i)$ is $G$-equivariant.
+
+**Lemma 5.** Suppose $(z_i)_{i\in\Omega}$ has $z_i-z_j\in K_{ij}$. It can be approximated arbitrarily closely in $P^\Omega$ by tuples $(y_i)$ with $y_i-y_j\in L_{ij}$.
+
+**Proof.** Each such $z$ is a sum of terms $a\mathbf 1_U$, with $U\subset\Omega$ and $a\in\bigcap_{i\in U,j\notin U} K_{ij}$. Prove this by induction on the size of the index set. Remove $k$ and decompose the restricted tuple. For a term on the smaller set put
+$$
+ H=\bigcap_{i\in U,\ j\notin U,\ j\ne k}K_{ij},\qquad
+ B=\bigcap_{i\in U}K_{ik},\qquad
+ C=\bigcap_{j\notin U,\ j\ne k}K_{jk}.
+$$
+An empty intersection is the whole ring. The old coefficient $a$ belongs to $H$. Since each $K_{ij}\subset K_{ik}+K_{jk}$, distributivity gives $H\subseteq B+C$, and hence
+$$
+ a\in H\cap(B+C)=(H\cap B)+(H\cap C).
+$$
+Choose $a=b+c$ with $b\in H\cap B$ and $c\in H\cap C$. The terms $b\mathbf 1_U+c\mathbf 1_{U\cup\{k\}}$ now respect every cut condition. Their coefficients lie in $H$ for all the old pairs, and the conditions involving $k$ follow from $B$ and $C$, respectively. The remaining error is supported at $k$ and belongs to all $K_{ik}$, giving one more allowed term. The one-point case is immediate.
+
+For each term the intersection of the $K_{ij}$ across that cut equals the closure of the intersection of the $L_{ij}$. Indeed the intersection of the $L_{ij}$ is the radical of the product of the $I_{ij}$ across the cut, and a rank-one point kills that product precisely when it kills at least one factor. Apply Proposition 3. Approximate the finitely many coefficients in these intersections. $\square$
+
+The exact tuples satisfying the $L_{ij}$ conditions form a subring $V\subset P^\Omega$ stable under simultaneous permutation of indices and action on coefficients. Let $W=V^G$. We claim its projection to $o$ is dense in $Q=P^H$.
+
+Write $r=p^{v_p(|G|)}$, possibly $1$. For $q\in Q^\circ$, choose $q'\in Q^\circ$ with $(q')^r\equiv q\bmod\pi Q^\circ$. Such a choice exists by repeated Frobenius surjectivity. Approximate $(q'_i)$ by $y\in V$ modulo $\pi(P^\circ)^\Omega$ using Lemma 5. The elementary symmetric polynomial of degree $r$ in the $|G|$ tuples $(g y)_{g\in G}$ belongs to $W$ and is congruent to $\binom{|G|}{r}(q_i)$ modulo $\pi(P^\circ)^\Omega$. The binomial coefficient is a unit since its reduction modulo $p$ is $|G|/r\bmod p$. Divide by it. Projection gives the desired approximation modulo $\pi Q^\circ$, since the spectral norms agree under (5). Reapply to the normalized error to all precisions. All partial sums are still projections of elements of $W$. This avoids any assumption that the group order is invertible.
+
+## 7. Subintegrality and conclusion
+
+The image in $Q$ of the projection $W\to P,\ y\mapsto y_o$ is an algebra $F$ containing the image of $D$. We check the **algebraic** subintegrality of $D\to F$. First $P$ is integral over $A=P^G$ by the orbit polynomial of every element. Hence $P$ is integral over $F$ and $F$ is integral over $D$.
+
+Recall that for a finite group acting on any commutative ring $P$, two homomorphisms $P\to k$ to an algebraically closed field which agree on $P^G$ differ by an element of $G$. For a quick proof, given any finite list $a_1,\ldots,a_t\in P$, apply the two homomorphisms to the invariant polynomial
+$$
+                 \prod_{g\in G}\left(Z-\sum_j X_j g(a_j)\right).
+$$
+Unique factorization shows one group element relates both lists of values. The finite intersection property in the finite set $G$ gives one group element working for all lists.
+
+For any $D\to k$, first extend its restriction on $A$ to $P\to k$ by integrality and (5). Every prescribed root of each $f_\ell$ occurs in its ordering. Permuting therefore gives an extension of the prescribed $D$-point via $D\to F\to P$. Conversely two $F$-points over the given $D$-point extend to $P$ and are related there by a permutation $g$. The tuples of roots at $o$ and $go$ agree under evaluation. Since $y_o-y_{go}\in\sqrt{I_{o,go}}$ for $y\in W$, and $g(y_o)=y_{go}$, the two evaluations agree on $F$. This argument uses all algebraically closed fields, without a continuity hypothesis.
+
+Thus $D\to F$ is integral, bijective on spectra with purely inseparable residue extensions. All residue fields of $A$ are perfect. In residue characteristic $p$ this follows from semiperfectness of $A^\circ/p$ by localization and passage to residue fields. The remaining fields have characteristic zero. Since $D$ is finite over $A$, its residue fields are perfect too. The residue extensions are therefore trivial. Since $F$ is reduced, the inclusion of this subintegral extension in $Q$ factors through $D^{\mathrm{sn}}\to Q$. For example, the seminormalizations of $D$ and $F$ are canonically isomorphic by subintegrality. Consequently the image of $D^{\mathrm{sn}}$ is dense in $Q$.
+
+Now choose generators of the original $C$ over $A$. After multiplying each by a power of $\pi$, one can arrange monic equations with coefficients in $A^\circ$. Hence $C=D/J$ for some $D$ of the form above and an arbitrary ideal $J$. Put
+$$
+                   Q_C=Q/\overline{\sqrt{JQ}} .
+$$
+This is perfectoid by Proposition 3, hence seminormal. The induced $C^{\mathrm{sn}}\to Q_C$ has dense image since its restriction along $D^{\mathrm{sn}}\to C^{\mathrm{sn}}$ already does.
+
+It remains to compare the topology. Each algebraic $C$-point in a complete algebraically closed nonarchimedean field whose restriction to $A$ is bounded extends uniquely to $B=C^{\mathrm{sn}}$ by subintegrality. It extends to $Q$ by the valued-field universal property, since the scaled generators satisfy integral monic equations and are therefore bounded by one. This map kills $\overline{\sqrt{JQ}}$ and the induced map from $Q_C$ agrees with the prescribed $B$-point. Conversely every bounded rank-one point of $Q_C$ restricts to such a point after extending the completed residue field. In particular the pullback to $B$ of the spectral unit ball of $Q_C$ is
+$$
+ U=\{b\in B:\ |b|\le1\text{ for every rank-one seminorm on }B
+                     \text{ bounded by one on }A^\circ,\ 0<|\pi|<1\}.
+$$
+We have $B^+\subseteq U$ and $\pi U\subseteq B^+$. To prove the latter, if $\pi b$ is not integral over $A^\circ$, the valuative criterion for integral dependence gives a valuation on $B$ nonnegative on $A^\circ$ with $v(\pi b)<0$ in additive notation. Since $\pi^N b$ is integral for large $N$, we have $v(\pi)>0$. Every element of $B$ has valuation bounded below by an integral multiple of $v(\pi)$, by the same clearing of denominators. Set
+$$
+ v_1(x)=\sup\{m/n:\ n>0,\ m\in\mathbf Z,\ n v(x)\ge m v(\pi)\}.
+$$
+The lower bounds ensure that this takes values in $\mathbf R\cup\{+\infty\}$. For finite cuts, enclose each value from above and below by rational multiples of $v(\pi)$, interpreted after clearing denominators. Adding these bounds and taking arbitrarily small gaps gives $v_1(xy)=v_1(x)+v_1(y)$. If one cut is infinite the lower bound on the other implies the product cut is infinite. The valuation inequality for sums follows by taking common lower bounds. Thus $v_1$ is a rank-one semivaluation, possibly with larger support, and $v_1(\pi)=1$. Since $v(\pi b)<0$, the cut for $b$ satisfies $v_1(b)\le-1$, even if $v(\pi b)$ is infinitesimally negative compared with $v(\pi)$. It contradicts $b\in U$. Thus the two lattices induce the same topology. Completion of the dense image gives
+$$
+                     B^{\widehat u}\cong Q_C
+$$
+as topological rings, proving the proposed theorem. $\square$
+
+## 8. Relation to the recent finite-algebra computations
+
+[Ishizuka and Navarro Chafloque, *On Perfectoidization of Finite Algebras over a Perfectoid Ring*, arXiv:2606.12229v3](https://arxiv.org/abs/2606.12229), Theorems 2.11 and 2.15 and §3.2, explain why one might look first at denominators and split extensions. For $C=A[T]/(T(T-f))$, after reduction the Swan ring is $A\times_{A/\sqrt{fA}}A$. The two components agree precisely along the ordinary radical because subintegrality is tested on all field points. Its uniform closure is the corresponding fibre product over $A/\overline{\sqrt{fA}}$. Thus the topological ideal assertion is already central for a quadratic polynomial. Conductor bounds alone do not change a topological condition on a collision locus into the requisite algebraic condition. Lemmas 1–2 supply that conversion, and the tuple decomposition imposes it simultaneously on every pair of roots.
+
+**Checks of scope.** The polynomial presentation is a cover of an arbitrary finite algebra by a finite free algebra. The final quotient ideal need not be finitely generated or closed. No generic étaleness, regular discriminant or bounded torsion condition on the original algebra has been used. Only the auxiliary Kummer tower is étale, after passing to $S[1/p]$. In particular the reduction in Lemma 2 and the symmetric polynomial argument are needed where $p$ is not a unit. The argument uses the perfectoid Tate convention of [Kedlaya's Question 20](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book#Problem_20). It makes no claim about the ordinary nonuniform completion.
