@@ -1,0 +1,266 @@
+# Problem 39. A test with finite modules over a ring of definition
+
+See the [companion note](Problem39.md) for the initial criterion using only the abstract ring.
+
+## Statement
+
+Let $K$ be a complete nontrivially valued nonarchimedean field and $A$ a $K$-affinoid algebra, in the usual Tate sense, a quotient of a finite-variable Tate algebra. Write $j$ for the upper degree in [Kedlaya's question](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book#Problem_39). The cohomology is on the adic space with its ordinary topology. Section 8 treats arbitrary affinoid radii.
+
+Here is a proposed answer in both characteristics. It has a uniform quantifier over finitely generated ideals. **For each ideal one auxiliary ideal works simultaneously for all the classes and all the requested degrees.** With a finite-type presentation of the affinoid, the test for a proposed pair of ideals involves only finitely presented modules and finite systems of linear equations. There is also a presentation-free version using only the underlying abstract ring. The criterion is not a decision algorithm, and it does not assume resolution of singularities, smoothness, normality, seminormality, or an assertion about the cohomology of normal affinoids. This note gives a mathematical proof for review, without Lean verification.
+
+Pass to $B=A_{\mathrm{red}}$. Choose any surjection
+$$
+ K\langle X_1,\ldots,X_s\rangle\twoheadrightarrow B,\qquad
+ R=\operatorname{im}\big(K^\circ\langle X_1,\ldots,X_s\rangle\longrightarrow B\big).
+$$
+Fix $0<|\pi|<1$ in $K$. Call a finite nonempty list $f=(f_1,\ldots,f_d)$ in $R$ admissible if its ideal $I$ contains some power of $\pi$, or equivalently $IB=B$.
+
+Form the ordinary graded Rees ring $S_f=\bigoplus_{n\ge0}I^nt^n$ and its graded presentation by $P=R[Y_1,\ldots,Y_d]$, with $Y_i\mapsto f_i t$. Take the first $d+2$ free terms of any graded resolution of $S_f$ by finite direct sums of $P(-a)$, with $a\ge0$. This is possible by Section 2. Choose $M_f\ge1$ at least the largest shift $a$ in these terms.
+
+For an integer $m\ge1$, form the following finite complex in degrees $0,\ldots,d$.
+$$
+ C_m^k(f)=\bigoplus_{i_1<\cdots<i_k} I^{km},\quad
+ (\partial c)_{i_1\ldots i_{k+1}}
+ =\sum_{\nu=1}^{k+1}(-1)^{\nu-1}f_{i_\nu}^m
+    c_{i_1\ldots\widehat{i_\nu}\ldots i_{k+1}} .
+$$
+In particular $C_m^0=R$. Extend the arrays by alternation, setting entries with repetitions to zero also in characteristic two.
+
+For another admissible list $h=(h_a)$, let $fh$ mean the list of all products $f_i h_a$. For $r\ge m$ there is a cochain map
+$$
+ P_{m,r}:C_m^\bullet(f)\longrightarrow C_r^\bullet(fh),\qquad
+ (P_{m,r}c)_{(i_1,a_1),\ldots,(i_k,a_k)}
+  =\left(\prod_{\nu=1}^k f_{i_\nu}^{\,r-m}h_{a_\nu}^{\,r}\right)c_{i_1\ldots i_k}.
+$$
+Indeed the numerator lies in $(IJ)^{kr}$ for $J=(h_a)$, and the formula commutes with $\partial$, including the cases with repeated first indices.
+
+**Finite-module criterion.** Require
+$$
+ \boxed{\quad \exists N\ge1\ \ \forall f\ \ \exists h\ \
+    \pi^N P_{m,r}(\ker\partial_f^k)\ \subset\
+    \operatorname{im}\partial_{fh}^{k-1}
+    \quad(2\le k\le j+1),\quad} \tag{1}
+$$
+where $f,h$ range over admissible lists, $m=M_f$ and $r=\max(M_f,M_{fh})$. For each $f,h$ all kernels in (1) are finitely generated. Thus it suffices to solve the displayed boundary equations for generators. All allowed choices of the resolutions and sufficiently large bounds give the same answer.
+
+**Theorem.** Condition (1) holds exactly when, for one or equivalently every plus-ring $A^+$, the groups
+$$
+  H^i(\operatorname{Spa}(A,A^+),\mathcal O^+),\qquad 1\le i\le j,
+$$
+are each annihilated by some topologically nilpotent unit. A common exponent of $\pi$ can be used. Section 6 gives an equivalent criterion in the abstract ring alone. The direct argument for this last assertion in Section 7 applies even to isomorphisms which do not preserve the coefficient field.
+
+## 1. Reduction and changes of plus-ring
+
+A plus-ring contains all topologically nilpotent elements, because it is open and integrally closed. In particular if $u$ is a topologically nilpotent unit, $\pi^n/u$ belongs to it for large $n$. The bounds in the question may therefore be replaced by a fixed power of $\pi$, taking a maximum for the finitely many degrees.
+
+Every valuation kills the nilradical. The map to the reduction gives a homeomorphism preserving rational domains. The image plus-ring is open and integrally closed since a monic relation modulo the nilradical lifts to one after taking a power. Rational localization of an affinoid quotient commutes with the quotient. The kernel of $\mathcal O_X^+\to\mathcal O_{X_{\mathrm{red}}}^+$ is the coherent ideal sheaf arising from the nilradical of $A$, and surjectivity on rational domains follows because all lifts have the same pointwise values. Tate acyclicity for coherent sheaves gives the same positive integral cohomology. We may henceforth use reduced $B$.
+
+Write $X=\operatorname{Spa}(B,B^+)$, $Y=\operatorname{Spa}(B,B^\circ)$, and let $u:Y\hookrightarrow X$ be the inclusion. Here is one direct proof of the required independence, also explaining why the extra higher-rank points cause no difficulty.
+
+For $x\in X$ let $\Delta$ be the convex subgroup of its multiplicative value group generated by the values $|a(x)|>1$ with $a\in B^\circ$. Every element of this subgroup is smaller than $|\pi(x)|^{-1}$. Indeed each is bounded above by a finite product of those generators, hence by $|b(x)|$ for $b\in B^\circ$, and $\pi b$ is topologically nilpotent. Coarsening by $\Delta$ defines a point $v(x)$ of $Y$. The coarsening is continuous as a valuation since the powers of $\pi$ are still cofinal towards zero, the given open ring of definition is bounded by one, and $\pi$ still has value strictly less than one. This point is a generization of $x$.
+
+The sets $U\cap Y$, for $U$ an open neighborhood of $x$, are cofinal among neighborhoods of $v(x)$ in $Y$. In fact if a rational neighborhood is given by $|t_i|\le |s|\ne0$, the inequalities at $v(x)$ imply $|t_i(x)|\le|a(x)s(x)|$ simultaneously for some $a\in B^\circ$ of nonzero value at $x$. This follows by multiplying finitely many generators for upper bounds in $\Delta$. The inequalities $|t_i|\le |as|$ and $|\pi^l|\le |as|$ for sufficiently large $l$ define a rational neighborhood of $x$ whose intersection with $Y$ is in the given neighborhood. Consequently $(u_*F)_x=F_{v(x)}$ for every abelian sheaf $F$ on $Y$. Thus $u_*$ is exact and, as a right adjoint to an exact functor, preserves injectives.
+
+On every rational $U$ of $X$, the same rational localization of $B$ computes analytic sections on $U$ and on $U\cap Y$. Inside this common ring,
+$$
+   \pi\mathcal O_Y^+(U\cap Y)\subseteq\mathcal O_X^+(U)
+            \subseteq\mathcal O_Y^+(U\cap Y).
+$$
+For the first inclusion evaluate at $v(x)$ for each $x\in U$. If the value of a section at $x$ exceeds one but its coarsening is at most one, the value belongs to $\Delta$, and multiplying by $\pi$ brings it below one. This use of coarsening on rational sections follows also by approximating in the localization by algebraic fractions with error of value at most $|\pi|$ at both points. The two sheaf maps, restriction and multiplication by $\pi$, have composites $\pi$. It follows that the two cohomology bounds differ by at most one power of $\pi$.
+
+## 2. Finite generation and a bound for the exponent in the complex
+
+The finite presentation assertion here uses an actual affinoid presentation. We will use the following standard facts for an algebra $D$ topologically of finite type over $K^\circ$. Every finite $D$-module is $\pi$-adically complete and separated, and a finite $D$-module which is $K^\circ$-torsion-free is finitely presented. See [Zavyalov, Lemma 3.1.6(1),(3)](https://bogdanzavyalov.com/refs/papers/Quotients.pdf#page=13) and the references there to Bosch and Raynaud–Gruson. Over a rank-one valuation ring torsion-freeness here is equivalent to $\pi$-torsion-freeness, since each nonzero element divides a power of $\pi$.
+
+The image $R$ in the statement is a bounded open subring of $B$ by the quotient topology and is topologically of finite type and torsion-free over $K^\circ$. In particular $R$ is coherent, because every finitely generated ideal is torsion-free and thus finitely presented. Also $\pi\in\operatorname{Jac}(R)$ by the geometric series.
+
+Let $M$ be any finitely generated nonnegatively graded $P$-module with no $\pi$-torsion. Take a finite graded free surjection $F\to M$ with kernel $L$. Each $M_a$ is finite and $\pi$-torsion-free over $R$, hence finitely presented, so $L_a$ is finite. Moreover
+$$
+       0\longrightarrow L/\pi L\longrightarrow F/\pi F\longrightarrow M/\pi M
+          \longrightarrow 0
+$$
+is exact. The $\pi$-adic completion $\widehat M$ is a finite $\widehat P=R\langle Y_1,\ldots,Y_d\rangle$-module. Indeed a finite set of module generators lifts compatible residues by successive approximation, adding multiples of $\pi^n$ to the coefficients at the $n$-th step. Regularity of $\pi$ on $M$ implies that $\widehat M$ is $\pi$-torsion-free and $\widehat M/\pi\widehat M=M/\pi M$. For the first claim, if $\pi x=0$, each residue of $x$ modulo $\pi^{n+1}$ vanishes modulo $\pi^n$. For the second, elements zero modulo $\pi$ can be divided compatibly by $\pi$, reading level $n+1$ to get level $n$.
+
+By the same finite presentation theorem over $\widehat P$, $\widehat M$ is finitely presented. Reducing a presentation modulo $\pi$ proves that $M/\pi M$ is finitely presented over $P/\pi P$. Hence $L/\pi L$ is finitely generated. Choose a finite list of homogeneous lifts of generators in $L$. Degree by degree they generate $L$ by Nakayama's lemma applied to the finite $R$-modules $L_a$. Now $L$ is itself $\pi$-torsion-free, so we can repeat this argument. Starting with $M=S_f\subset R[t]$ proves the resolution assertion.
+
+For such a graded module define $C_m^k(M)$ as the direct sum, over $k$-element sets, of $M_{km}$, with differential given by multiplication by $Y_i^m$ and the alternating signs above. For $m'\ge m$, multiply a component indexed by $E$ by $\prod_{i\in E} Y_i^{m'-m}$. These transition maps are functorial and commute with the differentials. For $M=S_f$ this is the complex in (1).
+
+For $P(-a)$, the complex is a graded part of the cochain Koszul complex of $Y_1^m,\ldots,Y_d^m$. Since these form a regular sequence, the sole possible cohomology is in degree $d$, where it is the degree $dm-a$ part of $P/(Y_1^m,\ldots,Y_d^m)$. Its monomials $Y^e$ have $e_i<m$ and $\sum_i(m-e_i)=a$. For $m\ge a$ the index set of positive deficits is independent of $m$, and the transition maps identify the bases. Hence every cohomology group of a free term stabilizes by the claimed bound.
+
+Pass to $M$ by the exact sequences of graded syzygies
+$0\to M_{s+1}\to F_s\to M_s\to0$ with $M_0=M$. The complexes are exact functors of the graded module. The group $H^d(C_m(M_s))$ is the cokernel of the corresponding map for $F_{s+1}\to F_s$, since the complexes stop in degree $d$. In degree $d-1$ one takes the kernel of the map in degree $d$ from $M_{s+1}$ to $F_s$. Lower degrees follow by shifting from $M_s$ to $M_{s+1}$. This proves stabilization by the bound from the first $d+2$ terms in every degree. The cohomology modules are finitely presented over $R$ since each term is and $R$ is coherent. In particular the kernels of the tests in (1) are finite $R$-modules.
+
+## 3. The algebraic meaning of the complexes
+
+For this section and the next, $R$ can be **any bounded open subring** of $B$ containing $\pi$. In particular $B=R[1/\pi]$, and $\pi$ acts regularly on $R$. We use
+$$
+    W_I=\operatorname{Proj} S_f=\operatorname{Bl}_I\operatorname{Spec} R.
+$$
+For $i\ge1$,
+$$
+   H^i(W_I,\mathcal O_{W_I})=
+       \varinjlim_m H^{i+1}(C_m^\bullet(f)). \tag{2}
+$$
+Indeed the standard affine chart for $f_i t$ has ring $R[I/f_i]\subset R[1/f_i]$. The intersection of $k$ specified charts is the degree-zero localization for the product of the $k$ elements $f_i t$. A section there is represented by a numerator in $I^{km}$ over the $m$-th power of the product of the $k$ corresponding $f_i$. Equality is witnessed by increasing that exponent, which deals also with zero divisors. Thus the filtered limit of the finite complexes is the augmented Čech complex on that affine cover. It computes the indicated groups because the scheme is separated and all these intersections are affine. The identification is also the degree-zero Čech local cohomology of the Rees algebra with respect to its irrelevant ideal. No comparison between Čech and derived local cohomology over a nonnoetherian ring is needed.
+
+For a refinement $f\leadsto fh$, the chart for $f_i h_a$ maps to that for $f_i$, using $f_l/f_i=(f_l h_a)/(f_i h_a)$. These maps glue and compose since they agree on the schematically dense open $D(\pi)$ and the targets are separated. Schematic density follows from regularity of $\pi$ on all chart rings. Pullback is precisely the cochain map $P_{m,r}$ after clearing denominators. One can index the directed system by finite multisets of admissible lists, ordered by inclusion, using their product at each stage. This avoids choices concerning divisibility of ideals. Refining a given stage by any other list is always allowed.
+
+## 4. Exact comparison in every degree
+
+Let $R^+$ be the integral closure of $R$ in $B$. This is a plus-ring, since a monic integral equation over a bounded subring bounds all powers. Write $X_R=\operatorname{Spa}(B,R^+)$. We prove
+$$
+   \boxed{\quad
+     \varinjlim_I H^i(W_I,\mathcal O_{W_I})
+        \ \xrightarrow{\ \sim\ }\ H^i(X_R,\mathcal O^+)
+       \quad(i\ge0).\quad} \tag{3}
+$$
+The point of (3) is that it uses ordinary algebraic blowups, without completions, normalizations or formal models on the left. It is useful to justify the comparison directly for the possibly nonnoetherian $R$. There is a second, shorter proof for $i>0$ using the quotient by integral sections in the companion note.
+
+### Centers and the topology
+
+Set $Z_I=V(\pi)\subset W_I$. There is a homeomorphism of spectral spaces
+$$
+                        X_R\simeq\varprojlim_I Z_I . \tag{4}
+$$
+Indeed the condition on a continuous valuation is just that it be bounded by one on $R$. For each $I$, choose a generator $f_i$ of maximum value. Its value is nonzero because $\pi^l\in I$ for some $l$. On the chart $R[I/f_i]$ every element has value at most one. Those of value less than one give the center. The charts agree on overlaps and the centers are compatible. The inverse image of this chart is exactly the rational domain $|f_l|\le |f_i|\ne0$ for all $l$. The inverse image of the principal open for a chart fraction $a/f_i^e$ is the further condition $|a|=|f_i|^e$. It is quasi-compact open since $|f_i|$ is bounded below by a power of $|\pi|$ there. All rational domains occur as chart inverse images by clearing scalar denominators. This proves topological embedding, including injectivity by the $T_0$ property. The special fibre transition maps are spectral since they are quasi-compact morphisms between quasi-compact separated schemes.
+
+To see surjectivity take a compatible family of centers $z_I$, and put $L=\varinjlim_I\mathcal O_{W_I,z_I}$. It is local with $\pi$ a nonunit nonzerodivisor. Choose a prime avoiding $\pi$ by localizing, quotient by it, and dominate the resulting local domain by a valuation ring $V$ of its fraction field. In $V$ the ideal $P=\bigcap_{n\ge1}\pi^n V$ is prime. Indeed each element outside it divides some power of $\pi$, and so does any product of two such elements, whereas no element in $P$ does. Thus $V/P$ is a valuation ring with $\pi\ne0$ and its powers cofinal towards zero. The map from $R$ to this ring determines a continuous valuation of $B=R[1/\pi]$, since $R$ is open bounded and $\pi^n R$ is a basis at zero. It has the required centers. The chosen local ring maps are local, and a chart denominator $f_i$ divides a power of $\pi$ in the corresponding chart so it is never killed. The same construction starting at a single local ring $\mathcal O_{W_I,z}$ shows that every $z\in Z_I$ occurs as a center.
+
+### Sheaves modulo powers of $\pi$
+
+The center maps $p_I:X_R\to W_I$ carry regular functions to integral analytic functions. This is immediate on the chart rings, and localizing a chart at a principal open just inverts an element of value one on its inverse image. Its inverse is analytic there by rational localization. For each $n\ge1$ the compatible sheaf maps give
+$$
+   \varinjlim_I p_I^{-1}(\mathcal O_{W_I}/\pi^n)
+                \ \simeq\ \mathcal O^+/\pi^n . \tag{5}
+$$
+Here quotients are sheaf quotients. We check (5) on stalks.
+
+An element of $L$ at a given point $x$ has the form $a/b$ with $a,b\in R$ and $b$ dividing a power of $\pi$ in $L$. Indeed one can put the numerator and denominator of a chart local fraction over the same power of $f_i$, and the chart denominator fraction is a local unit. In particular $b$ is regular in $L$ and nonzero at $x$. If the analytic germ vanishes modulo $\pi^n$, then $|a(x)|\le|\pi^n b(x)|$. Refine by the list
+$(\pi^n b,a,\pi^l)$ with $l$ large enough that $|\pi^l(x)|\le|\pi^n b(x)|$. The center lies in the first chart, so $a/(\pi^n b)\in L$. This proves injectivity.
+
+Conversely a germ on the right lifts to an integral analytic function on some chart domain. On such a domain the algebraic fractions $B[1/f_i]$ are dense in the analytic ring by the construction of rational localization with ring of definition $R[I/f_i]$ before completion. The closure of this ring of definition consists of integral sections. Hence an approximation can be made with error in $\pi^n\mathcal O^+$. The approximant $a/b$, a fraction in $B[1/f_i]$ written with $a,b\in R$ and $b=\pi^e f_i^s$, has value at most one at $x$. The same refinement by $(b,a,\pi^l)$ puts this fraction in $L$. This proves surjectivity.
+
+By [Stacks Project, Lemma 20.19.3](https://stacks.math.columbia.edu/tag/01FE), cohomology commutes with systems of abelian sheaves on such a cofiltered inverse limit of spectral spaces. Apply it to (5) on the $Z_I$. The quotient sheaves on the $W_I$ are supported on $Z_I$, and closed direct image is exact and preserves injectives. Therefore for every $q\ge0$ and $n\ge1$
+$$
+    \varinjlim_I H^q(W_I,\mathcal O_{W_I}/\pi^n)
+       \simeq H^q(X_R,\mathcal O^+/\pi^n). \tag{6}
+$$
+
+### Passing to integral sections without an inverse-limit assumption
+
+In degree zero (3) is injective by schematic density of $D(\pi)=\operatorname{Spec}B$ and Tate's theorem on global functions. Indeed the pullback of a regular section equals its generic function in $B$, as can be checked as an equality of fractions on each chart. For surjectivity let $a/\pi^m\in B$, with $a\in R$, be integral on $X_R$. In the blowup of $(a,\pi^m)$ the $\pi^m$-chart contains every special point by surjectivity of the center map and the integral bound. It also contains the generic open. Thus this chart is the whole blowup, and $a/\pi^m$ is a regular section.
+
+In every positive degree both sides of (3) are elementwise $\pi$-power torsion. On the left localize the finite affine Čech complex at $\pi$, yielding cohomology of the affine generic open. On the right $\mathcal O^+[1/\pi]=\mathcal O$, and cohomology on the spectral space commutes with filtered colimits by [Stacks Project, Lemma 20.19.1](https://stacks.math.columbia.edu/tag/01FE). Apply Tate acyclicity.
+
+Write $M^q,N^q$ for the two sides of (3). Multiplication by $\pi^n$ is injective on both kinds of sheaves. Its long exact sequences, filtered on the algebraic side, put the degree $q$ groups in (6) between $M^q/\pi^n$ and $M^{q+1}[\pi^n]$, and respectively between $N^q/\pi^n$ and $N^{q+1}[\pi^n]$, in natural short exact sequences. Starting from $M^0\simeq N^0$, (6) identifies the $\pi^n$-torsion in the next degree for all $n$. Since these subgroups exhaust that degree, induction proves (3). In particular no passage of cohomology through a $\pi$-adic inverse limit has been assumed.
+
+## 5. Proof of the finite-module criterion
+
+Apply (3) with the presentation ring $R$. By Section 1 the bound for $X_R$ is equivalent to the requested bound on the original adic spectrum. For each $f$, Section 2 and (2) identify $H^i(W_I,\mathcal O)$ with the finitely presented $H^{i+1}(C_{M_f}(f))$ for all $i>0$. If $\pi^N$ kills the limit for $1\le i\le j$, the images of finite sets of generators multiplied by $\pi^N$ vanish at some common further stage, since the system is directed. Write this stage as $fh$. The map on the stabilized complexes is $P_{m,r}$. Thus (1) holds. Conversely (1) kills every class in the indicated colimits after multiplication by the same $\pi^N$, proving the theorem.
+
+In particular (1) only asks for tests between two fixed finite complexes once $f,h$ have been given. It does not require any choice of a representative of a sheaf cohomology class or any adic-space computation.
+
+## 6. An intrinsic version and the uniform refinement
+
+Here we give a version of the criterion in the abstract ring, as well as the uniformity in $h$ that follows from the finite-module argument. Discard field factors of $A_{\rm red}$, which always pass. Indeed $\operatorname{Spa}(L,L^\circ)$ for a finite field extension $L/K$ consists of a single point, and Section 1 applies to other plus-rings. The remaining connected factors are finite in number. Idempotents belong to every plus-ring by integrality, and the corresponding products are disjoint unions on adic spectra. Work on each of these connected nonfield factors $B$ separately.
+
+Use $S=B^\circ$. Section 7 explains how to recover $S$ from the abstract ring. In the complexes defined at the start of this note replace $R$ by $S$ and define admissibility by generation of the unit ideal in $B$. Take the following test.
+$$
+\boxed{\begin{gathered}
+ \exists w\in S\cap B^\times\ \ \forall f\ \ \exists h\ \
+  \forall m\ge1\ \ \exists r\ge m\\
+ wP_{m,r}(\ker\partial_{f,m}^k)
+      \subseteq\operatorname{im}\partial_{fh,r}^{k-1}
+         \qquad (2\le k\le j+1).
+\end{gathered}} \tag{7}
+$$
+Every $h$ works for the full family of classes for this $f$, and each $r$ for all arrays at the chosen $m$. As usual $f,h$ must be admissible. The existence of such a $w$ is equivalent to the existence of a multiplier $\pi^n$ with the same property, by multiplying $w$ by $\pi^n/w\in S$ for $n$ sufficiently large. Hence (7) implies the requested bounds by (2), (3), and Section 1. This direction uses no finiteness assertion about $S$.
+
+To prove the converse, use a presentation ring $R$ as in (1), and choose $a\ge1$ with $\pi^a S\subset R$, possible since $S$ is bounded and $R$ is open. For a list $f$ over $S$, put $f'=\pi^a f$ over $R$. Scaling a list by $\lambda=\pi^a$ is an isomorphism of the complexes over $S$, multiplying degree $k$ at level $m$ by $\lambda^{km}$. This commutes with the product refinements by direct substitution in the formula for $P_{m,r}$.
+
+Condition (1) supplies a single $h$ over $R$ for $f'$. Given any $m$ put $r=\max(m,M_{f'},M_{f'h})$. By stabilization the map $P_{m,r}$ for $f'$ over $R$ has cohomological image killed by $\pi^N$ in all the specified degrees, even if $m<M_{f'}$ since the maps factor through level $\max(m,M_{f'})$ of the source. Now a cocycle over $S$ for $f'$ at level $m$, multiplied by $\pi^a$, is a cocycle over $R$, since
+$\pi^a(I'S)^b\subset (I')^b$ for every $b\ge0$ and $I'=(f_i')R$. Apply the test there, extend the solution to $S$, and undo the list scaling in source and target. This proves (7) with $w=\pi^{N+a}$, uniformly over $f$.
+
+## 7. Recovering the ring of power-bounded elements
+
+Here are two ways to make (7) independent of a choice of valued base. The first is a short intrinsic formula. The second is an independent argument specific to strictly affinoid algebras.
+
+### A formula with roots of units
+
+The companion note gives the following construction. For the reduced connected nonfield $B$ put
+$$
+ D=\{g\notin B^\times:1+g\text{ admits }n\text{-th roots in }B^\times
+                         \text{ for unbounded positive integers }n\},
+ \qquad S=\{b\in B:bD\subseteq D\}.
+$$
+For clarity, the key argument in the strict case is included here. If $g$ has spectral norm below one, the roots exist for all $n$ invertible in the residue field by the formal implicit-function expansion around $1$, whose coefficients are integral. Conversely suppose $g\in D$. Pass to the affinoid $|g|\le1$. Its canonical reduction is a reduced finite-type algebra over the residue field. The element $1+\bar g$ admits roots of unbounded orders there since the chosen roots have norm at most one on this domain. In each irreducible component's function field this forces algebraicity over the residue field. Otherwise one could include the element in a transcendence basis. Its $n$-th root would have degree $n$ over the rational function field by Eisenstein, while that component's function field is finite over it.
+
+Consequently a product of distinct monic irreducible polynomials over the residue field annihilates $\bar g$. The factor $T$ must occur since $g$ has a zero by the affinoid Nullstellensatz. Lifting the polynomial to $TQ(T)$ with $|Q(0)|=1$ gives $|gQ(g)|\le c<1$ throughout this domain. On $|g|<1$ the factor $Q(g)$ has absolute value one, so $|g|\le c$. This gap below one and the zero of $g$ force $|g|\le c$ everywhere. Otherwise a Laurent cut at a radius in $\sqrt{|K^\times|}$ strictly between $c$ and $1$ would give a nontrivial idempotent by affinoid gluing. Thus $D=B^{\circ\circ}\setminus B^\times$.
+
+Choose a nonunit nonzerodivisor $d$ of $B$ by finite prime avoidance at a maximal ideal which is not minimal. Scale it by a small nonzero scalar to lie in $D$. If $bD\subseteq D$, the elements $b^m d$ have spectral norm below one for all $m$. The spectral norm on a reduced affinoid is equivalent to its Banach norm, and multiplication by $d$ has bounded inverse onto its closed image $d B$ by open mapping. Hence $b^m$ is bounded. The reverse inclusion $B^\circ D\subset D$ is immediate. This proves $S=B^\circ$ in the displayed formula. Formula (7) is therefore entirely in abstract ring language.
+
+### Independent verification by norms of units
+
+Suppose $\alpha:B\to B'$ is an abstract ring isomorphism of reduced connected nonfield strict affinoids over possibly different complete nontrivially valued fields $K,K'$. We show directly that it preserves the power-bounded subrings.
+
+Fix a maximal ideal $y$ of $B'$. Choose a domain component $C$ through $y$, of positive dimension since $B'$ is connected and not a field. By Noether normalization it is finite over a Tate algebra
+$T=K'\langle U_1,\ldots,U_d\rangle$ with $d\ge1$. Write $r$ for the fraction-field extension degree. Choose a nonconstant monic polynomial $P(U_1)$ of Gauss norm one vanishing at $y$, for example the minimal polynomial of the image of $U_1$. Its coefficients are integral because all conjugates have absolute value at most one. Lift $P$ to $B'$ and then by $\alpha^{-1}$ to $b\in B$.
+
+For every sufficiently small $c\in K$, the $r$ elements $1-cb^m$, $1\le m\le r$, are units by the geometric series. Denote the image of $c$ in $C$ by $u$. Write the fraction-field determinant as
+$$
+ \det(1-Zu)=1+\sum_{i=1}^r a_i Z^i.
+$$
+Its coefficients lie in $T$ by integrality and normality of the Tate algebra. For $m=1,\ldots,r$ its value at $Z=P^m$ is a unit of $T$, since the inverse of $1-P^m u$ is integral as well. This unit has value one at $y$, hence Gauss norm one by the description of Tate-algebra units. Thus
+$$
+                 \left\|\sum_{i=1}^r a_i P^{mi}\right\|_{\rm Gauss}\le1
+                  \qquad (1\le m\le r).
+$$
+The matrix $(P^{mi})_{m,i=1}^r$ has nonzero determinant by Vandermonde, since $P$ is nonconstant. The adjugate and multiplicativity of the Gauss norm give a uniform bound on the $a_i$, independent of $c$. The residue of $u$ at $y$ is a root of the associated monic characteristic polynomial, hence bounded by a constant independent of small $c$.
+
+It follows that the absolute value on $K$ pulled back through $\alpha$ and the residue at $y$ is bounded on a ball. Applying this to $c_0 c^n$ for fixed small $c_0\ne0$ and $|c|\le1$ shows its valuation ring contains $K^\circ$. The pulled-back valuation cannot be trivial, since the residue field at $y$ is finite over the image of $K$ by the Nullstellensatz on $B$, and has a nontrivial valuation extending that of $K'$. Rank one now forces equality of valuation rings. By uniqueness of extension of a complete nonarchimedean valuation to finite extensions, the two residue valuations agree up to equivalence. Since this holds at every maximal ideal, the spectral formula gives $\alpha(B^\circ)=B'^\circ$.
+
+## 8. Arbitrary affinoid radii
+
+The order of quantifiers in (7) continues to hold for arbitrary positive polyradii over $K$. We only assert the finite presentation version (1) over a presentation ring of a strict affinoid.
+
+We use the usual facts from [Temkin, Fact 3.1.2.1, Remark 3.1.2.4 and Section 3.4](https://arxiv.org/pdf/1010.2235#page=11). Affinoids are noetherian with closed ideals, their spectral norm $\rho$ is equivalent to the Banach norm in the reduced case, and a free Gauss extension $K_s/K$ makes an affinoid strict. Noetherianity applies after adding any finite number of unit-radius variables. Thus the strongly noetherian form of Tate acyclicity applies in Sections 1, 3 and 4.
+
+Write $C=B\widehat\otimes_K K_s$, where the radii $s_1,\ldots,s_l$ are multiplicatively independent modulo the divisible hull of $|K^\times|$. Elements of $C$ have unique expansions
+$$
+           z=\sum_{\nu\in\mathbf Z^l} z_\nu U^\nu,\qquad
+           \rho(z_\nu)s^\nu\longrightarrow0
+$$
+off finite sets. Its spectral norm is $\max_\nu \rho(z_\nu)s^\nu$. Indeed using the equivalent spectral norm on $B$ gives this Banach norm by the orthogonal basis of the Gauss field. It is power-multiplicative since it is the supremum over weighted Laurent Gauss seminorms obtained at points of the Berkovich spectrum of $B$. Each of these is multiplicative by the Gauss lemma, first on Laurent polynomials and then by continuity. In particular $C$ is reduced. Write $S=B^\circ$, $S'=C^\circ$. Constant coefficient gives an $S$-linear retraction $S'\to S$.
+
+The root formula of Section 7 still applies. For any affinoid its ordinary reduction embeds into that of a strict free Gauss extension by preservation of spectral seminorms on the original algebra, which follows by taking powers in the isometric scalar extension. The residue field of the Gauss extension is unchanged by independence of the radii. Thus the algebraicity argument in Section 7 holds in the larger finite-type reduction. A nonunit has a zero by nonemptiness of the Berkovich spectrum of its nonzero affinoid quotient. If a connected factor is itself a field, its spectral norm is multiplicative. Indeed it is the maximum of finitely many absolute values by finiteness of the Shilov boundary. Distinct such values are inequivalent since they extend the same nontrivial absolute value. Weak approximation would make the field dense in the product of the respective completions, and completeness for the maximum norm makes the image closed, forcing just one factor. Thus its power-bounded ring is a valuation ring, on which the blowups in (3) are identities.
+
+Fix a nonfield factor and a presentation subring $R'$ of $C$ as in Section 2 over $K_s^\circ$. Choose $a\ge1$ once with $\pi^a S'\subset R'$. For $k\ge2$ write
+$$
+       T_f(D)=\varinjlim_m H^k(C_m^\bullet(f;D))
+$$
+for the indicated coefficient ring, suppressing $k$ from the notation. We use two consequences of stabilization.
+
+1. For each admissible $f$ over $S$, the module $T_f(S')$ is killed by some power of $\pi$, possibly depending on $f$, and $\pi^a T_f(S')$ lies in the span of finitely many classes. Indeed scale $f$ to $\pi^a f$ as in Section 6 and multiply the entries by $\pi^a$ to map the complex over $S'$ into the one over $R'$. The return map by inclusion and inverse scaling has composite $\pi^a$. Over $R'$ the limit is finite and elementwise $\pi$-power torsion by (2) and localization at $\pi$.
+2. If a class at level $m$ over $S$ vanishes in $T_f(S)$, after multiplying it by $\pi^a$ it vanishes at every level $r\ge\max(m,M_{\pi^a f})$, using the shift bound over $R'$. Pass first to $S'$, apply the same maps to $R'$ and back, use stabilization there, and project to the constant coefficient. This projection respects every complex and transition over $S$ because the lists have entries in $S$.
+
+We claim $\pi^{a+1} T_f(S)$ lies in a finitely generated $S$-submodule of $T_f(S)$. The module $T_f(S)$ is a retract of $T_f(S')$. Choose $b$ with $\pi^b T_f(S')=0$, and let $z$ range over finitely many cocycles representing the spanning classes in assertion 1. It suffices to show that for a fixed such $z$, the constant coefficients of $\pi c z$, for every $c\in S'$, have classes in the span of finitely many fixed classes over $S$.
+
+Suppose $z$ is at level $m$ and let $I=(f_i)S$. Express each entry using the finitely many monomials generating $I^{km}$ and coefficients in $S'$. Choose $\lambda_\nu\in K^\times$ with
+$$
+           |\pi|s^\nu\le|\lambda_\nu|\le s^\nu .
+$$
+Then $\lambda_\nu z_\nu$ is a cocycle over $S$, and every entry lies in $\pi^b I^{km}$ for all but finitely many $\nu$, by convergence of the chosen coefficient expansions. Moreover $\pi c_{-\nu}/\lambda_\nu\in S$. The constant coefficient in question is
+$$
+        \sum_\nu (\pi c_{-\nu}/\lambda_\nu)(\lambda_\nu z_\nu).
+$$
+The sum outside that fixed finite set is in $\pi^b I^{km}$ entrywise. To see this, sum the convergent coefficients of the fixed monomials after division by $\pi^b$ in the closed subring $S$. The tail divided by $\pi^b$ is itself a cocycle since $\pi$ is regular. Consequently the tail represents zero in $T_f(S)$. This proves the claim.
+
+If $\pi^N$ kills the colimits in (3) over $S$, choose for each $f$ one refinement $fh$ killing the finitely many spanning classes after multiplication by $\pi^N$ in all requested degrees. Then $\pi^{N+a+1}$ kills the image of $T_f(S)$ in $T_{fh}(S)$. By assertion 2 for $fh$, test (7) follows with $w=\pi^{N+2a+1}$ and $r=\max(m,M_{\pi^a(fh)})$. The converse follows from (2) and (3). This proves the same intrinsic criterion for all radii.
+
+## References
+
+* The [Scottish Book, Problem 39](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book#Problem_39) asks for a ring-theoretic description and records the degree-one connection to seminormality. The reduction step in Section 1 specifies the interpretation if nilpotents are allowed.
+* [E. Torti, arXiv:2504.12468](https://arxiv.org/abs/2504.12468), Theorem 1.2, treats normal characteristic-zero affinoids. This proof uses no special-case theorem on positive integral cohomology.
+* [B. Zavyalov, *Quotients of admissible formal schemes and adic spaces by finite groups*](https://bogdanzavyalov.com/refs/papers/Quotients.pdf#page=13), Lemma 3.1.6, supplies the finite-presentation input.
+* [Stacks Project, §20.19](https://stacks.math.columbia.edu/tag/01FE), Lemmas 20.19.1 and 20.19.3, supplies the cohomological continuity statements.
+* For the standard facts on affinoids used here see Bosch–Güntzer–Remmert, *Non-Archimedean Analysis*, Chapters 5–7, and [M. Temkin, *Introduction to Berkovich analytic spaces*](https://arxiv.org/abs/1010.2235), Sections 3.1 and 3.4.

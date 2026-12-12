@@ -1,3 +1,7 @@
+import LocalPerfectoid.EighteenTower
+import LocalPerfectoid.TwentyCollision
+import LocalPerfectoid.EighteenEtale
+import LocalPerfectoid.ThirtyDual
 import LocalPerfectoid.SixteenMain
 import LocalPerfectoid.TwentyMain
 import LocalPerfectoid.ThirtySeven

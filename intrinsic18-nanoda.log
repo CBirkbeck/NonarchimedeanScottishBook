@@ -1,0 +1,71 @@
+theorem ScottishEighteen.perfectoid_iff_spectral (p : Nat) :
+  forall [inst._@.LocalPerfectoid.EighteenTower.1900249614._hygCtx._hyg.5 : Fact (Nat.Prime p)] (A : Nat → Type 0)
+    [inst._@.LocalPerfectoid.EighteenTower.1900249614._hygCtx._hyg.13 : (forall (i : Nat), NormedCommRing (A i))]
+    [inst._@.LocalPerfectoid.EighteenTower.1900249614._hygCtx._hyg.22 :
+      (forall (i : Nat), TauCeti.Huber.IsTateRing (A i))]
+    [inst._@.LocalPerfectoid.EighteenTower.1900249614._hygCtx._hyg.31 : (forall (i : Nat), CompleteSpace (A i))]
+    (σ : (forall (i j : Nat), LE.le i j → RingHom (A i) (A j))),
+  (forall (i : Nat),
+    IsPowMul
+      (fun (x._@.LocalPerfectoid.EighteenTower.1900249614._hygCtx._hyg.69 : A i) =>
+      Norm.norm x._@.LocalPerfectoid.EighteenTower.1900249614._hygCtx._hyg.69)) →
+  (forall {B : Type 0} [inst._@.LocalPerfectoid.EighteenTower.1900249614._hygCtx._hyg.86 : NormedCommRing B]
+    [inst._@.LocalPerfectoid.EighteenTower.1900249614._hygCtx._hyg.89 : TauCeti.Huber.IsTateRing B]
+    [inst._@.LocalPerfectoid.EighteenTower.1900249614._hygCtx._hyg.92 : CompleteSpace B] {K : Type 0}
+    [inst._@.LocalPerfectoid.EighteenTower.1900249614._hygCtx._hyg.96 : Field K],
+  RingHom K B → (forall (ι : (forall (i : Nat), RingHom (A i) B)),
+  (forall (i : Nat), Isometry (DFunLike.coe (ι i))) → (forall (i j : Nat) (h : LE.le i j) (x : A i),
+    Eq (DFunLike.coe (ι j) (DFunLike.coe (σ i j _) x)) (DFunLike.coe (ι i) x)) →
+  Dense (Set.iUnion (fun (i : Nat) => Set.range (DFunLike.coe (ι i)))) → Iff
+    (TauCeti.Perfectoid.IsPerfectoidTateRing p B) (ScottishEighteen.TraceCriterion p A σ))) :=
+  _
+
+theorem ScottishEighteen.perfectoid_iff_traceCriterion (p : Nat) (A : Nat → Type 0) :
+  forall [inst._@.LocalPerfectoid.EighteenTower.2748715474._hygCtx._hyg.10 : (forall (i : Nat), CommRing (A i))]
+    [inst._@.LocalPerfectoid.EighteenTower.2748715474._hygCtx._hyg.19 : (forall (i : Nat), UniformSpace (A i))]
+    [inst._@.LocalPerfectoid.EighteenTower.2748715474._hygCtx._hyg.28 : (forall (i : Nat), IsTopologicalRing (A i))]
+    [inst._@.LocalPerfectoid.EighteenTower.2748715474._hygCtx._hyg.37 :
+      (forall (i : Nat), TauCeti.Huber.IsTateRing (A i))] (σ : (forall (i j : Nat), LE.le i j → RingHom (A i) (A j)))
+    {B : Type 0} [inst._@.LocalPerfectoid.EighteenTower.2748715474._hygCtx._hyg.70 : CommRing B]
+    [inst._@.LocalPerfectoid.EighteenTower.2748715474._hygCtx._hyg.73 : UniformSpace B]
+    [inst._@.LocalPerfectoid.EighteenTower.2748715474._hygCtx._hyg.76 : IsUniformAddGroup B]
+    [inst._@.LocalPerfectoid.EighteenTower.2748715474._hygCtx._hyg.79 : IsTopologicalRing B]
+    [inst._@.LocalPerfectoid.EighteenTower.2748715474._hygCtx._hyg.82 : TauCeti.Huber.IsTateRing B]
+    [inst._@.LocalPerfectoid.EighteenTower.2748715474._hygCtx._hyg.85 : T2Space B]
+    [inst._@.LocalPerfectoid.EighteenTower.2748715474._hygCtx._hyg.88 : CompleteSpace B]
+    [inst._@.LocalPerfectoid.EighteenTower.2748715474._hygCtx._hyg.91 : TauCeti.Huber.IsUniform B]
+    [inst._@.LocalPerfectoid.EighteenTower.2748715474._hygCtx._hyg.94 : Fact (Nat.Prime p)]
+    (ι : (forall (i : Nat), RingHom (A i) B)),
+  (forall (i : Nat), Topology.IsClosedEmbedding (DFunLike.coe (ι i))) → (forall (i j : Nat) (h : LE.le i j)
+      (x : A i),
+    Eq (DFunLike.coe (ι j) (DFunLike.coe (σ i j _) x)) (DFunLike.coe (ι i) x)) →
+  Dense (Set.iUnion (fun (i : Nat) => Set.range (DFunLike.coe (ι i)))) → Or (IsUnit (Nat.cast p))
+      (Eq (Nat.cast p) (OfNat.ofNat 0)) →
+  Iff (TauCeti.Perfectoid.IsPerfectoidTateRing p B) (ScottishEighteen.TraceCriterion p A σ) :=
+  _
+
+theorem ScottishTwenty.Collision.root_approximation.{u_1 u_2 u_3} :
+  forall {R : Type u_1} [inst._@.LocalPerfectoid.TwentyCollision.3941573169._hygCtx._hyg.3 : CommRing R] {ι : Type u_2}
+    {α : Type u_3} [inst._@.LocalPerfectoid.TwentyCollision.3941573169._hygCtx._hyg.14 : TopologicalSpace R]
+    [inst._@.LocalPerfectoid.TwentyCollision.3941573169._hygCtx._hyg.17 : IsTopologicalRing R]
+    [inst._@.LocalPerfectoid.TwentyCollision.3941573169._hygCtx._hyg.20 : Fintype ι],
+  ScottishTwenty.Collision.IdealProperties R → (forall (x : ι → α → R) (z : ι → R),
+  (forall (i j : ι),
+    Membership.mem (Ideal.closure (Ideal.radical (ScottishTwenty.Collision.equations x i j)))
+      (HSub.hSub (z i) (z j))) →
+  (forall (U : Set R),
+  IsOpen U → Membership.mem U (OfNat.ofNat 0) → Exists
+    (fun (y : ι → R) =>
+    And
+      (forall (i j : ι),
+      Membership.mem (Ideal.radical (ScottishTwenty.Collision.equations x i j)) (HSub.hSub (y i) (y j)))
+      (forall (i : ι), Membership.mem U (HSub.hSub (y i) (z i)))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 33351 declarations with no errors

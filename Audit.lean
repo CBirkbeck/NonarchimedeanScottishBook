@@ -344,3 +344,35 @@ example (p : ℕ) [Fact p.Prime] : ScottishBookQuestions.Question20CharP p :=
 #print axioms ScottishSixteen.not_quasiSeparated
 #print axioms ScottishSixteen.act_involutive
 #print axioms ScottishSixteen.act_nontrivial
+
+-- The tower trace criterion in 18 and the derivation obstruction in 30.
+open ScottishEighteen TauCeti.Huber TauCeti.Perfectoid in
+example {B : Type} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
+    [IsTopologicalRing B] [IsTateRing B] [T2Space B] [CompleteSpace B] [IsUniform B]
+    (p : ℕ) [Fact p.Prime] (L : ℕ → Subring B) (hL : Monotone L)
+    (hc : ∀ n, IsClosed (L n : Set B)) (hd : Dense (⋃ n, (L n : Set B)))
+    (hpB : IsUnit (p:B) ∨ (p:B) = 0) :
+    IsPerfectoidTateRing p B ↔ ∃ n π, Small p (L n) π ∧ LevelTraces p L n π :=
+  LocalPerfectoid.ScottishBook.problem18 p L hL hc hd hpB
+#print axioms LocalPerfectoid.ScottishBook.problem18
+#print axioms ScottishEighteen.level_etale
+#print axioms ScottishEighteen.perfectoid_iff_levels
+#print axioms ScottishEighteen.trace_frob
+#print axioms ScottishThirty.nonnoetherian_stalk_of_derivations
+
+-- The intrinsic tower tests for 18. The collision approximation in 20
+-- is checked separately from the analytic inputs on the ideal lattice.
+open ScottishEighteen TauCeti.Huber TauCeti.Perfectoid in
+example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
+    [∀ i, NormedCommRing (A i)] [∀ i, IsTateRing (A i)] [∀ i, CompleteSpace (A i)]
+    (σ : ∀ i j : ℕ, i ≤ j → A i →+* A j)
+    (hA : ∀ i, IsPowMul (‖·‖ : A i → ℝ))
+    {B : Type} [NormedCommRing B] [IsTateRing B] [CompleteSpace B]
+    {K : Type} [Field K] (f : K →+* B) (ι : ∀ i, A i →+* B)
+    (hι : ∀ i, Isometry (ι i)) (hσ : ∀ i j h x, ι j (σ i j h x) = ι i x)
+    (hd : Dense (⋃ i, Set.range (ι i))) :
+    IsPerfectoidTateRing p B ↔ TraceCriterion p A σ :=
+  perfectoid_iff_spectral p A σ hA f ι hι hσ hd
+#print axioms ScottishEighteen.perfectoid_iff_spectral
+#print axioms ScottishEighteen.perfectoid_iff_traceCriterion
+#print axioms ScottishTwenty.Collision.root_approximation

@@ -101,3 +101,17 @@ The [question](LocalPerfectoid/ThirtySevenQuestion.lean) imports just the Tau Ce
 The [statement](LocalPerfectoid/TwentyQuestion.lean) allows **any** integral extension of the finite algebra satisfying Swan's square-cube condition. Every Swan seminormalization has these properties. Reducedness is deduced from that condition, and finiteness is only used to pass to the more general theorem on integral algebras. No injection of the finite algebra or reducedness of that algebra is assumed. The [theorem](LocalPerfectoid/TwentyMain.lean) holds at every prime for a complete Hausdorff perfectoid Tate base of characteristic $p$.
 
 For each topologically nilpotent unit $w$, the [topology](LocalPerfectoid/TwentyTopology.lean) is specified on the extension itself using neighbourhoods $w^n T$, where $T$ is the integral closure of the power-bounded base ring. The localization assertion and existence of such $w$ are proved. The conclusion includes uniformity before completion and perfectoidness of the separated completion for this topology. The proof uses no ad hoc norm on the target. The result concerns the uniform completion alternative. The [general argument](notes/review/Problem20.md) for mixed characteristic remains outside this verification.
+
+## 18. Traces in a tower
+
+[TraceCriterion](LocalPerfectoid/EighteenTower.lean) uses only the rings of the levels and their transition maps. The right side has no reference to the completed ring. For a single sufficiently small parameter at one level and each bounded element at each later level it requires an integral element of prescribed trace after some further transition. The algebra in question is the actual monic polynomial quotient. Its [finite freeness and étaleness](LocalPerfectoid/EighteenEtale.lean) are proved separately.
+
+The spectral version uses the original complete normed Tate rings with power-multiplicative norms. The completed union is specified by compatible isometries with dense union in a complete normed Tate ring receiving a map from a field. Uniformity of the limit follows in Lean. The alternative version starts directly with closed embeddings in a complete Hausdorff uniform Tate ring with $p$ invertible or zero. The construction of the tower of frames from a local system, and the distinction between this and a tower of vectors with a zero section, are in the [note](notes/Problem18.md). No statement about a geometric Sen operator follows from the formalization.
+
+## 30. A criterion on the actual stalk
+
+The [derivation criterion](LocalPerfectoid/ThirtyDual.lean) concerns the stalk of Tau Ceti's structure presheaf at the point specified by a continuous map to a complete valued field. It constructs maps to dual numbers, and the proof passes through rational localization, completion and the stalk colimit. The conclusion concerns the stalk itself. Constructing the required derivations and witnesses on a strongly noetherian Tate ring remains separate. The [proposed example](notes/review/Problem30.md) and [ordinary Laurent version](notes/review/Problem30Ordinary.md) are for review.
+
+## 20. Collision approximation
+
+[TwentyCollision.lean](LocalPerfectoid/TwentyCollision.lean) proves the finite-tuple approximation step for the difference ideals in Section 6 of the general argument. The ideal hypotheses are explicit. Their analytic proof and the subsequent perfectoidization argument are in the research note, so this lemma does not complete the mixed-characteristic Lean proof.
