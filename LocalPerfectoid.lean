@@ -40,6 +40,8 @@ import LocalPerfectoid.OtherProblem10
 import LocalPerfectoid.Desc32Tor
 import LocalPerfectoid.Desc32Oka
 import LocalPerfectoid.Desc32Affinoid
+import LocalPerfectoid.IndWeier32Original
+import LocalPerfectoid.IndMain32
 
 /-!
 # Perfectoid rings and the Nonarchimedean Scottish Book

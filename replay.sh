@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Replay both sets of theorem roots, reusing the temporary file between batches.
+# Replay all sets of theorem roots, reusing the temporary file between batches.
 set -euo pipefail
 cd "$(dirname "$0")"
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 proof="$(mktemp "${TMPDIR:-/tmp}/scottish-book.XXXXXXXX")"
 trap 'rm -f "$proof"' EXIT
 tools="$(lake env lean --print-prefix)/bin"
-for config in nanoda.json supplement.json; do
+for config in nanoda.json supplement.json problem32.json; do
   printf 'Replaying %s\n' "$config"
   set --
   while IFS= read -r name; do

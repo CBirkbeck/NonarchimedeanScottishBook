@@ -219,3 +219,42 @@ example : NonfiniteFibreCounterexample 3 := problem34_nonfinite_three
 #print axioms LocalPerfectoid.NonTate.problem10
 #print axioms LocalPerfectoid.NonTate.problem10_pair
 #print axioms LocalPerfectoid.IntegralChoice.uniform_iff_intrinsic
+
+#print axioms LocalPerfectoid.ScottishBook.problem32
+#print axioms LocalPerfectoid.ScottishBook.problem32_quotient
+#print axioms LocalPerfectoid.ScottishBook.problem32_presentation
+#print axioms LocalPerfectoid.ScottishBook.problem32_charts
+#print axioms LocalPerfectoid.ScottishBook.Ind32.ideals
+#print axioms LocalPerfectoid.ScottishBook.Ind32.regular
+#print axioms LocalPerfectoid.ScottishBook.IndAlg32.step
+#print axioms LocalPerfectoid.ScottishBook.IndWeier32.change_original
+
+/- Direct statement check for Problem 32. The input here is literally any
+ideal of a finite-variable Tate algebra. The output is the sheaf condition
+on the adic spectrum, expressed with the native presheaf definitions. -/
+namespace Problem32Check
+open CategoryTheory TauCeti.Huber TauCeti.Perfectoid TauCeti.ValuationSpectrum TopologicalSpace
+
+theorem structureSheaf (K A : Type)
+    [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
+    [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
+    [IsTateRing A] [CompleteSpace A] [T2Space A] [Algebra K A]
+    (hA : Continuous (algebraMap K A)) (p : ℕ) [Fact p.Prime]
+    [IsPerfectoidField p K] [IsPerfectoidTateRing p A]
+    (n : ℕ) (J : Ideal (MvPowerSeries.IsRestricted.subring (R := K) (fun _ : Fin n => 1))) :
+    letI := IsAdicHom.of_isTateRing hA
+    letI := TauCeti.MvPowerSeries.isAdicHom_algebraMap_isRestrictedSubring_quotient K J
+    let C := CompletedTensor K A
+      (MvPowerSeries.IsRestricted.subring (R := K) (fun _ : Fin n => 1) ⧸ J)
+    ∀ Cplus : Subring C, IsRingOfIntegralElements Cplus →
+      ∀ P : PairOfDefinition C, P.ringOfDefinition ≤ Cplus →
+        Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa Cplus))
+          (presentationLimitPresheaf P Cplus) := by
+  let _ := IsAdicHom.of_isTateRing hA
+  let _ := TauCeti.MvPowerSeries.isAdicHom_algebraMap_isRestrictedSubring_quotient K J
+  intro C Cplus hc P hp
+  exact isSheaf_presentationLimitPresheaf_of_isSheafyRing P hc hp
+    (LocalPerfectoid.ScottishBook.problem32_quotient K A hA p n J)
+
+#print axioms structureSheaf
+end Problem32Check

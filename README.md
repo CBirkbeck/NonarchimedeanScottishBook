@@ -6,6 +6,8 @@ This Lean 4 project uses [Tau Ceti](https://github.com/TauCetiProject/TauCeti) a
 
 Both presentations fail the sheaf condition and stable uniformity. [SCOPE.md](SCOPE.md) explains the convention on a perfectoid rational cover of a nonsheafy presentation. The comparison with the functor obtained by sheafification is given in prose. The positive descent result for sheafy or stably uniform presentations is proved in characteristic $p$. The corresponding mixed-characteristic question with those extra assumptions remains unresolved here.
 
+**Problem 32 has an affirmative answer.** For any perfectoid ring $A$ over a perfectoid field $K$ and any Tate affinoid $K$-algebra $B$, the completed tensor product $A\widehat\otimes_K B$ is sheafy. See the [six-page proof](notes/Problem32.pdf) and the [Lean statements](LocalPerfectoid/IndMain32.lean).
+
 ## Theorems
 
 | Problem | Lean entry point | Conclusion |
@@ -24,6 +26,7 @@ Both presentations fail the sheaf condition and stable uniformity. [SCOPE.md](SC
 | 21 | [Field test](LocalPerfectoid/FibreStableResults.lean), [`problem21_ring` and `problem21_space`](LocalPerfectoid/ResidueCriterion.lean) | All completed residue fields can be perfectoid on a stably uniform nonperfectoid domain. In characteristic $p$, simultaneous approximation of their roots at one fixed precision gives an exact criterion for complete uniform Tate rings, and for the space when sheafy. The suggested finite étale tower case is separate. |
 | 22 | [`problem22`](LocalPerfectoid/FinitePreservation.lean) | A continuous map of perfectoid Tate rings at a common prime is module finite iff its tilt is module finite. See the [direct proof](notes/Problem22Lean.md). |
 | 24 and 28 | [`problem28`](LocalPerfectoid/Problem28.lean), [`problem28_stable_Cp`](LocalPerfectoid/MixedSpace.lean) | Multiplication by a nonzero element of a perfectoid Tate domain is an isometry with closed image. The element dies on a nonempty rational open. The completed rational localisation is nonzero and nonflat. The examples exist in every prime characteristic and over each $\mathbf C_p$. |
+| 32 | [`problem32` and `problem32_quotient`](LocalPerfectoid/IndMain32.lean) | Sheafiness for arbitrary affinoid coefficients, including nonreduced and singular algebras. |
 | 34 | [`problem34_three`](LocalPerfectoid/AdicFibreResults.lean), [`problem34_nonfinite_three` and `problem34_finite`](LocalPerfectoid/FiniteAdicFibres.lean) | An affinoid perfectoid base and perfectoid completed fibres do not suffice, even with a stably uniform affinoid total space. The morphism is not finite. The completed fibre criterion holds for finite maps in characteristic $p$ under the stated uniformity assumptions. |
 | 35 | [`problem35`](LocalPerfectoid/Problem35.lean) | A complete Hausdorff uniform Tate pair admits no map to a stably uniform pair inducing a bijection on spectra and isomorphisms of completed residue fields. [Proof by glued discs](notes/Problem35Lean.md). |
 | 40 | [`Tower.problem40_three`](LocalPerfectoid/AdicTowerResults.lean) | The identity tower on the example for 34 has perfectoid tilde-limits on every fibre and no perfectoid tilde-limit globally. The proof checks both topology and [density from the ring colimit](LocalPerfectoid/AdicTowerRingImage.lean). |
@@ -32,13 +35,17 @@ The examples for 4, 6, 21, 34 and 40 work for every odd prime. For 34 and 40 the
 
 ## Problem 32
 
-For a perfectoid field $K$, a perfectoid Banach $K$-algebra $A$ and an affinoid $K$-algebra $B$, the target is sheafiness of $A\widehat\otimes_K B$. Write $T_n=K\langle X_1,\dots,X_n\rangle$.
+The main theorem [`LocalPerfectoid.ScottishBook.problem32`](LocalPerfectoid/IndMain32.lean) takes a continuous structure map $K\to A$. It uses Tau Ceti's `IsPerfectoidField` and `IsPerfectoidTateRing` at the same prime and requires no choice of norm on $A$. The conclusion `IsSheafyRing (CompletedTensor K A B)` quantifies over all rings of integral elements. Both characteristics are covered. The Lean statements use `Type 0`.
 
-* [`problem32_hypersurface`](LocalPerfectoid/Desc32Principal.lean) covers $B=T_n/(f)$ with any $n$ and any $f$, in both characteristics. This includes nonreduced hypersurfaces. [`problem32_one_variable`](LocalPerfectoid/Desc32Principal.lean) treats every ideal for $n=1$. The [intrinsic affinoid versions](LocalPerfectoid/Desc32Affinoid.lean) start with a surjective algebra map.
-* [`problem32_all_finite`](LocalPerfectoid/Quot32AllFinite.lean) covers every finite-dimensional algebra over any perfectoid field. The same file handles split finite projective nilpotent thickenings of hypersurfaces.
-* [TensorLean.md](notes/TensorLean.md) records the other verified families, including rational charts, squarefree monomial quotients in characteristic $p$, and all ideals when the left factor is strongly noetherian.
+Here $T_n=K\langle X_1,\ldots,X_n\rangle$ has unit polyradius. The intrinsic statement assumes `IsAffinoidAlgebra K B` on the complete ultrametric normed $K$-algebra $B$. This means there exists a surjective algebra map $T_n\to B$. The open quotient property follows in Lean. The theorem `problem32_presentation` accepts an open quotient presentation of a topological algebra directly. In `problem32_quotient` the input is just $n$ and **any ideal** $J\subseteq T_n$ in addition to $K,A$ and the perfectoid hypotheses. Arbitrary real polyradii are outside this convention.
 
-**General affinoid quotients.** The [inductive proof](notes/Problem32Induction.md) treats arbitrary $B=T_n/J$ on paper. The full induction is still missing in Lean. The [chart comparison](LocalPerfectoid/Quot32.lean), [quotient descent](LocalPerfectoid/Desc32Transfer.lean), [algebraic induction lemma](LocalPerfectoid/Desc32Tor.lean) and [reduction to prime ideals](LocalPerfectoid/Desc32Oka.lean) are checked. The remaining step is to prove strict injectivity for the operator $t-H$ on finite modules over successive rational charts and carry out the simultaneous induction. The [scalar estimate](LocalPerfectoid/Taylor32Disc.lean) by itself settles only the one-equation case.
+The final statement check [`Problem32Check.structureSheaf`](Audit.lean) starts directly from an ideal of the Tate algebra. Its conclusion is the category-theoretic sheaf condition `Presheaf.IsSheaf` for the structure presheaf on the adic spectrum, for every ring of integral elements and every compatible pair of definition. It also prints the transitive axioms of this formulation.
+
+1. [`problem32_charts`](LocalPerfectoid/IndMain32.lean) proves flatness over $T_n$ and closedness of every extended coefficient ideal on every iterated rational chart of $A\widehat\otimes_K T_n$. The [induction](LocalPerfectoid/IndIdeals32.lean) uses [prime reduction](LocalPerfectoid/Desc32Oka.lean), [Weierstrass division](LocalPerfectoid/IndWeier32.lean) and a [finite module presentation](LocalPerfectoid/IndAlg32.lean).
+2. The key [closed embedding](LocalPerfectoid/IndRegular32.lean) comes from [small translations](LocalPerfectoid/IndAct32.lean), [Laurent covers](LocalPerfectoid/IndLaur32.lean) and [finite differences](LocalPerfectoid/IndDiff32.lean) on a possibly nonuniform quotient. Strictly increasing scalar norms keep every nonempty sum of shifts in an annulus on which the translated polynomial is a unit.
+3. [Quotient descent](LocalPerfectoid/Desc32Transfer.lean) gives Laurent gluing downstairs. The proof never assumes that $B$ is reduced, seminormal or a complete intersection.
+
+The [proof guide](notes/TensorLean.md) also lists the earlier special cases. The [alternative induction](notes/Problem32Induction.md) uses an auxiliary power series variable. The six-page proof follows the checked scalar argument.
 
 ## Problem 7
 
@@ -59,6 +66,11 @@ open LocalPerfectoid.ScottishBook
 #check LocalPerfectoid.NonTate.problem10_pair
 #check problem21_space
 #check problem22
+#check problem32
+#check problem32_quotient
+#check problem32_presentation
+#check problem32_charts
+#print axioms problem32
 #check problem32_thickened_polydisc
 #check problem32_finite
 #check problem32_all_finite
@@ -95,7 +107,7 @@ The project does not require modifying a Tau Ceti checkout. The manifest pins al
 
 ## Proof checks
 
-The [clean build](verification.log) and [axiom audit](Audit.lean) check all 194 modules in the main Lean project, including the umbrella import. There are 3,349 declarations, of which 2,484 are theorem declarations including generated ones. The audit rejects project axioms and transitive dependencies outside `propext`, `Classical.choice` and `Quot.sound`. It inspects declarations by their originating module. Problem 7 has [its own check](Problem7/README.md).
+The [clean build](verification.log) and [axiom audit](Audit.lean) check all 214 modules in the main Lean project, including the umbrella import. There are 3,478 declarations, of which 2,571 are theorem declarations including generated ones. The audit rejects project axioms and transitive dependencies outside `propext`, `Classical.choice` and `Quot.sound`. It inspects declarations by their originating module. Problem 7 has [its own check](Problem7/README.md).
 
 Run the following command after building. It uses one temporary export file at a time.
 
@@ -103,19 +115,21 @@ Run the following command after building. It uses one temporary export file at a
 bash replay.sh
 ```
 
-The replay uses separate exports for the main batch and a supplement. Nanoda verifies the dependency closures under the same three-axiom policy. The counts overlap. The last column records the result from `leanchecker-paranoid --from-export`.
+The replay uses three separate exports. The third selects the four Problem 32 entry points and four supporting results. Nanoda verifies the dependency closures under the same three-axiom policy. The counts overlap. The last column records the result from `leanchecker-paranoid --from-export`.
 
 | Configuration | Selected roots | Nanoda declarations | Lean kernel |
 | --- | ---: | ---: | --- |
 | [Main](nanoda.json) | 132 | [82,493](nanoda.log) | [Accepted](paranoid.log) |
 | [Supplement](supplement.json) | 9 | [70,115](supplement-nanoda.log) | [Accepted](supplement-paranoid.log) |
+| [Problem 32](problem32.json) | 8 | [68,996](problem32-nanoda.log) | [Accepted](problem32-paranoid.log) |
 
-The main batch was exported before adding the six modules for Problem 10 and the additional affinoid, prime-ideal and algebraic induction lemmas for Problem 32. Those extensions are included in the supplement and in the clean build. The 132 main roots use unchanged proof sources. Reproducing either export can change the order of declarations.
+The byte counts and digests identify the exports used for these logs. Declaration order can change between exports.
 
 | Temporary export | Bytes | SHA-256 |
 | --- | ---: | --- |
-| Main | 836,411,209 | `336fb60e95e80810dc1298a5aea21f5c84f8e3218131bbdffe7190145d9956de` |
-| Supplement | 641,269,037 | `f89f3ebba7d08d19d49f66512f278afd247bb8842f3cbb1b91fc90edc2ee3615` |
+| Main | 836,406,228 | `72b31edbdc8954c5b2b5f579e47847eeaaa9d04de168c662060e549be1adadc5` |
+| Supplement | 641,264,958 | `3bc6cefcdea9969504e9c6785740dd05d2a658088f319f63e881fb477ed600a3` |
+| Problem 32 | 642,041,855 | `05b84c94b637b4c72e70a0145dc745477bce1561caf845c401dbe5ad7a7f9f0a` |
 
 [SHA256SUMS](SHA256SUMS) covers all tracked regular files except itself. The Problem 7 submodule is pinned by its Git commit and [REVISION](Problem7/REVISION). The [audit script](Problem7/audit.sh) compares these identifiers with the checked-out submodule.
 

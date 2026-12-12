@@ -1,11 +1,11 @@
-# Extension to arbitrary affinoid quotients
+# Alternative induction using a formal parameter
 
-**Proposed proof for review.** Let $K$ be a perfectoid field, $A$ a perfectoid Banach $K$-algebra, and $B$ a Tate affinoid $K$-algebra. Write
+**Alternative proof for review.** Let $K$ be a perfectoid field, $A$ a perfectoid Banach $K$-algebra, and $B$ a Tate affinoid $K$-algebra. Write
 $$
  T_n=K\langle X_1,\ldots,X_n\rangle,\qquad
  C=A\langle X_1,\ldots,X_n\rangle,\qquad B=T_n/J .
 $$
-We claim that $A\widehat\otimes_K B$ is sheafy. We allow every ideal $J$, including those for which $B$ is nonreduced. Here affinoid means a quotient of a finite-variable unit-radius Tate algebra. The general induction has yet to be checked in Lean.
+We claim that $A\widehat\otimes_K B$ is sheafy. We allow every ideal $J$, including those for which $B$ is nonreduced. Here affinoid means a quotient of a finite-variable unit-radius Tate algebra. The [Lean theorem](../LocalPerfectoid/IndMain32.lean) proves the full conclusion by [scalar finite differences](Problem32.pdf). This earlier argument uses a formal variable instead and has no separate Lean verification.
 
 The key step is a norm estimate for a single operator $t-H$ on a finite module. We translate the variable $t$ by a small indeterminate. A monic polynomial annihilating $H$ then supplies a lower bound. A finite succession of Laurent covers suffices to make this bound work, including on the boundaries of the original rational charts.
 

@@ -1,12 +1,21 @@
 # Analytic extension of scalars in Scottish Book Problem 32
 
-Let $K$ be a perfectoid field, $A$ a perfectoid Banach $K$-algebra, and $B$ a Tate affinoid $K$-algebra. [Problem 32](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book#Problem_32) asks about sheafiness of
+Let $K$ be a perfectoid field, $A$ a perfectoid Tate ring with a continuous $K$-algebra structure, and $B$ a Tate affinoid $K$-algebra. [Problem 32](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book#Problem_32) asks about sheafiness of
 $$
 A\widehat\otimes_K B.
 $$
-Write $T_n=K\langle X_1,\ldots,X_n\rangle$. **The general case $B=T_n/J$ with arbitrary $A$ and $J$ remains open in this formalization.** The results below use Tau Ceti's Huber completed tensor product `CompletedTensor` and its ring-level sheaf predicate `IsSheafyRing`.
+Write $T_n=K\langle X_1,\ldots,X_n\rangle$. **The general answer is yes.** The [proof by finite differences](Problem32.pdf) follows [the four main statements](../LocalPerfectoid/IndMain32.lean). The conclusion uses Tau Ceti's Huber completed tensor product `CompletedTensor` and its ring-level predicate `IsSheafyRing`. It covers all choices of integral elements.
 
-## Verified cases
+| Endpoint | Inputs or conclusion |
+| --- | --- |
+| `problem32` | A Banach affinoid algebra in Tau Ceti's `IsAffinoidAlgebra` sense |
+| `problem32_presentation` | Any topological affinoid model with an open quotient presentation |
+| `problem32_quotient` | Any ideal $J$ of $T_n$, including nonradical ideals |
+| `problem32_charts` | Flatness and closed extended ideals on all iterated rational charts of the ambient relative polydisc |
+
+No norm is required on $A$ in these results. The [gauge argument](../LocalPerfectoid/IndLift32.lean) uses the given uniform structure throughout. The field and both algebras are in `Type 0`. The affinoid convention here uses a finite number of unit-radius variables.
+
+## Earlier special cases
 
 All the theorem names in the table are in `LocalPerfectoid.ScottishBook`. In the rows about arbitrary perfectoid $A$, Lean uses a complete ultrametric normed commutative Tate ring with a normed $K$-algebra structure and `IsPerfectoidTateRing p A`. The all-characteristic polydisc and rational-domain theorems use rings in `Type`.
 
@@ -59,7 +68,11 @@ For finite-dimensional $B$ over any perfectoid field, [reduction and splitting](
 
 ## The induction for several equations
 
-The [mathematical argument](Problem32Induction.md) proves flatness over the first $m$ variables and Hausdorffness after tensoring any finite module, simultaneously for all rational charts. The remaining variables are allowed in the charts. A Weierstrass equation gives an operator $H$ on the lower-dimensional module. A small translation in the last active variable and finitely many Laurent tests give a norm estimate for $t-H$. [Desc32Tor.lean](../LocalPerfectoid/Desc32Tor.lean) gives the algebraic implication from a strict induced presentation. The construction of this presentation with its analytic estimates in every dimension remains outside Lean. [Desc32Oka.lean](../LocalPerfectoid/Desc32Oka.lean) gives a separate reduction to prime ideals. The final chapter of the research PDF retains the earlier approach by local operators for comparison.
+The [simultaneous induction](../LocalPerfectoid/IndIdeals32.lean) keeps all the rational charts in scope as the number of coefficient variables decreases. The conjunction of closedness and vanishing first Tor [reduces to prime ideals](../LocalPerfectoid/Desc32Oka.lean). After [Weierstrass preparation](../LocalPerfectoid/IndWeier32.lean), write $T=S\langle Z\rangle$, let $J$ be prime and set $I=J\cap S$. Then $M=T/J$ embeds into a finite power of $S/I$. On an ambient chart $D$ this becomes a [closed embedding](../LocalPerfectoid/IndTop32.lean) of $D\otimes_S M$ into a finite power of $E=D/ID$.
+
+A monic $f(Z)\in J$ gives the scalar $f(t)$, where $t$ denotes the image of $Z$. Its action on $E$ is a [closed embedding](../LocalPerfectoid/IndRegular32.lean) by Laurent tests and scalar finite differences. Since $f$ annihilates the action $H$ of $Z$ on $M$, the scalar factors through $t-H$ on the finite module. The [prime step](../LocalPerfectoid/IndAlg32.lean) combines this with the [tensor diagram](../LocalPerfectoid/Desc32Tor.lean) to prove both tests. The [quotient argument](../LocalPerfectoid/Desc32Transfer.lean) then proves sheafiness.
+
+The [earlier write-up](Problem32Induction.md) uses an auxiliary indeterminate in place of the scalar finite differences. The research notes also retain an earlier argument by local operators.
 
 ## Nonreduced examples in either characteristic
 

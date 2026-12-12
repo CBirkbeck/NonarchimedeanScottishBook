@@ -45,16 +45,16 @@ The problem numbers refer to \href{https://scripts.mit.edu/~kedlaya/wiki/index.p
 \partlink{22}{p22}{Finiteness under tilting, with a second proof via approximation}
 \partlink{24, 28}{p28}{Strict multiplication and a nonflat rational localisation}
 \partlink{35}{p35}{Two discs with a growing set of identifications}
-\partlink{32}{known32}{Polydiscs, splittings and nilpotent thickenings}
-\partlink{32}{hyp32}{All hypersurfaces and finite algebras}
-\partlink{32}{induction32}{The general induction for review}
+\partlink{32}{proof32}{The general theorem and its Lean proof}
+\partlink{32}{known32}{Polydiscs, hypersurfaces and finite algebras}
+\partlink{32}{induction32}{An alternative argument using a formal parameter}
 \partlink{32}{general32}{An earlier approach using local operators}
 \subsection*{Scope of verification}
-The main project checks the listed results for 2, 3, 4, 6, 8, 10, 12, 17, 22, 24, 28, 34, 35 and 40 with the hypotheses specified below. For Problem 21 it includes a counterexample to the field test and a simultaneous approximation criterion. For Problem 2 the uniform counterexamples fail sheafiness. Stable uniformity would exclude them. In characteristic $p$ the sheafy version has a positive answer.
+The main project checks the listed results for 2, 3, 4, 6, 8, 10, 12, 17, 22, 24, 28, 32, 34, 35 and 40 with the hypotheses specified below. For Problem 21 it includes a counterexample to the field test and a simultaneous approximation criterion. For Problem 2 the uniform counterexamples fail sheafiness. Stable uniformity would exclude them. In characteristic $p$ the sheafy version has a positive answer.
 
 Problem 7 uses a separate project by Birkbeck and Torzewski. Its verification instructions and exact revision are in \texttt{Problem7/README.md}.
 
-The general proof for Problem 32 is a mathematical argument for review. Its induction on the number of variables has not yet been formalised in full. The table on the page before the hypersurface argument records the main cases verified in Lean.
+For Problem 32 the Lean proof covers all Tate affinoid algebras, including nonreduced ones. See p.\,\pageref{proof32} for the proof by finite differences.
 \clearpage
 \markboth{Problem 34\quad / \quad Reader's guide}{}
 {\color{sea}\sffamily\bfseries PROBLEM 34\quad / \quad KIRAN S. KEDLAYA\quad / \quad 10 SEPTEMBER 2020}\par
@@ -1029,6 +1029,193 @@ Together, (2) and the Schwarz inequality give (3) for one \(N\) valid simultaneo
 which is impossible for \(0<\rho<1\). This is \texttt{GluedDisc.Data.failure} in \texttt{GluedDisc.lean}. The theorem \texttt{problem35\_of\_discs} applies this contradiction to the completed source \((A,A^\circ)\), and \texttt{problem35} supplies the field \(\mathbf{C}_3\) and the scalar \(3\).
 \clearpage
 
+\markboth{Problem 32\quad / \quad Statement}{}
+{\color{sea}\sffamily\bfseries PROBLEM 32\quad / \quad KIRAN S. KEDLAYA\quad / \quad 7 JULY 2020}\par
+\vspace{5pt}
+\section{Tensoring a perfectoid ring with an affinoid algebra}\label{proof32}
+\textbf{Theorem.} Let \(K\) be a perfectoid field, \(A\) a perfectoid Tate ring with a continuous \(K\)-algebra structure, and \(B\) an affinoid \(K\)-algebra. Then
+\[
+                       A\widehat\otimes_K B\quad\text{is sheafy.}
+\]
+We use the separated Huber completed tensor product. The conclusion holds for every choice of integral elements. Here affinoid has its usual Tate meaning
+\[
+ T_n=K\langle X_1,\ldots,X_n\rangle,\qquad B=T_n/J
+\]
+with the quotient topology. There is no condition on \(J\). This includes nonreduced algebras, in equal and mixed characteristic.
+
+In his \href{https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book\#Problem_32}{original comment}, Kedlaya points out the stability of weak sousperfectoidness under this operation when \(B\) is seminormal. We prove sheafiness directly. For example, the argument applies to \(K\langle X,Y\rangle/(X^2,XY)\), where \(X\) is a nonzero nilpotent and is killed by \(Y\).
+
+\subsection{A stronger statement on the ambient charts}
+Write \(C=A\widehat\otimes_K T_n\). A chart \(D\) means the result of any finite succession of completed rational localisations starting from \(C\), including \(C\) itself. We prove
+\[
+ \boxed{\quad D\text{ is flat over }T_n
+     \qquad\text{and}\qquad JD\text{ is closed in }D\text{ for every }J\subseteq T_n.\quad}
+ \tag{1}
+\]
+The first assertion controls the relations among generators. The second allows us to identify the algebraic quotient with the completed one. Both assertions must persist on the intersections in a cover.
+
+The starting point is the stable uniformity of \(C\). The relative polydisc is a continuous module summand of the perfectoid algebra with nonnegative rational exponents. The projection retains just the integral exponents. Adding an integral exponent to a nonintegral exponent keeps it nonintegral, which gives the required module linearity. This splitting descends stable uniformity, and hence gives exact Laurent gluing on the ambient charts. The Lean proof uses a Tate gauge on \(A\) which retains its original topology and uniformity. No norm on \(A\) is part of the theorem.
+
+\subsection{Where to find the proof}
+The four statements in \href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/IndMain32.lean}{\texttt{LocalPerfectoid/IndMain32.lean}} are in the namespace \texttt{LocalPerfectoid.ScottishBook}. The theorem \texttt{problem32\_charts} proves (1). The statements \texttt{problem32\_quotient}, \texttt{problem32\_presentation} and \texttt{problem32} give respectively the quotient, open presentation and intrinsic affinoid forms of the result.
+
+\clearpage
+\markboth{Problem 32\quad / \quad Induction}{}
+\section{Reducing to a prime ideal}\label{prime32}
+We induct on the number \(m\) of variables in the coefficient algebra \(T=T_m\). The ambient ring \(C\) and all its charts stay in place. Charts may involve all \(n\) variables, even when \(m<n\). We allow an isometric change of coordinates before dropping a variable. The induction keeps the following property of the map \(T_m\to C\). Contractive \(K\)-algebra endomorphisms moving \(x\) by at most \(|d|\|x\|\) lift, for all sufficiently small \(d\), to continuous endomorphisms of \(C\) fixing a scalar pseudouniformiser and converging uniformly to the identity on bounded subsets. See p.\,\pageref{shift32}.
+
+For a fixed \(m\) call an ideal \(J\subseteq T\) good if, for every such chart \(D\),
+\[
+     JD\ \text{is closed},\qquad
+     J\otimes_T D\longrightarrow D\ \text{is injective}.
+     \tag{2}
+\]
+The second test is equivalent to \(\operatorname{Tor}_1^T(T/J,D)=0\). For all ideals together it is the ideal criterion for flatness. At \(m=0\) the statement follows because \(T=K\) is a field.
+
+\subsection{Why nonradical ideals are covered}
+For \(a\in T\) put \(J'=J+(a)\) and \(J''=(J:a)\). Suppose both pass (2). From
+\[
+ 0\longrightarrow T/J''\xrightarrow{\,a\,}T/J
+   \longrightarrow T/J'\longrightarrow0
+\]
+the long exact sequence gives the Tor test for \(J\). The tensor sequence is left exact here because the last term passes the test. Hence \((JD:a)=J''D\).
+
+Choose generators \(u_1,\ldots,u_l\) of \(J\). The surjection
+\[
+ D^{l+1}\longrightarrow J'D,\qquad (x,y)\longmapsto \sum_i u_i x_i+ay
+\]
+is open by the open mapping theorem, since the target is closed. The inverse image of \(JD\) is the closed set defined by \(y\in J''D\). Thus \(JD\) is closed. As \(T\) is noetherian, a maximal failing ideal would be prime. Indeed, if \(ab\in J\) with \(a,b\notin J\), then both \(J'\) and \(J''\) strictly contain \(J\). The unit and zero ideals pass (2).
+
+\subsection{What the induction hypothesis gives for modules}
+Now \(m>0\) and \(S=T_{m-1}\). For a finite \(S\)-module \(M\), give \(D\otimes_S M\) the quotient topology from finite generators. It is complete Hausdorff. To see this, show that the image of \(D\otimes_S L\) in \(D^r\) is closed for \(L\subseteq S^r\). Projection to the first coordinate has image \(ID\) for an ideal \(I\) of \(S\). This is closed by induction. A convergent sequence of first coordinates can be corrected to its limit by lifts tending to zero, using the open map from a finite free module onto \(ID\). After subtracting a lift of the limit one reduces to the kernel in \(S^{r-1}\), using flatness over \(S\).
+
+Apply this to presentations and cokernels. An injection of finite \(S\)-modules stays injective after base change, has closed range and is open onto its image. Thus it becomes a closed embedding.
+
+\clearpage
+\markboth{Problem 32\quad / \quad The prime step}{}
+\section{One scalar controls the relations}\label{module32}
+Let \(J\) be a nonzero prime ideal of \(T=S\langle Z\rangle\). By an isometric triangular change and Weierstrass preparation we may arrange that \(f(Z)\in J\) for a monic \(f\in S[Z]\), and every element of \(T\) is polynomial modulo \(f\). In particular \(M=T/J\) is finite over \(S\). Put
+\[
+ I=J\cap S,\qquad E=D/ID,\qquad N=D\otimes_S M .
+\]
+The domain \(M\) is torsion-free over \(S/I\). Embed \(M\) in a finite free \(S/I\)-module by choosing a basis over the fraction field and clearing denominators. The preceding page now gives a closed embedding \(N\hookrightarrow E^r\).
+
+\subsection{The presentation}
+Let \(t\) be the image of \(Z\) in \(D\), and \(H\) multiplication by the class of \(Z\) on \(M\). Use the same letter for its induced actions. There is a right exact sequence
+\[
+ P\xrightarrow{\,F\,}P\xrightarrow{\,\mu\,}M\longrightarrow0,
+ \qquad P=T\otimes_S M,\qquad F=Z-H,
+ \tag{3}
+\]
+where \(\mu\) is multiplication. Indeed, identifying the two images of \(Z\) identifies every polynomial. It also kills \(f(Z)\) on the left since \(f(H)=0\). Polynomial representatives modulo \(f\) then identify the two images of every element of \(T\), as required.
+
+After base change to \(D\), the first arrow is \(F_D=t-H\) on \(N\). The divided difference of \(f\) gives a continuous endomorphism \(G\) with
+\[
+ G F_D=F_D G=f(t)\,\mathrm{id}_N .
+\]
+We will prove that multiplication by \(f(t)\) on \(E\) is a closed embedding. The same follows on \(N\) by its embedding into \(E^r\). Thus \(F_D\) is injective with continuous inverse on its image, which is closed by completeness. The cokernel is \(D/JD\). Equivalently, \(JD\) is the inverse image of this closed range under \(d\mapsto d\otimes 1\).
+
+\subsection{Why this proves the Tor test}
+Take a free \(T\)-module \(Q\) surjecting onto \(D\), with kernel \(L\). The map \(L\otimes_T P\to Q\otimes_T P\) is injective by \(S\)-flatness of \(D\), since these are tensors over \(S\) with \(M\). An element in the kernel of \(L\otimes_T M\to Q\otimes_T M\) lifts to \(y\in L\otimes_T P\). Its image in \(Q\otimes_T P\) is \(Fz\) by (3). The image of \(z\) in \(N\) vanishes by injectivity of \(F_D\), so \(z\) lifts to \(z'\in L\otimes_T P\). Now \(y=Fz'\), and the original element vanishes. This proves \(\operatorname{Tor}_1^T(D,M)=0\).
+
+\clearpage
+\markboth{Problem 32\quad / \quad Translations}{}
+\section{A Laurent cover for the translates}\label{shift32}
+We must show that \(g(0)=f(t)\) acts by a closed embedding on \(E=D/ID\), where
+\[
+                   g(Y)=f(t+Y)\in E[Y].
+\]
+The induction hypothesis over \(S\) makes \(ID\) closed. It also gives Laurent gluing on the charts of \(E\) by the quotient argument on p.\,\pageref{end32}. We need only that the restriction to both pieces of each binary Laurent cover is a topological embedding.
+
+\subsection{Small translations on a fixed chart}
+Let \(R\) be the image of \(D^\circ\) in \(E\). This is a bounded open subring since \(D\) is uniform and the quotient map is open. For a topologically nilpotent scalar unit \(\varpi\) and some \(\epsilon>0\), every \(d\in K\) with \(|d|<\epsilon\) gives a continuous ring endomorphism \(\tau_d\) of \(E\) satisfying
+\[
+ \tau_d(\varpi)=\varpi,\qquad (1-\tau_d)R\subseteq\varpi R,\qquad
+ \tau_d(g(a))=g(a+d)\quad(a\in K). \tag{4}
+\]
+
+Here are the ingredients for (4). On the unit polydisc translation \(Z\mapsto Z+d\) is contractive for \(|d|\leq1\) and moves \(x\) by at most \(|d|\|x\|\), first for polynomials and then by density. Both estimates are preserved under isometric conjugation and coefficientwise extension in the variables left aside. Extending by the identity on \(A\) gives maps on \(C\) tending uniformly to the identity on bounded sets. One checks this on products of rings of definition and then on the closure of their sums.
+
+On passing to a rational chart the denominator is a unit there. Its translate is still a unit for small enough \(d\), by the geometric series. The finitely many defining fractions change by arbitrarily small errors, so their translates are power-bounded. The resulting map on the chart again tends uniformly to the identity on bounded sets, by testing on the ring of definition generated by these fractions and passing to the completion. Iterate finitely often. The maps fix \(S\) and hence preserve \(ID\), giving (4).
+
+\subsection{Arranging a unit on each piece}
+Write \(g(Y)=\sum_i c_iY^i\). Take \(M\in K^\times\) with all \(c_i/M\) power-bounded. Start with the leading index \(k\) and \(a=1\), so that \(c_k\) is a unit and \(a/c_k\) is power-bounded. At each stage choose
+\[
+ 0<r<s\leq\min(\epsilon,1,|a|/|M|),\qquad 0<|b|<|a|r^k .
+\]
+Test \(c_i/b\) for \(i<k\) by binary Laurent covers. On a piece where \(b/c_i\) is power-bounded and \(c_i\) is a unit, restart with index \(i\) and \(a=b\). The index strictly decreases. On the remaining piece all \(c_i/b\) for \(i<k\) are power-bounded. For \(r<|d|<s\) the ratios of the other terms to \(c_kd^k\) are topologically nilpotent, by the two strict bounds above. Thus \(g(d)\) is a unit throughout this annulus on that piece. Only finitely many pieces occur.
+
+\clearpage
+\markboth{Problem 32\quad / \quad The estimate}{}
+\section{Finite differences give a closed embedding}\label{estimate32}
+Fix a terminal chart \(j:E\to W\) of the preceding cover and its annulus \(r<|d|<s\). Since \(K\) is perfectoid its value group is nondiscrete. Choose a sequence \(d_1,d_2,\ldots\) in this annulus with strictly increasing absolute values. For \(h\geq1\) form the additive operator
+\[
+             \Delta_h=(1-\tau_{d_1})\cdots(1-\tau_{d_h}).
+\]
+By (4) each factor sends \(\varpi^i R\) into \(\varpi^{i+1}R\). In particular \(\Delta_h(R)\subseteq\varpi^h R\). In the expansion of \(1-\Delta_h\), each summand up to sign is a nonempty ordered composition \(L\) of translations at distinct indices. Repeated application of (4) gives
+\[
+ L(g(0)z)=g(a_L)L(z),\qquad
+ a_L=\sum_{i\text{ used in }L} d_i,\qquad |a_L|=\max_{i\text{ used in }L}|d_i|.
+\]
+The last equality is the reason for increasing the norms. There is a unique largest term, even in positive characteristic. Consequently \(j(g(a_L))\) is a unit. We have the identity
+\[
+ j(L(z))=j(g(a_L))^{-1}\,j\!\left(L(g(0)z)\right).
+ \tag{5}
+\]
+Every translation acts on \(E\) before restriction. The chart \(W\) need not be invariant under a translation.
+
+\subsection{First control bounded inputs}
+Given a zero-neighbourhood in \(W\), choose an open additive subgroup inside it. Take \(h\) so large that \(j(\varpi^h R)\) lies in this subgroup. Now \(h\) is fixed. By continuity in (5), making \(g(0)z\) sufficiently small puts all the finitely many terms \(j(L(z))\) in the subgroup. For \(z\in R\), the remaining term \(j(\Delta_h z)\) already lies there. This controls \(j(z)\). Going back up the Laurent covers gives
+\[
+ \forall U\ni0\ \exists V\ni0\quad
+        z\in R,\quad g(0)z\in V\quad\Longrightarrow\quad z\in U ,
+ \tag{6}
+\]
+where \(U,V\) are zero-neighbourhoods in \(E\).
+
+\subsection{Remove the boundedness restriction}
+Use \(U=\varpi R\) in (6). Choose \(V'\) so small that \(\varpi^iV'\subseteq V\) for every \(i\geq0\). If \(g(0)z\in V'\), choose \(k\) with \(\varpi^kz\in R\). For \(k>0\), (6) gives \(\varpi^kz\in\varpi R\). Repeating gives \(z\in R\). Scaling this implication gives \(g(0)z\in\varpi^l V'\Rightarrow z\in\varpi^lR\) for every \(l\geq0\). These sets on the right form a neighbourhood basis. Thus multiplication by \(g(0)\) is a topological embedding, with closed image by completeness. This proves the missing assertion on p.\,\pageref{module32} and completes the induction.
+
+\clearpage
+\markboth{Problem 32\quad / \quad Descent and checks}{}
+\section{Passing to the affinoid quotient}\label{end32}
+It remains to explain the quotient argument, used both at the previous induction level and at the end. It uses (2) on the ambient charts for the ideal in question. At the final level, the universal property of the completed tensor product gives
+\[
+ A\widehat\otimes_K B \simeq C/\overline{JC}=C/JC .
+\]
+The last equality follows from (1). A rational chart on this quotient lifts to one on \(C\). Lift the numerators and denominator and add generators of \(J\) as numerators. The data generate the unit ideal upstairs, and the added fractions vanish on the quotient. The universal property identifies the completed chart with \(D/\overline{JD}=D/JD\). Iterate this comparison for further charts.
+
+For a simple Laurent covering at any stage, lift the Laurent parameter to \(D\). Stable uniformity upstairs gives exactness of
+\[
+ 0\longrightarrow D\longrightarrow D_1\oplus D_2
+    \longrightarrow D_{12}\longrightarrow 0 ,
+\]
+where \(D_{12}\) is the intersection. Tensor over \(T\) with \(T/J\). Exactness on the left is precisely where the Tor test on \(D_{12}\) is used. The other terms are their ordinary quotients, with closed defining ideals by (2). The resulting Laurent sequence gives gluing downstairs. The map to the two pieces is a closed embedding by the open mapping theorem. Applied with \(S,I\) in place of \(T,J\), the same argument supplies exactly the restriction property used on p.\,\pageref{shift32}.
+
+The \href{https://arxiv.org/pdf/1301.0792\#page=45}{Laurent criterion of Kedlaya and Liu} now gives sheafiness for every ring of integral elements. This proves the theorem. \hfill\(\square\)
+
+\subsection{Proof guide}
+\begingroup\small
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{@{}p{.48\linewidth}p{.49\linewidth}@{}}
+\toprule
+\textbf{Step} & \textbf{Lean declaration}\\
+\midrule
+Ambient polydisc and lifted maps & \texttt{Ind32.stable\_tensor}, \texttt{Ind32.lift\_tensor}\\
+Reduction to primes & \texttt{Desc32.ideal\_of\_primes}\\
+Change of coordinates and division & \texttt{IndWeier32.change\_monic}\\
+Prime step on finite modules & \texttt{IndAlg32.step}\\
+Translations on \(D/ID\) & \texttt{Ind32.quotient\_action}\\
+Laurent tests and finite differences & \texttt{IndLaur32.test}, \texttt{IndDiff32.bound}\\
+Closed embedding and induction & \texttt{Ind32.regular}, \texttt{Ind32.ideals}\\
+Affinoid conclusion & \texttt{problem32}\\
+\bottomrule
+\end{tabular}
+\endgroup
+
+The project uses Lean 4.37.0-rc2, Mathlib and Tau Ceti. The Lean statements use the universe \texttt{Type 0}. The axiom audit for the main theorem returns only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The files \texttt{Audit.lean} and \texttt{problem32.json} specify the project checks and the roots for independent replay.
+
+\clearpage
 \markboth{Problem 32}{}
 {\color{sea}\sffamily\bfseries PROBLEM 32\quad / \quad KNOWN FAMILIES}\par\vspace{3pt}
 \section{How the tensor product arguments work}\label{known32}
@@ -1098,15 +1285,15 @@ An arbitrary ideal in one variable & \texttt{problem32\_one\_variable}\\[3pt]
 Finite-dimensional \(K\)-algebra, without a condition on residue fields & \texttt{problem32\_all\_finite}\\[3pt]
 Split nilpotent extension of a hypersurface with a continuous finite dual family & \texttt{problem32\_thickened\_hypersurface}\\[3pt]
 Arbitrary \(T_n/J\) when the \emph{left} factor is strongly noetherian & \texttt{problem32\_noetherian}\\[3pt]
-Arbitrary \(T_n/J\) for general \(A\) & Proposed proof on p.\,\pageref{induction32}. The simultaneous induction has no full Lean verification.\\
+Arbitrary \(T_n/J\) for general \(A\) & \texttt{problem32} and \texttt{problem32\_quotient}, p.\,\pageref{proof32}\\
 \bottomrule
 \end{tabular}
 \endgroup
 
 \subsection*{Why the general step is different}
-For one nonzero equation, tensoring the principal ideal inclusion amounts to testing multiplication by one element. For several generators one has to preserve their relations too. Proving strict injectivity for each generator separately does not imply flatness. In the induction below the test becomes an operator on a module obtained from one fewer variable, and the module topology enters the proof.
+For one nonzero equation, tensoring the principal ideal inclusion amounts to testing multiplication by one element. For several generators one has to preserve their relations too. Proving strict injectivity for each generator separately does not imply flatness. In the proof on p.\,\pageref{module32} the test becomes an operator on a module obtained from one fewer variable, and the module topology enters the proof.
 \clearpage\markboth{Problem 32\quad / \quad Hypersurfaces}{}
-{\color{sea}\sffamily\bfseries PROBLEM 32\quad / \quad NEW VERIFIED CASES}\par\vspace{3pt}
+{\color{sea}\sffamily\bfseries PROBLEM 32\quad / \quad SPECIAL CASES}\par\vspace{3pt}
 \section{One equation in any number of variables}\label{hyp32}
 Put \(T=K\langle X_1,\ldots,X_n\rangle\), \(C=A\widehat\otimes_K T\). Assume \(K\) is a complete nontrivially valued nonarchimedean field and \(A\) a complete ultrametric normed perfectoid Tate \(K\)-algebra. For every \(f\in T\), the completed tensor product with \(T/(f)\) is sheafy. The equation may be singular or have repeated factors. In one variable all ideals are principal, so this also treats every quotient of \(K\langle X\rangle\).
 
@@ -1148,13 +1335,13 @@ A perfectoid field \(K\) is perfect. If \(B\) is finite dimensional over \(K\), 
 \texttt{problem32\_all\_finite} handles arbitrary residue field extensions and nilpotents. The more general \texttt{problem32\_thickened\_hypersurface} treats split finite projective nilpotent thickenings of any analytic hypersurface. These declarations are in \texttt{Quot32AllFinite.lean}. The subsequent discussion of several equations is separate from these checked results.
 \clearpage
 \markboth{Problem 32. Induction}{}
-{\color{sea}\sffamily\bfseries PROBLEM 32\quad / \quad GENERAL ARGUMENT FOR REVIEW}\par\vspace{3pt}
-\section{An induction for arbitrary affinoid quotients}\label{induction32}
+{\color{sea}\sffamily\bfseries PROBLEM 32\quad / \quad ALTERNATIVE ARGUMENT FOR REVIEW}\par\vspace{3pt}
+\section{An alternative using a formal parameter}\label{induction32}
 
 \textbf{Proposed proof for review.} Let \(K\) be a perfectoid field, \(A\) a perfectoid Banach \(K\)-algebra, and \(B\) a Tate affinoid \(K\)-algebra. Write \[
  T_n=K\langle X_1,\ldots,X_n\rangle,\qquad
  C=A\langle X_1,\ldots,X_n\rangle,\qquad B=T_n/J .
-\] We claim that \(A\widehat\otimes_K B\) is sheafy. We allow every ideal \(J\), including those for which \(B\) is nonreduced. Here affinoid means a quotient of a finite-variable unit-radius Tate algebra. The general induction has yet to be checked in Lean.
+\] We claim that \(A\widehat\otimes_K B\) is sheafy. We allow every ideal \(J\), including those for which \(B\) is nonreduced. Here affinoid means a quotient of a finite-variable unit-radius Tate algebra. The checked proof on p.\,\pageref{proof32} uses scalar finite differences. This alternative uses a formal parameter and has no separate Lean verification.
 
 The key step is a norm estimate for a single operator \(t-H\) on a finite module. We translate the variable \(t\) by a small indeterminate. A monic polynomial annihilating \(H\) then supplies a lower bound. A finite succession of Laurent covers suffices to make this bound work, including on the boundaries of the original rational charts.
 

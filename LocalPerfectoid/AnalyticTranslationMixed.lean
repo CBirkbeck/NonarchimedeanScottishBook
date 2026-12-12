@@ -68,12 +68,10 @@ variable {A : Type}
     [NormedCommRing A] [IsUltrametricDist A] [CompleteSpace A] [IsTateRing A]
 
 private theorem tensor_stable (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K]
-    [NormedAlgebra K A] (n : ℕ)
+    [Algebra K A] [IsAdicHom (algebraMap K A)] (n : ℕ)
     (hs : letI := disc_isTateRing (A := A) (Fin n)
           IsStablyUniform (Disc (Fin n) A)) :
-    letI := tensorDiscAdic K A
     IsStablyUniform (CompletedTensor K A (restrictedMvPowerSeriesCompletion n K)) := by
-  let _ := tensorDiscAdic K A
   let _ := disc_isTateRing (A := A) (Fin n)
   have hS : IsStablyUniform (restrictedMvPowerSeriesCompletion n A) :=
     stable_of_equiv restrictedMvPowerSeriesCompletionGaussEquiv
@@ -100,14 +98,12 @@ theorem gaussDiscAdic (K : Type) [NontriviallyNormedField K] [IsUltrametricDist 
     IsAdicHom (algebraMap K (Disc (Fin n) K)) :=
   IsAdicHom.of_isTateRing (continuous_algebraMap K _)
 
-private theorem gauss_tensor_stable (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K]
-    [CompleteSpace K] [NormedAlgebra K A] (n : ℕ)
+theorem gauss_tensor_stable (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K]
+    [CompleteSpace K] [Algebra K A] [IsAdicHom (algebraMap K A)] (n : ℕ)
     (hs : letI := disc_isTateRing (A := A) (Fin n)
           IsStablyUniform (Disc (Fin n) A)) :
-    letI := tensorDiscAdic K A
     letI := gaussDiscAdic K n
     IsStablyUniform (CompletedTensor K A (Disc (Fin n) K)) := by
-  let _ := tensorDiscAdic K A
   let _ := gaussDiscAdic K n
   let e : restrictedMvPowerSeriesCompletion n K ≃A[K] Disc (Fin n) K := {
     toAlgEquiv := restrictedMvPowerSeriesCompletionGaussAlgEquiv

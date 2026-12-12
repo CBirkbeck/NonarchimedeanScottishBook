@@ -293,6 +293,7 @@ Mathlib.Analysis.Convex.Quasiconvex
 Mathlib.Analysis.Convex.SpecificFunctions.Basic
 Mathlib.Analysis.MeanInequalitiesPow
 Mathlib.Analysis.Normed.Algebra.Basic
+Mathlib.Analysis.Normed.Algebra.GelfandRadius
 Mathlib.Analysis.Normed.Algebra.Ultra
 Mathlib.Analysis.Normed.Field.Basic
 Mathlib.Analysis.Normed.Field.Instances
@@ -327,9 +328,14 @@ Mathlib.Analysis.Normed.Ring.Ultra
 Mathlib.Analysis.Normed.Ring.Units
 Mathlib.Analysis.Normed.Ring.WithAbs
 Mathlib.Analysis.Normed.Unbundled.RingSeminorm
+Mathlib.Analysis.Normed.Unbundled.SeminormFromBounded
+Mathlib.Analysis.Normed.Unbundled.SmoothingSeminorm
 Mathlib.Analysis.Normed.Unbundled.SpectralNorm
 Mathlib.Analysis.Real.Sqrt
+Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 Mathlib.Analysis.SpecialFunctions.Exp
+Mathlib.Analysis.SpecialFunctions.Log.Base
+Mathlib.Analysis.SpecialFunctions.Log.Basic
 Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -342,6 +348,7 @@ Mathlib.Basic.Finite.Prod
 Mathlib.Basic.Finite.Sigma
 Mathlib.Basic.NNReal.Defs
 Mathlib.Basic.Real.Basic
+Mathlib.Basic.Real.Pointwise
 Mathlib.Basic.Rel
 Mathlib.Basic.Sign.Basic
 Mathlib.Basic.Sign.Defs
@@ -707,6 +714,7 @@ Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 Mathlib.RingTheory.Finiteness.NilpotentKer
 Mathlib.RingTheory.Finiteness.Prod
 Mathlib.RingTheory.Finiteness.Projective
+Mathlib.RingTheory.Finiteness.Quotient
 Mathlib.RingTheory.Flat.Basic
 Mathlib.RingTheory.Flat.Equalizer
 Mathlib.RingTheory.Flat.EquationalCriterion
@@ -891,6 +899,7 @@ Mathlib.Tactic.Abel
 Mathlib.Tactic.ComputeDegree
 Mathlib.Tactic.FieldSimp
 Mathlib.Tactic.FinCases
+Mathlib.Tactic.GCongr
 Mathlib.Tactic.Group
 Mathlib.Tactic.IntervalCases
 Mathlib.Tactic.Linarith
