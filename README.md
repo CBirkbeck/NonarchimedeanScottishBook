@@ -32,6 +32,7 @@ Both presentations fail the sheaf condition and stable uniformity. [SCOPE.md](SC
 | 22 | [`problem22`](LocalPerfectoid/FinitePreservation.lean) | A continuous map of perfectoid Tate rings at a common prime is module finite iff its tilt is module finite. See the [direct proof](notes/Problem22Lean.md). |
 | 23 | [`problem23` and `problem23_endomorphism`](LocalPerfectoid/TameMain.lean) | For every prime an isometric automorphism sends $t$ to an element transcendental over the completed maximal tame field. [Proof](notes/Problems23and36.md). |
 | 24 and 28 | [`problem28`](LocalPerfectoid/Problem28.lean), [`problem28_stable_Cp`](LocalPerfectoid/MixedSpace.lean) | Multiplication by a nonzero element of a perfectoid Tate domain is an isometry with closed image. The element dies on a nonempty rational open. The completed rational localisation is nonzero and nonflat. The examples exist in every prime characteristic and over each $\mathbf C_p$. |
+| 26 | [`question26` and `exists_quasicoherent`](LocalPerfectoid/TwentySixMain.lean) | A quasicompact perfectoid space is nonaffinoid although every quasi-coherent analytic module is flasque, with vanishing positive cohomology on every open. [Proof](notes/Problem26.pdf). |
 | 32 | [`problem32` and `problem32_quotient`](LocalPerfectoid/IndMain32.lean) | Sheafiness for arbitrary affinoid coefficients, including nonreduced and singular algebras. |
 | 34 | [`problem34_three`](LocalPerfectoid/AdicFibreResults.lean), [`problem34_nonfinite_three` and `problem34_finite`](LocalPerfectoid/FiniteAdicFibres.lean) | An affinoid perfectoid base and perfectoid completed fibres do not suffice, even with a stably uniform affinoid total space. The morphism is not finite. The completed fibre criterion holds for finite maps in characteristic $p$ under the stated uniformity assumptions. |
 | 35 | [`problem35`](LocalPerfectoid/Problem35.lean) | A complete Hausdorff uniform Tate pair admits no map to a stably uniform pair inducing a bijection on spectra and isomorphisms of completed residue fields. [Proof by glued discs](notes/Problem35Lean.md). |
@@ -124,7 +125,7 @@ The project does not require modifying a Tau Ceti checkout. The manifest pins al
 
 ## Proof checks
 
-The [latest build and axiom audit](problem11-verification.log) checked all 279 modules in the main project. There are 4,145 declarations, of which 3,101 are theorem declarations including generated ones. The [audit source](Audit.lean) checks both the propositions and their dependencies. The [earlier clean build](verification.log) predates the three field questions. The audit rejects project axioms and transitive dependencies outside `propext`, `Classical.choice` and `Quot.sound`. It inspects declarations by their originating module. Problem 7 has [its own check](Problem7/README.md).
+The [latest build and axiom audit](problem26-verification.log) checked all 293 modules in the main project. There are 4,295 declarations, of which 3,211 are theorem declarations including generated ones. The [audit source](Audit.lean) checks both the propositions and their dependencies. The [earlier clean build](verification.log) predates the three field questions. The audit rejects project axioms and transitive dependencies outside `propext`, `Classical.choice` and `Quot.sound`. It inspects declarations by their originating module. Problem 7 has [its own check](Problem7/README.md).
 
 Run the following command after building. It uses one temporary export file at a time.
 
@@ -132,7 +133,7 @@ Run the following command after building. It uses one temporary export file at a
 bash replay.sh
 ```
 
-The replay uses seven separate exports. Each group was checked when its roots were added to the project. Nanoda verifies the dependency closures under the same three-axiom policy. The counts overlap. The last column records the result from `leanchecker-paranoid --from-export`.
+The replay uses eight separate exports. Each group was checked when its roots were added to the project. Nanoda verifies the dependency closures under the same three-axiom policy. The counts overlap. The last column records the result from `leanchecker-paranoid --from-export`.
 
 | Configuration | Selected roots | Nanoda declarations | Lean kernel |
 | --- | ---: | ---: | --- |
@@ -143,6 +144,7 @@ The replay uses seven separate exports. Each group was checked when its roots we
 | [Problem 1](uniform.json) | 5 | [20,255](uniform-nanoda.log) | [Accepted](uniform-paranoid.log) |
 | [Problem 9](problem9.json) | 3 | [63,545](problem9-nanoda.log) | [Accepted](problem9-paranoid.log) |
 | [Problem 11](problem11.json) | 4 | [55,423](problem11-nanoda.log) | [Accepted](problem11-paranoid.log) |
+| [Problem 26](problem26.json) | 4 | [83,599](problem26-nanoda.log) | [Accepted](problem26-paranoid.log) |
 
 The byte counts and digests identify the exports used for these logs. Declaration order can change between exports.
 
@@ -155,6 +157,7 @@ The byte counts and digests identify the exports used for these logs. Declaratio
 | Problem 1 | 91,764,806 | `e8188f02894ca677d1d2ee0145fb833855d3dc0ceca403a9e984549efc28d8ea` |
 | Problem 9 | 560,614,987 | `e272e1a443e516115feaf430aaf2404711ee9b48344155d09d449ee279973f96` |
 | Problem 11 | 422,558,858 | `c2e32cf8e4fd537053e0a4f0a247e0beb2c82e0b501a922fa9c45c1813e2b5a9` |
+| Problem 26 | 778,992,478 | `3b146790681d1a4f919d1de77f3d413f905d56a197137b4792a84fb42cdd218c` |
 
 [SHA256SUMS](SHA256SUMS) covers all tracked regular files except itself. The Problem 7 submodule is pinned by its Git commit and [REVISION](Problem7/REVISION). The [audit script](Problem7/audit.sh) compares these identifiers with the checked-out submodule.
 

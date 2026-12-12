@@ -308,3 +308,10 @@ example :
 #print axioms ScottishEleven.isOpenImmersion_iff
 #print axioms ScottishEleven.scalarExtension
 #print axioms ScottishEleven.separated
+
+-- Problem 26. Cohomology of the ordinary analytic structure sheaf.
+example : ScottishBookQuestions.Question26 := ScottishBookQuestions.question26
+#print axioms ScottishBookQuestions.question26
+#print axioms ScottishTwentySix.exists_quasicoherent
+#print axioms ScottishTwentySix.Data.not_affinoid
+#print axioms ScottishTwentySix.Data.restriction_iso
