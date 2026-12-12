@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
+lake env lean --version
+lake build LocalPerfectoid
+lake env lean Audit.lean

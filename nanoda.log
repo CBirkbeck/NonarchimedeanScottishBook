@@ -1,0 +1,25 @@
+theorem LocalPerfectoid.solution (p : Nat) (hp : Nat.Prime p) : LocalPerfectoid.Statement p := _
+
+theorem LocalPerfectoid.solution_two : LocalPerfectoid.Statement (OfNat.ofNat 2) := _
+
+theorem LocalPerfectoid.ScottishBook.uniform_counterexample (p : Nat) (hp : Nat.Prime p) :
+  LocalPerfectoid.ScottishBook.UniformCounterexample p :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.uniform_counterexample_two :
+  LocalPerfectoid.ScottishBook.UniformCounterexample (OfNat.ofNat 2) :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem28 (p : Nat) (hp : Nat.Prime p) :
+  LocalPerfectoid.ScottishBook.StrictVanishing p :=
+  _
+
+theorem LocalPerfectoid.ScottishBook.problem28_two : LocalPerfectoid.ScottishBook.StrictVanishing (OfNat.ofNat 2) := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 69657 declarations with no errors

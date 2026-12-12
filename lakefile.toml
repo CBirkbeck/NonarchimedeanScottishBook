@@ -1,0 +1,10 @@
+name = "LocalPerfectoid"
+defaultTargets = ["LocalPerfectoid"]
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "f2e4a00f16f2b6a94d1826ce71989c0f62a7f8a5"
+
+[[lean_lib]]
+name = "LocalPerfectoid"

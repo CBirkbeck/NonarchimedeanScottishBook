@@ -1,0 +1,25 @@
+Lean (version 4.37.0-rc2, x86_64-unknown-linux-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)
+✔ [8875/8879] Built LocalPerfectoid.Problem28 (2.7s)
+✔ [8877/8879] Built LocalPerfectoid (2.3s)
+Build completed successfully (8879 jobs).
+Checked 726 declarations (511 theorem declarations, including generated ones) across 36 project modules.
+All transitive axioms belong to {propext, Classical.choice, Quot.sound}.
+'LocalPerfectoid.Sparse.exists_scalar_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Sparse.exists_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Sparse.Coords.no_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Sparse.Coords.Model.perfectoid_innerP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Sparse.Coords.Model.perfectoid_innerQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Sparse.Coords.Model.perfectoid_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.Sparse.CoverData.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.exists_uniform_locally_perfectoid_not_perfectoid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalPerfectoid.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.solution_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.not_sheaf_and_not_stably_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.model_of_ratLoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.uniform_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.uniform_counterexample_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalPerfectoid.ScottishBook.problem28_two' depends on axioms: [propext, Classical.choice, Quot.sound]
