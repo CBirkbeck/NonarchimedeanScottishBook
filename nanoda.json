@@ -114,7 +114,16 @@
     "LocalPerfectoid.ScottishBook.problem34_finite_space",
     "LocalPerfectoid.ScottishBook.problem34_nonfinite",
     "LocalPerfectoid.ScottishBook.problem34_nonfinite_three",
-    "LocalPerfectoid.ScottishBook.Tower.approximation_eq_colimit_image"
+    "LocalPerfectoid.ScottishBook.Tower.approximation_eq_colimit_image",
+    "LocalPerfectoid.ScottishBook.problem32_rational",
+    "LocalPerfectoid.ScottishBook.SplitNil.localize",
+    "LocalPerfectoid.ScottishBook.SplitNil.sheafy",
+    "LocalPerfectoid.ScottishBook.SplitNil.exists_tensor",
+    "LocalPerfectoid.ScottishBook.SplitNil.base_change_sheafy",
+    "LocalPerfectoid.ScottishBook.NilTensor.pi_stable",
+    "LocalPerfectoid.ScottishBook.problem32_local",
+    "LocalPerfectoid.ScottishBook.problem32_finite",
+    "LocalPerfectoid.ScottishBook.problem32_thickened_polydisc"
   ],
   "pp_to_stdout": true,
   "print_success_message": true

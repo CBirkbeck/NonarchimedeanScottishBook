@@ -28,6 +28,7 @@ import LocalPerfectoid.ResidueCriterion
 import LocalPerfectoid.MixedGluing
 import LocalPerfectoid.FiniteAdicFibres
 import LocalPerfectoid.AdicTowerRingImage
+import LocalPerfectoid.NilResults
 
 /-!
 # Perfectoid rings and the Nonarchimedean Scottish Book

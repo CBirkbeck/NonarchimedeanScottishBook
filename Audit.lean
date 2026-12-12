@@ -181,3 +181,13 @@ example : MixedObstructionOver 2 ℂ_[2] := problem2_obstruction_C2
 #print axioms LocalPerfectoid.ScottishBook.Tower.approximation_eq_colimit_image
 open LocalPerfectoid.ScottishBook in
 example : NonfiniteFibreCounterexample 3 := problem34_nonfinite_three
+#print axioms LocalPerfectoid.ScottishBook.problem32_rational
+#print axioms LocalPerfectoid.ScottishBook.SplitNil.localize
+#print axioms LocalPerfectoid.ScottishBook.SplitNil.sheafy
+#print axioms LocalPerfectoid.ScottishBook.SplitNil.exists_tensor
+#print axioms LocalPerfectoid.ScottishBook.SplitNil.base_change_sheafy
+#print axioms LocalPerfectoid.ScottishBook.NilTensor.pi_stable
+#print axioms LocalPerfectoid.ScottishBook.problem32_local
+#print axioms LocalPerfectoid.ScottishBook.problem32_finite
+#print axioms LocalPerfectoid.ScottishBook.problem32_thickened_polydisc
+-- Nonreduced finite algebras and split thickenings are included.
