@@ -1,0 +1,76 @@
+theorem LocalPerfectoid.ScottishBook.answer37 : Not ScottishBookQuestions.Question37 := _
+
+theorem LocalPerfectoid.ScottishBook.problem37 :
+  Exists
+    (fun (A : Type 0) =>
+    Exists
+      (fun (x._@.LocalPerfectoid.ThirtySeven.2035206054._hygCtx._hyg.15 : Field A) =>
+      Exists
+        (fun (x._@.LocalPerfectoid.ThirtySeven.2035206054._hygCtx._hyg.23 : CharP A (OfNat.ofNat 2)) =>
+        Exists
+          (fun (x._@.LocalPerfectoid.ThirtySeven.2035206054._hygCtx._hyg.32 : UniformSpace A) =>
+          Exists
+            (fun (x._@.LocalPerfectoid.ThirtySeven.2035206054._hygCtx._hyg.40 : IsUniformAddGroup A) =>
+            Exists
+              (fun (x._@.LocalPerfectoid.ThirtySeven.2035206054._hygCtx._hyg.48 : NonarchimedeanRing A) =>
+              Exists
+                (fun (x._@.LocalPerfectoid.ThirtySeven.2035206054._hygCtx._hyg.56 : T2Space A) =>
+                Exists
+                  (fun (x._@.LocalPerfectoid.ThirtySeven.2035206054._hygCtx._hyg.64 : CompleteSpace A) =>
+                  Exists
+                    (fun (x._@.LocalPerfectoid.ThirtySeven.2035206054._hygCtx._hyg.72 : TauCeti.Huber.IsTateRing A) =>
+                    Exists
+                      (fun (x._@.LocalPerfectoid.ThirtySeven.2035206054._hygCtx._hyg.80 :
+                          TauCeti.Huber.IsStronglyNoetherian A) =>
+                      And (Not (TauCeti.Huber.IsUniform A))
+                        (And (TauCeti.Excellence.IsExcellentRing A)
+                          (And
+                            (Not
+                              (TauCeti.Excellence.IsGRing
+                                (TauCeti.Huber.restrictedMvPowerSeriesCompletion (OfNat.ofNat 1) A)))
+                            (Not
+                              (TauCeti.Excellence.IsExcellentRing
+                                (TauCeti.Huber.restrictedMvPowerSeriesCompletion (OfNat.ofNat 1) A))))))))))))))) :=
+  _
+
+theorem ScottishThirtySeven.excellent_field (A : Type 0) :
+  forall [inst._@.LocalPerfectoid.ThirtySevenExcellent.2910956190._hygCtx._hyg.3 : Field A],
+  TauCeti.Excellence.IsExcellentRing A :=
+  _
+
+theorem ScottishThirtySeven.strong_of_squared_norm_mul.{u_1} :
+  forall {A : Type u_1} [inst._@.LocalPerfectoid.ThirtySevenStrong.3797699675._hygCtx._hyg.3 : NormedCommRing A]
+    [inst._@.LocalPerfectoid.ThirtySevenStrong.3797699675._hygCtx._hyg.6 : NormOneClass A]
+    [inst._@.LocalPerfectoid.ThirtySevenStrong.3797699675._hygCtx._hyg.9 : IsUltrametricDist A]
+    [inst._@.LocalPerfectoid.ThirtySevenStrong.3797699675._hygCtx._hyg.12 : CompleteSpace A]
+    [inst._@.LocalPerfectoid.ThirtySevenStrong.3797699675._hygCtx._hyg.15 : CharP A (OfNat.ofNat 2)],
+  IsField A → (forall (x : A),
+    Ne (HPow.hPow x (OfNat.ofNat 2)) (OfNat.ofNat 0) → TauCeti.IsNormMulUnit (HPow.hPow x (OfNat.ofNat 2))) →
+  TauCeti.Huber.IsStronglyNoetherian A :=
+  _
+
+theorem ScottishThirtySeven.not_gring_series (A : Type 0) :
+  forall [inst._@.LocalPerfectoid.ThirtySevenFormal.1656153232._hygCtx._hyg.3 : Field A]
+    [inst._@.LocalPerfectoid.ThirtySevenFormal.1656153232._hygCtx._hyg.6 : CharP A (OfNat.ofNat 2)]
+    [inst._@.LocalPerfectoid.ThirtySevenFormal.1656153232._hygCtx._hyg.10 : UniformSpace A]
+    [inst._@.LocalPerfectoid.ThirtySevenFormal.1656153232._hygCtx._hyg.13 : IsUniformAddGroup A]
+    [inst._@.LocalPerfectoid.ThirtySevenFormal.1656153232._hygCtx._hyg.16 : NonarchimedeanRing A]
+    [inst._@.LocalPerfectoid.ThirtySevenFormal.1656153232._hygCtx._hyg.19 : T2Space A]
+    [inst._@.LocalPerfectoid.ThirtySevenFormal.1656153232._hygCtx._hyg.22 : CompleteSpace A] (g : PowerSeries A),
+  Filter.Tendsto (fun (i : Nat) => DFunLike.coe (PowerSeries.coeff i) (HPow.hPow g (OfNat.ofNat 2))) Filter.atTop
+      (nhds (OfNat.ofNat 0)) →
+  (forall (q b : PowerSeries A),
+    Ne q (OfNat.ofNat 0) → Filter.Tendsto (fun (i : Nat) => DFunLike.coe (PowerSeries.coeff i) q) Filter.atTop
+        (nhds (OfNat.ofNat 0)) →
+    Filter.Tendsto (fun (i : Nat) => DFunLike.coe (PowerSeries.coeff i) b) Filter.atTop (nhds (OfNat.ofNat 0)) → Ne
+      (HMul.hMul q g) b) →
+  Not (TauCeti.Excellence.IsGRing (TauCeti.Huber.restrictedMvPowerSeriesCompletion (OfNat.ofNat 1) A)) :=
+  _
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 69935 declarations with no errors

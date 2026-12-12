@@ -323,3 +323,12 @@ example (p : ℕ) [Fact p.Prime] : ¬ ScottishBookQuestions.Question5 p :=
 #print axioms ScottishFive.complete_example
 #print axioms ScottishFive.int_universallyJapanese
 #print axioms ScottishFive.completed_tensor_equiv
+
+-- Problem 37. Excellence and the one-variable Tate algebra.
+example : ¬ ScottishBookQuestions.Question37 :=
+  LocalPerfectoid.ScottishBook.answer37
+#print axioms LocalPerfectoid.ScottishBook.answer37
+#print axioms LocalPerfectoid.ScottishBook.problem37
+#print axioms ScottishThirtySeven.excellent_field
+#print axioms ScottishThirtySeven.strong_of_squared_norm_mul
+#print axioms ScottishThirtySeven.not_gring_series
