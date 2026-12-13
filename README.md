@@ -149,7 +149,7 @@ The project does not require modifying a Tau Ceti checkout. The manifest pins al
 
 ## Proof checks
 
-The [previous audit](intrinsic18-verification.log) covers the earlier 354-module project. The [current audit source](Audit.lean) adds theorem and statement checks for the new modules. It checks declarations by originating module and rejects project axioms and transitive dependencies outside `propext`, `Classical.choice` and `Quot.sound`. Problem 7 has [its own check](Problem7/README.md).
+The [latest build and axiom audit](continued-verification.log) checked all 404 modules in the main project. There are 6,280 declarations, of which 4,725 are theorem declarations including generated ones. The [audit](Audit.lean) checks all project declarations by originating module and includes statement checks for selected theorems. It rejects project axioms and transitive dependencies outside `propext`, `Classical.choice` and `Quot.sound`. Problem 7 has [its own check](Problem7/README.md).
 
 Run the following command after building. It uses one temporary export file at a time.
 
@@ -157,7 +157,7 @@ Run the following command after building. It uses one temporary export file at a
 bash replay.sh
 ```
 
-The replay uses fifteen separate exports. The first thirteen rows record earlier checks at the revisions when those groups were added. The two additional configurations [towers.json](towers.json) and [fields-witt.json](fields-witt.json) select the new roots. Nanoda verifies the dependency closures under the same three-axiom policy. The counts overlap. The last column records the result from `leanchecker-paranoid --from-export`.
+The replay uses fifteen separate exports. The first thirteen rows record earlier checks at the revisions when those groups were added. The final two rows cover selected roots in this update. Nanoda verifies the dependency closures under the same three-axiom policy. The counts overlap. The last column records the result from `leanchecker-paranoid --from-export`.
 
 | Configuration | Selected roots | Nanoda declarations | Lean kernel |
 | --- | ---: | ---: | --- |
@@ -174,6 +174,8 @@ The replay uses fifteen separate exports. The first thirteen rows record earlier
 | [Parts of 16 and 20](parts16-20.json) | 8 | [29,509](parts16-20-nanoda.log) | [Accepted](parts16-20-paranoid.log) |
 | [Trace tests and stalks](traces-stalks.json) | 5 | [59,892](traces-stalks-nanoda.log) | [Accepted](traces-stalks-paranoid.log) |
 | [Tower and collision lemmas](intrinsic18.json) | 3 | [33,351](intrinsic18-nanoda.log) | [Accepted](intrinsic18-paranoid.log) |
+| [Towers, completion and related results](towers.json) | 45 | [77,393](towers-nanoda.log) | [Accepted](towers-paranoid.log) |
+| [APF extensions and Witt rings](fields-witt.json) | 11 | [73,269](fields-witt-nanoda.log) | [Accepted](fields-witt-paranoid.log) |
 
 The byte counts and digests identify the exports used for these logs. Declaration order can change between exports.
 
@@ -192,6 +194,8 @@ The byte counts and digests identify the exports used for these logs. Declaratio
 | Parts of 16 and 20 | 173,683,888 | `b9eef5f3bbfd43e8ad2ab1f58dfe0016b05fa14a78ca8e9c7d280e7987b85768` |
 | Trace tests and stalks | 513,415,096 | `3d2c703acd895409d08ad858e4a90620b36a712f0b69447eecc721667d86c7cd` |
 | Tower and collision lemmas | 197,329,799 | `e6f5aa7b01d77dbda9ca966c997da44eb08e4f820bec2b254dbbfc255af4765b` |
+| Towers, completion and related results | 733,654,382 | `90c373a687faace9cc2377089afa4236c000a9195b8eca277ea81ffb30663264` |
+| APF extensions and Witt rings | 591,202,081 | `5b8f5c8e23242c2c98b04a4e97ff5bb1f6f94b13948bc4f480624d309ba59353` |
 
 [SHA256SUMS](SHA256SUMS) covers all tracked regular files except itself. The Problem 7 submodule is pinned by its Git commit and [REVISION](Problem7/REVISION). The [audit script](Problem7/audit.sh) compares these identifiers with the checked-out submodule.
 

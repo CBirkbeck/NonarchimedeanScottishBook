@@ -1,0 +1,138 @@
+theorem ScottishFourteen.converse_false (p : Nat) :
+  forall [inst._@.LocalPerfectoid.Fourteen.972632439._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  Not
+    (forall (L : Type 0) [inst._@.LocalPerfectoid.Fourteen.972632439._hygCtx._hyg.14 : NontriviallyNormedField L]
+      [inst._@.LocalPerfectoid.Fourteen.972632439._hygCtx._hyg.17 : IsUltrametricDist L]
+      [inst._@.LocalPerfectoid.Fourteen.972632439._hygCtx._hyg.20 : NormedAlgebra (Padic p) L]
+      (ι : AlgHom (Padic p) L (PadicAlgCl p)),
+    Isometry (DFunLike.coe ι) → Algebra.IsAlgebraic (Padic p) L → Not (Module.Finite (Padic p) L) →
+    TauCeti.Perfectoid.IsPerfectoidField p (UniformSpace.Completion L) → ScottishFourteen.IsArithmeticallyProfinite
+      (Padic p) (AlgHom.fieldRange ι)) :=
+  _
+
+theorem ScottishFourteen.problem14 (p : Nat) :
+  forall [inst._@.LocalPerfectoid.Fourteen.3324357949._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  And (Algebra.IsAlgebraic (Padic p) (PadicAlgCl p))
+    (And (Not (Module.Finite (Padic p) (PadicAlgCl p)))
+      (And (IsAlgClosure (ZMod p) (Valued.ResidueField (PadicAlgCl p)))
+        (And (Infinite (Valued.ResidueField (PadicAlgCl p)))
+          (And (TauCeti.Perfectoid.IsPerfectoidField p (UniformSpace.Completion (PadicAlgCl p)))
+            (Not (ScottishFourteen.IsArithmeticallyProfinite (Padic p) Top.top)))))) :=
+  _
+
+theorem ScottishFourteen.finite_unramified_part.{u_1} (K : Type u_1) :
+  forall [inst._@.LocalPerfectoid.Fourteen.1582268213._hygCtx._hyg.3 : Field K]
+    [inst._@.LocalPerfectoid.Fourteen.1582268213._hygCtx._hyg.6 : ValuativeRel K]
+    [inst._@.LocalPerfectoid.Fourteen.1582268213._hygCtx._hyg.9 : TopologicalSpace K]
+    [inst._@.LocalPerfectoid.Fourteen.1582268213._hygCtx._hyg.12 : IsNonarchimedeanLocalField K]
+    [inst._@.LocalPerfectoid.Fourteen.1582268213._hygCtx._hyg.15 : IsGalois K (AlgebraicClosure K)]
+    (E : IntermediateField K (AlgebraicClosure K)),
+  ScottishFourteen.IsArithmeticallyProfinite K E → FiniteDimensional K
+    (Subtype
+      (fun (x : AlgebraicClosure K) =>
+      Membership.mem (Min.min E (TauCeti.maximalUnramifiedExtension K (AlgebraicClosure K))) x)) :=
+  _
+
+theorem ScottishFourteen.completion_perfectoid (p : Nat) :
+  forall [inst._@.LocalPerfectoid.FourteenCompletion.3139960984._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  TauCeti.Perfectoid.IsPerfectoidField p (UniformSpace.Completion (PadicAlgCl p)) :=
+  _
+
+theorem ScottishFifteen.problem15_exists (p : Nat) :
+  forall [inst._@.LocalPerfectoid.FifteenExample.2812236946._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  Exists
+    (fun (O : Type 0) =>
+    Exists
+      (fun (x._@.LocalPerfectoid.FifteenExample.2812236946._hygCtx._hyg.21 : CommRing O) =>
+      Exists
+        (fun (x._@.LocalPerfectoid.FifteenExample.2812236946._hygCtx._hyg.29 : IsDomain O) =>
+        Exists
+          (fun (x._@.LocalPerfectoid.FifteenExample.2812236946._hygCtx._hyg.37 : ValuationRing O) =>
+          And (CharP O p)
+            (And (PerfectRing O p) (And (Not (IsField O)) (Not (TauCeti.IsCoherentRing (WittVector p O))))))))) :=
+  _
+
+theorem ScottishFifteen.problem15_rank_one.{u_1 u_2} :
+  forall {K : Type u_1} {O : Type u_2} [inst._@.LocalPerfectoid.Fifteen.2754708847._hygCtx._hyg.4 : Field K]
+    [inst._@.LocalPerfectoid.Fifteen.2754708847._hygCtx._hyg.7 : CommRing O]
+    [inst._@.LocalPerfectoid.Fifteen.2754708847._hygCtx._hyg.10 : Algebra O K]
+    [inst._@.LocalPerfectoid.Fifteen.2754708847._hygCtx._hyg.14 : IsDomain O]
+    [inst._@.LocalPerfectoid.Fifteen.2754708847._hygCtx._hyg.17 : ValuationRing O] {v : Valuation K NNReal} (p : Nat)
+    [inst._@.LocalPerfectoid.Fifteen.2754708847._hygCtx._hyg.28 : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.Fifteen.2754708847._hygCtx._hyg.31 : CharP O p]
+    [inst._@.LocalPerfectoid.Fifteen.2754708847._hygCtx._hyg.35 : PerfectRing O p],
+  Valuation.Integers v O → Not (IsField O) → Not (Function.Surjective (DFunLike.coe v)) → Not
+    (TauCeti.IsCoherentRing (WittVector p O)) :=
+  _
+
+theorem ScottishFifteen.missing_cut.{u_1 u_2} :
+  forall {K : Type u_1} {O : Type u_2} [inst._@.LocalPerfectoid.Fifteen.120412796._hygCtx._hyg.4 : Field K]
+    [inst._@.LocalPerfectoid.Fifteen.120412796._hygCtx._hyg.7 : CommRing O]
+    [inst._@.LocalPerfectoid.Fifteen.120412796._hygCtx._hyg.10 : Algebra O K]
+    [inst._@.LocalPerfectoid.Fifteen.120412796._hygCtx._hyg.14 : IsDomain O]
+    [inst._@.LocalPerfectoid.Fifteen.120412796._hygCtx._hyg.17 : ValuationRing O] {v : Valuation K NNReal} (p : Nat)
+    [inst._@.LocalPerfectoid.Fifteen.120412796._hygCtx._hyg.28 : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.Fifteen.120412796._hygCtx._hyg.31 : CharP O p]
+    [inst._@.LocalPerfectoid.Fifteen.120412796._hygCtx._hyg.35 : PerfectRing O p],
+  Valuation.Integers v O → Not (IsField O) → (forall {r : NNReal},
+  LT.lt (OfNat.ofNat 0) r → LE.le r (OfNat.ofNat 1) → Not (Membership.mem (Set.range (DFunLike.coe v)) r) → Exists
+    (fun (a : O) =>
+    Exists
+      (fun (b : WittVector p O) =>
+      Not (Ideal.FG (ScottishFifteen.colon (DFunLike.coe (WittVector.teichmuller p) a) b))))) :=
+  _
+
+theorem ScottishFifteen.product_iff.{u_1 u_2} :
+  forall {p : Nat} [inst._@.LocalPerfectoid.FifteenGauss.4002122376._hygCtx._hyg.5 : Fact (Nat.Prime p)] {K : Type u_1}
+    {O : Type u_2} [inst._@.LocalPerfectoid.FifteenGauss.4002122376._hygCtx._hyg.10 : Field K]
+    [inst._@.LocalPerfectoid.FifteenGauss.4002122376._hygCtx._hyg.13 : CommRing O]
+    [inst._@.LocalPerfectoid.FifteenGauss.4002122376._hygCtx._hyg.16 : Algebra O K]
+    [inst._@.LocalPerfectoid.FifteenGauss.4002122376._hygCtx._hyg.20 : CharP O p]
+    [inst._@.LocalPerfectoid.FifteenGauss.4002122376._hygCtx._hyg.24 : PerfectRing O p] {v : Valuation K NNReal},
+  Valuation.Integers v O → (forall {a : O} {b y : WittVector p O},
+  Iff (Dvd.dvd (DFunLike.coe (WittVector.teichmuller p) a) (HMul.hMul b y))
+    (forall (n m : Nat),
+    LE.le
+      (HMul.hMul (DFunLike.coe v (DFunLike.coe (Algebra.algebraMap O K) (WittVector.teichmullerCoeff b n)))
+        (DFunLike.coe v (DFunLike.coe (Algebra.algebraMap O K) (WittVector.teichmullerCoeff y m))))
+      (DFunLike.coe v (DFunLike.coe (Algebra.algebraMap O K) a)))) :=
+  _
+
+theorem ScottishFifteen.exists_dvd_colon.{u_1 u_2} :
+  forall {A : Type u_1} [inst._@.LocalPerfectoid.FifteenColon.472796149._hygCtx._hyg.3 : CommRing A] {R : Type u_2}
+    [inst._@.LocalPerfectoid.FifteenColon.472796149._hygCtx._hyg.7 : CommRing R]
+    [inst._@.LocalPerfectoid.FifteenColon.472796149._hygCtx._hyg.10 : IsDomain R]
+    [inst._@.LocalPerfectoid.FifteenColon.472796149._hygCtx._hyg.13 : ValuationRing R]
+    [inst._@.LocalPerfectoid.FifteenColon.472796149._hygCtx._hyg.16 : TauCeti.IsCoherentRing A] (a b : A)
+    (f : RingHom A R),
+  Exists
+    (fun (u : A) =>
+    And (Dvd.dvd a (HMul.hMul b u))
+      (forall (x : A), Dvd.dvd a (HMul.hMul b x) → Dvd.dvd (DFunLike.coe f u) (DFunLike.coe f x))) :=
+  _
+
+theorem ScottishFifteen.dense_values.{u_1 u_2} :
+  forall {K : Type u_1} {O : Type u_2} [inst._@.LocalPerfectoid.FifteenCut.440577961._hygCtx._hyg.4 : Field K]
+    [inst._@.LocalPerfectoid.FifteenCut.440577961._hygCtx._hyg.7 : CommRing O]
+    [inst._@.LocalPerfectoid.FifteenCut.440577961._hygCtx._hyg.10 : Algebra O K]
+    [inst._@.LocalPerfectoid.FifteenCut.440577961._hygCtx._hyg.14 : IsDomain O] {v : Valuation K NNReal} (p : Nat)
+    [hp : Fact (Nat.Prime p)] [inst._@.LocalPerfectoid.FifteenCut.440577961._hygCtx._hyg.27 : PerfectRing O p],
+  Valuation.Integers v O → Not (IsField O) → (forall {r s : NNReal},
+  LT.lt r s → LE.le s (OfNat.ofNat 1) → Exists
+    (fun (a : O) =>
+    And (LT.lt r (DFunLike.coe v (DFunLike.coe (Algebra.algebraMap O K) a)))
+      (LT.lt (DFunLike.coe v (DFunLike.coe (Algebra.algebraMap O K) a)) s))) :=
+  _
+
+theorem ScottishFifteen.countable_values (p : Nat) :
+  forall [inst._@.LocalPerfectoid.FifteenExample.348830885._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  Set.Countable (Set.range (DFunLike.coe NormedField.valuation)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 73269 declarations with no errors
