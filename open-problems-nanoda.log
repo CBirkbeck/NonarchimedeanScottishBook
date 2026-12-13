@@ -1,0 +1,1144 @@
+theorem ScottishSixteen.Support.compact_preimage_iff.{u_1} :
+  forall {L : Type u_1} [inst._@.LocalPerfectoid.SixteenNext.943905633._hygCtx._hyg.3 : TopologicalSpace L]
+    {e : L → ScottishSixteen.Support.K},
+  Continuous e → Function.Injective e → (forall {N : Set L},
+  IsCompact N → LE.le (Set.preimage e (ScottishSixteen.Support.piece EmptyCollection.emptyCollection))
+      (interior N) →
+  (forall {C : Set ScottishSixteen.Support.K},
+  IsClosed C → Iff (IsCompact (Set.preimage e C))
+    (Set.Finite (Min.min (Set.preimage ScottishSixteen.Support.pt C) (ScottishSixteen.Support.exceptions e N))))) :=
+  _
+
+theorem ScottishSixteen.Support.supports_eq.{u_1} :
+  forall {L : Type u_1} [inst._@.LocalPerfectoid.SixteenNext.1064022578._hygCtx._hyg.3 : TopologicalSpace L]
+    {e : L → ScottishSixteen.Support.K},
+  Continuous e → Function.Injective e → (forall {N : Set L},
+  IsCompact N → LE.le (Set.preimage e (ScottishSixteen.Support.piece EmptyCollection.emptyCollection))
+      (interior N) →
+  Eq (ScottishSixteen.Support.supports e) (ScottishSixteen.Support.away (ScottishSixteen.Support.exceptions e N))) :=
+  _
+
+theorem ScottishSixteen.Support.classify.{u_1} :
+  forall {L : Type u_1} [inst._@.LocalPerfectoid.SixteenNext.2220853789._hygCtx._hyg.3 : TopologicalSpace L]
+    {e : L → ScottishSixteen.Support.K}
+    [inst._@.LocalPerfectoid.SixteenNext.2220853789._hygCtx._hyg.9 : LocallyCompactSpace L],
+  Continuous e → Function.Injective e → IsCompact
+      (Set.preimage e (ScottishSixteen.Support.piece EmptyCollection.emptyCollection)) →
+  Exists (fun (J : Set Nat) => Eq (ScottishSixteen.Support.supports e) (ScottishSixteen.Support.away J)) :=
+  _
+
+theorem ScottishSixteen.Support.proj_continuous (J : Set Nat) : Continuous (ScottishSixteen.Support.proj J) := _
+
+theorem ScottishSixteen.Support.proj_bijective (J : Set Nat) : Function.Bijective (ScottishSixteen.Support.proj J) := _
+
+theorem ScottishSixteen.Support.split_locallyCompact (J : Set Nat) :
+  LocallyCompactSpace (ScottishSixteen.Support.Split J) :=
+  _
+
+theorem ScottishSixteen.Support.supports_proj (J : Set Nat) :
+  Eq (ScottishSixteen.Support.supports (ScottishSixteen.Support.proj J)) (ScottishSixteen.Support.away J) :=
+  _
+
+theorem ScottishSixteen.Support.split_cover.{u_2} :
+  forall {V : Type u_2} [inst._@.LocalPerfectoid.SixteenNext.2968507228._hygCtx._hyg.10 : TopologicalSpace V]
+    [inst._@.LocalPerfectoid.SixteenNext.2968507228._hygCtx._hyg.13 : CompactSpace V]
+    [inst._@.LocalPerfectoid.SixteenNext.2968507228._hygCtx._hyg.16 : T2Space V] (f : V → ScottishSixteen.Support.K),
+  Continuous f → Function.Surjective f → Exists
+    (fun (s : ScottishSixteen.Support.K → V) => And (Continuous s) (Eq (Function.comp f s) id)) :=
+  _
+
+theorem ScottishSixteen.Support.lift_iff.{u_1 u_2} :
+  forall {L : Type u_1} [inst._@.LocalPerfectoid.SixteenNext.687367278._hygCtx._hyg.3 : TopologicalSpace L]
+    {e : L → ScottishSixteen.Support.K} {T : Type u_2}
+    [inst._@.LocalPerfectoid.SixteenNext.687367278._hygCtx._hyg.10 : TopologicalSpace T]
+    [inst._@.LocalPerfectoid.SixteenNext.687367278._hygCtx._hyg.13 : CompactSpace T],
+  Continuous e → Function.Bijective e → (forall {b : T → ScottishSixteen.Support.K},
+  Continuous b → Iff (Exists (fun (u : T → L) => And (Continuous u) (Eq (Function.comp e u) b)))
+    (IsCompact (Set.preimage e (Set.range b)))) :=
+  _
+
+theorem ScottishSixteen.Support.realized_iff :
+  forall {I : ScottishSixteen.Support.Sys},
+  Iff (ScottishSixteen.Support.Realized I) (Exists (fun (J : Set Nat) => Eq I (ScottishSixteen.Support.away J))) :=
+  _
+
+theorem ScottishSixteen.Support.away_sub_iff :
+  forall {J H : Set Nat},
+  Iff (LE.le (ScottishSixteen.Support.away J) (ScottishSixteen.Support.away H)) (Set.Finite (SDiff.sdiff H J)) :=
+  _
+
+theorem ScottishSixteen.Support.realized_iff_top :
+  forall {I : ScottishSixteen.Support.Sys},
+  ScottishSixteen.Support.Ideal I → Iff (ScottishSixteen.Support.Realized I) (ScottishSixteen.Support.HasTop I) :=
+  _
+
+theorem ScottishSixteen.Support.least_iff_orth_top :
+  forall {I : ScottishSixteen.Support.Sys},
+  Iff (Exists (fun (H : ScottishSixteen.Support.Sys) => ScottishSixteen.Support.LeastExtension I H))
+    (ScottishSixteen.Support.HasTop (ScottishSixteen.Support.orth I)) :=
+  _
+
+theorem ScottishSixteen.Support.omitted_ideal : ScottishSixteen.Support.Ideal ScottishSixteen.Support.omitted := _
+
+theorem ScottishSixteen.Support.omitted_tall :
+  forall {S : Set Nat},
+  Set.Infinite S → Exists
+    (fun (T : Set Nat) => And (Membership.mem ScottishSixteen.Support.omitted T) (And (LE.le T S) (Set.Infinite T))) :=
+  _
+
+theorem ScottishSixteen.Support.strict_separation :
+  And (Not (ScottishSixteen.Support.Realized ScottishSixteen.Support.omitted))
+    (ScottishSixteen.Support.LeastExtension ScottishSixteen.Support.omitted Set.univ) :=
+  _
+
+theorem ScottishSixteen.Descent.toK_injective.{u_1 u_2 u_3} :
+  forall {K : Type u_1} {V : Type u_2} {L : Type u_3} {f : V → K} {e : L → V},
+  Function.Injective (ScottishSixteen.Descent.toK f e) :=
+  _
+
+theorem ScottishSixteen.Descent.toK_continuous.{u_1 u_2 u_3} :
+  forall {K : Type u_1} {V : Type u_2} {L : Type u_3}
+    [inst._@.LocalPerfectoid.SixteenNextDescent.2824202836._hygCtx._hyg.5 : TopologicalSpace K]
+    [inst._@.LocalPerfectoid.SixteenNextDescent.2824202836._hygCtx._hyg.8 : TopologicalSpace V]
+    [inst._@.LocalPerfectoid.SixteenNextDescent.2824202836._hygCtx._hyg.11 : TopologicalSpace L] {f : V → K}
+    {e : L → V},
+  Continuous f → Continuous e → Continuous (ScottishSixteen.Descent.toK f e) :=
+  _
+
+theorem ScottishSixteen.Descent.eq_base.{u_1 u_2 u_3} :
+  forall {K : Type u_1} {V : Type u_2} {L : Type u_3} {f : V → K} {e : L → V} {x y : L},
+  Iff (Eq (ScottishSixteen.Descent.toBase f e x) (ScottishSixteen.Descent.toBase f e y)) (Eq (f (e x)) (f (e y))) :=
+  _
+
+theorem ScottishSixteen.Descent.proper.{u_1 u_2 u_3} :
+  forall {K : Type u_1} {V : Type u_2} {L : Type u_3}
+    [inst._@.LocalPerfectoid.SixteenNextDescent.207562827._hygCtx._hyg.5 : TopologicalSpace K]
+    [inst._@.LocalPerfectoid.SixteenNextDescent.207562827._hygCtx._hyg.8 : TopologicalSpace V]
+    [inst._@.LocalPerfectoid.SixteenNextDescent.207562827._hygCtx._hyg.11 : TopologicalSpace L]
+    [inst._@.LocalPerfectoid.SixteenNextDescent.207562827._hygCtx._hyg.14 : T2Space K]
+    [inst._@.LocalPerfectoid.SixteenNextDescent.207562827._hygCtx._hyg.17 : CompactSpace V] {f : V → K} {e : L → V},
+  Continuous f → Continuous e → Function.Injective e → (forall (t : ScottishSixteen.Descent.Pairs f e → L),
+  Continuous t → (forall (p : ScottishSixteen.Descent.Pairs f e), Eq (e (t p)) (Prod.snd (Subtype.val p))) →
+  IsProperMap (ScottishSixteen.Descent.toBase f e)) :=
+  _
+
+theorem ScottishSixteen.Descent.compact_descent.{u_3 u_4} :
+  forall {L : Type u_3} [inst._@.LocalPerfectoid.SixteenNextDescent.1701655698._hygCtx._hyg.11 : TopologicalSpace L]
+    {Z : Type u_4} [inst._@.LocalPerfectoid.SixteenNextDescent.1701655698._hygCtx._hyg.27 : TopologicalSpace Z]
+    [inst._@.LocalPerfectoid.SixteenNextDescent.1701655698._hygCtx._hyg.30 : T2Space Z]
+    [inst._@.LocalPerfectoid.SixteenNextDescent.1701655698._hygCtx._hyg.33 : LocallyCompactSpace L] {q : L → Z},
+  IsProperMap q → Function.Surjective q → LocallyCompactSpace Z :=
+  _
+
+theorem ScottishSixteen.Descent.locally_profinite.{u_1 u_2 u_3} :
+  forall {K : Type u_1} {V : Type u_2} {L : Type u_3}
+    [inst._@.LocalPerfectoid.SixteenNextDescent.845356006._hygCtx._hyg.5 : TopologicalSpace K]
+    [inst._@.LocalPerfectoid.SixteenNextDescent.845356006._hygCtx._hyg.8 : TopologicalSpace V]
+    [inst._@.LocalPerfectoid.SixteenNextDescent.845356006._hygCtx._hyg.11 : TopologicalSpace L]
+    [inst._@.LocalPerfectoid.SixteenNextDescent.845356006._hygCtx._hyg.14 : T2Space K]
+    [inst._@.LocalPerfectoid.SixteenNextDescent.845356006._hygCtx._hyg.17 : CompactSpace V] {f : V → K} {e : L → V}
+    [inst._@.LocalPerfectoid.SixteenNextDescent.845356006._hygCtx._hyg.26 : TotallyDisconnectedSpace K]
+    [inst._@.LocalPerfectoid.SixteenNextDescent.845356006._hygCtx._hyg.29 : LocallyCompactSpace L],
+  Continuous f → Continuous e → Function.Injective e → (forall (t : ScottishSixteen.Descent.Pairs f e → L),
+  Continuous t → (forall (p : ScottishSixteen.Descent.Pairs f e), Eq (e (t p)) (Prod.snd (Subtype.val p))) → And
+    (T2Space (ScottishSixteen.Descent.Base f e))
+    (And (TotallyDisconnectedSpace (ScottishSixteen.Descent.Base f e))
+      (LocallyCompactSpace (ScottishSixteen.Descent.Base f e)))) :=
+  _
+
+theorem ScottishSixteen.Support.diagonal :
+  forall {I : ScottishSixteen.Support.Sys},
+  ScottishSixteen.Support.Ideal I → (forall {A : Nat → Set Nat},
+  Monotone A → (forall (n : Nat), Membership.mem I (A n)) → (forall (S : Set Nat),
+    Membership.mem I S → Exists (fun (n : Nat) => LE.le S (A n))) →
+  (forall {T : Set Nat},
+  Not (Membership.mem I T) → Exists
+    (fun (J : Set Nat) =>
+    And (Membership.mem (ScottishSixteen.Support.orth I) J) (And (LE.le J T) (Set.Infinite J))))) :=
+  _
+
+theorem ScottishSixteen.Support.countable_criteria :
+  forall {I : ScottishSixteen.Support.Sys},
+  ScottishSixteen.Support.Ideal I → (forall {A : Nat → Set Nat},
+  Monotone A → (forall (n : Nat), Membership.mem I (A n)) → (forall (S : Set Nat),
+    Membership.mem I S → Exists (fun (n : Nat) => LE.le S (A n))) →
+  Iff (ScottishSixteen.Support.HasTop (ScottishSixteen.Support.orth I)) (ScottishSixteen.Support.HasTop I)) :=
+  _
+
+theorem ScottishSixteen.Descent.boundary_iff.{u_1} :
+  forall {K : Type u_1} [inst._@.LocalPerfectoid.SixteenNextDescent.568712894._hygCtx._hyg.3 : TopologicalSpace K]
+    [inst._@.LocalPerfectoid.SixteenNextDescent.568712894._hygCtx._hyg.6 : CompactSpace K]
+    [inst._@.LocalPerfectoid.SixteenNextDescent.568712894._hygCtx._hyg.9 : T2Space K] {M U : Set K},
+  IsOpen M → (forall {B : Set (Set K)},
+  (forall (S : Set K), Membership.mem B S → And (LE.le S M) (LE.le (Min.min (closure S) M) S)) → (forall (C :
+        Set K),
+    IsCompact C → LE.le C U → Exists
+      (fun (D : Set K) => And (IsClopen D) (And (LE.le C D) (And (LE.le D U) (Membership.mem B (Min.min D M)))))) →
+  Iff (IsCompact (Min.min (Min.min (Compl.compl M) U) (closure M)))
+    (Exists
+      (fun (A : Set K) =>
+      And (Membership.mem B A)
+        (And (LE.le (closure A) U)
+          (forall (S : Set K), Membership.mem B S → LE.le (closure S) U → IsCompact (SDiff.sdiff S A)))))) :=
+  _
+
+theorem ScottishTwenty.Descent.fixed_precision :
+  forall {p : Nat} [hp : Fact (Nat.Prime p)] {R : Type 0}
+    [inst._@.LocalPerfectoid.TwentyDescent.452362869._hygCtx._hyg.8 : CommRing R] {G : Type 0}
+    [inst._@.LocalPerfectoid.TwentyDescent.452362869._hygCtx._hyg.12 : Group G]
+    [inst._@.LocalPerfectoid.TwentyDescent.452362869._hygCtx._hyg.15 : MulSemiringAction G R]
+    [inst._@.LocalPerfectoid.TwentyDescent.452362869._hygCtx._hyg.19 : Fintype G]
+    (v u : Subtype (fun (x : R) => Membership.mem (FixedPoints.subring R G) x)),
+  Eq (HPow.hPow u (HPow.hPow p (HAdd.hAdd (multiplicity p (Fintype.card G)) (OfNat.ofNat 1)))) v → Dvd.dvd
+      (HPow.hPow (Subtype.val v) p) (Nat.cast p) →
+  IsLeftRegular (Subtype.val u) → (forall (a : R) {n : Nat},
+    Ne n (OfNat.ofNat 0) → Dvd.dvd (HPow.hPow (HPow.hPow (Subtype.val u) p) n) (HPow.hPow a n) → Dvd.dvd
+      (HPow.hPow (Subtype.val u) p) a) →
+  (forall (x : R), Exists (fun (y : R) => Dvd.dvd (HPow.hPow (Subtype.val v) p) (HSub.hSub x (HPow.hPow y p)))) →
+  (forall (x : Subtype (fun (x : R) => Membership.mem (FixedPoints.subring R G) x)),
+  Exists
+    (fun (y : Subtype (fun (x : R) => Membership.mem (FixedPoints.subring R G) x)) =>
+    Dvd.dvd (HPow.hPow v p) (HSub.hSub x (HPow.hPow y p)))) :=
+  _
+
+theorem ScottishTwenty.Descent.fixed_uniform_precision :
+  forall {p : Nat} [hp : Fact (Nat.Prime p)] {P ι G : Type 0}
+    [inst._@.LocalPerfectoid.TwentyDescent.1430777028._hygCtx._hyg.10 : CommRing P]
+    [inst._@.LocalPerfectoid.TwentyDescent.1430777028._hygCtx._hyg.13 : Fintype ι]
+    [inst._@.LocalPerfectoid.TwentyDescent.1430777028._hygCtx._hyg.16 : Group G]
+    [inst._@.LocalPerfectoid.TwentyDescent.1430777028._hygCtx._hyg.19 : Fintype G]
+    [inst._@.LocalPerfectoid.TwentyDescent.1430777028._hygCtx._hyg.22 : UniformSpace P]
+    [inst._@.LocalPerfectoid.TwentyDescent.1430777028._hygCtx._hyg.25 : IsUniformAddGroup P]
+    [inst._@.LocalPerfectoid.TwentyDescent.1430777028._hygCtx._hyg.28 : IsTopologicalRing P]
+    [inst._@.LocalPerfectoid.TwentyDescent.1430777028._hygCtx._hyg.31 : TauCeti.Huber.IsTateRing P]
+    [inst._@.LocalPerfectoid.TwentyDescent.1430777028._hygCtx._hyg.34 : CompleteSpace P]
+    [inst._@.LocalPerfectoid.TwentyDescent.1430777028._hygCtx._hyg.37 : T2Space P]
+    [inst._@.LocalPerfectoid.TwentyDescent.1430777028._hygCtx._hyg.40 : TauCeti.Perfectoid.IsPerfectoidTateRing p P]
+    (C : Subalgebra P (ι → P))
+    [inst._@.LocalPerfectoid.TwentyDescent.1430777028._hygCtx._hyg.51 :
+      MulSemiringAction G
+        (Subtype
+          (fun (x : Subtype (fun (x : ι → P) => Membership.mem C x)) =>
+          Membership.mem (ScottishTwenty.plus P (Subtype (fun (x : ι → P) => Membership.mem C x))) x))],
+  ScottishTwenty.Collision.AlgebraicApproximation p
+      (Subtype (fun (x : P) => Membership.mem (TauCeti.Huber.powerBoundedSubring P) x)) →
+  ScottishTwenty.Split.SquareCube C → (forall (v u :
+      Subtype (fun (x : P) => Membership.mem (TauCeti.Huber.powerBoundedSubring P) x)),
+  TauCeti.Huber.IsPseudoUniformizer (Subtype.val v) → Dvd.dvd (HPow.hPow v p) (Nat.cast p) → Eq
+      (HPow.hPow u (HPow.hPow p (HAdd.hAdd (multiplicity p (Fintype.card G)) (OfNat.ofNat 1)))) v →
+  (forall (hvf :
+      (forall (g : G),
+      Eq
+        (DFunLike.coe
+          (MulSemiringAction.toRingHom G
+            (Subtype
+              (fun (x : Subtype (fun (x : ι → P) => Membership.mem C x)) =>
+              Membership.mem (ScottishTwenty.plus P (Subtype (fun (x : ι → P) => Membership.mem C x))) x)) g)
+          (ScottishTwenty.parameter (Subtype (fun (x : ι → P) => Membership.mem C x)) v))
+        (ScottishTwenty.parameter (Subtype (fun (x : ι → P) => Membership.mem C x)) v))),
+  (forall (g : G),
+    Eq
+      (DFunLike.coe
+        (MulSemiringAction.toRingHom G
+          (Subtype
+            (fun (x : Subtype (fun (x : ι → P) => Membership.mem C x)) =>
+            Membership.mem (ScottishTwenty.plus P (Subtype (fun (x : ι → P) => Membership.mem C x))) x)) g)
+        (ScottishTwenty.parameter (Subtype (fun (x : ι → P) => Membership.mem C x)) u))
+      (ScottishTwenty.parameter (Subtype (fun (x : ι → P) => Membership.mem C x)) u)) →
+  (forall (x :
+      Subtype
+        (fun (x :
+            Subtype
+              (fun (x : Subtype (fun (x : ι → P) => Membership.mem C x)) =>
+              Membership.mem (ScottishTwenty.plus P (Subtype (fun (x : ι → P) => Membership.mem C x))) x)) =>
+        Membership.mem
+          (FixedPoints.subring
+            (Subtype
+              (fun (x : Subtype (fun (x : ι → P) => Membership.mem C x)) =>
+              Membership.mem (ScottishTwenty.plus P (Subtype (fun (x : ι → P) => Membership.mem C x))) x)) G) x)),
+  Exists
+    (fun (y :
+        Subtype
+          (fun (x :
+              Subtype
+                (fun (x : Subtype (fun (x : ι → P) => Membership.mem C x)) =>
+                Membership.mem (ScottishTwenty.plus P (Subtype (fun (x : ι → P) => Membership.mem C x))) x)) =>
+          Membership.mem
+            (FixedPoints.subring
+              (Subtype
+                (fun (x : Subtype (fun (x : ι → P) => Membership.mem C x)) =>
+                Membership.mem (ScottishTwenty.plus P (Subtype (fun (x : ι → P) => Membership.mem C x))) x)) G)
+            x)) =>
+    Dvd.dvd
+      (HPow.hPow (Subtype.mk (ScottishTwenty.parameter (Subtype (fun (x : ι → P) => Membership.mem C x)) v) _) p)
+      (HSub.hSub x (HPow.hPow y p)))))) :=
+  _
+
+theorem ScottishTwenty.Descent.HasPresentation.root :
+  forall {p : Nat} [hp : Fact (Nat.Prime p)] {A B : Type 0}
+    [inst._@.LocalPerfectoid.TwentyDescent.1387232071._hygCtx._hyg.46 : CommRing A]
+    [inst._@.LocalPerfectoid.TwentyDescent.1387232071._hygCtx._hyg.49 : CommRing B]
+    [inst._@.LocalPerfectoid.TwentyDescent.1387232071._hygCtx._hyg.52 : TopologicalSpace A]
+    [inst._@.LocalPerfectoid.TwentyDescent.1387232071._hygCtx._hyg.55 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.TwentyDescent.1387232071._hygCtx._hyg.58 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.TwentyDescent.1387232071._hygCtx._hyg.61 : Algebra A B]
+    {v : TauCeti.Perfectoid.PseudoUniformizerRoots p A}
+    {b : Subtype (fun (x : B) => Membership.mem (ScottishTwenty.plus A B) x)},
+  ScottishTwenty.Descent.HasPresentation p v b → Exists
+    (fun (z : Subtype (fun (x : B) => Membership.mem (ScottishTwenty.plus A B) x)) =>
+    Dvd.dvd
+      (HPow.hPow (ScottishTwenty.parameter B (TauCeti.Perfectoid.PseudoUniformizerRoots.rootPB v (OfNat.ofNat 0))) p)
+      (HSub.hSub b (HPow.hPow z p))) :=
+  _
+
+theorem ScottishTwenty.Descent.perfectoid_of_presentations :
+  forall {p : Nat} [hp : Fact (Nat.Prime p)] {A B : Type 0}
+    [inst._@.LocalPerfectoid.TwentyDescent.712811368._hygCtx._hyg.46 : CommRing A]
+    [inst._@.LocalPerfectoid.TwentyDescent.712811368._hygCtx._hyg.49 : CommRing B]
+    [inst._@.LocalPerfectoid.TwentyDescent.712811368._hygCtx._hyg.52 : TopologicalSpace A]
+    [inst._@.LocalPerfectoid.TwentyDescent.712811368._hygCtx._hyg.55 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.TwentyDescent.712811368._hygCtx._hyg.58 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.TwentyDescent.712811368._hygCtx._hyg.61 : Algebra A B]
+    [inst._@.LocalPerfectoid.TwentyDescent.712811368._hygCtx._hyg.65 : Algebra.IsIntegral A B]
+    (v : TauCeti.Perfectoid.PseudoUniformizerRoots p A),
+  (forall (b : Subtype (fun (x : B) => Membership.mem (ScottishTwenty.plus A B) x)),
+    ScottishTwenty.Descent.HasPresentation p v b) →
+  (forall (w : Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x))
+    (hw : TauCeti.Huber.IsPseudoUniformizer (Subtype.val w)),
+  ScottishTwenty.PerfectoidCompletion B w p _) :=
+  _
+
+theorem ScottishTwenty.Descent.finite_descent :
+  forall {B R : Type 0} [inst._@.LocalPerfectoid.TwentyDescentSwan.934032805._hygCtx._hyg.4 : CommRing B]
+    [inst._@.LocalPerfectoid.TwentyDescentSwan.934032805._hygCtx._hyg.7 : CommRing R]
+    [inst._@.LocalPerfectoid.TwentyDescentSwan.934032805._hygCtx._hyg.10 : Algebra B R],
+  Function.Injective (DFunLike.coe (Algebra.algebraMap B R)) → ScottishTwenty.SwanSeminormal B →
+  (forall [inst._@.LocalPerfectoid.TwentyDescentSwan.934032805._hygCtx._hyg.23 : IsReduced R]
+    [inst._@.LocalPerfectoid.TwentyDescentSwan.934032805._hygCtx._hyg.26 : Module.Finite B R],
+  (forall (q : Ideal B) [inst._@.LocalPerfectoid.TwentyDescentSwan.934032805._hygCtx._hyg.34 : Ideal.IsPrime q] (x : R),
+    ScottishTwenty.Descent.ScalarFibre q x) →
+  Function.Surjective (DFunLike.coe (Algebra.algebraMap B R))) :=
+  _
+
+theorem ScottishTwenty.Descent.integral_descent :
+  forall {B R : Type 0} [inst._@.LocalPerfectoid.TwentyDescentSwan.2737147339._hygCtx._hyg.4 : CommRing B]
+    [inst._@.LocalPerfectoid.TwentyDescentSwan.2737147339._hygCtx._hyg.7 : CommRing R]
+    [inst._@.LocalPerfectoid.TwentyDescentSwan.2737147339._hygCtx._hyg.10 : Algebra B R]
+    [inst._@.LocalPerfectoid.TwentyDescentSwan.2737147339._hygCtx._hyg.14 : Algebra.IsIntegral B R]
+    [inst._@.LocalPerfectoid.TwentyDescentSwan.2737147339._hygCtx._hyg.18 : IsReduced R],
+  Function.Injective (DFunLike.coe (Algebra.algebraMap B R)) → ScottishTwenty.SwanSeminormal B → (forall (x : R),
+  (forall (q : Ideal B) [inst._@.LocalPerfectoid.TwentyDescentSwan.2737147339._hygCtx._hyg.35 : Ideal.IsPrime q],
+    ScottishTwenty.Descent.ScalarFibre q x) →
+  Exists (fun (b : B) => Eq (DFunLike.coe (Algebra.algebraMap B R) b) x)) :=
+  _
+
+theorem ScottishTwenty.Descent.coefficient_identity :
+  forall {ι K : Type 0} [inst._@.LocalPerfectoid.TwentyDescentCoefficient.3119433065._hygCtx._hyg.5 : Fintype ι]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.3119433065._hygCtx._hyg.11 : CommRing K]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.3119433065._hygCtx._hyg.14 : IsDomain K] (z y : ι → K) (Y : K),
+  (forall (i : ι), Eq (z i) (OfNat.ofNat 0) → Eq (y i) Y) → (forall (r : Nat),
+  (forall (m : Nat),
+    LT.lt m r → Eq (DFunLike.coe (AddMonoidAlgebra.coeff (ScottishTwenty.Descent.denominator z)) m)
+      (OfNat.ofNat 0)) →
+  Eq (DFunLike.coe (AddMonoidAlgebra.coeff (ScottishTwenty.Descent.deformation z y)) r)
+    (HMul.hMul
+      (DFunLike.coe Polynomial.C (DFunLike.coe (AddMonoidAlgebra.coeff (ScottishTwenty.Descent.denominator z)) r))
+      (HPow.hPow (HAdd.hAdd Polynomial.X (DFunLike.coe Polynomial.C Y)) r))) :=
+  _
+
+theorem ScottishTwenty.Descent.recover_coefficient :
+  forall {ι K : Type 0} [inst._@.LocalPerfectoid.TwentyDescentCoefficient.1148403819._hygCtx._hyg.5 : Fintype ι]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.1148403819._hygCtx._hyg.11 : CommRing K]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.1148403819._hygCtx._hyg.14 : IsDomain K] (z y : ι → K) (Y : K),
+  (forall (i : ι), Eq (z i) (OfNat.ofNat 0) → Eq (y i) Y) → (forall (r : Nat),
+  (forall (m : Nat),
+    LT.lt m r → Eq (DFunLike.coe (AddMonoidAlgebra.coeff (ScottishTwenty.Descent.denominator z)) m)
+      (OfNat.ofNat 0)) →
+  (forall (j : Nat),
+  LE.le j r → Eq
+    (DFunLike.coe
+      (AddMonoidAlgebra.coeff (DFunLike.coe (AddMonoidAlgebra.coeff (ScottishTwenty.Descent.deformation z y)) r))
+      (HSub.hSub r j))
+    (HMul.hMul
+      (HMul.hMul (DFunLike.coe (AddMonoidAlgebra.coeff (ScottishTwenty.Descent.denominator z)) r)
+        (Nat.cast (Nat.choose r j))) (HPow.hPow Y j)))) :=
+  _
+
+theorem ScottishTwenty.Descent.scalar_of_coefficients :
+  forall {B R ι : Type 0} [inst._@.LocalPerfectoid.TwentyDescentCoefficient.1262350254._hygCtx._hyg.5 : CommRing B]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.1262350254._hygCtx._hyg.8 : CommRing R]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.1262350254._hygCtx._hyg.11 : Algebra B R]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.1262350254._hygCtx._hyg.15 : Fintype ι] (z y : ι → R) (Y : R),
+  (forall (i : ι), Membership.mem (Ideal.radical (Ideal.span (Singleton.singleton (z i)))) (HSub.hSub Y (y i))) →
+  (forall (d : Nat → B),
+  (forall (n : Nat),
+    Eq (DFunLike.coe (Algebra.algebraMap B R) (d n))
+      (DFunLike.coe (AddMonoidAlgebra.coeff (ScottishTwenty.Descent.denominator z)) n)) →
+  Eq (d (OfNat.ofNat 0)) (OfNat.ofNat 0) → Exists (fun (n : Nat) => Eq (d n) (OfNat.ofNat 1)) → (forall (n j : Nat),
+    Membership.mem (RingHom.range (Algebra.algebraMap B R))
+      (DFunLike.coe
+        (AddMonoidAlgebra.coeff (DFunLike.coe (AddMonoidAlgebra.coeff (ScottishTwenty.Descent.deformation z y)) n))
+        j)) →
+  (forall (q : Ideal B) [hq : Ideal.IsPrime q]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.1262350254._hygCtx._hyg.119 :
+      PerfectField (Ideal.ResidueField q)],
+  ScottishTwenty.Descent.ScalarFibre q Y)) :=
+  _
+
+theorem ScottishTwenty.Descent.descend_collision :
+  forall {B R ι : Type 0} [inst._@.LocalPerfectoid.TwentyDescentCoefficient.308553056._hygCtx._hyg.5 : CommRing B]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.308553056._hygCtx._hyg.8 : CommRing R]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.308553056._hygCtx._hyg.11 : Algebra B R]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.308553056._hygCtx._hyg.15 : Algebra.IsIntegral B R]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.308553056._hygCtx._hyg.19 : IsReduced R]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.308553056._hygCtx._hyg.22 : Fintype ι],
+  Function.Injective (DFunLike.coe (Algebra.algebraMap B R)) → ScottishTwenty.SwanSeminormal B → (forall (q :
+        Ideal B) [inst._@.LocalPerfectoid.TwentyDescentCoefficient.308553056._hygCtx._hyg.38 : Ideal.IsPrime q],
+    PerfectField (Ideal.ResidueField q)) →
+  (forall (z y : ι → R) (Y : R),
+  Eq (Finset.prod Finset.univ (fun {b : ι} => z b)) (OfNat.ofNat 0) → (forall (i : ι),
+    Membership.mem (Ideal.radical (Ideal.span (Singleton.singleton (z i)))) (HSub.hSub Y (y i))) →
+  (forall (n : Nat),
+    Membership.mem (RingHom.range (Algebra.algebraMap B R))
+      (DFunLike.coe (AddMonoidAlgebra.coeff (ScottishTwenty.Descent.denominator z)) n)) →
+  (forall (n j : Nat),
+    Membership.mem (RingHom.range (Algebra.algebraMap B R))
+      (DFunLike.coe
+        (AddMonoidAlgebra.coeff (DFunLike.coe (AddMonoidAlgebra.coeff (ScottishTwenty.Descent.deformation z y)) n))
+        j)) →
+  Exists (fun (b : B) => Eq (DFunLike.coe (Algebra.algebraMap B R) b) Y)) :=
+  _
+
+theorem ScottishTwenty.Descent.equivariant_coefficients :
+  forall {B R P ι G : Type 0} [inst._@.LocalPerfectoid.TwentyDescentCoefficient.1285970139._hygCtx._hyg.7 : CommRing B]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.1285970139._hygCtx._hyg.10 : CommRing R]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.1285970139._hygCtx._hyg.13 : CommRing P]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.1285970139._hygCtx._hyg.16 : Algebra B R]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.1285970139._hygCtx._hyg.20 : Fintype ι]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.1285970139._hygCtx._hyg.23 : Group G]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.1285970139._hygCtx._hyg.26 : MulAction G ι]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.1285970139._hygCtx._hyg.30 : MulSemiringAction G P]
+    (s : RingHom P R),
+  (forall (a : P),
+    (forall (g : G), Eq (HSMul.hSMul g a) a) → Membership.mem (RingHom.range (Algebra.algebraMap B R))
+      (DFunLike.coe s a)) →
+  (forall (b : B) (x y : ι → P),
+  (forall (g : G) (i : ι), Eq (HSMul.hSMul g (x i)) (x (HSMul.hSMul g i))) → (forall (g : G) (i : ι),
+    Eq (HSMul.hSMul g (y i)) (y (HSMul.hSMul g i))) →
+  (let z : ι → R := fun (i : ι) => HSub.hSub (DFunLike.coe (Algebra.algebraMap B R) b) (DFunLike.coe s (x i));
+  And
+    (forall (n : Nat),
+    Membership.mem (RingHom.range (Algebra.algebraMap B R))
+      (DFunLike.coe (AddMonoidAlgebra.coeff (ScottishTwenty.Descent.denominator z)) n))
+    (forall (n j : Nat),
+    Membership.mem (RingHom.range (Algebra.algebraMap B R))
+      (DFunLike.coe
+        (AddMonoidAlgebra.coeff
+          (DFunLike.coe
+            (AddMonoidAlgebra.coeff (ScottishTwenty.Descent.deformation z (Function.comp (DFunLike.coe s) y))) n))
+        j)))) :=
+  _
+
+theorem ScottishTwenty.Descent.descend_equivariant :
+  forall {B R P ι G : Type 0} [inst._@.LocalPerfectoid.TwentyDescentCoefficient.2066672121._hygCtx._hyg.7 : CommRing B]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.2066672121._hygCtx._hyg.10 : CommRing R]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.2066672121._hygCtx._hyg.13 : CommRing P]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.2066672121._hygCtx._hyg.16 : Algebra B R]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.2066672121._hygCtx._hyg.20 : Fintype ι]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.2066672121._hygCtx._hyg.23 : Group G]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.2066672121._hygCtx._hyg.26 : MulAction G ι]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.2066672121._hygCtx._hyg.30 : MulSemiringAction G P]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.2066672121._hygCtx._hyg.34 : IsReduced R]
+    [inst._@.LocalPerfectoid.TwentyDescentCoefficient.2066672121._hygCtx._hyg.37 : Algebra.IsIntegral B R],
+  Function.Injective (DFunLike.coe (Algebra.algebraMap B R)) → ScottishTwenty.SwanSeminormal B → (forall (q :
+        Ideal B) [inst._@.LocalPerfectoid.TwentyDescentCoefficient.2066672121._hygCtx._hyg.54 : Ideal.IsPrime q],
+    PerfectField (Ideal.ResidueField q)) →
+  (forall (e : RingHom (ι → P) R),
+  (forall (a : P),
+    (forall (g : G), Eq (HSMul.hSMul g a) a) → Membership.mem (RingHom.range (Algebra.algebraMap B R))
+      (DFunLike.coe e (fun (x._@.LocalPerfectoid.TwentyDescentCoefficient.2066672121._hygCtx._hyg.102 : ι) => a))) →
+  (forall (b : B) (x y : ι → P),
+  Eq (DFunLike.coe e x) (DFunLike.coe (Algebra.algebraMap B R) b) → (forall (g : G) (i : ι),
+    Eq (HSMul.hSMul g (x i)) (x (HSMul.hSMul g i))) →
+  (forall (g : G) (i : ι), Eq (HSMul.hSMul g (y i)) (y (HSMul.hSMul g i))) → (forall (i j : ι),
+    Membership.mem (Ideal.radical (Ideal.span (Singleton.singleton (HSub.hSub (x i) (x j)))))
+      (HSub.hSub (y i) (y j))) →
+  Exists (fun (a : B) => Eq (DFunLike.coe (Algebra.algebraMap B R) a) (DFunLike.coe e y)))) :=
+  _
+
+theorem ScottishTwenty.Descent.presentation_of_cover :
+  forall {p : Nat} [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.5 : Fact (Nat.Prime p)]
+    {A B P R ι G : Type 0} [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.14 : CommRing A]
+    [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.17 : CommRing B]
+    [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.20 : TopologicalSpace A]
+    [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.23 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.26 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.29 : Algebra A B]
+    [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.33 : CommRing P]
+    [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.36 : UniformSpace P]
+    [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.39 : IsUniformAddGroup P]
+    [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.42 : IsTopologicalRing P]
+    [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.45 : TauCeti.Huber.IsTateRing P]
+    [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.48 : CompleteSpace P]
+    [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.51 : T2Space P]
+    [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.54 : TauCeti.Perfectoid.IsPerfectoidTateRing p P]
+    [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.58 : Fintype ι]
+    [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.61 : Group G]
+    [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.64 : Fintype G]
+    [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.67 : MulAction G ι]
+    [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.71 : MulSemiringAction G P]
+    [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.75 : CommRing R]
+    [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.78 : Algebra B R]
+    [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.82 : Algebra.IsIntegral B R]
+    [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.86 : IsReduced R]
+    (v : TauCeti.Perfectoid.PseudoUniformizerRoots p A)
+    (b : Subtype (fun (x : B) => Membership.mem (ScottishTwenty.plus A B) x)),
+  ScottishTwenty.SwanSeminormal B → (forall (q : Ideal B)
+      [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.101 : Ideal.IsPrime q],
+    PerfectField (Ideal.ResidueField q)) →
+  (forall (C : Subalgebra P (ι → P))
+    [inst._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.112 :
+      MulSemiringAction G
+        (Subtype
+          (fun (x : Subtype (fun (x : ι → P) => Membership.mem C x)) =>
+          Membership.mem (ScottishTwenty.plus P (Subtype (fun (x : ι → P) => Membership.mem C x))) x))],
+  ScottishTwenty.Collision.AlgebraicApproximation p
+      (Subtype (fun (x : P) => Membership.mem (TauCeti.Huber.powerBoundedSubring P) x)) →
+  ScottishTwenty.Split.SquareCube C → (forall (s :
+      RingHom (Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x))
+        (Subtype (fun (x : P) => Membership.mem (TauCeti.Huber.powerBoundedSubring P) x))),
+  RingHom.IsIntegral s → TauCeti.Huber.IsPseudoUniformizer
+      (Subtype.val (DFunLike.coe s (TauCeti.Perfectoid.PseudoUniformizerRoots.rootPB v (OfNat.ofNat 0)))) →
+  (forall (a : Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x)) (g : G),
+    Eq
+      (DFunLike.coe
+        (MulSemiringAction.toRingHom G
+          (Subtype
+            (fun (x : Subtype (fun (x : ι → P) => Membership.mem C x)) =>
+            Membership.mem (ScottishTwenty.plus P (Subtype (fun (x : ι → P) => Membership.mem C x))) x)) g)
+        (ScottishTwenty.parameter (Subtype (fun (x : ι → P) => Membership.mem C x)) (DFunLike.coe s a)))
+      (ScottishTwenty.parameter (Subtype (fun (x : ι → P) => Membership.mem C x)) (DFunLike.coe s a))) →
+  (forall (x :
+      Subtype
+        (fun (x :
+            Subtype
+              (fun (x : Subtype (fun (x : ι → P) => Membership.mem C x)) =>
+              Membership.mem (ScottishTwenty.plus P (Subtype (fun (x : ι → P) => Membership.mem C x))) x)) =>
+        Membership.mem
+          (FixedPoints.subring
+            (Subtype
+              (fun (x : Subtype (fun (x : ι → P) => Membership.mem C x)) =>
+              Membership.mem (ScottishTwenty.plus P (Subtype (fun (x : ι → P) => Membership.mem C x))) x)) G) x)),
+  (forall (y :
+        Subtype
+          (fun (x :
+              Subtype
+                (fun (x : Subtype (fun (x : ι → P) => Membership.mem C x)) =>
+                Membership.mem (ScottishTwenty.plus P (Subtype (fun (x : ι → P) => Membership.mem C x))) x)) =>
+          Membership.mem
+            (FixedPoints.subring
+              (Subtype
+                (fun (x : Subtype (fun (x : ι → P) => Membership.mem C x)) =>
+                Membership.mem (ScottishTwenty.plus P (Subtype (fun (x : ι → P) => Membership.mem C x))) x)) G) x))
+      (g : G) (i : ι),
+    Eq (HSMul.hSMul g (Subtype.val (Subtype.val (Subtype.val y)) i))
+      (Subtype.val (Subtype.val (Subtype.val y)) (HSMul.hSMul g i))) →
+  (forall (y :
+        Subtype
+          (fun (x :
+              Subtype
+                (fun (x : Subtype (fun (x : ι → P) => Membership.mem C x)) =>
+                Membership.mem (ScottishTwenty.plus P (Subtype (fun (x : ι → P) => Membership.mem C x))) x)) =>
+          Membership.mem
+            (FixedPoints.subring
+              (Subtype
+                (fun (x : Subtype (fun (x : ι → P) => Membership.mem C x)) =>
+                Membership.mem (ScottishTwenty.plus P (Subtype (fun (x : ι → P) => Membership.mem C x))) x)) G) x))
+      (i j : ι),
+    Membership.mem
+      (Ideal.radical
+        (Ideal.span
+          (Singleton.singleton
+            (HSub.hSub (Subtype.val (Subtype.val (Subtype.val x)) i) (Subtype.val (Subtype.val (Subtype.val x)) j)))))
+      (HSub.hSub (Subtype.val (Subtype.val (Subtype.val y)) i) (Subtype.val (Subtype.val (Subtype.val y)) j))) →
+  Function.Injective (DFunLike.coe (Algebra.algebraMap B R)) → (forall (e : RingHom (ι → P) R),
+  (forall (a : P),
+    (forall (g : G), Eq (HSMul.hSMul g a) a) → Membership.mem (RingHom.range (Algebra.algebraMap B R))
+      (DFunLike.coe e (fun (x._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.309 : ι) => a))) →
+  (forall (a : Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x)),
+    Eq
+      (DFunLike.coe e
+        (fun (x._@.LocalPerfectoid.TwentyDescentCover.402627915._hygCtx._hyg.324 : ι) =>
+        Subtype.val (DFunLike.coe s a)))
+      (DFunLike.coe (Algebra.algebraMap B R)
+        (DFunLike.coe
+          (Algebra.algebraMap (Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x)) B)
+          a))) →
+  Eq (DFunLike.coe e (Subtype.val (Subtype.val (Subtype.val x))))
+      (DFunLike.coe (Algebra.algebraMap B R) (Subtype.val b)) →
+  ScottishTwenty.Descent.HasPresentation p v b)))) :=
+  _
+
+theorem ScottishTwentyFive.field_bound.{u_1} :
+  forall {L : Type u_1} [inst._@.LocalPerfectoid.TwentyFiveNormal.1557741715._hygCtx._hyg.3 : Field L] (p : Nat)
+    [hp : Fact (Nat.Prime p)] [inst._@.LocalPerfectoid.TwentyFiveNormal.1557741715._hygCtx._hyg.11 : CharP L p]
+    (σ : RingHom L L) {d : Nat},
+  Eq (Module.finrank (Subtype (fun (x : L) => Membership.mem (RingHom.fieldRange (frobenius L p)) x)) L)
+      (HPow.hPow p d) →
+  (forall (x : L) (n : Nat),
+  Exists (fun (y : L) => Eq (DFunLike.coe (HPow.hPow σ n) x) (HPow.hPow y p)) → Exists
+    (fun (y : L) => Eq (DFunLike.coe (HPow.hPow σ d) x) (HPow.hPow y p))) :=
+  _
+
+theorem ScottishTwentyFive.normal_bound.{u_1} :
+  forall {D : Type u_1} [inst._@.LocalPerfectoid.TwentyFiveNormal.3581361525._hygCtx._hyg.3 : CommRing D]
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.3581361525._hygCtx._hyg.6 : IsDomain D] (p : Nat)
+    [hp : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.3581361525._hygCtx._hyg.14 : CharP (FractionRing D) p] (σ : RingHom D D)
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.3581361525._hygCtx._hyg.26 : IsIntegrallyClosed D],
+  Function.Injective (DFunLike.coe σ) → (forall {d : Nat},
+  Eq
+      (Module.finrank
+        (Subtype (fun (x : FractionRing D) => Membership.mem (RingHom.fieldRange (frobenius (FractionRing D) p)) x))
+        (FractionRing D)) (HPow.hPow p d) →
+  (forall (x : D) (n : Nat),
+  Exists (fun (y : D) => Eq (DFunLike.coe (HPow.hPow σ n) x) (HPow.hPow y p)) → Exists
+    (fun (y : D) => Eq (DFunLike.coe (HPow.hPow σ d) x) (HPow.hPow y p)))) :=
+  _
+
+theorem ScottishTwentyFive.normal_criterion.{u_1} :
+  forall {D : Type u_1} [inst._@.LocalPerfectoid.TwentyFiveNormal.1326393301._hygCtx._hyg.3 : CommRing D]
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.1326393301._hygCtx._hyg.6 : IsDomain D] (p : Nat)
+    [hp : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.1326393301._hygCtx._hyg.14 : CharP (FractionRing D) p] (σ : RingHom D D)
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.1326393301._hygCtx._hyg.26 : IsIntegrallyClosed D],
+  Function.Injective (DFunLike.coe σ) → (forall {d : Nat},
+  Eq
+      (Module.finrank
+        (Subtype (fun (x : FractionRing D) => Membership.mem (RingHom.fieldRange (frobenius (FractionRing D) p)) x))
+        (FractionRing D)) (HPow.hPow p d) →
+  Iff (Function.Surjective (fun (x : ScottishTwentyFive.Tower σ) => HPow.hPow x p))
+    (forall (x : D), Exists (fun (y : D) => Eq (DFunLike.coe (HPow.hPow σ d) x) (HPow.hPow y p)))) :=
+  _
+
+theorem ScottishTwentyFive.Presentation.normal_test.{u_1 u_2 u_3 u_4} :
+  forall {A : Type u_1} {B : Type u_2} {D : Type u_3} {I : Type u_4}
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.3632791922._hygCtx._hyg.6 : CommRing A]
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.3632791922._hygCtx._hyg.9 : UniformSpace A]
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.3632791922._hygCtx._hyg.12 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.3632791922._hygCtx._hyg.15 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.3632791922._hygCtx._hyg.18 : CommRing B]
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.3632791922._hygCtx._hyg.21 : UniformSpace B]
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.3632791922._hygCtx._hyg.24 : IsTopologicalRing B]
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.3632791922._hygCtx._hyg.27 : TauCeti.Huber.IsTateRing B]
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.3632791922._hygCtx._hyg.30 : CompleteSpace B]
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.3632791922._hygCtx._hyg.33 : T2Space B]
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.3632791922._hygCtx._hyg.36 : IsUniformAddGroup B]
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.3632791922._hygCtx._hyg.39 : TauCeti.Huber.IsUniform B]
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.3632791922._hygCtx._hyg.42 : CommRing D]
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.3632791922._hygCtx._hyg.45 : IsDomain D]
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.3632791922._hygCtx._hyg.48 : IsIntegrallyClosed D]
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.3632791922._hygCtx._hyg.51 : Fintype I]
+    {σ :
+      RingHom (Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x))
+        (Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x))} {ι : Nat → RingHom A B},
+  ScottishTwentyFive.Presentation σ ι → (forall (p : Nat)
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.3632791922._hygCtx._hyg.76 : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.TwentyFiveNormal.3632791922._hygCtx._hyg.79 : CharP (FractionRing D) p]
+    {r : RingHom (Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x)) D} {τ : RingHom D D}
+    {t : I → Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x)},
+  ScottishTwentyFive.ReductionData p σ r τ t → Function.Injective (DFunLike.coe τ) → (forall {d : Nat},
+  Eq
+      (Module.finrank
+        (Subtype (fun (x : FractionRing D) => Membership.mem (RingHom.fieldRange (frobenius (FractionRing D) p)) x))
+        (FractionRing D)) (HPow.hPow p d) →
+  Iff (TauCeti.Perfectoid.IsPerfectoidTateRing p B)
+    (forall (i : I),
+    Exists (fun (y : D) => Eq (DFunLike.coe (HPow.hPow τ d) (DFunLike.coe r (t i))) (HPow.hPow y p))))) :=
+  _
+
+theorem ScottishTwentyFive.exists_height.{u_1} :
+  forall {D : Type u_1} [inst._@.LocalPerfectoid.TwentyFiveSingular.896153270._hygCtx._hyg.3 : CommRing D]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.896153270._hygCtx._hyg.6 : IsDomain D] (p : Nat)
+    [hp : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.896153270._hygCtx._hyg.14 : CharP (FractionRing D) p]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.896153270._hygCtx._hyg.21 :
+      IsNoetherian D (Subtype (fun (x : FractionRing D) => Membership.mem (integralClosure D (FractionRing D)) x))],
+  Exists (fun (e : Nat) => ScottishTwentyFive.HeightBound p e) :=
+  _
+
+theorem ScottishTwentyFive.clear_delay.{u_1} :
+  forall {D : Type u_1} [inst._@.LocalPerfectoid.TwentyFiveSingular.565299537._hygCtx._hyg.3 : CommRing D]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.565299537._hygCtx._hyg.6 : IsDomain D] (p : Nat) {e n : Nat},
+  ScottishTwentyFive.HeightBound p e → (forall (σ : RingHom D D),
+  Function.Injective (DFunLike.coe σ) → (forall (x : D),
+    Exists
+      (fun (y : FractionRing D) =>
+      Eq (DFunLike.coe (Algebra.algebraMap D (FractionRing D)) (DFunLike.coe (HPow.hPow σ n) x)) (HPow.hPow y p))) →
+  (forall (x : D),
+  Exists
+    (fun (y : D) => Eq (DFunLike.coe (HPow.hPow σ (HMul.hMul n (HAdd.hAdd e (OfNat.ofNat 1)))) x) (HPow.hPow y p)))) :=
+  _
+
+theorem ScottishTwentyFive.rational_bound.{u_1} :
+  forall {D : Type u_1} [inst._@.LocalPerfectoid.TwentyFiveSingular.3138133840._hygCtx._hyg.3 : CommRing D]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.3138133840._hygCtx._hyg.6 : IsDomain D] (p : Nat)
+    [hp : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.3138133840._hygCtx._hyg.14 : CharP (FractionRing D) p]
+    (σ : RingHom D D),
+  Function.Injective (DFunLike.coe σ) → (forall {d : Nat},
+  Eq
+      (Module.finrank
+        (Subtype (fun (x : FractionRing D) => Membership.mem (RingHom.fieldRange (frobenius (FractionRing D) p)) x))
+        (FractionRing D)) (HPow.hPow p d) →
+  (forall (x : D) (n : Nat),
+  Exists
+      (fun (y : FractionRing D) =>
+      Eq (DFunLike.coe (Algebra.algebraMap D (FractionRing D)) (DFunLike.coe (HPow.hPow σ n) x)) (HPow.hPow y p)) →
+  Exists
+    (fun (y : FractionRing D) =>
+    Eq (DFunLike.coe (Algebra.algebraMap D (FractionRing D)) (DFunLike.coe (HPow.hPow σ d) x)) (HPow.hPow y p)))) :=
+  _
+
+theorem ScottishTwentyFive.generic_test.{u_1} :
+  forall {D : Type u_1} [inst._@.LocalPerfectoid.TwentyFiveSingular.273476895._hygCtx._hyg.3 : CommRing D]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.273476895._hygCtx._hyg.6 : IsDomain D] (p : Nat)
+    [hp : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.273476895._hygCtx._hyg.14 : CharP (FractionRing D) p]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.273476895._hygCtx._hyg.21 :
+      IsNoetherian D (Subtype (fun (x : FractionRing D) => Membership.mem (integralClosure D (FractionRing D)) x))]
+    (σ : RingHom D D),
+  Function.Injective (DFunLike.coe σ) → (forall {d : Nat},
+  Eq
+      (Module.finrank
+        (Subtype (fun (x : FractionRing D) => Membership.mem (RingHom.fieldRange (frobenius (FractionRing D) p)) x))
+        (FractionRing D)) (HPow.hPow p d) →
+  Iff (Function.Surjective (fun (x : ScottishTwentyFive.Tower σ) => HPow.hPow x p))
+    (forall (x : D),
+    Exists
+      (fun (y : FractionRing D) =>
+      Eq (DFunLike.coe (Algebra.algebraMap D (FractionRing D)) (DFunLike.coe (HPow.hPow σ d) x)) (HPow.hPow y p)))) :=
+  _
+
+theorem ScottishTwentyFive.Isometric.generic_affinoid.{u_1} :
+  forall {D : Type u_1} [inst._@.LocalPerfectoid.TwentyFiveSingular.322276211._hygCtx._hyg.3 : CommRing D]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.322276211._hygCtx._hyg.6 : IsDomain D] (p : Nat)
+    [hp : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.322276211._hygCtx._hyg.14 : CharP (FractionRing D) p] {A I : Type 0}
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.322276211._hygCtx._hyg.23 : NormedCommRing A]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.322276211._hygCtx._hyg.26 : NormMulClass A]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.322276211._hygCtx._hyg.29 : NormOneClass A]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.322276211._hygCtx._hyg.32 : IsUltrametricDist A]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.322276211._hygCtx._hyg.35 : TauCeti.Huber.IsTateRing A]
+    (f : RingHom A A) (h : (forall (x : A), Eq (Norm.norm (DFunLike.coe f x)) (Norm.norm x)))
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.322276211._hygCtx._hyg.57 : Fintype I]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.322276211._hygCtx._hyg.60 :
+      IsNoetherian D (Subtype (fun (x : FractionRing D) => Membership.mem (integralClosure D (FractionRing D)) x))]
+    {r : RingHom (Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x)) D} {τ : RingHom D D}
+    {t : I → Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x)},
+  ScottishTwentyFive.ReductionData p (ScottishTwentyFive.Isometric.integral f _) r τ t → Function.Injective
+      (DFunLike.coe τ) →
+  (forall {d : Nat},
+  Eq
+      (Module.finrank
+        (Subtype (fun (x : FractionRing D) => Membership.mem (RingHom.fieldRange (frobenius (FractionRing D) p)) x))
+        (FractionRing D)) (HPow.hPow p d) →
+  Iff (ScottishTwentyFive.AffinoidLimit f p)
+    (forall (x : D),
+    Exists
+      (fun (y : FractionRing D) =>
+      Eq (DFunLike.coe (Algebra.algebraMap D (FractionRing D)) (DFunLike.coe (HPow.hPow τ d) x)) (HPow.hPow y p)))) :=
+  _
+
+theorem ScottishTwentyFive.GaussPath.rational_of_perfect_residue.{u_1 u_2 u_3 u_4} :
+  forall {A : Type u_1} [inst._@.LocalPerfectoid.TwentyFiveGauss.727315783._hygCtx._hyg.3 : NormedCommRing A]
+    [inst._@.LocalPerfectoid.TwentyFiveGauss.727315783._hygCtx._hyg.6 : NormMulClass A]
+    [inst._@.LocalPerfectoid.TwentyFiveGauss.727315783._hygCtx._hyg.9 : NormOneClass A]
+    [inst._@.LocalPerfectoid.TwentyFiveGauss.727315783._hygCtx._hyg.12 : IsUltrametricDist A]
+    [inst._@.LocalPerfectoid.TwentyFiveGauss.727315783._hygCtx._hyg.15 : TauCeti.Huber.IsTateRing A] {f : RingHom A A}
+    {H : Type u_2} [inst._@.LocalPerfectoid.TwentyFiveGauss.727315783._hygCtx._hyg.24 : NontriviallyNormedField H]
+    [inst._@.LocalPerfectoid.TwentyFiveGauss.727315783._hygCtx._hyg.27 : IsUltrametricDist H],
+  ScottishTwentyFive.GaussPath f H → (forall (h : (forall (x : A), Eq (Norm.norm (DFunLike.coe f x)) (Norm.norm x))),
+  (forall (b : A), Ne b (OfNat.ofNat 0) → Exists (fun (d : A) => Eq (Norm.norm (HMul.hMul d b)) (OfNat.ofNat 1))) →
+  (forall {D : Type u_3} {I : Type u_4} [inst._@.LocalPerfectoid.TwentyFiveGauss.727315783._hygCtx._hyg.79 : CommRing D]
+    {p : Nat} {r : RingHom (Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x)) D}
+    {τ : RingHom D D} {t : I → Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x)},
+  ScottishTwentyFive.ReductionData p (ScottishTwentyFive.Isometric.integral f _) r τ t →
+  (forall [inst._@.LocalPerfectoid.TwentyFiveGauss.727315783._hygCtx._hyg.115 : IsDomain D],
+  (forall (x : Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x)),
+    Iff (Eq (DFunLike.coe r x) (OfNat.ofNat 0)) (LT.lt (Norm.norm (Subtype.val x)) (OfNat.ofNat 1))) →
+  Function.Surjective (fun (x : Valued.ResidueField H) => HPow.hPow x p) → (forall (z : D),
+  Exists
+    (fun (n : Nat) =>
+    Exists
+      (fun (y : FractionRing D) =>
+      Eq (DFunLike.coe (Algebra.algebraMap D (FractionRing D)) (DFunLike.coe (HPow.hPow τ n) z))
+        (HPow.hPow y p))))))) :=
+  _
+
+theorem ScottishTwentyFive.GaussPath.field_iff_limit.{u_1 u_2 u_3 u_4} :
+  forall {A : Type u_1} [inst._@.LocalPerfectoid.TwentyFiveGauss.2252507474._hygCtx._hyg.3 : NormedCommRing A]
+    [inst._@.LocalPerfectoid.TwentyFiveGauss.2252507474._hygCtx._hyg.6 : NormMulClass A]
+    [inst._@.LocalPerfectoid.TwentyFiveGauss.2252507474._hygCtx._hyg.9 : NormOneClass A]
+    [inst._@.LocalPerfectoid.TwentyFiveGauss.2252507474._hygCtx._hyg.12 : IsUltrametricDist A]
+    [inst._@.LocalPerfectoid.TwentyFiveGauss.2252507474._hygCtx._hyg.15 : TauCeti.Huber.IsTateRing A] {f : RingHom A A}
+    {H : Type u_2} [inst._@.LocalPerfectoid.TwentyFiveGauss.2252507474._hygCtx._hyg.24 : NontriviallyNormedField H]
+    [inst._@.LocalPerfectoid.TwentyFiveGauss.2252507474._hygCtx._hyg.27 : IsUltrametricDist H],
+  ScottishTwentyFive.GaussPath f H → (forall (h : (forall (x : A), Eq (Norm.norm (DFunLike.coe f x)) (Norm.norm x))),
+  (forall (b : A), Ne b (OfNat.ofNat 0) → Exists (fun (d : A) => Eq (Norm.norm (HMul.hMul d b)) (OfNat.ofNat 1))) →
+  (forall {D : Type u_3} {I : Type u_4}
+    [inst._@.LocalPerfectoid.TwentyFiveGauss.2252507474._hygCtx._hyg.79 : CommRing D]
+    [inst._@.LocalPerfectoid.TwentyFiveGauss.2252507474._hygCtx._hyg.82 : Fintype I] {p : Nat} [hp : Fact (Nat.Prime p)]
+    {r : RingHom (Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x)) D} {τ : RingHom D D}
+    {t : I → Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x)},
+  ScottishTwentyFive.ReductionData p (ScottishTwentyFive.Isometric.integral f _) r τ t →
+  (forall [inst._@.LocalPerfectoid.TwentyFiveGauss.2252507474._hygCtx._hyg.115 : CompleteSpace H]
+    [inst._@.LocalPerfectoid.TwentyFiveGauss.2252507474._hygCtx._hyg.118 : IsDomain D]
+    [inst._@.LocalPerfectoid.TwentyFiveGauss.2252507474._hygCtx._hyg.121 : IsIntegrallyClosed D],
+  (forall (x : Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x)),
+    Iff (Eq (DFunLike.coe r x) (OfNat.ofNat 0)) (LT.lt (Norm.norm (Subtype.val x)) (OfNat.ofNat 1))) →
+  Iff (TauCeti.Perfectoid.IsPerfectoidField p H)
+    (TauCeti.Perfectoid.IsPerfectoidTateRing p (ScottishTwentyFive.Isometric.Limit f _))))) :=
+  _
+
+theorem ScottishTwentyFive.GaussPath.singular.{u_1 u_2} :
+  forall {D : Type u_1} [inst._@.LocalPerfectoid.TwentyFiveSingular.3578148385._hygCtx._hyg.3 : CommRing D]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.3578148385._hygCtx._hyg.6 : IsDomain D] (p : Nat)
+    [hp : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.3578148385._hygCtx._hyg.14 : CharP (FractionRing D) p] {A I : Type 0}
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.3578148385._hygCtx._hyg.23 : NormedCommRing A]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.3578148385._hygCtx._hyg.26 : NormMulClass A]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.3578148385._hygCtx._hyg.29 : NormOneClass A]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.3578148385._hygCtx._hyg.32 : IsUltrametricDist A]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.3578148385._hygCtx._hyg.35 : TauCeti.Huber.IsTateRing A]
+    (f : RingHom A A) (h : (forall (x : A), Eq (Norm.norm (DFunLike.coe f x)) (Norm.norm x)))
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.3578148385._hygCtx._hyg.57 : Fintype I]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.3578148385._hygCtx._hyg.60 :
+      IsNoetherian D (Subtype (fun (x : FractionRing D) => Membership.mem (integralClosure D (FractionRing D)) x))]
+    {r : RingHom (Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x)) D} {τ : RingHom D D}
+    {t : I → Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x)},
+  ScottishTwentyFive.ReductionData p (ScottishTwentyFive.Isometric.integral f _) r τ t → (forall {H : Type u_2}
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.3578148385._hygCtx._hyg.97 : NontriviallyNormedField H]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.3578148385._hygCtx._hyg.100 : IsUltrametricDist H]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.3578148385._hygCtx._hyg.103 : CompleteSpace H],
+  ScottishTwentyFive.GaussPath f H → (forall (b : A),
+    Ne b (OfNat.ofNat 0) → Exists (fun (a : A) => Eq (Norm.norm (HMul.hMul a b)) (OfNat.ofNat 1))) →
+  (forall (x : Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x)),
+    Iff (Eq (DFunLike.coe r x) (OfNat.ofNat 0)) (LT.lt (Norm.norm (Subtype.val x)) (OfNat.ofNat 1))) →
+  Function.Injective (DFunLike.coe τ) → (forall {d : Nat},
+  Eq
+      (Module.finrank
+        (Subtype (fun (x : FractionRing D) => Membership.mem (RingHom.fieldRange (frobenius (FractionRing D) p)) x))
+        (FractionRing D)) (HPow.hPow p d) →
+  Iff (PerfectRing (Valued.ResidueField H) p)
+    (TauCeti.Perfectoid.IsPerfectoidTateRing p (ScottishTwentyFive.Isometric.Limit f _)))) :=
+  _
+
+theorem ScottishTwentyFive.GaussPath.affinoid_iff.{u_1 u_2} :
+  forall {D : Type u_1} [inst._@.LocalPerfectoid.TwentyFiveSingular.2466597922._hygCtx._hyg.3 : CommRing D]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.2466597922._hygCtx._hyg.6 : IsDomain D] (p : Nat)
+    [hp : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.2466597922._hygCtx._hyg.14 : CharP (FractionRing D) p] {A I : Type 0}
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.2466597922._hygCtx._hyg.23 : NormedCommRing A]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.2466597922._hygCtx._hyg.26 : NormMulClass A]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.2466597922._hygCtx._hyg.29 : NormOneClass A]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.2466597922._hygCtx._hyg.32 : IsUltrametricDist A]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.2466597922._hygCtx._hyg.35 : TauCeti.Huber.IsTateRing A]
+    (f : RingHom A A) (h : (forall (x : A), Eq (Norm.norm (DFunLike.coe f x)) (Norm.norm x)))
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.2466597922._hygCtx._hyg.57 : Fintype I]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.2466597922._hygCtx._hyg.60 :
+      IsNoetherian D (Subtype (fun (x : FractionRing D) => Membership.mem (integralClosure D (FractionRing D)) x))]
+    {r : RingHom (Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x)) D} {τ : RingHom D D}
+    {t : I → Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x)},
+  ScottishTwentyFive.ReductionData p (ScottishTwentyFive.Isometric.integral f _) r τ t → (forall {H : Type u_2}
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.2466597922._hygCtx._hyg.97 : NontriviallyNormedField H]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.2466597922._hygCtx._hyg.100 : IsUltrametricDist H]
+    [inst._@.LocalPerfectoid.TwentyFiveSingular.2466597922._hygCtx._hyg.103 : CompleteSpace H],
+  ScottishTwentyFive.GaussPath f H → (forall (b : A),
+    Ne b (OfNat.ofNat 0) → Exists (fun (a : A) => Eq (Norm.norm (HMul.hMul a b)) (OfNat.ofNat 1))) →
+  (forall (x : Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x)),
+    Iff (Eq (DFunLike.coe r x) (OfNat.ofNat 0)) (LT.lt (Norm.norm (Subtype.val x)) (OfNat.ofNat 1))) →
+  Function.Injective (DFunLike.coe τ) → (forall {d : Nat},
+  Eq
+      (Module.finrank
+        (Subtype (fun (x : FractionRing D) => Membership.mem (RingHom.fieldRange (frobenius (FractionRing D) p)) x))
+        (FractionRing D)) (HPow.hPow p d) →
+  Iff (TauCeti.Perfectoid.IsPerfectoidField p H) (ScottishTwentyFive.AffinoidLimit f p))) :=
+  _
+
+theorem ScottishTwentyFive.Disc.gauss_iff.{u_1 u_2 u_3} :
+  forall {I : Type u_1} {K : Type u_2}
+    [inst._@.LocalPerfectoid.TwentyFivePoint.3896966828._hygCtx._hyg.4 : NontriviallyNormedField K]
+    [inst._@.LocalPerfectoid.TwentyFivePoint.3896966828._hygCtx._hyg.7 : IsUltrametricDist K]
+    [inst._@.LocalPerfectoid.TwentyFivePoint.3896966828._hygCtx._hyg.10 : CompleteSpace K]
+    [inst._@.LocalPerfectoid.TwentyFivePoint.3896966828._hygCtx._hyg.13 : Fintype I]
+    (F :
+      AlgHom K (Subtype (fun (x : MvPowerSeries I K) => Membership.mem (ScottishTwentyFive.Disc.Tate I K) x))
+        (Subtype (fun (x : MvPowerSeries I K) => Membership.mem (ScottishTwentyFive.Disc.Tate I K) x)))
+    (hfin : AlgHom.Finite F) (hflat : RingHom.Flat (AlgHom.toRingHom F)) (p : Nat)
+    [inst._@.LocalPerfectoid.TwentyFivePoint.3896966828._hygCtx._hyg.37 : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.TwentyFivePoint.3896966828._hygCtx._hyg.40 : TauCeti.Perfectoid.IsPerfectoidField p K]
+    {H : Type u_3} [inst._@.LocalPerfectoid.TwentyFivePoint.3896966828._hygCtx._hyg.45 : NontriviallyNormedField H]
+    [inst._@.LocalPerfectoid.TwentyFivePoint.3896966828._hygCtx._hyg.48 : IsUltrametricDist H]
+    [inst._@.LocalPerfectoid.TwentyFivePoint.3896966828._hygCtx._hyg.51 : CompleteSpace H],
+  ScottishTwentyFive.GaussPath (AlgHom.toRingHom F) H → Iff (TauCeti.Perfectoid.IsPerfectoidField p H)
+    (TauCeti.Perfectoid.IsPerfectoidTateRing p (ScottishTwentyFive.Disc.completedTower F _ _)) :=
+  _
+
+theorem ScottishTwentyFive.Disc.problem25_point.{u_1 u_2} :
+  forall {I : Type u_1} {K : Type u_2}
+    [inst._@.LocalPerfectoid.TwentyFivePoint.3903088375._hygCtx._hyg.4 : NontriviallyNormedField K]
+    [inst._@.LocalPerfectoid.TwentyFivePoint.3903088375._hygCtx._hyg.7 : IsUltrametricDist K]
+    [inst._@.LocalPerfectoid.TwentyFivePoint.3903088375._hygCtx._hyg.10 : CompleteSpace K]
+    [inst._@.LocalPerfectoid.TwentyFivePoint.3903088375._hygCtx._hyg.13 : Fintype I]
+    (F :
+      AlgHom K (Subtype (fun (x : MvPowerSeries I K) => Membership.mem (ScottishTwentyFive.Disc.Tate I K) x))
+        (Subtype (fun (x : MvPowerSeries I K) => Membership.mem (ScottishTwentyFive.Disc.Tate I K) x)))
+    (hfin : AlgHom.Finite F) (hflat : RingHom.Flat (AlgHom.toRingHom F)) (p : Nat)
+    [inst._@.LocalPerfectoid.TwentyFivePoint.3903088375._hygCtx._hyg.37 : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.TwentyFivePoint.3903088375._hygCtx._hyg.40 : TauCeti.Perfectoid.IsPerfectoidField p K],
+  Iff (TauCeti.Perfectoid.IsPerfectoidField p (ScottishTwentyFive.Disc.pointField F _ _))
+    (forall (a i : I),
+    Eq
+      (DFunLike.coe (MvPolynomial.pderiv i)
+        (DFunLike.coe (HPow.hPow (AlgHom.toRingHom (ScottishTwentyFive.Disc.specialFibre F _ _)) (Fintype.card I))
+          (MvPolynomial.X a))) (OfNat.ofNat 0)) :=
+  _
+
+theorem ScottishTwentyFive.Disc.problem25_residue.{u_1 u_2} :
+  forall {I : Type u_1} {K : Type u_2}
+    [inst._@.LocalPerfectoid.TwentyFivePoint.1310735402._hygCtx._hyg.4 : NontriviallyNormedField K]
+    [inst._@.LocalPerfectoid.TwentyFivePoint.1310735402._hygCtx._hyg.7 : IsUltrametricDist K]
+    [inst._@.LocalPerfectoid.TwentyFivePoint.1310735402._hygCtx._hyg.10 : CompleteSpace K]
+    [inst._@.LocalPerfectoid.TwentyFivePoint.1310735402._hygCtx._hyg.13 : Fintype I]
+    (F :
+      AlgHom K (Subtype (fun (x : MvPowerSeries I K) => Membership.mem (ScottishTwentyFive.Disc.Tate I K) x))
+        (Subtype (fun (x : MvPowerSeries I K) => Membership.mem (ScottishTwentyFive.Disc.Tate I K) x)))
+    (hfin : AlgHom.Finite F) (hflat : RingHom.Flat (AlgHom.toRingHom F)) (p : Nat)
+    [inst._@.LocalPerfectoid.TwentyFivePoint.1310735402._hygCtx._hyg.37 : Fact (Nat.Prime p)]
+    [inst._@.LocalPerfectoid.TwentyFivePoint.1310735402._hygCtx._hyg.40 : TauCeti.Perfectoid.IsPerfectoidField p K],
+  Iff (PerfectRing (ScottishTwentyFive.Disc.normResidue (ScottishTwentyFive.Disc.pointField F _ _)) p)
+    (TauCeti.Perfectoid.IsPerfectoidTateRing p (ScottishTwentyFive.Disc.completedTower F _ _)) :=
+  _
+
+theorem ScottishThirty.Patching.Endpoint.dense_liftable :
+  forall {«𝕜» B D ι : Type 0}
+    [inst._@.LocalPerfectoid.ThirtyNext.3276038882._hygCtx._hyg.6 : NontriviallyNormedField «𝕜»]
+    [inst._@.LocalPerfectoid.ThirtyNext.3276038882._hygCtx._hyg.9 : Fintype ι]
+    [inst._@.LocalPerfectoid.ThirtyNext.3276038882._hygCtx._hyg.12 : NormedCommRing B]
+    [inst._@.LocalPerfectoid.ThirtyNext.3276038882._hygCtx._hyg.15 : NormedCommRing D]
+    [inst._@.LocalPerfectoid.ThirtyNext.3276038882._hygCtx._hyg.18 : NormedAlgebra «𝕜» B]
+    [inst._@.LocalPerfectoid.ThirtyNext.3276038882._hygCtx._hyg.22 : CompleteSpace B]
+    [inst._@.LocalPerfectoid.ThirtyNext.3276038882._hygCtx._hyg.25 : TauCeti.Huber.IsTateRing B] {p : RingHom B D},
+  ScottishThirty.Patching.Endpoint p → (forall (a : ι → B) (w : ι → D),
+  (forall (i : ι), Eq (DFunLike.coe p (a i)) (w i)) → (forall (g : B),
+  Membership.mem (Ideal.span (Set.range a)) g → IsNoetherianRing
+      (HasQuotient.Quotient B (Ideal.span (Singleton.singleton g))) →
+  Dense (ScottishThirty.Patching.liftable p a w))) :=
+  _
+
+theorem ScottishThirty.Patching.noetherian_modulo_cut :
+  forall {«𝕜» A B C D : Type 0}
+    [inst._@.LocalPerfectoid.ThirtyNext.1698584783._hygCtx._hyg.7 : NontriviallyNormedField «𝕜»]
+    [inst._@.LocalPerfectoid.ThirtyNext.1698584783._hygCtx._hyg.10 : CommRing A]
+    [inst._@.LocalPerfectoid.ThirtyNext.1698584783._hygCtx._hyg.13 : NormedCommRing B]
+    [inst._@.LocalPerfectoid.ThirtyNext.1698584783._hygCtx._hyg.16 : NormedCommRing C]
+    [inst._@.LocalPerfectoid.ThirtyNext.1698584783._hygCtx._hyg.19 : NormedCommRing D]
+    [inst._@.LocalPerfectoid.ThirtyNext.1698584783._hygCtx._hyg.22 : NormedAlgebra «𝕜» B]
+    [inst._@.LocalPerfectoid.ThirtyNext.1698584783._hygCtx._hyg.26 : NormedAlgebra «𝕜» C]
+    [inst._@.LocalPerfectoid.ThirtyNext.1698584783._hygCtx._hyg.30 : NormedAlgebra «𝕜» D]
+    [inst._@.LocalPerfectoid.ThirtyNext.1698584783._hygCtx._hyg.34 : CompleteSpace B]
+    [inst._@.LocalPerfectoid.ThirtyNext.1698584783._hygCtx._hyg.37 : CompleteSpace C]
+    [inst._@.LocalPerfectoid.ThirtyNext.1698584783._hygCtx._hyg.40 : CompleteSpace D]
+    [inst._@.LocalPerfectoid.ThirtyNext.1698584783._hygCtx._hyg.43 : TauCeti.Huber.IsTateRing B]
+    [inst._@.LocalPerfectoid.ThirtyNext.1698584783._hygCtx._hyg.46 : TauCeti.Huber.IsTateRing C]
+    [inst._@.LocalPerfectoid.ThirtyNext.1698584783._hygCtx._hyg.49 : IsNoetherianRing D] {l : RingHom A B}
+    {r : RingHom A C} (p : AlgHom «𝕜» B D) (q : AlgHom «𝕜» C D),
+  ScottishThirty.Patching.Cut l r (AlgHom.toRingHom p) (AlgHom.toRingHom q) → ScottishThirty.Patching.Endpoint
+      (AlgHom.toRingHom p) →
+  ScottishThirty.Patching.Endpoint (AlgHom.toRingHom q) → (forall (e : A),
+  IsNoetherianRing (HasQuotient.Quotient B (Ideal.span (Singleton.singleton (DFunLike.coe l e)))) → IsNoetherianRing
+      (HasQuotient.Quotient C (Ideal.span (Singleton.singleton (DFunLike.coe r e)))) →
+  IsNoetherianRing (HasQuotient.Quotient A (Ideal.span (Singleton.singleton e)))) :=
+  _
+
+theorem ScottishThirty.Patching.endpoint_of_decay :
+  forall {B D : Type 0} [inst._@.LocalPerfectoid.ThirtyNext.1356716788._hygCtx._hyg.4 : NormedCommRing B]
+    [inst._@.LocalPerfectoid.ThirtyNext.1356716788._hygCtx._hyg.7 : NormedCommRing D] (p : RingHom B D),
+  DenseRange (DFunLike.coe p) → (forall (x : B), LE.le (Norm.norm (DFunLike.coe p x)) (Norm.norm x)) → (forall (u
+      v :
+      B),
+  Eq (HMul.hMul v u) (OfNat.ofNat 1) → LE.le (Norm.norm (DFunLike.coe p v)) (OfNat.ofNat 1) → (forall (c : Real),
+  LE.le (OfNat.ofNat 0) c → LT.lt c (OfNat.ofNat 1) → (forall (x : B) (n : Nat),
+    LE.le (Norm.norm (HMul.hMul (HPow.hPow u n) x))
+      (Max.max (Norm.norm (DFunLike.coe p x)) (HMul.hMul (HPow.hPow c n) (Norm.norm x)))) →
+  ScottishThirty.Patching.Endpoint p)) :=
+  _
+
+theorem ScottishThirty.Patching.bounded_difference :
+  forall {«𝕜» A B C D : Type 0}
+    [inst._@.LocalPerfectoid.ThirtyNextChart.2195162281._hygCtx._hyg.7 : NontriviallyNormedField «𝕜»]
+    [inst._@.LocalPerfectoid.ThirtyNextChart.2195162281._hygCtx._hyg.10 : CommRing A]
+    [inst._@.LocalPerfectoid.ThirtyNextChart.2195162281._hygCtx._hyg.13 : NormedCommRing B]
+    [inst._@.LocalPerfectoid.ThirtyNextChart.2195162281._hygCtx._hyg.16 : NormedCommRing C]
+    [inst._@.LocalPerfectoid.ThirtyNextChart.2195162281._hygCtx._hyg.19 : NormedCommRing D]
+    [inst._@.LocalPerfectoid.ThirtyNextChart.2195162281._hygCtx._hyg.22 : NormedAlgebra «𝕜» B]
+    [inst._@.LocalPerfectoid.ThirtyNextChart.2195162281._hygCtx._hyg.26 : NormedAlgebra «𝕜» C]
+    [inst._@.LocalPerfectoid.ThirtyNextChart.2195162281._hygCtx._hyg.30 : NormedAlgebra «𝕜» D]
+    [inst._@.LocalPerfectoid.ThirtyNextChart.2195162281._hygCtx._hyg.34 : CompleteSpace B]
+    [inst._@.LocalPerfectoid.ThirtyNextChart.2195162281._hygCtx._hyg.37 : CompleteSpace C]
+    [inst._@.LocalPerfectoid.ThirtyNextChart.2195162281._hygCtx._hyg.40 : CompleteSpace D] {l : RingHom A B}
+    {r : RingHom A C} (p : AlgHom «𝕜» B D) (q : AlgHom «𝕜» C D),
+  ScottishThirty.Patching.Cut l r (AlgHom.toRingHom p) (AlgHom.toRingHom q) → ScottishThirty.Patching.Endpoint
+      (AlgHom.toRingHom p) →
+  ScottishThirty.Patching.Endpoint (AlgHom.toRingHom q) → Exists
+    (fun (M : Real) =>
+    And (LE.le (OfNat.ofNat 1) M)
+      (forall (d : D),
+      Exists
+        (fun (b : B) =>
+        Exists
+          (fun (c : C) =>
+          And (Eq (HSub.hSub (DFunLike.coe p b) (DFunLike.coe q c)) d)
+            (And (LE.le (Norm.norm b) (HMul.hMul M (Norm.norm d)))
+              (LE.le (Norm.norm c) (HMul.hMul M (Norm.norm d)))))))) :=
+  _
+
+theorem ScottishThirty.Patching.Cut.dense_right :
+  forall {A B C D : Type 0} [inst._@.LocalPerfectoid.ThirtyNextChart.1425946442._hygCtx._hyg.6 : NormedCommRing A]
+    [inst._@.LocalPerfectoid.ThirtyNextChart.1425946442._hygCtx._hyg.9 : NormedCommRing B]
+    [inst._@.LocalPerfectoid.ThirtyNextChart.1425946442._hygCtx._hyg.12 : NormedCommRing C]
+    [inst._@.LocalPerfectoid.ThirtyNextChart.1425946442._hygCtx._hyg.15 : NormedCommRing D] {l : RingHom A B}
+    {r : RingHom A C} {p : RingHom B D} {q : RingHom C D},
+  ScottishThirty.Patching.Cut l r p q → DenseRange (DFunLike.coe p) → (forall (M : Real),
+  LE.le (OfNat.ofNat 1) M → (forall (d : D),
+    Exists
+      (fun (b : B) =>
+      Exists
+        (fun (c : C) =>
+        And (Eq (HSub.hSub (DFunLike.coe p b) (DFunLike.coe q c)) d)
+          (And (LE.le (Norm.norm b) (HMul.hMul M (Norm.norm d)))
+            (LE.le (Norm.norm c) (HMul.hMul M (Norm.norm d))))))) →
+  DenseRange (DFunLike.coe r)) :=
+  _
+
+theorem ScottishThirty.Patching.Cut.chart_bound :
+  forall {A B C D : Type 0} [inst._@.LocalPerfectoid.ThirtyNextChart.2830296859._hygCtx._hyg.6 : NormedCommRing A]
+    [inst._@.LocalPerfectoid.ThirtyNextChart.2830296859._hygCtx._hyg.9 : NormedCommRing B]
+    [inst._@.LocalPerfectoid.ThirtyNextChart.2830296859._hygCtx._hyg.12 : NormedCommRing C]
+    [inst._@.LocalPerfectoid.ThirtyNextChart.2830296859._hygCtx._hyg.15 : NormedCommRing D] {l : RingHom A B}
+    {r : RingHom A C} {p : RingHom B D} {q : RingHom C D},
+  ScottishThirty.Patching.Cut l r p q → (forall (x : A),
+    LE.le (Norm.norm x) (Max.max (Norm.norm (DFunLike.coe l x)) (Norm.norm (DFunLike.coe r x)))) →
+  (forall (x : C), LE.le (Norm.norm (DFunLike.coe q x)) (Norm.norm x)) → (forall (M : Real),
+  LE.le (OfNat.ofNat 1) M → (forall (d : D),
+    Exists
+      (fun (b : B) =>
+      Exists
+        (fun (c : C) =>
+        And (Eq (HSub.hSub (DFunLike.coe p b) (DFunLike.coe q c)) d)
+          (And (LE.le (Norm.norm b) (HMul.hMul M (Norm.norm d)))
+            (LE.le (Norm.norm c) (HMul.hMul M (Norm.norm d))))))) →
+  (forall (u v : A),
+  Eq (HMul.hMul u v) (OfNat.ofNat 1) → LE.le (Norm.norm (DFunLike.coe p (DFunLike.coe l v))) (OfNat.ofNat 1) →
+  (forall (x : A) (ε : Real),
+    LT.lt (Norm.norm (DFunLike.coe r x)) ε → Exists
+      (fun (N : Nat) =>
+      And (LT.lt (OfNat.ofNat 0) N) (LE.le (Norm.norm (DFunLike.coe l (HMul.hMul (HPow.hPow v N) x))) ε))) →
+  Exists
+    (fun (K : Real) =>
+    And (LT.lt (OfNat.ofNat 0) K)
+      (forall (x : A) (ε : Real),
+      LT.lt (Norm.norm (DFunLike.coe r x)) ε → Exists
+        (fun (N : Nat) =>
+        Exists
+          (fun (a : Nat → A) =>
+          And (Eq (Finset.sum (Finset.range N) (fun (i : Nat) => HMul.hMul (HPow.hPow u i) (a i))) x)
+            (forall (i : Nat), LE.le (Norm.norm (a i)) (HMul.hMul K ε)))))))) :=
+  _
+
+theorem ScottishThirty.Patching.onto_of_approx :
+  forall {E F : Type 0} [inst._@.LocalPerfectoid.ThirtyNextDifference.1107140832._hygCtx._hyg.4 : NormedAddCommGroup E]
+    [inst._@.LocalPerfectoid.ThirtyNextDifference.1107140832._hygCtx._hyg.7 : NormedAddCommGroup F]
+    [inst._@.LocalPerfectoid.ThirtyNextDifference.1107140832._hygCtx._hyg.10 : CompleteSpace E] (L : AddMonoidHom E F),
+  Continuous (DFunLike.coe L) → (forall {M c : Real},
+  LE.le (OfNat.ofNat 0) M → LE.le (OfNat.ofNat 0) c → LT.lt c (OfNat.ofNat 1) → (forall (y : F),
+    Exists
+      (fun (x : E) =>
+      And (LE.le (Norm.norm x) (HMul.hMul M (Norm.norm y)))
+        (LE.le (Norm.norm (HSub.hSub y (DFunLike.coe L x))) (HMul.hMul c (Norm.norm y))))) →
+  Function.Surjective (DFunLike.coe L)) :=
+  _
+
+theorem ScottishThirty.Patching.onto_of_terms :
+  forall {E F : Type 0} [inst._@.LocalPerfectoid.ThirtyNextDifference.857343609._hygCtx._hyg.4 : NormedAddCommGroup E]
+    [inst._@.LocalPerfectoid.ThirtyNextDifference.857343609._hygCtx._hyg.7 : NormedAddCommGroup F]
+    [inst._@.LocalPerfectoid.ThirtyNextDifference.857343609._hygCtx._hyg.10 : IsUltrametricDist E]
+    [inst._@.LocalPerfectoid.ThirtyNextDifference.857343609._hygCtx._hyg.13 : IsUltrametricDist F]
+    [inst._@.LocalPerfectoid.ThirtyNextDifference.857343609._hygCtx._hyg.16 : CompleteSpace E] (L : AddMonoidHom E F),
+  Continuous (DFunLike.coe L) → (forall {M c : Real},
+  LE.le (OfNat.ofNat 0) M → LE.le (OfNat.ofNat 0) c → LT.lt c (OfNat.ofNat 1) → (forall (G : Set F),
+  (forall (y : F),
+    Exists
+      (fun (n : Nat) =>
+      Exists
+        (fun (v : Fin n → F) =>
+        And (forall (i : Fin n), Membership.mem G (v i))
+          (And (forall (i : Fin n), LE.le (Norm.norm (v i)) (Norm.norm y))
+            (LE.le (Norm.norm (HSub.hSub y (Finset.sum Finset.univ (fun (i : Fin n) => v i))))
+              (HMul.hMul c (Norm.norm y))))))) →
+  (forall (y : F),
+    Membership.mem G y → Exists
+      (fun (x : E) =>
+      And (LE.le (Norm.norm x) (HMul.hMul M (Norm.norm y)))
+        (LE.le (Norm.norm (HSub.hSub y (DFunLike.coe L x))) (HMul.hMul c (Norm.norm y))))) →
+  Function.Surjective (DFunLike.coe L))) :=
+  _
+
+theorem ScottishThirty.Patching.difference_of_scalar_terms :
+  forall {B C D ι : Type 0} [inst._@.LocalPerfectoid.ThirtyNextDifference.3007760501._hygCtx._hyg.6 : NormedCommRing B]
+    [inst._@.LocalPerfectoid.ThirtyNextDifference.3007760501._hygCtx._hyg.9 : NormedCommRing C]
+    [inst._@.LocalPerfectoid.ThirtyNextDifference.3007760501._hygCtx._hyg.12 : NormedCommRing D]
+    [inst._@.LocalPerfectoid.ThirtyNextDifference.3007760501._hygCtx._hyg.15 : IsUltrametricDist B]
+    [inst._@.LocalPerfectoid.ThirtyNextDifference.3007760501._hygCtx._hyg.18 : IsUltrametricDist C]
+    [inst._@.LocalPerfectoid.ThirtyNextDifference.3007760501._hygCtx._hyg.21 : IsUltrametricDist D]
+    [inst._@.LocalPerfectoid.ThirtyNextDifference.3007760501._hygCtx._hyg.24 : CompleteSpace B]
+    [inst._@.LocalPerfectoid.ThirtyNextDifference.3007760501._hygCtx._hyg.27 : CompleteSpace C]
+    [inst._@.LocalPerfectoid.ThirtyNextDifference.3007760501._hygCtx._hyg.30 : Finite ι] {p : RingHom B D}
+    {q : RingHom C D},
+  ScottishThirty.Patching.Endpoint p → ScottishThirty.Patching.Endpoint q → (forall {M c : Real},
+  LT.lt (OfNat.ofNat 0) M → LT.lt (OfNat.ofNat 0) c → LT.lt c (OfNat.ofNat 1) → (forall (e : ι → D),
+  (forall (i : ι), LE.le (Norm.norm (e i)) (OfNat.ofNat 1)) → (forall (G : Set D),
+  (forall (y : D),
+    Exists
+      (fun (n : Nat) =>
+      Exists
+        (fun (j : Fin n → ι) =>
+        Exists
+          (fun (v : Fin n → D) =>
+          And
+            (forall (i : Fin n),
+            And (Membership.mem G (v i)) (Eq (Norm.norm (v i)) (Norm.norm (HMul.hMul (e (j i)) (v i)))))
+            (And (forall (i : Fin n), LE.le (Norm.norm (v i)) (Norm.norm y))
+              (LE.le (Norm.norm (HSub.hSub y (Finset.sum Finset.univ (fun (i : Fin n) => HMul.hMul (e (j i)) (v i)))))
+                (HMul.hMul c (Norm.norm y)))))))) →
+  (forall (y : D),
+    Membership.mem G y → Exists
+      (fun (b : B) =>
+      Exists
+        (fun (d : C) =>
+        And (LE.le (Norm.norm b) (HMul.hMul M (Norm.norm y)))
+          (And (LE.le (Norm.norm d) (HMul.hMul M (Norm.norm y)))
+            (LE.le (Norm.norm (HSub.hSub y (HSub.hSub (DFunLike.coe p b) (DFunLike.coe q d))))
+              (HMul.hMul c (Norm.norm y))))))) →
+  (forall (y : D),
+  Exists (fun (b : B) => Exists (fun (d : C) => Eq (HSub.hSub (DFunLike.coe p b) (DFunLike.coe q d)) y)))))) :=
+  _
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 70888 declarations with no errors

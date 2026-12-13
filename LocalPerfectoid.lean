@@ -1,3 +1,11 @@
+import LocalPerfectoid.TwentyFiveConductor
+import LocalPerfectoid.TwentyFiveComponents
+import LocalPerfectoid.SixteenNextDescent
+import LocalPerfectoid.TwentyDescentCover
+import LocalPerfectoid.TwentyFivePoint
+import LocalPerfectoid.TwentyFiveSingular
+import LocalPerfectoid.ThirtyNextChart
+import LocalPerfectoid.ThirtyNextDifference
 import LocalPerfectoid.Fourteen
 import LocalPerfectoid.FifteenExample
 import LocalPerfectoid.NineteenLaurent

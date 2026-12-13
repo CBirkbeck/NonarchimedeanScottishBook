@@ -1,5 +1,7 @@
 # Problem 25. A finite-level criterion and the Jacobian of a polydisc map
 
+**Further result.** The [boundary test](Problem25Boundary.md) gives a direct argument from local density on a tilde-limit to a criterion using only the function fields of a distinguished reduction. The [formal-model and curve results](Problem25Models.md) also apply to some nonaffinoid spaces. The new Lean proofs include the single Gauss field test and the algebraic bound for singular and reducible special fibres.
+
 **Scope of the formalisation.** The [affinoid theorem](../LocalPerfectoid/TwentyFiveAffinoid.lean) proves the Jacobian criterion for the existence of an affinoid perfectoid limit of the closed unit polydisc with dense images of the finite-level global sections. The [ring theorem](../LocalPerfectoid/TwentyFiveMain.lean) concerns the canonical completed direct limit. Both are unconditional for finite flat endomorphisms over a perfectoid field. The general local criterion and the passage from an arbitrary perfectoid tilde-limit to the polynomial test in §§1–3 below are arguments for review. Section 5 explains the precise Lean coverage.
 
 Let $K$ be a perfectoid field with residue field $k$ of characteristic $p$. Let $X$ be a rigid space over $K$, viewed as an adic space locally of finite type over $\operatorname{Spa}(K,K^\circ)$, and let $f:X\to X$ be finite flat over $K$. We use the tilde-limit of Scholze–Weinstein, Definition 2.4.1, with density of functions on an affinoid cover.

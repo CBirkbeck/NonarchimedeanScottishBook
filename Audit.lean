@@ -470,3 +470,85 @@ example (p : ℕ) [Fact p.Prime] :
 #print axioms ScottishFifteen.exists_dvd_colon
 #print axioms ScottishFifteen.dense_values
 #print axioms ScottishFifteen.countable_values
+
+-- Open questions 16, 20, 25 and 30.
+#print axioms ScottishSixteen.Support.compact_preimage_iff
+#print axioms ScottishSixteen.Support.supports_eq
+#print axioms ScottishSixteen.Support.classify
+#print axioms ScottishSixteen.Support.proj_continuous
+#print axioms ScottishSixteen.Support.proj_bijective
+#print axioms ScottishSixteen.Support.split_locallyCompact
+#print axioms ScottishSixteen.Support.supports_proj
+#print axioms ScottishSixteen.Support.split_cover
+#print axioms ScottishSixteen.Support.lift_iff
+#print axioms ScottishSixteen.Support.realized_iff
+#print axioms ScottishSixteen.Support.away_sub_iff
+#print axioms ScottishSixteen.Support.realized_iff_top
+#print axioms ScottishSixteen.Support.least_iff_orth_top
+#print axioms ScottishSixteen.Support.omitted_ideal
+#print axioms ScottishSixteen.Support.omitted_tall
+#print axioms ScottishSixteen.Support.strict_separation
+#print axioms ScottishSixteen.Descent.toK_injective
+#print axioms ScottishSixteen.Descent.toK_continuous
+#print axioms ScottishSixteen.Descent.eq_base
+#print axioms ScottishSixteen.Descent.proper
+#print axioms ScottishSixteen.Descent.compact_descent
+#print axioms ScottishSixteen.Descent.locally_profinite
+#print axioms ScottishSixteen.Support.diagonal
+#print axioms ScottishSixteen.Support.countable_criteria
+#print axioms ScottishSixteen.Descent.boundary_iff
+#print axioms ScottishTwenty.Descent.fixed_precision
+#print axioms ScottishTwenty.Descent.fixed_uniform_precision
+#print axioms ScottishTwenty.Descent.HasPresentation.root
+#print axioms ScottishTwenty.Descent.perfectoid_of_presentations
+#print axioms ScottishTwenty.Descent.finite_descent
+#print axioms ScottishTwenty.Descent.integral_descent
+#print axioms ScottishTwenty.Descent.coefficient_identity
+#print axioms ScottishTwenty.Descent.recover_coefficient
+#print axioms ScottishTwenty.Descent.scalar_of_coefficients
+#print axioms ScottishTwenty.Descent.descend_collision
+#print axioms ScottishTwenty.Descent.equivariant_coefficients
+#print axioms ScottishTwenty.Descent.descend_equivariant
+#print axioms ScottishTwenty.Descent.presentation_of_cover
+#print axioms ScottishTwentyFive.field_bound
+#print axioms ScottishTwentyFive.normal_bound
+#print axioms ScottishTwentyFive.normal_criterion
+#print axioms ScottishTwentyFive.Presentation.normal_test
+#print axioms ScottishTwentyFive.exists_height
+#print axioms ScottishTwentyFive.clear_delay
+#print axioms ScottishTwentyFive.rational_bound
+#print axioms ScottishTwentyFive.generic_test
+#print axioms ScottishTwentyFive.Isometric.generic_affinoid
+#print axioms ScottishTwentyFive.GaussPath.rational_of_perfect_residue
+#print axioms ScottishTwentyFive.GaussPath.field_iff_limit
+#print axioms ScottishTwentyFive.GaussPath.singular
+#print axioms ScottishTwentyFive.GaussPath.affinoid_iff
+#print axioms ScottishTwentyFive.Disc.gauss_iff
+#print axioms ScottishTwentyFive.Disc.problem25_point
+#print axioms ScottishTwentyFive.Disc.problem25_residue
+#print axioms ScottishThirty.Patching.Endpoint.dense_liftable
+#print axioms ScottishThirty.Patching.noetherian_modulo_cut
+#print axioms ScottishThirty.Patching.endpoint_of_decay
+#print axioms ScottishThirty.Patching.bounded_difference
+#print axioms ScottishThirty.Patching.Cut.dense_right
+#print axioms ScottishThirty.Patching.Cut.chart_bound
+#print axioms ScottishThirty.Patching.onto_of_approx
+#print axioms ScottishThirty.Patching.onto_of_terms
+#print axioms ScottishThirty.Patching.difference_of_scalar_terms
+
+-- The Gauss field is explicitly constructed. No prescribed field or density
+-- hypothesis appears in either of these tests for the polydisc.
+open ScottishTwentyFive ScottishTwentyFive.Disc TauCeti.Perfectoid in
+example {I K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
+    [Fintype I] (f : ↥(Tate I K) →ₐ[K] ↥(Tate I K))
+    (hf : f.Finite) (h : f.toRingHom.Flat) (p : ℕ) [Fact p.Prime] [IsPerfectoidField p K] :
+    PerfectRing (normResidue (pointField f hf h)) p ↔ AffinoidLimit f.toRingHom p :=
+  ((problem25_residue f hf h p).trans (problem25_polydisc f hf h p)).trans
+    (problem25_affinoid f hf h p).symm
+
+-- Return maps on reducible special fibres.
+#print axioms ScottishTwentyFive.Components.uniform_height
+#print axioms ScottishTwentyFive.Components.criterion
+#print axioms ScottishTwentyFive.Components.perfectoid_iff
+#print axioms ScottishTwentyFive.Components.residue_towers
+#print axioms ScottishTwentyFive.conductor_obstruction

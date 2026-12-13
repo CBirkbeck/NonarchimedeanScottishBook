@@ -2,7 +2,7 @@
 
 This Lean 4 project uses [Tau Ceti](https://github.com/TauCetiProject/TauCeti) and Mathlib. Problem numbers refer to [Kedlaya’s list](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book). The [research notes](notes/ScottishBookNotes.pdf) give the mathematics. The theorem statements linked below specify exactly what is verified.
 
-**Recent proofs.** The [work remaining](notes/Progress.md) is organised by problem and distinguishes formal gaps from questions in the literature. The new results include counterexamples for [14](notes/Problem14.md) and [15](notes/Problem15.md), the finite étale tower in [21](notes/Problem21.md), and a finite Jacobian test on closed polydiscs in [25](notes/Problem25.md).
+**Open problems under investigation.** For Problem 25 the [boundary argument](notes/Problem25Boundary.md) gives a proposed criterion for every strict affinoid, including singular ones. The [formal-model and curve arguments](notes/Problem25Models.md) go beyond affinoids. The other new work concerns [a separation between two quotients in 16](notes/review/Problem16Advance.md), [nonsplit descent in 20](notes/review/Problem20Descent.md) and [the proposed nonnoetherian stalk in 30](notes/review/Problem30Advance.md). The [progress table](notes/Progress.md) distinguishes proved Lean statements from remaining geometric and analytic steps.
 
 **Problems 1, 23 and 36.** The [five-page proof](notes/Problems1-23-36.pdf) covers the uniform Banach field theorem and endomorphisms of the completed algebraic closure of $\mathbf F_p((t))$. The [question file](LocalPerfectoid/FieldQuestions.lean) states the comparison targets before the solutions are imported. The [statement review](STATEMENTS.md) records the conventions and remaining limitations for these and the earlier entries.
 
@@ -33,19 +33,23 @@ Both presentations fail the sheaf condition and stable uniformity. [SCOPE.md](SC
 | 14 | [`converse_false` and `problem14`](LocalPerfectoid/Fourteen.lean) | The algebraic closure of $\mathbf Q_p$ has perfectoid completion and fails the APF condition at depth zero. [Proof](notes/Problem14.md). |
 | 15 | [`problem15_rank_one`](LocalPerfectoid/Fifteen.lean), [`problem15_exists`](LocalPerfectoid/FifteenExample.lean) | A perfect nonfield valuation ring with a real-valued valuation missing a positive value has noncoherent Witt ring. Concrete counterexamples for every prime. [Proof](notes/Problem15.md). |
 | 16, topology | [`kernel_obstruction`](LocalPerfectoid/SixteenMain.lean), [`tests_iff_finiteRows` and `Family.no_least`](LocalPerfectoid/SixteenAdvance.lean) | Compact tests detect finite sets of rows. The relevant [profinite kernels](notes/review/Problem16Kernels.md) have countable refinements and no least element. The [diamond interpretation](notes/review/Problem16.md) is still in prose. |
+| 16, quotient criteria | [Support ideals](LocalPerfectoid/SixteenNext.lean), [proper descent and the boundary criterion](LocalPerfectoid/SixteenNextDescent.lean) | The topological tests for the two quotients can differ. They agree for countably generated gluing ideals. The [example with categorical quotient but no diamond sheaf quotient](notes/review/Problem16Advance.md) uses a free ultrafilter. Its geometric interpretation is in prose. |
 | 17 | [Strongly noetherian](LocalPerfectoid/OtherNoetherian.lean) and [perfectoid](LocalPerfectoid/OtherPerfectoid.lean) | A maximal ideal on a completed rational chart can contract to the nonmaximal zero ideal in each class. |
 | 18, tower test | [`perfectoid_iff_spectral`](LocalPerfectoid/EighteenTower.lean) | An exact criterion using only traces on explicit finite étale covers at finite levels of a spectral tower. [Proof and interpretation for local systems](notes/Problem18.md). |
 | 19, Laurent covers | [`laurent_surjective`](LocalPerfectoid/NineteenLaurent.lean) | The difference of the restriction maps to a Laurent overlap is surjective for any Huber ring. [Proof and scope](notes/Problem19.md). |
 | 20, characteristic $p$ | [`problem20_charP`](LocalPerfectoid/TwentyMain.lean) | Every integral Swan-seminormal algebra over a characteristic-$p$ perfectoid Tate ring has perfectoid uniform completion. [Proof](notes/Problem20CharP.md). |
 | 20, both characteristics | [`perfectoid_of_aic`](LocalPerfectoid/TwentyImproved.lean), [`perfectoid_split_principal`](LocalPerfectoid/TwentyPolynomial.lean) | Uniform completion of an integral Swan-seminormal extension of an [absolutely integrally closed](notes/review/Problem20Improved.md) perfectoid Tate ring is perfectoid. More generally there are [split equation](notes/review/Problem20Split.md) and [ideal conditions](notes/review/Problem20Lattice.md). |
+| 20, descent | [Conductor](LocalPerfectoid/TwentyDescentSwan.lean), [coefficients](LocalPerfectoid/TwentyDescentCoefficient.lean), [evaluation](LocalPerfectoid/TwentyDescentCover.lean), [invariants](LocalPerfectoid/TwentyDescent.lean) | [Descent for nonsplit equations](notes/review/Problem20Descent.md) with arbitrary finite groups. The construction of the splitting data and one-equation approximation in general remain open formal obligations. |
 | 21 | [Field test](LocalPerfectoid/FibreStableResults.lean), [`problem21_ring` and `problem21_space`](LocalPerfectoid/ResidueCriterion.lean) | All completed residue fields can be perfectoid on a stably uniform nonperfectoid domain. In characteristic $p$, simultaneous approximation of their roots at one fixed precision gives an exact criterion for complete uniform Tate rings, and for the space when sheafy. |
 | 21, finite étale tower | [`problem21_etale` and `problem21_etale_exists`](LocalPerfectoid/TwentyOneMain.lean) | Over every perfectoid field of characteristic $p$, the proposed ring implication fails for a completed tower of finite free étale affinoids with full plus rings. [Statement](LocalPerfectoid/TwentyOneQuestion.lean) and [proof](notes/Problem21.md). The presentation-limit pre-adic space admits no perfectoid atlas. Sheafiness of the limit is a separate question. |
 | 22 | [`problem22`](LocalPerfectoid/FinitePreservation.lean) | A continuous map of perfectoid Tate rings at a common prime is module finite iff its tilt is module finite. See the [direct proof](notes/Problem22Lean.md). |
 | 23 | [`problem23` and `problem23_endomorphism`](LocalPerfectoid/TameMain.lean) | For every prime an isometric automorphism sends $t$ to an element transcendental over the completed maximal tame field. [Proof](notes/Problems23and36.md). |
 | 24 and 28 | [`problem28`](LocalPerfectoid/Problem28.lean), [`problem28_stable_Cp`](LocalPerfectoid/MixedSpace.lean) | Multiplication by a nonzero element of a perfectoid Tate domain is an isometry with closed image. The element dies on a nonempty rational open. The completed rational localisation is nonzero and nonflat. The examples exist in every prime characteristic and over each $\mathbf C_p$. |
 | 25, polydiscs | [`problem25_polydisc`](LocalPerfectoid/TwentyFiveMain.lean), [`problem25_affinoid`](LocalPerfectoid/TwentyFiveAffinoid.lean) | For a finite flat endomorphism of the closed unit $d$-polydisc, the canonical completion is perfectoid iff the entire Jacobian of the $d$-th iterate of the reduction vanishes. The same test characterises affinoid perfectoid limits with global density. [Proof and scope](notes/Problem25.md). |
+| 25, boundary fields | [Gauss field](LocalPerfectoid/TwentyFivePoint.lean), [normal](LocalPerfectoid/TwentyFiveNormal.lean), [singular](LocalPerfectoid/TwentyFiveSingular.lean) and [reducible fibres](LocalPerfectoid/TwentyFiveComponents.lean) | On polydiscs the ordinary residue field of the stationary Gauss path detects perfectoidness. More generally the [function-field criterion](notes/Problem25Boundary.md) is checked under explicit presentation and normalization hypotheses. The [conductor obstruction](LocalPerfectoid/TwentyFiveConductor.lean) is the algebraic core of the [singular curve argument](notes/Problem25Models.md). |
 | 26 | [`question26` and `exists_quasicoherent`](LocalPerfectoid/TwentySixMain.lean) | A quasicompact perfectoid space is nonaffinoid although every quasi-coherent analytic module is flasque, with vanishing positive cohomology on every open. [Proof](notes/Problem26.pdf). |
 | 30, obstruction | [Stalk criterion](LocalPerfectoid/ThirtyDual.lean), [coordinates](LocalPerfectoid/ThirtyConstruction.lean), [patching](LocalPerfectoid/ThirtyFlat.lean) | Lean proves the nonnoetherian stalk criterion and [several steps](notes/review/Problem30Patching.md) toward the proposed [ordinary annulus](notes/review/Problem30Ordinary.md). The strongly noetherian example remains to be constructed. |
+| 30, gluing | [Direct gluing](LocalPerfectoid/ThirtyNext.lean), [difference map](LocalPerfectoid/ThirtyNextDifference.lean), [outer chart](LocalPerfectoid/ThirtyNextChart.lean) | Noetherianity modulo one element can be glued without flatness. The [proposed stalk calculation](notes/review/Problem30Advance.md) is in prose. |
 | 32 | [`problem32` and `problem32_quotient`](LocalPerfectoid/IndMain32.lean) | Sheafiness for arbitrary affinoid coefficients, including nonreduced and singular algebras. |
 | 34 | [`problem34_three`](LocalPerfectoid/AdicFibreResults.lean), [`problem34_nonfinite_three` and `problem34_finite`](LocalPerfectoid/FiniteAdicFibres.lean) | An affinoid perfectoid base and perfectoid completed fibres do not suffice, even with a stably uniform affinoid total space. The morphism is not finite. The completed fibre criterion holds for finite maps in characteristic $p$ under the stated uniformity assumptions. |
 | 35 | [`problem35`](LocalPerfectoid/Problem35.lean) | A complete Hausdorff uniform Tate pair admits no map to a stably uniform pair inducing a bijection on spectra and isomorphisms of completed residue fields. [Proof by glued discs](notes/Problem35Lean.md). |
@@ -106,6 +110,13 @@ open LocalPerfectoid.ScottishBook
 #check ScottishTwenty.Split.perfectoid_of_aic
 #check problem21_etale_exists
 #check ScottishTwentyFive.Disc.problem25_affinoid
+#check ScottishTwentyFive.Disc.problem25_point
+#check ScottishTwentyFive.Disc.problem25_residue
+#check ScottishTwentyFive.Components.perfectoid_iff
+#check ScottishTwentyFive.conductor_obstruction
+#check ScottishSixteen.Support.strict_separation
+#check ScottishTwenty.Descent.presentation_of_cover
+#check ScottishThirty.Patching.noetherian_modulo_cut
 #check problem21_space
 #check problem22
 #check problem32
@@ -149,7 +160,7 @@ The project does not require modifying a Tau Ceti checkout. The manifest pins al
 
 ## Proof checks
 
-The [latest build and axiom audit](continued-verification.log) checked all 404 modules in the main project. There are 6,280 declarations, of which 4,725 are theorem declarations including generated ones. The [audit](Audit.lean) checks all project declarations by originating module and includes statement checks for selected theorems. It rejects project axioms and transitive dependencies outside `propext`, `Classical.choice` and `Quot.sound`. Problem 7 has [its own check](Problem7/README.md).
+The [latest build and axiom audit](open-problems-verification.log) checked all 419 modules in the main project. There are 6,574 declarations, of which 4,919 are theorem declarations including generated ones. The [audit](Audit.lean) checks all project declarations by originating module and includes statement checks for selected theorems. It rejects project axioms and transitive dependencies outside `propext`, `Classical.choice` and `Quot.sound`. Problem 7 has [its own check](Problem7/README.md).
 
 Run the following command after building. It uses one temporary export file at a time.
 
@@ -157,7 +168,7 @@ Run the following command after building. It uses one temporary export file at a
 bash replay.sh
 ```
 
-The replay uses fifteen separate exports. The first thirteen rows record earlier checks at the revisions when those groups were added. The final two rows cover selected roots in this update. Nanoda verifies the dependency closures under the same three-axiom policy. The counts overlap. The last column records the result from `leanchecker-paranoid --from-export`.
+The replay uses seventeen separate exports. The first fifteen rows record earlier checks at the revisions when those groups were added. The final two rows cover selected roots in this update. Nanoda verifies the dependency closures under the same three-axiom policy. The counts overlap. The last column records the result from `leanchecker-paranoid --from-export`.
 
 | Configuration | Selected roots | Nanoda declarations | Lean kernel |
 | --- | ---: | ---: | --- |
@@ -176,6 +187,8 @@ The replay uses fifteen separate exports. The first thirteen rows record earlier
 | [Tower and collision lemmas](intrinsic18.json) | 3 | [33,351](intrinsic18-nanoda.log) | [Accepted](intrinsic18-paranoid.log) |
 | [Towers, completion and related results](towers.json) | 45 | [77,393](towers-nanoda.log) | [Accepted](towers-paranoid.log) |
 | [APF extensions and Witt rings](fields-witt.json) | 11 | [73,269](fields-witt-nanoda.log) | [Accepted](fields-witt-paranoid.log) |
+| [Problems 16, 20, 25 and 30](open-problems.json) | 63 | [70,888](open-problems-nanoda.log) | [Accepted](open-problems-paranoid.log) |
+| [Component fields and the conductor](components.json) | 5 | [29,696](components-nanoda.log) | [Accepted](components-paranoid.log) |
 
 The byte counts and digests identify the exports used for these logs. Declaration order can change between exports.
 
@@ -196,6 +209,8 @@ The byte counts and digests identify the exports used for these logs. Declaratio
 | Tower and collision lemmas | 197,329,799 | `e6f5aa7b01d77dbda9ca966c997da44eb08e4f820bec2b254dbbfc255af4765b` |
 | Towers, completion and related results | 733,654,382 | `90c373a687faace9cc2377089afa4236c000a9195b8eca277ea81ffb30663264` |
 | APF extensions and Witt rings | 591,202,081 | `5b8f5c8e23242c2c98b04a4e97ff5bb1f6f94b13948bc4f480624d309ba59353` |
+| Problems 16, 20, 25 and 30 | 645,021,326 | `b528996e6d9d8d9e85d154f3ce702e6f51f857eeb751ba4fad1ea46c4cb58d38` |
+| Component fields and the conductor | 175,570,645 | `0816f0bbfa3def610c6a7e199f06d0a222cc243b25b1f39f32e4b9e64a961170` |
 
 [SHA256SUMS](SHA256SUMS) covers all tracked regular files except itself. The Problem 7 submodule is pinned by its Git commit and [REVISION](Problem7/REVISION). The [audit script](Problem7/audit.sh) compares these identifiers with the checked-out submodule.
 

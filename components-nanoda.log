@@ -1,0 +1,133 @@
+theorem ScottishTwentyFive.Components.uniform_height.{u_1 u_2} :
+  forall {D : Type u_1} {S : Type u_2}
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.1195633372._hygCtx._hyg.4 : CommRing D]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.1195633372._hygCtx._hyg.7 : CommRing S]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.1195633372._hygCtx._hyg.10 : Algebra D S] (p : Nat)
+    [hp : Fact (Nat.Prime p)] [inst._@.LocalPerfectoid.TwentyFiveComponents.1195633372._hygCtx._hyg.19 : CharP S p]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.1195633372._hygCtx._hyg.23 :
+      IsNoetherian D (Subtype (fun (x : S) => Membership.mem (integralClosure D S) x))],
+  Exists
+    (fun (e : Nat) =>
+    forall (z : S) (m : Nat),
+    Exists (fun (x : D) => Eq (DFunLike.coe (Algebra.algebraMap D S) x) (HPow.hPow z (HPow.hPow p m))) → Exists
+      (fun (y : D) => Eq (DFunLike.coe (Algebra.algebraMap D S) y) (HPow.hPow z (HPow.hPow p e)))) :=
+  _
+
+theorem ScottishTwentyFive.Components.criterion.{u_1 u_2 u_3} :
+  forall {D : Type u_1} {C : Type u_2}
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.4196063826._hygCtx._hyg.4 : CommRing D] (p : Nat)
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.4196063826._hygCtx._hyg.10 : Fact (Nat.Prime p)] (L : C → Type u_3)
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.4196063826._hygCtx._hyg.16 : (forall (i : C), Field (L i))]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.4196063826._hygCtx._hyg.25 : (forall (i : C), CharP (L i) p)]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.4196063826._hygCtx._hyg.35 : Algebra D (forall (x : C), L x)]
+    (σ : RingHom D D) (ρ : (forall (i : C), RingHom (L i) (L i))),
+  ScottishTwentyFive.Components.GenericPoints L σ ρ →
+  (forall [inst._@.LocalPerfectoid.TwentyFiveComponents.4196063826._hygCtx._hyg.64 : CharP (forall (i : C), L i) p]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.4196063826._hygCtx._hyg.74 :
+      IsNoetherian D
+        (Subtype (fun (x : (forall (i : C), L i)) => Membership.mem (integralClosure D (forall (i : C), L i)) x))]
+    {d : Nat},
+  (forall (i : C),
+    Exists
+      (fun (e : Nat) =>
+      And (LE.le e d)
+        (Eq
+          (Module.finrank (Subtype (fun (x : L i) => Membership.mem (RingHom.fieldRange (frobenius (L i) p)) x)) (L i))
+          (HPow.hPow p e)))) →
+  Iff (Function.Surjective (fun (x : ScottishTwentyFive.Tower σ) => HPow.hPow x p))
+    (forall (i : C) (x : L i), Exists (fun (y : L i) => Eq (DFunLike.coe (HPow.hPow (ρ i) d) x) (HPow.hPow y p)))) :=
+  _
+
+theorem ScottishTwentyFive.Components.perfectoid_iff.{u_1 u_2 u_3 u_4 u_5 u_6} :
+  forall {D : Type u_1} {C : Type u_2}
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.2967346509._hygCtx._hyg.4 : CommRing D] (p : Nat)
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.2967346509._hygCtx._hyg.10 : Fact (Nat.Prime p)] (L : C → Type u_3)
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.2967346509._hygCtx._hyg.16 : (forall (i : C), Field (L i))]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.2967346509._hygCtx._hyg.25 : (forall (i : C), CharP (L i) p)]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.2967346509._hygCtx._hyg.35 : Algebra D (forall (x : C), L x)]
+    (σ : RingHom D D) (ρ : (forall (i : C), RingHom (L i) (L i))),
+  ScottishTwentyFive.Components.GenericPoints L σ ρ →
+  (forall [inst._@.LocalPerfectoid.TwentyFiveComponents.2967346509._hygCtx._hyg.64 : CharP (forall (i : C), L i) p]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.2967346509._hygCtx._hyg.74 :
+      IsNoetherian D
+        (Subtype (fun (x : (forall (i : C), L i)) => Membership.mem (integralClosure D (forall (i : C), L i)) x))]
+    {d : Nat},
+  (forall (i : C),
+    Exists
+      (fun (e : Nat) =>
+      And (LE.le e d)
+        (Eq
+          (Module.finrank (Subtype (fun (x : L i) => Membership.mem (RingHom.fieldRange (frobenius (L i) p)) x)) (L i))
+          (HPow.hPow p e)))) →
+  (forall {A : Type u_4} {B : Type u_5} {I : Type u_6}
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.2967346509._hygCtx._hyg.146 : CommRing A]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.2967346509._hygCtx._hyg.149 : UniformSpace A]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.2967346509._hygCtx._hyg.152 : IsTopologicalRing A]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.2967346509._hygCtx._hyg.155 : TauCeti.Huber.IsTateRing A]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.2967346509._hygCtx._hyg.158 : CommRing B]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.2967346509._hygCtx._hyg.161 : UniformSpace B]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.2967346509._hygCtx._hyg.164 : IsTopologicalRing B]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.2967346509._hygCtx._hyg.167 : TauCeti.Huber.IsTateRing B]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.2967346509._hygCtx._hyg.170 : CompleteSpace B]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.2967346509._hygCtx._hyg.173 : T2Space B]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.2967346509._hygCtx._hyg.176 : IsUniformAddGroup B]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.2967346509._hygCtx._hyg.179 : TauCeti.Huber.IsUniform B]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.2967346509._hygCtx._hyg.182 : Fintype I]
+    {s :
+      RingHom (Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x))
+        (Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x))} {ι : Nat → RingHom A B},
+  ScottishTwentyFive.Presentation s ι → (forall {r :
+      RingHom (Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x)) D}
+    {t : I → Subtype (fun (x : A) => Membership.mem (TauCeti.Huber.powerBoundedSubring A) x)},
+  ScottishTwentyFive.ReductionData p s r σ t → Iff (TauCeti.Perfectoid.IsPerfectoidTateRing p B)
+    (forall (i : C) (x : L i), Exists (fun (y : L i) => Eq (DFunLike.coe (HPow.hPow (ρ i) d) x) (HPow.hPow y p)))))) :=
+  _
+
+theorem ScottishTwentyFive.Components.residue_towers.{u_1 u_2 u_3} :
+  forall {D : Type u_1} {C : Type u_2}
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.3049916473._hygCtx._hyg.4 : CommRing D] (p : Nat)
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.3049916473._hygCtx._hyg.10 : Fact (Nat.Prime p)] (L : C → Type u_3)
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.3049916473._hygCtx._hyg.16 : (forall (i : C), Field (L i))]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.3049916473._hygCtx._hyg.25 : (forall (i : C), CharP (L i) p)]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.3049916473._hygCtx._hyg.35 : Algebra D (forall (x : C), L x)]
+    (σ : RingHom D D) (ρ : (forall (i : C), RingHom (L i) (L i))),
+  ScottishTwentyFive.Components.GenericPoints L σ ρ →
+  (forall [inst._@.LocalPerfectoid.TwentyFiveComponents.3049916473._hygCtx._hyg.64 : CharP (forall (i : C), L i) p]
+    [inst._@.LocalPerfectoid.TwentyFiveComponents.3049916473._hygCtx._hyg.74 :
+      IsNoetherian D
+        (Subtype (fun (x : (forall (i : C), L i)) => Membership.mem (integralClosure D (forall (i : C), L i)) x))]
+    {d : Nat},
+  (forall (i : C),
+    Exists
+      (fun (e : Nat) =>
+      And (LE.le e d)
+        (Eq
+          (Module.finrank (Subtype (fun (x : L i) => Membership.mem (RingHom.fieldRange (frobenius (L i) p)) x)) (L i))
+          (HPow.hPow p e)))) →
+  Iff (Function.Surjective (fun (x : ScottishTwentyFive.Tower σ) => HPow.hPow x p))
+    (forall (i : C), Function.Surjective (fun (x : ScottishTwentyFive.Tower (ρ i)) => HPow.hPow x p))) :=
+  _
+
+theorem ScottishTwentyFive.conductor_obstruction.{u_1 u_2} :
+  forall {K : Type u_1} {N : Type u_2} [inst._@.LocalPerfectoid.TwentyFiveConductor.1865790653._hygCtx._hyg.4 : Field K]
+    [inst._@.LocalPerfectoid.TwentyFiveConductor.1865790653._hygCtx._hyg.7 : CommRing N]
+    [inst._@.LocalPerfectoid.TwentyFiveConductor.1865790653._hygCtx._hyg.10 : Algebra K N] (A : Subalgebra K N)
+    [inst._@.LocalPerfectoid.TwentyFiveConductor.1865790653._hygCtx._hyg.17 :
+      FiniteDimensional K (HasQuotient.Quotient N (DFunLike.coe Subalgebra.toSubmodule A))] (τ : AlgHom K N N),
+  (forall (a : N), Membership.mem A a → Membership.mem A (DFunLike.coe τ a)) → (forall {c v : N},
+  IsLeftRegular c → (forall (x : N), Membership.mem A (HMul.hMul c x)) → Membership.mem A v → (forall (a : N),
+    Membership.mem A a → (forall (b : N),
+    Membership.mem A b → (forall (t : N),
+    Membership.mem A t → Eq (HSub.hSub (HMul.hMul v (DFunLike.coe τ a)) (DFunLike.coe τ b))
+        (HMul.hMul (DFunLike.coe τ c) t) →
+    Exists (fun (y : N) => And (Membership.mem A y) (Eq a (HMul.hMul c y)))))) →
+  Eq A Top.top) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 29696 declarations with no errors
