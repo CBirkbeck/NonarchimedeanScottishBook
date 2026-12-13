@@ -376,3 +376,97 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishEighteen.perfectoid_iff_spectral
 #print axioms ScottishEighteen.perfectoid_iff_traceCriterion
 #print axioms ScottishTwenty.Collision.root_approximation
+
+-- The tower statement is independent of the particular polynomial construction.
+open TauCeti.Perfectoid ScottishBookQuestions in
+example (p : ℕ) [Fact p.Prime] (K : Type) [NontriviallyNormedField K]
+    [IsUltrametricDist K] [CompleteSpace K] [CharP K p] [IsPerfectoidField p K] :
+    EtaleTowerCounterexample p K := LocalPerfectoid.ScottishBook.problem21_etale p K
+
+open TauCeti.Perfectoid ScottishBookQuestions in
+example (p : ℕ) [Fact p.Prime] :
+    ∃ (K : Type) (_ : NontriviallyNormedField K) (_ : IsUltrametricDist K)
+      (_ : CompleteSpace K) (_ : CharP K p), IsPerfectoidField p K ∧ EtaleTowerCounterexample p K :=
+  LocalPerfectoid.ScottishBook.problem21_etale_exists p
+
+open TauCeti.Perfectoid ScottishTwentyFive ScottishTwentyFive.Disc in
+example {I K : Type} [NontriviallyNormedField K] [IsUltrametricDist K]
+    [CompleteSpace K] [Fintype I] (F : ↥(Tate I K) →ₐ[K] ↥(Tate I K))
+    (hfin : F.Finite) (hflat : F.toRingHom.Flat) (p : ℕ) [Fact p.Prime] [IsPerfectoidField p K] :
+    AffinoidLimit F.toRingHom p ↔
+    ∀ a i : I, MvPolynomial.pderiv i
+      (((specialFibre F hfin hflat).toRingHom ^ Fintype.card I) (MvPolynomial.X a)) = 0 :=
+  problem25_affinoid F hfin hflat p
+
+-- Selected roots of the supplementary proofs for 16, 20, 21, 25, 30 and 39.
+#print axioms ScottishSixteen.tests_iff_finiteRows
+#print axioms ScottishSixteen.Family.no_least
+#print axioms ScottishSixteen.Family.test_sub_iff
+#print axioms ScottishSixteen.Family.common_bound_iff
+#print axioms ScottishSixteen.Family.countable_refinement
+#print axioms ScottishTwenty.Split.perfectoid_split_principal
+#print axioms ScottishTwenty.Split.perfectoid_of_split_equations
+#print axioms ScottishTwenty.Split.perfectoid_of_principal_pairs
+#print axioms ScottishTwenty.Split.perfectoid_of_approximation
+#print axioms ScottishTwenty.Split.interpolate
+#print axioms ScottishTwenty.Collision.RootLattice.compatible_root
+#print axioms ScottishTwenty.completion_of_surjective
+#print axioms LocalPerfectoid.ScottishBook.problem21_etale
+#print axioms LocalPerfectoid.ScottishBook.problem21_etale_exists
+#print axioms ScottishTwentyOne.Gauss.full_pairs
+#print axioms ScottishTwentyOne.Gauss.finite_etale_pairs
+#print axioms ScottishTwentyOne.Gauss.stronglyNoetherian_D
+#print axioms ScottishTwentyOne.Gauss.stablySheafy_D
+#print axioms ScottishTwentyFive.Disc.problem25_polydisc
+#print axioms ScottishTwentyFive.Disc.problem25_affinoid
+#print axioms ScottishTwentyFive.Disc.jacobian_iff
+#print axioms ScottishTwentyFive.Disc.perfectoid_of_small_linear
+#print axioms ScottishTwentyFive.Isometric.spa_limit
+#print axioms ScottishTwentyFive.Presentation.perfectoid_iff
+#print axioms ScottishTwentyFive.Isometric.affinoidLimit_iff
+#print axioms ScottishThirty.Coordinates.not_noetherian
+#print axioms ScottishThirty.Coordinates.not_uniform
+#print axioms ScottishThirty.Patching.noetherian_pullback
+#print axioms ScottishThirty.Patching.Cut.modulo
+#print axioms ScottishThirty.Patching.noetherian_of_singletons
+#print axioms ScottishThirty.Patching.noetherian_of_retract
+#print axioms ScottishThirty.Patching.rational_subdivision
+#print axioms ScottishThirtyNine.level_one_equations
+#print axioms ScottishThirtyNine.ratio_ideal
+#print axioms ScottishThirtyNine.diagonalPull_cycles
+#print axioms ScottishThirtyNine.single_level_iff
+#print axioms ScottishThirtyNine.controlled_to_limit
+#print axioms ScottishThirtyNine.controlled_of_factor
+#print axioms ScottishThirtyNine.finite_refinement_iff
+#print axioms ScottishNineteen.laurent_surjective
+#print axioms ScottishTwenty.Split.perfectoid_of_aic
+#print axioms ScottishTwenty.Split.perfectoid_of_split_pow_surjective
+#print axioms ScottishTwenty.Split.perfectoid_split_of_principal_images
+#print axioms ScottishBookQuestions.ObstructedPoint.no_atlas
+#print axioms ScottishTwentyOne.Gauss.no_perfectoid_atlas
+
+-- APF in the upper numbering. Generic noncoherence and a concrete example at each prime.
+open TauCeti.Perfectoid ScottishFourteen in
+example (p : ℕ) [Fact p.Prime] :
+    ¬ ∀ (L : Type) [NontriviallyNormedField L] [IsUltrametricDist L]
+      [NormedAlgebra ℚ_[p] L] (ι : L →ₐ[ℚ_[p]] PadicAlgCl p),
+      Isometry ι → Algebra.IsAlgebraic ℚ_[p] L → ¬ Module.Finite ℚ_[p] L →
+      IsPerfectoidField p (UniformSpace.Completion L) →
+      IsArithmeticallyProfinite ℚ_[p] ι.fieldRange := converse_false p
+
+example (p : ℕ) [Fact p.Prime] :
+    ∃ (O : Type) (_ : CommRing O) (_ : IsDomain O) (_ : ValuationRing O),
+      CharP O p ∧ PerfectRing O p ∧ ¬IsField O ∧ ¬TauCeti.IsCoherentRing (WittVector p O) :=
+  ScottishFifteen.problem15_exists p
+
+#print axioms ScottishFourteen.converse_false
+#print axioms ScottishFourteen.problem14
+#print axioms ScottishFourteen.finite_unramified_part
+#print axioms ScottishFourteen.completion_perfectoid
+#print axioms ScottishFifteen.problem15_exists
+#print axioms ScottishFifteen.problem15_rank_one
+#print axioms ScottishFifteen.missing_cut
+#print axioms ScottishFifteen.product_iff
+#print axioms ScottishFifteen.exists_dvd_colon
+#print axioms ScottishFifteen.dense_values
+#print axioms ScottishFifteen.countable_values

@@ -1,0 +1,28 @@
+{
+  "use_stdin": true,
+  "num_threads": 2,
+  "stack_size_bytes": 67108864,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "ScottishFourteen.converse_false",
+    "ScottishFourteen.problem14",
+    "ScottishFourteen.finite_unramified_part",
+    "ScottishFourteen.completion_perfectoid",
+    "ScottishFifteen.problem15_exists",
+    "ScottishFifteen.problem15_rank_one",
+    "ScottishFifteen.missing_cut",
+    "ScottishFifteen.product_iff",
+    "ScottishFifteen.exists_dvd_colon",
+    "ScottishFifteen.dense_values",
+    "ScottishFifteen.countable_values"
+  ],
+  "pp_to_stdout": true,
+  "print_success_message": true
+}

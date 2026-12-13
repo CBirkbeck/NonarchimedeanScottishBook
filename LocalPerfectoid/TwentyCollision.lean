@@ -169,18 +169,38 @@ theorem closure_radical_mono {I J : Ideal R} (e : I ≤ J) :
     I.radical.closure ≤ J.radical.closure :=
   closure_mono (Ideal.radical_mono e)
 
-theorem IdealProperties.inf (h : IdealProperties R) (I J : Ideal R) :
+/-- The approximation only needs closure of radicals to stay radical and
+closed radical ideals to be stable under binary sums. -/
+structure LatticeProperties (R : Type*) [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] :
+    Prop where
+  closed (I : Ideal R) : closedRadical I.radical.closure
+  sums (I J : Ideal R) : IsClosed (I : Set R) → I.IsRadical →
+    IsClosed (J : Set R) → J.IsRadical →
+    IsClosed ((I ⊔ J : Ideal R) : Set R) ∧ (I ⊔ J).IsRadical
+
+theorem IdealProperties.lattice (h : IdealProperties R) : LatticeProperties R :=
+  ⟨h.closed, h.sums⟩
+
+/-- Products of separately approximating elements suffice for the reverse inclusion. -/
+theorem LatticeProperties.inf (h : LatticeProperties R) (I J : Ideal R) :
     (I ⊓ J).radical.closure = I.radical.closure ⊓ J.radical.closure := by
   refine le_antisymm (le_inf (closure_radical_mono inf_le_left)
     (closure_radical_mono inf_le_right)) ?_
-  rw [h.by_primes, h.by_primes, h.by_primes]
-  apply le_sInf
-  intro q hq
-  rcases hq.2.2.inf_le.mp hq.1 with hI | hJ
-  · exact inf_le_left.trans (sInf_le ⟨hI,hq.2⟩)
-  · exact inf_le_right.trans (sInf_le ⟨hJ,hq.2⟩)
+  intro a ha
+  apply (h.closed (I ⊓ J)).2
+  refine ⟨2, ?_⟩
+  rw [pow_two]
+  have hmul (u : R) (hu : u ∈ I.radical) : u * a ∈ (I ⊓ J).radical.closure := by
+    refine map_mem_closure (continuous_const.mul continuous_id) ha.2 ?_
+    intro v hv
+    rw [Ideal.radical_inf]
+    exact ⟨I.radical.mul_mem_right _ hu, J.radical.mul_mem_left _ hv⟩
+  have hc : IsClosed ((I ⊓ J).radical.closure : Set R) := (h.closed _).1
+  have hpre : IsClosed ((fun u : R ↦ u * a) ⁻¹' ((I ⊓ J).radical.closure : Set R)) :=
+    hc.preimage (continuous_id.mul continuous_const)
+  exact hpre.closure_subset_iff.mpr (fun u hu ↦ hmul u hu) ha.1
 
-theorem IdealProperties.finset (h : IdealProperties R) (s : Finset ι) (f : ι → Ideal R) :
+theorem LatticeProperties.finset (h : LatticeProperties R) (s : Finset ι) (f : ι → Ideal R) :
     (s.inf f).radical.closure = s.inf fun i ↦ (f i).radical.closure := by
   induction s using Finset.induction_on with
   | empty =>
@@ -189,19 +209,36 @@ theorem IdealProperties.finset (h : IdealProperties R) (s : Finset ι) (f : ι �
   | insert i s _ ih =>
     rw [Finset.inf_insert, Finset.inf_insert, h.inf, ih]
 
-theorem IdealProperties.cross (h : IdealProperties R) (u v : Finset ι) :
+theorem LatticeProperties.cross (h : LatticeProperties R) (u v : Finset ι) :
     (Collision.cross K u v).radical.closure =
       Collision.cross (fun i j ↦ (K i j).radical.closure) u v := by
   unfold Collision.cross
   simp only [h.finset]
 
-theorem IdealProperties.triangle (h : IdealProperties R) {I J L : Ideal R} (he : I ≤ J ⊔ L) :
+theorem LatticeProperties.triangle (h : LatticeProperties R) {I J L : Ideal R} (he : I ≤ J ⊔ L) :
     I.radical.closure ≤ J.radical.closure ⊔ L.radical.closure := by
   obtain ⟨hc,hr⟩ := h.sums _ _ (h.closed J).1 (h.closed J).2 (h.closed L).1 (h.closed L).2
   have hs (A : Ideal R) : A ≤ A.radical.closure := Ideal.le_radical.trans
     (show A.radical ≤ A.radical.closure from subset_closure)
   have hi := Ideal.radical_mono (he.trans (sup_le_sup (hs J) (hs L)))
   exact hc.closure_subset_iff.mpr (hi.trans hr)
+
+theorem IdealProperties.inf (h : IdealProperties R) (I J : Ideal R) :
+    (I ⊓ J).radical.closure = I.radical.closure ⊓ J.radical.closure :=
+  h.lattice.inf I J
+
+theorem IdealProperties.finset (h : IdealProperties R) (s : Finset ι) (f : ι → Ideal R) :
+    (s.inf f).radical.closure = s.inf fun i ↦ (f i).radical.closure :=
+  h.lattice.finset s f
+
+theorem IdealProperties.cross (h : IdealProperties R) (u v : Finset ι) :
+    (Collision.cross K u v).radical.closure =
+      Collision.cross (fun i j ↦ (K i j).radical.closure) u v :=
+  LatticeProperties.cross K h.lattice u v
+
+theorem IdealProperties.triangle (h : IdealProperties R) {I J L : Ideal R} (he : I ≤ J ⊔ L) :
+    I.radical.closure ≤ J.radical.closure ⊔ L.radical.closure :=
+  h.lattice.triangle he
 
 /-- Tuples respecting collisions on all algebraic points. -/
 def exactTuples : AddSubgroup (ι → R) where
@@ -244,7 +281,7 @@ theorem exact_piece (hsymm : ∀ i j, K i j = K j i) (u : Finset ι) :
 
 /-- Change every congruence modulo a closed radical into simultaneous
 congruences modulo the ordinary radicals, to arbitrary precision. -/
-theorem density (H : IdealProperties R) (hsymm : ∀ i j, K i j = K j i)
+theorem density_of_lattice (H : LatticeProperties R) (hsymm : ∀ i j, K i j = K j i)
     (htriangle : ∀ i j k, K i j ≤ K i k ⊔ K j k)
     (z : ι → R) (hz : ∀ i j, z i - z j ∈ (K i j).radical.closure) :
     z ∈ closure {y : ι → R | ∀ i j, y i - y j ∈ (K i j).radical} := by
@@ -271,6 +308,12 @@ theorem density (H : IdealProperties R) (hsymm : ∀ i j, K i j = K j i)
     (fun y ↦ y ∈ M) M.zero_mem (fun _ _ ↦ M.add_mem) hc
   have he' : w = z := funext fun i ↦ he i (Finset.mem_univ i)
   exact he' ▸ hw
+
+theorem density (H : IdealProperties R) (hsymm : ∀ i j, K i j = K j i)
+    (htriangle : ∀ i j k, K i j ≤ K i k ⊔ K j k)
+    (z : ι → R) (hz : ∀ i j, z i - z j ∈ (K i j).radical.closure) :
+    z ∈ closure {y : ι → R | ∀ i j, y i - y j ∈ (K i j).radical} :=
+  density_of_lattice K H.lattice hsymm htriangle z hz
 
 /-- The simultaneous collision ideal for two ordered root choices. -/
 def equations (x : ι → α → R) (i j : ι) : Ideal R :=
@@ -303,18 +346,25 @@ theorem equations_triangle (x : ι → α → R) (i j k : ι) :
 /-- Lemma 5 for simultaneous ordered roots. The proximity can be imposed
 in any prescribed open neighborhood of zero, including the chosen lattice
 of precision in a Tate algebra. -/
-theorem root_approximation (H : IdealProperties R) (x : ι → α → R)
+theorem root_approximation_of_lattice (H : LatticeProperties R) (x : ι → α → R)
     (z : ι → R) (hz : ∀ i j, z i - z j ∈ (equations x i j).radical.closure)
     (U : Set R) (hU : IsOpen U) (h0 : 0 ∈ U) :
     ∃ y : ι → R, (∀ i j, y i - y j ∈ (equations x i j).radical) ∧
       ∀ i, y i - z i ∈ U := by
-  have h := density (equations x) H (equations_symm x) (equations_triangle x) z hz
+  have h := density_of_lattice (equations x) H (equations_symm x) (equations_triangle x) z hz
   let V : Set (ι → R) := ⋂ i, (fun y : ι → R ↦ y i - z i) ⁻¹' U
   have ho : IsOpen V := isOpen_iInter_of_finite fun i ↦ hU.preimage
     ((continuous_apply i).sub continuous_const)
   have hv : z ∈ V := mem_iInter.mpr fun i ↦ by simpa using h0
   obtain ⟨y,hy,hh⟩ := mem_closure_iff.mp h V ho hv
   exact ⟨y,hh,mem_iInter.mp hy⟩
+
+theorem root_approximation (H : IdealProperties R) (x : ι → α → R)
+    (z : ι → R) (hz : ∀ i j, z i - z j ∈ (equations x i j).radical.closure)
+    (U : Set R) (hU : IsOpen U) (h0 : 0 ∈ U) :
+    ∃ y : ι → R, (∀ i j, y i - y j ∈ (equations x i j).radical) ∧
+      ∀ i, y i - z i ∈ U :=
+  root_approximation_of_lattice H.lattice x z hz U hU h0
 
 end Collision
 end

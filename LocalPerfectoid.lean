@@ -1,3 +1,17 @@
+import LocalPerfectoid.Fourteen
+import LocalPerfectoid.FifteenExample
+import LocalPerfectoid.NineteenLaurent
+import LocalPerfectoid.TwentyImproved
+import LocalPerfectoid.TwentyImprovedQuotients
+import LocalPerfectoid.SixteenAdvance
+import LocalPerfectoid.TwentyPolynomial
+import LocalPerfectoid.TwentyOneMain
+import LocalPerfectoid.TwentyOneFiniteType
+import LocalPerfectoid.TwentyOneReduction
+import LocalPerfectoid.TwentyFiveAffinoid
+import LocalPerfectoid.ThirtyFlat
+import LocalPerfectoid.ThirtyConstruction
+import LocalPerfectoid.ThirtyNine
 import LocalPerfectoid.EighteenTower
 import LocalPerfectoid.TwentyCollision
 import LocalPerfectoid.EighteenEtale
