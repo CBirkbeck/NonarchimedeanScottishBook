@@ -25,6 +25,23 @@ the topology after inverting `p` are actual local Lean definitions here.
 localization is uniform. The negated universal assertion at the end records
 the precise input hypotheses; in particular, `R` is complete and Hausdorff,
 while no completeness hypothesis is imposed on `A`.
+
+## The problem as posed
+
+Problem 5 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by David Hansen,
+18 December 2015 (wording lightly edited):
+
+Let `A` be a stably uniform Tate ring over `ℚ_p`, and let `R⁺ ⊂ R` be a
+perfectoid Tate ring of characteristic `p`. Is `(W(R⁺) ⊗̂ A°)[1/p]` stably
+uniform, where the completion is `p`-adic?
+
+## What was known before
+
+Yes when `A` is finite étale over some `ℚ_p⟨X_1, …, X_n⟩` (Hansen's comment). We
+found no earlier answer to the general question.
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

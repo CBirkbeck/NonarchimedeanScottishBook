@@ -19,6 +19,25 @@ The displayed hypotheses specify continuous derivations, convergent difference
 sequences, and triangular evaluations of these derivations. Together they
 force that stalk to be nonnoetherian. A strongly noetherian example satisfying
 all these hypotheses and its derivation witnesses are not yet formalized.
+
+## The problem as posed
+
+Problem 30 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Bogdan
+Zavyalov, 6 June 2019 (wording lightly edited):
+
+Let `X = Spa(A, A⁺)` for a complete, strongly noetherian Tate Huber pair. Is the
+stalk `𝒪_(X,x)` noetherian for every `x ∈ X`?
+
+## What was known before
+
+Yes for pairs topologically of finite type over a complete rank-one valuation
+field, by an argument of Temkin. Gabber's comment of March 2021 extends this,
+using Fujiwara–Kato, Theorem II.8.3.6, to `A` with a ring of definition that is
+noetherian, or topologically of finite type over a microbial complete valuation
+ring.
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

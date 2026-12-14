@@ -11,6 +11,25 @@ The reduction from diamonds remains outside this Lean statement. Every space,
 action, kernel and arrow relation used in the target is constructed below.
 `OnePoint`, the quotient topology, continuity, compactness and local compactness
 are standard Mathlib notions. No project construction or obstruction is imported.
+
+## The problem as posed
+
+Problem 16 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by David
+Hansen, 5 January 2016 (wording lightly edited):
+
+Let `X` be a diamond with an action of a finite group `G`. Under what conditions
+is the quotient sheaf `X/G` a diamond? Under what conditions does a categorical
+quotient exist?
+
+## What was known before
+
+`X/G` is a diamond if `G` acts freely on geometric points: Weinstein,
+*Gal(ℚ̄_p/ℚ_p) as a geometric fundamental group*, Proposition 4.3.2. For
+separated algebraic spaces, a categorical quotient by a finite group always
+exists (Deligne).
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

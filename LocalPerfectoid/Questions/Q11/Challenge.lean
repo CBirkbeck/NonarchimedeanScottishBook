@@ -29,6 +29,26 @@ The one project import provides this nominal type and the existence of the
 coefficient-extension map selected by `chartExtend`. It does not import the
 counterexample theorem, separatedness proof or open-immersion proof. Moving
 that type here would create a cycle with the selected-map existence lemma.
+
+## The problem as posed
+
+Problem 11 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Brian
+Conrad, 18 December 2015 (wording lightly edited):
+
+Let `k'/k` be an extension of fields complete for nontrivial nonarchimedean
+absolute values, and let `U → X` be an open immersion of separated rigid
+analytic spaces over `k`. Is its base extension to `k'` also an open immersion?
+
+## What was known before
+
+Yes for quasicompact immersions and for Zariski-open ones. The analogue for
+Berkovich or Huber spaces is immediate. In general the base extension is an
+injective local isomorphism. Conrad
+(<https://math.stanford.edu/~conrad/papers/irredpaper.pdf>) states that the
+general case is unknown to him.
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

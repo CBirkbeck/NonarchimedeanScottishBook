@@ -32,6 +32,30 @@ fix the Laurent series base. `IsAlgebraic E x` is the standard statement that
 `x` satisfies a nonzero polynomial with coefficients in the subfield `E`.
 The target does not silently substitute base-linear maps or assume continuity
 in its final, abstract-endomorphism clause.
+
+## The problem as posed
+
+Problem 36 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, 5 February 2021 (wording lightly edited):
+
+Let `K` be a completed algebraic closure of `𝔽_p((t))`, and let `f: K → K` be an
+endomorphism. Under what conditions is `f` an isomorphism? In particular, is it
+necessary or sufficient that `f(t)` is algebraic over the completion of the
+maximal tame extension of `𝔽_p((t))`?
+
+## What was known before
+
+Nonsurjective examples exist (Matignon–Reversat,
+<https://www.math.u-bordeaux.fr/~mmatigno/MR-JAl.pdf>; Kedlaya–Temkin,
+arXiv:1506.00742). For the completed perfect closure, the automorphisms are
+exactly the composites of a power of Frobenius with an automorphism of
+`𝔽_p((t))` (Kedlaya, arXiv:1602.09051). Temkin (arXiv:1610.09162) showed that
+the analytic algebraically closed subfields of `K` are totally ordered by
+inclusion, which constrains the image of `f`. We found no earlier result on the
+tame condition.
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

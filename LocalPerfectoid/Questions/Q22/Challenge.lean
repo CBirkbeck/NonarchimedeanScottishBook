@@ -18,6 +18,24 @@ clauses below supply uniformity and topological nilpotence of `p` from the
 perfectoid hypotheses, making the induced map precise. No common coefficient
 field or flatness assumption is imposed. This statement concerns Tate rings;
 an integral-perfectoid analogue is outside its scope.
+
+## The problem as posed
+
+Problem 22 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, 28 April 2016 (wording lightly edited):
+
+Let `f: A → B` be a morphism of perfectoid rings corresponding to a morphism
+`g: R → S` of perfect rings. Is `f` finite if and only if `g` is finite?
+
+## What was known before
+
+The equivalence holds with "finite étale" (almost purity) or "surjective"
+(Kedlaya–Liu I, arXiv:1301.0792; Kedlaya–Liu II, arXiv:1602.06899) in place of
+"finite". Ishiro–Nakazato–Shimomoto (arXiv:2203.16400), Proposition 3.42, prove
+a related result for the transition maps of perfectoid towers.
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

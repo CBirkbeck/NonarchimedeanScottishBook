@@ -23,6 +23,24 @@ specified topology and perfectoidness of its separated completion.
 
 The target is the characteristic-`p` result. It asserts nothing about the
 mixed-characteristic case of the original question.
+
+## The problem as posed
+
+Problem 20 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, 27 April 2016 (wording lightly edited):
+
+Let `A` be a perfectoid ring, and let `B` be the seminormalization, in the sense
+of Swan, of a finite `A`-algebra. Is the completion of `B`, or failing that its
+uniform completion, perfectoid?
+
+## What was known before
+
+The list records no answer. Ishizuka–Navarro Chafloque (arXiv:2606.12229) study
+the closely related perfectoidizations of finite algebras over a perfectoid
+ring.
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

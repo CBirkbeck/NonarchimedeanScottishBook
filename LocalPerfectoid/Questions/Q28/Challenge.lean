@@ -27,6 +27,26 @@ is included explicitly.
 The isometry and closed-image requirements make this a strict injective
 multiplier before localization. This is the characteristic-p target;
 additional mixed-characteristic results are exposed by the solution file.
+
+## The problem as posed
+
+Problem 28 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, from a question of Peter Scholze, 11 October 2017 (wording lightly
+edited):
+
+Are there a Huber pair `(A, A⁺)`, with `A` Tate or even perfectoid, and an
+element `f ∈ A` such that `f` is not a zero-divisor and `fA` is closed, but `f`
+restricts to zero on some rational subspace of `Spa(A, A⁺)`?
+
+## What was known before
+
+Scholze constructed a perfectoid ring `A` and an element `f` for which
+multiplication by `f` is a strict inclusion on `A` but not on every rational
+localization. Kedlaya–Liu II (arXiv:1602.06899), Example 2.4.2, say that an
+example where `f` becomes a zero-divisor would be of great interest.
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

@@ -921,9 +921,9 @@
     },
     "2": {
       "number": 2,
-      "title": "Uniform perfectoid rational covers",
-      "status": "new scoped counterexamples",
-      "scope": "This independent target is the uniform equal-characteristic rational-cover statement. The solution also imports the mixed-characteristic and geometric variants. The presentation is nonsheafy; the sheafification interpretation is in SCOPE.md.",
+      "title": "Is perfectoidness local?",
+      "status": "answered in every case",
+      "scope": "The target is the conjunction of five statements: the positive answer for sheafy pairs in characteristic p, the stably uniform counterexample in mixed characteristic, the uniform counterexamples in both characteristics, and the equivalence of sheafiness and stable uniformity under a finite perfectoid rational cover. The uniform examples are not sheafy; SCOPE.md explains the associated space.",
       "challenge": "LocalPerfectoid/Questions/Q02/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q02/Solution.lean",
       "proof_modules": [
@@ -932,7 +932,11 @@
         "LocalPerfectoid/Shared/StableDescent.lean",
         "LocalPerfectoid/Shared/MixedResults.lean",
         "LocalPerfectoid/Questions/Q02/MixedGluing.lean",
-        "LocalPerfectoid/Shared/MixedSpace.lean"
+        "LocalPerfectoid/Shared/MixedSpace.lean",
+        "LocalPerfectoid/Shared/AdicFibreAtlas.lean",
+        "LocalPerfectoid/Questions/Q02/PerfectoidSpace.lean",
+        "LocalPerfectoid/Questions/Q02/Sheafy.lean",
+        "LocalPerfectoid/Questions/Q02/LocalUniformity.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question02.solution"

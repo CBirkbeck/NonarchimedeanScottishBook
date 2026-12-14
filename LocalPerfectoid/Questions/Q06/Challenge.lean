@@ -22,6 +22,25 @@ existence in Question 6 already follows from the known seminormality obstruction
 Both failures are explicitly quantified. TauCeti supplies standard Tate and
 perfectoid predicates, valuation spectra and the completed rational localisation
 `ratLoc`. No project construction or solution is imported.
+
+## The problem as posed
+
+Problem 6 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by David Hansen,
+18 December 2015 (wording lightly edited):
+
+A Tate ring `A` is sousperfectoid if it has a continuous map to a perfectoid
+Tate ring `B` that splits as a map of `A`-Banach modules. Is there a stably
+uniform Tate ring that is not sousperfectoid?
+
+## What was known before
+
+Every sousperfectoid ring is stably uniform, hence sheafy. Kedlaya's comment
+notes that a sousperfectoid ring must be seminormal. The example he proposed for
+Problem 4 is stably uniform but not seminormal, so it already gives a positive
+answer.
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section
