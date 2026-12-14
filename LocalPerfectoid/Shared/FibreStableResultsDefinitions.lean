@@ -1,11 +1,8 @@
-module
+import LocalPerfectoid.Shared.FibreStable
+import LocalPerfectoid.Shared.AdicFibreResidue
+import LocalPerfectoid.Shared.StableDescent
+import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Support
 
-public import LocalPerfectoid.Shared.FibreStable
-public import LocalPerfectoid.Shared.AdicFibreResidue
-public import LocalPerfectoid.Shared.StableDescent
-public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Support
-
-@[expose] public section
 set_option maxHeartbeats 2000000
 noncomputable section
 

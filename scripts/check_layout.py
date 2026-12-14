@@ -74,7 +74,11 @@ def structural_checks() -> tuple[int, int]:
     files = [p for p in files if not str(p.relative_to(ROOT)).startswith(excluded)]
     texts = {module(str(p.relative_to(ROOT))): p.read_text() for p in files}
     graph = {m: [i for i in imports(s) if i.startswith('LocalPerfectoid')] for m, s in texts.items()}
+    modular = {m for m, s in texts.items() if re.match(r"\s*module\b", without_comments(s))}
     for m, deps in graph.items():
+        if m in modular:
+            for dep in deps:
+                check(dep in modular, f"{m}: module file imports legacy file {dep}")
         for dep in deps: check(dep in graph, f'{m}: missing local import {dep}')
     state: dict[str, int] = {}
     def visit(node: str, trail: list[str]) -> None:

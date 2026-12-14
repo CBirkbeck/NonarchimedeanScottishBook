@@ -1,9 +1,6 @@
-module
+import LocalPerfectoid.Questions.Q04.Challenge
+import LocalPerfectoid.Questions.Q04.FibreStableOpen
 
-public import LocalPerfectoid.Questions.Q04.Challenge
-public import LocalPerfectoid.Questions.Q04.FibreStableOpen
-
-@[expose] public section
 noncomputable section
 
 open LocalPerfectoid.ScottishBook

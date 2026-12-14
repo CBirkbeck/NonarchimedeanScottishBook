@@ -1,7 +1,5 @@
-module
-
-public import LocalPerfectoid.Questions.Q21.ResidueCriterionDefinitions
-public import LocalPerfectoid.Shared.FibreStableResultsDefinitions
+import LocalPerfectoid.Questions.Q21.ResidueCriterionDefinitions
+import LocalPerfectoid.Shared.FibreStableResultsDefinitions
 
 /-!
 # Problem 21: challenge
@@ -12,7 +10,6 @@ This file states the target without importing this question's solution entry poi
 The propositions contain no placeholder proofs.
 -/
 
-@[expose] public section
 noncomputable section
 
 universe u

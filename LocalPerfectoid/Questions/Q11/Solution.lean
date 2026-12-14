@@ -2,6 +2,7 @@ module
 
 public import LocalPerfectoid.Questions.Q11.Challenge
 public import LocalPerfectoid.Questions.Q11.ElevenMain
+public import LocalPerfectoid.Questions.Q11.StrongSite
 
 @[expose] public section
 noncomputable section

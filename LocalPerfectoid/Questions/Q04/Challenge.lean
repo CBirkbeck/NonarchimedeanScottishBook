@@ -1,6 +1,4 @@
-module
-
-public import LocalPerfectoid.Questions.Q04.FibreStableOpenDefinitions
+import LocalPerfectoid.Questions.Q04.FibreStableOpenDefinitions
 
 /-!
 # Problem 4: challenge
@@ -11,7 +9,6 @@ This file states the target without importing this question's solution entry poi
 The propositions contain no placeholder proofs.
 -/
 
-@[expose] public section
 noncomputable section
 
 open LocalPerfectoid.ScottishBook
