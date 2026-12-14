@@ -74,5 +74,7 @@ for key, title, _ in items:
     latex = subprocess.check_output(
         ["pandoc", "--from=markdown-auto_identifiers", "--to=latex", "--wrap=none"],
         text=True, input=body)
+    if key == "11Lean":
+        latex = latex.replace(r"\subsection{6.", r"\clearpage\subsection{6.")
     print(latex)
 print(r"\end{document}")
