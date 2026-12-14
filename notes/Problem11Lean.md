@@ -173,7 +173,35 @@ open of the image. This argument applies to **any** ambient sheaf of
 commutative rings, in particular the analytic structure sheaf. The
 failure after extension is already detected by the G-topologies.
 
-This is the gluing comparison for the spaces in the example. A construction
-of the strong analytic structure sheaf from scratch on all affinoids,
-and a general category of rigid spaces with a base-change functor, are
-outside these theorems.
+## 8. Associated analytic sheaves
+
+[AnalyticSheaf.lean](../LocalPerfectoid/Questions/Q11/AnalyticSheaf.lean)
+starts with the actual algebras and restriction maps of
+`TauCeti.AffinoidSubdomain.presheaf`. Forget to commutative rings, take the
+associated sheaf on the weak affinoid site, then extend along Tau Ceti’s
+equivalence from the weak to the strong site. Restriction gives the
+associated weak sheaf back by a natural isomorphism. The composite
+`fromCoordinates` compares original functions with sections of the extension.
+
+[AffinoidSections.lean](../LocalPerfectoid/Questions/Q11/AffinoidSections.lean)
+proves this comparison injective on every affinoid. Indeed the finite
+subcover of a covering sieve detects equality by faithful flatness. Local
+injectivity of sheafification thus gives injectivity. In the other direction,
+local surjectivity gives a finite affinoid cover on which any section has
+representatives in the original algebras. The representatives on each
+member are unique by injectivity.
+
+For both bidiscs `sourceSheaf` glues this particular sheaf on the pasted
+space. The morphism `analyticMap` is natural on sections. On every open
+inside a chart it is an isomorphism on rings of sections. The theorem
+`problem11_analytic` proves that the inclusion is an open embedding with
+the corresponding isomorphism on all opens of the image before extension.
+After extension even a continuous inverse on an admissible image is
+impossible. The base extension here is on charts, intersections and the
+maps of the diagram, as in §1–§6.
+
+This construction uses the associated sheaf definition. The theorem
+`isIso_of_isSheaf` identifies the comparison with an isomorphism if one
+supplies the sheaf property of the unmodified weak presheaf. The existence
+part of Tate gluing for arbitrary finite affinoid covers and the construction
+of a scalar extension functor on all rigid spaces remain outside the proof.

@@ -1069,11 +1069,19 @@
       "number": 11,
       "title": "Base change of a classical rigid open immersion",
       "status": "new scoped counterexample",
-      "scope": "The classical separated Laurent atlas, the pasted strong G-topology and gluing for an arbitrary ambient sheaf of rings are checked. The full category and scalar extension of arbitrary rigid spaces remain outside the target.",
+      "scope": "The separated Laurent atlas, the pasted strong G-topology and the map of associated analytic ring sheaves are checked. Tate acyclicity on all weak covers and the full base-change functor for general rigid spaces remain outside the target.",
       "challenge": "LocalPerfectoid/Questions/Q11/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q11/Solution.lean",
       "proof_modules": [
-        "LocalPerfectoid/Questions/Q11/ElevenMain.lean"
+        "LocalPerfectoid/Questions/Q11/ElevenMain.lean",
+        "LocalPerfectoid/Questions/Q11/StrongSite.lean",
+        "LocalPerfectoid/Questions/Q11/SheafUnion.lean",
+        "LocalPerfectoid/Questions/Q11/Paste.lean",
+        "LocalPerfectoid/Questions/Q11/OpenEmbedding.lean",
+        "LocalPerfectoid/Questions/Q11/Sections.lean",
+        "LocalPerfectoid/Questions/Q11/PastedSheaf.lean",
+        "LocalPerfectoid/Questions/Q11/AnalyticSheaf.lean",
+        "LocalPerfectoid/Questions/Q11/AffinoidSections.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question11.solution"
@@ -1342,7 +1350,7 @@
       "number": 32,
       "title": "Sheafiness after perfectoid scalar extension",
       "status": "new affirmative answer",
-      "scope": "The theorem covers strict affinoids and radii in the divisible hull of the value group. Split descent on every rational chart is proved. Constructing a splitting for arbitrary radii remains.",
+      "scope": "Strict affinoids and radii in the divisible hull of the value group are covered. From weighted expansions Lean proves power-multiplicativity, perfectoidness and split descent. Construction of the expansions and strictification for arbitrary radii remains.",
       "challenge": "LocalPerfectoid/Questions/Q32/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q32/Solution.lean",
       "proof_modules": [
@@ -1354,7 +1362,14 @@
         "LocalPerfectoid/Questions/Q32/Desc32Tor.lean",
         "LocalPerfectoid/Questions/Q32/Desc32Oka.lean",
         "LocalPerfectoid/Questions/Q32/Desc32Affinoid.lean",
-        "LocalPerfectoid/Questions/Q32/IndWeier32Original.lean"
+        "LocalPerfectoid/Questions/Q32/IndWeier32Original.lean",
+        "LocalPerfectoid/Questions/Q32/Polyradius.lean",
+        "LocalPerfectoid/Questions/Q32/SplitDescent.lean",
+        "LocalPerfectoid/Questions/Q32/Weighted.lean",
+        "LocalPerfectoid/Questions/Q32/Leading.lean",
+        "LocalPerfectoid/Questions/Q32/Monomials.lean",
+        "LocalPerfectoid/Questions/Q32/ConstantTerm.lean",
+        "LocalPerfectoid/Questions/Q32/WeightedDescent.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question32.solution"

@@ -2,7 +2,7 @@
 
 **Status:** new scoped counterexample.
 
-This is the separated Laurent-atlas and affinoid-test formulation of the classical rigid question. The [strong site comparison](StrongSite.lean) identifies this test with the covering predicate in Tau Ceti’s classical strong G-topology. The [sheaf comparison](SheafUnion.lean) proves equivalence to representability of the union by a strong open and to unique gluing for every sheaf of sets. Lean now constructs the [pasted G-topology](Paste.lean), proves the counterexample for [its inclusion](OpenEmbedding.lean), and glues [ring sections](Sections.lean) into [a sheaf](PastedSheaf.lean) for every ambient sheaf of rings. See [§7 of the proof note](../../../notes/Problem11Lean.md) for the scope of this comparison.
+This is the separated Laurent-atlas and affinoid-test formulation of the classical rigid question. The [strong site comparison](StrongSite.lean) identifies this test with the covering predicate in Tau Ceti’s classical strong G-topology. The [sheaf comparison](SheafUnion.lean) proves equivalence to representability of the union by a strong open and to unique gluing for every sheaf of sets. Lean now constructs the [pasted G-topology](Paste.lean), proves the counterexample for [its inclusion](OpenEmbedding.lean), and glues [ring sections](Sections.lean) into [a sheaf](PastedSheaf.lean) for every ambient sheaf of rings. The [associated analytic sheaf](AnalyticSheaf.lean) now gives a concrete instance with a natural morphism on sections and [finite affinoid representatives](AffinoidSections.lean). See [§§7–8 of the proof note](../../../notes/Problem11Lean.md) for the scope of this comparison.
 
 ## Challenge and solution
 
@@ -18,6 +18,10 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 - [ElevenMain.lean](ElevenMain.lean)
 - [StrongSite.lean](StrongSite.lean)
 - [SheafUnion.lean](SheafUnion.lean)
+- [OpenEmbedding.lean](OpenEmbedding.lean)
+- [PastedSheaf.lean](PastedSheaf.lean)
+- [AnalyticSheaf.lean](AnalyticSheaf.lean)
+- [AffinoidSections.lean](AffinoidSections.lean)
 
 This folder contains 12 relocated question-specific proof modules. Reused dependencies remain in [Shared](../../Shared/README.md); they are not duplicated. The [layout manifest](../../../layout-manifest.json) records every old and new source path. Existing theorem names are unchanged.
 

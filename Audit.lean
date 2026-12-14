@@ -380,3 +380,31 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishEighteen.perfectoid_iff_spectral
 #print axioms ScottishEighteen.perfectoid_iff_traceCriterion
 #print axioms ScottishTwenty.Collision.root_approximation
+
+-- Extension results on the research branch, including the actual analytic
+-- sheaves and the ordered series criterion with its explicit assumptions.
+#print axioms ScottishNine.problem9_descent
+#print axioms ScottishNine.problem9_split_ascent
+#print axioms ScottishNine.problem9_splitting_cover
+#print axioms ScottishEleven.problem11_paste
+#print axioms ScottishEleven.problem11_analytic
+#print axioms ScottishEleven.Analytic.injective_fromCoordinates
+#print axioms ScottishEleven.Analytic.finite_representatives
+#print axioms ScottishSixteen.Support.Sheets.categorical_iff
+#print axioms ScottishSixteen.Support.separation
+#print axioms ScottishEighteen.Tower.affinoid_perfectoid_iff
+#print axioms ScottishTwenty.Collision.AlgebraicApproximation.fixed
+#print axioms LocalPerfectoid.ScottishBook.problem21_etale_exists
+#print axioms ScottishTwentyOne.Gauss.no_model_after_sheafification
+#print axioms ScottishBook.Question25.solution
+#print axioms ScottishTwentyFive.Components.perfectoid_iff_permuted
+#print axioms ScottishThirty.Rational.Bounds.nonnoetherian_stalk
+#print axioms ScottishThirty.Coordinates.not_uniform_of_isometry
+#print axioms LocalPerfectoid.ScottishBook.problem32_polyradius
+#print axioms LocalPerfectoid.ScottishBook.problem32_split_descent
+#print axioms LocalPerfectoid.ScottishBook.problem32_graded
+#print axioms ScottishThirtyTwo.Weighted.Series.split
+#print axioms LocalPerfectoid.ScottishBook.problem36_zero_limit
+#print axioms ScottishBookTame.PowerSubstitution.exists_continuous
+#print axioms ScottishBookTame.bad_dense
+#print axioms ScottishThirtyNine.product_level_one

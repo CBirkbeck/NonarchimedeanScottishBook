@@ -2,7 +2,7 @@
 
 **Status:** new affirmative answer.
 
-The coefficient algebra is any strict Tate affinoid algebra over the perfectoid field, including singular and nonreduced algebras. The [proof for arbitrary real polyradii](../../../notes/Problem32Radii.md) reduces the general case to the strict theorem. Lean handles [radii in the divisible hull of the value group](Polyradius.lean) and proves a [descent theorem](SplitDescent.lean) from a continuous linear splitting on the original rings. Constructing the upstairs perfectoid field, its perfectoid algebra and the splitting in general remains in prose.
+The coefficient algebra is any strict Tate affinoid algebra over the perfectoid field, including singular and nonreduced algebras. The [proof for arbitrary real polyradii](../../../notes/Problem32Radii.md) reduces the general case to the strict theorem. Lean handles [radii in the divisible hull of the value group](Polyradius.lean) and proves a [descent theorem](SplitDescent.lean) from a continuous linear splitting on the original rings. For [ordered monomial expansions](WeightedDescent.lean), Lean derives the power-multiplicative norm, perfectoidness and the continuous splitting. Constructing these series rings and the strict tensor presentation for general radii remains in prose.
 
 ## Challenge and solution
 
@@ -16,6 +16,13 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 ## Proof code
 
 - [IndMain32.lean](IndMain32.lean)
+- [Polyradius.lean](Polyradius.lean)
+- [SplitDescent.lean](SplitDescent.lean)
+- [Weighted.lean](Weighted.lean)
+- [Leading.lean](Leading.lean)
+- [Monomials.lean](Monomials.lean)
+- [ConstantTerm.lean](ConstantTerm.lean)
+- [WeightedDescent.lean](WeightedDescent.lean)
 - [AnalyticTranslationMixed.lean](AnalyticTranslationMixed.lean)
 - [NilResults.lean](NilResults.lean)
 - [Desc32Principal.lean](Desc32Principal.lean)
