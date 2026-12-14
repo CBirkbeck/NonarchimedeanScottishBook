@@ -2,6 +2,7 @@ module
 
 public import LocalPerfectoid.Questions.Q36.Challenge
 public import LocalPerfectoid.Shared.TameStatements
+public import LocalPerfectoid.Questions.Q36.Additive
 
 @[expose] public section
 noncomputable section

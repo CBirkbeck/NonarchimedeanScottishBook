@@ -29,6 +29,17 @@ check_source() {
   [[ -z "$changes" ]] || fail "The upstream checkout has local changes. $changes"
 }
 check_source
+CHALLENGE_WRAPPER="$here/Challenge.lean" CHALLENGE_UPSTREAM="$upstream/Challenge.lean" python3 - <<'PY'
+import os
+from pathlib import Path
+
+visible = Path(os.environ["CHALLENGE_WRAPPER"]).read_bytes()
+source = Path(os.environ["CHALLENGE_UPSTREAM"]).read_bytes()
+marker = b"-- BEGIN PINNED UPSTREAM CHALLENGE\n"
+if visible.count(marker) != 1 or visible.split(marker, 1)[1] != source:
+    raise SystemExit("Problem 7 audit failed. The visible challenge differs from the pinned upstream challenge.")
+print("Problem 7 visible challenge matches the pinned upstream source.")
+PY
 toolchain="$(cat lean-toolchain)"
 [[ "$toolchain" == leanprover/lean4:v4.33.0 ]] || fail "Unexpected toolchain $toolchain."
 printf 'Problem 7 source %s, toolchain %s\n' "$expected" "$toolchain"

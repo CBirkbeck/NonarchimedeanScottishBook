@@ -12,6 +12,7 @@ noncomputable section
 
 namespace ScottishBook.Question02
 
+/-- The construction satisfies the fully expanded claim in `Challenge.lean`. -/
 theorem solution : Statement := by
   exact LocalPerfectoid.solution
 

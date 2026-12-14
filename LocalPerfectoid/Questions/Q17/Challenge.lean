@@ -1,24 +1,42 @@
 module
 
-public import LocalPerfectoid.Questions.Q17.OtherContraction
-public import TauCeti.RingTheory.Huber.NoetherianType.Tate
-public import TauCeti.RingTheory.Perfectoid.PerfectRing
+public import TauCeti.RingTheory.Huber.LocalizationTopology.RatLoc
+public import TauCeti.RingTheory.Huber.Normed
+public import TauCeti.RingTheory.Huber.StronglyNoetherian
+public import TauCeti.RingTheory.Perfectoid.Basic
 
 /-!
-# Problem 17: challenge
+# Problem 17: a maximal ideal can contract to a nonmaximal ideal
 
-There are counterexamples both for strongly noetherian rings and for perfectoid rings. The targets concern the canonical completed rational localization map.
+Both the strongly noetherian and the perfectoid versions have counterexamples.
+The shared condition `FailedContraction` is defined here in full, including
+the numerator set, denominator, pair of definition, and maximal ideal.
 
-This file states the target without importing this question's solution entry point.
-The propositions contain no placeholder proofs.
+The standard `ratLoc P T s h` is the separated completion of the rational
+localization in which the fractions `t/s`, for `t ∈ T`, are power-bounded.
+The map `P.toCompletionLoc T s (Localization.Away s) h` is its canonical map
+from `A`. The requirement that `T` generate the unit ideal makes this a
+rational chart. The asserted maximal ideal has zero contraction, and this
+zero ideal is explicitly required not to be maximal in `A`.
 -/
 
 @[expose] public section
 noncomputable section
 
-open LocalPerfectoid.Maximal TauCeti.Huber TauCeti.Perfectoid
+open TauCeti.Huber TauCeti.Perfectoid
 
 namespace ScottishBook.Question17
+
+/-- A maximal ideal of a completed rational localization with nonmaximal
+zero contraction to the original ring. All chart data are explicit. -/
+def FailedContraction (A : Type) [NormedCommRing A] : Prop :=
+  ∃ (T : Finset A) (s : A) (_hT : Ideal.span (T : Set A) = ⊤)
+      (P : PairOfDefinition A)
+      (h : P.HasDenominatorPower T s (Localization.Away s))
+      (m : Ideal (ratLoc P T s h)),
+    m.IsMaximal ∧
+    m.comap (P.toCompletionLoc T s (Localization.Away s) h) = ⊥ ∧
+    ¬ (m.comap (P.toCompletionLoc T s (Localization.Away s) h)).IsMaximal
 
 def StronglyNoetherian : Prop :=
   ∃ (A : Type) (_ : NormedCommRing A) (_ : IsDomain A) (_ : NormMulClass A)

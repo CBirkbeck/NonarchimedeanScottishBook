@@ -1,14 +1,23 @@
 module
 
-public import LocalPerfectoid.Shared.FiniteReflection
+public import Mathlib.RingTheory.RingHom.Finite
+public import TauCeti.RingTheory.Perfectoid.UniformTilt.Tate
 
 /-!
-# Problem 22: challenge
+# Problem 22: module finiteness before and after tilting
 
-For continuous maps of complete Hausdorff perfectoid Tate rings at the same prime, module finiteness is preserved and reflected by tilting. An integral-perfectoid analogue is not asserted.
+For a continuous unital ring map `f : A →+* B` between complete Hausdorff
+perfectoid Tate rings at the same prime `p`, the target states that `B` is a
+finite `A`-module exactly when its tilt is a finite module over the tilt of `A`.
+Here `f.Finite` is module finiteness, not finiteness of the underlying set.
 
-This file states the target without importing this question's solution entry point.
-The propositions contain no placeholder proofs.
+`uniformTilt p A` is Tau Ceti's usual tilt: compatible sequences with successive
+`p`-th powers equal, with coordinatewise multiplication and the limiting
+addition law. `uniformTilt.map f hf` applies `f` to each coordinate. The `letI`
+clauses below supply uniformity and topological nilpotence of `p` from the
+perfectoid hypotheses, making the induced map precise. No common coefficient
+field or flatness assumption is imposed. This statement concerns Tate rings;
+an integral-perfectoid analogue is outside its scope.
 -/
 
 @[expose] public section
@@ -26,7 +35,7 @@ def Statement : Prop :=
       [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B] [IsTateRing B]
       [CompleteSpace B] [T2Space B]
       (p : ℕ) [hp : Fact p.Prime]
-    [IsPerfectoidTateRing p A] [IsPerfectoidTateRing p B] (f : A →+* B) (hf : Continuous f),
+      [IsPerfectoidTateRing p A] [IsPerfectoidTateRing p B] (f : A →+* B) (hf : Continuous f),
     letI := IsPerfectoidTateRing.isUniform p (R := A)
     letI := IsPerfectoidTateRing.isUniform p (R := B)
     letI : Fact (IsTopologicallyNilpotent (p : A)) :=

@@ -2,7 +2,7 @@
 
 **Status:** new affirmative answer.
 
-The coefficient algebra is any strict Tate affinoid algebra over the perfectoid field, including singular and nonreduced algebras. Arbitrary real polyradii are outside this convention.
+The coefficient algebra is any strict Tate affinoid algebra over the perfectoid field, including singular and nonreduced algebras. The [proof for arbitrary real polyradii](../../../notes/Problem32Radii.md) reduces the general case to the strict theorem. This extension is in prose.
 
 ## Challenge and solution
 

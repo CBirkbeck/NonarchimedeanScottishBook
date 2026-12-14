@@ -64,3 +64,47 @@ If the extended inclusion were an open immersion, its admissible open image woul
 [ElevenAtlas](../LocalPerfectoid/Questions/Q11/ElevenAtlas.lean) describes the union glued along full intersections by local analytic lifts on finite affinoid covers. Lifts are unique on each piece and agree on overlaps. The theorem identifying open immersion with the affinoid test allows an arbitrary admissible open image, with no restriction on the cardinality or type of its witnessing cover.
 
 [ElevenMain](../LocalPerfectoid/Questions/Q11/ElevenMain.lean) checks the closed diagonals, the mapping property of scalar extension on the bidisc, charts and overlaps, and compatibility with restrictions, as well as the positive and negative tests. The formal language is that of separated Laurent atlases and their functors on strict affinoids. The identification of this presentation with the usual glued classical rigid spaces uses the standard gluing description explained above. No comparison functor to a separately implemented general category of classical rigid spaces is claimed.
+
+## 5. Comparison with the strong classical site
+
+[StrongSite.lean](../LocalPerfectoid/Questions/Q11/StrongSite.lean)
+uses [Tau Ceti's strong G-topology](https://github.com/TauCetiProject/TauCeti/blob/f2e4a00f16f2b6a94d1826ce71989c0f62a7f8a5/TauCeti/AlgebraicGeometry/Rigid/Affinoid/StrongSite/Basic.lean).
+For every countable Laurent atlas in every dimension,
+`isOpenImmersion_iff_strongCover` compares the earlier predicate with
+the existence of a `StrongAdmissibleOpen` covered by the given charts
+in `StrongAdmissibleOpen.strongGTopology`. The theorem
+`problem11_strong` gives the counterexample directly with this covering
+relation on both sides.
+
+The two directions use different features of the strong site. Given a
+finite list covering the image of an affinoid test, pull back the actual
+subdomain maps to obtain a finite affinoid refinement of the test space.
+Conversely a finite affinoid refinement determines finitely many indices,
+one for each refining piece. An upper bound on these indices gives the
+finite initial segment in the original test. The latter direction works
+for any candidate strong open containing all the charts on which they
+are a covering family.
+
+For precision, the remaining classical gluing step can be expressed
+without asserting an equivalence of general categories. Let $G$ be the
+ordinary rigid space obtained by gluing the affinoids $U_i$ along the
+full intersections $U_i\cap U_j$ with the identity identifications,
+and let $j:G\to X$ be the induced map to the polydisc. There are two
+implications.
+
+1. If $j$ identifies $G$ with an admissible open $V$, the atlas of $G$
+   transports to an admissible cover of $V$ by the $U_i$, with their
+   original subdomain maps. In particular $V$ witnesses the strong
+   covering predicate, regardless of how $V$ was initially presented.
+2. Given a strong open $V$ and such a cover, the morphisms $U_i\to G$
+   agree on the pairwise intersections in $V$. They glue to $V\to G$.
+   The maps $U_i\to V$ also glue to $G\to V$. Both composites are
+   identities because their restrictions to every member of the
+   respective admissible covers are identities. This argument glues
+   maps of ringed spaces and hence also accounts for the structure
+   sheaves. The composite $G\to V\to X$ equals $j$ on each chart.
+
+The argument applies separately to the original and extended diagrams.
+It uses the actual gluing property of the classical category. Lean
+compares the site predicates for these diagrams and does not construct
+the full category of glued rigid spaces or a functorial equivalence.

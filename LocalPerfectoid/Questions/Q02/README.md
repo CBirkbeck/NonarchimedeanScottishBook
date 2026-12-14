@@ -4,6 +4,8 @@
 
 This independent target is the uniform equal-characteristic rational-cover statement. The solution also imports the mixed-characteristic and geometric variants. The presentation is nonsheafy; the sheafification interpretation is in SCOPE.md.
 
+The [gap theorem](../../../notes/Problem2Gap.md) gives a sufficient bound on Čech lifting constants and proves that any sheafy counterexample must violate it. This is a mathematical argument for review. The unrestricted mixed-characteristic sheafy case remains open here.
+
 ## Challenge and solution
 
 - [Challenge.lean](Challenge.lean) states the exact target as a proposition, without importing this question's final proof module.

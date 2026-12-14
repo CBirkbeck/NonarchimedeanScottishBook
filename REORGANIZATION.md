@@ -34,9 +34,11 @@ including proof bodies, is preserved.
 ## What a challenge means here
 
 Each main-project `Challenge.lean` defines the proposition actually addressed by
-that question's existing formalization. These files contain no proof placeholders
-or new axioms. Each `Solution.lean` imports the challenge and the original proofs,
-then proves a named comparison in `ScottishBook.QuestionNN`.
+that question's existing formalization. The quantified claim and its
+problem-specific predicates are written out in that file, including the
+constructions needed to interpret its hypotheses. These files contain no proof
+placeholders or new axioms. Each `Solution.lean` imports the challenge and the
+original proofs, then proves a named comparison in `ScottishBook.QuestionNN`.
 
 The targets retain the source hypotheses and limitations. For example, Question
 16 gives a topological obstruction, Question 18 a spectral-tower trace criterion,
@@ -45,18 +47,23 @@ whose proposed example is not formalized. Question 21 retains the distinction
 between a residue-field counterexample and the motivating finite étale tower
 question. Their presence does not claim solutions of the full open problems.
 
-The main challenges can depend on supporting lemmas and common infrastructure.
-They are not Mathlib-only Comparator certificates. Static dependency checking
-ensures that a challenge does not import its corresponding final proof module
-or a new main-project question solution wrapper. The original shared Problem 2
-module named `Shared/Solution.lean` is a legitimate prerequisite for other
-questions and is distinguished from those wrappers.
+Twenty-seven main challenges import only Mathlib and Tau Ceti. Question 11
+retains the existing nominal chart type and its selected scalar-extension map;
+the chart's fields are reproduced visibly, and all of its mathematical
+predicates are defined in the challenge. Standard upstream notions such as
+perfectoidness and the completed tensor product are named and explained where
+used. Static dependency checking ensures that a challenge does not import its
+corresponding final proof module or a new question solution wrapper. A source
+readability guard also flags project predicates used without a visible local
+definition; Lean elaboration remains the check of the actual proposition.
 
-Question 7 is separate: its local entry points navigate the three existing
-upstream challenge/solution pairs. Its upstream challenge templates deliberately
-use the placeholders required by Comparator. The parent aggregate excludes the
-entire Q07 directory. Use the [Question 7 instructions](LocalPerfectoid/Questions/Q07/README.md)
-to certify the pinned project under Lean 4.33.0.
+Question 7 is separate: its visible `Challenge.lean` contains the complete
+pinned upstream definitions and challenge templates, with a provenance header.
+Its audit checks that the copied text is byte-for-byte identical to the pinned
+upstream file. The templates deliberately use the placeholders required by
+Comparator. The parent aggregate excludes the entire Q07 directory. Use the
+[Question 7 instructions](LocalPerfectoid/Questions/Q07/README.md) to certify the
+pinned project under Lean 4.33.0.
 
 ## Build and verification
 
@@ -73,7 +80,8 @@ bash prepare.sh
 bash verify.sh
 ```
 
-The first command checks import existence, cycles, aggregate coverage, challenge
+The first command checks import existence and module-format compatibility,
+cycles, aggregate coverage, challenge
 dependency separation, targets and comparison names. It also compares the moved
 source and extracted definitions with the original Git commit, and checks that
 the historical logs are unchanged. A full Git checkout of the original revision

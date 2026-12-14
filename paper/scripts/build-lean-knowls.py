@@ -12,7 +12,7 @@ from knowl_extract import declaration_at, declaration_block, body_marker, slug_f
 
 REPO = "https://github.com/CBirkbeck/NonarchimedeanScottishBook"
 PROJECT = "NonarchimedeanScottishBook"
-LAYOUT_COMMIT = "db21d80464e4f428a1ab319bef0c4a6615d994de"
+LAYOUT_COMMIT = "397acc017e55134df088f780b0c4aa0ce9730026"
 
 def main() -> None:
     parser = argparse.ArgumentParser()

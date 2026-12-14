@@ -66,7 +66,7 @@ certification of the prose proof sketches.
   `8ae86026afade17f82fc17daf0d3ad7db52f1c9deabb9c0581c58143786fe079`.
 - PreTeXt: `2.45.0`.
 - Lean statement sources: `a2363fa4ef848f9783896321d1ec950e2fd9a00f`.
-- Challenge/solution navigation: `db21d80464e4f428a1ab319bef0c4a6615d994de`.
+- Challenge/solution navigation: `397acc017e55134df088f780b0c4aa0ce9730026`.
 
 For this build the upstream Paper Forge files were fetched individually from
 that exact commit and the reference patch was applied cleanly. The source
@@ -83,4 +83,22 @@ a normal pinned Git checkout through `scripts/setup-paperforge.sh`.
 | `inputs/draft/main.tex` | `89e9113b575631a44de0f323277681d605ae3cc602df3daec4f8cb867415255e` |
 | Canonical PDF | `1a3b82a33a70a8aa76a81ebc5208b99e366d4adce656ed3455e64e9c9f7c07f2` |
 | AMS PDF | `cd2a7caa26e3a50ef05eda9c360eb074af624c28f89c5e110fc46a52c73a600c` |
-| Web main page | `5e153e57a0b88ec6dd22a2e6991dee91458746f949f541385f53d671c4ef8a31` |
+| Web main page | `1966d1b76ac36b04fffdc22a298ced13828f7fa4b45e15e1e53d52f4c31b87ac` |
+
+## Web navigation refresh — 14 December 2026
+
+The web edition was rebuilt through `paperforge build web` after the expanded
+Challenge files were published at
+`397acc017e55134df088f780b0c4aa0ce9730026`. The theorem-source pin and declaration
+map remain unchanged. All 18 archival declaration pages and the complete UI
+bundle differ from the previous edition only by replacement of the
+Challenge/Solution navigation commit. The main HTML differs only in its
+content-addressed UI-bundle filename.
+
+The canonical LaTeX, canonical PDF, AMS PDF, numbering crosswalk and rendered
+mathematical text are byte-for-byte unchanged. The numbering check again passed
+all 49 canonical labels, 49 AMS labels, 21 HTML theorem-like items and 6 numbered
+equations. `paperforge check` again reported **0 errors and 33 warnings**, with
+the same reference-corpus limitations documented above. The earlier browser
+rendering checks apply to the unchanged mathematical and interaction content;
+this refresh additionally checked all 36 generated navigation URLs.

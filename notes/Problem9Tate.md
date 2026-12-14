@@ -1,0 +1,214 @@
+# Problem 9. Finite étale ascent and descent on the analytic locus
+
+**Theorem.** Suppose $A$ is a complete Hausdorff analytic Huber ring and
+$B/A$ is finite étale with the finite-module topology. If $A$ is stably
+uniform then $B$ is stably uniform. If $B$ is faithfully flat over $A$,
+the converse holds too. This includes Tate rings. No hypothesis of
+noetherianity or of a perfectoid ground field is needed.
+
+This is a mathematical proof, refining the [analytic draft](review/Problem9Analytic.md).
+The [Lean counterexample](../LocalPerfectoid/Questions/Q09/NineMain.lean)
+to the unrestricted question has nonanalytic base. The ascent argument
+below applies only in the analytic case. In particular the words
+“finite étale” alone cannot justify it.
+
+The point is to treat rational inequalities on **the extension**. Proving
+uniformity after restricting $B$ to rational opens of $A$ alone would miss
+these inequalities. We prove the stronger assertion that the usual graph
+equations on $B$ have closed ideal and acyclic Koszul complex in positive
+degrees.
+
+## 1. Cutting a branch by the unit disc
+
+Use a complete uniform Tate ring $R$ with its spectral norm. A gauge from
+powers of a topologically nilpotent unit gives a Banach norm with that
+unit scaling by a constant factor. Its spectral norm has the same scaling
+property and induces the topology by uniformity. We use the spectral
+formula as a supremum over the compact Berkovich spectrum $M(R)$
+([Kedlaya–Liu, Theorem 2.3.10](https://arxiv.org/abs/1301.0792)).
+The zero ring may simply be omitted.
+
+Suppose $P\in R^\circ[T]$ has a coefficient equal to one, invertible leading
+coefficient in $R$, and $UP+VP'=1$ in $R[T]$. For any root $b\in R$,
+$$
+  T-b:R\langle T\rangle\longrightarrow R\langle T\rangle
+$$
+is a closed embedding and its quotient is uniform.
+
+To prove this, multiplication by $P$ is isometric by the Gauss lemma at
+each $y\in M(R)$ and the coefficient equal to one. Put $d=\deg P$.
+Multiplication on polynomials of degrees $\le N$ into those of degrees
+$\le N+d$ has a left inverse $L_N$ over $R^\circ$. Indeed after every
+residue field reduction the polynomial stays nonzero, so the maximal
+minors of this rectangular matrix generate the unit ideal. Combine the
+corresponding adjugates. Put $D_N=1-P L_N$. It is a contractive projection
+with kernel the image, even over any valued field extension of each
+$\mathcal H(y)$. Consequently
+$$
+ \|D_Nh\|_y=\inf_{\deg q\le N}\|h-Pq\|_y
+$$
+there. One inequality uses the projection, the other $q=L_Nh$.
+
+For fixed polynomial $h$, let $s$ be its spectral seminorm in
+$R\langle T\rangle/(P)$. At $y$ split $P$ over a finite field extension.
+The roots are simple. Modulo $P$ in the Tate algebra over that field,
+$h$ is represented by
+$$
+ \sum_{P(\lambda)=0,\ |\lambda|\le1}
+ h(\lambda)\frac{P(T)}{(T-\lambda)P'(\lambda)}.
+$$
+Indeed the other linear factors are units and the difference vanishes
+at every inside root. The displayed norm is at most $\|V\|s$ by evaluation,
+the Bézout identity and the Gauss lemma. Approximate the difference
+quotient by polynomials. Thus $\inf_N\|D_N h\|_y\le\|V\|s$. For
+$N\ge\deg h$ these functions are continuous and decreasing, even though
+the left inverses were chosen independently. For any $\eta>\|V\|s$ the
+increasing open sets where the functions are $<\eta$ cover $M(R)$.
+Compactness gives one $N$ working everywhere. Now $D_Nh$ is a global
+representative of norm at most $\eta$. By density the quotient norm is
+bounded by $\|V\|$ times the spectral seminorm on the entire quotient.
+This proves uniformity.
+
+Finally $P=(T-b)Q$ with $Q(b)=P'(b)$ invertible. The desired quotient
+is a direct factor by the Chinese remainder theorem, topologically as
+well since the complementary idempotents act continuously. And
+$\|h\|=\|Ph\|\le\|Q\|\cdot\|(T-b)h\|$ proves the embedding assertion.
+
+## 2. Local regularity of the actual graph equations
+
+Fix a rational datum $g,f_1,\ldots,f_m$ on $B$. They generate the unit
+ideal because every open ideal in an analytic ring is the unit ideal.
+We may include $g$ among the $f_i$ for the rational chart. Alternatively,
+to retain the original Koszul complex if only the whole tuple generates
+one, choose $q=c_0g+\sum c_i f_i$ in the next paragraph.
+
+Pass to a rational Tate chart of the base, and use $A,B$ temporarily for
+its rings $A_U,B\otimes_A A_U$. The latter is complete uniform by finite
+étale ascent of ordinary uniformity
+([Kedlaya–Liu, Proposition 2.8.16(b)](https://arxiv.org/abs/1301.0792)).
+Fix a topologically nilpotent unit $\varpi$ of the base and write
+$q=\varpi^k=c_0g+\sum c_i f_i$ with all $c_i$ power-bounded by taking $k$
+large. First adjoin $X$ with $gX=q$, then the $T_i$ with $gT_i=f_i$.
+After the first equation $g$ is invertible.
+
+At each point of the base we can refine by a rational neighbourhood on
+which each of these successive multiplications is a closed embedding
+and each quotient is complete uniform. Here are the choices.
+
+1. Separate the constant rank pieces by idempotents, omitting rank zero.
+   The fraction field of the support quotient is infinite because the
+   powers of $\varpi$ have distinct values. Over it the finite étale
+   fibre has an element separating all geometric points, by avoiding a
+   finite union of proper linear subspaces. Clearing a denominator gives
+   such an $a\in B$.
+2. Put $\delta=\varpi^N a+\varpi^L$, $g'=g+q\delta$. Choose $N$ large to
+   separate the values of $g'$ and then $L$ large to make each nonzero.
+   Only finitely many powers are forbidden at each step. Ensure $\delta$
+   is topologically nilpotent. Substitution $X\mapsto X/(1+\delta X)$
+   carries $g'X-q$ to $(gX-q)/(1+\delta X)$, with inverse obtained by
+   changing the sign. On the original quotient $g'/g=1+\delta X$ and
+   its inverse are power-bounded.
+3. After inverting $\det(g')$ on a rational neighbourhood, take
+   $b_0=q/g'$ and $b_i=f_i/g'+\varpi^{N_i}a$. Choose $N_i$ large to
+   separate the values of each $b_i$ while keeping each translation
+   power-bounded. The first quotient can be written using $T-b_0$.
+   Each later equation is, up to a unit, a rescaling and translation
+   of $T-b_i$. These are automorphisms of the restricted series rings
+   since both directions send the variable to a power-bounded element.
+4. Invert the discriminants of the characteristic polynomials of the
+   $b_i$ on the base. Inverting any of these nonvanishing determinants
+   only requires imposing $|\varpi|^j\le |d|\ne0$ for suitable $j$.
+   For each polynomial choose a coefficient maximal in value at the
+   original point. Adjoin the ratios of all coefficients to it. The
+   monic coefficient makes this a rational localisation and the chosen
+   coefficient a unit. Dividing by it gives a polynomial as in §1,
+   including the Bézout relation by the discriminant formula.
+
+All these polynomial identities and bounds survive further rational
+base restriction and passage through preceding stages. The $b_i$ are
+roots by Cayley–Hamilton. Thus §1 applies inductively, even on all
+intersections of the refined charts. Adjoining the unused variables
+preserves strict exactness by bounded lifting of null sequences.
+
+Write $F_i=gT_i-f_i$, $F_0=gX-q$. The enlarged Koszul complex resolves
+its complete uniform quotient by the preceding injectivity assertions.
+The old complex on $F_1,\ldots,F_m$ is a retract. Include the old generators
+and send
+$$
+ X\longmapsto c_0+\sum c_iT_i,\qquad
+ e_0\longmapsto\sum c_i e_i,\qquad e_i\longmapsto e_i\quad(i>0).
+$$
+This respects the differential and converges. On degree-zero quotients
+these maps are inverse since $g$ is a unit there and
+$g(X-c_0-\sum c_iT_i)=0$ in the larger quotient. Hence the original
+complex has zero positive homology and its algebraic quotient has the
+complete uniform topology. In particular the old ideal is closed.
+
+## 3. Descent to the original base
+
+Choose finitely many of the rational neighbourhoods of §2 covering the
+base. A finite rational Tate cover exists since for an ideal of definition
+$I$ in a ring of definition, $IA=A$. Take the loci where one of its
+generators is maximal. The local choice of $q$ can vary on this cover
+because we have eliminated $X$.
+
+For clarity, the open mapping theorem used here holds also on this
+analytic base. For a continuous surjection $u:M\to N$ of complete
+metrizable Hausdorff linearly topologised additive $A$-modules and an
+open subgroup $W\subset M$, the closed subgroups
+$\{y:I^n y\subset\overline{u(W)}\}$ cover $N$ by continuity of scalar
+multiplication at each lift. One is open by Baire. Write
+$1=\sum a_j s_j$ with $s_j\in I^n$. Intersect the inverse images of
+that subgroup under the $a_j$ to see that $\overline{u(W)}$ contains
+a neighbourhood of zero. Successively lift with errors tending to zero
+using a decreasing basis of open subgroups inside $W$. Completeness and
+closedness of $W$ remove the closure. Also continuous ring maps out of
+an analytic ring preserve bounded sets. For a bounded set $E$ take $n$
+with $I^n E$ mapping into a bounded open subring $D$ of the target, then
+the image of $E$ lies in $\sum a_jD$.
+
+For a base intersection $U$ write $B_U=B\otimes_A A_U$ and
+$R_U=B_U\langle T_1,\ldots,T_m\rangle$. The augmented Čech complex of
+$B_U$ is strictly exact. Indeed $B$ is finite projective and one applies
+[Kedlaya, *Sheaves, stacks, and shtukas*, Theorems 1.2.13 and 1.3.4](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/bhatt%2B.pdf)
+on the base and its rational intersections, then open mapping onto closed
+kernels. Strict exactness persists for the $R_U$ by lifting null families
+coefficientwise. For a nonnormed topology one lifts each coefficient
+inside the deepest available member of a fixed decreasing neighbourhood
+basis, with zero lifted to zero.
+
+Take the bounded double complex of the unaugmented alternating Čech
+complex with coefficients in the Koszul complex of the $F_i$ over $R_U$,
+in nonpositive cohomological degrees. Computing Čech first leaves just
+the global Koszul complex over $B\langle T\rangle$. Computing Koszul
+first leaves just the Čech complex of the local algebraic quotients by
+§2. In particular the global positive Koszul homology vanishes, and
+restriction identifies the global algebraic quotient with the kernel
+of the first Čech difference on local quotients. The degree-zero map
+is restriction since the two comparison maps are the natural augmentations.
+
+The ideal is closed as the kernel of the map into the product of local
+quotients. Open mapping identifies the quotient topology with the induced
+topology on compatible tuples. This quotient is the completed rational
+ring. Indeed $g$ is invertible by the unit ideal identity, the $f_i/g$
+are power-bounded, and substitution gives the inverse to the canonical
+map to the completed rational localisation. The power-bounded elements
+are bounded by the topological embedding into a finite product of uniform
+Tate rings. This proves ascent.
+
+## 4. Faithfully flat descent
+
+For a rational localisation $A\to C$, the same datum over $B$ has ring
+$B\otimes_A C$. One may check this before completion on the finite
+projective summand of a finite free module, with the topology defined
+by the same ratios. More explicitly the rational graph presentation
+commutes with a finite projective summand, including the closure of
+the relations, since the defining idempotent is continuous.
+The unit $1\in B$ is unimodular as an $A$-module element. Its order ideal
+is the whole ring by reduction at each maximal ideal, since every fibre
+is nonzero by faithful flatness. Thus $A\to B$ has an $A$-linear
+retraction. Tensoring gives a continuous linear retraction onto $C$
+and hence a topological embedding of rings $C\hookrightarrow B\otimes_A C$.
+If $B$ is stably uniform then the latter ring is uniform, so the images
+of $C^\circ$ are bounded and the induced topology gives uniformity of $C$.
+This argument never divides by the rank.

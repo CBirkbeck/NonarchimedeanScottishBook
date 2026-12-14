@@ -1,33 +1,49 @@
 module
 
-public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Integral
-public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Invariant.Quotient
+public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Action
+public import TauCeti.RingTheory.Huber.Pair.Invariant
+public import TauCeti.Topology.Algebra.GroupAction.Quotient
 
 /-!
-# Problem 12: challenge
+# Problem 12: spectra of invariants are finite orbit quotients
 
-Restriction of valuations identifies the orbit spaces with the spectra of invariant rings, for both Spa and Cont, with their quotient topologies.
+For a finite continuous group action on a Tate ring, restriction of valuations
+identifies the orbit space of the spectrum with the spectrum of the fixed ring.
+The two targets below cover the adic spectrum `Spa(A,A⁺)` and the continuous
+valuation spectrum `Cont(A)`. The homeomorphisms must be the actual restriction
+maps, as specified by the formula on every point.
 
-This file states the target without importing this question's solution entry point.
-The propositions contain no placeholder proofs.
+`FixedPoints.subring A G` has carrier `{a | ∀ g, g • a = a}`. The integral
+subring downstairs is defined visibly below as the preimage of `A⁺` under the
+inclusion of that fixed ring: equivalently `A⁺ ∩ Aᴳ`. `spa` and `cont` are
+Tau Ceti's valuation spectra; `MulAction.orbitRel.Quotient` carries the quotient
+topology. No assumption on completeness, sheafiness or invertibility of the
+group order is made. This challenge imports the group action and quotient-space
+infrastructure, not the theorem constructing the spectral quotient homeomorphism.
 -/
 
 @[expose] public section
 noncomputable section
-
 universe u v
 open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum Topology
 
 namespace ScottishBook.Question12
 
+/-- The ring of integral invariant elements: `A⁺ ∩ Aᴳ`, viewed inside `Aᴳ`. -/
+def integralInvariants {A : Type u} [CommRing A] (G : Type v) [Group G]
+    [MulSemiringAction G A] (Aplus : Subring A) : Subring (FixedPoints.subring A G) :=
+  Aplus.comap (FixedPoints.subring A G).subtype
+
+/-- Restriction identifies the adic orbit space with the spectrum of the fixed pair. -/
 def AdicSpectrum : Prop :=
   ∀ (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsTateRing A]
       (G : Type v) [Group G] [Finite G] [MulSemiringAction G A] [ContinuousConstSMul G A]
       (P : Pair A) [IsInvariantSubring G P.plus],
-    ∃ e : MulAction.orbitRel.Quotient G (spa P.plus) ≃ₜ spa (invariantPair G P).plus,
+    ∃ e : MulAction.orbitRel.Quotient G (spa P.plus) ≃ₜ spa (integralInvariants G P.plus),
       ∀ x : spa P.plus, (e (Quotient.mk _ x)).val =
         comap (algebraMap (FixedPoints.subring A G) A) x.val
 
+/-- The same restriction statement for all continuous valuations. -/
 def ContinuousSpectrum : Prop :=
   ∀ (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsTateRing A]
       (G : Type v) [Group G] [Finite G] [MulSemiringAction G A] [ContinuousConstSMul G A],

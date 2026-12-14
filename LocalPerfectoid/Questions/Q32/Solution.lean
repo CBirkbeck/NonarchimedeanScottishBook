@@ -20,7 +20,8 @@ open LocalPerfectoid.ScottishBook LocalPerfectoid.ScottishBook.Desc32 LocalPerfe
 namespace ScottishBook.Question32
 
 theorem solution : Statement := by
-  exact @LocalPerfectoid.ScottishBook.problem32
+  simpa only [Statement, StrictAffinoid, TauCeti.isAffinoidAlgebra_iff]
+    using (@LocalPerfectoid.ScottishBook.problem32)
 
 end ScottishBook.Question32
 end

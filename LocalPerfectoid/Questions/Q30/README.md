@@ -1,8 +1,8 @@
 # Problem 30 — A derivation obstruction on the analytic stalk
 
-**Status:** partial: obstruction criterion.
+**Lean status** — conditional obstruction criterion.
 
-This target is a sufficient criterion for the actual analytic stalk to be nonnoetherian. The required strongly noetherian example and its derivation witnesses are not yet formalized.
+This target is a sufficient criterion for the actual analytic stalk to be nonnoetherian. The [explicit construction for review](../../../notes/Problem30Stalk.md) supplies the strongly noetherian example, its derivations and a direct computation of the stalk. These steps are not yet formalised.
 
 ## Challenge and solution
 
