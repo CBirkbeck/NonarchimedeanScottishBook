@@ -1,0 +1,112 @@
+name: Publish Paper Forge edition
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - paper/deploy/site.zip
+      - paper/deploy/SHA256SUMS
+      - .github/workflows/paper-pages.yml
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: paper-pages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Check out deployment files
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: paper/deploy
+
+      - name: Verify archive and extract the static site
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          import hashlib
+          import shutil
+          import stat
+
+          source = Path("paper/deploy/site.zip")
+          expected_sha256 = "20ebd5929604f1e260b9d23d94a897637369b05d63c9604fbdc3270a9734e74d"
+          expected_size = 8494715
+          manifest = Path("paper/deploy/SHA256SUMS").read_text().split()
+          if manifest != [expected_sha256, "site.zip"]:
+              raise SystemExit("The deployment manifest does not match the reviewed archive.")
+          if source.stat().st_size != expected_size:
+              raise SystemExit("The archive byte count does not match the reviewed edition.")
+          if hashlib.sha256(source.read_bytes()).hexdigest() != expected_sha256:
+              raise SystemExit("Archive SHA-256 verification failed.")
+
+          site = Path("_site").resolve()
+          site.mkdir()
+          with ZipFile(source) as archive:
+              members = archive.infolist()
+              if len(members) > 1000 or sum(item.file_size for item in members) > 50_000_000:
+                  raise SystemExit("Archive exceeds the deployment bounds.")
+              names = set()
+              for item in members:
+                  name = item.filename
+                  path = PurePosixPath(name)
+                  if (not name or "\\" in name or "\x00" in name or path.is_absolute()
+                          or ".." in path.parts or name in names or item.flag_bits & 1):
+                      raise SystemExit(f"Unsafe archive member: {name!r}")
+                  mode = item.external_attr >> 16
+                  if stat.S_IFMT(mode) not in (0, stat.S_IFREG, stat.S_IFDIR):
+                      raise SystemExit(f"Links and special files are not allowed: {name!r}")
+                  names.add(name)
+                  target = site.joinpath(*path.parts)
+                  if not target.resolve().is_relative_to(site):
+                      raise SystemExit(f"Archive member escapes the site: {name!r}")
+                  if item.is_dir():
+                      target.mkdir(parents=True, exist_ok=True)
+                  else:
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      with archive.open(item) as incoming, target.open("xb") as outgoing:
+                          shutil.copyfileobj(incoming, outgoing)
+              for required in ("index.html", "paper.html", "paper.pdf"):
+                  target = site / required
+                  if not target.is_file() or target.stat().st_size == 0:
+                      raise SystemExit(f"Required publication file is missing: {required}")
+          print(f"Verified {expected_size:,} bytes and extracted {len(members)} entries.")
+          PY
+
+      - name: Configure Pages metadata
+        uses: actions/configure-pages@v5
+        with:
+          enablement: false
+
+      - name: Upload only the prepared paper site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+          retention-days: 1
+
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
