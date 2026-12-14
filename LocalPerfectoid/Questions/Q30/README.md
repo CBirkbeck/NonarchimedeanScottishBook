@@ -1,6 +1,6 @@
 # Problem 30 — A derivation obstruction on the analytic stalk
 
-Lean constructs the rational coefficient derivations and extends them from a dense ring under norm bounds, giving a nonnoetherian stalk. A strongly noetherian analytic example is still required in Lean.
+[Ordinary.lean](Ordinary.lean) constructs the complete Tate domain from hypotheses on the ordinary coefficient ring and its inner evaluations. The zeroth coefficient gives an injective evaluation. Lean proves the associated stalk is nonnoetherian and the global ring is nonuniform in positive characteristic. Verifying the ordinary annulus input data and strong noetherianity of the constructed ring remains.
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 
@@ -20,6 +20,10 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 - [ThirtyConstruction.lean](ThirtyConstruction.lean)
 - [Rational.lean](Rational.lean)
 - [Dense.lean](Dense.lean)
+- [Graph.lean](Graph.lean)
+- [GraphRing.lean](GraphRing.lean)
+- [GraphStalk.lean](GraphStalk.lean)
+- [Ordinary.lean](Ordinary.lean)
 - [ThirtyNextChart.lean](ThirtyNextChart.lean)
 - [ThirtyNextDifference.lean](ThirtyNextDifference.lean)
 - [ThirtyDual.lean](ThirtyDual.lean)

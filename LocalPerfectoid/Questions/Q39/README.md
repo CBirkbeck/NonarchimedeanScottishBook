@@ -1,6 +1,6 @@
 # Problem 39 — Bounded integral cohomology
 
-The finite-module criterion and the integral homotopy reducing product refinements to denominator one are checked. The comparison with blowup cohomology remains.
+Lean identifies the denominator colimit with alternating Čech cohomology of the affine blowup chart rings and proves a denominator-one test for coherent rings. The comparison with adic sheaf cohomology remains.
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 
@@ -12,6 +12,16 @@ See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and t
 - [ProductRefinement.lean](ProductRefinement.lean)
 - [IntegralPrism.lean](IntegralPrism.lean)
 - [Prism.lean](Prism.lean)
+
+## From denominators to the chart test
+
+- [Charts.lean](Charts.lean) and [Cech.lean](Cech.lean) construct the chart rings, restrictions and differential.
+- [Alternation.lean](Alternation.lean) and [Cycles.lean](Cycles.lean) clear the equations on repeated indices, swaps, cocycles and primitives.
+- [Cohomology.lean](Cohomology.lean) and [Comparison.lean](Comparison.lean) identify the colimit of the finite-level cohomologies with alternating chart cohomology.
+- [Refinement.lean](Refinement.lean) proves naturality and the uniform test at one source level.
+- [Finite.lean](Finite.lean) proves finite presentation over a coherent ring.
+- [Diagonal.lean](Diagonal.lean) recovers arbitrary source levels by restricting to constant words.
+- [Criterion.lean](Criterion.lean) proves `chart_iff_one` and `integral_criterion`. The chart test allows the auxiliary list to depend on the source exponent. The denominator-one test only uses exponent one for both lists. See [§5A](../../../notes/review/Problem39Modules.md#5a-a-test-at-denominator-one).
 
 Build with `lake build LocalPerfectoid.Questions.Q39.Solution` from the repository root.
 

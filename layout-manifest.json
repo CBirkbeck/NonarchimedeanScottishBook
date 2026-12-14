@@ -1032,14 +1032,16 @@
       "number": 9,
       "title": "Finite \u00e9tale extension and stable uniformity",
       "status": "new counterexample",
-      "scope": "The general Huber-pair statement fails in a nonanalytic example. Lean proves faithfully flat finite \u00e9tale descent for Tate pairs. Lean proves ascent for split covers and for covers split by an independently stably uniform, faithfully flat finite \u00e9tale algebra. General Tate ascent still requires proof in Lean.",
+      "scope": "The general Huber-pair assertion fails. Tate descent holds for faithfully flat covers. Tate ascent holds for split covers, covers split after a suitable base change and all finite \u00e9tale maps over a continuous module retract of a complete perfect Tate ring in positive characteristic.",
       "challenge": "LocalPerfectoid/Questions/Q09/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q09/Solution.lean",
       "proof_modules": [
         "LocalPerfectoid/Questions/Q09/NineMain.lean",
         "LocalPerfectoid/Questions/Q09/Descent.lean",
         "LocalPerfectoid/Questions/Q09/SplitAscent.lean",
-        "LocalPerfectoid/Questions/Q09/SplittingCover.lean"
+        "LocalPerfectoid/Questions/Q09/SplittingCover.lean",
+        "LocalPerfectoid/Questions/Q09/PerfectAscent.lean",
+        "LocalPerfectoid/Questions/Q09/PerfectRetract.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question09.solution"
@@ -1328,7 +1330,7 @@
       "number": 30,
       "title": "A derivation obstruction on the analytic stalk",
       "status": "conditional",
-      "scope": "Lean constructs the rational coefficient derivations and extends them from a dense ring under norm bounds, giving a nonnoetherian stalk. A strongly noetherian analytic example is still required in Lean.",
+      "scope": "Lean constructs the complete constrained graph domain and proves the stalk obstruction from ordinary coefficient estimates, without assuming graph density. Instantiating those ordinary annulus estimates and proving strong noetherianity remain.",
       "challenge": "LocalPerfectoid/Questions/Q30/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q30/Solution.lean",
       "proof_modules": [
@@ -1337,7 +1339,11 @@
         "LocalPerfectoid/Questions/Q30/ThirtyNextChart.lean",
         "LocalPerfectoid/Questions/Q30/ThirtyNextDifference.lean",
         "LocalPerfectoid/Questions/Q30/Rational.lean",
-        "LocalPerfectoid/Questions/Q30/Dense.lean"
+        "LocalPerfectoid/Questions/Q30/Dense.lean",
+        "LocalPerfectoid/Questions/Q30/Graph.lean",
+        "LocalPerfectoid/Questions/Q30/GraphRing.lean",
+        "LocalPerfectoid/Questions/Q30/GraphStalk.lean",
+        "LocalPerfectoid/Questions/Q30/Ordinary.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question30.solution"
@@ -1468,14 +1474,24 @@
       "number": 39,
       "title": "Bounded integral cohomology",
       "status": "partial",
-      "scope": "The finite-module criterion and the integral homotopy reducing product refinements to denominator one are checked. The comparison with blowup cohomology remains.",
+      "scope": "Lean identifies the denominator colimit with alternating \u010cech cohomology of the affine blowup chart rings and proves a denominator-one test for coherent rings. The comparison with adic sheaf cohomology remains.",
       "challenge": "LocalPerfectoid/Questions/Q39/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q39/Solution.lean",
       "proof_modules": [
         "LocalPerfectoid/Questions/Q39/ThirtyNine.lean",
         "LocalPerfectoid/Questions/Q39/ProductRefinement.lean",
         "LocalPerfectoid/Questions/Q39/IntegralPrism.lean",
-        "LocalPerfectoid/Questions/Q39/Prism.lean"
+        "LocalPerfectoid/Questions/Q39/Prism.lean",
+        "LocalPerfectoid/Questions/Q39/Charts.lean",
+        "LocalPerfectoid/Questions/Q39/Cech.lean",
+        "LocalPerfectoid/Questions/Q39/Alternation.lean",
+        "LocalPerfectoid/Questions/Q39/Cycles.lean",
+        "LocalPerfectoid/Questions/Q39/Cohomology.lean",
+        "LocalPerfectoid/Questions/Q39/Comparison.lean",
+        "LocalPerfectoid/Questions/Q39/Refinement.lean",
+        "LocalPerfectoid/Questions/Q39/Finite.lean",
+        "LocalPerfectoid/Questions/Q39/Diagonal.lean",
+        "LocalPerfectoid/Questions/Q39/Criterion.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question39.solution"

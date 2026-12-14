@@ -16,8 +16,7 @@ This proof develops the [ordinary exponent construction](review/Problem30Ordinar
 and the [patching method](review/Problem30.md). We identify actual completed
 rational neighbourhoods and compute the stalk directly. Section 7 also
 supplies every witness for the existing [Lean criterion](../LocalPerfectoid/Questions/Q30/ThirtyDual.lean).
-The analytic construction and its strong noetherianity below are mathematical
-proofs outside Lean.
+[The graph construction](../LocalPerfectoid/Questions/Q30/Ordinary.lean) now proves this obstruction in Lean from ordinary coefficient data. It requires the norm bounds at the inner tests on a dense subring of the ordinary ring. It does not assume density of graph lifts. Implementing these data for the specific annulus and establishing strong noetherianity are still outstanding.
 
 ## 1. The radii and the derivations
 

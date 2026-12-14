@@ -1,5 +1,7 @@
 module
 
+public import LocalPerfectoid.Questions.Q09.PerfectRetract
+
 public import LocalPerfectoid.Questions.Q09.Challenge
 public import LocalPerfectoid.Questions.Q09.NineMain
 public import LocalPerfectoid.Questions.Q09.Descent
