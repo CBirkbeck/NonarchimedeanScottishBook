@@ -1,6 +1,5 @@
 import LocalPerfectoid.Questions.Q02.BinomialCarry
-import LocalPerfectoid.Questions.Q02.SignedCriterion
-import LocalPerfectoid.Questions.Q02.LaurentRecovery
+import LocalPerfectoid.Questions.Q02.ToricCriterion
 import LocalPerfectoid.Questions.Q02.TiltedDifference
 import LocalPerfectoid.Questions.Q02.Challenge
 import LocalPerfectoid.Shared.Solution

@@ -9,8 +9,8 @@ public import LocalPerfectoid.Questions.Q02.GaussPerfectoid
 The theorem is conditional on the monomial and restriction data. It does
 not assume perfectoidness, a splitting, an integral Frobenius obstruction,
 or uniformity of any completed localisation. The Laurent conclusion ranges
-over *single* cuts, so it is weaker than stable uniformity. The identification
-of specific localisations with the two input charts is a separate problem.
+over *single* cuts, so it is weaker than stable uniformity. The comparison with
+the two charts under endpoint hypotheses is proved in ToricCriterion.
 -/
 
 @[expose] public section

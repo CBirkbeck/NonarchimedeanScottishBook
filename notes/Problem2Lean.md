@@ -73,11 +73,18 @@ $B\times_D C$.
 
 ## What is checked
 
-The combined theorem [signed_criterion](../LocalPerfectoid/Questions/Q02/SignedCriterion.lean)
+The first criterion [signed_criterion](../LocalPerfectoid/Questions/Q02/SignedCriterion.lean)
 assumes no perfectoidness or splitting. It uses the monomial data to prove
 that all three input rings are perfectoid, that their difference square is
 strict, and that the global ring is a complete uniform nonperfectoid Tate
 ring with uniform completed localisations at each single Laurent cut.
+
+The stronger [toric_criterion](../LocalPerfectoid/Questions/Q02/ToricCriterion.lean)
+replaces the norm hypotheses by an isometric disc restriction and a
+description of the two endpoint norms on the annulus. It also requires
+that each overlap monomial can be cleared by a nonnegative integer power
+of $u$. It proves that the equaliser is a domain and gives a cover of
+its full adic spectrum by two perfectoid rational localisations.
 
 All paths below are relative to [the Q02 directory](../LocalPerfectoid/Questions/Q02).
 The namespaces are `ScottishBook.Question02.Carry` and `ScottishBook.Question02.Graph`.
@@ -99,8 +106,8 @@ The namespaces are `ScottishBook.Question02.Carry` and `ScottishBook.Question02.
 ## Recovering the two opens
 
 [Square.Strict.perfectoid_cover](../LocalPerfectoid/Questions/Q02/LaurentRecovery.lean)
-uses the strict square from the criterion. For a cut $u$, the remaining
-local computations are bijectivity of
+uses the strict square from the criterion. For the cut $u$, we prove
+bijectivity of
 $$
  C\langle X\rangle/(u-X)\to D\langle X\rangle/(u-X),\qquad
  B\langle X\rangle/(1-uX)\to D\langle X\rangle/(1-uX).
@@ -113,13 +120,34 @@ Open mapping gives the inverse continuity. The result is a cover of
 $\operatorname{Spa}(A,A^\circ)$ by two rational subsets with perfectoid
 completed localisations for every pair of definition of $A$.
 
+The proof of the two tests is now internal to Lean.
+
+* [Endpoints](../LocalPerfectoid/Questions/Q02/Endpoints.lean) treats the disc by clearing
+  negative powers of $u$ on the overlap monomials. The elements $a$ with
+  $au^n\in f(B)$ for some $n$ form a dense subring. By isometry an equation
+  $f(b)=au^n$ gives $\|b\|=\|a\|$. On the annulus the dense subring is
+  $g(C)$. For $g(c)\ne0$, choose $n$ so large that the outer norm of
+  $c/u^n$ is at most $\|g(c)\|$. Its inner norm is unchanged, so again
+  the lift has no loss.
+* [CoefficientShift](../LocalPerfectoid/Questions/Q02/CoefficientShift.lean)
+  lifts finite sums by sending a term $aX^j$ to $bX^{n+j}$ whenever
+  $a=\varphi(b)r^n$ and $X=r$ on the overlap. The lift preserves the
+  bound even when several terms have the same new exponent.
+  [GraphPolynomial](../LocalPerfectoid/Questions/Q02/GraphPolynomial.lean)
+  proves cancellation for finite polynomials by clearing denominators
+  and using the coefficient recurrence for a graph multiple.
+* [FiniteSeries](../LocalPerfectoid/Questions/Q02/FiniteSeries.lean),
+  [DenseGraph](../LocalPerfectoid/Questions/Q02/DenseGraph.lean) and
+  [GraphComparison](../LocalPerfectoid/Questions/Q02/GraphComparison.lean)
+  pass the two statements to completed series using density,
+  bounded lifting and closedness of the principal ideals.
+
 ## Boundary of the formalisation
 
 The Lean development still needs the concrete completed toric rings and
 their Gauss families, the countable triangular change and its inverse,
-the support tests for these rings, and the two local
-bijectivity tests above. The
-one-step uniformity theorem still needs iteration over arbitrary rational
+and verification of the coefficient, endpoint and support hypotheses
+for those specific rings. The one-step uniformity theorem still needs iteration over arbitrary rational
 data to obtain stable uniformity and hence sheafiness. The all-prime
 argument and optimal splitting constant in the proposal remain separate
 from this odd-prime calculation. The original challenge and the existing
