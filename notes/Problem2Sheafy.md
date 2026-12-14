@@ -321,7 +321,7 @@ rational ring. Apply the argument starting with (3), whose three local
 terms are perfectoid and hence stably uniform. This proves that $A$ is
 stably uniform. The Buzzard–Verberkmoes theorem gives sheafiness.
 
-## 7. Nonperfectoidness and sharpness
+## 7. The global ring is not perfectoid
 
 Take $X=\operatorname{Spa}(A,A^\circ)$. Its two Laurent opens cover
 all valuations, including higher ranks. Their algebras are $B,C$,
@@ -335,16 +335,23 @@ entire rational diagram with a rational cover of the affinoid tilt,
 with sections $B^\flat,C^\flat,D^\flat$ and **the very restriction
 maps used in §3**. These identifications are functorial. In fact $u$
 itself has a global system of compatible roots. Tate acyclicity on the
-affinoid tilt makes the difference onto, contradicting §3. One may
-also apply the elementary Laurent splitting on that tilt, since
-the common tilted parameter defines the two opens. Thus $A$ is not
+affinoid tilt makes the difference onto, contradicting §3. For an explicit alternative, the compatible roots give a global
+parameter $u^\flat$ cutting out the two tilted opens. On an affinoid
+tilt the overlap is the completed quotient obtained by adjoining
+$u^\flat$ and its inverse as bounded variables. Every element lifts
+to a restricted series in these variables. Group its monomials by
+the sign of the difference of their exponents, cancelling paired
+factors. This gives two convergent series on the respective sides,
+hence a difference. Thus $A$ is not
 perfectoid. In fact the tilt of the glued space cannot be affinoid
 perfectoid either. If it were, these two tilted opens would be the
 Laurent cover of that affinoid by the global tilted parameter and the
 same contradiction would apply. There is consequently no conflict
 with the known positive case of an affinoid perfectoid tilt.
 
-For completeness we prove the optimal constant directly. Write
+## 8. The exact splitting constant
+
+Write
 $\rho=p^{-1}$, $\tau=\rho^{1/(p-1)}$, and set
 $$
  L=\sup_{x\ne0}\inf_{d a=x}\frac{\|a\|}{\|x\|}.

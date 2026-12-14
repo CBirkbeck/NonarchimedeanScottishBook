@@ -1,6 +1,6 @@
 # Question 2: cases, descent, and the remaining obstruction
 
-Date: 14 December 2026. The general mixed-characteristic sheafy case is not solved here.
+14 December 2026. The [subsequent proof for review](../../../notes/Problem2Sheafy.md) constructs a mixed-characteristic stably uniform counterexample. Sections 3 and 4 of that proof explain how the [binomial identities](BinomialCarry.lean) change the image of a difference map under tilting. The quantitative Lean results reviewed below remain sufficient conditions for descent.
 
 ## The question and all cases mentioned in the book
 
@@ -15,7 +15,7 @@ The original rational presheaf must be distinguished from the associated space i
 | Uniform, mixed characteristic | Negative over every `ℂ_p`, by the mixed construction here. |
 | Sheafy, characteristic `p` | Positive; the known descent proof is formalized in `Shared/StableDescent.lean`. |
 | Stably uniform, characteristic `p` | Positive, because stable uniformity implies sheafiness. |
-| Sheafy or stably uniform, mixed characteristic | Unresolved here. The two hypotheses are equivalent under the perfectoid rational cover. |
+| Sheafy or stably uniform, mixed characteristic | Negative in the [subsequent construction](../../../notes/Problem2Sheafy.pdf), outside the scope of the formalised descent results. |
 | Sheafy, with affinoid perfectoid tilt | Positive by the affinoid-untilt theorem. |
 | An affinoid subdomain of one affinoid perfectoid space | Positive by Kedlaya's 10 September 2020 observation, for the actual affinoid presentation and its global sections. |
 
@@ -239,12 +239,10 @@ case added in September 2020, beyond the earlier paper formulations.
   https://www.math.uni-bonn.de/people/scholze/pAdicHodgeTheory.pdf
   Lemma 5.5 (the standard Kummer tower and its coefficientwise cohomology calculation).
 
-The general mixed-characteristic sheafy/stably uniform implication is not
-proved or disproved by this investigation. Searching did not locate a later
-general resolution; absence from a search is not a proof of the current
-literature's complete status.
+The preceding literature discussion concerns the earlier search. The new
+two-chart argument is separate, and no priority claim is intended.
 
-## Verification of the repository additions
+## Verification at the original descent commit 97174b2
 
 The integrated main project built successfully with the pinned Lean 4.37.0-rc2 toolchain. The module-origin audit checked 5,781 declarations, including 4,331 theorem declarations, across 425 project modules; every transitive axiom was one of `propext`, `Classical.choice`, and `Quot.sound`. The layout check confirmed that the 353 original modules retain their non-import source, accounting for the 26 previously recorded literal definition moves. Historical verification logs were not changed.
 

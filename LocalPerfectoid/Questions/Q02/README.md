@@ -1,8 +1,8 @@
 # Problem 2 — Locality of perfectoidness
 
-**Status:** uniform counterexamples in both characteristics. The general mixed-characteristic sheafy/stably uniform variant remains unresolved here.
+**Status:** uniform counterexamples in both characteristics. The [new proof for review](../../../notes/Problem2Sheafy.pdf) gives a stably uniform, sheafy mixed-characteristic counterexample for every prime.
 
-The question asks whether a complete Tate Huber pair `(A, A⁺)` whose associated space is perfectoid must have a perfectoid ring `A`. The [case audit and proof note](Research.md) distinguishes every variant mentioned in the book. The counterexamples have nonsheafy presentations; [SCOPE.md](../../../SCOPE.md) explains the associated-space convention and the boundary of the Lean geometric statements.
+The question asks whether a complete Tate Huber pair `(A, A⁺)` whose associated space is perfectoid must have a perfectoid ring `A`. The [case audit and proof note](Research.md) distinguishes every variant mentioned in the book. The earlier Lean counterexamples have nonsheafy presentations. [SCOPE.md](../../../SCOPE.md) explains the associated-space convention and the boundary of the Lean geometric statements.
 
 | Hypothesis | Answer and status |
 | --- | --- |
@@ -10,7 +10,7 @@ The question asks whether a complete Tate Huber pair `(A, A⁺)` whose associate
 | Uniform, characteristic `p` | Negative; the complete uniform domain here has a perfectoid rational cover and fails sheafiness. |
 | Uniform, mixed characteristic | Negative; the corresponding example exists over every `ℂ_p` and also fails sheafiness. |
 | Sheafy or stably uniform, characteristic `p` | Positive; the known descent argument is formalized in `Shared/StableDescent.lean`. |
-| Sheafy or stably uniform, mixed characteristic | No general answer here. The two hypotheses are equivalent under the perfectoid rational cover. |
+| Sheafy or stably uniform, mixed characteristic | Negative in the [new proof](../../../notes/Problem2Sheafy.md). The analytic construction is outside Lean. |
 | Sheafy, with affinoid perfectoid tilt | Positive by the existing affinoid-untilt theorem. |
 | An affinoid subdomain of one affinoid perfectoid space | Positive by Kedlaya's 10 September 2020 observation, with the actual affinoid presentation and its global sections. |
 
@@ -21,13 +21,19 @@ The question asks whether a complete Tate Huber pair `(A, A⁺)` whose associate
 
 - `ScottishBook.Question02.solution`
 
-The challenge displays the quantified ring structures, the failure of Frobenius and perfectoidness, and all eight completed rational localisations and the covering condition. It imports upstream definitions and no final proof module. Its target is the uniform characteristic-`p` counterexample. No solved theorem in this folder asserts the unresolved mixed-characteristic implication.
+The challenge displays the quantified ring structures, the failure of Frobenius and perfectoidness, and all eight completed rational localisations and the covering condition. It imports upstream definitions and no final proof module. Its target is the uniform characteristic-`p` counterexample. The new two-chart example is separate from this formal target.
+
+## The two-chart example
+
+The [standalone proof](../../../notes/Problem2Sheafy.md) changes the gluing map on a perfectoid circle. The tilted difference has dense proper image, while the untilted difference admits bounded linear splittings. Section 5 recovers the completed Laurent charts and §6 proves stable uniformity. The optimal splitting constant attains the critical value in the [gap theorem](../../../notes/Problem2Gap.md).
+
+[BinomialCarry.lean](BinomialCarry.lean) checks the constant coefficient cancellation in characteristic $p$ and the exceptional coefficient congruence in mixed characteristic.
 
 ## Further checked descent results
 
 - [LocalUniformity.lean](LocalUniformity.lean) proves `LocalPerfectoid.ScottishBook.sheafy_iff_stably_uniform_of_perfectoid_rational_cover`. Its intermediate theorem allows a cover by stably uniform coordinate rings. This formalizes Kedlaya–Liu, Foundations, Remark 2.8.11.
 - [CechCriterion.lean](CechCriterion.lean) proves `ScottishBook.Question02.CechCriterion.perfectoid_of_small_cech_lifting`. For an explicitly specified isometric equalizer of contractive ring maps, it proves perfectoidness when the lifting bound `c` satisfies `c ^ p * |p| < 1`. Compatible pseudouniformiser roots, uniformity, completeness, and all norm and equalizer hypotheses are explicit. The theorem does not infer this bound from sheafiness.
-- [Research.md](Research.md) gives the proof, the remaining obstruction, the known geometric positive cases, and Tongmu He's 2024 theorem for filtered limits of semistable affine models.
+- [Research.md](Research.md) gives the quantitative criterion, the known geometric positive cases, and Tongmu He's 2024 theorem for filtered limits of semistable affine models.
 
 ## Proof code
 

@@ -5,8 +5,9 @@ characteristic. We give two criteria, one quantitative and one topological.
 Over a Tate $\mathbf Q_p$-algebra the topological criterion in §7 says
 that descent holds exactly when the first Čech difference on the **tilted**
 charts has closed image. In general §8 gives the same test after one tame
-extension. Both arguments are in prose. In particular **no unconditional mixed-characteristic descent theorem
-is claimed**.
+extension. Both arguments are in prose. The [two-chart counterexample](Problem2Sheafy.md)
+attains the numerical threshold and has nonclosed tilted difference
+image.
 
 ## The statement
 
@@ -207,7 +208,7 @@ unit of factor in $[r,r/s)$. After rescaling back the relative error is
 bounded by $\max(\lambda^{1/2}/s,\lambda/s^2)<1$ for $s$ sufficiently
 near one, and the cost by $1/s^2$. Iteration and $s\to1$ prove the assertion.
 
-## 6. Reduction of the remaining question
+## 6. Reduction to a single Laurent split
 
 Every finite rational cover admits a refinement by a finite tree of
 simple Laurent covers. Here are details to handle ties. Use the product
@@ -230,7 +231,7 @@ splits of ratios, keeping one maximum after each comparison. Each leaf
 lies in a standard domain, hence is perfectoid. If the root is
 nonperfectoid, take a deepest nonperfectoid node. Both children are
 perfectoid, so the two-chart bound applies to that node. This reduces
-the open question to the existence of a Laurent split with perfectoid
+the question to the existence of a Laurent split with perfectoid
 sides and the large loss above. Ordinary strict exactness supplies a
 finite bound only. It does not exclude this range.
 
@@ -409,8 +410,7 @@ factors tending up to one. Choose one whose $p$th power has norm
 greater than $\max(\eta,\rho)$, and apply the estimate to the entire
 unit ball. This proves perfectoidness of $A$.
 
-The unresolved step is to prove that the tilted difference image is
-always closed in this situation, or to construct a sheafy example
-where it fails to be closed. The original untilted difference is
-strict and has closed image. Tilting that assertion directly would
-assume the conclusion about the source.
+The [two-chart construction](Problem2Sheafy.md) shows that the image
+can indeed fail to be closed. The original difference has bounded
+linear right inverses, whereas the tilted difference has dense proper
+image. In particular the non-Hausdorff quotient in §7 is uncountable.
