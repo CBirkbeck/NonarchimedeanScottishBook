@@ -2,9 +2,11 @@
 
 The [proposed example](Problem2Sheafy.md) uses a change of coordinates on
 a perfectoid circle. This note gives a direct argument for **odd primes**
-which avoids tilting the global ring. The main Lean declarations are
-conditional on data on the three local algebras. Constructing those data
-is a separate step.
+which avoids tilting the global ring. [sheafy_over](../LocalPerfectoid/Questions/Q02/Sheafy.lean)
+proves the full [geometric statement](../LocalPerfectoid/Questions/Q02/Geometric.lean)
+over every complete algebraically closed nonarchimedean field of mixed
+characteristic with odd residue prime. The specialisation `sheafy_C3`
+has no hypotheses.
 
 ## A direct obstruction to Frobenius
 
@@ -234,12 +236,12 @@ just these hypotheses. No strictness or uniformity of $A$ is assumed.
 
 ## The concrete disc and overlap
 
-The current endpoint is
+The reduction to a single chart is
 [reduce_to_annulus](../LocalPerfectoid/Questions/Q02/AnnulusCriterion.lean).
 It chooses a complete Gauss field by the repository's fraction-field
 construction. It then constructs the disc, circle, coefficient projection
-and changed coordinate towers before invoking the remaining annulus
-hypothesis. The field $K$ here is complete, algebraically closed,
+and changed coordinate towers before applying the annulus
+construction. The field $K$ here is complete, algebraically closed,
 ultrametric and of characteristic zero, with $|p|<1$ and $p\ge3$.
 
 * [Exponents](../LocalPerfectoid/Questions/Q02/Exponents.lean) uses
@@ -261,14 +263,32 @@ ultrametric and of characteristic zero, with $|p|<1$ and $p\ge3$.
   constructs the towers for all monomials, with a common choice of roots
   of $p$ and $\delta=|p^{1/p}|$.
 
-## Boundary of the formalisation
+## The completed annulus and the last variable
 
-The remaining input to the odd-prime argument is the predicate
-[Annulus](../LocalPerfectoid/Questions/Q02/AnnulusCriterion.lean).
-It asks for the completed annulus with its two endpoint norms, its
-injective restriction realising the specified corrected towers, the
-algebraic support and generation properties, the test element, and a
-normalised rooted family satisfying the latest-variable conditions.
-There is no Lean proof yet that this input exists. The characteristic-two obstruction and the optimal splitting
-constant in the proposal remain separate from this odd-prime calculation. The original challenge and the existing
-nonsheafy counterexamples are unchanged.
+[ChangedFamily](../LocalPerfectoid/Questions/Q02/ChangedFamily.lean) multiplies each
+original overlap monomial by its finite product of correction factors.
+Each factor has residue one. In any nonzero finite sum the perturbation
+has norm strictly smaller than the largest coefficient, proving
+[orthogonality](../LocalPerfectoid/Questions/Q02/Orthogonal.lean) without any uniform
+bound away from one on the infinitely many factors.
+
+Write $m_x$ for a changed monomial with first two exponents $(a,b)$
+and put $h=a+b$. [AnnulusRing](../LocalPerfectoid/Questions/Q02/AnnulusRing.lean)
+uses the closed span of $(m_x,p^{-h}m_x)$ in $D\times D$.
+The two projections give the endpoint norms. The first is injective by
+[coefficient uniqueness](../LocalPerfectoid/Questions/Q02/BoundaryCompletion.lean).
+The normalised generators are scaled by $p^{\max(h,0)}$ and have
+compatible roots. [Generation](../LocalPerfectoid/Questions/Q02/Generation.lean)
+recovers every original monomial by induction on its finite support.
+
+[Grading](../LocalPerfectoid/Questions/Q02/Grading.lean) takes the closed spans at a fixed
+torus degree. [Earlier](../LocalPerfectoid/Questions/Q02/Earlier.lean) puts all earlier
+corrections in degree zero, including their inverses by geometric
+approximation. [LastIndex](../LocalPerfectoid/Questions/Q02/LastIndex.lean) removes the
+largest assigned index from the support, factoring off its signed
+power. Higher unassigned indices pose no problem. [Sheafy](../LocalPerfectoid/Questions/Q02/Sheafy.lean)
+then supplies every field, ring, map and coefficient hypothesis.
+
+This signed proof leaves residue prime two and the sharp splitting
+constant of the separate tilted construction outside its scope. The
+original characteristic-$p$ challenge and nonsheafy examples are unchanged.

@@ -2,7 +2,7 @@
 
 **The uniform rational-cover question has a negative answer, already in equal characteristic.** This is the uniform variant of Kiran Kedlaya's Problem 2. The original question without uniformity already had a counterexample. The distinction between the original presheaf and the associated space matters here.
 
-**The separate [mixed-characteristic construction](notes/Problem2Sheafy.md) is a proposed negative answer even for stably uniform sheafy presentations.** It has two Laurent charts. Only the binomial identities of this construction have been checked in Lean. The eight-chart examples discussed below are the earlier formalised results.
+**[Lean now proves a negative answer even for stably uniform sheafy presentations](LocalPerfectoid/Questions/Q02/Sheafy.lean).** For every odd prime the [geometric statement](LocalPerfectoid/Questions/Q02/Geometric.lean) gives a nonempty adic space with a two-open perfectoid rational cover. Its complete ring is nonperfectoid at every prime. The [proof guide](notes/Problem2Lean.md) distinguishes this construction from the earlier nonsheafy eight-chart examples discussed below.
 
 ## Reading the sources
 

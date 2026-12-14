@@ -1,5 +1,5 @@
 import LocalPerfectoid.Questions.Q02.BinomialCarry
-import LocalPerfectoid.Questions.Q02.AnnulusCriterion
+import LocalPerfectoid.Questions.Q02.Sheafy
 import LocalPerfectoid.Questions.Q02.TiltedDifference
 import LocalPerfectoid.Questions.Q02.Challenge
 import LocalPerfectoid.Shared.Solution

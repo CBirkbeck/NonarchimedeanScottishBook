@@ -1,6 +1,6 @@
 # Problem 2 — Locality of perfectoidness
 
-**Status:** uniform counterexamples in both characteristics. The [new proof for review](../../../notes/Problem2Sheafy.pdf) gives a stably uniform, sheafy mixed-characteristic counterexample for every prime.
+**Status.** [Lean proves the negative answer](Sheafy.lean) for stably uniform sheafy presentations in mixed characteristic at every odd prime. The [separate proof for review](../../../notes/Problem2Sheafy.pdf) treats every prime.
 
 The question asks whether a complete Tate Huber pair `(A, A⁺)` whose associated space is perfectoid must have a perfectoid ring `A`. The [case audit and proof note](Research.md) distinguishes every variant mentioned in the book. The earlier Lean counterexamples have nonsheafy presentations. [SCOPE.md](../../../SCOPE.md) explains the associated-space convention and the boundary of the Lean geometric statements.
 
@@ -10,7 +10,7 @@ The question asks whether a complete Tate Huber pair `(A, A⁺)` whose associate
 | Uniform, characteristic `p` | Negative; the complete uniform domain here has a perfectoid rational cover and fails sheafiness. |
 | Uniform, mixed characteristic | Negative; the corresponding example exists over every `ℂ_p` and also fails sheafiness. |
 | Sheafy or stably uniform, characteristic `p` | Positive; the known descent argument is formalized in `Shared/StableDescent.lean`. |
-| Sheafy or stably uniform, mixed characteristic | Negative in the [new proof](../../../notes/Problem2Sheafy.md). The [odd-prime criterion](TriangularCriterion.lean) is formalised. The [annulus input](AnnulusCriterion.lean) remains to be constructed. |
+| Sheafy or stably uniform, mixed characteristic | Negative. [`sheafy_C3`](Sheafy.lean) is an unconditional witness, and `sheafy_over` works over all complete algebraically closed nonarchimedean fields of mixed characteristic with odd residue prime. |
 | Sheafy, with affinoid perfectoid tilt | Positive by the existing affinoid-untilt theorem. |
 | An affinoid subdomain of one affinoid perfectoid space | Positive by Kedlaya's 10 September 2020 observation, with the actual affinoid presentation and its global sections. |
 
@@ -27,9 +27,9 @@ The challenge displays the quantified ring structures, the failure of Frobenius 
 
 The [standalone proof](../../../notes/Problem2Sheafy.md) changes the gluing map on a perfectoid circle. The tilted difference has dense proper image, while the untilted difference admits bounded linear splittings. Section 5 recovers the completed Laurent charts and §6 proves stable uniformity. The optimal splitting constant attains the critical value in the [gap theorem](../../../notes/Problem2Gap.md).
 
-[reduce_to_annulus](AnnulusCriterion.lean) constructs the concrete [disc and overlap](Disc.lean) inside a common Gauss field, together with the [coefficient functional](Coordinates.lean) and [corrected torus towers](MonomialTowers.lean). The unproved input is the existence of the completed annulus with the specified restriction, endpoint and monomial properties.
+The [Lean proof guide](../../../notes/Problem2Lean.md) explains the direct signed construction. The main theorem is [`ScottishBook.Question02.Toric.sheafy_over`](Sheafy.lean). Its [geometric conclusion](Geometric.lean) includes nonemptiness, failure of perfectoidness at every prime and, for every pair of definition, an adic space whose restrictions to the nonempty members of a two-open rational cover have perfectoid affinoid models.
 
-The [Lean proof guide](../../../notes/Problem2Lean.md) explains the signed variant for odd primes. Its main theorem is [`ScottishBook.Question02.Carry.triangular_criterion`](TriangularCriterion.lean). It takes explicit Gauss families, monomial roots, restriction maps, endpoint norms and coefficient tests. It proves that the equaliser is a complete, stably uniform, sheafy Tate domain of mixed characteristic with a two-member perfectoid rational cover and fails perfectoidness. The theorem is conditional on the chart data. Its [geometric conclusion](Geometric.lean) includes nonemptiness, failure of perfectoidness at every prime and an adic space whose restrictions to the nonempty members of the cover have perfectoid affinoid models.
+[Disc.lean](Disc.lean) and [MonomialTowers.lean](MonomialTowers.lean) construct the disc, the overlap and the corrected torus towers. [AnnulusRing.lean](AnnulusRing.lean) constructs the completed annulus with two endpoint norms. [Generation.lean](Generation.lean) and [LastIndex.lean](LastIndex.lean) verify generation and the coefficient tests, discharging the hypotheses of the [triangular criterion](TriangularCriterion.lean).
 
 [Twist.lean](Twist.lean) constructs the corrected unit towers. [Triangular.lean](Triangular.lean) proves density of the changed restriction by recovering the old variables one stage at a time. [TwistDegrees.lean](TwistDegrees.lean) proves the coefficient tests for powers of either sign. The underlying [toric criterion](ToricCriterion.lean) also applies when the density and coefficient tests are obtained by other means.
 
