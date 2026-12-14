@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<section xml:id="sec-q40">
+  <title>Question 40: fibrewise perfectoid limits</title>
+  <p>
+    <alert>Question.</alert> 
+For an inverse system of adic spaces over a perfectoid base, does the
+existence of perfectoid tilde-limits on every fibre imply the existence
+of a global perfectoid tilde-limit?
+  </p>
+  <p>
+    A tilde-limit requires the inverse-limit topology and dense images of
+the rings coming from finite levels <xref ref="bib-BGHSSWY" detail="Definition 2.1"/>.
+Multiplication-by-<m>p</m> towers of abeloid varieties admit perfectoid
+tilde-limits <xref ref="bib-BGHSSWY" detail="Theorem 1"/>; the unrestricted question fails.
+  </p>
+  <theorem xml:id="thm-q40">
+    <statement>
+      <p>
+        The constant tower <m>Y\xleftarrow{\mathrm{id}}Y\xleftarrow{\mathrm{id}}\cdots</m>
+over <m>X</m> from Theorem<nbsp/><xref ref="thm-q34" text="global"/> has perfectoid tilde-limits on every
+completed fibre, but no global perfectoid tilde-limit.
+      </p>
+    </statement>
+    <lean project="NonarchimedeanScottishBook" commit="a2363fa4ef848f9783896321d1ec950e2fd9a00f" ref="LocalPerfectoid.ScottishBook.Tower.problem40">Lean</lean>
+    <proof>
+      <title>Proof sketch</title>
+      <p>
+        Each fibre is already affinoid perfectoid. A global perfectoid
+tilde-limit would map homeomorphically to <m>Y</m>, since the tower is
+constant. Choose a density chart <m>V</m> above the origin <m>U=0</m>.
+Its perfect section ring contains a root <m>y</m> of <m>U^p</m>, necessarily
+satisfying <m>Ty=TU</m>. Fix one rational neighbourhood <m>L</m> of the origin
+inside the image of <m>V</m>.
+Every finite expression in sections from finite levels comes from one
+open containing that image, and hence restricts to <m>L</m>.
+Choose one contraction <m>\sigma:U^q\mapsto d^qU^q</m>, with <m>d</m> sufficiently
+small, sending all of <m>Y</m> into <m>L</m>. Pullback brings every such section
+into <m>B</m>. The missing coefficient gives, uniformly for <m>b\in B</m>,
+<me>\|\sigma(T)b-\sigma(TU)\|
+       =|d|^3\|d^{-1}b-U\|\geq |d|^3.</me>
+Lift the contracted Gauss point to <m>V</m>. Its continuous valuation
+defines a nonempty open neighbourhood of <m>y</m> avoiding every
+finite-level approximant, contradicting density.
+The section-colimit formulation and valuation comparison are given in
+<xref ref="bib-SBNotes" detail="\texttt{AdicFibresLean.md}, section \textup{``The identity tower and local density''}"/>.
+      </p>
+    </proof>
+  </theorem>
+  <p>
+    The transitions here are even finite étale. The example does not
+address the motivating towers of abelian varieties in the question.
+  </p>
+</section>

@@ -1,0 +1,18 @@
+module
+
+public import LocalPerfectoid.Questions.Q40.Challenge
+public import LocalPerfectoid.Questions.Q40.AdicTowerResults
+public import LocalPerfectoid.Questions.Q40.AdicTowerRingImage
+
+@[expose] public section
+noncomputable section
+
+open LocalPerfectoid.ScottishBook.Tower
+
+namespace ScottishBook.Question40
+
+theorem solution : Statement := by
+  exact LocalPerfectoid.ScottishBook.Tower.problem40
+
+end ScottishBook.Question40
+end

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<section xml:id="sec-q11">
+  <title>Question 11: extension of the ground field</title>
+  <p>
+    <alert>Question (Conrad).</alert> 
+Is an open immersion of separated classical rigid spaces preserved by
+extension of the complete ground field?
+  </p>
+  <p>
+    The quasicompact and Zariski-open cases are positive
+<xref ref="bib-ConradComponents" detail="Section 3.1"/>. We use classical affinoid admissibility
+<xref ref="bib-ConradNotes" detail="Definition 2.2.6"/>.
+  </p>
+  <theorem xml:id="thm-q11">
+    <statement>
+      <p>
+        There is an admissible open of the closed bidisc over <m>\mathbb Q_2</m>
+whose inclusion ceases to be an open immersion after a complete field
+extension.
+      </p>
+    </statement>
+    <lean project="NonarchimedeanScottishBook" commit="a2363fa4ef848f9783896321d1ec950e2fd9a00f" ref="ScottishEleven.problem11">Lean</lean>
+    <proof>
+      <title>Proof sketch</title>
+      <p>
+        Choose <m>0&lt;r&lt;1</m> outside <m>2^{\mathbb Q}</m> and nested intervals
+<m>[a_n,b_n]</m> with endpoints in <m>2^{\mathbb Q}</m> and intersection <m>\{r\}</m>.
+In the bidisc put
+<me>F_n=YZ\prod_{i=1}^n(Z^i-1),\qquad
+ U_n=\{a_n\leq|Y|\leq b_n,\ |F_n|\leq a_n\}.</me>
+Noetherianity of the canonical reduction of each affinoid test algebra
+gives stabilisation of maximum loci. Its nonzero spectral norms lie in
+<m>2^{\mathbb Q}</m>, so comparison with <m>r</m> proves that every test map into
+<m>\bigcup_nU_n</m> is covered by finitely many charts.
+      </p>
+      <p>
+        Complete <m>\mathbb Q_2(t)</m> for the Gauss norm with <m>|t|=r</m>.
+The new test disc <m>Y=t</m> has every classical point in some <m>U_n</m>:
+the reduction of <m>Z</m> is either zero or belongs to a finite multiplicative
+group, so <m>F_n</m> eventually has norm less than <m>r</m> at that point.
+However, the Gauss norm of every <m>F_n(t,Z)</m> is <m>r</m>, ruling out any finite
+subcover. This contradicts the affinoid test for an open immersion
+<xref ref="bib-SBNotes" detail="\texttt{Problem11Lean.md}"/>.
+      </p>
+    </proof>
+  </theorem>
+  <p>
+    The construction uses separated Laurent atlases and chartwise scalar
+extension. Their identification with glued classical rigid spaces uses
+the standard gluing description <xref ref="bib-ConradComponents" detail="Section 3.1"/>.
+  </p>
+</section>

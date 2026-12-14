@@ -1,0 +1,306 @@
+{
+ "snapshot": "current",
+ "source": "inputs/draft/main.tex",
+ "items": {
+  "sec-introduction": {
+   "kind": "section",
+   "label": null,
+   "number": "1",
+   "section": "1"
+  },
+  "sec-common": {
+   "kind": "section",
+   "label": "sec:common",
+   "number": "2",
+   "section": "2"
+  },
+  "sec-uniform-bounds": {
+   "kind": "subsection",
+   "label": "sec:uniform-bounds",
+   "number": "2.1",
+   "section": "2"
+  },
+  "eq-uniform-bound": {
+   "kind": "equation",
+   "label": "eq:uniform-bound",
+   "number": "(1)",
+   "section": "2"
+  },
+  "prop-equalizer-gluing": {
+   "kind": "proposition",
+   "label": "prop:equalizer-gluing",
+   "number": "2.1",
+   "section": "2"
+  },
+  "shared-approximation": {
+   "kind": "subsection",
+   "label": "shared:approximation",
+   "number": "2.2",
+   "section": "2"
+  },
+  "lem-bounded-generation": {
+   "kind": "lemma",
+   "label": "lem:bounded-generation",
+   "number": "2.2",
+   "section": "2"
+  },
+  "eq-root-distance": {
+   "kind": "equation",
+   "label": "eq:root-distance",
+   "number": "(2)",
+   "section": "2"
+  },
+  "shared-tame-substitution": {
+   "kind": "subsection",
+   "label": "shared:tame-substitution",
+   "number": "2.3",
+   "section": "2"
+  },
+  "prop-escaping-automorphism": {
+   "kind": "proposition",
+   "label": "prop:escaping-automorphism",
+   "number": "2.3",
+   "section": "2"
+  },
+  "sec-gauss": {
+   "kind": "subsection",
+   "label": "sec:gauss",
+   "number": "2.4",
+   "section": "2"
+  },
+  "lem-gauss": {
+   "kind": "lemma",
+   "label": "lem:gauss",
+   "number": "2.4",
+   "section": "2"
+  },
+  "sec-q1": {
+   "kind": "section",
+   "label": "sec:q1",
+   "number": "3",
+   "section": "3"
+  },
+  "thm-q1": {
+   "kind": "theorem",
+   "label": "thm:q1",
+   "number": "3.1",
+   "section": "3"
+  },
+  "eq-perturbation-lower-bound": {
+   "kind": "equation",
+   "label": "eq:perturbation-lower-bound",
+   "number": "(3)",
+   "section": "3"
+  },
+  "sec-q22": {
+   "kind": "section",
+   "label": "sec:q22",
+   "number": "4",
+   "section": "4"
+  },
+  "thm-q22": {
+   "kind": "theorem",
+   "label": "thm:q22",
+   "number": "4.1",
+   "section": "4"
+  },
+  "sec-q23": {
+   "kind": "section",
+   "label": "sec:q23",
+   "number": "5",
+   "section": "5"
+  },
+  "thm-q23": {
+   "kind": "theorem",
+   "label": "thm:q23",
+   "number": "5.1",
+   "section": "5"
+  },
+  "sec-q36": {
+   "kind": "section",
+   "label": "sec:q36",
+   "number": "6",
+   "section": "6"
+  },
+  "thm-q36": {
+   "kind": "theorem",
+   "label": "thm:q36",
+   "number": "6.1",
+   "section": "6"
+  },
+  "sec-q32": {
+   "kind": "section",
+   "label": "sec:q32",
+   "number": "7",
+   "section": "7"
+  },
+  "thm-q32": {
+   "kind": "theorem",
+   "label": "thm:q32",
+   "number": "7.1",
+   "section": "7"
+  },
+  "eq-tensor-chart-property": {
+   "kind": "equation",
+   "label": "eq:tensor-chart-property",
+   "number": "(4)",
+   "section": "7"
+  },
+  "sec-q7": {
+   "kind": "section",
+   "label": "sec:q7",
+   "number": "8",
+   "section": "8"
+  },
+  "thm-q7": {
+   "kind": "theorem",
+   "label": "thm:q7",
+   "number": "8.1",
+   "section": "8"
+  },
+  "sec-q2": {
+   "kind": "section",
+   "label": "sec:q2",
+   "number": "9",
+   "section": "9"
+  },
+  "thm-q2": {
+   "kind": "theorem",
+   "label": "thm:q2",
+   "number": "9.1",
+   "section": "9"
+  },
+  "sec-q5": {
+   "kind": "section",
+   "label": "sec:q5",
+   "number": "10",
+   "section": "10"
+  },
+  "thm-q5": {
+   "kind": "theorem",
+   "label": "thm:q5",
+   "number": "10.1",
+   "section": "10"
+  },
+  "sec-q9": {
+   "kind": "section",
+   "label": "sec:q9",
+   "number": "11",
+   "section": "11"
+  },
+  "thm-q9": {
+   "kind": "theorem",
+   "label": "thm:q9",
+   "number": "11.1",
+   "section": "11"
+  },
+  "sec-q11": {
+   "kind": "section",
+   "label": "sec:q11",
+   "number": "12",
+   "section": "12"
+  },
+  "thm-q11": {
+   "kind": "theorem",
+   "label": "thm:q11",
+   "number": "12.1",
+   "section": "12"
+  },
+  "sec-q35": {
+   "kind": "section",
+   "label": "sec:q35",
+   "number": "13",
+   "section": "13"
+  },
+  "thm-q35": {
+   "kind": "theorem",
+   "label": "thm:q35",
+   "number": "13.1",
+   "section": "13"
+  },
+  "sec-q37": {
+   "kind": "section",
+   "label": "sec:q37",
+   "number": "14",
+   "section": "14"
+  },
+  "thm-q37": {
+   "kind": "theorem",
+   "label": "thm:q37",
+   "number": "14.1",
+   "section": "14"
+  },
+  "sec-q28": {
+   "kind": "section",
+   "label": "sec:q28",
+   "number": "15",
+   "section": "15"
+  },
+  "thm-q28": {
+   "kind": "theorem",
+   "label": "thm:q28",
+   "number": "15.1",
+   "section": "15"
+  },
+  "sec-conductor": {
+   "kind": "section",
+   "label": "sec:conductor",
+   "number": "16",
+   "section": "16"
+  },
+  "eq-conductor": {
+   "kind": "equation",
+   "label": "eq:conductor",
+   "number": "(5)",
+   "section": "16"
+  },
+  "prop-conductor": {
+   "kind": "proposition",
+   "label": "prop:conductor",
+   "number": "16.1",
+   "section": "16"
+  },
+  "eq-conductor-bound": {
+   "kind": "equation",
+   "label": "eq:conductor-bound",
+   "number": "(6)",
+   "section": "16"
+  },
+  "sec-q34": {
+   "kind": "section",
+   "label": "sec:q34",
+   "number": "17",
+   "section": "17"
+  },
+  "thm-q34": {
+   "kind": "theorem",
+   "label": "thm:q34",
+   "number": "17.1",
+   "section": "17"
+  },
+  "sec-q40": {
+   "kind": "section",
+   "label": "sec:q40",
+   "number": "18",
+   "section": "18"
+  },
+  "thm-q40": {
+   "kind": "theorem",
+   "label": "thm:q40",
+   "number": "18.1",
+   "section": "18"
+  },
+  "sec-q26": {
+   "kind": "section",
+   "label": "sec:q26",
+   "number": "19",
+   "section": "19"
+  },
+  "thm-q26": {
+   "kind": "theorem",
+   "label": "thm:q26",
+   "number": "19.1",
+   "section": "19"
+  }
+ }
+}

@@ -30,7 +30,7 @@ $$
 $$
 Thus normalising a distinguished coefficient by a nonzero square preserves all the comparisons of norms in the division argument. More precisely, suppose the coefficient $c$ of the distinguished power is within distance $<|a|$ of a scalar square $a$. Then $a^{-1}c$ differs from $1$ by an element of norm $<1$, so both it and its inverse have norm one. Multiplication by $c$ therefore scales norms exactly.
 
-[The Lean proof](../LocalPerfectoid/ThirtySevenStrong.lean) uses this observation in place of first passing to the subfield $K^2$. The distinguished coefficient is close to its own constant term. This constant term is a square, since the changed series is still a square and the characteristic is two. Weierstrass division now gives the finite quotient directly. This proves the following general result.
+[The Lean proof](../LocalPerfectoid/Questions/Q37/ThirtySevenStrong.lean) uses this observation in place of first passing to the subfield $K^2$. The distinguished coefficient is close to its own constant term. This constant term is a square, since the changed series is still a square and the characteristic is two. Weierstrass division now gives the finite quotient directly. This proves the following general result.
 
 **Lemma.** Let $A$ be a field of characteristic two equipped with a complete nonarchimedean ring norm with $\|1\|=1$. If every nonzero square acts by exact norm scaling then the ring of restricted power series over $A$ in any finite number of variables is noetherian.
 
@@ -59,7 +59,7 @@ is a nonzero domain containing $g$. Over $L=\operatorname{Frac}(B)$ the polynomi
 
 ## 4. Lean verification
 
-The theorem `answer37` proves the negation of [the independent question](../LocalPerfectoid/ThirtySevenQuestion.lean). The [existence theorem](../LocalPerfectoid/ThirtySeven.lean) asserts existence of the entire example, including the field structure, excellence, failure of uniformity and failure of the G-ring property. Both theorems depend only on `propext`, `Classical.choice` and `Quot.sound`.
+The theorem `answer37` proves the negation of [the independent question](../LocalPerfectoid/Questions/Q37/ThirtySevenQuestion.lean). The [existence theorem](../LocalPerfectoid/Questions/Q37/ThirtySeven.lean) asserts existence of the entire example, including the field structure, excellence, failure of uniformity and failure of the G-ring property. Both theorems depend only on `propext`, `Classical.choice` and `Quot.sound`.
 
 In the formal fibre step, an injection of formal series over the restricted series into the completed local ring suffices, so the proof avoids identifying the entire completion. The no-denominator argument is coefficientwise. Given a nonzero coefficient $q_j$, the weighted derivative $\pi^{-2i}D_i$ of the coefficient of $T^{i+j}$ in $qg$ equals $\pi^{-i}q_j$ plus a sum of terms bounded uniformly in $i$, whereas the weighted derivatives of coefficients of $b$ are uniformly bounded.
 

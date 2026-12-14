@@ -1,0 +1,29 @@
+module
+
+public import LocalPerfectoid.Questions.Q32.Challenge
+public import LocalPerfectoid.Questions.Q32.IndMain32
+public import LocalPerfectoid.Questions.Q32.AnalyticTranslationMixed
+public import LocalPerfectoid.Questions.Q32.NilResults
+public import LocalPerfectoid.Questions.Q32.Desc32Principal
+public import LocalPerfectoid.Questions.Q32.Quot32AllFinite
+public import LocalPerfectoid.Questions.Q32.Desc32Tor
+public import LocalPerfectoid.Questions.Q32.Desc32Oka
+public import LocalPerfectoid.Questions.Q32.Desc32Affinoid
+public import LocalPerfectoid.Questions.Q32.IndWeier32Original
+
+@[expose] public section
+noncomputable section
+
+open TauCeti TauCeti.Huber TauCeti.Perfectoid TauCeti.Huber.CompletedTensor
+open LocalPerfectoid.ScottishBook LocalPerfectoid.ScottishBook.Desc32 LocalPerfectoid.ScottishBook.Ind32
+
+namespace ScottishBook.Question32
+
+theorem solution : Statement := by
+  exact @LocalPerfectoid.ScottishBook.problem32
+
+end ScottishBook.Question32
+end
+
+#check LocalPerfectoid.ScottishBook.problem32_quotient
+#check LocalPerfectoid.ScottishBook.problem32_charts

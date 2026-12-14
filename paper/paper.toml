@@ -1,0 +1,94 @@
+# paperforge instance config — the annotated catalogue of every knob
+# lives in <paperforge>/templates/paper.toml; docs/CONFIGURATION.md
+# documents the semantics. Machine-local values (the PreTeXt core
+# XSL path) belong in .paperforge.local.toml, not here.
+
+[paperforge]
+instance_schema = 1
+
+[paper]
+title = "Uniformity, perfectoidness, and questions from the Nonarchimedean Scottish Book"
+slug = "nonarchimedean-scottish-book"
+document_id = "nonarchimedean-scottish-book"
+
+[inputs]
+ai_draft = "inputs/draft/main.tex"
+
+[formalizations.primary]
+name = "NonarchimedeanScottishBook"
+root = "../LocalPerfectoid"
+# module = "TopModuleDir"      # census/docs subset inside root
+# docs_root = "../lean/"       # deployed docs URL prefix
+declmap = "crosswalk/lean-decl-map.json"
+
+[ingest]
+mathbb_letters = ""
+numbering_profile = "amsart-shared-section-theorems-global-equations"
+# authors = ["Jane Doe|Dept|University", "@draft"]
+# [[ingest.literal_rewrites]]     # structural draft macros
+# from = "\\MyMacro"
+# to = "\\cref{prop:target}"
+
+[[ingest.literal_rewrites]]
+from = "\\begin{question}[Kedlaya]"
+to = "\\paragraph{Question (Kedlaya).}"
+
+[[ingest.literal_rewrites]]
+from = "\\begin{question}[Conrad]"
+to = "\\paragraph{Question (Conrad).}"
+
+[[ingest.literal_rewrites]]
+from = "\\begin{question}[Hansen]"
+to = "\\paragraph{Question (Hansen).}"
+
+[[ingest.literal_rewrites]]
+from = "\\begin{question}[Uniform rational-cover form of Question~2]"
+to = "\\paragraph{Question (Uniform rational-cover form of Question~2).}"
+
+[[ingest.literal_rewrites]]
+from = "\\begin{question}"
+to = "\\paragraph{Question.}"
+
+[[ingest.literal_rewrites]]
+from = "\\end{question}"
+to = ""
+
+[[ingest.literal_rewrites]]
+from = "\\newline"
+to = " "
+
+[style]
+corpus = "style-corpus/"
+advice = "style-corpus/ADVICE.md"
+
+[references]
+pdf_dir = "references/"
+bib = "source/references.ptx"
+labels = "references/bib-labels.json"
+
+[notation]
+far_words = 1500
+near_hover_delay_ms = 200
+far_hover_delay_ms = 500
+defsite_highlight_delay_ms = 120
+
+[detail]
+default_level = 1
+max_level = 3
+
+[plagiarism]
+ngram = 7
+error_run = 12
+sources = ["references/"]
+
+[build]
+web_output = "output/web"
+print_output = "output/print"
+
+[site]
+dir = "web-assets/site"
+
+# Every listed section opens with its original question and explanatory prose.
+# They intentionally do not duplicate that text as a separate introduction.
+[validators.section_summaries]
+exempt = ["sec-q1", "sec-q2", "sec-q5", "sec-q7", "sec-q9", "sec-q11", "sec-q22", "sec-q23", "sec-q26", "sec-q28", "sec-q32", "sec-q34", "sec-q35", "sec-q36", "sec-q37", "sec-q40", "sec-conductor", "sec-common", "sec-introduction"]

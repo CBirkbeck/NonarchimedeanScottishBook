@@ -1,0 +1,17 @@
+module
+
+public import LocalPerfectoid.Questions.Q30.Challenge
+public import LocalPerfectoid.Questions.Q30.ThirtyDual
+
+@[expose] public section
+noncomputable section
+
+open ScottishThirty TauCeti TauCeti.ValuationSpectrum TauCeti.Huber Filter Topology
+
+namespace ScottishBook.Question30
+
+theorem solution : Statement := by
+  exact @ScottishThirty.nonnoetherian_stalk_of_derivations
+
+end ScottishBook.Question30
+end

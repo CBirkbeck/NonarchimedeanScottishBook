@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<pretext xml:lang="en-US" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <docinfo>
+    <document-id>nonarchimedean-scottish-book</document-id>
+    <macros>
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Qp}{\mathbb Q_p}
+\newcommand{\Cp}{\mathbb C_p}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Spa}{\operatorname{Spa}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\notn}[2]{\class{ptxnotn-#1}{#2}}
+\newcommand{\notnfar}[2]{\class{ptxfar}{\class{ptxnotn-#1}{#2}}}
+    </macros>
+  </docinfo>
+  <article xml:id="paper">
+    <title>Uniformity, perfectoidness, and questions from the Nonarchimedean Scottish Book</title>
+    <frontmatter>
+      <titlepage>
+
+      </titlepage>
+      <abstract>
+<p>
+  We collect results on uniform Banach fields, perfectoid rings, rational
+localisation and adic geometry, organized around questions in Kedlaya's
+<em>Nonarchimedean Scottish Book</em>. Positive results concern the topology
+of uniform Banach fields, module finiteness under tilting, and sheafiness
+of tensor products with arbitrary strict affinoid algebras. Counterexamples
+separate several forms of uniformity and perfectoidness and show that
+perfectoid completed fibres need not yield a perfectoid total space or
+a global perfectoid limit. A sparse change of parameter resolves two
+questions about endomorphisms of completed algebraic closures. Shared
+boundedness estimates, rational gluing and monomial constructions are
+introduced first. The earlier sheafy examples of Birkbeck<ndash/>Torzewski
+are recalled with attribution. We give concise proofs or proof sketches,
+with references to the detailed arguments and formal statements.
+</p>
+      </abstract>
+    </frontmatter>
+    <xi:include href="./sec-introduction.ptx"/>
+    <xi:include href="./sec-common.ptx"/>
+    <xi:include href="./sec-q1.ptx"/>
+    <xi:include href="./sec-q22.ptx"/>
+    <xi:include href="./sec-q23.ptx"/>
+    <xi:include href="./sec-q36.ptx"/>
+    <xi:include href="./sec-q32.ptx"/>
+    <xi:include href="./sec-q7.ptx"/>
+    <xi:include href="./sec-q2.ptx"/>
+    <xi:include href="./sec-q5.ptx"/>
+    <xi:include href="./sec-q9.ptx"/>
+    <xi:include href="./sec-q11.ptx"/>
+    <xi:include href="./sec-q35.ptx"/>
+    <xi:include href="./sec-q37.ptx"/>
+    <xi:include href="./sec-q28.ptx"/>
+    <xi:include href="./sec-conductor.ptx"/>
+    <xi:include href="./sec-q34.ptx"/>
+    <xi:include href="./sec-q40.ptx"/>
+    <xi:include href="./sec-q26.ptx"/>
+    <backmatter xml:id="backmatter">
+
+      <references xml:id="references">
+      <title>References</title>
+      <biblio type="raw" xml:id="bib-BV" label="1">
+      K.<nbsp/>Buzzard and A.<nbsp/>Verberkmoes, <em>Stably uniform affinoids are sheafy</em>, J. Reine Angew. Math. <alert>740</alert> (2018), 25<ndash/>39, <url href="https://arxiv.org/abs/1404.7020">arXiv:1404.7020</url>.
+      </biblio>
+      <biblio type="raw" xml:id="bib-BT" label="2">
+      C.<nbsp/>Birkbeck and A.<nbsp/>Torzewski, <em>Uniform sheafy Tate rings that are not stably uniform</em>, 2026, <url href="https://cbirkbeck.github.io/uniform-sheafy-tate-domains/">article</url>. The source consulted is <url href="https://github.com/CBirkbeck/uniform-sheafy-tate-domains/tree/052607b2a781bfd005427fc8f7e9c38202090af9">revision <c>052607b2a</c></url>.
+      </biblio>
+      <biblio type="raw" xml:id="bib-Scottish" label="3">
+      K.<nbsp/>S.<nbsp/>Kedlaya, <em>The Nonarchimedean Scottish Book</em>, <url href="https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book">author's problem list</url>, consulted 14 December 2026.
+      </biblio>
+      <biblio type="raw" xml:id="bib-KL" label="4">
+      K.<nbsp/>S.<nbsp/>Kedlaya and R.<nbsp/>Liu, <em>Relative <m>p</m>-adic Hodge theory: Foundations</em>, Astérisque <alert>371</alert> (2015), <url href="https://arxiv.org/abs/1301.0792">arXiv:1301.0792</url>.
+      </biblio>
+      <biblio type="raw" xml:id="bib-ConradNotes" label="5">
+      B.<nbsp/>Conrad, <em>Several approaches to non-archimedean geometry</em>, Arizona Winter School notes; published in University Lecture Series <alert>45</alert> (2008), <url href="https://archive.math.arizona.edu/swc/aws/2007/ConradNotes11Mar.pdf">author's text</url>.
+      </biblio>
+      <biblio type="raw" xml:id="bib-ConradComponents" label="6">
+      B.<nbsp/>Conrad, <em>Irreducible components of rigid spaces</em>, author's version of 27 January 1999, <url href="https://math.stanford.edu/~conrad/papers/irredpaper.pdf">PDF</url>.
+      </biblio>
+      <biblio type="raw" xml:id="bib-SBNotes" label="7">
+      <em>Nonarchimedean Scottish Book: mathematical notes and Lean formalisation</em>, 2026, <url href="https://github.com/CBirkbeck/NonarchimedeanScottishBook/tree/a2363fa4ef848f9783896321d1ec950e2fd9a00f">revision <c>a2363fa4e</c></url>. Detailed arguments are in the indicated files under <c>notes/</c>, with <c>PROOF.md</c> at the repository root.
+      </biblio>
+      <biblio type="raw" xml:id="bib-Scholze" label="8">
+      P.<nbsp/>Scholze, <em>Perfectoid spaces</em>, Publ. Math. Inst. Hautes Études Sci. <alert>116</alert> (2012), 245<ndash/>313, <url href="https://doi.org/10.1007/s10240-012-0042-x">doi:10.1007/s10240-012-0042-x</url>.
+      </biblio>
+      <biblio type="raw" xml:id="bib-BGHSSWY" label="9">
+      C.<nbsp/>Blakestad, D.<nbsp/>Gvirtz, B.<nbsp/>Heuer, D.<nbsp/>Shchedrina, K.<nbsp/>Shimizu, P.<nbsp/>Wear and Z.<nbsp/>Yao, <em>Perfectoid covers of abelian varieties</em>, <url href="https://arxiv.org/abs/1804.04455">arXiv:1804.04455</url>, version<nbsp/>2 (2020).
+      </biblio>
+      <biblio type="raw" xml:id="bib-Liu" label="10">
+      Q.<nbsp/>Liu, <em>Un contre-exemple au <q>critère cohomologique d'affinoïdicité</q></em>, C. R. Acad. Sci. Paris Sér. I Math. <alert>307</alert> (1988), 83<ndash/>86, <url href="https://www.math.u-bordeaux.fr/~qliu/articles/cras.pdf">author's text</url>.
+      </biblio>
+      <biblio type="raw" xml:id="bib-KedBanach" label="11">
+      K.<nbsp/>S.<nbsp/>Kedlaya, <em>On commutative nonarchimedean Banach fields</em>, Documenta Math. <alert>23</alert> (2018), 171<ndash/>188, <url href="https://arxiv.org/abs/1602.09004">arXiv:1602.09004</url>, revised version<nbsp/>7 (2019).
+      </biblio>
+      <biblio type="raw" xml:id="bib-KedTemkin" label="12">
+      K.<nbsp/>S.<nbsp/>Kedlaya and M.<nbsp/>Temkin, <em>Endomorphisms of power series fields and residue fields of Fargues<ndash/>Fontaine curves</em>, <url href="https://arxiv.org/abs/1506.00742">arXiv:1506.00742</url>, version<nbsp/>7 (2017).
+      </biblio>
+      <biblio type="raw" xml:id="bib-KedPerfectSeries" label="13">
+      K.<nbsp/>S.<nbsp/>Kedlaya, <em>Automorphisms of perfect power series rings</em>, <url href="https://arxiv.org/abs/1602.09051">arXiv:1602.09051</url>, version<nbsp/>3 (2018).
+      </biblio>
+      <biblio type="raw" xml:id="bib-KL2" label="14">
+      K.<nbsp/>S.<nbsp/>Kedlaya and R.<nbsp/>Liu, <em>Relative <m>p</m>-adic Hodge theory, II: Imperfect period rings</em>, <url href="https://arxiv.org/abs/1602.06899">arXiv:1602.06899</url>, version<nbsp/>3 (2019).
+      </biblio>
+      <biblio type="raw" xml:id="bib-HK" label="15">
+      D.<nbsp/>Hansen and K.<nbsp/>S.<nbsp/>Kedlaya, <em>Sheafiness criteria for Huber rings</em>, preprint, <url href="https://kskedlaya.org/papers/criteria.pdf">author's text</url>.
+      </biblio>
+      </references>
+    </backmatter>
+  </article>
+</pretext>

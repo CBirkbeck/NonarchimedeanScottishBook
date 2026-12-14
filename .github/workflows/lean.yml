@@ -1,0 +1,79 @@
+name: Lean verification
+
+on:
+  push:
+    paths:
+      - 'LocalPerfectoid/**/*.lean'
+      - 'LocalPerfectoid.lean'
+      - 'Audit.lean'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'prepare.sh'
+      - 'verify.sh'
+      - 'replay.sh'
+      - 'scripts/check_layout.py'
+      - 'layout-manifest.json'
+      - '.github/workflows/lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  layout:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: false
+      - name: Check imports, challenge separation and source preservation
+        run: python3 scripts/check_layout.py --check-relocation
+
+  build:
+    needs: layout
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      LEAN_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Reserve disk space for the cold Lean build
+        run: |
+          df -h /
+          # These preinstalled SDKs are unused by Lean, Lake and the axiom audit.
+          # Keep the runner, system libraries, Git, Python and Node toolchains.
+          sudo rm -rf -- /usr/share/dotnet /usr/local/lib/android /usr/local/.ghcup
+          df -h /
+      - name: Install the pinned Lean toolchain
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Fetch pinned dependencies and relevant Mathlib cache
+        run: |
+          bash prepare.sh
+          # Unpacked build artifacts remain in .lake; the compressed downloads
+          # are no longer needed and otherwise duplicate their disk usage.
+          lake exe cache clean!
+          df -h /
+      - name: Build all main question modules and audit their axioms
+        run: bash verify.sh
+      - name: Report final disk usage
+        if: always()
+        run: df -h /
+
+# Q07 uses a separately pinned Lean 4.33.0 project. Its source and certificates
+# are checked with LocalPerfectoid/Questions/Q07/audit.sh --certify; the parent
+# build deliberately does not mix the two Lean toolchains.

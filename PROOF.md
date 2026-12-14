@@ -1,6 +1,6 @@
 # The sparse monomial example
 
-All statements in this guide concern the characteristic-$p$ construction. The main theorem is in [Solution.lean](LocalPerfectoid/Solution.lean). The project states it with eight indices and proves it for every prime $p$.
+All statements in this guide concern the characteristic-$p$ construction. The main theorem is in [Solution.lean](LocalPerfectoid/Shared/Solution.lean). The project states it with eight indices and proves it for every prime $p$.
 
 ## 1. The ambient field
 
@@ -10,7 +10,7 @@ Form the fraction field of the group algebra $K[\mathbb Q]$, with its multiplica
 
 Two estimates on finite sums will be used. First, projection onto a fixed $(X,Y,Z)$ block has norm at most one. Second, on polynomials in nonnegative $G$-powers of $P,Q$, evaluation at $P=0$, $Q=w^2$ has norm at most one. Indeed one can choose a common root level, write everything as a polynomial in $P^{1/p^k}$, and take its constant term. All the field constructions and both estimates are proved in the project.
 
-See [ScalarField](LocalPerfectoid/ScalarField.lean), [SparseGauss](LocalPerfectoid/SparseGauss.lean), [GridPower](LocalPerfectoid/GridPower.lean) and [SparseAmbient](LocalPerfectoid/SparseAmbient.lean).
+See [ScalarField](LocalPerfectoid/Shared/ScalarField.lean), [SparseGauss](LocalPerfectoid/Shared/SparseGauss.lean), [GridPower](LocalPerfectoid/Shared/GridPower.lean) and [SparseAmbient](LocalPerfectoid/Shared/SparseAmbient.lean).
 
 ## 2. The ring and the missing root
 
@@ -40,7 +40,7 @@ The Lean argument proves a stronger inductive inequality for the two linear form
 
 Now $Z\in A$. In an admissible finite sum the $(0,0,1/p)$ block has both $m,n\ge1$, so its coefficient in $L$ vanishes upon evaluating $P=0$. Applied to the difference between this sum and $Z^{1/p}$, the two contractive operations from §1 give a scalar of norm one. The distance to $Z^{1/p}$ is therefore at least one, even after closing the span. Frobenius in $F$ is injective, so there is no alternative root in $A$. Perfectoidness at $p$ would imply perfection here. Any other perfectoid prime would have topologically nilpotent image, which is impossible for a nonzero element of the prime field.
 
-See [Sparse](LocalPerfectoid/Sparse.lean), [SparseAnalytic](LocalPerfectoid/SparseAnalytic.lean) and [AllPrimes](LocalPerfectoid/AllPrimes.lean).
+See [Sparse](LocalPerfectoid/Shared/Sparse.lean), [SparseAnalytic](LocalPerfectoid/Shared/SparseAnalytic.lean) and [AllPrimes](LocalPerfectoid/Shared/AllPrimes.lean).
 
 ## 3. The eight rational domains
 
@@ -54,7 +54,7 @@ In the following table the denominator is $s$ and the finite numerator set is $T
 
 The numerators generate the unit ideal in all cases. On the outer charts $wP+wQ=w^3$. If the larger of $|P|,|Q|$ is at most $|w|$, it is at least $|w^2|$ and one of the inner cases applies. If it is larger than $|w|$, the ultrametric inequality and $P+Q=w^2$ give $|P|=|Q|$. Each pair of signed fractions has product one, so a sign can always be chosen. This works for continuous valuations of every rank. The formal statement uses Tau Ceti's actual adic spectrum and its rational subsets.
 
-See [Cover](LocalPerfectoid/Cover.lean) and [SpaCover](LocalPerfectoid/SpaCover.lean).
+See [Cover](LocalPerfectoid/Shared/Cover.lean) and [SpaCover](LocalPerfectoid/Shared/SpaCover.lean).
 
 ## 4. A comparison argument
 
@@ -62,7 +62,7 @@ Let $A_0$ be the finite-sum algebra defining $A$. Consider two comparison algebr
 
 For a chart with completed localisation $E$, it suffices to factor the canonical map $A\to E$ continuously through a complete perfect comparison algebra $B$ that is Tate. Indeed $E$ is then a ring retract of the corresponding completed rational localisation of $B$. This follows by the universal property, since the composite on $E$ fixes the images of $A$. Tau Ceti proves that completed rational localisations of perfect Tate rings of characteristic $p$ remain perfect. Perfection passes to a retract, and a complete Hausdorff perfect Tate ring in characteristic $p$ is perfectoid.
 
-See [ExtendedPerfect](LocalPerfectoid/ExtendedPerfect.lean), [CompareChar](LocalPerfectoid/CompareChar.lean) and [Outer](LocalPerfectoid/Outer.lean).
+See [ExtendedPerfect](LocalPerfectoid/Shared/ExtendedPerfect.lean), [CompareChar](LocalPerfectoid/Shared/CompareChar.lean) and [Outer](LocalPerfectoid/Shared/Outer.lean).
 
 ## 5. The shift argument
 
@@ -84,5 +84,5 @@ Here $P$ is topologically nilpotent because $P/w$ is power-bounded. The other fa
 
 On the outer charts $P,Q$ become invertible. Any positive-degree comparison monomial becomes admissible after multiplying by large enough powers of $P,Q$. This defines the comparison map on finite sums. For continuity, group terms by common $(i,j,d)$. Choose lower bounds for $m,n$ in one such block. Apply the shift argument with $N=0$ to both lower bounds, raising the resulting first coordinates by nonnegative grid exponents for the other terms. This gives a **single pair of integral shifts for the whole block**. The block is an admissible finite sum times powers of the two bounded signed fractions. Its norm equals that of the admissible sum because $X,Y$ have norm one. The degree-zero blocks are already admissible. This proves a uniform bound on the image of the unit ball, allowing the map to extend to the completion.
 
-See [SparseInner](LocalPerfectoid/SparseInner.lean), [InnerCharts](LocalPerfectoid/InnerCharts.lean), [BlockShift](LocalPerfectoid/BlockShift.lean) and [OuterCharts](LocalPerfectoid/OuterCharts.lean). The last step combines these maps with the comparison argument from §4, giving all eight local perfectoidness assertions.
+See [SparseInner](LocalPerfectoid/Shared/SparseInner.lean), [InnerCharts](LocalPerfectoid/Shared/InnerCharts.lean), [BlockShift](LocalPerfectoid/Shared/BlockShift.lean) and [OuterCharts](LocalPerfectoid/Shared/OuterCharts.lean). The last step combines these maps with the comparison argument from §4, giving all eight local perfectoidness assertions.
 

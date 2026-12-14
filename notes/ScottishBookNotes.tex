@@ -52,7 +52,7 @@ The problem numbers refer to \href{https://scripts.mit.edu/~kedlaya/wiki/index.p
 \subsection*{Scope of verification}
 The main project checks the listed results for 2, 3, 4, 6, 8, 10, 12, 17, 22, 24, 28, 32, 34, 35 and 40 with the hypotheses specified below. For Problem 21 it includes a counterexample to the field test and a simultaneous approximation criterion. For Problem 2 the uniform counterexamples fail sheafiness. Stable uniformity would exclude them. In characteristic $p$ the sheafy version has a positive answer.
 
-Problem 7 uses a separate project by Birkbeck and Torzewski. Its verification instructions and exact revision are in \texttt{Problem7/README.md}.
+Problem 7 uses a separate project by Birkbeck and Torzewski. Its verification instructions and exact revision are in \texttt{LocalPerfectoid/Questions/Q07/README.md}.
 
 For Problem 32 the Lean proof covers all Tate affinoid algebras, including nonreduced ones. See p.\,\pageref{proof32} for the proof by finite differences.
 \clearpage
@@ -847,7 +847,7 @@ The theorems \texttt{problem28} in every prime characteristic and \texttt{proble
 
 to a stably uniform Tate ring induces both a bijection on adic spectra and isomorphisms on all completed residue fields.
 
-This gives a negative answer to \href{https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book\#Problem_35}{Problem 35 of the Nonarchimedean Scottish Book}, since a homeomorphism would in particular give a bijection. The theorem is \texttt{problem35} in \texttt{LocalPerfectoid/Problem35.lean}. The definition \texttt{NoStableReplacement} allows arbitrary target universes and imposes no completeness assumption on \(B\). A continuous unital map from a Tate ring to any Huber ring sends a topologically nilpotent unit to a topologically nilpotent unit, so the Tate hypothesis on the target is automatic. The isomorphisms in \texttt{ResidueIsos} are topological field isomorphisms compatible with the maps of the source ring into the completed residue fields.
+This gives a negative answer to \href{https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book\#Problem_35}{Problem 35 of the Nonarchimedean Scottish Book}, since a homeomorphism would in particular give a bijection. The theorem is \texttt{problem35} in \texttt{LocalPerfectoid/Questions/Q35/Problem35.lean}. The definition \texttt{NoStableReplacement} allows arbitrary target universes and imposes no completeness assumption on \(B\). A continuous unital map from a Tate ring to any Huber ring sends a topologically nilpotent unit to a topologically nilpotent unit, so the Tate hypothesis on the target is automatic. The isomorphisms in \texttt{ResidueIsos} are topological field isomorphisms compatible with the maps of the source ring into the completed residue fields.
 
 The obstruction occurs on one rational subdomain. We construct a sequence of elements that become power-bounded there. If the target were stably uniform, we could clear their denominators modulo one coordinate using a single exponent. We detect the failure of this bound by comparing values at the origins of two discs. The main estimate is a Schwarz inequality derived from approximation in individual residue fields.
 
@@ -1057,7 +1057,7 @@ The first assertion controls the relations among generators. The second allows u
 The starting point is the stable uniformity of \(C\). The relative polydisc is a continuous module summand of the perfectoid algebra with nonnegative rational exponents. The projection retains just the integral exponents. Adding an integral exponent to a nonintegral exponent keeps it nonintegral, which gives the required module linearity. This splitting descends stable uniformity, and hence gives exact Laurent gluing on the ambient charts. The Lean proof uses a Tate gauge on \(A\) which retains its original topology and uniformity. No norm on \(A\) is part of the theorem.
 
 \subsection{Where to find the proof}
-The four statements in \href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/IndMain32.lean}{\texttt{LocalPerfectoid/IndMain32.lean}} are in the namespace \texttt{LocalPerfectoid.ScottishBook}. The theorem \texttt{problem32\_charts} proves (1). The statements \texttt{problem32\_quotient}, \texttt{problem32\_presentation} and \texttt{problem32} give respectively the quotient, open presentation and intrinsic affinoid forms of the result.
+The four statements in \href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Questions/Q32/IndMain32.lean}{\texttt{LocalPerfectoid/Questions/Q32/IndMain32.lean}} are in the namespace \texttt{LocalPerfectoid.ScottishBook}. The theorem \texttt{problem32\_charts} proves (1). The statements \texttt{problem32\_quotient}, \texttt{problem32\_presentation} and \texttt{problem32} give respectively the quotient, open presentation and intrinsic affinoid forms of the result.
 
 \clearpage
 \markboth{Problem 32\quad / \quad Induction}{}

@@ -28,7 +28,7 @@ $$
 $$
 For the first equality, an element $a$ of the intersection is algebraic over $k(x,y)$. Its monic minimal polynomial has coefficients in both localisations, since these are integrally closed domains. The intersection of the two localisations inside the fraction field is $R$ by unique factorisation. Thus $a$ is integral over $R$. The second equality follows by inverse image.
 
-[TwentySixIntegral](../LocalPerfectoid/TwentySixIntegral.lean) checks the same calculation without choosing embeddings of fraction fields. Choose $s=x^i$, $t'=y^j$ with $sa,t'a$ integral over $R$. Scaling their minimal polynomials to that of $st'a$ shows, in each degree $l$ of a polynomial of degree $d$, that $s^{d-l}$ divides the coefficient in degree $l$ of the minimal polynomial of $sa$. Here we cancel the relatively prime factor $(t')^{d-l}$. Dividing these coefficients produces a monic relation for $a$.
+[TwentySixIntegral](../LocalPerfectoid/Questions/Q26/TwentySixIntegral.lean) checks the same calculation without choosing embeddings of fraction fields. Choose $s=x^i$, $t'=y^j$ with $sa,t'a$ integral over $R$. Scaling their minimal polynomials to that of $st'a$ shows, in each degree $l$ of a polynomial of degree $d$, that $s^{d-l}$ divides the coefficient in degree $l$ of the minimal polynomial of $sa$. Here we cancel the relatively prime factor $(t')^{d-l}$. Dividing these coefficients produces a monic relation for $a$.
 
 **The obstruction.** Suppose $X$ had an affinoid presentation. After completion write it as $\operatorname{Spa}(B,B^+)$. The two maps
 $$
@@ -37,7 +37,7 @@ $$
 $$
 induced by the identity on $K$ factor through $X$, since $u^{-1}\in D_x^*$ and $v^{-1}\in D_y^*$. Restrict both factorizations to $\operatorname{Spa}(K,K^\circ)$. They agree there, as their composites into $Y$ agree and the inclusion $j:X\to Y$ is a monomorphism.
 
-By full faithfulness for complete sheafy affinoid pairs, the two continuous maps $B\to K$ are equal. Their common value carries $B^+$ into $D_x^*\cap D_y^*=K^+$. It defines a map $Y\to X$ whose composite with $j$ is the identity on $Y$. This is impossible since the point constructed in §1 is missing. [TwentySixObstruction](../LocalPerfectoid/TwentySixObstruction.lean) checks the argument for arbitrary affinoid presentations.
+By full faithfulness for complete sheafy affinoid pairs, the two continuous maps $B\to K$ are equal. Their common value carries $B^+$ into $D_x^*\cap D_y^*=K^+$. It defines a map $Y\to X$ whose composite with $j$ is the identity on $Y$. This is impossible since the point constructed in §1 is missing. [TwentySixObstruction](../LocalPerfectoid/Questions/Q26/TwentySixObstruction.lean) checks the argument for arbitrary affinoid presentations.
 
 ## 3. The analytic sheaf and its modules
 
@@ -59,6 +59,6 @@ is consequently an isomorphism on a cover, hence globally. In particular the res
 
 ## 4. Which cohomology is checked?
 
-[TwentySixMain](../LocalPerfectoid/TwentySixMain.lean) uses the sheaf of analytic rings of an actual adic space, Mathlib's sheaves of modules and sheaf cohomology in all degrees $n+1$. The theorem covers all locally finitely presented modules, which include coherent modules, and proves the stronger quasi-coherent version. The [perfectoid condition](../LocalPerfectoid/TwentySixPerfectoid.lean) is an open cover by spectra of complete perfectoid Tate pairs. Nonaffinoidness is tested against arbitrary Huber pairs.
+[TwentySixMain](../LocalPerfectoid/Questions/Q26/TwentySixMain.lean) uses the sheaf of analytic rings of an actual adic space, Mathlib's sheaves of modules and sheaf cohomology in all degrees $n+1$. The theorem covers all locally finitely presented modules, which include coherent modules, and proves the stronger quasi-coherent version. The [perfectoid condition](../LocalPerfectoid/Questions/Q26/TwentySixPerfectoid.lean) is an open cover by spectra of complete perfectoid Tate pairs. Nonaffinoidness is tested against arbitrary Huber pairs.
 
 The result is about $\mathcal O_X$. It makes no assertion of acyclicity for $\mathcal O_X^+$ or about a different Grothendieck topology. The distinction is relevant here because the ring of integral elements varies even on opens whose analytic ring is the same field.

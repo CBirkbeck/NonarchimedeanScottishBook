@@ -6,5 +6,7 @@ name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
 rev = "f2e4a00f16f2b6a94d1826ce71989c0f62a7f8a5"
 
+# The aggregate imports all main-project Challenge/Solution pairs.
+# Q07/upstream has a separate Lean 4.33.0 toolchain and is not in this target.
 [[lean_lib]]
 name = "LocalPerfectoid"

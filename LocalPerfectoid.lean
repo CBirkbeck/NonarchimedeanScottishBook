@@ -1,67 +1,37 @@
-import LocalPerfectoid.EighteenTower
-import LocalPerfectoid.TwentyCollision
-import LocalPerfectoid.EighteenEtale
-import LocalPerfectoid.ThirtyDual
-import LocalPerfectoid.SixteenMain
-import LocalPerfectoid.TwentyMain
-import LocalPerfectoid.ThirtySeven
-import LocalPerfectoid.FiveMain
-import LocalPerfectoid.TwentySixMain
-import LocalPerfectoid.ElevenMain
-import LocalPerfectoid.NineMain
-import LocalPerfectoid.UniformHuber
-import LocalPerfectoid.TameStatements
-import LocalPerfectoid.UniformStatements
-import LocalPerfectoid.UniformMain
-import LocalPerfectoid.TameMain
-import LocalPerfectoid.Solution
-import LocalPerfectoid.ScottishBook
-import LocalPerfectoid.Problem28
-import LocalPerfectoid.StableDescent
-import LocalPerfectoid.TiltFinite
-import LocalPerfectoid.FiniteReflection
-import LocalPerfectoid.FinitePreservation
-import LocalPerfectoid.FamilyRing
-import LocalPerfectoid.CarryReduction
-import LocalPerfectoid.SharpCarry
-import LocalPerfectoid.SharpDigit
-import LocalPerfectoid.MixedOuter
-import LocalPerfectoid.MixedResults
-import LocalPerfectoid.Translation
-import LocalPerfectoid.ReducedFibres
-import LocalPerfectoid.Fibres
-import LocalPerfectoid.Obstruction
-import LocalPerfectoid.Tower
-import LocalPerfectoid.PerfectoidStable
-import LocalPerfectoid.MixedSpace
-import LocalPerfectoid.AdicFibreResults
-import LocalPerfectoid.FibreStableOpen
-import LocalPerfectoid.AdicTowerResults
-import LocalPerfectoid.ConcreteObstruction
-import LocalPerfectoid.Problem35
-import LocalPerfectoid.AnalyticTranslationMixed
-import LocalPerfectoid.ResidueCriterion
-import LocalPerfectoid.MixedGluing
-import LocalPerfectoid.FiniteAdicFibres
-import LocalPerfectoid.AdicTowerRingImage
-import LocalPerfectoid.NilResults
-import LocalPerfectoid.InvariantFixed
-import LocalPerfectoid.InvariantSpectra
-import LocalPerfectoid.OtherPerfectoid
-import LocalPerfectoid.OtherNoetherian
-import LocalPerfectoid.OtherProblem8
-import LocalPerfectoid.Desc32Principal
-import LocalPerfectoid.Quot32AllFinite
-import LocalPerfectoid.OtherProblem10
-import LocalPerfectoid.Desc32Tor
-import LocalPerfectoid.Desc32Oka
-import LocalPerfectoid.Desc32Affinoid
-import LocalPerfectoid.IndWeier32Original
-import LocalPerfectoid.IndMain32
+import LocalPerfectoid.Questions.Q01.Solution
+import LocalPerfectoid.Questions.Q02.Solution
+import LocalPerfectoid.Questions.Q03.Solution
+import LocalPerfectoid.Questions.Q04.Solution
+import LocalPerfectoid.Questions.Q05.Solution
+import LocalPerfectoid.Questions.Q06.Solution
+import LocalPerfectoid.Questions.Q08.Solution
+import LocalPerfectoid.Questions.Q09.Solution
+import LocalPerfectoid.Questions.Q10.Solution
+import LocalPerfectoid.Questions.Q11.Solution
+import LocalPerfectoid.Questions.Q12.Solution
+import LocalPerfectoid.Questions.Q16.Solution
+import LocalPerfectoid.Questions.Q17.Solution
+import LocalPerfectoid.Questions.Q18.Solution
+import LocalPerfectoid.Questions.Q20.Solution
+import LocalPerfectoid.Questions.Q21.Solution
+import LocalPerfectoid.Questions.Q22.Solution
+import LocalPerfectoid.Questions.Q23.Solution
+import LocalPerfectoid.Questions.Q24.Solution
+import LocalPerfectoid.Questions.Q26.Solution
+import LocalPerfectoid.Questions.Q28.Solution
+import LocalPerfectoid.Questions.Q30.Solution
+import LocalPerfectoid.Questions.Q32.Solution
+import LocalPerfectoid.Questions.Q34.Solution
+import LocalPerfectoid.Questions.Q35.Solution
+import LocalPerfectoid.Questions.Q36.Solution
+import LocalPerfectoid.Questions.Q37.Solution
+import LocalPerfectoid.Questions.Q40.Solution
 
 /-!
-# Perfectoid rings and the Nonarchimedean Scottish Book
+# Nonarchimedean Scottish Book
 
-The uniform rational-cover statement for Problem 2 is in LocalPerfectoid.Problem.
-The results LocalPerfectoid.solution and LocalPerfectoid.solution_two prove it.
+Every implemented main-project question has a Challenge/Solution pair under
+`LocalPerfectoid/Questions`. Common dependencies live in `Shared`.
+Question 7 retains its separate pinned toolchain and is audited separately.
+The question index records known answers, new contributions and partial results.
 -/

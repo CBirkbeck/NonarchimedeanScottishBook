@@ -1,0 +1,4427 @@
+{
+  "schema_version": 1,
+  "original_commit": "a2363fa4ef848f9783896321d1ec950e2fd9a00f",
+  "path_map": {
+    "LocalPerfectoid/SparseElements.lean": "LocalPerfectoid/Shared/SparseElements.lean",
+    "LocalPerfectoid/BoundedRoots.lean": "LocalPerfectoid/Questions/Q22/BoundedRoots.lean",
+    "LocalPerfectoid/SpaCover.lean": "LocalPerfectoid/Shared/SpaCover.lean",
+    "LocalPerfectoid/TameEmbed.lean": "LocalPerfectoid/Shared/TameEmbed.lean",
+    "LocalPerfectoid/TwentySixGeometry.lean": "LocalPerfectoid/Questions/Q26/TwentySixGeometry.lean",
+    "LocalPerfectoid/ConcreteObstructionBranch.lean": "LocalPerfectoid/Questions/Q35/ConcreteObstructionBranch.lean",
+    "LocalPerfectoid/ThirtyDual.lean": "LocalPerfectoid/Questions/Q30/ThirtyDual.lean",
+    "LocalPerfectoid/MixedGluing.lean": "LocalPerfectoid/Questions/Q02/MixedGluing.lean",
+    "LocalPerfectoid/ConcreteObstructionRank.lean": "LocalPerfectoid/Questions/Q35/ConcreteObstructionRank.lean",
+    "LocalPerfectoid/AdicFibreResidue.lean": "LocalPerfectoid/Shared/AdicFibreResidue.lean",
+    "LocalPerfectoid/SparseRetraction.lean": "LocalPerfectoid/Shared/SparseRetraction.lean",
+    "LocalPerfectoid/MixedObstruction.lean": "LocalPerfectoid/Shared/MixedObstruction.lean",
+    "LocalPerfectoid/TameFinite.lean": "LocalPerfectoid/Shared/TameFinite.lean",
+    "LocalPerfectoid/InvariantRoots.lean": "LocalPerfectoid/Questions/Q03/InvariantRoots.lean",
+    "LocalPerfectoid/GluedDisc.lean": "LocalPerfectoid/Questions/Q35/GluedDisc.lean",
+    "LocalPerfectoid/IndEnv32.lean": "LocalPerfectoid/Questions/Q32/IndEnv32.lean",
+    "LocalPerfectoid/Quot32.lean": "LocalPerfectoid/Questions/Q32/Quot32.lean",
+    "LocalPerfectoid/Translation.lean": "LocalPerfectoid/Shared/Translation.lean",
+    "LocalPerfectoid/TameEscape.lean": "LocalPerfectoid/Shared/TameEscape.lean",
+    "LocalPerfectoid/ConcreteObstructionMaximum.lean": "LocalPerfectoid/Questions/Q35/ConcreteObstructionMaximum.lean",
+    "LocalPerfectoid/Desc32Cover.lean": "LocalPerfectoid/Questions/Q32/Desc32Cover.lean",
+    "LocalPerfectoid/AdicTowerColimit.lean": "LocalPerfectoid/Questions/Q40/AdicTowerColimit.lean",
+    "LocalPerfectoid/PerfectoidStable.lean": "LocalPerfectoid/Shared/PerfectoidStable.lean",
+    "LocalPerfectoid/AdicFibreUniform.lean": "LocalPerfectoid/Shared/AdicFibreUniform.lean",
+    "LocalPerfectoid/AdicFibreAtlas.lean": "LocalPerfectoid/Shared/AdicFibreAtlas.lean",
+    "LocalPerfectoid/FractionStep.lean": "LocalPerfectoid/Shared/FractionStep.lean",
+    "LocalPerfectoid/ElevenAdmissibility.lean": "LocalPerfectoid/Questions/Q11/ElevenAdmissibility.lean",
+    "LocalPerfectoid/TwentySixSheafOver.lean": "LocalPerfectoid/Questions/Q26/TwentySixSheafOver.lean",
+    "LocalPerfectoid/SixteenGluing.lean": "LocalPerfectoid/Questions/Q16/SixteenGluing.lean",
+    "LocalPerfectoid/FiveChart.lean": "LocalPerfectoid/Questions/Q05/FiveChart.lean",
+    "LocalPerfectoid/NilResults.lean": "LocalPerfectoid/Questions/Q32/NilResults.lean",
+    "LocalPerfectoid/TwentySixCoh.lean": "LocalPerfectoid/Questions/Q26/TwentySixCoh.lean",
+    "LocalPerfectoid/ThirtyEvaluation.lean": "LocalPerfectoid/Questions/Q30/ThirtyEvaluation.lean",
+    "LocalPerfectoid/AnalyticTranslationSummand.lean": "LocalPerfectoid/Questions/Q32/AnalyticTranslationSummand.lean",
+    "LocalPerfectoid/EighteenEtale.lean": "LocalPerfectoid/Questions/Q18/EighteenEtale.lean",
+    "LocalPerfectoid/TwentySixData.lean": "LocalPerfectoid/Questions/Q26/TwentySixData.lean",
+    "LocalPerfectoid/ElevenResidue.lean": "LocalPerfectoid/Questions/Q11/ElevenResidue.lean",
+    "LocalPerfectoid/ResidueCriterion.lean": "LocalPerfectoid/Questions/Q21/ResidueCriterion.lean",
+    "LocalPerfectoid/AnalyticTranslationSemistable.lean": "LocalPerfectoid/Questions/Q32/AnalyticTranslationSemistable.lean",
+    "LocalPerfectoid/IndLaur32Strict.lean": "LocalPerfectoid/Questions/Q32/IndLaur32Strict.lean",
+    "LocalPerfectoid/UniformSup.lean": "LocalPerfectoid/Questions/Q01/UniformSup.lean",
+    "LocalPerfectoid/ElevenDisc.lean": "LocalPerfectoid/Questions/Q11/ElevenDisc.lean",
+    "LocalPerfectoid/TameRamification.lean": "LocalPerfectoid/Shared/TameRamification.lean",
+    "LocalPerfectoid/Common.lean": "LocalPerfectoid/Shared/Common.lean",
+    "LocalPerfectoid/ElevenCompatibility.lean": "LocalPerfectoid/Questions/Q11/ElevenCompatibility.lean",
+    "LocalPerfectoid/PerfectPoly.lean": "LocalPerfectoid/Shared/PerfectPoly.lean",
+    "LocalPerfectoid/Desc32Principal.lean": "LocalPerfectoid/Questions/Q32/Desc32Principal.lean",
+    "LocalPerfectoid/TwentySixField.lean": "LocalPerfectoid/Questions/Q26/TwentySixField.lean",
+    "LocalPerfectoid/AdicTowerPoints.lean": "LocalPerfectoid/Shared/AdicTowerPoints.lean",
+    "LocalPerfectoid/ConcreteObstructionApprox.lean": "LocalPerfectoid/Questions/Q35/ConcreteObstructionApprox.lean",
+    "LocalPerfectoid/Kill.lean": "LocalPerfectoid/Shared/Kill.lean",
+    "LocalPerfectoid/AnalyticTranslationTensor.lean": "LocalPerfectoid/Questions/Q32/AnalyticTranslationTensor.lean",
+    "LocalPerfectoid/ThirtySevenExample.lean": "LocalPerfectoid/Questions/Q37/ThirtySevenExample.lean",
+    "LocalPerfectoid/TameField.lean": "LocalPerfectoid/Shared/TameField.lean",
+    "LocalPerfectoid/Desc32Criterion.lean": "LocalPerfectoid/Questions/Q32/Desc32Criterion.lean",
+    "LocalPerfectoid/TameMain.lean": "LocalPerfectoid/Shared/TameMain.lean",
+    "LocalPerfectoid/ThirtySevenFieldCoeff.lean": "LocalPerfectoid/Questions/Q37/ThirtySevenFieldCoeff.lean",
+    "LocalPerfectoid/RationalChart.lean": "LocalPerfectoid/Shared/RationalChart.lean",
+    "LocalPerfectoid/IndWeier32Original.lean": "LocalPerfectoid/Questions/Q32/IndWeier32Original.lean",
+    "LocalPerfectoid/ElevenMain.lean": "LocalPerfectoid/Questions/Q11/ElevenMain.lean",
+    "LocalPerfectoid/AnalyticTranslationDomains.lean": "LocalPerfectoid/Questions/Q32/AnalyticTranslationDomains.lean",
+    "LocalPerfectoid/FibreStableOpen.lean": "LocalPerfectoid/Questions/Q04/FibreStableOpen.lean",
+    "LocalPerfectoid/Desc32Tor.lean": "LocalPerfectoid/Questions/Q32/Desc32Tor.lean",
+    "LocalPerfectoid/NineMain.lean": "LocalPerfectoid/Questions/Q09/NineMain.lean",
+    "LocalPerfectoid/RankCompletion.lean": "LocalPerfectoid/Questions/Q35/RankCompletion.lean",
+    "LocalPerfectoid/SixteenArrow.lean": "LocalPerfectoid/Questions/Q16/SixteenArrow.lean",
+    "LocalPerfectoid/AnalyticTranslationDisc.lean": "LocalPerfectoid/Questions/Q32/AnalyticTranslationDisc.lean",
+    "LocalPerfectoid/OtherLaurent.lean": "LocalPerfectoid/Questions/Q10/OtherLaurent.lean",
+    "LocalPerfectoid/Quot32Present.lean": "LocalPerfectoid/Questions/Q32/Quot32Present.lean",
+    "LocalPerfectoid/Blocks.lean": "LocalPerfectoid/Shared/Blocks.lean",
+    "LocalPerfectoid/IndAlg32.lean": "LocalPerfectoid/Questions/Q32/IndAlg32.lean",
+    "LocalPerfectoid/NilSheafyTransfer.lean": "LocalPerfectoid/Questions/Q32/NilSheafyTransfer.lean",
+    "LocalPerfectoid/InvariantFixed.lean": "LocalPerfectoid/Questions/Q03/InvariantFixed.lean",
+    "LocalPerfectoid/TameTrivial.lean": "LocalPerfectoid/Shared/TameTrivial.lean",
+    "LocalPerfectoid/InvariantSpectra.lean": "LocalPerfectoid/Questions/Q12/InvariantSpectra.lean",
+    "LocalPerfectoid/PerfectPolyFrob.lean": "LocalPerfectoid/Shared/PerfectPolyFrob.lean",
+    "LocalPerfectoid/NineChart.lean": "LocalPerfectoid/Shared/NineChart.lean",
+    "LocalPerfectoid/FieldQuestions.lean": "LocalPerfectoid/Shared/FieldQuestions.lean",
+    "LocalPerfectoid/Theorem.lean": "LocalPerfectoid/Shared/Theorem.lean",
+    "LocalPerfectoid/SingleFraction.lean": "LocalPerfectoid/Shared/SingleFraction.lean",
+    "LocalPerfectoid/FibreStableOrigin.lean": "LocalPerfectoid/Shared/FibreStableOrigin.lean",
+    "LocalPerfectoid/ThirtySevenFormalSeries.lean": "LocalPerfectoid/Questions/Q37/ThirtySevenFormalSeries.lean",
+    "LocalPerfectoid/UniformNormalize.lean": "LocalPerfectoid/Questions/Q01/UniformNormalize.lean",
+    "LocalPerfectoid/Descent.lean": "LocalPerfectoid/Shared/Descent.lean",
+    "LocalPerfectoid/NineModule.lean": "LocalPerfectoid/Questions/Q09/NineModule.lean",
+    "LocalPerfectoid/ConcreteObstructionEnd.lean": "LocalPerfectoid/Questions/Q35/ConcreteObstructionEnd.lean",
+    "LocalPerfectoid/TwentySixSheaf.lean": "LocalPerfectoid/Questions/Q26/TwentySixSheaf.lean",
+    "LocalPerfectoid/TwentyMain.lean": "LocalPerfectoid/Questions/Q20/TwentyMain.lean",
+    "LocalPerfectoid/ElevenReduction.lean": "LocalPerfectoid/Questions/Q11/ElevenReduction.lean",
+    "LocalPerfectoid/AnalyticTranslationSplit.lean": "LocalPerfectoid/Questions/Q32/AnalyticTranslationSplit.lean",
+    "LocalPerfectoid/FinitePreservation.lean": "LocalPerfectoid/Questions/Q22/FinitePreservation.lean",
+    "LocalPerfectoid/TiltFinite.lean": "LocalPerfectoid/Questions/Q22/TiltFinite.lean",
+    "LocalPerfectoid/OtherSeries.lean": "LocalPerfectoid/Shared/OtherSeries.lean",
+    "LocalPerfectoid/TameBasis.lean": "LocalPerfectoid/Shared/TameBasis.lean",
+    "LocalPerfectoid/FiveTate.lean": "LocalPerfectoid/Questions/Q05/FiveTate.lean",
+    "LocalPerfectoid/FibreStable.lean": "LocalPerfectoid/Shared/FibreStable.lean",
+    "LocalPerfectoid/Quot32AllFinite.lean": "LocalPerfectoid/Questions/Q32/Quot32AllFinite.lean",
+    "LocalPerfectoid/ScottishBook.lean": "LocalPerfectoid/Shared/ScottishBook.lean",
+    "LocalPerfectoid/FibreStableAlgebra.lean": "LocalPerfectoid/Shared/FibreStableAlgebra.lean",
+    "LocalPerfectoid/SparseGauss.lean": "LocalPerfectoid/Shared/SparseGauss.lean",
+    "LocalPerfectoid/FamilyRing.lean": "LocalPerfectoid/Questions/Q22/FamilyRing.lean",
+    "LocalPerfectoid/AdicTowerRingImage.lean": "LocalPerfectoid/Questions/Q40/AdicTowerRingImage.lean",
+    "LocalPerfectoid/NilSheafyExact.lean": "LocalPerfectoid/Questions/Q32/NilSheafyExact.lean",
+    "LocalPerfectoid/TameDescent.lean": "LocalPerfectoid/Shared/TameDescent.lean",
+    "LocalPerfectoid/IndLift32.lean": "LocalPerfectoid/Questions/Q32/IndLift32.lean",
+    "LocalPerfectoid/ScalarField.lean": "LocalPerfectoid/Shared/ScalarField.lean",
+    "LocalPerfectoid/NineShift.lean": "LocalPerfectoid/Questions/Q09/NineShift.lean",
+    "LocalPerfectoid/IndDiff32.lean": "LocalPerfectoid/Questions/Q32/IndDiff32.lean",
+    "LocalPerfectoid/TameConcrete.lean": "LocalPerfectoid/Shared/TameConcrete.lean",
+    "LocalPerfectoid/FiveNegativeConstants.lean": "LocalPerfectoid/Questions/Q05/FiveNegativeConstants.lean",
+    "LocalPerfectoid/TameSeries.lean": "LocalPerfectoid/Shared/TameSeries.lean",
+    "LocalPerfectoid/MixedFrobenius.lean": "LocalPerfectoid/Shared/MixedFrobenius.lean",
+    "LocalPerfectoid/Finiteness.lean": "LocalPerfectoid/Shared/Finiteness.lean",
+    "LocalPerfectoid/TwentyAlgebra.lean": "LocalPerfectoid/Questions/Q20/TwentyAlgebra.lean",
+    "LocalPerfectoid/MixedInner.lean": "LocalPerfectoid/Shared/MixedInner.lean",
+    "LocalPerfectoid/FiveNegativeTate.lean": "LocalPerfectoid/Questions/Q05/FiveNegativeTate.lean",
+    "LocalPerfectoid/Desc32Transfer.lean": "LocalPerfectoid/Questions/Q32/Desc32Transfer.lean",
+    "LocalPerfectoid/TameBound.lean": "LocalPerfectoid/Shared/TameBound.lean",
+    "LocalPerfectoid/SparseInner.lean": "LocalPerfectoid/Shared/SparseInner.lean",
+    "LocalPerfectoid/AdicFibrePushout.lean": "LocalPerfectoid/Shared/AdicFibrePushout.lean",
+    "LocalPerfectoid/UniformProduct.lean": "LocalPerfectoid/Questions/Q01/UniformProduct.lean",
+    "LocalPerfectoid/SharpCarry.lean": "LocalPerfectoid/Questions/Q22/SharpCarry.lean",
+    "LocalPerfectoid/GluedDiscUniform.lean": "LocalPerfectoid/Questions/Q35/GluedDiscUniform.lean",
+    "LocalPerfectoid/ThirtyStalk.lean": "LocalPerfectoid/Questions/Q30/ThirtyStalk.lean",
+    "LocalPerfectoid/SharpApproximation.lean": "LocalPerfectoid/Shared/SharpApproximation.lean",
+    "LocalPerfectoid/IndAlg32Step.lean": "LocalPerfectoid/Questions/Q32/IndAlg32Step.lean",
+    "LocalPerfectoid/EighteenTower.lean": "LocalPerfectoid/Questions/Q18/EighteenTower.lean",
+    "LocalPerfectoid/Lattice.lean": "LocalPerfectoid/Shared/Lattice.lean",
+    "LocalPerfectoid/TwentySixSections.lean": "LocalPerfectoid/Questions/Q26/TwentySixSections.lean",
+    "LocalPerfectoid/NilLocalizationBasic.lean": "LocalPerfectoid/Questions/Q32/NilLocalizationBasic.lean",
+    "LocalPerfectoid/FiveMain.lean": "LocalPerfectoid/Questions/Q05/FiveMain.lean",
+    "LocalPerfectoid/NineLift.lean": "LocalPerfectoid/Questions/Q09/NineLift.lean",
+    "LocalPerfectoid/ConcreteObstruction.lean": "LocalPerfectoid/Questions/Q35/ConcreteObstruction.lean",
+    "LocalPerfectoid/FiveControlled.lean": "LocalPerfectoid/Questions/Q05/FiveControlled.lean",
+    "LocalPerfectoid/GluedDiscRing.lean": "LocalPerfectoid/Questions/Q35/GluedDiscRing.lean",
+    "LocalPerfectoid/UniformFactor.lean": "LocalPerfectoid/Questions/Q01/UniformFactor.lean",
+    "LocalPerfectoid/Taylor32Strict.lean": "LocalPerfectoid/Questions/Q32/Taylor32Strict.lean",
+    "LocalPerfectoid/Taylor32.lean": "LocalPerfectoid/Questions/Q32/Taylor32.lean",
+    "LocalPerfectoid/FiveChartMatch.lean": "LocalPerfectoid/Questions/Q05/FiveChartMatch.lean",
+    "LocalPerfectoid/ExtendedPerfect.lean": "LocalPerfectoid/Shared/ExtendedPerfect.lean",
+    "LocalPerfectoid/Desc32Tower.lean": "LocalPerfectoid/Questions/Q32/Desc32Tower.lean",
+    "LocalPerfectoid/AnalyticTranslationBaseChange.lean": "LocalPerfectoid/Questions/Q32/AnalyticTranslationBaseChange.lean",
+    "LocalPerfectoid/TwentySixMain.lean": "LocalPerfectoid/Questions/Q26/TwentySixMain.lean",
+    "LocalPerfectoid/OtherPerfectoid.lean": "LocalPerfectoid/Questions/Q17/OtherPerfectoid.lean",
+    "LocalPerfectoid/FiniteAdicFibres.lean": "LocalPerfectoid/Questions/Q34/FiniteAdicFibres.lean",
+    "LocalPerfectoid/OtherProblem8.lean": "LocalPerfectoid/Shared/OtherProblem8.lean",
+    "LocalPerfectoid/ReducedFibres.lean": "LocalPerfectoid/Questions/Q34/ReducedFibres.lean",
+    "LocalPerfectoid/Outer.lean": "LocalPerfectoid/Shared/Outer.lean",
+    "LocalPerfectoid/Gen32Disc.lean": "LocalPerfectoid/Questions/Q32/Gen32Disc.lean",
+    "LocalPerfectoid/ElevenAtlas.lean": "LocalPerfectoid/Questions/Q11/ElevenAtlas.lean",
+    "LocalPerfectoid/EighteenIntegral.lean": "LocalPerfectoid/Questions/Q18/EighteenIntegral.lean",
+    "LocalPerfectoid/UniformMetric.lean": "LocalPerfectoid/Questions/Q01/UniformMetric.lean",
+    "LocalPerfectoid/NineCoord.lean": "LocalPerfectoid/Questions/Q09/NineCoord.lean",
+    "LocalPerfectoid/UniformPerturb.lean": "LocalPerfectoid/Questions/Q01/UniformPerturb.lean",
+    "LocalPerfectoid/ConcreteObstructionCount.lean": "LocalPerfectoid/Questions/Q35/ConcreteObstructionCount.lean",
+    "LocalPerfectoid/IndAct32Shift.lean": "LocalPerfectoid/Questions/Q32/IndAct32Shift.lean",
+    "LocalPerfectoid/MixedOuter.lean": "LocalPerfectoid/Shared/MixedOuter.lean",
+    "LocalPerfectoid/TameSeparate.lean": "LocalPerfectoid/Shared/TameSeparate.lean",
+    "LocalPerfectoid/TameBase.lean": "LocalPerfectoid/Shared/TameBase.lean",
+    "LocalPerfectoid/NineQuestion.lean": "LocalPerfectoid/Shared/NineQuestion.lean",
+    "LocalPerfectoid/SixteenSpace.lean": "LocalPerfectoid/Questions/Q16/SixteenSpace.lean",
+    "LocalPerfectoid/Desc32Oka.lean": "LocalPerfectoid/Questions/Q32/Desc32Oka.lean",
+    "LocalPerfectoid/FibreStableLocal.lean": "LocalPerfectoid/Shared/FibreStableLocal.lean",
+    "LocalPerfectoid/Fibres.lean": "LocalPerfectoid/Shared/Fibres.lean",
+    "LocalPerfectoid/PerfectoidRetract.lean": "LocalPerfectoid/Shared/PerfectoidRetract.lean",
+    "LocalPerfectoid/UniformHuber.lean": "LocalPerfectoid/Questions/Q01/UniformHuber.lean",
+    "LocalPerfectoid/NilTensorPi.lean": "LocalPerfectoid/Questions/Q32/NilTensorPi.lean",
+    "LocalPerfectoid/GaussRelation.lean": "LocalPerfectoid/Shared/GaussRelation.lean",
+    "LocalPerfectoid/Problem.lean": "LocalPerfectoid/Shared/Problem.lean",
+    "LocalPerfectoid/TwentySixPerfectoid.lean": "LocalPerfectoid/Questions/Q26/TwentySixPerfectoid.lean",
+    "LocalPerfectoid/ThirtySevenStrong.lean": "LocalPerfectoid/Questions/Q37/ThirtySevenStrong.lean",
+    "LocalPerfectoid/OtherContraction.lean": "LocalPerfectoid/Questions/Q17/OtherContraction.lean",
+    "LocalPerfectoid/TameResidue.lean": "LocalPerfectoid/Shared/TameResidue.lean",
+    "LocalPerfectoid/Problem35.lean": "LocalPerfectoid/Questions/Q35/Problem35.lean",
+    "LocalPerfectoid/TwentySixSheafColimit.lean": "LocalPerfectoid/Questions/Q26/TwentySixSheafColimit.lean",
+    "LocalPerfectoid/ThirtySevenGraph.lean": "LocalPerfectoid/Questions/Q37/ThirtySevenGraph.lean",
+    "LocalPerfectoid/FiveTransport.lean": "LocalPerfectoid/Questions/Q05/FiveTransport.lean",
+    "LocalPerfectoid/NilCoordinates.lean": "LocalPerfectoid/Questions/Q32/NilCoordinates.lean",
+    "LocalPerfectoid/SixteenMain.lean": "LocalPerfectoid/Questions/Q16/SixteenMain.lean",
+    "LocalPerfectoid/TameTrans.lean": "LocalPerfectoid/Shared/TameTrans.lean",
+    "LocalPerfectoid/Problem28.lean": "LocalPerfectoid/Shared/Problem28.lean",
+    "LocalPerfectoid/TameAbstract.lean": "LocalPerfectoid/Shared/TameAbstract.lean",
+    "LocalPerfectoid/ElevenCover.lean": "LocalPerfectoid/Questions/Q11/ElevenCover.lean",
+    "LocalPerfectoid/AdicTowerGap.lean": "LocalPerfectoid/Shared/AdicTowerGap.lean",
+    "LocalPerfectoid/SparseAnalytic.lean": "LocalPerfectoid/Shared/SparseAnalytic.lean",
+    "LocalPerfectoid/NineCoordPolynomial.lean": "LocalPerfectoid/Questions/Q09/NineCoordPolynomial.lean",
+    "LocalPerfectoid/ThirtySevenExcellentOpen.lean": "LocalPerfectoid/Questions/Q37/ThirtySevenExcellentOpen.lean",
+    "LocalPerfectoid/IndAlg32Coordinates.lean": "LocalPerfectoid/Questions/Q32/IndAlg32Coordinates.lean",
+    "LocalPerfectoid/FiveNegativeWitt.lean": "LocalPerfectoid/Questions/Q05/FiveNegativeWitt.lean",
+    "LocalPerfectoid/ThirtySeven.lean": "LocalPerfectoid/Questions/Q37/ThirtySeven.lean",
+    "LocalPerfectoid/IndAlg32Presentation.lean": "LocalPerfectoid/Questions/Q32/IndAlg32Presentation.lean",
+    "LocalPerfectoid/TwentyCollision.lean": "LocalPerfectoid/Questions/Q20/TwentyCollision.lean",
+    "LocalPerfectoid/TwentySixSheafPresentation.lean": "LocalPerfectoid/Questions/Q26/TwentySixSheafPresentation.lean",
+    "LocalPerfectoid/Tower.lean": "LocalPerfectoid/Questions/Q34/Tower.lean",
+    "LocalPerfectoid/AdicTowerLimit.lean": "LocalPerfectoid/Questions/Q40/AdicTowerLimit.lean",
+    "LocalPerfectoid/IndLaur32.lean": "LocalPerfectoid/Questions/Q32/IndLaur32.lean",
+    "LocalPerfectoid/AdicTowerTilde.lean": "LocalPerfectoid/Questions/Q40/AdicTowerTilde.lean",
+    "LocalPerfectoid/NilTensorBasic.lean": "LocalPerfectoid/Questions/Q32/NilTensorBasic.lean",
+    "LocalPerfectoid/EighteenNewton.lean": "LocalPerfectoid/Questions/Q18/EighteenNewton.lean",
+    "LocalPerfectoid/ThirtySevenFormal.lean": "LocalPerfectoid/Questions/Q37/ThirtySevenFormal.lean",
+    "LocalPerfectoid/AdicFibreResults.lean": "LocalPerfectoid/Shared/AdicFibreResults.lean",
+    "LocalPerfectoid/FiveModel.lean": "LocalPerfectoid/Questions/Q05/FiveModel.lean",
+    "LocalPerfectoid/FiniteFibres.lean": "LocalPerfectoid/Questions/Q34/FiniteFibres.lean",
+    "LocalPerfectoid/AdicTowerGerms.lean": "LocalPerfectoid/Shared/AdicTowerGerms.lean",
+    "LocalPerfectoid/AdicFibreGauss.lean": "LocalPerfectoid/Shared/AdicFibreGauss.lean",
+    "LocalPerfectoid/ConcreteObstructionLift.lean": "LocalPerfectoid/Questions/Q35/ConcreteObstructionLift.lean",
+    "LocalPerfectoid/IndWeier32.lean": "LocalPerfectoid/Questions/Q32/IndWeier32.lean",
+    "LocalPerfectoid/TameObstruct.lean": "LocalPerfectoid/Shared/TameObstruct.lean",
+    "LocalPerfectoid/SparseAmbient.lean": "LocalPerfectoid/Shared/SparseAmbient.lean",
+    "LocalPerfectoid/NilLocalizationPush.lean": "LocalPerfectoid/Questions/Q32/NilLocalizationPush.lean",
+    "LocalPerfectoid/AnalyticTranslationMonomial.lean": "LocalPerfectoid/Questions/Q32/AnalyticTranslationMonomial.lean",
+    "LocalPerfectoid/AllPrimes.lean": "LocalPerfectoid/Shared/AllPrimes.lean",
+    "LocalPerfectoid/Sparse.lean": "LocalPerfectoid/Shared/Sparse.lean",
+    "LocalPerfectoid/AdicTowerScale.lean": "LocalPerfectoid/Shared/AdicTowerScale.lean",
+    "LocalPerfectoid/Obstruction.lean": "LocalPerfectoid/Shared/Obstruction.lean",
+    "LocalPerfectoid/FiveModelNagata.lean": "LocalPerfectoid/Questions/Q05/FiveModelNagata.lean",
+    "LocalPerfectoid/FivePadic.lean": "LocalPerfectoid/Questions/Q05/FivePadic.lean",
+    "LocalPerfectoid/IndLower32.lean": "LocalPerfectoid/Questions/Q32/IndLower32.lean",
+    "LocalPerfectoid/ThirtySevenExcellent.lean": "LocalPerfectoid/Questions/Q37/ThirtySevenExcellent.lean",
+    "LocalPerfectoid/NilLocalAlgebra.lean": "LocalPerfectoid/Questions/Q32/NilLocalAlgebra.lean",
+    "LocalPerfectoid/StableDescent.lean": "LocalPerfectoid/Shared/StableDescent.lean",
+    "LocalPerfectoid/TwentySixLift.lean": "LocalPerfectoid/Questions/Q26/TwentySixLift.lean",
+    "LocalPerfectoid/TameModel.lean": "LocalPerfectoid/Shared/TameModel.lean",
+    "LocalPerfectoid/FinitePower.lean": "LocalPerfectoid/Shared/FinitePower.lean",
+    "LocalPerfectoid/ConcreteObstructionSlopes.lean": "LocalPerfectoid/Questions/Q35/ConcreteObstructionSlopes.lean",
+    "LocalPerfectoid/ManyFractions.lean": "LocalPerfectoid/Shared/ManyFractions.lean",
+    "LocalPerfectoid/FiveNegative.lean": "LocalPerfectoid/Questions/Q05/FiveNegative.lean",
+    "LocalPerfectoid/TwentyQuestion.lean": "LocalPerfectoid/Questions/Q20/TwentyQuestion.lean",
+    "LocalPerfectoid/FiveIntegral.lean": "LocalPerfectoid/Questions/Q05/FiveIntegral.lean",
+    "LocalPerfectoid/GluedDiscWitness.lean": "LocalPerfectoid/Questions/Q35/GluedDiscWitness.lean",
+    "LocalPerfectoid/IndTransport32.lean": "LocalPerfectoid/Questions/Q32/IndTransport32.lean",
+    "LocalPerfectoid/SparseShift.lean": "LocalPerfectoid/Shared/SparseShift.lean",
+    "LocalPerfectoid/Desc32Base.lean": "LocalPerfectoid/Questions/Q32/Desc32Base.lean",
+    "LocalPerfectoid/NineTensor.lean": "LocalPerfectoid/Questions/Q09/NineTensor.lean",
+    "LocalPerfectoid/MixedBase.lean": "LocalPerfectoid/Shared/MixedBase.lean",
+    "LocalPerfectoid/MixedSpace.lean": "LocalPerfectoid/Shared/MixedSpace.lean",
+    "LocalPerfectoid/AdicTowerAtlas.lean": "LocalPerfectoid/Questions/Q40/AdicTowerAtlas.lean",
+    "LocalPerfectoid/NineComplete.lean": "LocalPerfectoid/Questions/Q09/NineComplete.lean",
+    "LocalPerfectoid/TameRoot.lean": "LocalPerfectoid/Shared/TameRoot.lean",
+    "LocalPerfectoid/IndTop32.lean": "LocalPerfectoid/Questions/Q32/IndTop32.lean",
+    "LocalPerfectoid/NineBound.lean": "LocalPerfectoid/Shared/NineBound.lean",
+    "LocalPerfectoid/ElevenBaseChange.lean": "LocalPerfectoid/Questions/Q11/ElevenBaseChange.lean",
+    "LocalPerfectoid/ElevenField.lean": "LocalPerfectoid/Questions/Q11/ElevenField.lean",
+    "LocalPerfectoid/Quot32Finite.lean": "LocalPerfectoid/Questions/Q32/Quot32Finite.lean",
+    "LocalPerfectoid/MixedRoots.lean": "LocalPerfectoid/Shared/MixedRoots.lean",
+    "LocalPerfectoid/OtherProblem10.lean": "LocalPerfectoid/Questions/Q10/OtherProblem10.lean",
+    "LocalPerfectoid/Taylor32Chart.lean": "LocalPerfectoid/Questions/Q32/Taylor32Chart.lean",
+    "LocalPerfectoid/AdicTowerDensity.lean": "LocalPerfectoid/Shared/AdicTowerDensity.lean",
+    "LocalPerfectoid/Desc32Affinoid.lean": "LocalPerfectoid/Questions/Q32/Desc32Affinoid.lean",
+    "LocalPerfectoid/EighteenRoots.lean": "LocalPerfectoid/Questions/Q18/EighteenRoots.lean",
+    "LocalPerfectoid/TwentySixIntegral.lean": "LocalPerfectoid/Questions/Q26/TwentySixIntegral.lean",
+    "LocalPerfectoid/FiveCompleted.lean": "LocalPerfectoid/Questions/Q05/FiveCompleted.lean",
+    "LocalPerfectoid/ThirtySevenRoot.lean": "LocalPerfectoid/Questions/Q37/ThirtySevenRoot.lean",
+    "LocalPerfectoid/AdicFibreSpace.lean": "LocalPerfectoid/Shared/AdicFibreSpace.lean",
+    "LocalPerfectoid/FibreStableResults.lean": "LocalPerfectoid/Shared/FibreStableResults.lean",
+    "LocalPerfectoid/TameRange.lean": "LocalPerfectoid/Shared/TameRange.lean",
+    "LocalPerfectoid/TameRecover.lean": "LocalPerfectoid/Shared/TameRecover.lean",
+    "LocalPerfectoid/FiveBasic.lean": "LocalPerfectoid/Questions/Q05/FiveBasic.lean",
+    "LocalPerfectoid/NineNagata.lean": "LocalPerfectoid/Questions/Q09/NineNagata.lean",
+    "LocalPerfectoid/EighteenLevels.lean": "LocalPerfectoid/Questions/Q18/EighteenLevels.lean",
+    "LocalPerfectoid/TameSeparable.lean": "LocalPerfectoid/Shared/TameSeparable.lean",
+    "LocalPerfectoid/EighteenCriterion.lean": "LocalPerfectoid/Questions/Q18/EighteenCriterion.lean",
+    "LocalPerfectoid/AnalyticTranslationField.lean": "LocalPerfectoid/Questions/Q32/AnalyticTranslationField.lean",
+    "LocalPerfectoid/FiveJapanese.lean": "LocalPerfectoid/Questions/Q05/FiveJapanese.lean",
+    "LocalPerfectoid/NilSheafy.lean": "LocalPerfectoid/Questions/Q32/NilSheafy.lean",
+    "LocalPerfectoid/GluedDiscPoints.lean": "LocalPerfectoid/Questions/Q35/GluedDiscPoints.lean",
+    "LocalPerfectoid/Gen32Tensor.lean": "LocalPerfectoid/Questions/Q32/Gen32Tensor.lean",
+    "LocalPerfectoid/GridPower.lean": "LocalPerfectoid/Shared/GridPower.lean",
+    "LocalPerfectoid/MixedCover.lean": "LocalPerfectoid/Shared/MixedCover.lean",
+    "LocalPerfectoid/AnalyticTranslationRational.lean": "LocalPerfectoid/Questions/Q32/AnalyticTranslationRational.lean",
+    "LocalPerfectoid/MixedGood.lean": "LocalPerfectoid/Shared/MixedGood.lean",
+    "LocalPerfectoid/OtherNoetherian.lean": "LocalPerfectoid/Questions/Q17/OtherNoetherian.lean",
+    "LocalPerfectoid/Nonunit.lean": "LocalPerfectoid/Shared/Nonunit.lean",
+    "LocalPerfectoid/AnalyticTranslationMixed.lean": "LocalPerfectoid/Questions/Q32/AnalyticTranslationMixed.lean",
+    "LocalPerfectoid/OuterLift.lean": "LocalPerfectoid/Shared/OuterLift.lean",
+    "LocalPerfectoid/AdicTowerObstruction.lean": "LocalPerfectoid/Questions/Q40/AdicTowerObstruction.lean",
+    "LocalPerfectoid/FibreStableTransfer.lean": "LocalPerfectoid/Shared/FibreStableTransfer.lean",
+    "LocalPerfectoid/FivePositive.lean": "LocalPerfectoid/Questions/Q05/FivePositive.lean",
+    "LocalPerfectoid/PerfectPolyCompletion.lean": "LocalPerfectoid/Shared/PerfectPolyCompletion.lean",
+    "LocalPerfectoid/IndWeier32Base.lean": "LocalPerfectoid/Questions/Q32/IndWeier32Base.lean",
+    "LocalPerfectoid/ThirtySevenExcellentGeneric.lean": "LocalPerfectoid/Questions/Q37/ThirtySevenExcellentGeneric.lean",
+    "LocalPerfectoid/NilLocalizationLinear.lean": "LocalPerfectoid/Questions/Q32/NilLocalizationLinear.lean",
+    "LocalPerfectoid/CompareChar.lean": "LocalPerfectoid/Shared/CompareChar.lean",
+    "LocalPerfectoid/TwentyTopology.lean": "LocalPerfectoid/Questions/Q20/TwentyTopology.lean",
+    "LocalPerfectoid/Extended.lean": "LocalPerfectoid/Shared/Extended.lean",
+    "LocalPerfectoid/FiveSplitting.lean": "LocalPerfectoid/Questions/Q05/FiveSplitting.lean",
+    "LocalPerfectoid/AdicTowerResults.lean": "LocalPerfectoid/Questions/Q40/AdicTowerResults.lean",
+    "LocalPerfectoid/ConcreteObstructionPaths.lean": "LocalPerfectoid/Questions/Q35/ConcreteObstructionPaths.lean",
+    "LocalPerfectoid/FiveCoreReduced.lean": "LocalPerfectoid/Questions/Q05/FiveCoreReduced.lean",
+    "LocalPerfectoid/CarryReduction.lean": "LocalPerfectoid/Questions/Q22/CarryReduction.lean",
+    "LocalPerfectoid/ThirtySevenFormalAlgebra.lean": "LocalPerfectoid/Questions/Q37/ThirtySevenFormalAlgebra.lean",
+    "LocalPerfectoid/ResidueApprox.lean": "LocalPerfectoid/Questions/Q35/ResidueApprox.lean",
+    "LocalPerfectoid/FibreStableTop.lean": "LocalPerfectoid/Shared/FibreStableTop.lean",
+    "LocalPerfectoid/UniformMain.lean": "LocalPerfectoid/Questions/Q01/UniformMain.lean",
+    "LocalPerfectoid/TameStatements.lean": "LocalPerfectoid/Shared/TameStatements.lean",
+    "LocalPerfectoid/UniformStatements.lean": "LocalPerfectoid/Questions/Q01/UniformStatements.lean",
+    "LocalPerfectoid/ElevenLaurent.lean": "LocalPerfectoid/Questions/Q11/ElevenLaurent.lean",
+    "LocalPerfectoid/NineNegative.lean": "LocalPerfectoid/Questions/Q09/NineNegative.lean",
+    "LocalPerfectoid/EighteenMain.lean": "LocalPerfectoid/Questions/Q18/EighteenMain.lean",
+    "LocalPerfectoid/Taylor32Tame.lean": "LocalPerfectoid/Questions/Q32/Taylor32Tame.lean",
+    "LocalPerfectoid/FractionBounds.lean": "LocalPerfectoid/Shared/FractionBounds.lean",
+    "LocalPerfectoid/NineSquare.lean": "LocalPerfectoid/Questions/Q09/NineSquare.lean",
+    "LocalPerfectoid/Gen32.lean": "LocalPerfectoid/Questions/Q32/Gen32.lean",
+    "LocalPerfectoid/Cover.lean": "LocalPerfectoid/Shared/Cover.lean",
+    "LocalPerfectoid/ThirtySevenField.lean": "LocalPerfectoid/Questions/Q37/ThirtySevenField.lean",
+    "LocalPerfectoid/UniformChange.lean": "LocalPerfectoid/Questions/Q01/UniformChange.lean",
+    "LocalPerfectoid/Taylor32Disc.lean": "LocalPerfectoid/Questions/Q32/Taylor32Disc.lean",
+    "LocalPerfectoid/FiveProduct.lean": "LocalPerfectoid/Questions/Q05/FiveProduct.lean",
+    "LocalPerfectoid/ElevenSeparated.lean": "LocalPerfectoid/Questions/Q11/ElevenSeparated.lean",
+    "LocalPerfectoid/NilLocalization.lean": "LocalPerfectoid/Questions/Q32/NilLocalization.lean",
+    "LocalPerfectoid/Solution.lean": "LocalPerfectoid/Shared/Solution.lean",
+    "LocalPerfectoid/SparseOuter.lean": "LocalPerfectoid/Shared/SparseOuter.lean",
+    "LocalPerfectoid/Good.lean": "LocalPerfectoid/Shared/Good.lean",
+    "LocalPerfectoid/MixedCharts.lean": "LocalPerfectoid/Shared/MixedCharts.lean",
+    "LocalPerfectoid/TameImage.lean": "LocalPerfectoid/Shared/TameImage.lean",
+    "LocalPerfectoid/RootPolynomial.lean": "LocalPerfectoid/Shared/RootPolynomial.lean",
+    "LocalPerfectoid/NilSheafyCoordinates.lean": "LocalPerfectoid/Questions/Q32/NilSheafyCoordinates.lean",
+    "LocalPerfectoid/SharpDigit.lean": "LocalPerfectoid/Questions/Q22/SharpDigit.lean",
+    "LocalPerfectoid/Quot32Nil.lean": "LocalPerfectoid/Questions/Q32/Quot32Nil.lean",
+    "LocalPerfectoid/ChangeBound.lean": "LocalPerfectoid/Shared/ChangeBound.lean",
+    "LocalPerfectoid/MixedVanishing.lean": "LocalPerfectoid/Shared/MixedVanishing.lean",
+    "LocalPerfectoid/FiniteReflection.lean": "LocalPerfectoid/Shared/FiniteReflection.lean",
+    "LocalPerfectoid/BlockShift.lean": "LocalPerfectoid/Shared/BlockShift.lean",
+    "LocalPerfectoid/InnerCharts.lean": "LocalPerfectoid/Shared/InnerCharts.lean",
+    "LocalPerfectoid/Counterexample.lean": "LocalPerfectoid/Shared/Counterexample.lean",
+    "LocalPerfectoid/EighteenTrace.lean": "LocalPerfectoid/Questions/Q18/EighteenTrace.lean",
+    "LocalPerfectoid/ThirtySevenQuestion.lean": "LocalPerfectoid/Questions/Q37/ThirtySevenQuestion.lean",
+    "LocalPerfectoid/ThirtySevenExcellentAlgebra.lean": "LocalPerfectoid/Questions/Q37/ThirtySevenExcellentAlgebra.lean",
+    "LocalPerfectoid/NilArtin.lean": "LocalPerfectoid/Questions/Q32/NilArtin.lean",
+    "LocalPerfectoid/OtherStandard.lean": "LocalPerfectoid/Shared/OtherStandard.lean",
+    "LocalPerfectoid/OtherAnalytic.lean": "LocalPerfectoid/Questions/Q10/OtherAnalytic.lean",
+    "LocalPerfectoid/ChangeChart.lean": "LocalPerfectoid/Shared/ChangeChart.lean",
+    "LocalPerfectoid/NineCoordModule.lean": "LocalPerfectoid/Questions/Q09/NineCoordModule.lean",
+    "LocalPerfectoid/FiveTensor.lean": "LocalPerfectoid/Questions/Q05/FiveTensor.lean",
+    "LocalPerfectoid/IndMain32.lean": "LocalPerfectoid/Questions/Q32/IndMain32.lean",
+    "LocalPerfectoid/IndAct32.lean": "LocalPerfectoid/Questions/Q32/IndAct32.lean",
+    "LocalPerfectoid/RankTransfer.lean": "LocalPerfectoid/Questions/Q35/RankTransfer.lean",
+    "LocalPerfectoid/ConcreteObstructionSchwarz.lean": "LocalPerfectoid/Questions/Q35/ConcreteObstructionSchwarz.lean",
+    "LocalPerfectoid/NilTensor.lean": "LocalPerfectoid/Questions/Q32/NilTensor.lean",
+    "LocalPerfectoid/FiveQuestion.lean": "LocalPerfectoid/Questions/Q05/FiveQuestion.lean",
+    "LocalPerfectoid/GluedDiscGauss.lean": "LocalPerfectoid/Questions/Q35/GluedDiscGauss.lean",
+    "LocalPerfectoid/FiveAnalytic.lean": "LocalPerfectoid/Questions/Q05/FiveAnalytic.lean",
+    "LocalPerfectoid/IndRegular32.lean": "LocalPerfectoid/Questions/Q32/IndRegular32.lean",
+    "LocalPerfectoid/AlmostStep.lean": "LocalPerfectoid/Shared/AlmostStep.lean",
+    "LocalPerfectoid/NineTopology.lean": "LocalPerfectoid/Questions/Q09/NineTopology.lean",
+    "LocalPerfectoid/MixedResults.lean": "LocalPerfectoid/Shared/MixedResults.lean",
+    "LocalPerfectoid/TameIndex.lean": "LocalPerfectoid/Shared/TameIndex.lean",
+    "LocalPerfectoid/OuterCharts.lean": "LocalPerfectoid/Shared/OuterCharts.lean",
+    "LocalPerfectoid/ThirtySevenExcellentSpread.lean": "LocalPerfectoid/Questions/Q37/ThirtySevenExcellentSpread.lean",
+    "LocalPerfectoid/Desc32.lean": "LocalPerfectoid/Questions/Q32/Desc32.lean",
+    "LocalPerfectoid/IndIdeals32.lean": "LocalPerfectoid/Questions/Q32/IndIdeals32.lean",
+    "LocalPerfectoid/ResidueReal.lean": "LocalPerfectoid/Questions/Q35/ResidueReal.lean",
+    "LocalPerfectoid/TwentySixObstruction.lean": "LocalPerfectoid/Questions/Q26/TwentySixObstruction.lean",
+    "Problem7/README.md": "LocalPerfectoid/Questions/Q07/README.md",
+    "Problem7/Audit.lean": "LocalPerfectoid/Questions/Q07/Audit.lean",
+    "Problem7/REVISION": "LocalPerfectoid/Questions/Q07/REVISION",
+    "Problem7/audit.sh": "LocalPerfectoid/Questions/Q07/audit.sh",
+    "Problem7/upstream": "LocalPerfectoid/Questions/Q07/upstream"
+  },
+  "module_map": {
+    "LocalPerfectoid.SparseElements": "LocalPerfectoid.Shared.SparseElements",
+    "LocalPerfectoid.BoundedRoots": "LocalPerfectoid.Questions.Q22.BoundedRoots",
+    "LocalPerfectoid.SpaCover": "LocalPerfectoid.Shared.SpaCover",
+    "LocalPerfectoid.TameEmbed": "LocalPerfectoid.Shared.TameEmbed",
+    "LocalPerfectoid.TwentySixGeometry": "LocalPerfectoid.Questions.Q26.TwentySixGeometry",
+    "LocalPerfectoid.ConcreteObstructionBranch": "LocalPerfectoid.Questions.Q35.ConcreteObstructionBranch",
+    "LocalPerfectoid.ThirtyDual": "LocalPerfectoid.Questions.Q30.ThirtyDual",
+    "LocalPerfectoid.MixedGluing": "LocalPerfectoid.Questions.Q02.MixedGluing",
+    "LocalPerfectoid.ConcreteObstructionRank": "LocalPerfectoid.Questions.Q35.ConcreteObstructionRank",
+    "LocalPerfectoid.AdicFibreResidue": "LocalPerfectoid.Shared.AdicFibreResidue",
+    "LocalPerfectoid.SparseRetraction": "LocalPerfectoid.Shared.SparseRetraction",
+    "LocalPerfectoid.MixedObstruction": "LocalPerfectoid.Shared.MixedObstruction",
+    "LocalPerfectoid.TameFinite": "LocalPerfectoid.Shared.TameFinite",
+    "LocalPerfectoid.InvariantRoots": "LocalPerfectoid.Questions.Q03.InvariantRoots",
+    "LocalPerfectoid.GluedDisc": "LocalPerfectoid.Questions.Q35.GluedDisc",
+    "LocalPerfectoid.IndEnv32": "LocalPerfectoid.Questions.Q32.IndEnv32",
+    "LocalPerfectoid.Quot32": "LocalPerfectoid.Questions.Q32.Quot32",
+    "LocalPerfectoid.Translation": "LocalPerfectoid.Shared.Translation",
+    "LocalPerfectoid.TameEscape": "LocalPerfectoid.Shared.TameEscape",
+    "LocalPerfectoid.ConcreteObstructionMaximum": "LocalPerfectoid.Questions.Q35.ConcreteObstructionMaximum",
+    "LocalPerfectoid.Desc32Cover": "LocalPerfectoid.Questions.Q32.Desc32Cover",
+    "LocalPerfectoid.AdicTowerColimit": "LocalPerfectoid.Questions.Q40.AdicTowerColimit",
+    "LocalPerfectoid.PerfectoidStable": "LocalPerfectoid.Shared.PerfectoidStable",
+    "LocalPerfectoid.AdicFibreUniform": "LocalPerfectoid.Shared.AdicFibreUniform",
+    "LocalPerfectoid.AdicFibreAtlas": "LocalPerfectoid.Shared.AdicFibreAtlas",
+    "LocalPerfectoid.FractionStep": "LocalPerfectoid.Shared.FractionStep",
+    "LocalPerfectoid.ElevenAdmissibility": "LocalPerfectoid.Questions.Q11.ElevenAdmissibility",
+    "LocalPerfectoid.TwentySixSheafOver": "LocalPerfectoid.Questions.Q26.TwentySixSheafOver",
+    "LocalPerfectoid.SixteenGluing": "LocalPerfectoid.Questions.Q16.SixteenGluing",
+    "LocalPerfectoid.FiveChart": "LocalPerfectoid.Questions.Q05.FiveChart",
+    "LocalPerfectoid.NilResults": "LocalPerfectoid.Questions.Q32.NilResults",
+    "LocalPerfectoid.TwentySixCoh": "LocalPerfectoid.Questions.Q26.TwentySixCoh",
+    "LocalPerfectoid.ThirtyEvaluation": "LocalPerfectoid.Questions.Q30.ThirtyEvaluation",
+    "LocalPerfectoid.AnalyticTranslationSummand": "LocalPerfectoid.Questions.Q32.AnalyticTranslationSummand",
+    "LocalPerfectoid.EighteenEtale": "LocalPerfectoid.Questions.Q18.EighteenEtale",
+    "LocalPerfectoid.TwentySixData": "LocalPerfectoid.Questions.Q26.TwentySixData",
+    "LocalPerfectoid.ElevenResidue": "LocalPerfectoid.Questions.Q11.ElevenResidue",
+    "LocalPerfectoid.ResidueCriterion": "LocalPerfectoid.Questions.Q21.ResidueCriterion",
+    "LocalPerfectoid.AnalyticTranslationSemistable": "LocalPerfectoid.Questions.Q32.AnalyticTranslationSemistable",
+    "LocalPerfectoid.IndLaur32Strict": "LocalPerfectoid.Questions.Q32.IndLaur32Strict",
+    "LocalPerfectoid.UniformSup": "LocalPerfectoid.Questions.Q01.UniformSup",
+    "LocalPerfectoid.ElevenDisc": "LocalPerfectoid.Questions.Q11.ElevenDisc",
+    "LocalPerfectoid.TameRamification": "LocalPerfectoid.Shared.TameRamification",
+    "LocalPerfectoid.Common": "LocalPerfectoid.Shared.Common",
+    "LocalPerfectoid.ElevenCompatibility": "LocalPerfectoid.Questions.Q11.ElevenCompatibility",
+    "LocalPerfectoid.PerfectPoly": "LocalPerfectoid.Shared.PerfectPoly",
+    "LocalPerfectoid.Desc32Principal": "LocalPerfectoid.Questions.Q32.Desc32Principal",
+    "LocalPerfectoid.TwentySixField": "LocalPerfectoid.Questions.Q26.TwentySixField",
+    "LocalPerfectoid.AdicTowerPoints": "LocalPerfectoid.Shared.AdicTowerPoints",
+    "LocalPerfectoid.ConcreteObstructionApprox": "LocalPerfectoid.Questions.Q35.ConcreteObstructionApprox",
+    "LocalPerfectoid.Kill": "LocalPerfectoid.Shared.Kill",
+    "LocalPerfectoid.AnalyticTranslationTensor": "LocalPerfectoid.Questions.Q32.AnalyticTranslationTensor",
+    "LocalPerfectoid.ThirtySevenExample": "LocalPerfectoid.Questions.Q37.ThirtySevenExample",
+    "LocalPerfectoid.TameField": "LocalPerfectoid.Shared.TameField",
+    "LocalPerfectoid.Desc32Criterion": "LocalPerfectoid.Questions.Q32.Desc32Criterion",
+    "LocalPerfectoid.TameMain": "LocalPerfectoid.Shared.TameMain",
+    "LocalPerfectoid.ThirtySevenFieldCoeff": "LocalPerfectoid.Questions.Q37.ThirtySevenFieldCoeff",
+    "LocalPerfectoid.RationalChart": "LocalPerfectoid.Shared.RationalChart",
+    "LocalPerfectoid.IndWeier32Original": "LocalPerfectoid.Questions.Q32.IndWeier32Original",
+    "LocalPerfectoid.ElevenMain": "LocalPerfectoid.Questions.Q11.ElevenMain",
+    "LocalPerfectoid.AnalyticTranslationDomains": "LocalPerfectoid.Questions.Q32.AnalyticTranslationDomains",
+    "LocalPerfectoid.FibreStableOpen": "LocalPerfectoid.Questions.Q04.FibreStableOpen",
+    "LocalPerfectoid.Desc32Tor": "LocalPerfectoid.Questions.Q32.Desc32Tor",
+    "LocalPerfectoid.NineMain": "LocalPerfectoid.Questions.Q09.NineMain",
+    "LocalPerfectoid.RankCompletion": "LocalPerfectoid.Questions.Q35.RankCompletion",
+    "LocalPerfectoid.SixteenArrow": "LocalPerfectoid.Questions.Q16.SixteenArrow",
+    "LocalPerfectoid.AnalyticTranslationDisc": "LocalPerfectoid.Questions.Q32.AnalyticTranslationDisc",
+    "LocalPerfectoid.OtherLaurent": "LocalPerfectoid.Questions.Q10.OtherLaurent",
+    "LocalPerfectoid.Quot32Present": "LocalPerfectoid.Questions.Q32.Quot32Present",
+    "LocalPerfectoid.Blocks": "LocalPerfectoid.Shared.Blocks",
+    "LocalPerfectoid.IndAlg32": "LocalPerfectoid.Questions.Q32.IndAlg32",
+    "LocalPerfectoid.NilSheafyTransfer": "LocalPerfectoid.Questions.Q32.NilSheafyTransfer",
+    "LocalPerfectoid.InvariantFixed": "LocalPerfectoid.Questions.Q03.InvariantFixed",
+    "LocalPerfectoid.TameTrivial": "LocalPerfectoid.Shared.TameTrivial",
+    "LocalPerfectoid.InvariantSpectra": "LocalPerfectoid.Questions.Q12.InvariantSpectra",
+    "LocalPerfectoid.PerfectPolyFrob": "LocalPerfectoid.Shared.PerfectPolyFrob",
+    "LocalPerfectoid.NineChart": "LocalPerfectoid.Shared.NineChart",
+    "LocalPerfectoid.FieldQuestions": "LocalPerfectoid.Shared.FieldQuestions",
+    "LocalPerfectoid.Theorem": "LocalPerfectoid.Shared.Theorem",
+    "LocalPerfectoid.SingleFraction": "LocalPerfectoid.Shared.SingleFraction",
+    "LocalPerfectoid.FibreStableOrigin": "LocalPerfectoid.Shared.FibreStableOrigin",
+    "LocalPerfectoid.ThirtySevenFormalSeries": "LocalPerfectoid.Questions.Q37.ThirtySevenFormalSeries",
+    "LocalPerfectoid.UniformNormalize": "LocalPerfectoid.Questions.Q01.UniformNormalize",
+    "LocalPerfectoid.Descent": "LocalPerfectoid.Shared.Descent",
+    "LocalPerfectoid.NineModule": "LocalPerfectoid.Questions.Q09.NineModule",
+    "LocalPerfectoid.ConcreteObstructionEnd": "LocalPerfectoid.Questions.Q35.ConcreteObstructionEnd",
+    "LocalPerfectoid.TwentySixSheaf": "LocalPerfectoid.Questions.Q26.TwentySixSheaf",
+    "LocalPerfectoid.TwentyMain": "LocalPerfectoid.Questions.Q20.TwentyMain",
+    "LocalPerfectoid.ElevenReduction": "LocalPerfectoid.Questions.Q11.ElevenReduction",
+    "LocalPerfectoid.AnalyticTranslationSplit": "LocalPerfectoid.Questions.Q32.AnalyticTranslationSplit",
+    "LocalPerfectoid.FinitePreservation": "LocalPerfectoid.Questions.Q22.FinitePreservation",
+    "LocalPerfectoid.TiltFinite": "LocalPerfectoid.Questions.Q22.TiltFinite",
+    "LocalPerfectoid.OtherSeries": "LocalPerfectoid.Shared.OtherSeries",
+    "LocalPerfectoid.TameBasis": "LocalPerfectoid.Shared.TameBasis",
+    "LocalPerfectoid.FiveTate": "LocalPerfectoid.Questions.Q05.FiveTate",
+    "LocalPerfectoid.FibreStable": "LocalPerfectoid.Shared.FibreStable",
+    "LocalPerfectoid.Quot32AllFinite": "LocalPerfectoid.Questions.Q32.Quot32AllFinite",
+    "LocalPerfectoid.ScottishBook": "LocalPerfectoid.Shared.ScottishBook",
+    "LocalPerfectoid.FibreStableAlgebra": "LocalPerfectoid.Shared.FibreStableAlgebra",
+    "LocalPerfectoid.SparseGauss": "LocalPerfectoid.Shared.SparseGauss",
+    "LocalPerfectoid.FamilyRing": "LocalPerfectoid.Questions.Q22.FamilyRing",
+    "LocalPerfectoid.AdicTowerRingImage": "LocalPerfectoid.Questions.Q40.AdicTowerRingImage",
+    "LocalPerfectoid.NilSheafyExact": "LocalPerfectoid.Questions.Q32.NilSheafyExact",
+    "LocalPerfectoid.TameDescent": "LocalPerfectoid.Shared.TameDescent",
+    "LocalPerfectoid.IndLift32": "LocalPerfectoid.Questions.Q32.IndLift32",
+    "LocalPerfectoid.ScalarField": "LocalPerfectoid.Shared.ScalarField",
+    "LocalPerfectoid.NineShift": "LocalPerfectoid.Questions.Q09.NineShift",
+    "LocalPerfectoid.IndDiff32": "LocalPerfectoid.Questions.Q32.IndDiff32",
+    "LocalPerfectoid.TameConcrete": "LocalPerfectoid.Shared.TameConcrete",
+    "LocalPerfectoid.FiveNegativeConstants": "LocalPerfectoid.Questions.Q05.FiveNegativeConstants",
+    "LocalPerfectoid.TameSeries": "LocalPerfectoid.Shared.TameSeries",
+    "LocalPerfectoid.MixedFrobenius": "LocalPerfectoid.Shared.MixedFrobenius",
+    "LocalPerfectoid.Finiteness": "LocalPerfectoid.Shared.Finiteness",
+    "LocalPerfectoid.TwentyAlgebra": "LocalPerfectoid.Questions.Q20.TwentyAlgebra",
+    "LocalPerfectoid.MixedInner": "LocalPerfectoid.Shared.MixedInner",
+    "LocalPerfectoid.FiveNegativeTate": "LocalPerfectoid.Questions.Q05.FiveNegativeTate",
+    "LocalPerfectoid.Desc32Transfer": "LocalPerfectoid.Questions.Q32.Desc32Transfer",
+    "LocalPerfectoid.TameBound": "LocalPerfectoid.Shared.TameBound",
+    "LocalPerfectoid.SparseInner": "LocalPerfectoid.Shared.SparseInner",
+    "LocalPerfectoid.AdicFibrePushout": "LocalPerfectoid.Shared.AdicFibrePushout",
+    "LocalPerfectoid.UniformProduct": "LocalPerfectoid.Questions.Q01.UniformProduct",
+    "LocalPerfectoid.SharpCarry": "LocalPerfectoid.Questions.Q22.SharpCarry",
+    "LocalPerfectoid.GluedDiscUniform": "LocalPerfectoid.Questions.Q35.GluedDiscUniform",
+    "LocalPerfectoid.ThirtyStalk": "LocalPerfectoid.Questions.Q30.ThirtyStalk",
+    "LocalPerfectoid.SharpApproximation": "LocalPerfectoid.Shared.SharpApproximation",
+    "LocalPerfectoid.IndAlg32Step": "LocalPerfectoid.Questions.Q32.IndAlg32Step",
+    "LocalPerfectoid.EighteenTower": "LocalPerfectoid.Questions.Q18.EighteenTower",
+    "LocalPerfectoid.Lattice": "LocalPerfectoid.Shared.Lattice",
+    "LocalPerfectoid.TwentySixSections": "LocalPerfectoid.Questions.Q26.TwentySixSections",
+    "LocalPerfectoid.NilLocalizationBasic": "LocalPerfectoid.Questions.Q32.NilLocalizationBasic",
+    "LocalPerfectoid.FiveMain": "LocalPerfectoid.Questions.Q05.FiveMain",
+    "LocalPerfectoid.NineLift": "LocalPerfectoid.Questions.Q09.NineLift",
+    "LocalPerfectoid.ConcreteObstruction": "LocalPerfectoid.Questions.Q35.ConcreteObstruction",
+    "LocalPerfectoid.FiveControlled": "LocalPerfectoid.Questions.Q05.FiveControlled",
+    "LocalPerfectoid.GluedDiscRing": "LocalPerfectoid.Questions.Q35.GluedDiscRing",
+    "LocalPerfectoid.UniformFactor": "LocalPerfectoid.Questions.Q01.UniformFactor",
+    "LocalPerfectoid.Taylor32Strict": "LocalPerfectoid.Questions.Q32.Taylor32Strict",
+    "LocalPerfectoid.Taylor32": "LocalPerfectoid.Questions.Q32.Taylor32",
+    "LocalPerfectoid.FiveChartMatch": "LocalPerfectoid.Questions.Q05.FiveChartMatch",
+    "LocalPerfectoid.ExtendedPerfect": "LocalPerfectoid.Shared.ExtendedPerfect",
+    "LocalPerfectoid.Desc32Tower": "LocalPerfectoid.Questions.Q32.Desc32Tower",
+    "LocalPerfectoid.AnalyticTranslationBaseChange": "LocalPerfectoid.Questions.Q32.AnalyticTranslationBaseChange",
+    "LocalPerfectoid.TwentySixMain": "LocalPerfectoid.Questions.Q26.TwentySixMain",
+    "LocalPerfectoid.OtherPerfectoid": "LocalPerfectoid.Questions.Q17.OtherPerfectoid",
+    "LocalPerfectoid.FiniteAdicFibres": "LocalPerfectoid.Questions.Q34.FiniteAdicFibres",
+    "LocalPerfectoid.OtherProblem8": "LocalPerfectoid.Shared.OtherProblem8",
+    "LocalPerfectoid.ReducedFibres": "LocalPerfectoid.Questions.Q34.ReducedFibres",
+    "LocalPerfectoid.Outer": "LocalPerfectoid.Shared.Outer",
+    "LocalPerfectoid.Gen32Disc": "LocalPerfectoid.Questions.Q32.Gen32Disc",
+    "LocalPerfectoid.ElevenAtlas": "LocalPerfectoid.Questions.Q11.ElevenAtlas",
+    "LocalPerfectoid.EighteenIntegral": "LocalPerfectoid.Questions.Q18.EighteenIntegral",
+    "LocalPerfectoid.UniformMetric": "LocalPerfectoid.Questions.Q01.UniformMetric",
+    "LocalPerfectoid.NineCoord": "LocalPerfectoid.Questions.Q09.NineCoord",
+    "LocalPerfectoid.UniformPerturb": "LocalPerfectoid.Questions.Q01.UniformPerturb",
+    "LocalPerfectoid.ConcreteObstructionCount": "LocalPerfectoid.Questions.Q35.ConcreteObstructionCount",
+    "LocalPerfectoid.IndAct32Shift": "LocalPerfectoid.Questions.Q32.IndAct32Shift",
+    "LocalPerfectoid.MixedOuter": "LocalPerfectoid.Shared.MixedOuter",
+    "LocalPerfectoid.TameSeparate": "LocalPerfectoid.Shared.TameSeparate",
+    "LocalPerfectoid.TameBase": "LocalPerfectoid.Shared.TameBase",
+    "LocalPerfectoid.NineQuestion": "LocalPerfectoid.Shared.NineQuestion",
+    "LocalPerfectoid.SixteenSpace": "LocalPerfectoid.Questions.Q16.SixteenSpace",
+    "LocalPerfectoid.Desc32Oka": "LocalPerfectoid.Questions.Q32.Desc32Oka",
+    "LocalPerfectoid.FibreStableLocal": "LocalPerfectoid.Shared.FibreStableLocal",
+    "LocalPerfectoid.Fibres": "LocalPerfectoid.Shared.Fibres",
+    "LocalPerfectoid.PerfectoidRetract": "LocalPerfectoid.Shared.PerfectoidRetract",
+    "LocalPerfectoid.UniformHuber": "LocalPerfectoid.Questions.Q01.UniformHuber",
+    "LocalPerfectoid.NilTensorPi": "LocalPerfectoid.Questions.Q32.NilTensorPi",
+    "LocalPerfectoid.GaussRelation": "LocalPerfectoid.Shared.GaussRelation",
+    "LocalPerfectoid.Problem": "LocalPerfectoid.Shared.Problem",
+    "LocalPerfectoid.TwentySixPerfectoid": "LocalPerfectoid.Questions.Q26.TwentySixPerfectoid",
+    "LocalPerfectoid.ThirtySevenStrong": "LocalPerfectoid.Questions.Q37.ThirtySevenStrong",
+    "LocalPerfectoid.OtherContraction": "LocalPerfectoid.Questions.Q17.OtherContraction",
+    "LocalPerfectoid.TameResidue": "LocalPerfectoid.Shared.TameResidue",
+    "LocalPerfectoid.Problem35": "LocalPerfectoid.Questions.Q35.Problem35",
+    "LocalPerfectoid.TwentySixSheafColimit": "LocalPerfectoid.Questions.Q26.TwentySixSheafColimit",
+    "LocalPerfectoid.ThirtySevenGraph": "LocalPerfectoid.Questions.Q37.ThirtySevenGraph",
+    "LocalPerfectoid.FiveTransport": "LocalPerfectoid.Questions.Q05.FiveTransport",
+    "LocalPerfectoid.NilCoordinates": "LocalPerfectoid.Questions.Q32.NilCoordinates",
+    "LocalPerfectoid.SixteenMain": "LocalPerfectoid.Questions.Q16.SixteenMain",
+    "LocalPerfectoid.TameTrans": "LocalPerfectoid.Shared.TameTrans",
+    "LocalPerfectoid.Problem28": "LocalPerfectoid.Shared.Problem28",
+    "LocalPerfectoid.TameAbstract": "LocalPerfectoid.Shared.TameAbstract",
+    "LocalPerfectoid.ElevenCover": "LocalPerfectoid.Questions.Q11.ElevenCover",
+    "LocalPerfectoid.AdicTowerGap": "LocalPerfectoid.Shared.AdicTowerGap",
+    "LocalPerfectoid.SparseAnalytic": "LocalPerfectoid.Shared.SparseAnalytic",
+    "LocalPerfectoid.NineCoordPolynomial": "LocalPerfectoid.Questions.Q09.NineCoordPolynomial",
+    "LocalPerfectoid.ThirtySevenExcellentOpen": "LocalPerfectoid.Questions.Q37.ThirtySevenExcellentOpen",
+    "LocalPerfectoid.IndAlg32Coordinates": "LocalPerfectoid.Questions.Q32.IndAlg32Coordinates",
+    "LocalPerfectoid.FiveNegativeWitt": "LocalPerfectoid.Questions.Q05.FiveNegativeWitt",
+    "LocalPerfectoid.ThirtySeven": "LocalPerfectoid.Questions.Q37.ThirtySeven",
+    "LocalPerfectoid.IndAlg32Presentation": "LocalPerfectoid.Questions.Q32.IndAlg32Presentation",
+    "LocalPerfectoid.TwentyCollision": "LocalPerfectoid.Questions.Q20.TwentyCollision",
+    "LocalPerfectoid.TwentySixSheafPresentation": "LocalPerfectoid.Questions.Q26.TwentySixSheafPresentation",
+    "LocalPerfectoid.Tower": "LocalPerfectoid.Questions.Q34.Tower",
+    "LocalPerfectoid.AdicTowerLimit": "LocalPerfectoid.Questions.Q40.AdicTowerLimit",
+    "LocalPerfectoid.IndLaur32": "LocalPerfectoid.Questions.Q32.IndLaur32",
+    "LocalPerfectoid.AdicTowerTilde": "LocalPerfectoid.Questions.Q40.AdicTowerTilde",
+    "LocalPerfectoid.NilTensorBasic": "LocalPerfectoid.Questions.Q32.NilTensorBasic",
+    "LocalPerfectoid.EighteenNewton": "LocalPerfectoid.Questions.Q18.EighteenNewton",
+    "LocalPerfectoid.ThirtySevenFormal": "LocalPerfectoid.Questions.Q37.ThirtySevenFormal",
+    "LocalPerfectoid.AdicFibreResults": "LocalPerfectoid.Shared.AdicFibreResults",
+    "LocalPerfectoid.FiveModel": "LocalPerfectoid.Questions.Q05.FiveModel",
+    "LocalPerfectoid.FiniteFibres": "LocalPerfectoid.Questions.Q34.FiniteFibres",
+    "LocalPerfectoid.AdicTowerGerms": "LocalPerfectoid.Shared.AdicTowerGerms",
+    "LocalPerfectoid.AdicFibreGauss": "LocalPerfectoid.Shared.AdicFibreGauss",
+    "LocalPerfectoid.ConcreteObstructionLift": "LocalPerfectoid.Questions.Q35.ConcreteObstructionLift",
+    "LocalPerfectoid.IndWeier32": "LocalPerfectoid.Questions.Q32.IndWeier32",
+    "LocalPerfectoid.TameObstruct": "LocalPerfectoid.Shared.TameObstruct",
+    "LocalPerfectoid.SparseAmbient": "LocalPerfectoid.Shared.SparseAmbient",
+    "LocalPerfectoid.NilLocalizationPush": "LocalPerfectoid.Questions.Q32.NilLocalizationPush",
+    "LocalPerfectoid.AnalyticTranslationMonomial": "LocalPerfectoid.Questions.Q32.AnalyticTranslationMonomial",
+    "LocalPerfectoid.AllPrimes": "LocalPerfectoid.Shared.AllPrimes",
+    "LocalPerfectoid.Sparse": "LocalPerfectoid.Shared.Sparse",
+    "LocalPerfectoid.AdicTowerScale": "LocalPerfectoid.Shared.AdicTowerScale",
+    "LocalPerfectoid.Obstruction": "LocalPerfectoid.Shared.Obstruction",
+    "LocalPerfectoid.FiveModelNagata": "LocalPerfectoid.Questions.Q05.FiveModelNagata",
+    "LocalPerfectoid.FivePadic": "LocalPerfectoid.Questions.Q05.FivePadic",
+    "LocalPerfectoid.IndLower32": "LocalPerfectoid.Questions.Q32.IndLower32",
+    "LocalPerfectoid.ThirtySevenExcellent": "LocalPerfectoid.Questions.Q37.ThirtySevenExcellent",
+    "LocalPerfectoid.NilLocalAlgebra": "LocalPerfectoid.Questions.Q32.NilLocalAlgebra",
+    "LocalPerfectoid.StableDescent": "LocalPerfectoid.Shared.StableDescent",
+    "LocalPerfectoid.TwentySixLift": "LocalPerfectoid.Questions.Q26.TwentySixLift",
+    "LocalPerfectoid.TameModel": "LocalPerfectoid.Shared.TameModel",
+    "LocalPerfectoid.FinitePower": "LocalPerfectoid.Shared.FinitePower",
+    "LocalPerfectoid.ConcreteObstructionSlopes": "LocalPerfectoid.Questions.Q35.ConcreteObstructionSlopes",
+    "LocalPerfectoid.ManyFractions": "LocalPerfectoid.Shared.ManyFractions",
+    "LocalPerfectoid.FiveNegative": "LocalPerfectoid.Questions.Q05.FiveNegative",
+    "LocalPerfectoid.TwentyQuestion": "LocalPerfectoid.Questions.Q20.TwentyQuestion",
+    "LocalPerfectoid.FiveIntegral": "LocalPerfectoid.Questions.Q05.FiveIntegral",
+    "LocalPerfectoid.GluedDiscWitness": "LocalPerfectoid.Questions.Q35.GluedDiscWitness",
+    "LocalPerfectoid.IndTransport32": "LocalPerfectoid.Questions.Q32.IndTransport32",
+    "LocalPerfectoid.SparseShift": "LocalPerfectoid.Shared.SparseShift",
+    "LocalPerfectoid.Desc32Base": "LocalPerfectoid.Questions.Q32.Desc32Base",
+    "LocalPerfectoid.NineTensor": "LocalPerfectoid.Questions.Q09.NineTensor",
+    "LocalPerfectoid.MixedBase": "LocalPerfectoid.Shared.MixedBase",
+    "LocalPerfectoid.MixedSpace": "LocalPerfectoid.Shared.MixedSpace",
+    "LocalPerfectoid.AdicTowerAtlas": "LocalPerfectoid.Questions.Q40.AdicTowerAtlas",
+    "LocalPerfectoid.NineComplete": "LocalPerfectoid.Questions.Q09.NineComplete",
+    "LocalPerfectoid.TameRoot": "LocalPerfectoid.Shared.TameRoot",
+    "LocalPerfectoid.IndTop32": "LocalPerfectoid.Questions.Q32.IndTop32",
+    "LocalPerfectoid.NineBound": "LocalPerfectoid.Shared.NineBound",
+    "LocalPerfectoid.ElevenBaseChange": "LocalPerfectoid.Questions.Q11.ElevenBaseChange",
+    "LocalPerfectoid.ElevenField": "LocalPerfectoid.Questions.Q11.ElevenField",
+    "LocalPerfectoid.Quot32Finite": "LocalPerfectoid.Questions.Q32.Quot32Finite",
+    "LocalPerfectoid.MixedRoots": "LocalPerfectoid.Shared.MixedRoots",
+    "LocalPerfectoid.OtherProblem10": "LocalPerfectoid.Questions.Q10.OtherProblem10",
+    "LocalPerfectoid.Taylor32Chart": "LocalPerfectoid.Questions.Q32.Taylor32Chart",
+    "LocalPerfectoid.AdicTowerDensity": "LocalPerfectoid.Shared.AdicTowerDensity",
+    "LocalPerfectoid.Desc32Affinoid": "LocalPerfectoid.Questions.Q32.Desc32Affinoid",
+    "LocalPerfectoid.EighteenRoots": "LocalPerfectoid.Questions.Q18.EighteenRoots",
+    "LocalPerfectoid.TwentySixIntegral": "LocalPerfectoid.Questions.Q26.TwentySixIntegral",
+    "LocalPerfectoid.FiveCompleted": "LocalPerfectoid.Questions.Q05.FiveCompleted",
+    "LocalPerfectoid.ThirtySevenRoot": "LocalPerfectoid.Questions.Q37.ThirtySevenRoot",
+    "LocalPerfectoid.AdicFibreSpace": "LocalPerfectoid.Shared.AdicFibreSpace",
+    "LocalPerfectoid.FibreStableResults": "LocalPerfectoid.Shared.FibreStableResults",
+    "LocalPerfectoid.TameRange": "LocalPerfectoid.Shared.TameRange",
+    "LocalPerfectoid.TameRecover": "LocalPerfectoid.Shared.TameRecover",
+    "LocalPerfectoid.FiveBasic": "LocalPerfectoid.Questions.Q05.FiveBasic",
+    "LocalPerfectoid.NineNagata": "LocalPerfectoid.Questions.Q09.NineNagata",
+    "LocalPerfectoid.EighteenLevels": "LocalPerfectoid.Questions.Q18.EighteenLevels",
+    "LocalPerfectoid.TameSeparable": "LocalPerfectoid.Shared.TameSeparable",
+    "LocalPerfectoid.EighteenCriterion": "LocalPerfectoid.Questions.Q18.EighteenCriterion",
+    "LocalPerfectoid.AnalyticTranslationField": "LocalPerfectoid.Questions.Q32.AnalyticTranslationField",
+    "LocalPerfectoid.FiveJapanese": "LocalPerfectoid.Questions.Q05.FiveJapanese",
+    "LocalPerfectoid.NilSheafy": "LocalPerfectoid.Questions.Q32.NilSheafy",
+    "LocalPerfectoid.GluedDiscPoints": "LocalPerfectoid.Questions.Q35.GluedDiscPoints",
+    "LocalPerfectoid.Gen32Tensor": "LocalPerfectoid.Questions.Q32.Gen32Tensor",
+    "LocalPerfectoid.GridPower": "LocalPerfectoid.Shared.GridPower",
+    "LocalPerfectoid.MixedCover": "LocalPerfectoid.Shared.MixedCover",
+    "LocalPerfectoid.AnalyticTranslationRational": "LocalPerfectoid.Questions.Q32.AnalyticTranslationRational",
+    "LocalPerfectoid.MixedGood": "LocalPerfectoid.Shared.MixedGood",
+    "LocalPerfectoid.OtherNoetherian": "LocalPerfectoid.Questions.Q17.OtherNoetherian",
+    "LocalPerfectoid.Nonunit": "LocalPerfectoid.Shared.Nonunit",
+    "LocalPerfectoid.AnalyticTranslationMixed": "LocalPerfectoid.Questions.Q32.AnalyticTranslationMixed",
+    "LocalPerfectoid.OuterLift": "LocalPerfectoid.Shared.OuterLift",
+    "LocalPerfectoid.AdicTowerObstruction": "LocalPerfectoid.Questions.Q40.AdicTowerObstruction",
+    "LocalPerfectoid.FibreStableTransfer": "LocalPerfectoid.Shared.FibreStableTransfer",
+    "LocalPerfectoid.FivePositive": "LocalPerfectoid.Questions.Q05.FivePositive",
+    "LocalPerfectoid.PerfectPolyCompletion": "LocalPerfectoid.Shared.PerfectPolyCompletion",
+    "LocalPerfectoid.IndWeier32Base": "LocalPerfectoid.Questions.Q32.IndWeier32Base",
+    "LocalPerfectoid.ThirtySevenExcellentGeneric": "LocalPerfectoid.Questions.Q37.ThirtySevenExcellentGeneric",
+    "LocalPerfectoid.NilLocalizationLinear": "LocalPerfectoid.Questions.Q32.NilLocalizationLinear",
+    "LocalPerfectoid.CompareChar": "LocalPerfectoid.Shared.CompareChar",
+    "LocalPerfectoid.TwentyTopology": "LocalPerfectoid.Questions.Q20.TwentyTopology",
+    "LocalPerfectoid.Extended": "LocalPerfectoid.Shared.Extended",
+    "LocalPerfectoid.FiveSplitting": "LocalPerfectoid.Questions.Q05.FiveSplitting",
+    "LocalPerfectoid.AdicTowerResults": "LocalPerfectoid.Questions.Q40.AdicTowerResults",
+    "LocalPerfectoid.ConcreteObstructionPaths": "LocalPerfectoid.Questions.Q35.ConcreteObstructionPaths",
+    "LocalPerfectoid.FiveCoreReduced": "LocalPerfectoid.Questions.Q05.FiveCoreReduced",
+    "LocalPerfectoid.CarryReduction": "LocalPerfectoid.Questions.Q22.CarryReduction",
+    "LocalPerfectoid.ThirtySevenFormalAlgebra": "LocalPerfectoid.Questions.Q37.ThirtySevenFormalAlgebra",
+    "LocalPerfectoid.ResidueApprox": "LocalPerfectoid.Questions.Q35.ResidueApprox",
+    "LocalPerfectoid.FibreStableTop": "LocalPerfectoid.Shared.FibreStableTop",
+    "LocalPerfectoid.UniformMain": "LocalPerfectoid.Questions.Q01.UniformMain",
+    "LocalPerfectoid.TameStatements": "LocalPerfectoid.Shared.TameStatements",
+    "LocalPerfectoid.UniformStatements": "LocalPerfectoid.Questions.Q01.UniformStatements",
+    "LocalPerfectoid.ElevenLaurent": "LocalPerfectoid.Questions.Q11.ElevenLaurent",
+    "LocalPerfectoid.NineNegative": "LocalPerfectoid.Questions.Q09.NineNegative",
+    "LocalPerfectoid.EighteenMain": "LocalPerfectoid.Questions.Q18.EighteenMain",
+    "LocalPerfectoid.Taylor32Tame": "LocalPerfectoid.Questions.Q32.Taylor32Tame",
+    "LocalPerfectoid.FractionBounds": "LocalPerfectoid.Shared.FractionBounds",
+    "LocalPerfectoid.NineSquare": "LocalPerfectoid.Questions.Q09.NineSquare",
+    "LocalPerfectoid.Gen32": "LocalPerfectoid.Questions.Q32.Gen32",
+    "LocalPerfectoid.Cover": "LocalPerfectoid.Shared.Cover",
+    "LocalPerfectoid.ThirtySevenField": "LocalPerfectoid.Questions.Q37.ThirtySevenField",
+    "LocalPerfectoid.UniformChange": "LocalPerfectoid.Questions.Q01.UniformChange",
+    "LocalPerfectoid.Taylor32Disc": "LocalPerfectoid.Questions.Q32.Taylor32Disc",
+    "LocalPerfectoid.FiveProduct": "LocalPerfectoid.Questions.Q05.FiveProduct",
+    "LocalPerfectoid.ElevenSeparated": "LocalPerfectoid.Questions.Q11.ElevenSeparated",
+    "LocalPerfectoid.NilLocalization": "LocalPerfectoid.Questions.Q32.NilLocalization",
+    "LocalPerfectoid.Solution": "LocalPerfectoid.Shared.Solution",
+    "LocalPerfectoid.SparseOuter": "LocalPerfectoid.Shared.SparseOuter",
+    "LocalPerfectoid.Good": "LocalPerfectoid.Shared.Good",
+    "LocalPerfectoid.MixedCharts": "LocalPerfectoid.Shared.MixedCharts",
+    "LocalPerfectoid.TameImage": "LocalPerfectoid.Shared.TameImage",
+    "LocalPerfectoid.RootPolynomial": "LocalPerfectoid.Shared.RootPolynomial",
+    "LocalPerfectoid.NilSheafyCoordinates": "LocalPerfectoid.Questions.Q32.NilSheafyCoordinates",
+    "LocalPerfectoid.SharpDigit": "LocalPerfectoid.Questions.Q22.SharpDigit",
+    "LocalPerfectoid.Quot32Nil": "LocalPerfectoid.Questions.Q32.Quot32Nil",
+    "LocalPerfectoid.ChangeBound": "LocalPerfectoid.Shared.ChangeBound",
+    "LocalPerfectoid.MixedVanishing": "LocalPerfectoid.Shared.MixedVanishing",
+    "LocalPerfectoid.FiniteReflection": "LocalPerfectoid.Shared.FiniteReflection",
+    "LocalPerfectoid.BlockShift": "LocalPerfectoid.Shared.BlockShift",
+    "LocalPerfectoid.InnerCharts": "LocalPerfectoid.Shared.InnerCharts",
+    "LocalPerfectoid.Counterexample": "LocalPerfectoid.Shared.Counterexample",
+    "LocalPerfectoid.EighteenTrace": "LocalPerfectoid.Questions.Q18.EighteenTrace",
+    "LocalPerfectoid.ThirtySevenQuestion": "LocalPerfectoid.Questions.Q37.ThirtySevenQuestion",
+    "LocalPerfectoid.ThirtySevenExcellentAlgebra": "LocalPerfectoid.Questions.Q37.ThirtySevenExcellentAlgebra",
+    "LocalPerfectoid.NilArtin": "LocalPerfectoid.Questions.Q32.NilArtin",
+    "LocalPerfectoid.OtherStandard": "LocalPerfectoid.Shared.OtherStandard",
+    "LocalPerfectoid.OtherAnalytic": "LocalPerfectoid.Questions.Q10.OtherAnalytic",
+    "LocalPerfectoid.ChangeChart": "LocalPerfectoid.Shared.ChangeChart",
+    "LocalPerfectoid.NineCoordModule": "LocalPerfectoid.Questions.Q09.NineCoordModule",
+    "LocalPerfectoid.FiveTensor": "LocalPerfectoid.Questions.Q05.FiveTensor",
+    "LocalPerfectoid.IndMain32": "LocalPerfectoid.Questions.Q32.IndMain32",
+    "LocalPerfectoid.IndAct32": "LocalPerfectoid.Questions.Q32.IndAct32",
+    "LocalPerfectoid.RankTransfer": "LocalPerfectoid.Questions.Q35.RankTransfer",
+    "LocalPerfectoid.ConcreteObstructionSchwarz": "LocalPerfectoid.Questions.Q35.ConcreteObstructionSchwarz",
+    "LocalPerfectoid.NilTensor": "LocalPerfectoid.Questions.Q32.NilTensor",
+    "LocalPerfectoid.FiveQuestion": "LocalPerfectoid.Questions.Q05.FiveQuestion",
+    "LocalPerfectoid.GluedDiscGauss": "LocalPerfectoid.Questions.Q35.GluedDiscGauss",
+    "LocalPerfectoid.FiveAnalytic": "LocalPerfectoid.Questions.Q05.FiveAnalytic",
+    "LocalPerfectoid.IndRegular32": "LocalPerfectoid.Questions.Q32.IndRegular32",
+    "LocalPerfectoid.AlmostStep": "LocalPerfectoid.Shared.AlmostStep",
+    "LocalPerfectoid.NineTopology": "LocalPerfectoid.Questions.Q09.NineTopology",
+    "LocalPerfectoid.MixedResults": "LocalPerfectoid.Shared.MixedResults",
+    "LocalPerfectoid.TameIndex": "LocalPerfectoid.Shared.TameIndex",
+    "LocalPerfectoid.OuterCharts": "LocalPerfectoid.Shared.OuterCharts",
+    "LocalPerfectoid.ThirtySevenExcellentSpread": "LocalPerfectoid.Questions.Q37.ThirtySevenExcellentSpread",
+    "LocalPerfectoid.Desc32": "LocalPerfectoid.Questions.Q32.Desc32",
+    "LocalPerfectoid.IndIdeals32": "LocalPerfectoid.Questions.Q32.IndIdeals32",
+    "LocalPerfectoid.ResidueReal": "LocalPerfectoid.Questions.Q35.ResidueReal",
+    "LocalPerfectoid.TwentySixObstruction": "LocalPerfectoid.Questions.Q26.TwentySixObstruction"
+  },
+  "extracted_declarations": [
+    {
+      "old_path": "LocalPerfectoid/FibreStableOpen.lean",
+      "new_path": "LocalPerfectoid/Questions/Q04/FibreStableOpenDefinitions.lean",
+      "start": 732,
+      "end": 895,
+      "declaration": "nonvanishing"
+    },
+    {
+      "old_path": "LocalPerfectoid/FibreStableOpen.lean",
+      "new_path": "LocalPerfectoid/Questions/Q04/FibreStableOpenDefinitions.lean",
+      "start": 895,
+      "end": 1509,
+      "declaration": "PerfectoidOn"
+    },
+    {
+      "old_path": "LocalPerfectoid/FibreStableOpen.lean",
+      "new_path": "LocalPerfectoid/Questions/Q04/FibreStableOpenDefinitions.lean",
+      "start": 3269,
+      "end": 3962,
+      "declaration": "DensePerfectoidOpen"
+    },
+    {
+      "old_path": "LocalPerfectoid/FibreStableResults.lean",
+      "new_path": "LocalPerfectoid/Shared/FibreStableResultsDefinitions.lean",
+      "start": 756,
+      "end": 1212,
+      "declaration": "NoPerfectoidSplitting"
+    },
+    {
+      "old_path": "LocalPerfectoid/FibreStableResults.lean",
+      "new_path": "LocalPerfectoid/Shared/FibreStableResultsDefinitions.lean",
+      "start": 2461,
+      "end": 3083,
+      "declaration": "NoPerfectoidCover"
+    },
+    {
+      "old_path": "LocalPerfectoid/FibreStableResults.lean",
+      "new_path": "LocalPerfectoid/Shared/FibreStableResultsDefinitions.lean",
+      "start": 3083,
+      "end": 3753,
+      "declaration": "StableFieldExample"
+    },
+    {
+      "old_path": "LocalPerfectoid/OtherProblem8.lean",
+      "new_path": "LocalPerfectoid/Shared/OtherProblem8Definitions.lean",
+      "start": 4765,
+      "end": 5033,
+      "declaration": "RationalSectionsUniform"
+    },
+    {
+      "old_path": "LocalPerfectoid/ElevenMain.lean",
+      "new_path": "LocalPerfectoid/Questions/Q11/ElevenMainDefinitions.lean",
+      "start": 1004,
+      "end": 1403,
+      "declaration": "SeparatedDisc"
+    },
+    {
+      "old_path": "LocalPerfectoid/ElevenMain.lean",
+      "new_path": "LocalPerfectoid/Questions/Q11/ElevenMainDefinitions.lean",
+      "start": 1403,
+      "end": 2200,
+      "declaration": "ScalarExtension"
+    },
+    {
+      "old_path": "LocalPerfectoid/SixteenMain.lean",
+      "new_path": "LocalPerfectoid/Questions/Q16/SixteenMainDefinitions.lean",
+      "start": 862,
+      "end": 952,
+      "declaration": "Diagonal"
+    },
+    {
+      "old_path": "LocalPerfectoid/SixteenMain.lean",
+      "new_path": "LocalPerfectoid/Questions/Q16/SixteenMainDefinitions.lean",
+      "start": 952,
+      "end": 1177,
+      "declaration": "RowPairs"
+    },
+    {
+      "old_path": "LocalPerfectoid/SixteenMain.lean",
+      "new_path": "LocalPerfectoid/Questions/Q16/SixteenMainDefinitions.lean",
+      "start": 4713,
+      "end": 4959,
+      "declaration": "Kernel"
+    },
+    {
+      "old_path": "LocalPerfectoid/SixteenMain.lean",
+      "new_path": "LocalPerfectoid/Questions/Q16/SixteenMainDefinitions.lean",
+      "start": 4959,
+      "end": 5070,
+      "declaration": "kernelDiagonal"
+    },
+    {
+      "old_path": "LocalPerfectoid/SixteenMain.lean",
+      "new_path": "LocalPerfectoid/Questions/Q16/SixteenMainDefinitions.lean",
+      "start": 5070,
+      "end": 5256,
+      "declaration": "kernelRow"
+    },
+    {
+      "old_path": "LocalPerfectoid/EighteenTower.lean",
+      "new_path": "LocalPerfectoid/Questions/Q18/EighteenTowerDefinitions.lean",
+      "start": 4119,
+      "end": 4564,
+      "declaration": "TraceCriterion"
+    },
+    {
+      "old_path": "LocalPerfectoid/ResidueCriterion.lean",
+      "new_path": "LocalPerfectoid/Questions/Q21/ResidueCriterionDefinitions.lean",
+      "start": 1159,
+      "end": 1421,
+      "declaration": "SimultaneousPowers"
+    },
+    {
+      "old_path": "LocalPerfectoid/ResidueCriterion.lean",
+      "new_path": "LocalPerfectoid/Questions/Q21/ResidueCriterionDefinitions.lean",
+      "start": 1421,
+      "end": 1805,
+      "declaration": "SimultaneousRoots"
+    },
+    {
+      "old_path": "LocalPerfectoid/ResidueCriterion.lean",
+      "new_path": "LocalPerfectoid/Questions/Q21/ResidueCriterionDefinitions.lean",
+      "start": 1805,
+      "end": 2053,
+      "declaration": "PerfectoidResidues"
+    },
+    {
+      "old_path": "LocalPerfectoid/Problem28.lean",
+      "new_path": "LocalPerfectoid/Shared/Problem28Definitions.lean",
+      "start": 812,
+      "end": 1661,
+      "declaration": "StrictVanishing"
+    },
+    {
+      "old_path": "LocalPerfectoid/TwentySixMain.lean",
+      "new_path": "LocalPerfectoid/Questions/Q26/TwentySixMainDefinitions.lean",
+      "start": 1230,
+      "end": 1596,
+      "declaration": "analyticRing"
+    },
+    {
+      "old_path": "LocalPerfectoid/TwentySixMain.lean",
+      "new_path": "LocalPerfectoid/Questions/Q26/TwentySixMainDefinitions.lean",
+      "start": 1596,
+      "end": 1849,
+      "declaration": "abelianSheaf"
+    },
+    {
+      "old_path": "LocalPerfectoid/TwentySixMain.lean",
+      "new_path": "LocalPerfectoid/Questions/Q26/TwentySixMainDefinitions.lean",
+      "start": 4291,
+      "end": 4724,
+      "declaration": "Question26"
+    },
+    {
+      "old_path": "LocalPerfectoid/ThirtyDual.lean",
+      "new_path": "LocalPerfectoid/Questions/Q30/ThirtyDualDefinitions.lean",
+      "start": 1452,
+      "end": 1701,
+      "declaration": "point"
+    },
+    {
+      "old_path": "LocalPerfectoid/AdicFibreResults.lean",
+      "new_path": "LocalPerfectoid/Shared/AdicFibreResultsDefinitions.lean",
+      "start": 771,
+      "end": 1829,
+      "declaration": "FibreCounterexample"
+    },
+    {
+      "old_path": "LocalPerfectoid/Problem35.lean",
+      "new_path": "LocalPerfectoid/Questions/Q35/Problem35Definitions.lean",
+      "start": 770,
+      "end": 1292,
+      "declaration": "NoStableReplacement"
+    },
+    {
+      "old_path": "LocalPerfectoid/AdicTowerResults.lean",
+      "new_path": "LocalPerfectoid/Questions/Q40/AdicTowerResultsDefinitions.lean",
+      "start": 3224,
+      "end": 5089,
+      "declaration": "IdentityTowerCounterexample"
+    }
+  ],
+  "questions": {
+    "1": {
+      "number": 1,
+      "title": "Uniform Banach fields",
+      "status": "new answer",
+      "scope": "A uniform nonarchimedean Banach ring whose underlying ring is a field admits a complete multiplicative norm inducing its original topology.",
+      "challenge": "LocalPerfectoid/Questions/Q01/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q01/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q01/UniformStatements.lean",
+        "LocalPerfectoid/Questions/Q01/UniformHuber.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question01.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "2": {
+      "number": 2,
+      "title": "Uniform perfectoid rational covers",
+      "status": "new scoped counterexamples",
+      "scope": "This independent target is the uniform equal-characteristic rational-cover statement. The solution also imports the mixed-characteristic and geometric variants. The presentation is nonsheafy; the sheafification interpretation is in SCOPE.md.",
+      "challenge": "LocalPerfectoid/Questions/Q02/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q02/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Shared/Solution.lean",
+        "LocalPerfectoid/Shared/ScottishBook.lean",
+        "LocalPerfectoid/Shared/StableDescent.lean",
+        "LocalPerfectoid/Shared/MixedResults.lean",
+        "LocalPerfectoid/Questions/Q02/MixedGluing.lean",
+        "LocalPerfectoid/Shared/MixedSpace.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question02.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "3": {
+      "number": 3,
+      "title": "Finite-group invariants",
+      "status": "known answer formalized",
+      "scope": "Continuous finite-group invariants of a complete Hausdorff perfectoid Tate ring are perfectoid, including group orders divisible by the prime.",
+      "challenge": "LocalPerfectoid/Questions/Q03/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q03/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q03/InvariantFixed.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question03.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "4": {
+      "number": 4,
+      "title": "A dense perfectoid Zariski open",
+      "status": "previously suggested example formalized",
+      "scope": "For every odd prime, a stably uniform sheafy Tate domain has a proper dense principal perfectoid open but is itself nonperfectoid.",
+      "challenge": "LocalPerfectoid/Questions/Q04/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q04/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q04/FibreStableOpen.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question04.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "5": {
+      "number": 5,
+      "title": "Witt-vector scalar extension",
+      "status": "new counterexample",
+      "scope": "At every prime, the Witt-vector tensor construction in the original question can fail stable uniformity.",
+      "challenge": "LocalPerfectoid/Questions/Q05/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q05/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q05/FiveMain.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question05.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "6": {
+      "number": 6,
+      "title": "Stable uniformity versus sousperfectoidness",
+      "status": "stronger example of a known obstruction",
+      "scope": "The shared witness for 6 and 21 rules out even a scalar-compatible retraction to the stably uniform nonperfectoid ring. The existence in 6 already follows from the known seminormality obstruction.",
+      "challenge": "LocalPerfectoid/Questions/Q06/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q06/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Shared/FibreStableResults.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question06.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "8": {
+      "number": 8,
+      "title": "Choice of integral elements",
+      "status": "known answer formalized",
+      "scope": "Sheafiness and uniformity of all completed rational sections are independent of the choice of integral elements. The statements allow general Huber rings.",
+      "challenge": "LocalPerfectoid/Questions/Q08/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q08/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Shared/OtherProblem8.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question08.sheafiness",
+        "ScottishBook.Question08.stableUniformity"
+      ],
+      "targets": [
+        "Sheafiness",
+        "StableUniformity"
+      ]
+    },
+    "9": {
+      "number": 9,
+      "title": "Finite \u00e9tale extension and stable uniformity",
+      "status": "new counterexample",
+      "scope": "The general Huber-pair question has a negative answer. The example is non-Tate and nonanalytic; the Tate variant is not settled here.",
+      "challenge": "LocalPerfectoid/Questions/Q09/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q09/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q09/NineMain.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question09.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "10": {
+      "number": 10,
+      "title": "Analytic does not imply Tate",
+      "status": "known answer formalized",
+      "scope": "A complete Huber domain can have a nonempty analytic spectrum without a topologically nilpotent unit.",
+      "challenge": "LocalPerfectoid/Questions/Q10/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q10/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q10/OtherProblem10.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question10.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "11": {
+      "number": 11,
+      "title": "Base change of a classical rigid open immersion",
+      "status": "new scoped counterexample",
+      "scope": "This is the separated Laurent-atlas and affinoid-test formulation of the classical rigid question. Its identification with the usual glued rigid category is explained in the proof note.",
+      "challenge": "LocalPerfectoid/Questions/Q11/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q11/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q11/ElevenMain.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question11.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "12": {
+      "number": 12,
+      "title": "Finite-group quotients of valuation spectra",
+      "status": "known answer formalized",
+      "scope": "Restriction of valuations identifies the orbit spaces with the spectra of invariant rings, for both Spa and Cont, with their quotient topologies.",
+      "challenge": "LocalPerfectoid/Questions/Q12/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q12/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q12/InvariantSpectra.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question12.adicSpectrum",
+        "ScottishBook.Question12.continuousSpectrum"
+      ],
+      "targets": [
+        "AdicSpectrum",
+        "ContinuousSpectrum"
+      ]
+    },
+    "16": {
+      "number": 16,
+      "title": "Compact-cover quotient obstruction",
+      "status": "partial: topology only",
+      "scope": "This target is the proved topological kernel obstruction for every compact cover. It is not a theorem about diamonds; the reduction from diamonds remains outside the Lean result.",
+      "challenge": "LocalPerfectoid/Questions/Q16/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q16/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q16/SixteenMain.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question16.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "17": {
+      "number": 17,
+      "title": "Maximal ideals under rational localization",
+      "status": "known answer formalized",
+      "scope": "There are counterexamples both for strongly noetherian rings and for perfectoid rings. The targets concern the canonical completed rational localization map.",
+      "challenge": "LocalPerfectoid/Questions/Q17/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q17/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q17/OtherNoetherian.lean",
+        "LocalPerfectoid/Questions/Q17/OtherPerfectoid.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question17.stronglyNoetherian",
+        "ScottishBook.Question17.perfectoid"
+      ],
+      "targets": [
+        "StronglyNoetherian",
+        "Perfectoid"
+      ]
+    },
+    "18": {
+      "number": 18,
+      "title": "A finite-level trace criterion",
+      "status": "partial: spectral tower criterion",
+      "scope": "The target is an exact criterion for a spectral tower completion. Constructing the tower from a local system is in prose; no general geometric monodromy classification is asserted.",
+      "challenge": "LocalPerfectoid/Questions/Q18/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q18/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q18/EighteenTower.lean",
+        "LocalPerfectoid/Questions/Q18/EighteenMain.lean",
+        "LocalPerfectoid/Questions/Q18/EighteenEtale.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question18.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "20": {
+      "number": 20,
+      "title": "Uniform completion of seminormal integral algebras",
+      "status": "partial: characteristic p",
+      "scope": "The uniform completion statement is proved for perfectoid Tate bases in characteristic p. The mixed-characteristic argument remains a mathematical proposal; the collision lemma is only one step.",
+      "challenge": "LocalPerfectoid/Questions/Q20/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q20/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q20/TwentyMain.lean",
+        "LocalPerfectoid/Questions/Q20/TwentyCollision.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question20.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "21": {
+      "number": 21,
+      "title": "Simultaneous approximation of residue-field roots",
+      "status": "partial: field-test counterexample and criterion",
+      "scope": "Perfectoid residue fields alone do not suffice. The criterion below is for complete uniform Tate rings in characteristic p. The motivating finite \u00e9tale tower case remains separate.",
+      "challenge": "LocalPerfectoid/Questions/Q21/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q21/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q21/ResidueCriterion.lean",
+        "LocalPerfectoid/Shared/FibreStableResults.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question21.counterexample",
+        "ScottishBook.Question21.rootCriterion"
+      ],
+      "targets": [
+        "Counterexample",
+        "RootCriterion"
+      ]
+    },
+    "22": {
+      "number": 22,
+      "title": "Finiteness under tilting",
+      "status": "new answer in the Tate setting",
+      "scope": "For continuous maps of complete Hausdorff perfectoid Tate rings at the same prime, module finiteness is preserved and reflected by tilting. An integral-perfectoid analogue is not asserted.",
+      "challenge": "LocalPerfectoid/Questions/Q22/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q22/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q22/FinitePreservation.lean",
+        "LocalPerfectoid/Questions/Q22/TiltFinite.lean",
+        "LocalPerfectoid/Shared/FiniteReflection.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question22.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "23": {
+      "number": 23,
+      "title": "An automorphism escaping the completed tame field",
+      "status": "new negative answer",
+      "scope": "The completed tame field is specified independently using ramification indices. For every prime, the universal implication in Problem 23 is false, even for an isometric automorphism.",
+      "challenge": "LocalPerfectoid/Questions/Q23/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q23/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Shared/TameStatements.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question23.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "24": {
+      "number": 24,
+      "title": "Nonflat perfectoid rational localization",
+      "status": "stronger instance of a known negative answer",
+      "scope": "The shared target with Problem 28 includes an explicitly nonzero, nonflat completed rational localization of a perfectoid Tate domain. This is stronger than the previously known general negative answer to 24.",
+      "challenge": "LocalPerfectoid/Questions/Q24/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q24/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Shared/Problem28.lean",
+        "LocalPerfectoid/Shared/MixedSpace.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question24.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "26": {
+      "number": 26,
+      "title": "Acyclicity without affinoidness",
+      "status": "new counterexample",
+      "scope": "A quasicompact nonaffinoid perfectoid space has acyclic locally finitely presented analytic modules. The core proof gives the stronger flasqueness result for every quasi-coherent analytic module.",
+      "challenge": "LocalPerfectoid/Questions/Q26/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q26/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q26/TwentySixMain.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question26.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "28": {
+      "number": 28,
+      "title": "A strict multiplier vanishing on a rational open",
+      "status": "new example",
+      "scope": "For every prime there is a perfectoid Tate domain and a strict multiplier with closed image which vanishes on a nonempty rational open. The target also records nonflatness. Mixed-characteristic examples are imported by Solution.",
+      "challenge": "LocalPerfectoid/Questions/Q28/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q28/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Shared/Problem28.lean",
+        "LocalPerfectoid/Shared/MixedSpace.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question28.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "30": {
+      "number": 30,
+      "title": "A derivation obstruction on the analytic stalk",
+      "status": "partial: obstruction criterion",
+      "scope": "This target is a sufficient criterion for the actual analytic stalk to be nonnoetherian. The required strongly noetherian example and its derivation witnesses are not yet formalized.",
+      "challenge": "LocalPerfectoid/Questions/Q30/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q30/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q30/ThirtyDual.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question30.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "32": {
+      "number": 32,
+      "title": "Sheafiness after perfectoid scalar extension",
+      "status": "new affirmative answer",
+      "scope": "The coefficient algebra is any strict Tate affinoid algebra over the perfectoid field, including singular and nonreduced algebras. Arbitrary real polyradii are outside this convention.",
+      "challenge": "LocalPerfectoid/Questions/Q32/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q32/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q32/IndMain32.lean",
+        "LocalPerfectoid/Questions/Q32/AnalyticTranslationMixed.lean",
+        "LocalPerfectoid/Questions/Q32/NilResults.lean",
+        "LocalPerfectoid/Questions/Q32/Desc32Principal.lean",
+        "LocalPerfectoid/Questions/Q32/Quot32AllFinite.lean",
+        "LocalPerfectoid/Questions/Q32/Desc32Tor.lean",
+        "LocalPerfectoid/Questions/Q32/Desc32Oka.lean",
+        "LocalPerfectoid/Questions/Q32/Desc32Affinoid.lean",
+        "LocalPerfectoid/Questions/Q32/IndWeier32Original.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question32.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "34": {
+      "number": 34,
+      "title": "Perfectoid completed fibres and a nonperfectoid total space",
+      "status": "new scoped counterexample",
+      "scope": "Fibres are categorical adic pullbacks over the completed residue pair, retaining its higher-rank valuation data. Under this convention the example contradicts the book\u2019s affinoid comment. The morphism is not finite.",
+      "challenge": "LocalPerfectoid/Questions/Q34/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q34/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Shared/AdicFibreResults.lean",
+        "LocalPerfectoid/Questions/Q34/FiniteAdicFibres.lean",
+        "LocalPerfectoid/Shared/Translation.lean",
+        "LocalPerfectoid/Questions/Q34/ReducedFibres.lean",
+        "LocalPerfectoid/Shared/Fibres.lean",
+        "LocalPerfectoid/Shared/Obstruction.lean",
+        "LocalPerfectoid/Questions/Q34/Tower.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question34.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "35": {
+      "number": 35,
+      "title": "Failure of a stably uniform replacement",
+      "status": "new negative answer",
+      "scope": "The target rules out a stably uniform replacement inducing a bijection on spectra together with the required compatible isomorphisms of completed residue fields.",
+      "challenge": "LocalPerfectoid/Questions/Q35/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q35/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q35/Problem35.lean",
+        "LocalPerfectoid/Questions/Q35/ConcreteObstruction.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question35.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "36": {
+      "number": 36,
+      "title": "When an endomorphism is an automorphism",
+      "status": "new answers to the proposed tests",
+      "scope": "Tame algebraicity is sufficient but unnecessary for continuous maps. Without continuity it is insufficient even for a map fixing the parameter; no parameter-image-only characterization can work.",
+      "challenge": "LocalPerfectoid/Questions/Q36/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q36/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Shared/TameStatements.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question36.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "37": {
+      "number": 37,
+      "title": "Excellence of a one-variable Tate algebra",
+      "status": "new counterexample",
+      "scope": "An excellent complete strongly noetherian Tate ring can have a nonexcellent one-variable Tate algebra. The field topology in the example is nonuniform; a noetherian ring of definition is not supplied.",
+      "challenge": "LocalPerfectoid/Questions/Q37/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q37/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q37/ThirtySeven.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question37.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "40": {
+      "number": 40,
+      "title": "Fibrewise perfectoid tilde-limits",
+      "status": "new negative answer to the general question",
+      "scope": "The constant identity tower has perfectoid tilde-limits on completed fibres but no perfectoid global tilde-limit. The motivating abelian-variety towers have additional hypotheses and remain separate.",
+      "challenge": "LocalPerfectoid/Questions/Q40/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q40/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q40/AdicTowerResults.lean",
+        "LocalPerfectoid/Questions/Q40/AdicTowerRingImage.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question40.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "7": {
+      "number": 7,
+      "title": "Uniform sheafy domains that are not stably uniform",
+      "status": "existing Birkbeck\u2013Torzewski solution, separate toolchain",
+      "scope": "Two complete uniform strongly sheafy Tate domains; the second bad chart remains a domain. No strongly noetherian counterexample is asserted.",
+      "challenge": "LocalPerfectoid/Questions/Q07/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q07/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q07/upstream"
+      ],
+      "separate_toolchain": true,
+      "solution_declarations": [],
+      "targets": [],
+      "upstream_revision": "2f45865e87d20dd460cc5a14d04850bf03be4570"
+    }
+  },
+  "original_modules": [
+    {
+      "old_path": "LocalPerfectoid/AdicFibreAtlas.lean",
+      "new_path": "LocalPerfectoid/Shared/AdicFibreAtlas.lean",
+      "questions": [
+        21,
+        34,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AdicFibreGauss.lean",
+      "new_path": "LocalPerfectoid/Shared/AdicFibreGauss.lean",
+      "questions": [
+        21,
+        34,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AdicFibrePushout.lean",
+      "new_path": "LocalPerfectoid/Shared/AdicFibrePushout.lean",
+      "questions": [
+        21,
+        34,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AdicFibreResidue.lean",
+      "new_path": "LocalPerfectoid/Shared/AdicFibreResidue.lean",
+      "questions": [
+        4,
+        6,
+        21,
+        34,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AdicFibreResults.lean",
+      "new_path": "LocalPerfectoid/Shared/AdicFibreResults.lean",
+      "questions": [
+        34,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AdicFibreSpace.lean",
+      "new_path": "LocalPerfectoid/Shared/AdicFibreSpace.lean",
+      "questions": [
+        21,
+        34,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AdicFibreUniform.lean",
+      "new_path": "LocalPerfectoid/Shared/AdicFibreUniform.lean",
+      "questions": [
+        34,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AdicTowerAtlas.lean",
+      "new_path": "LocalPerfectoid/Questions/Q40/AdicTowerAtlas.lean",
+      "questions": [
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AdicTowerColimit.lean",
+      "new_path": "LocalPerfectoid/Questions/Q40/AdicTowerColimit.lean",
+      "questions": [
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AdicTowerDensity.lean",
+      "new_path": "LocalPerfectoid/Shared/AdicTowerDensity.lean",
+      "questions": [
+        4,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AdicTowerGap.lean",
+      "new_path": "LocalPerfectoid/Shared/AdicTowerGap.lean",
+      "questions": [
+        4,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AdicTowerGerms.lean",
+      "new_path": "LocalPerfectoid/Shared/AdicTowerGerms.lean",
+      "questions": [
+        4,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AdicTowerLimit.lean",
+      "new_path": "LocalPerfectoid/Questions/Q40/AdicTowerLimit.lean",
+      "questions": [
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AdicTowerObstruction.lean",
+      "new_path": "LocalPerfectoid/Questions/Q40/AdicTowerObstruction.lean",
+      "questions": [
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AdicTowerPoints.lean",
+      "new_path": "LocalPerfectoid/Shared/AdicTowerPoints.lean",
+      "questions": [
+        4,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AdicTowerResults.lean",
+      "new_path": "LocalPerfectoid/Questions/Q40/AdicTowerResults.lean",
+      "questions": [
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AdicTowerRingImage.lean",
+      "new_path": "LocalPerfectoid/Questions/Q40/AdicTowerRingImage.lean",
+      "questions": [
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AdicTowerScale.lean",
+      "new_path": "LocalPerfectoid/Shared/AdicTowerScale.lean",
+      "questions": [
+        4,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AdicTowerTilde.lean",
+      "new_path": "LocalPerfectoid/Questions/Q40/AdicTowerTilde.lean",
+      "questions": [
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AllPrimes.lean",
+      "new_path": "LocalPerfectoid/Shared/AllPrimes.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AlmostStep.lean",
+      "new_path": "LocalPerfectoid/Shared/AlmostStep.lean",
+      "questions": [
+        2,
+        24,
+        28,
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AnalyticTranslationBaseChange.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/AnalyticTranslationBaseChange.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AnalyticTranslationDisc.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/AnalyticTranslationDisc.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AnalyticTranslationDomains.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/AnalyticTranslationDomains.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AnalyticTranslationField.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/AnalyticTranslationField.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AnalyticTranslationMixed.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/AnalyticTranslationMixed.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AnalyticTranslationMonomial.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/AnalyticTranslationMonomial.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AnalyticTranslationRational.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/AnalyticTranslationRational.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AnalyticTranslationSemistable.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/AnalyticTranslationSemistable.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AnalyticTranslationSplit.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/AnalyticTranslationSplit.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AnalyticTranslationSummand.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/AnalyticTranslationSummand.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/AnalyticTranslationTensor.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/AnalyticTranslationTensor.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/BlockShift.lean",
+      "new_path": "LocalPerfectoid/Shared/BlockShift.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Blocks.lean",
+      "new_path": "LocalPerfectoid/Shared/Blocks.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/BoundedRoots.lean",
+      "new_path": "LocalPerfectoid/Questions/Q22/BoundedRoots.lean",
+      "questions": [
+        22
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/CarryReduction.lean",
+      "new_path": "LocalPerfectoid/Questions/Q22/CarryReduction.lean",
+      "questions": [
+        22
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ChangeBound.lean",
+      "new_path": "LocalPerfectoid/Shared/ChangeBound.lean",
+      "questions": [
+        2,
+        24,
+        28,
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ChangeChart.lean",
+      "new_path": "LocalPerfectoid/Shared/ChangeChart.lean",
+      "questions": [
+        2,
+        24,
+        28,
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Common.lean",
+      "new_path": "LocalPerfectoid/Shared/Common.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/CompareChar.lean",
+      "new_path": "LocalPerfectoid/Shared/CompareChar.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        17,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ConcreteObstruction.lean",
+      "new_path": "LocalPerfectoid/Questions/Q35/ConcreteObstruction.lean",
+      "questions": [
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ConcreteObstructionApprox.lean",
+      "new_path": "LocalPerfectoid/Questions/Q35/ConcreteObstructionApprox.lean",
+      "questions": [
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ConcreteObstructionBranch.lean",
+      "new_path": "LocalPerfectoid/Questions/Q35/ConcreteObstructionBranch.lean",
+      "questions": [
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ConcreteObstructionCount.lean",
+      "new_path": "LocalPerfectoid/Questions/Q35/ConcreteObstructionCount.lean",
+      "questions": [
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ConcreteObstructionEnd.lean",
+      "new_path": "LocalPerfectoid/Questions/Q35/ConcreteObstructionEnd.lean",
+      "questions": [
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ConcreteObstructionLift.lean",
+      "new_path": "LocalPerfectoid/Questions/Q35/ConcreteObstructionLift.lean",
+      "questions": [
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ConcreteObstructionMaximum.lean",
+      "new_path": "LocalPerfectoid/Questions/Q35/ConcreteObstructionMaximum.lean",
+      "questions": [
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ConcreteObstructionPaths.lean",
+      "new_path": "LocalPerfectoid/Questions/Q35/ConcreteObstructionPaths.lean",
+      "questions": [
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ConcreteObstructionRank.lean",
+      "new_path": "LocalPerfectoid/Questions/Q35/ConcreteObstructionRank.lean",
+      "questions": [
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ConcreteObstructionSchwarz.lean",
+      "new_path": "LocalPerfectoid/Questions/Q35/ConcreteObstructionSchwarz.lean",
+      "questions": [
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ConcreteObstructionSlopes.lean",
+      "new_path": "LocalPerfectoid/Questions/Q35/ConcreteObstructionSlopes.lean",
+      "questions": [
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Counterexample.lean",
+      "new_path": "LocalPerfectoid/Shared/Counterexample.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Cover.lean",
+      "new_path": "LocalPerfectoid/Shared/Cover.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Desc32.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/Desc32.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Desc32Affinoid.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/Desc32Affinoid.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Desc32Base.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/Desc32Base.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Desc32Cover.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/Desc32Cover.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Desc32Criterion.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/Desc32Criterion.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Desc32Oka.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/Desc32Oka.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Desc32Principal.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/Desc32Principal.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Desc32Tor.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/Desc32Tor.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Desc32Tower.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/Desc32Tower.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Desc32Transfer.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/Desc32Transfer.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Descent.lean",
+      "new_path": "LocalPerfectoid/Shared/Descent.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/EighteenCriterion.lean",
+      "new_path": "LocalPerfectoid/Questions/Q18/EighteenCriterion.lean",
+      "questions": [
+        18
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/EighteenEtale.lean",
+      "new_path": "LocalPerfectoid/Questions/Q18/EighteenEtale.lean",
+      "questions": [
+        18
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/EighteenIntegral.lean",
+      "new_path": "LocalPerfectoid/Questions/Q18/EighteenIntegral.lean",
+      "questions": [
+        18
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/EighteenLevels.lean",
+      "new_path": "LocalPerfectoid/Questions/Q18/EighteenLevels.lean",
+      "questions": [
+        18
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/EighteenMain.lean",
+      "new_path": "LocalPerfectoid/Questions/Q18/EighteenMain.lean",
+      "questions": [
+        18
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/EighteenNewton.lean",
+      "new_path": "LocalPerfectoid/Questions/Q18/EighteenNewton.lean",
+      "questions": [
+        18
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/EighteenRoots.lean",
+      "new_path": "LocalPerfectoid/Questions/Q18/EighteenRoots.lean",
+      "questions": [
+        18
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/EighteenTower.lean",
+      "new_path": "LocalPerfectoid/Questions/Q18/EighteenTower.lean",
+      "questions": [
+        18
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/EighteenTrace.lean",
+      "new_path": "LocalPerfectoid/Questions/Q18/EighteenTrace.lean",
+      "questions": [
+        18
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ElevenAdmissibility.lean",
+      "new_path": "LocalPerfectoid/Questions/Q11/ElevenAdmissibility.lean",
+      "questions": [
+        11
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ElevenAtlas.lean",
+      "new_path": "LocalPerfectoid/Questions/Q11/ElevenAtlas.lean",
+      "questions": [
+        11
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ElevenBaseChange.lean",
+      "new_path": "LocalPerfectoid/Questions/Q11/ElevenBaseChange.lean",
+      "questions": [
+        11
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ElevenCompatibility.lean",
+      "new_path": "LocalPerfectoid/Questions/Q11/ElevenCompatibility.lean",
+      "questions": [
+        11
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ElevenCover.lean",
+      "new_path": "LocalPerfectoid/Questions/Q11/ElevenCover.lean",
+      "questions": [
+        11
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ElevenDisc.lean",
+      "new_path": "LocalPerfectoid/Questions/Q11/ElevenDisc.lean",
+      "questions": [
+        11
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ElevenField.lean",
+      "new_path": "LocalPerfectoid/Questions/Q11/ElevenField.lean",
+      "questions": [
+        11
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ElevenLaurent.lean",
+      "new_path": "LocalPerfectoid/Questions/Q11/ElevenLaurent.lean",
+      "questions": [
+        11
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ElevenMain.lean",
+      "new_path": "LocalPerfectoid/Questions/Q11/ElevenMain.lean",
+      "questions": [
+        11
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ElevenReduction.lean",
+      "new_path": "LocalPerfectoid/Questions/Q11/ElevenReduction.lean",
+      "questions": [
+        11
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ElevenResidue.lean",
+      "new_path": "LocalPerfectoid/Questions/Q11/ElevenResidue.lean",
+      "questions": [
+        11
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ElevenSeparated.lean",
+      "new_path": "LocalPerfectoid/Questions/Q11/ElevenSeparated.lean",
+      "questions": [
+        11
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Extended.lean",
+      "new_path": "LocalPerfectoid/Shared/Extended.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ExtendedPerfect.lean",
+      "new_path": "LocalPerfectoid/Shared/ExtendedPerfect.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FamilyRing.lean",
+      "new_path": "LocalPerfectoid/Questions/Q22/FamilyRing.lean",
+      "questions": [
+        22
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FibreStable.lean",
+      "new_path": "LocalPerfectoid/Shared/FibreStable.lean",
+      "questions": [
+        4,
+        6,
+        21,
+        34,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FibreStableAlgebra.lean",
+      "new_path": "LocalPerfectoid/Shared/FibreStableAlgebra.lean",
+      "questions": [
+        4,
+        6,
+        21,
+        32,
+        34,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FibreStableLocal.lean",
+      "new_path": "LocalPerfectoid/Shared/FibreStableLocal.lean",
+      "questions": [
+        4,
+        6,
+        21,
+        34,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FibreStableOpen.lean",
+      "new_path": "LocalPerfectoid/Questions/Q04/FibreStableOpen.lean",
+      "questions": [
+        4
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FibreStableOrigin.lean",
+      "new_path": "LocalPerfectoid/Shared/FibreStableOrigin.lean",
+      "questions": [
+        4,
+        6,
+        21,
+        34,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FibreStableResults.lean",
+      "new_path": "LocalPerfectoid/Shared/FibreStableResults.lean",
+      "questions": [
+        4,
+        6,
+        21
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FibreStableTop.lean",
+      "new_path": "LocalPerfectoid/Shared/FibreStableTop.lean",
+      "questions": [
+        4,
+        6,
+        21,
+        32,
+        34,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FibreStableTransfer.lean",
+      "new_path": "LocalPerfectoid/Shared/FibreStableTransfer.lean",
+      "questions": [
+        4,
+        6,
+        21,
+        34,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Fibres.lean",
+      "new_path": "LocalPerfectoid/Shared/Fibres.lean",
+      "questions": [
+        4,
+        6,
+        21,
+        32,
+        34,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FieldQuestions.lean",
+      "new_path": "LocalPerfectoid/Shared/FieldQuestions.lean",
+      "questions": [
+        1,
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiniteAdicFibres.lean",
+      "new_path": "LocalPerfectoid/Questions/Q34/FiniteAdicFibres.lean",
+      "questions": [
+        34
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiniteFibres.lean",
+      "new_path": "LocalPerfectoid/Questions/Q34/FiniteFibres.lean",
+      "questions": [
+        34
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FinitePower.lean",
+      "new_path": "LocalPerfectoid/Shared/FinitePower.lean",
+      "questions": [
+        2,
+        22,
+        24,
+        28,
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FinitePreservation.lean",
+      "new_path": "LocalPerfectoid/Questions/Q22/FinitePreservation.lean",
+      "questions": [
+        22
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiniteReflection.lean",
+      "new_path": "LocalPerfectoid/Shared/FiniteReflection.lean",
+      "questions": [
+        2,
+        22,
+        24,
+        28,
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Finiteness.lean",
+      "new_path": "LocalPerfectoid/Shared/Finiteness.lean",
+      "questions": [
+        2,
+        22,
+        24,
+        28,
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiveAnalytic.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FiveAnalytic.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiveBasic.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FiveBasic.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiveChart.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FiveChart.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiveChartMatch.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FiveChartMatch.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiveCompleted.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FiveCompleted.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiveControlled.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FiveControlled.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiveCoreReduced.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FiveCoreReduced.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiveIntegral.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FiveIntegral.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiveJapanese.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FiveJapanese.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiveMain.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FiveMain.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiveModel.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FiveModel.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiveModelNagata.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FiveModelNagata.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiveNegative.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FiveNegative.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiveNegativeConstants.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FiveNegativeConstants.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiveNegativeTate.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FiveNegativeTate.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiveNegativeWitt.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FiveNegativeWitt.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FivePadic.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FivePadic.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FivePositive.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FivePositive.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiveProduct.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FiveProduct.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiveQuestion.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FiveQuestion.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiveSplitting.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FiveSplitting.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiveTate.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FiveTate.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiveTensor.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FiveTensor.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FiveTransport.lean",
+      "new_path": "LocalPerfectoid/Questions/Q05/FiveTransport.lean",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FractionBounds.lean",
+      "new_path": "LocalPerfectoid/Shared/FractionBounds.lean",
+      "questions": [
+        2,
+        24,
+        28,
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/FractionStep.lean",
+      "new_path": "LocalPerfectoid/Shared/FractionStep.lean",
+      "questions": [
+        2,
+        24,
+        28,
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/GaussRelation.lean",
+      "new_path": "LocalPerfectoid/Shared/GaussRelation.lean",
+      "questions": [
+        2,
+        24,
+        28,
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Gen32.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/Gen32.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Gen32Disc.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/Gen32Disc.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Gen32Tensor.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/Gen32Tensor.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/GluedDisc.lean",
+      "new_path": "LocalPerfectoid/Questions/Q35/GluedDisc.lean",
+      "questions": [
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/GluedDiscGauss.lean",
+      "new_path": "LocalPerfectoid/Questions/Q35/GluedDiscGauss.lean",
+      "questions": [
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/GluedDiscPoints.lean",
+      "new_path": "LocalPerfectoid/Questions/Q35/GluedDiscPoints.lean",
+      "questions": [
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/GluedDiscRing.lean",
+      "new_path": "LocalPerfectoid/Questions/Q35/GluedDiscRing.lean",
+      "questions": [
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/GluedDiscUniform.lean",
+      "new_path": "LocalPerfectoid/Questions/Q35/GluedDiscUniform.lean",
+      "questions": [
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/GluedDiscWitness.lean",
+      "new_path": "LocalPerfectoid/Questions/Q35/GluedDiscWitness.lean",
+      "questions": [
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Good.lean",
+      "new_path": "LocalPerfectoid/Shared/Good.lean",
+      "questions": [
+        2,
+        24,
+        28,
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/GridPower.lean",
+      "new_path": "LocalPerfectoid/Shared/GridPower.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/IndAct32.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/IndAct32.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/IndAct32Shift.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/IndAct32Shift.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/IndAlg32.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/IndAlg32.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/IndAlg32Coordinates.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/IndAlg32Coordinates.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/IndAlg32Presentation.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/IndAlg32Presentation.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/IndAlg32Step.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/IndAlg32Step.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/IndDiff32.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/IndDiff32.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/IndEnv32.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/IndEnv32.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/IndIdeals32.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/IndIdeals32.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/IndLaur32.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/IndLaur32.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/IndLaur32Strict.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/IndLaur32Strict.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/IndLift32.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/IndLift32.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/IndLower32.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/IndLower32.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/IndMain32.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/IndMain32.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/IndRegular32.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/IndRegular32.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/IndTop32.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/IndTop32.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/IndTransport32.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/IndTransport32.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/IndWeier32.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/IndWeier32.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/IndWeier32Base.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/IndWeier32Base.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/IndWeier32Original.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/IndWeier32Original.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/InnerCharts.lean",
+      "new_path": "LocalPerfectoid/Shared/InnerCharts.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/InvariantFixed.lean",
+      "new_path": "LocalPerfectoid/Questions/Q03/InvariantFixed.lean",
+      "questions": [
+        3
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/InvariantRoots.lean",
+      "new_path": "LocalPerfectoid/Questions/Q03/InvariantRoots.lean",
+      "questions": [
+        3
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/InvariantSpectra.lean",
+      "new_path": "LocalPerfectoid/Questions/Q12/InvariantSpectra.lean",
+      "questions": [
+        12
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Kill.lean",
+      "new_path": "LocalPerfectoid/Shared/Kill.lean",
+      "questions": [
+        2,
+        24,
+        28,
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Lattice.lean",
+      "new_path": "LocalPerfectoid/Shared/Lattice.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ManyFractions.lean",
+      "new_path": "LocalPerfectoid/Shared/ManyFractions.lean",
+      "questions": [
+        2,
+        24,
+        28,
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/MixedBase.lean",
+      "new_path": "LocalPerfectoid/Shared/MixedBase.lean",
+      "questions": [
+        2,
+        24,
+        28
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/MixedCharts.lean",
+      "new_path": "LocalPerfectoid/Shared/MixedCharts.lean",
+      "questions": [
+        2,
+        24,
+        28
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/MixedCover.lean",
+      "new_path": "LocalPerfectoid/Shared/MixedCover.lean",
+      "questions": [
+        2,
+        24,
+        28,
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/MixedFrobenius.lean",
+      "new_path": "LocalPerfectoid/Shared/MixedFrobenius.lean",
+      "questions": [
+        2,
+        24,
+        28,
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/MixedGluing.lean",
+      "new_path": "LocalPerfectoid/Questions/Q02/MixedGluing.lean",
+      "questions": [
+        2
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/MixedGood.lean",
+      "new_path": "LocalPerfectoid/Shared/MixedGood.lean",
+      "questions": [
+        2,
+        24,
+        28
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/MixedInner.lean",
+      "new_path": "LocalPerfectoid/Shared/MixedInner.lean",
+      "questions": [
+        2,
+        24,
+        28,
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/MixedObstruction.lean",
+      "new_path": "LocalPerfectoid/Shared/MixedObstruction.lean",
+      "questions": [
+        2,
+        24,
+        28,
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/MixedOuter.lean",
+      "new_path": "LocalPerfectoid/Shared/MixedOuter.lean",
+      "questions": [
+        2,
+        24,
+        28,
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/MixedResults.lean",
+      "new_path": "LocalPerfectoid/Shared/MixedResults.lean",
+      "questions": [
+        2,
+        24,
+        28
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/MixedRoots.lean",
+      "new_path": "LocalPerfectoid/Shared/MixedRoots.lean",
+      "questions": [
+        2,
+        24,
+        28,
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/MixedSpace.lean",
+      "new_path": "LocalPerfectoid/Shared/MixedSpace.lean",
+      "questions": [
+        2,
+        24,
+        28
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/MixedVanishing.lean",
+      "new_path": "LocalPerfectoid/Shared/MixedVanishing.lean",
+      "questions": [
+        2,
+        24,
+        28,
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NilArtin.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/NilArtin.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NilCoordinates.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/NilCoordinates.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NilLocalAlgebra.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/NilLocalAlgebra.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NilLocalization.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/NilLocalization.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NilLocalizationBasic.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/NilLocalizationBasic.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NilLocalizationLinear.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/NilLocalizationLinear.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NilLocalizationPush.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/NilLocalizationPush.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NilResults.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/NilResults.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NilSheafy.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/NilSheafy.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NilSheafyCoordinates.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/NilSheafyCoordinates.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NilSheafyExact.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/NilSheafyExact.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NilSheafyTransfer.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/NilSheafyTransfer.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NilTensor.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/NilTensor.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NilTensorBasic.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/NilTensorBasic.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NilTensorPi.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/NilTensorPi.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NineBound.lean",
+      "new_path": "LocalPerfectoid/Shared/NineBound.lean",
+      "questions": [
+        5,
+        9
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NineChart.lean",
+      "new_path": "LocalPerfectoid/Shared/NineChart.lean",
+      "questions": [
+        5,
+        9
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NineComplete.lean",
+      "new_path": "LocalPerfectoid/Questions/Q09/NineComplete.lean",
+      "questions": [
+        9
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NineCoord.lean",
+      "new_path": "LocalPerfectoid/Questions/Q09/NineCoord.lean",
+      "questions": [
+        9
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NineCoordModule.lean",
+      "new_path": "LocalPerfectoid/Questions/Q09/NineCoordModule.lean",
+      "questions": [
+        9
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NineCoordPolynomial.lean",
+      "new_path": "LocalPerfectoid/Questions/Q09/NineCoordPolynomial.lean",
+      "questions": [
+        9
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NineLift.lean",
+      "new_path": "LocalPerfectoid/Questions/Q09/NineLift.lean",
+      "questions": [
+        9
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NineMain.lean",
+      "new_path": "LocalPerfectoid/Questions/Q09/NineMain.lean",
+      "questions": [
+        9
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NineModule.lean",
+      "new_path": "LocalPerfectoid/Questions/Q09/NineModule.lean",
+      "questions": [
+        9
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NineNagata.lean",
+      "new_path": "LocalPerfectoid/Questions/Q09/NineNagata.lean",
+      "questions": [
+        9
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NineNegative.lean",
+      "new_path": "LocalPerfectoid/Questions/Q09/NineNegative.lean",
+      "questions": [
+        9
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NineQuestion.lean",
+      "new_path": "LocalPerfectoid/Shared/NineQuestion.lean",
+      "questions": [
+        5,
+        9
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NineShift.lean",
+      "new_path": "LocalPerfectoid/Questions/Q09/NineShift.lean",
+      "questions": [
+        9
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NineSquare.lean",
+      "new_path": "LocalPerfectoid/Questions/Q09/NineSquare.lean",
+      "questions": [
+        9
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NineTensor.lean",
+      "new_path": "LocalPerfectoid/Questions/Q09/NineTensor.lean",
+      "questions": [
+        9
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/NineTopology.lean",
+      "new_path": "LocalPerfectoid/Questions/Q09/NineTopology.lean",
+      "questions": [
+        9
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Nonunit.lean",
+      "new_path": "LocalPerfectoid/Shared/Nonunit.lean",
+      "questions": [
+        2,
+        24,
+        28,
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Obstruction.lean",
+      "new_path": "LocalPerfectoid/Shared/Obstruction.lean",
+      "questions": [
+        34,
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/OtherAnalytic.lean",
+      "new_path": "LocalPerfectoid/Questions/Q10/OtherAnalytic.lean",
+      "questions": [
+        10
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/OtherContraction.lean",
+      "new_path": "LocalPerfectoid/Questions/Q17/OtherContraction.lean",
+      "questions": [
+        17
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/OtherLaurent.lean",
+      "new_path": "LocalPerfectoid/Questions/Q10/OtherLaurent.lean",
+      "questions": [
+        10
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/OtherNoetherian.lean",
+      "new_path": "LocalPerfectoid/Questions/Q17/OtherNoetherian.lean",
+      "questions": [
+        17
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/OtherPerfectoid.lean",
+      "new_path": "LocalPerfectoid/Questions/Q17/OtherPerfectoid.lean",
+      "questions": [
+        17
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/OtherProblem10.lean",
+      "new_path": "LocalPerfectoid/Questions/Q10/OtherProblem10.lean",
+      "questions": [
+        10
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/OtherProblem8.lean",
+      "new_path": "LocalPerfectoid/Shared/OtherProblem8.lean",
+      "questions": [
+        5,
+        8,
+        9
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/OtherSeries.lean",
+      "new_path": "LocalPerfectoid/Shared/OtherSeries.lean",
+      "questions": [
+        10,
+        17
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/OtherStandard.lean",
+      "new_path": "LocalPerfectoid/Shared/OtherStandard.lean",
+      "questions": [
+        5,
+        8,
+        9
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Outer.lean",
+      "new_path": "LocalPerfectoid/Shared/Outer.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/OuterCharts.lean",
+      "new_path": "LocalPerfectoid/Shared/OuterCharts.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/OuterLift.lean",
+      "new_path": "LocalPerfectoid/Shared/OuterLift.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/PerfectPoly.lean",
+      "new_path": "LocalPerfectoid/Shared/PerfectPoly.lean",
+      "questions": [
+        20,
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/PerfectPolyCompletion.lean",
+      "new_path": "LocalPerfectoid/Shared/PerfectPolyCompletion.lean",
+      "questions": [
+        20,
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/PerfectPolyFrob.lean",
+      "new_path": "LocalPerfectoid/Shared/PerfectPolyFrob.lean",
+      "questions": [
+        20,
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/PerfectoidRetract.lean",
+      "new_path": "LocalPerfectoid/Shared/PerfectoidRetract.lean",
+      "questions": [
+        2,
+        24,
+        28,
+        32,
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/PerfectoidStable.lean",
+      "new_path": "LocalPerfectoid/Shared/PerfectoidStable.lean",
+      "questions": [
+        2,
+        24,
+        28,
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Problem.lean",
+      "new_path": "LocalPerfectoid/Shared/Problem.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Problem28.lean",
+      "new_path": "LocalPerfectoid/Shared/Problem28.lean",
+      "questions": [
+        2,
+        24,
+        28,
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Problem35.lean",
+      "new_path": "LocalPerfectoid/Questions/Q35/Problem35.lean",
+      "questions": [
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Quot32.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/Quot32.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Quot32AllFinite.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/Quot32AllFinite.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Quot32Finite.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/Quot32Finite.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Quot32Nil.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/Quot32Nil.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Quot32Present.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/Quot32Present.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/RankCompletion.lean",
+      "new_path": "LocalPerfectoid/Questions/Q35/RankCompletion.lean",
+      "questions": [
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/RankTransfer.lean",
+      "new_path": "LocalPerfectoid/Questions/Q35/RankTransfer.lean",
+      "questions": [
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/RationalChart.lean",
+      "new_path": "LocalPerfectoid/Shared/RationalChart.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        17,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ReducedFibres.lean",
+      "new_path": "LocalPerfectoid/Questions/Q34/ReducedFibres.lean",
+      "questions": [
+        34
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ResidueApprox.lean",
+      "new_path": "LocalPerfectoid/Questions/Q35/ResidueApprox.lean",
+      "questions": [
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ResidueCriterion.lean",
+      "new_path": "LocalPerfectoid/Questions/Q21/ResidueCriterion.lean",
+      "questions": [
+        21
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ResidueReal.lean",
+      "new_path": "LocalPerfectoid/Questions/Q35/ResidueReal.lean",
+      "questions": [
+        35
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/RootPolynomial.lean",
+      "new_path": "LocalPerfectoid/Shared/RootPolynomial.lean",
+      "questions": [
+        2,
+        24,
+        28,
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ScalarField.lean",
+      "new_path": "LocalPerfectoid/Shared/ScalarField.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        17,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ScottishBook.lean",
+      "new_path": "LocalPerfectoid/Shared/ScottishBook.lean",
+      "questions": [
+        2,
+        4
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/SharpApproximation.lean",
+      "new_path": "LocalPerfectoid/Shared/SharpApproximation.lean",
+      "questions": [
+        2,
+        24,
+        28,
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/SharpCarry.lean",
+      "new_path": "LocalPerfectoid/Questions/Q22/SharpCarry.lean",
+      "questions": [
+        22
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/SharpDigit.lean",
+      "new_path": "LocalPerfectoid/Questions/Q22/SharpDigit.lean",
+      "questions": [
+        22
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/SingleFraction.lean",
+      "new_path": "LocalPerfectoid/Shared/SingleFraction.lean",
+      "questions": [
+        2,
+        24,
+        28,
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/SixteenArrow.lean",
+      "new_path": "LocalPerfectoid/Questions/Q16/SixteenArrow.lean",
+      "questions": [
+        16
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/SixteenGluing.lean",
+      "new_path": "LocalPerfectoid/Questions/Q16/SixteenGluing.lean",
+      "questions": [
+        16
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/SixteenMain.lean",
+      "new_path": "LocalPerfectoid/Questions/Q16/SixteenMain.lean",
+      "questions": [
+        16
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/SixteenSpace.lean",
+      "new_path": "LocalPerfectoid/Questions/Q16/SixteenSpace.lean",
+      "questions": [
+        16
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Solution.lean",
+      "new_path": "LocalPerfectoid/Shared/Solution.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/SpaCover.lean",
+      "new_path": "LocalPerfectoid/Shared/SpaCover.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Sparse.lean",
+      "new_path": "LocalPerfectoid/Shared/Sparse.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/SparseAmbient.lean",
+      "new_path": "LocalPerfectoid/Shared/SparseAmbient.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/SparseAnalytic.lean",
+      "new_path": "LocalPerfectoid/Shared/SparseAnalytic.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/SparseElements.lean",
+      "new_path": "LocalPerfectoid/Shared/SparseElements.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/SparseGauss.lean",
+      "new_path": "LocalPerfectoid/Shared/SparseGauss.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/SparseInner.lean",
+      "new_path": "LocalPerfectoid/Shared/SparseInner.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/SparseOuter.lean",
+      "new_path": "LocalPerfectoid/Shared/SparseOuter.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/SparseRetraction.lean",
+      "new_path": "LocalPerfectoid/Shared/SparseRetraction.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/SparseShift.lean",
+      "new_path": "LocalPerfectoid/Shared/SparseShift.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/StableDescent.lean",
+      "new_path": "LocalPerfectoid/Shared/StableDescent.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameAbstract.lean",
+      "new_path": "LocalPerfectoid/Shared/TameAbstract.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameBase.lean",
+      "new_path": "LocalPerfectoid/Shared/TameBase.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameBasis.lean",
+      "new_path": "LocalPerfectoid/Shared/TameBasis.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameBound.lean",
+      "new_path": "LocalPerfectoid/Shared/TameBound.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameConcrete.lean",
+      "new_path": "LocalPerfectoid/Shared/TameConcrete.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameDescent.lean",
+      "new_path": "LocalPerfectoid/Shared/TameDescent.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameEmbed.lean",
+      "new_path": "LocalPerfectoid/Shared/TameEmbed.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameEscape.lean",
+      "new_path": "LocalPerfectoid/Shared/TameEscape.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameField.lean",
+      "new_path": "LocalPerfectoid/Shared/TameField.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameFinite.lean",
+      "new_path": "LocalPerfectoid/Shared/TameFinite.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameImage.lean",
+      "new_path": "LocalPerfectoid/Shared/TameImage.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameIndex.lean",
+      "new_path": "LocalPerfectoid/Shared/TameIndex.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameMain.lean",
+      "new_path": "LocalPerfectoid/Shared/TameMain.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameModel.lean",
+      "new_path": "LocalPerfectoid/Shared/TameModel.lean",
+      "questions": [
+        1,
+        5,
+        23,
+        26,
+        36,
+        37
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameObstruct.lean",
+      "new_path": "LocalPerfectoid/Shared/TameObstruct.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameRamification.lean",
+      "new_path": "LocalPerfectoid/Shared/TameRamification.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameRange.lean",
+      "new_path": "LocalPerfectoid/Shared/TameRange.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameRecover.lean",
+      "new_path": "LocalPerfectoid/Shared/TameRecover.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameResidue.lean",
+      "new_path": "LocalPerfectoid/Shared/TameResidue.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameRoot.lean",
+      "new_path": "LocalPerfectoid/Shared/TameRoot.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameSeparable.lean",
+      "new_path": "LocalPerfectoid/Shared/TameSeparable.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameSeparate.lean",
+      "new_path": "LocalPerfectoid/Shared/TameSeparate.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameSeries.lean",
+      "new_path": "LocalPerfectoid/Shared/TameSeries.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameStatements.lean",
+      "new_path": "LocalPerfectoid/Shared/TameStatements.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameTrans.lean",
+      "new_path": "LocalPerfectoid/Shared/TameTrans.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TameTrivial.lean",
+      "new_path": "LocalPerfectoid/Shared/TameTrivial.lean",
+      "questions": [
+        23,
+        36
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Taylor32.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/Taylor32.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Taylor32Chart.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/Taylor32Chart.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Taylor32Disc.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/Taylor32Disc.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Taylor32Strict.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/Taylor32Strict.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Taylor32Tame.lean",
+      "new_path": "LocalPerfectoid/Questions/Q32/Taylor32Tame.lean",
+      "questions": [
+        32
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Theorem.lean",
+      "new_path": "LocalPerfectoid/Shared/Theorem.lean",
+      "questions": [
+        2,
+        4,
+        6,
+        21,
+        24,
+        28,
+        32,
+        34,
+        35,
+        40
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ThirtyDual.lean",
+      "new_path": "LocalPerfectoid/Questions/Q30/ThirtyDual.lean",
+      "questions": [
+        30
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ThirtyEvaluation.lean",
+      "new_path": "LocalPerfectoid/Questions/Q30/ThirtyEvaluation.lean",
+      "questions": [
+        30
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ThirtySeven.lean",
+      "new_path": "LocalPerfectoid/Questions/Q37/ThirtySeven.lean",
+      "questions": [
+        37
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ThirtySevenExample.lean",
+      "new_path": "LocalPerfectoid/Questions/Q37/ThirtySevenExample.lean",
+      "questions": [
+        37
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ThirtySevenExcellent.lean",
+      "new_path": "LocalPerfectoid/Questions/Q37/ThirtySevenExcellent.lean",
+      "questions": [
+        37
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ThirtySevenExcellentAlgebra.lean",
+      "new_path": "LocalPerfectoid/Questions/Q37/ThirtySevenExcellentAlgebra.lean",
+      "questions": [
+        37
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ThirtySevenExcellentGeneric.lean",
+      "new_path": "LocalPerfectoid/Questions/Q37/ThirtySevenExcellentGeneric.lean",
+      "questions": [
+        37
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ThirtySevenExcellentOpen.lean",
+      "new_path": "LocalPerfectoid/Questions/Q37/ThirtySevenExcellentOpen.lean",
+      "questions": [
+        37
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ThirtySevenExcellentSpread.lean",
+      "new_path": "LocalPerfectoid/Questions/Q37/ThirtySevenExcellentSpread.lean",
+      "questions": [
+        37
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ThirtySevenField.lean",
+      "new_path": "LocalPerfectoid/Questions/Q37/ThirtySevenField.lean",
+      "questions": [
+        37
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ThirtySevenFieldCoeff.lean",
+      "new_path": "LocalPerfectoid/Questions/Q37/ThirtySevenFieldCoeff.lean",
+      "questions": [
+        37
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ThirtySevenFormal.lean",
+      "new_path": "LocalPerfectoid/Questions/Q37/ThirtySevenFormal.lean",
+      "questions": [
+        37
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ThirtySevenFormalAlgebra.lean",
+      "new_path": "LocalPerfectoid/Questions/Q37/ThirtySevenFormalAlgebra.lean",
+      "questions": [
+        37
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ThirtySevenFormalSeries.lean",
+      "new_path": "LocalPerfectoid/Questions/Q37/ThirtySevenFormalSeries.lean",
+      "questions": [
+        37
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ThirtySevenGraph.lean",
+      "new_path": "LocalPerfectoid/Questions/Q37/ThirtySevenGraph.lean",
+      "questions": [
+        37
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ThirtySevenQuestion.lean",
+      "new_path": "LocalPerfectoid/Questions/Q37/ThirtySevenQuestion.lean",
+      "questions": [
+        37
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ThirtySevenRoot.lean",
+      "new_path": "LocalPerfectoid/Questions/Q37/ThirtySevenRoot.lean",
+      "questions": [
+        37
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ThirtySevenStrong.lean",
+      "new_path": "LocalPerfectoid/Questions/Q37/ThirtySevenStrong.lean",
+      "questions": [
+        37
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/ThirtyStalk.lean",
+      "new_path": "LocalPerfectoid/Questions/Q30/ThirtyStalk.lean",
+      "questions": [
+        30
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TiltFinite.lean",
+      "new_path": "LocalPerfectoid/Questions/Q22/TiltFinite.lean",
+      "questions": [
+        22
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Tower.lean",
+      "new_path": "LocalPerfectoid/Questions/Q34/Tower.lean",
+      "questions": [
+        34
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/Translation.lean",
+      "new_path": "LocalPerfectoid/Shared/Translation.lean",
+      "questions": [
+        32,
+        34
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TwentyAlgebra.lean",
+      "new_path": "LocalPerfectoid/Questions/Q20/TwentyAlgebra.lean",
+      "questions": [
+        20
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TwentyCollision.lean",
+      "new_path": "LocalPerfectoid/Questions/Q20/TwentyCollision.lean",
+      "questions": [
+        20
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TwentyMain.lean",
+      "new_path": "LocalPerfectoid/Questions/Q20/TwentyMain.lean",
+      "questions": [
+        20
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TwentyQuestion.lean",
+      "new_path": "LocalPerfectoid/Questions/Q20/TwentyQuestion.lean",
+      "questions": [
+        20
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TwentySixCoh.lean",
+      "new_path": "LocalPerfectoid/Questions/Q26/TwentySixCoh.lean",
+      "questions": [
+        26
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TwentySixData.lean",
+      "new_path": "LocalPerfectoid/Questions/Q26/TwentySixData.lean",
+      "questions": [
+        26
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TwentySixField.lean",
+      "new_path": "LocalPerfectoid/Questions/Q26/TwentySixField.lean",
+      "questions": [
+        26
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TwentySixGeometry.lean",
+      "new_path": "LocalPerfectoid/Questions/Q26/TwentySixGeometry.lean",
+      "questions": [
+        26
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TwentySixIntegral.lean",
+      "new_path": "LocalPerfectoid/Questions/Q26/TwentySixIntegral.lean",
+      "questions": [
+        26
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TwentySixLift.lean",
+      "new_path": "LocalPerfectoid/Questions/Q26/TwentySixLift.lean",
+      "questions": [
+        26
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TwentySixMain.lean",
+      "new_path": "LocalPerfectoid/Questions/Q26/TwentySixMain.lean",
+      "questions": [
+        26
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TwentySixObstruction.lean",
+      "new_path": "LocalPerfectoid/Questions/Q26/TwentySixObstruction.lean",
+      "questions": [
+        26
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TwentySixPerfectoid.lean",
+      "new_path": "LocalPerfectoid/Questions/Q26/TwentySixPerfectoid.lean",
+      "questions": [
+        26
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TwentySixSections.lean",
+      "new_path": "LocalPerfectoid/Questions/Q26/TwentySixSections.lean",
+      "questions": [
+        26
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TwentySixSheaf.lean",
+      "new_path": "LocalPerfectoid/Questions/Q26/TwentySixSheaf.lean",
+      "questions": [
+        26
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TwentySixSheafColimit.lean",
+      "new_path": "LocalPerfectoid/Questions/Q26/TwentySixSheafColimit.lean",
+      "questions": [
+        26
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TwentySixSheafOver.lean",
+      "new_path": "LocalPerfectoid/Questions/Q26/TwentySixSheafOver.lean",
+      "questions": [
+        26
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TwentySixSheafPresentation.lean",
+      "new_path": "LocalPerfectoid/Questions/Q26/TwentySixSheafPresentation.lean",
+      "questions": [
+        26
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/TwentyTopology.lean",
+      "new_path": "LocalPerfectoid/Questions/Q20/TwentyTopology.lean",
+      "questions": [
+        20
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/UniformChange.lean",
+      "new_path": "LocalPerfectoid/Questions/Q01/UniformChange.lean",
+      "questions": [
+        1
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/UniformFactor.lean",
+      "new_path": "LocalPerfectoid/Questions/Q01/UniformFactor.lean",
+      "questions": [
+        1
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/UniformHuber.lean",
+      "new_path": "LocalPerfectoid/Questions/Q01/UniformHuber.lean",
+      "questions": [
+        1
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/UniformMain.lean",
+      "new_path": "LocalPerfectoid/Questions/Q01/UniformMain.lean",
+      "questions": [
+        1
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/UniformMetric.lean",
+      "new_path": "LocalPerfectoid/Questions/Q01/UniformMetric.lean",
+      "questions": [
+        1
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/UniformNormalize.lean",
+      "new_path": "LocalPerfectoid/Questions/Q01/UniformNormalize.lean",
+      "questions": [
+        1
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/UniformPerturb.lean",
+      "new_path": "LocalPerfectoid/Questions/Q01/UniformPerturb.lean",
+      "questions": [
+        1
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/UniformProduct.lean",
+      "new_path": "LocalPerfectoid/Questions/Q01/UniformProduct.lean",
+      "questions": [
+        1
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/UniformStatements.lean",
+      "new_path": "LocalPerfectoid/Questions/Q01/UniformStatements.lean",
+      "questions": [
+        1
+      ]
+    },
+    {
+      "old_path": "LocalPerfectoid/UniformSup.lean",
+      "new_path": "LocalPerfectoid/Questions/Q01/UniformSup.lean",
+      "questions": [
+        1
+      ]
+    }
+  ],
+  "separate_toolchain_prefix": "LocalPerfectoid/Questions/Q07/",
+  "historical_log_paths": [
+    "fields-verification.log",
+    "intrinsic18-nanoda.log",
+    "intrinsic18-paranoid.log",
+    "intrinsic18-verification.log",
+    "nanoda.log",
+    "paranoid.log",
+    "parts16-20-nanoda.log",
+    "parts16-20-paranoid.log",
+    "parts16-20-verification.log",
+    "problem11-nanoda.log",
+    "problem11-paranoid.log",
+    "problem11-verification.log",
+    "problem26-nanoda.log",
+    "problem26-paranoid.log",
+    "problem26-verification.log",
+    "problem32-nanoda.log",
+    "problem32-paranoid.log",
+    "problem37-nanoda.log",
+    "problem37-paranoid.log",
+    "problem37-verification.log",
+    "problem5-nanoda.log",
+    "problem5-paranoid.log",
+    "problem5-verification.log",
+    "problem9-nanoda.log",
+    "problem9-paranoid.log",
+    "problem9-verification.log",
+    "supplement-nanoda.log",
+    "supplement-paranoid.log",
+    "tame-nanoda.log",
+    "tame-paranoid.log",
+    "traces-stalks-nanoda.log",
+    "traces-stalks-paranoid.log",
+    "traces-stalks-verification.log",
+    "uniform-nanoda.log",
+    "uniform-paranoid.log",
+    "verification.log"
+  ],
+  "preserved_binary_paths": [
+    "notes/Problem11.pdf",
+    "notes/Problem26.pdf",
+    "notes/Problem32.pdf",
+    "notes/Problem37.pdf",
+    "notes/Problem5.pdf",
+    "notes/Problem9.pdf",
+    "notes/Problems1-23-36.pdf",
+    "notes/ScottishBookNotes.pdf",
+    "notes/review/Problems9-11-review.pdf"
+  ]
+}

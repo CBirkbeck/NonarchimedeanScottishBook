@@ -1,0 +1,36 @@
+{
+  "paperforge": {
+    "repository": "https://github.com/roed-math/paperforge",
+    "commit": "e6affebffbcc5eb05f17cc3ba57cdf3ff5c618ad",
+    "compatibility_patch": "patches/paperforge-compatibility.patch",
+    "patch_sha256": "8ae86026afade17f82fc17daf0d3ad7db52f1c9deabb9c0581c58143786fe079"
+  },
+  "reference_instance": {
+    "repository": "https://github.com/CBirkbeck/uniform-sheafy-tate-domains",
+    "commit": "052607b2a781bfd005427fc8f7e9c38202090af9"
+  },
+  "pretext": "2.45.0",
+  "python": ">=3.11",
+  "instance_adjustments": [
+    "Unnumbered question environment converted to a bold paragraph by literal rewrites.",
+    "Unused Runestone exercise services disabled; no core or validator checks bypassed.",
+    "Latin Modern mono font replaces the optional Inconsolata package.",
+    "AMS abstract precedes the title; the running title is shortened.",
+    "Web dependencies and mathematical fonts are copied locally for offline use.",
+    "Global equation numbers and numeric citation labels match the canonical LaTeX source.",
+    "Web UI icons use the bundled Material Symbols font."
+  ],
+  "web_assets": {
+    "@fontsource-variable/inconsolata": "5.3.1",
+    "@fontsource-variable/open-sans": "5.3.1",
+    "@fontsource/material-symbols-outlined": "5.3.13",
+    "@fontsource/pt-serif": "5.3.1",
+    "@mathjax/mathjax-newcm-font": "4.1.3",
+    "lunr": "2.3.9",
+    "mathjax": "4.1.3"
+  },
+  "lean_sources": {
+    "theorem_commit": "a2363fa4ef848f9783896321d1ec950e2fd9a00f",
+    "question_layout_commit": "db21d80464e4f428a1ab319bef0c4a6615d994de"
+  }
+}

@@ -1,0 +1,19 @@
+module
+
+public import LocalPerfectoid.Questions.Q37.Challenge
+public import LocalPerfectoid.Questions.Q37.ThirtySeven
+
+@[expose] public section
+noncomputable section
+
+
+
+namespace ScottishBook.Question37
+
+theorem solution : Statement := by
+  exact LocalPerfectoid.ScottishBook.answer37
+
+end ScottishBook.Question37
+end
+
+#check LocalPerfectoid.ScottishBook.problem37

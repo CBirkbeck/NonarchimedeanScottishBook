@@ -5,7 +5,7 @@ $$
  T_n=K\langle X_1,\ldots,X_n\rangle,\qquad
  C=A\langle X_1,\ldots,X_n\rangle,\qquad B=T_n/J .
 $$
-We claim that $A\widehat\otimes_K B$ is sheafy. We allow every ideal $J$, including those for which $B$ is nonreduced. Here affinoid means a quotient of a finite-variable unit-radius Tate algebra. The [Lean theorem](../LocalPerfectoid/IndMain32.lean) proves the full conclusion by [scalar finite differences](Problem32.pdf). This earlier argument uses a formal variable instead and has no separate Lean verification.
+We claim that $A\widehat\otimes_K B$ is sheafy. We allow every ideal $J$, including those for which $B$ is nonreduced. Here affinoid means a quotient of a finite-variable unit-radius Tate algebra. The [Lean theorem](../LocalPerfectoid/Questions/Q32/IndMain32.lean) proves the full conclusion by [scalar finite differences](Problem32.pdf). This earlier argument uses a formal variable instead and has no separate Lean verification.
 
 The key step is a norm estimate for a single operator $t-H$ on a finite module. We translate the variable $t$ by a small indeterminate. A monic polynomial annihilating $H$ then supplies a lower bound. A finite succession of Laurent covers suffices to make this bound work, including on the boundaries of the original rational charts.
 

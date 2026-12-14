@@ -1,0 +1,95 @@
+# Question-oriented source layout
+
+The [question index](LocalPerfectoid/Questions/README.md) provides a directory for
+every question from 1 to 40. Twenty-nine questions have implemented results;
+twenty-eight use the parent Lean project and Question 7 preserves its independent
+upstream project. Eleven README-only directories identify questions without
+formalized challenge or solution files. The index distinguishes scoped new
+results, known answers and partial results.
+
+## What moved
+
+The starting revision is
+`a2363fa4ef848f9783896321d1ec950e2fd9a00f`. Its 353 original proof modules under
+`LocalPerfectoid/` are relocated according to their dependency closures:
+
+- Modules used by only one implemented question live under
+  `LocalPerfectoid/Questions/QNN/`.
+- Modules used by multiple questions live under `LocalPerfectoid/Shared/`.
+- The former `Problem7/` integration, audit script and pinned gitlink live under
+  `LocalPerfectoid/Questions/Q07/`. The upstream commit is unchanged.
+
+The [layout manifest](layout-manifest.json) records all old and new paths and the
+original commit. Existing namespaces and theorem names are unchanged. Imports
+use the new paths. There are no duplicate copies of the proofs or compatibility
+modules under the old flat paths.
+
+Twenty-six public definitions or simple helper definitions have been moved
+literally out of thirteen proof modules into corresponding `Definitions.lean`
+modules. The original proof modules import these definitions. This permits the
+new challenge targets to state the same predicates without importing their own
+final proof. All retained non-import source in the original proof modules,
+including proof bodies, is preserved.
+
+## What a challenge means here
+
+Each main-project `Challenge.lean` defines the proposition actually addressed by
+that question's existing formalization. These files contain no proof placeholders
+or new axioms. Each `Solution.lean` imports the challenge and the original proofs,
+then proves a named comparison in `ScottishBook.QuestionNN`.
+
+The targets retain the source hypotheses and limitations. For example, Question
+16 gives a topological obstruction, Question 18 a spectral-tower trace criterion,
+Question 20 a characteristic-p theorem, and Question 30 a sufficient criterion
+whose proposed example is not formalized. Question 21 retains the distinction
+between a residue-field counterexample and the motivating finite étale tower
+question. Their presence does not claim solutions of the full open problems.
+
+The main challenges can depend on supporting lemmas and common infrastructure.
+They are not Mathlib-only Comparator certificates. Static dependency checking
+ensures that a challenge does not import its corresponding final proof module
+or a new main-project question solution wrapper. The original shared Problem 2
+module named `Shared/Solution.lean` is a legitimate prerequisite for other
+questions and is distinguished from those wrappers.
+
+Question 7 is separate: its local entry points navigate the three existing
+upstream challenge/solution pairs. Its upstream challenge templates deliberately
+use the placeholders required by Comparator. The parent aggregate excludes the
+entire Q07 directory. Use the [Question 7 instructions](LocalPerfectoid/Questions/Q07/README.md)
+to certify the pinned project under Lean 4.33.0.
+
+## Build and verification
+
+`LocalPerfectoid.lean` imports all 28 main question solutions, which also import
+their challenges and all original main-project proof modules. The existing
+module-origin audit therefore covers the newly added comparison declarations as
+well as the relocated proofs, regardless of their namespaces.
+
+From the repository root:
+
+```bash
+python3 scripts/check_layout.py --check-relocation
+bash prepare.sh
+bash verify.sh
+```
+
+The first command checks import existence, cycles, aggregate coverage, challenge
+dependency separation, targets and comparison names. It also compares the moved
+source and extracted definitions with the original Git commit, and checks that
+the historical logs are unchanged. A full Git checkout of the original revision
+is required for this optional source-preservation mode. Without
+`--check-relocation`, the script checks the current layout alone.
+
+`verify.sh` performs the layout check, builds the main library and runs
+`Audit.lean`. The [GitHub Actions workflow](.github/workflows/lean.yml) runs the
+source-preservation check and a fresh pinned-toolchain build on pushes affecting
+Lean source or its build configuration, and on manual dispatch. Documentation-only
+commits do not restart this expensive build. Static checking does not establish
+Lean elaboration: use the current workflow result to assess the reorganized source
+tree. The existing verification logs remain historical records from before the
+reorganization.
+
+After a successful build, `bash replay.sh` replays the original thirteen root
+groups and the added [question comparisons](questions.json). No fresh replay
+result is inferred from the historical logs. Regenerate file digests after any
+source change with `python3 scripts/update_checksums.py`.

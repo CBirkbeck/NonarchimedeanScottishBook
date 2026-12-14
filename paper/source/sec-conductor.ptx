@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<section xml:id="sec-conductor">
+  <title>A common construction for Questions 34 and 40</title>
+  <p>
+    Fix an odd prime <m>p</m> and a perfectoid field <m>K</m> of characteristic <m>p</m>.
+Put <m>G=\mathbb Z[1/p]</m> and <m>T=U^2</m>. Inside <m>D=K\langle U^{G_{\geq0}}\rangle</m>,
+let
+<me>A=K\langle T^{1/p^\infty}\rangle,\qquad
+ I=\ker(A\xrightarrow{T\mapsto0}K),\qquad B=A\oplus UI.</me>
+Equivalently, the exponents allowed in <m>B</m> are
+<m>(2G)_{\geq0}\cup\{q\in G:q>1\}</m>. The rings <m>A</m> and <m>D</m> are
+perfectoid. The ring <m>B</m> is a complete uniform Tate domain and
+    <men xml:id="eq-conductor">TD\subset B,\qquad TD^\circ\subset B^\circ.</men>
+    It contains <m>T,TU,U^p</m>, but not <m>U</m>. In any perfect target the root <m>y</m>
+of the image of <m>U^p</m> must satisfy <m>Ty=TU</m>; in <m>B</m> this is impossible.
+  </p>
+  <proposition xml:id="prop-conductor">
+    <statement>
+      <p>
+        The ring <m>B</m> is stably uniform and not perfect. Consequently its adic
+spectrum is sheafy, although it has no perfectoid atlas.
+      </p>
+    </statement>
+    <proof>
+      <title>Proof sketch</title>
+      <p>
+        For a rational chart with denominator <m>s</m> and numerators <m>f_i</m>, suppose
+first that <m>T</m> becomes invertible. The map from <m>B</m> extends to <m>D</m> by
+<m>d\mapsto (Td)/T</m>, giving a perfectoid chart.
+Otherwise put <m>J=\sqrt{TB}</m>. Every positive monomial lies in <m>J</m>.
+Approximation by finite sums yields <m>u\in B</m> and <m>a_i\in B^\circ</m> with
+<m>1-su\in J</m> and <m>f_i-sa_i\in J</m>.
+Inside <m>D[1/s]</m> put <m>W=B^\circ[f_i/s]</m> and <m>V=D^\circ[f_i/s]</m>.
+For a scalar <m>w</m> with <m>0&lt;|w|&lt;1</m>, one obtains a single <m>N</m> such that
+        <men xml:id="eq-conductor-bound">w^N\bigl(V\cap B[1/s]\bigr)\subset W.</men>
+        Indeed, a power of each <m>f_i/s-a_i</m> is <m>T</m> times an element of <m>B[1/s]</m>.
+Clear its denominator once; this controls all higher powers, and a
+larger bound controls the finitely many lower powers. Multiply these
+finitely many bounds and use <xref ref="eq-conductor"/>.
+The uniform bound on the corresponding <m>D</m>-chart now transfers to
+the <m>B</m>-chart, first before completion and then after it.
+The full denominator estimate is in
+<xref ref="bib-SBNotes" detail="\texttt{AdicFibresLean.md}, section \textup{``Stable uniformity''}"/>.
+      </p>
+      <p>
+        Stable uniformity implies sheafiness <xref ref="bib-BV"/>. If a perfectoid atlas
+existed, characteristic-<m>p</m> roots would be unique on all its charts,
+agree on overlaps, and glue. This would make
+<m>B=\Gamma(\Spa(B,B^\circ),\cO)</m> perfect, contrary to the missing
+coefficient of <m>U</m>.
+      </p>
+    </proof>
+  </proposition>
+</section>

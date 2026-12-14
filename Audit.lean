@@ -1,6 +1,10 @@
 import Lean
 import LocalPerfectoid
 
+-- The aggregate imports every main-project question Solution and its Challenge.
+-- The origin audit includes the new ScottishBook.QuestionNN comparisons.
+-- Q07 keeps its separate toolchain and independent audit.
+
 /-!
 Fail on any non-standard transitive axiom used by a declaration from a project
 module. Modules are selected by origin, independently of declaration names.

@@ -1,6 +1,6 @@
 # Problem 22. The direct argument formalised in Lean
 
-The theorem `LocalPerfectoid.ScottishBook.problem22` in `LocalPerfectoid/FinitePreservation.lean` proves that for a continuous homomorphism $f:A\to B$ of perfectoid Tate rings at the same prime $p$,
+The theorem `LocalPerfectoid.ScottishBook.problem22` in `LocalPerfectoid/Questions/Q22/FinitePreservation.lean` proves that for a continuous homomorphism $f:A\to B$ of perfectoid Tate rings at the same prime $p$,
 
 $$
   f\text{ is finite}\quad\Longleftrightarrow\quad

@@ -47,7 +47,7 @@ $$
  z\in J,\quad \exists d\ge 0\ \forall k\ge 0,\ \pi^d z^k\in D
  \quad\Longrightarrow\quad \pi^n z\in D. \tag{2}
 $$
-Indeed the neighbourhoods $\pi^j D$ give the rational localisation topology. A subset $E$ is bounded precisely when $\pi^d E\subseteq D$ for some $d$. Apply this first to the powers and then to the set of all power-bounded elements. Uniformity is equivalent before and after separated completion. [NineChart](../LocalPerfectoid/NineChart.lean) checks this step without assuming that $\pi$ is a unit.
+Indeed the neighbourhoods $\pi^j D$ give the rational localisation topology. A subset $E$ is bounded precisely when $\pi^d E\subseteq D$ for some $d$. Apply this first to the powers and then to the set of all power-bounded elements. Uniformity is equivalent before and after separated completion. [NineChart](../LocalPerfectoid/Shared/NineChart.lean) checks this step without assuming that $\pi$ is a unit.
 
 Project to $R$, writing bars for images. In $\bar J=R[1/\bar s]$ the corresponding model $\bar D=R[\bar T/\bar s]$ is a finite type algebra over a field. For $\bar s=0$ the bound is automatic. Otherwise its integral closure $C$ in $\bar J$ is a finite $\bar D$-module by finiteness of normalisation. Each element satisfying the premise of (2) is almost integral over $\bar D$, hence integral since $\bar D$ is noetherian. The ascending chain
 $$
@@ -75,6 +75,6 @@ Cancelling $X^\ell$ modulo $\pi^{d+1}N$ contradicts (1). Thus this completed rat
 
 ## 5. The complete pairs and the Lean statement
 
-Take separated completions of $A$ and $B$. The finite free extension completes by base change, with the finite module topology, so it remains finite étale. The whole plus ring on the target is integral over the whole plus ring on the source. The adic spectra and their rational section rings are preserved by completion. In particular stable uniformity still holds downstairs and fails upstairs. This last step is proved in [NineComplete](../LocalPerfectoid/NineComplete.lean).
+Take separated completions of $A$ and $B$. The finite free extension completes by base change, with the finite module topology, so it remains finite étale. The whole plus ring on the target is integral over the whole plus ring on the source. The adic spectra and their rational section rings are preserved by completion. In particular stable uniformity still holds downstairs and fails upstairs. This last step is proved in [NineComplete](../LocalPerfectoid/Questions/Q09/NineComplete.lean).
 
-The proposition in [NineQuestion](../LocalPerfectoid/NineQuestion.lean) quantifies over all Huber pairs and finite étale maps. It compares uniformity of rational sections with the completed-chart condition. [NineMain](../LocalPerfectoid/NineMain.lean) proves both the complete counterexample and the negation of the original universal statement. The [audit](../Audit.lean) checks this exact type and the transitive axioms.
+The proposition in [NineQuestion](../LocalPerfectoid/Shared/NineQuestion.lean) quantifies over all Huber pairs and finite étale maps. It compares uniformity of rational sections with the completed-chart condition. [NineMain](../LocalPerfectoid/Questions/Q09/NineMain.lean) proves both the complete counterexample and the negation of the original universal statement. The [audit](../Audit.lean) checks this exact type and the transitive axioms.
