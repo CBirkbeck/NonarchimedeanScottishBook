@@ -6,8 +6,8 @@ public import LocalPerfectoid.Questions.Q02.BoundaryCompletion
 # Completing the annulus
 
 The circle exponents (a,b) correspond to u^(a+b) y^b on the annulus.
-Thus the outer endpoint multiplies the inner monomial by p^(-(a+b)).
-The normalised monomial is scaled by p^max(a+b,0).
+Thus the outer endpoint multiplies the inner monomial by d^(-(a+b)).
+The normalised monomial is scaled by d^max(a+b,0), where d² = p² p^(1/p).
 -/
 
 @[expose] public section
@@ -35,7 +35,8 @@ theorem height_zero (p : ℕ) : height (0 : circle p) = 0 := zero_add (0:ℚ)
 structure Model (e : GaussMap K M F) (p : ℕ) [Fact p.Prime] [IsAlgClosed K] where
   S : ChangeSystem e p
   L : Powers K p
-  hL : L.val 1 = p
+  hL : L.val 1 ^ 2 = (p:K)^2 * scalarRoots K p 1
+  hLsm : ‖L.val 1‖ < 1
   hs : ‖(p:K)‖ < 1
 
 namespace Model
@@ -67,7 +68,7 @@ theorem weight_zero (i : circle p) (h : height i = 0) : A.bd.weight i = 1 := by
   rw [h,neg_zero,A.L.zero]
 
 theorem scale_norm (i : circle p) : ‖A.scale i‖ * ‖A.bd.gen i‖ = 1 := by
-  have hp : ‖A.L.val 1‖ ≤ 1 := A.hL.symm ▸ A.hs.le
+  have hp : ‖A.L.val 1‖ ≤ 1 := A.hLsm.le
   rw [A.bd.norm_eq,A.bd.g_gen,A.bd.norm,A.bd.outer_gen]
   change ‖A.L.val (max (height i) 0)‖ * max 1 ‖A.L.val (-height i)‖ = 1
   rcases le_total (height i) 0 with h|h
@@ -101,20 +102,21 @@ theorem g_c (i : circle p) : A.bd.g (A.c i) = A.scale i • A.S.m i := by
   rfl
 
 omit [CompleteSpace K] [IsUltrametricDist F] in
-theorem test_power : A.scale (target p)^p = (p:K)^2 := by
+theorem test_power : (A.scale (target p)^p)^p = (p:K)^2 * scalarRoots K p 1 := by
   have hp : (0:ℚ) < p := Nat.cast_pos.mpr (Fact.out : p.Prime).pos
-  have he : height (target p) = 2 / (p:ℚ) := by
-    change (-1:ℚ)/p + 3/p = _
-    rw [← add_div]
+  have he : height (target p) = 2 / (p:ℚ) / (p:ℚ) := by
+    change (-1:ℚ)/p/p + 3/p/p = _
+    rw [← add_div,← add_div]
     norm_num
   rw [scale,max_eq_left (he ▸ (by positivity) : 0 ≤ height (target p)),
-    ← (A.L.pow (height_grid _) p).2,he,mul_div_cancel₀ _ hp.ne']
-  simpa only [Nat.cast_ofNat,A.hL] using A.L.val_natCast 2
+    ← pow_mul,← (A.L.pow (height_grid _) (p*p)).2,he,Nat.cast_mul,
+    mul_assoc,mul_div_cancel₀ _ hp.ne',mul_div_cancel₀ _ hp.ne',← A.hL]
+  simpa only [Nat.cast_ofNat] using A.L.val_natCast 2
 
 theorem test_value : A.bd.g (A.c (target p)) = A.scale (target p) • z e p (target p) := by
   rw [A.g_c,A.S.m_base]
-  change (p:ℚ)⁻¹ • (0 : ℕ →₀ ℚ) = 0
-  rw [smul_zero]
+  change (p:ℚ)⁻¹ • ((p:ℚ)⁻¹ • (0 : ℕ →₀ ℚ)) = 0
+  rw [smul_zero,smul_zero]
 
 def ui (p : ℕ) : circle p := ⟨U,(U_mem p).1⟩
 
@@ -132,12 +134,11 @@ theorem u_unit : IsUnit A.u := by
   rw [u,← A.bd.gen_add,show ui p + ⟨-U,h⟩ = (0:circle p) from Subtype.ext (add_neg_cancel U),
     A.bd.gen_zero]
 
-theorem u_outer [CharZero K] : 1 < A.bd.outer A.u := by
+theorem u_outer : 1 < A.bd.outer A.u := by
   rw [u,A.bd.outer_gen]
   change 1 < ‖A.L.val (-height (ui p))‖
-  rw [A.L.neg (height_grid _),show height (ui p) = 1 from add_zero (1:ℚ),A.hL,norm_inv]
-  exact one_lt_inv₀ (norm_pos_iff.mpr (Nat.cast_ne_zero.mpr
-    (Fact.out : p.Prime).ne_zero)) |>.mpr A.hs
+  rw [A.L.neg (height_grid _),show height (ui p) = 1 from add_zero (1:ℚ),norm_inv]
+  exact (one_lt_inv₀ (norm_pos_iff.mpr (A.L.ne_zero (grid_one p)))).mpr A.hLsm
 
 end Model
 end ScottishBook.Question02.Toric

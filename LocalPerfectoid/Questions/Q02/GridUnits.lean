@@ -1,6 +1,7 @@
 module
 
-public import LocalPerfectoid.Questions.Q02.AnnulusCriterion
+public import LocalPerfectoid.Questions.Q02.MonomialTowers
+public import LocalPerfectoid.Questions.Q02.TriangularCriterion
 public import LocalPerfectoid.Shared.GridPower
 
 /-!

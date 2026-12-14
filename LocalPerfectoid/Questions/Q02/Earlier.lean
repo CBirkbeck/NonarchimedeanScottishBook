@@ -69,11 +69,7 @@ theorem neutral_b (i : circle p) {j : ℕ} (hj : code p i ≤ j) (n : ℕ) :
     exact Finsupp.notMem_support_iff.mp (fun h => hj.not_gt (earlier_roots i.val l h))
   rw [(S.data i).2]
   cases n with
-  | zero =>
-    have hp : (p:D e p) ∈ Z := by
-      rw [← map_natCast (scalar e (circle p))]
-      exact neutral_scalar e p j _
-    exact Z.pow_mem (Z.mul_mem hp (hm 0)) _
+  | zero => exact Z.pow_mem (Z.mul_mem (neutral_scalar e p j _) (hm 0)) _
   | succ n =>
     rw [small]
     exact Z.mul_mem (neutral_scalar e p j _) (hm n)

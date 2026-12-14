@@ -51,16 +51,17 @@ def special : circle p :=
     by norm_num, fun _ => grid_zero p⟩
 
 variable [Fact p.Prime]
-def target : circle p := ⟨root p (special p).val,root_circle (special p).property⟩
+def target : circle p := ⟨root p (root p (special p).val),
+  root_circle (root_circle (special p).property)⟩
 
 theorem target_neg : (target p).val.1 < 0 := by
   have hp : (0:ℚ) < p := Nat.cast_pos.mpr (Fact.out : p.Prime).pos
-  exact div_neg_of_neg_of_pos neg_one_lt_zero hp
+  exact div_neg_of_neg_of_pos (div_neg_of_neg_of_pos neg_one_lt_zero hp) hp
 
-theorem target_power : z e p (target p)^p = z e p (special p) := by
+theorem target_power : (z e p (target p)^p)^p = z e p (special p) := by
   apply Subtype.ext
-  rw [z,monomial_pow]
-  exact congrArg e.X (root_pow p _)
+  rw [z,← pow_mul,monomial_pow,mul_smul]
+  exact congrArg e.X ((congrArg (p • ·) (root_pow p _)).trans (root_pow p _))
 
 section Project
 variable [CompleteSpace K]

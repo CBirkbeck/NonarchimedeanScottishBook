@@ -18,7 +18,7 @@ open TauCeti.ValuationSpectrum TauCeti.Huber TauCeti.Perfectoid ScottishBook.Que
 
 /-- A natural number of norm strictly between zero and one has
 infinitely many distinct powers, even when tested in a target ring. -/
-private theorem charZero_of_small_nat {R T : Type*} [CommRing R] [NormedCommRing T]
+theorem charZero_of_small_nat {R T : Type*} [CommRing R] [NormedCommRing T]
     [NormMulClass T] [NormOneClass T] (φ : R →+* T) (p : ℕ)
     (hn : 0 < ‖(p:T)‖) (hs : ‖(p:T)‖ < 1) : CharZero R := by
   apply charZero_of_inj_zero

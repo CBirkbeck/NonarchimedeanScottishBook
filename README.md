@@ -6,7 +6,7 @@ Start with the [index of all forty questions](LocalPerfectoid/Questions/README.m
 
 **Problems 1, 23 and 36.** The [five-page proof](notes/Problems1-23-36.pdf) covers the uniform Banach field theorem and endomorphisms of the completed algebraic closure of $\mathbf F_p((t))$. The [question file](LocalPerfectoid/Shared/FieldQuestions.lean) states the comparison targets before the solutions are imported. The [statement review](STATEMENTS.md) records the conventions and remaining limitations for these and the earlier entries.
 
-**Problem 2 has a Lean-checked negative answer even for stably uniform, sheafy presentations.** For every odd prime, [sheafy_Cp](LocalPerfectoid/Questions/Q02/Sheafy.lean) gives a complete Tate domain over $\mathbf C_p$ with two perfectoid rational charts and nonperfectoid global sections. The [Lean proof guide](notes/Problem2Lean.md) explains the direct Frobenius obstruction. The separate [six-page argument](notes/Problem2Sheafy.pdf) treats all primes and the optimal splitting constant $p^{p/(p-1)}$ in prose.
+**Problem 2 has a Lean-checked negative answer even for stably uniform, sheafy presentations.** For every prime, [negative_answer](LocalPerfectoid/Questions/Q02/PerfectoidSpace.lean) gives a complete Tate domain over $\mathbf C_p$ with two perfectoid rational charts and nonperfectoid global sections. The [Lean proof guide](notes/Problem2Lean.md) explains the direct Frobenius obstruction. The separate [six-page argument](notes/Problem2Sheafy.pdf) studies the optimal splitting constant $p^{p/(p-1)}$ in prose.
 
 **The two earlier Lean counterexamples to Problem 2 are uniform.** The source is a complete Hausdorff uniform Tate domain with nonempty adic spectrum. Its rational cover is indexed by eight opens. Every completed rational localisation in that cover is perfectoid, for every pair of definition. On each nonempty member, Lean constructs an isomorphism of pre-adic spaces to a sheafy affinoid perfectoid model. The source fails to be perfectoid at any prime.
 
@@ -32,7 +32,7 @@ The Lean column links to formal statements. The additional mathematical argument
 | 2 | [`solution`](LocalPerfectoid/Shared/Solution.lean), [`uniform_counterexample`](LocalPerfectoid/Shared/ScottishBook.lean) | Nonsheafy uniform counterexamples at every prime in equal characteristic. See the [construction](PROOF.md) and [failure of sheafiness](LocalPerfectoid/Shared/Descent.lean). |
 | 2 | [`problem2_mixed_obstruction`](LocalPerfectoid/Questions/Q02/MixedGluing.lean), [`problem2_mixed`](LocalPerfectoid/Shared/MixedResults.lean) | Nonsheafy uniform counterexamples over every $\mathbf C_p$. [Rational stability](LocalPerfectoid/Shared/PerfectoidStable.lean) is proved for arbitrary perfectoid Tate rings. See the [proof](notes/MixedGluingLean.md). |
 | 2 | [`problem2_sheafy` and `problem2_stably_uniform`](LocalPerfectoid/Shared/StableDescent.lean) | In characteristic $p$, the unique local roots glue on a sheafy presentation. The [two criteria](notes/Problem2Gap.md) give a numerical bound and a closed-image test on the tilt. |
-| 2, mixed characteristic | [`sheafy_over`, `sheafy_Cp`, `sheafy_C3`](LocalPerfectoid/Questions/Q02/Sheafy.lean) | For every odd prime, a complete stably uniform sheafy Tate domain has a perfectoid rational cover by two opens and is nonperfectoid at every prime. [Geometric statement](LocalPerfectoid/Questions/Q02/Geometric.lean) · [Stable uniformity from an exact perfectoid square](LocalPerfectoid/Questions/Q02/StableSquare.lean) · [Proof guide](notes/Problem2Lean.md). |
+| 2, mixed characteristic | [`negative_answer`](LocalPerfectoid/Questions/Q02/PerfectoidSpace.lean), [`sheafy_over`, `sheafy_Cp`](LocalPerfectoid/Questions/Q02/Sheafy.lean) | For every prime, a complete stably uniform sheafy Tate domain has a perfectoid rational cover by two opens and is nonperfectoid at every prime. [Geometric statement](LocalPerfectoid/Questions/Q02/Geometric.lean) · [Stable uniformity from an exact perfectoid square](LocalPerfectoid/Questions/Q02/StableSquare.lean) · [Proof guide](notes/Problem2Lean.md). |
 | 3 | [`problem3`](LocalPerfectoid/Questions/Q03/InvariantFixed.lean) | For a complete Hausdorff perfectoid Tate ring, the fixed ring of a continuous finite group action is perfectoid. [Orbit coefficients](LocalPerfectoid/Questions/Q03/InvariantRoots.lean) treat groups of order divisible by $p$. |
 | 4 | [`problem4_three`](LocalPerfectoid/Questions/Q04/FibreStableOpen.lean) | There exists a nonperfectoid stably uniform sheafy Tate domain with a proper dense principal Zariski open covered by perfectoid affinoids. |
 | 5 | [`problem5` and `complete_example`](LocalPerfectoid/Questions/Q05/FiveMain.lean) | Stable uniformity can fail after extension by Witt vectors and $p$-adic completion, for every prime. Both inputs are complete Hausdorff. [Proof](notes/Problem5.pdf). |
@@ -95,6 +95,10 @@ import LocalPerfectoid
 open LocalPerfectoid.ScottishBook
 #print LocalPerfectoid.Statement
 #print MixedObstructionOver
+#print ScottishBook.Question02.PerfectoidSpaceCounterexample
+#check ScottishBook.Question02.negative_answer
+#check ScottishBook.Question02.perfectoid_space_over
+#print axioms ScottishBook.Question02.negative_answer
 #print NoStableReplacement
 #print NonfiniteFibreCounterexample
 #print Tower.IdentityTowerCounterexample

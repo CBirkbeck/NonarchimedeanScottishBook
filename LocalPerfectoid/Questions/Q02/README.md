@@ -1,6 +1,6 @@
 # Problem 2 — Locality of perfectoidness
 
-**Status.** [Lean proves the negative answer](Sheafy.lean) for stably uniform sheafy presentations in mixed characteristic at every odd prime. The [separate proof for review](../../../notes/Problem2Sheafy.pdf) treats every prime.
+**Status.** [Lean proves the negative answer](PerfectoidSpace.lean) for stably uniform sheafy presentations in mixed characteristic at every prime, including two.
 
 The question asks whether a complete Tate Huber pair `(A, A⁺)` whose associated space is perfectoid must have a perfectoid ring `A`. The [case audit and proof note](Research.md) distinguishes every variant mentioned in the book. The earlier Lean counterexamples have nonsheafy presentations. [SCOPE.md](../../../SCOPE.md) explains the associated-space convention and the boundary of the Lean geometric statements.
 
@@ -10,7 +10,7 @@ The question asks whether a complete Tate Huber pair `(A, A⁺)` whose associate
 | Uniform, characteristic `p` | Negative; the complete uniform domain here has a perfectoid rational cover and fails sheafiness. |
 | Uniform, mixed characteristic | Negative; the corresponding example exists over every `ℂ_p` and also fails sheafiness. |
 | Sheafy or stably uniform, characteristic `p` | Positive; the known descent argument is formalized in `Shared/StableDescent.lean`. |
-| Sheafy or stably uniform, mixed characteristic | Negative. [`sheafy_C3`](Sheafy.lean) is an unconditional witness, and `sheafy_over` works over all complete algebraically closed nonarchimedean fields of mixed characteristic with odd residue prime. |
+| Sheafy or stably uniform, mixed characteristic | Negative. [`negative_answer`](PerfectoidSpace.lean) gives examples over every $\mathbf C_p$. The theorem `perfectoid_space_over` works over every complete algebraically closed nonarchimedean field of mixed characteristic. |
 | Sheafy, with affinoid perfectoid tilt | Positive by the existing affinoid-untilt theorem. |
 | An affinoid subdomain of one affinoid perfectoid space | Positive by Kedlaya's 10 September 2020 observation, with the actual affinoid presentation and its global sections. |
 
@@ -21,15 +21,15 @@ The question asks whether a complete Tate Huber pair `(A, A⁺)` whose associate
 
 - `ScottishBook.Question02.solution`
 
-The challenge displays the quantified ring structures, the failure of Frobenius and perfectoidness, and all eight completed rational localisations and the covering condition. It imports upstream definitions and no final proof module. Its target is the uniform characteristic-`p` counterexample. The new two-chart example is separate from this formal target.
+The challenge displays the quantified ring structures, the failure of Frobenius and perfectoidness, and all eight completed rational localisations and the covering condition. It imports upstream definitions and no final proof module. Its target is the uniform characteristic-`p` counterexample. The new two-chart example has a separate [statement and proof](PerfectoidSpace.lean) using `ScottishBook.Question26.IsPerfectoidSpace` from the independent [Question 26 statement](../Q26/Challenge.lean).
 
 ## The two-chart example
 
 The [standalone proof](../../../notes/Problem2Sheafy.md) changes the gluing map on a perfectoid circle. The tilted difference has dense proper image, while the untilted difference admits bounded linear splittings. Section 5 recovers the completed Laurent charts and §6 proves stable uniformity. The optimal splitting constant attains the critical value in the [gap theorem](../../../notes/Problem2Gap.md).
 
-The [Lean proof guide](../../../notes/Problem2Lean.md) explains the direct signed construction. The main theorem is [`ScottishBook.Question02.Toric.sheafy_over`](Sheafy.lean). Its [geometric conclusion](Geometric.lean) includes nonemptiness, failure of perfectoidness at every prime and, for every pair of definition, an adic space whose restrictions to the nonempty members of a two-open rational cover have perfectoid affinoid models.
+The [Lean proof guide](../../../notes/Problem2Lean.md) explains the direct signed construction. The main theorem is [`ScottishBook.Question02.negative_answer`](PerfectoidSpace.lean). The stronger description of the two charts is [`ScottishBook.Question02.Toric.sheafy_over`](Sheafy.lean). Its [geometric conclusion](Geometric.lean) includes nonemptiness, failure of perfectoidness at every prime and, for every pair of definition, an adic space whose restrictions to the nonempty members of a two-open rational cover have perfectoid affinoid models.
 
-[Disc.lean](Disc.lean) and [MonomialTowers.lean](MonomialTowers.lean) construct the disc, the overlap and the corrected torus towers. [AnnulusRing.lean](AnnulusRing.lean) constructs the completed annulus with two endpoint norms. [Generation.lean](Generation.lean) and [LastIndex.lean](LastIndex.lean) verify generation and the coefficient tests, discharging the hypotheses of the [triangular criterion](TriangularCriterion.lean).
+[Disc.lean](Disc.lean) and [MonomialTowers.lean](MonomialTowers.lean) construct the disc, the overlap and the corrected torus towers. [AnnulusRing.lean](AnnulusRing.lean) constructs the completed annulus with two endpoint norms. [Generation.lean](Generation.lean) and [LastIndex.lean](LastIndex.lean) verify generation and the coefficient tests, discharging the hypotheses of the [two-root criterion](DeepCriterion.lean). [DeepEstimate.lean](DeepEstimate.lean) bounds the quadratic error even at two. [SecondRoot.lean](SecondRoot.lean) and [DeepObstruction.lean](DeepObstruction.lean) exclude two successive integral roots modulo $p$.
 
 [Twist.lean](Twist.lean) constructs the corrected unit towers. [Triangular.lean](Triangular.lean) proves density of the changed restriction by recovering the old variables one stage at a time. [TwistDegrees.lean](TwistDegrees.lean) proves the coefficient tests for powers of either sign. The underlying [toric criterion](ToricCriterion.lean) also applies when the density and coefficient tests are obtained by other means.
 

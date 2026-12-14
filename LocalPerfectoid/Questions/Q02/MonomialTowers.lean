@@ -90,13 +90,13 @@ theorem torus_pow (i n : ℕ) : torus e p i (n+1)^p = torus e p i n := by
   exact monoTower_pow e (p := p) ⟨W i,(W_mem p i).1⟩ n
 
 def discRoot (p : ℕ) [Fact p.Prime] (i : ℕ) : B e p :=
-  monomial e (disc p) ⟨_,roots_disc (W_mem p i) 1⟩
+  monomial e (disc p) ⟨_,roots_disc (W_mem p i) 2⟩
 
 theorem discRoot_norm (p : ℕ) [Fact p.Prime] (i : ℕ) :
     ‖discRoot e p i‖ = 1 := e.norm_X _
 
 theorem discRoot_restrict (i : ℕ) :
-    restrict e p (discRoot e p i) = (torus e p i 1 : D e p) := rfl
+    restrict e p (discRoot e p i) = (torus e p i 2 : D e p) := rfl
 
 variable [IsAlgClosed K]
 
@@ -126,30 +126,40 @@ theorem uniform_delta (hs : ‖(p:K)‖ < 1) :
   rw [← h,norm_pow]
   exact pow_le_of_le_one (norm_nonneg _) he.le (Fact.out : p.Prime).ne_zero
 
-def small (i : circle p) : ℕ → D e p
-  | 0 => ((p : D e p) * z e p i)^p
-  | n+1 => scalar e (circle p) (scalarRoots K p n) * monoTower e i n
+/-- The first coefficient has norm |p|^(1+1/p). -/
+def amplitude (K : Type) [NontriviallyNormedField K] [IsAlgClosed K]
+    (p : ℕ) [Fact p.Prime] (n : ℕ) := scalarRoots K p n * scalarRoots K p (n+1)
 
-theorem small_one (i : circle p) : small e i 1 = (p : D e p) * z e p i := by
-  change scalar e (circle p) (p:K) * z e p i = _
-  rw [map_natCast]
+def small (i : circle p) : ℕ → D e p
+  | 0 => (scalar e (circle p) (amplitude K p 0) * z e p i)^p
+  | n+1 => scalar e (circle p) (amplitude K p n) * monoTower e i n
+
+theorem small_one (i : circle p) :
+    small e i 1 = scalar e (circle p) (amplitude K p 0) * z e p i := rfl
 
 theorem small_pow (i : circle p) (n : ℕ) : small e i (n+1)^p = small e i n := by
   cases n with
-  | zero => rw [small_one]; rfl
-  | succ n => rw [small,mul_pow,← map_pow,scalarRoots_step,monoTower_pow]; rfl
+  | zero => rfl
+  | succ n =>
+    rw [small,mul_pow,← map_pow,amplitude,mul_pow,scalarRoots_step,
+      scalarRoots_step,monoTower_pow]
+    rfl
 
 theorem small_norm (i : circle p) (n : ℕ) :
-    ‖small e i (n+1)‖ = ‖scalarRoots K p n‖ := by
-  rw [small,norm_mul,monoTower_norm,mul_one]
+    ‖small e i (n+1)‖ = ‖scalarRoots K p n‖ * ‖scalarRoots K p (n+1)‖ := by
+  rw [small,norm_mul,monoTower_norm,mul_one,← norm_mul]
   exact e.norm_C _
 
 theorem small_lt (hs : ‖(p:K)‖ < 1) (i : circle p) (n : ℕ) : ‖small e i n‖ < 1 := by
+  have h (m : ℕ) : ‖small e i (m+1)‖ < 1 := by
+    rw [small_norm]
+    exact (mul_le_of_le_one_right (norm_nonneg _) (scalarRoots_small hs _).le).trans_lt
+      (scalarRoots_small hs _)
   cases n with
   | zero =>
-    rw [← small_pow e i 0,norm_pow,small_norm]
-    exact pow_lt_one₀ (norm_nonneg _) (scalarRoots_small hs _) (Fact.out : p.Prime).ne_zero
-  | succ n => rw [small_norm]; exact scalarRoots_small hs _
+    rw [← small_pow e i 0,norm_pow]
+    exact pow_lt_one₀ (norm_nonneg _) (h 0) (Fact.out : p.Prime).ne_zero
+  | succ n => exact h n
 
 variable [IsUltrametricDist F] [CompleteSpace F]
 

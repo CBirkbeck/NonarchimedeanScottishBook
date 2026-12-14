@@ -93,11 +93,12 @@ def triangular : Triangular A.bd.g.toRingHom A.S.T where
       intro j hj
       exact hi j (earlier_roots i.val l hj)
     cases n with
-    | zero => exact R.pow_mem (R.mul_mem (hr ⟨(p:A.C),map_natCast _ p⟩) (hm 0)) _
+    | zero => exact R.pow_mem (R.mul_mem (hr ⟨algebraMap K A.C (amplitude K p 0),
+        A.bd.g.commutes _⟩) (hm 0)) _
     | succ n =>
       rw [small]
-      exact R.mul_mem (hr ⟨algebraMap K A.C (scalarRoots K p n),
-        A.bd.g.commutes (scalarRoots K p n)⟩) (hm n)
+      exact R.mul_mem (hr ⟨algebraMap K A.C (amplitude K p n),
+        A.bd.g.commutes (amplitude K p n)⟩) (hm n)
 
 theorem generated (R : Subring (D e p)) (hr : A.bd.g.toRingHom.range ≤ R)
     (hi : ∀ i, (A.S.T i).InSubring R) (j : circle p) : z e p j ∈ R :=

@@ -20,12 +20,12 @@ $p^{p/(p-1)}$. In contrast, on the **tilts of the same charts** the
 difference map has dense proper image. This is how the example avoids
 the positive descent argument in characteristic $p$.
 
-The existing Lean examples on this question are nonsheafy. The new
-argument below is independent of them. [BinomialCarry.lean](../LocalPerfectoid/Questions/Q02/BinomialCarry.lean)
-checks the two coefficient identities in §§3–4. The
-[Lean proof guide](Problem2Lean.md) gives a direct odd-prime variant and
-records which analytic and geometric steps are formalised. The full
-example remains a mathematical proof for review. The question
+[Lean now proves the negative answer](../LocalPerfectoid/Questions/Q02/PerfectoidSpace.lean)
+at every prime. The [Lean proof guide](Problem2Lean.md) gives a direct
+variant using two successive roots. [BinomialCarry.lean](../LocalPerfectoid/Questions/Q02/BinomialCarry.lean)
+also checks the two coefficient identities in §§3–4 below.
+The particular tilted construction and the optimal splitting constant
+in this note remain a mathematical argument for review. The question
 about small lifting constants is discussed in
 [Kedlaya–Liu, Remark 3.6.27](https://arxiv.org/abs/1301.0792).
 We use the tilting equivalence and rational localisation theorem of

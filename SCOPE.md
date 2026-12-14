@@ -2,7 +2,7 @@
 
 **The uniform rational-cover question has a negative answer, already in equal characteristic.** This is the uniform variant of Kiran Kedlaya's Problem 2. The original question without uniformity already had a counterexample. The distinction between the original presheaf and the associated space matters here.
 
-**[Lean now proves a negative answer even for stably uniform sheafy presentations](LocalPerfectoid/Questions/Q02/Sheafy.lean).** For every odd prime the [geometric statement](LocalPerfectoid/Questions/Q02/Geometric.lean) gives a nonempty adic space with a two-open perfectoid rational cover. Its complete ring is nonperfectoid at every prime. The [proof guide](notes/Problem2Lean.md) distinguishes this construction from the earlier nonsheafy eight-chart examples discussed below.
+**[Lean now proves a negative answer even for stably uniform sheafy presentations](LocalPerfectoid/Questions/Q02/PerfectoidSpace.lean).** For every prime the [geometric statement](LocalPerfectoid/Questions/Q02/Geometric.lean) gives a nonempty adic space with a two-open perfectoid rational cover. Its complete ring is nonperfectoid at every prime. The proof uses [Question 26’s definition of a perfectoid space](LocalPerfectoid/Questions/Q26/Challenge.lean) on the original sheafy presentation. The [proof guide](notes/Problem2Lean.md) distinguishes this construction from the earlier nonsheafy eight-chart examples discussed below.
 
 ## Reading the sources
 
@@ -26,7 +26,7 @@ The additional theorem `LocalPerfectoid.ScottishBook.uniform_counterexample` in 
 
 The new theorem proves that **the same ring is not stably uniform and its original structure presheaf is not a sheaf**. In [Descent.lean](LocalPerfectoid/Shared/Descent.lean) the local p-th roots are unique. The rational intersections have perfect section rings, so the roots agree. The sheaf condition would glue the roots, and uniqueness of gluing would identify the p-th power with the original element. The global sections of the original presheaf are identified with the given complete ring. This contradicts the missing root. The stable uniformity criterion then rules out stable uniformity.
 
-## Scope of the conclusion
+## Scope of the earlier eight-chart results
 
 The Lean theorem supplies the rational cover and the restricted pre-adic spaces. For the associated space in the functorial convention of Kedlaya–Liu, the last step uses the cited definitions. The rational localisations give a covering family in the rational site. After sheafification the corresponding subfunctors are open subspaces and still cover. Each is already represented by a sheafy perfectoid affinoid. This supplies a perfectoid atlas for the associated space. The identification with that functorial construction is a mathematical interpretation outside the Lean files.
 

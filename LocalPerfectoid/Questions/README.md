@@ -15,7 +15,7 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | Question | Topic | Status | Entry points |
 | --- | --- | --- | --- |
 | [01](Q01/README.md) | Uniform Banach fields | New/scoped result | [Challenge](Q01/Challenge.lean) · [Solution](Q01/Solution.lean) |
-| [02](Q02/README.md) | Uniform perfectoid rational covers | New/scoped result | [Challenge](Q02/Challenge.lean) · [Solution](Q02/Solution.lean) |
+| [02](Q02/README.md) | Locality of perfectoidness, including stably uniform presentations | [Negative in mixed characteristic](Q02/PerfectoidSpace.lean) | [Challenge](Q02/Challenge.lean) · [Solution](Q02/Solution.lean) |
 | [03](Q03/README.md) | Finite-group invariants | Known answer or strengthened example | [Challenge](Q03/Challenge.lean) · [Solution](Q03/Solution.lean) |
 | [04](Q04/README.md) | A dense perfectoid Zariski open | Known answer or strengthened example | [Challenge](Q04/Challenge.lean) · [Solution](Q04/Solution.lean) |
 | [05](Q05/README.md) | Witt-vector scalar extension | New/scoped result | [Challenge](Q05/Challenge.lean) · [Solution](Q05/Solution.lean) |

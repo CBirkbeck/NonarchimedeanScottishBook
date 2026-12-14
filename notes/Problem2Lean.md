@@ -1,96 +1,133 @@
-# Question 2 in Lean: the signed construction
+# Question 2 in Lean
 
-The [proposed example](Problem2Sheafy.md) uses a change of coordinates on
-a perfectoid circle. This note gives a direct argument for **odd primes**
-which avoids tilting the global ring. [sheafy_over](../LocalPerfectoid/Questions/Q02/Sheafy.lean)
-proves the full [geometric statement](../LocalPerfectoid/Questions/Q02/Geometric.lean)
-over every complete algebraically closed nonarchimedean field of mixed
-characteristic with odd residue prime. The specialisation `sheafy_C3`
-has no hypotheses.
+**The answer is negative even for a stably uniform sheafy Tate domain in
+mixed characteristic, at every prime.** The Lean theorem
+[negative_answer](../LocalPerfectoid/Questions/Q02/PerfectoidSpace.lean)
+uses the [definition of a perfectoid space from Question 26](../LocalPerfectoid/Questions/Q26/Challenge.lean).
+It gives a nonempty perfectoid adic spectrum over $\mathbf C_p$ with a
+complete affinoid presentation whose ring fails perfectoidness at every
+prime. [perfectoid_space_over](../LocalPerfectoid/Questions/Q02/PerfectoidSpace.lean)
+works over every complete algebraically closed nonarchimedean field $K$
+of characteristic zero with $|p|<1$.
 
-## A direct obstruction to Frobenius
+The more detailed [sheafy_over](../LocalPerfectoid/Questions/Q02/Sheafy.lean)
+gives the two rational opens and the isomorphisms on the nonempty
+restrictions for every pair of definition. The proof uses a direct
+calculation on the original rings. Its key step is to test **two successive
+roots**. This allows the same proof to work at $p=2$.
 
-Write $f:B\to D$, $g:C\to D$ for the restrictions and $\rho=|p|<1$.
-Keep the notation of §§1–2 of the proposed example. For this argument
-one change per monomial suffices. Use the signed tilt change
-$W\mapsto w(1-a)$ with $a_1=(a^{1/p})^\sharp=pz/w$.
-Here $p$ in the expression for $a_1$ is an element of the untilt.
-Choose a tower $a_n$ of compatible roots in $D$ extending $a_1$.
-Thus $s=p$ in the notation of §4, which is in the required interval
-for $p\ge3$. Take $\delta=\rho^{1/p}<1$.
+## The quantitative choice
 
-In Lean the symbols `Change.w` and `Change.W` stand for the **first roots**
-$w_1,W_1$. The restriction of $W_1$ is specified by the limit
-$$g(W_1)=f(w_1)\lim_{n\to\infty}(1-a_{1+n})^{p^n}.$$
-For $q_j=\lim_n(1-a_{j+n})^{p^n}$ the corrected difference theorem gives
-$q_{j+1}^p=q_j$. At $j=1$ the first finite approximation has error at
-most $\rho^2$. The mixed terms of $(1-a_2)^p$ have norm at most
-$\rho\delta$, so $\|q_1-(1-a_1)\|\le\rho\delta$.
-In particular $\|q_1-1\|\le\rho$. Linearising $(1+x)^p$ at $x=q_1-1$
-gives
+Write $f:B\to D$, $g:C\to D$ for the disc and annulus restrictions to
+the circle. Choose compatible roots of $p$ in $K$ and put
+
 $$
- \|q_0-(1-pa_1)\|\le\max(\rho^p,\rho^3,\rho^2\delta)
- \le\rho^2\delta .
+ \rho=|p|,\quad s=p^{1/p},\quad
+ \alpha=|s|,\quad \delta=|p^{1/p^2}|,\quad c=p^2s .
 $$
-Consequently
+
+The annulus has inner radius one and outer radius $|d|^{-1}$ with
+$d^2=c$. For each overlap monomial $z$ choose a fresh invertible torus
+coordinate $w$, with $w_0=w$ and $w_{n+1}^p=w_n$. In formulas on $D$
+we suppress restriction maps on monomials. Take compatible roots $b_n$
+with $b_1=ps z$ and set $a_n=b_n w_n^{-p}$. Thus
+$a_1=ps z/w$, $\|a_1\|=\rho\alpha$ and $\|a_2\|=\alpha\delta$.
+Define the changed tower by
+
 $$
- \|f(w)-g(W)-p^2z\|\le\rho^2\delta,\qquad
- \|g(W_1)-f(w_1)\|\le\rho.
+ q_j=\lim_{n\to\infty}(1-a_{j+n})^{p^n},\qquad
+ g(W_j)=f(w_j) q_j .
 $$
-The first inequality on a Gauss family yields a lift of every $d\in D$
-of norm at most $\rho^{-2}\|d\|$ by geometric correction. The lift need
-not be linear. This bound suffices for the construction and makes no
-claim of optimality.
 
-Choose $z=u^{-1}v^3$ and $t=(p^2)^{1/p}u^{2/p}y^{3/p}$ on the annulus.
-Then $\|t\|=1$ and $g(t^p)=p^2z$. In the product $B\times C$ consider
-$$x=(w,W+t^p).$$
-Its discrepancy has norm at most $\rho^2\delta$. Subtracting a lift of
-norm at most $\delta$ produces an integral global element $a$ with
-$\|a-x\|<1$.
+The corrected difference theorem gives $q_{j+1}^p=q_j$ and
+$\|q_j-(1-a_j)\|\le\rho$. [DeepEstimate](../LocalPerfectoid/Questions/Q02/DeepEstimate.lean)
+improves the bound at the first two levels. For $q_1$, the error after
+the first step is at most $\rho^2$. The mixed terms of $(1-a_2)^p$
+have norm at most $\rho\alpha\delta$. The error from replacing
+$(-a_2)^p$ by $-a_1$ vanishes for odd primes and has norm at most
+$\rho\|a_1\|$ for $p=2$. Since $\rho\le\alpha\delta$, we get
 
-Let $P$ extract the coefficient of $u^{-1/p}v^{3/p}$ at torus exponent
-zero. It vanishes on $f(B)$. On untwisted annulus monomials this coefficient
-can only come from $u^{2/p}y^{3/p}$, giving the bound $\rho^{2/p}$ on the
-unit ball. On a monomial involving a latest torus variable it is at most
-$\rho$. For a positive numerator $m$ of its exponent the only possible
-constant term has $m=pj$, and $p$ divides $\binom{pj}{j}$. For a negative
-numerator write $X=x_0+y_0$ modulo $p$, where the two terms have degrees
-$1$ and $1-p$ in that variable. With $V=X^{-1}$ and $u_0=x_0^{-1}$, use
-$V=u_0-u_0 y_0 V$ modulo $p$. Iteration forces a coefficient larger than
-$\rho$ to persist after multiplying by arbitrarily high powers of $y_0$,
-contrary to $\|y_0\|<1$. These calculations extend to the completion by
-the Gauss approximation property.
-
-Suppose $a$ had an integral global root $b$ modulo $p$. Then
-$\|b_C^p-(W_1+t)^p\|<1$. Power multiplicativity and the binomial estimate
-give $\|b_C-(W_1+t)\|<1$. Applying $P g$ gives a contradiction since
 $$
- P g(b_C)=0,\qquad \|P g(W_1)\|\le\rho
- <\rho^{2/p}=\|P g(t)\|,\qquad
- \|P g\|\le\rho^{2/p}.
+ \|q_1-(1-a_1)\|\le\rho\alpha\delta,\qquad
+ \|q_1-1\|\le\rho\alpha.
 $$
-This produces a failure of integral Frobenius on the actual subring
-$B\times_D C$.
 
-## What is checked
+For $x=q_1-1$, the error in replacing $(1+x)^p$ by $1+px$ is at most
+$\max(\|x\|^p,\rho\|x\|^2)$. Even at $p=2$, this is bounded by
+$\rho^2\alpha^2\le\rho^2\alpha\delta$. The resulting estimates
+in [DeepChange](../LocalPerfectoid/Questions/Q02/DeepChange.lean) are
 
-The first criterion [signed_criterion](../LocalPerfectoid/Questions/Q02/SignedCriterion.lean)
-assumes no perfectoidness or splitting. It uses the monomial data to prove
-that all three input rings are perfectoid, that their difference square is
-strict, and that the global ring is a complete uniform nonperfectoid Tate
-ring with uniform completed localisations at each single Laurent cut.
+$$
+ \|f(w)-g(W_0)-cz\|\le |c|\delta,\qquad
+ \|g(W_2)-f(w_2)\|\le\alpha\delta.
+$$
 
-The stronger [toric_criterion](../LocalPerfectoid/Questions/Q02/ToricCriterion.lean)
-replaces the norm hypotheses by an isometric disc restriction and a
-description of the two endpoint norms on the annulus. It also requires
-that each overlap monomial can be cleared by a nonnegative integer power
-of $u$. It proves that the equaliser is a characteristic-zero domain with $p$
-a pseudouniformiser. It proves stable uniformity and sheafiness and gives
-a cover of its full adic spectrum by two perfectoid rational localisations.
+Geometric correction on the Gauss family lifts any $x\in D$ through
+$f-g$ with norm at most $|c|^{-1}\|x\|$. This proves strictness. No
+linearity of the choice of lifts or optimality of this bound is needed.
+
+## The obstruction to integral Frobenius
+
+Choose $z=u^{-1}v^3$. The normalised annulus monomial $t$ with
+overlap exponent $(-1/p^2,3/p^2)$ has norm one and satisfies
+$g(t^{p^2})=cz$. The element
+
+$$
+ (w,W_0+t^{p^2})\in B\times C
+$$
+
+has discrepancy at most $|c|\delta$. Subtracting a lift of norm at
+most $\delta$ produces an integral global element $a$ at distance
+strictly less than one from this pair.
+
+Let $P$ read the coefficient of $u^{-1/p^2}v^{3/p^2}$ at torus
+exponent zero. Set $r=\|Pg(t)\|=\|g(t)\|$. The strict inequality
+$\alpha\delta<r$ follows from
+
+$$
+ (\alpha\delta)^{p^2}=(\rho\alpha)^p
+ \le \rho^2\alpha^2 < \rho^2\alpha = r^{p^2}.
+$$
+
+The functional vanishes on $f(B)$. On an unchanged normalised
+monomial of $C$ only the test monomial can contribute. For a monomial
+involving a latest changed variable, the bound is $\rho$. For a
+positive numerator $m$ the only possible constant term has $m=pj$,
+and $p$ divides $\binom{pj}{j}$. For a negative numerator write
+$X=x_0+y_0$ modulo $p$, of degrees $1$ and $1-p$, respectively.
+With $V=X^{-1}$ and $u_0=x_0^{-1}$, iterate $V=u_0-u_0y_0V$ modulo
+$p$. A coefficient larger than $\rho$ would persist after multiplying
+by arbitrarily high powers of $y_0$, contradicting $\|y_0\|<1$.
+Passing to the Gauss completion gives $\|Pg\|\le r$.
+
+If the equaliser were perfectoid, integral Frobenius modulo $p$ would
+provide integral $b,y$ in the equaliser with $b^p\equiv a$ and
+$y^p\equiv b$ modulo $p$. In the annulus the binomial estimate
+and power multiplicativity imply successively
+
+$$
+ \|b_C-(W_2^p+t^p)\|<1,\qquad
+ \|y_C-(W_2+t)\|<1 .
+$$
+
+But $Pg(y_C)=Pf(y_B)=0$, while
+$\|Pg(W_2)\|\le\alpha\delta<r=\|Pg(t)\|$.
+This contradicts the bound on $Pg$. The contradiction is checked in
+[SecondRoot](../LocalPerfectoid/Questions/Q02/SecondRoot.lean) and
+[DeepObstruction](../LocalPerfectoid/Questions/Q02/DeepObstruction.lean).
+
+## Proof organisation
+
+[deep_criterion](../LocalPerfectoid/Questions/Q02/DeepCriterion.lean)
+combines this calculation with the geometric argument below.
+[AnnulusCriterion](../LocalPerfectoid/Questions/Q02/AnnulusCriterion.lean)
+specialises it to the concrete disc, circle and unit towers.
+[Sheafy](../LocalPerfectoid/Questions/Q02/Sheafy.lean) supplies the annulus data.
+The earlier single-root criteria for odd primes remain available
+as independent sufficient conditions.
 
 All paths below are relative to [the Q02 directory](../LocalPerfectoid/Questions/Q02).
-The namespaces are `ScottishBook.Question02.Carry` and `ScottishBook.Question02.Graph`.
+The main namespaces are `ScottishBook.Question02.Carry`, `ScottishBook.Question02.Graph` and `ScottishBook.Question02.Toric`.
 
 | Declaration | Content |
 | --- | --- |
@@ -147,23 +184,23 @@ The proof of the two tests is now internal to Lean.
 
 ## Inverting the coordinate change in mixed characteristic
 
-The [triangular criterion](../LocalPerfectoid/Questions/Q02/TriangularCriterion.lean)
+The [two-root criterion](../LocalPerfectoid/Questions/Q02/DeepCriterion.lean)
 uses the following direct replacement for the inverse on the tilt. Write
 $w_n$ for the original unit tower and $b_n$ for the small coefficient
-tower, with $b_1=pz$ for the prescribed earlier monomial $z$.
+tower, with $b_1=ps z$ for the prescribed earlier monomial $z$.
 [exists_twist](../LocalPerfectoid/Questions/Q02/Twist.lean) constructs
 a compatible unit tower $W_n$ over the completed overlap, with
-$
+$$
  \|W_n w_n^{-1}-(1-b_n w_n^{-p})\|\le |p|.
-$
-All the units and their inverses have norm one. The signed criterion
-uses the level-one comparison given by `Twist.change`.
+$$
+All the units and their inverses have norm one. The comparison at level two
+is `Twist.second_dist`.
 
 Suppose a closed subring contains the $b_n$, $W_n$ and $W_n^{-1}$.
 At each level, $w_n^{-1}$ is a fixed point modulo $p$ of
-$
+$$
  y\longmapsto W_n^{-1}(1-b_n y^p).
-$
+$$
 On the unit ball this map has Lipschitz constant at most $\|b_n\|<1$.
 Finite iteration starting at zero produces a subring element within
 $|p|$ of $w_n^{-1}$. For any fixed $j$, take such an approximation at
@@ -200,10 +237,10 @@ The following statement is independent of the toric construction and
 works at **every prime**. Suppose $A$ is a complete Hausdorff Tate ring
 with a commutative square of continuous ring homomorphisms whose
 underlying difference sequence
-$
+$$
  0\longrightarrow A\longrightarrow B\oplus C\longrightarrow D
  \longrightarrow 0
-$
+$$
 is exact. If $B,C,D$ are perfectoid at $p$, then $A$ is stably uniform
 and sheafy. The maps need not be given as rational restrictions.
 [Presented](../LocalPerfectoid/Questions/Q02/Presentation.lean) packages
@@ -242,7 +279,7 @@ It chooses a complete Gauss field by the repository's fraction-field
 construction. It then constructs the disc, circle, coefficient projection
 and changed coordinate towers before applying the annulus
 construction. The field $K$ here is complete, algebraically closed,
-ultrametric and of characteristic zero, with $|p|<1$ and $p\ge3$.
+ultrametric and of characteristic zero, with $|p|<1$.
 
 * [Exponents](../LocalPerfectoid/Questions/Q02/Exponents.lean) uses
   $\mathbf Q^2\times\mathbf Q^{(\mathbf N)}$ as the ambient group and
@@ -261,7 +298,7 @@ ultrametric and of characteristic zero, with $|p|<1$ and $p\ge3$.
   annihilates the image of the completed disc.
 * [MonomialTowers](../LocalPerfectoid/Questions/Q02/MonomialTowers.lean)
   constructs the towers for all monomials, with a common choice of roots
-  of $p$ and $\delta=|p^{1/p}|$.
+  of $p$ and $\delta=|p^{1/p^2}|$.
 
 ## The completed annulus and the last variable
 
@@ -274,10 +311,10 @@ bound away from one on the infinitely many factors.
 
 Write $m_x$ for a changed monomial with first two exponents $(a,b)$
 and put $h=a+b$. [AnnulusRing](../LocalPerfectoid/Questions/Q02/AnnulusRing.lean)
-uses the closed span of $(m_x,p^{-h}m_x)$ in $D\times D$.
+uses the closed span of $(m_x,d^{-h}m_x)$ in $D\times D$.
 The two projections give the endpoint norms. The first is injective by
 [coefficient uniqueness](../LocalPerfectoid/Questions/Q02/BoundaryCompletion.lean).
-The normalised generators are scaled by $p^{\max(h,0)}$ and have
+The normalised generators are scaled by $d^{\max(h,0)}$ and have
 compatible roots. [Generation](../LocalPerfectoid/Questions/Q02/Generation.lean)
 recovers every original monomial by induction on its finite support.
 
@@ -289,6 +326,9 @@ largest assigned index from the support, factoring off its signed
 power. Higher unassigned indices pose no problem. [Sheafy](../LocalPerfectoid/Questions/Q02/Sheafy.lean)
 then supplies every field, ring, map and coefficient hypothesis.
 
-This signed proof leaves residue prime two and the sharp splitting
-constant of the separate tilted construction outside its scope. The
-original characteristic-$p$ challenge and nonsheafy examples are unchanged.
+The [separate tilted construction](Problem2Sheafy.md) studies the
+optimal splitting constant and a dense proper image on the tilt.
+The Lean counterexample uses a single scale and a bounded lift.
+It establishes the negative answer at every prime without computing
+the sharp constant. The original characteristic-$p$ challenge and
+nonsheafy examples are unchanged.

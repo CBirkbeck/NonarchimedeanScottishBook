@@ -92,8 +92,8 @@ theorem piece_vanish {x : D e p} (hx : x ∈ piece e p j q) (hq : q ≠ 0) :
   intro h
   apply (hq _).elim
   rw [← hi,h]
-  change ((p:ℚ)⁻¹ • (0 : ℕ →₀ ℚ)) j = 0
-  rw [smul_zero]; rfl
+  change ((p:ℚ)⁻¹ • ((p:ℚ)⁻¹ • (0 : ℕ →₀ ℚ))) j = 0
+  rw [smul_zero,smul_zero]; rfl
 
 def grading (e : GaussMap K M F) (p : ℕ) [Fact p.Prime] (j n : ℕ) :
     Weight (detect e p) where
