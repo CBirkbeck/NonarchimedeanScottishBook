@@ -69,6 +69,11 @@ locally; a normal TeX installation is used unchanged.
 
 ## Read the web edition
 
+The online edition is served at
+<https://cbirkbeck.github.io/NonarchimedeanScottishBook/> by the
+`Publish Paper Forge edition` workflow. Its deployment archive and checksum
+are documented in [`deploy/README.md`](deploy/README.md).
+
 The web build includes its JavaScript, mathematical fonts and search assets.
 Serve it locally, because browser restrictions on `file:` URLs can block
 JavaScript modules:
