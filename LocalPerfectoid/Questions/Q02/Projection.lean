@@ -32,7 +32,7 @@ omit [IsUltrametricDist D] in
 private theorem integral_pow {x : D} (hx : ‖x‖ ≤ 1) (n : ℕ) : ‖x^n‖ ≤ 1 :=
   (_root_.norm_pow_le _ n).trans (pow_le_one₀ (norm_nonneg _) hx)
 
-private theorem integral_lipschitz {x y : D} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) (n : ℕ) :
+theorem integral_lipschitz {x y : D} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) (n : ℕ) :
     ‖x^n-y^n‖ ≤ ‖x-y‖ := by
   induction n with
   | zero => simp
