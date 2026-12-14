@@ -2,7 +2,7 @@
 
 **Status:** new counterexample.
 
-The general Huber-pair question has a negative answer. The Lean example is non-Tate and nonanalytic. The [analytic proof for review](../../../notes/Problem9Tate.md) gives a positive result for Tate rings and more generally for analytic Huber rings. It includes incomplete presentations by comparing completed rational rings. This part remains open in Lean.
+The general Huber-pair question has a negative answer. The Lean example is non-Tate and nonanalytic. The [analytic proof for review](../../../notes/Problem9Tate.md) gives a positive result for Tate rings and more generally for analytic Huber rings. It includes incomplete presentations by comparing completed rational rings. The [descent theorem](Descent.lean) is checked for faithfully flat finite étale maps of Tate Huber pairs. The underlying module argument works for every faithfully flat projective algebra with the module topology. Analytic ascent remains to be formalised.
 
 ## Challenge and solution
 

@@ -8,6 +8,8 @@ noetherianity, completeness or a perfectoid ground field is needed.
 We first work with complete Hausdorff rings. Section 5 removes that
 assumption for the completed rational rings in the question.
 
+The [Lean descent proof](../LocalPerfectoid/Questions/Q09/Descent.lean) covers Tate rings without a completeness or separation assumption. It splits the inclusion as a continuous linear map by applying faithful flatness to the ideal of evaluations of linear forms at one. The analytic ascent proof below remains to be formalised.
+
 This is a mathematical proof, refining the [analytic draft](review/Problem9Analytic.md).
 The [Lean counterexample](../LocalPerfectoid/Questions/Q09/NineMain.lean)
 to the unrestricted question has nonanalytic base. The ascent argument

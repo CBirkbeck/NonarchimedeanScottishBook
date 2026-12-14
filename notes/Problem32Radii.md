@@ -8,8 +8,7 @@ integral elements. In particular the result includes non-strict, singular
 and nonreduced affinoids.
 
 We use the [strict theorem](../LocalPerfectoid/Questions/Q32/IndMain32.lean)
-over a new perfectoid field. The descent argument below is a mathematical
-proof. Only the strict theorem is currently formalised.
+over a new perfectoid field. [Polyradius.lean](../LocalPerfectoid/Questions/Q32/Polyradius.lean) proves this directly when all radii have a positive power in the value group. Its theorem `problem32_split_descent` handles an arbitrary complete Hausdorff Tate ring once it maps into a strict tensor product over a possibly different perfectoid field with a continuous module retraction. This dispenses with the comparison of all rational section rings in §4. Constructing that field, the perfectoid algebra and the split map for arbitrary radii is still a mathematical argument.
 
 ## 1. A field with a coefficient projection
 
@@ -90,6 +89,8 @@ the two scalar factors and, conversely, placing the scalar on the first
 factor. Both are bounded. The strict theorem gives sheafiness of $R_L$.
 
 ## 4. Descent on every rational chart
+
+The formal proof in [SplitDescent.lean](../LocalPerfectoid/Questions/Q32/SplitDescent.lean) uses a shorter route. On each rational chart the module retraction localises by clearing the common denominator. Multiplying by one fixed power of a pseudouniformiser takes the projected ring of definition inside the original ring of definition. This gives continuity and extends the retraction to the completions. The composite from a downstairs chart into the pair of upstairs Laurent pieces is therefore a topological embedding. It factors continuously through the downstairs pair, so that restriction is an embedding too. Its image is closed by completeness. Iteration and the Laurent gluing theorem give sheafiness. Here is the alternative direct comparison.
 
 Fix $R^+$ and give $R_L$ the full power-bounded plus ring. Restriction of
 valuations lands in $\operatorname{Spa}(R,R^+)$ since $R^+$ maps to
