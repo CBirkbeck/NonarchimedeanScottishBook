@@ -1,10 +1,18 @@
-# Problem 2 — Uniform perfectoid rational covers
+# Problem 2 — Locality of perfectoidness
 
-**Status:** new scoped counterexamples.
+**Status:** uniform counterexamples in both characteristics. The general mixed-characteristic sheafy/stably uniform variant remains unresolved here.
 
-This independent target is the uniform equal-characteristic rational-cover statement. The solution also imports the mixed-characteristic and geometric variants. The presentation is nonsheafy; the sheafification interpretation is in SCOPE.md.
+The question asks whether a complete Tate Huber pair `(A, A⁺)` whose associated space is perfectoid must have a perfectoid ring `A`. The [case audit and proof note](Research.md) distinguishes every variant mentioned in the book. The counterexamples have nonsheafy presentations; [SCOPE.md](../../../SCOPE.md) explains the associated-space convention and the boundary of the Lean geometric statements.
 
-The [gap theorem](../../../notes/Problem2Gap.md) gives a sufficient bound on Čech lifting constants and proves that any sheafy counterexample must violate it. Over a Tate $\mathbf Q_p$-algebra, descent is equivalent to closedness of the first Čech difference image on the tilted cover. For general Tate rings the same test works after a prime-to-$p$ root extension. These are mathematical arguments for review. The unrestricted mixed-characteristic sheafy case remains open here.
+| Hypothesis | Answer and status |
+| --- | --- |
+| No uniformity assumption | Negative already in Buzzard–Verberkmoes, Proposition 13. |
+| Uniform, characteristic `p` | Negative; the complete uniform domain here has a perfectoid rational cover and fails sheafiness. |
+| Uniform, mixed characteristic | Negative; the corresponding example exists over every `ℂ_p` and also fails sheafiness. |
+| Sheafy or stably uniform, characteristic `p` | Positive; the known descent argument is formalized in `Shared/StableDescent.lean`. |
+| Sheafy or stably uniform, mixed characteristic | No general answer here. The two hypotheses are equivalent under the perfectoid rational cover. |
+| Sheafy, with affinoid perfectoid tilt | Positive by the existing affinoid-untilt theorem. |
+| An affinoid subdomain of one affinoid perfectoid space | Positive by Kedlaya's 10 September 2020 observation, with the actual affinoid presentation and its global sections. |
 
 ## Challenge and solution
 
@@ -13,7 +21,13 @@ The [gap theorem](../../../notes/Problem2Gap.md) gives a sufficient bound on Če
 
 - `ScottishBook.Question02.solution`
 
-The challenge may use shared definitions and supporting lemmas. It is an explicit target, not a separate Mathlib-only development or a Comparator certificate. The import-closure check verifies that the corresponding final proof module is absent from the challenge's dependencies.
+The challenge displays the quantified ring structures, the failure of Frobenius and perfectoidness, and all eight completed rational localisations and the covering condition. It imports upstream definitions and no final proof module. Its target is the uniform characteristic-`p` counterexample. No solved theorem in this folder asserts the unresolved mixed-characteristic implication.
+
+## Further checked descent results
+
+- [LocalUniformity.lean](LocalUniformity.lean) proves `LocalPerfectoid.ScottishBook.sheafy_iff_stably_uniform_of_perfectoid_rational_cover`. Its intermediate theorem allows a cover by stably uniform coordinate rings. This formalizes Kedlaya–Liu, Foundations, Remark 2.8.11.
+- [CechCriterion.lean](CechCriterion.lean) proves `ScottishBook.Question02.CechCriterion.perfectoid_of_small_cech_lifting`. For an explicitly specified isometric equalizer of contractive ring maps, it proves perfectoidness when the lifting bound `c` satisfies `c ^ p * |p| < 1`. Compatible pseudouniformiser roots, uniformity, completeness, and all norm and equalizer hypotheses are explicit. The theorem does not infer this bound from sheafiness.
+- [Research.md](Research.md) gives the proof, the remaining obstruction, the known geometric positive cases, and Tongmu He's 2024 theorem for filtered limits of semistable affine models.
 
 ## Proof code
 
@@ -24,12 +38,12 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 - [MixedGluing.lean](MixedGluing.lean)
 - [MixedSpace.lean](../../Shared/MixedSpace.lean)
 
-This folder contains 1 relocated question-specific proof module. Reused dependencies remain in [Shared](../../Shared/README.md); they are not duplicated. The [layout manifest](../../../layout-manifest.json) records every old and new source path. Existing theorem names are unchanged.
+This folder contains the relocated mixed-characteristic gluing proof and the two additional descent modules. Reused dependencies remain in [Shared](../../Shared/README.md). The [layout manifest](../../../layout-manifest.json) records every relocated source path. Existing theorem names are unchanged.
 
 From the repository root, build this question with:
 
 ```bash
-lake build LocalPerfectoid.Questions.Q02.Solution
+lake build +LocalPerfectoid.Questions.Q02.Solution:elabArts
 ```
 
 The main `bash verify.sh` command builds all main-project questions and runs the module-origin axiom audit.
