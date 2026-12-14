@@ -2,7 +2,7 @@
 
 **Status:** new affirmative answer.
 
-The coefficient algebra is any strict Tate affinoid algebra over the perfectoid field, including singular and nonreduced algebras. The [proof for arbitrary real polyradii](../../../notes/Problem32Radii.md) reduces the general case to the strict theorem. Lean handles [radii in the divisible hull of the value group](Polyradius.lean) and proves a [descent theorem](SplitDescent.lean) from a continuous linear splitting on the original rings. For [ordered monomial expansions](WeightedDescent.lean), Lean derives the power-multiplicative norm, perfectoidness and the continuous splitting. Constructing these series rings and the strict tensor presentation for general radii remains in prose.
+[AnyRadius.lean](AnyRadius.lean) covers any Banach quotient of a finite polydisc over the perfectoid field, at arbitrary positive real radii. It allows nonreduced and singular coefficient algebras. The [proof guide](../../../notes/Problem32Radii.md) describes the weighted extension, strictification and descent. For [radii in the divisible hull](Polyradius.lean) the presentation may also be purely algebraic.
 
 ## Challenge and solution
 
@@ -10,12 +10,18 @@ The coefficient algebra is any strict Tate affinoid algebra over the perfectoid 
 - [Solution.lean](Solution.lean) imports the existing proofs and checks the target using the declarations below.
 
 - `ScottishBook.Question32.solution`
+- `ScottishBook.Question32.anyRadius`
 
 The challenge may use shared definitions and supporting lemmas. It is an explicit target, not a separate Mathlib-only development or a Comparator certificate. The import-closure check verifies that the corresponding final proof module is absent from the challenge's dependencies.
 
 ## Proof code
 
 - [IndMain32.lean](IndMain32.lean)
+- [AnyRadius.lean](AnyRadius.lean)
+- [TensorRetraction.lean](TensorRetraction.lean)
+- [Strict.lean](Strict.lean)
+- [ScalarExtension.lean](ScalarExtension.lean)
+- [Overfield.lean](Overfield.lean)
 - [Polyradius.lean](Polyradius.lean)
 - [SplitDescent.lean](SplitDescent.lean)
 - [Weighted.lean](Weighted.lean)

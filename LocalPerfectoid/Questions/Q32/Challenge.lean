@@ -18,7 +18,8 @@ tensor product of `A` and `B` over `K` is sheafy.
 and a surjective `K`-algebra map from the restricted power series ring at unit
 polyradius. Its coefficients tend to zero. This includes singular and
 nonreduced quotients; the predicate chooses no quotient norm or presentation.
-Arbitrary real polyradii are outside this statement.
+The additional target `AnyRadius` allows all positive real polyradii and
+asks for a continuous surjection, as in the Banach quotient definition.
 
 `CompletedTensor K A B` is the separated completion of `A ⊗[K] B` for the Huber
 tensor topology along the displayed adic structure maps. `IsSheafyRing` means
@@ -51,6 +52,22 @@ def Statement : Prop :=
       [IsPerfectoidTateRing p A]
       {B : Type} [NormedCommRing B] [NormedAlgebra K B] [IsUltrametricDist B]
       [CompleteSpace B] (hB : StrictAffinoid K B),
+    letI := IsAdicHom.of_isTateRing hA
+    letI := IsTateRing.of_normedAlgebra K B
+    letI := IsAdicHom.of_isTateRing (continuous_algebraMap K B)
+    IsSheafyRing (CompletedTensor K A B)
+
+/-- The Banach quotient formulation of Problem 32 with arbitrary real radii. -/
+def AnyRadius : Prop :=
+  ∀ (K A : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
+      [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
+      [IsTateRing A] [CompleteSpace A] [T2Space A] [Algebra K A]
+      (hA : Continuous (algebraMap K A)) (p : ℕ) [Fact p.Prime] [IsPerfectoidField p K]
+      [IsPerfectoidTateRing p A]
+      {B : Type} [NormedCommRing B] [NormedAlgebra K B] [IsUltrametricDist B]
+      [CompleteSpace B] {n : ℕ} (r : Fin n → ℝ) [∀ i, Fact (0 < r i)]
+      (π : _root_.MvPowerSeries.IsRestricted.subring (R := K) r →ₐ[K] B)
+      (_ : Continuous π) (_ : Function.Surjective π),
     letI := IsAdicHom.of_isTateRing hA
     letI := IsTateRing.of_normedAlgebra K B
     letI := IsAdicHom.of_isTateRing (continuous_algebraMap K B)

@@ -1350,7 +1350,7 @@
       "number": 32,
       "title": "Sheafiness after perfectoid scalar extension",
       "status": "new affirmative answer",
-      "scope": "Strict affinoids and radii in the divisible hull of the value group are covered. From weighted expansions Lean proves power-multiplicativity, perfectoidness and split descent. Construction of the expansions and strictification for arbitrary radii remains.",
+      "scope": "Sheafiness for all Banach quotients of polydiscs at arbitrary positive real radii, including singular and nonreduced quotients. The strict case also allows purely algebraic presentations.",
       "challenge": "LocalPerfectoid/Questions/Q32/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q32/Solution.lean",
       "proof_modules": [
@@ -1369,13 +1369,24 @@
         "LocalPerfectoid/Questions/Q32/Leading.lean",
         "LocalPerfectoid/Questions/Q32/Monomials.lean",
         "LocalPerfectoid/Questions/Q32/ConstantTerm.lean",
-        "LocalPerfectoid/Questions/Q32/WeightedDescent.lean"
+        "LocalPerfectoid/Questions/Q32/WeightedDescent.lean",
+        "LocalPerfectoid/Questions/Q32/Laurent.lean",
+        "LocalPerfectoid/Questions/Q32/Series.lean",
+        "LocalPerfectoid/Questions/Q32/Radii.lean",
+        "LocalPerfectoid/Questions/Q32/Overfield.lean",
+        "LocalPerfectoid/Questions/Q32/ScalarExtension.lean",
+        "LocalPerfectoid/Questions/Q32/Gauge.lean",
+        "LocalPerfectoid/Questions/Q32/Strict.lean",
+        "LocalPerfectoid/Questions/Q32/TensorRetraction.lean",
+        "LocalPerfectoid/Questions/Q32/AnyRadius.lean"
       ],
       "solution_declarations": [
-        "ScottishBook.Question32.solution"
+        "ScottishBook.Question32.solution",
+        "ScottishBook.Question32.anyRadius"
       ],
       "targets": [
-        "Statement"
+        "Statement",
+        "AnyRadius"
       ]
     },
     "34": {

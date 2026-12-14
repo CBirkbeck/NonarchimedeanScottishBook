@@ -402,6 +402,8 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishThirty.Coordinates.not_uniform_of_isometry
 #print axioms LocalPerfectoid.ScottishBook.problem32_polyradius
 #print axioms LocalPerfectoid.ScottishBook.problem32_split_descent
+#print axioms LocalPerfectoid.ScottishBook.problem32_any_radius
+#print axioms ScottishBook.Question32.anyRadius
 #print axioms LocalPerfectoid.ScottishBook.problem32_graded
 #print axioms ScottishThirtyTwo.Weighted.Series.split
 #print axioms LocalPerfectoid.ScottishBook.problem36_zero_limit

@@ -1,5 +1,7 @@
 module
 
+public import LocalPerfectoid.Questions.Q32.AnyRadius
+
 public import LocalPerfectoid.Questions.Q32.Challenge
 public import LocalPerfectoid.Questions.Q32.IndMain32
 public import LocalPerfectoid.Questions.Q32.Polyradius
@@ -24,6 +26,8 @@ namespace ScottishBook.Question32
 theorem solution : Statement := by
   simpa only [Statement, StrictAffinoid, TauCeti.isAffinoidAlgebra_iff]
     using (@LocalPerfectoid.ScottishBook.problem32)
+
+theorem anyRadius : AnyRadius := @problem32_any_radius
 
 end ScottishBook.Question32
 end
