@@ -8,6 +8,12 @@ noetherianity, completeness or a perfectoid ground field is needed.
 We first work with complete Hausdorff rings. Section 5 removes that
 assumption for the completed rational rings in the question.
 
+The [Lean descent proof](../LocalPerfectoid/Questions/Q09/Descent.lean) covers Tate rings without a completeness or separation assumption. It splits the inclusion as a continuous linear map by applying faithful flatness to the ideal of evaluations of linear forms at one. The general analytic ascent proof below remains to be formalised.
+
+**Ascent with a splitting cover.** [SplitAscent.lean](../LocalPerfectoid/Questions/Q09/SplitAscent.lean) proves stable uniformity of a Tate ring $B$ from finitely many continuous homomorphisms $e_i:B\to D_i$ to stably uniform Tate rings with continuous $B$-linear maps $r_i:D_i\to B$ and $\sum_i r_i(1)=1$. On every rational localization the image of the power-bounded set under multiplication by $r_i(1)$ is bounded. Indeed the localization of $r_i$ applied to the image of a power-bounded element gives precisely this multiple. A fixed power of a pseudouniformizer clears the bound, and summing over $i$ gives uniformity.
+
+[SplittingCover.lean](../LocalPerfectoid/Questions/Q09/SplittingCover.lean) applies this to a faithfully flat projective $A$-algebra $D$ with the module topology that is known independently to be stably uniform. Suppose $B\otimes_A D\simeq D^n$ as $A$-algebras and $B$ has the module topology. Extend the splitting $D\to A$ linearly to $B\otimes_A D\to B$. Its restrictions to individual coordinates give the $r_i$, and the components of $B\to D^n$ give the $e_i$. The module topologies give continuity directly. This does not presume that arbitrary finite étale splitting algebras are stably uniform.
+
 This is a mathematical proof, refining the [analytic draft](review/Problem9Analytic.md).
 The [Lean counterexample](../LocalPerfectoid/Questions/Q09/NineMain.lean)
 to the unrestricted question has nonanalytic base. The ascent argument

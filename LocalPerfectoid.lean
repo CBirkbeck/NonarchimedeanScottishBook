@@ -17,6 +17,7 @@ import LocalPerfectoid.Questions.Q21.Solution
 import LocalPerfectoid.Questions.Q22.Solution
 import LocalPerfectoid.Questions.Q23.Solution
 import LocalPerfectoid.Questions.Q24.Solution
+import LocalPerfectoid.Questions.Q25.Solution
 import LocalPerfectoid.Questions.Q26.Solution
 import LocalPerfectoid.Questions.Q28.Solution
 import LocalPerfectoid.Questions.Q30.Solution
@@ -25,6 +26,7 @@ import LocalPerfectoid.Questions.Q34.Solution
 import LocalPerfectoid.Questions.Q35.Solution
 import LocalPerfectoid.Questions.Q36.Solution
 import LocalPerfectoid.Questions.Q37.Solution
+import LocalPerfectoid.Questions.Q39.Solution
 import LocalPerfectoid.Questions.Q40.Solution
 
 /-!

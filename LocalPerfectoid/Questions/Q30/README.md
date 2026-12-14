@@ -1,8 +1,10 @@
 # Problem 30 — A derivation obstruction on the analytic stalk
 
-**Lean status** — conditional obstruction criterion.
+Lean constructs the rational coefficient derivations and extends them from a dense ring under norm bounds, giving a nonnoetherian stalk. A strongly noetherian analytic example is still required in Lean.
 
-This target is a sufficient criterion for the actual analytic stalk to be nonnoetherian. The [explicit construction for review](../../../notes/Problem30Stalk.md) supplies the strongly noetherian example, its derivations and a direct computation of the stalk. These steps are not yet formalised.
+See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
+
+The [proposed example](../../../notes/Problem30Stalk.md) includes a separate mathematical computation of the stalk.
 
 ## Challenge and solution
 
@@ -15,6 +17,11 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 
 ## Proof code
 
+- [ThirtyConstruction.lean](ThirtyConstruction.lean)
+- [Rational.lean](Rational.lean)
+- [Dense.lean](Dense.lean)
+- [ThirtyNextChart.lean](ThirtyNextChart.lean)
+- [ThirtyNextDifference.lean](ThirtyNextDifference.lean)
 - [ThirtyDual.lean](ThirtyDual.lean)
 
 This folder contains 3 relocated question-specific proof modules. Reused dependencies remain in [Shared](../../Shared/README.md); they are not duplicated. The [layout manifest](../../../layout-manifest.json) records every old and new source path. Existing theorem names are unchanged.

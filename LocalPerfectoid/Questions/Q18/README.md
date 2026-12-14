@@ -1,8 +1,8 @@
-# Problem 18 — A finite-level trace criterion
+# Problem 18 — The trace test on a completed tower
 
-**Status:** partial: spectral tower criterion.
+The canonical spectral completion and the trace equivalence are checked for towers of affinoids with finite injective transitions and power-multiplicative norms. The frame tower of an arbitrary local system remains.
 
-The target is an exact criterion for a spectral tower completion. Constructing the tower from a local system is in prose; no general geometric monodromy classification is asserted.
+See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 
 ## Challenge and solution
 
@@ -15,6 +15,8 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 
 ## Proof code
 
+- [Affinoid.lean](Affinoid.lean)
+- [Completion.lean](Completion.lean)
 - [EighteenTower.lean](EighteenTower.lean)
 - [EighteenMain.lean](EighteenMain.lean)
 - [EighteenEtale.lean](EighteenEtale.lean)

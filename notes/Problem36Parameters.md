@@ -9,7 +9,7 @@ Here we reduce the continuous test to finite lists of additive polynomials
 and determine the topological size of both possible outcomes. [Additive.lean](../LocalPerfectoid/Questions/Q36/Additive.lean)
 proves the criterion and the corresponding test for every positive
 strict upper bound on the distance, using coefficients in $\mathbf F_p(x)$.
-The finite enumeration and density assertions are in prose.
+[FiniteTests.lean](../LocalPerfectoid/Questions/Q36/FiniteTests.lean) clears denominators, and [Minima.lean](../LocalPerfectoid/Questions/Q36/Minima.lean) proves monotonicity, the distance limit and the zero-limit criterion. [Substitution.lean](../LocalPerfectoid/Questions/Q36/Substitution.lean) proves existence on the entire punctured disc. [Density.lean](../LocalPerfectoid/Questions/Q36/Density.lean) works on every open subset of that disc. The density of proper parameters uses the existence of one proper continuous embedding as a hypothesis. The cited Kedlaya–Temkin theorem providing it is external.
 
 ## A number attached to the parameter
 

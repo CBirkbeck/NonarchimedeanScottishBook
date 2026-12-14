@@ -1,3 +1,5 @@
+import LocalPerfectoid.Questions.Q21.TwentyOneMain
+import LocalPerfectoid.Questions.Q21.TwentyOneReduction
 import LocalPerfectoid.Questions.Q21.Challenge
 import LocalPerfectoid.Questions.Q21.ResidueCriterion
 import LocalPerfectoid.Shared.FibreStableResults

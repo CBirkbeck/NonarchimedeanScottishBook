@@ -1,12 +1,14 @@
 # Questions 1–40
 
-Every question has a directory. **Twenty-nine questions have implemented results:** twenty-eight use the main Lean project and Question 7 retains its separately pinned upstream project. The other eleven directories contain only a status README. Partial results are identified explicitly; a directory is not a claim that the full problem has been solved.
+Every question has a directory. **Thirty-one questions have implemented results.** Thirty use the main Lean project and Question 7 retains its separately pinned upstream project. The other nine directories contain only a status README. Partial results are identified explicitly; a directory is not a claim that the full problem has been solved.
 
 The new or scoped-result catalogue covers **1, 2, 5, 7, 9, 11, 22, 23, 26, 28, 32, 34, 35, 36, 37 and 40**, with the scope and attribution recorded in each folder and [STATEMENTS.md](../../STATEMENTS.md). Question 7 is the existing Birkbeck–Torzewski solution. This classification distinguishes the repository's result catalogue from prior known answers and partial formalizations; it is not an independent priority claim.
 
+See [the seven partial results](../../notes/SevenQuestions.md) for exact scope, proofs and outstanding comparisons.
+
 ## How to read a question
 
-For each main-project question, `Challenge.lean` writes out the quantified claim and defines its problem-specific predicates and constructions in the same file. Standard Mathlib and Tau Ceti concepts are imported and explained where needed. Twenty-seven challenges use only those upstream libraries; Question 11 retains its existing chart type and scalar-extension map, with the chart fields and the mathematical predicates visible in the challenge. `Solution.lean` proves the stated claim using the existing theorems. The challenge does not import its final proof module or any new question solution wrapper. Question 7 contains the full pinned upstream Comparator challenge, checked against its original text by the separate audit.
+For each main-project question, `Challenge.lean` writes out the quantified claim and defines its problem-specific predicates and constructions in the same file. Standard Mathlib and Tau Ceti concepts are imported and explained where needed. Twenty-eight challenges use only those upstream libraries. Question 11 retains its existing chart type and scalar-extension map, with the chart fields and the mathematical predicates visible in the challenge. Question 25 imports the construction of the completed residue field at the Gauss point. `Solution.lean` proves the stated claim using the existing theorems. The challenge does not import its final proof module or any new question solution wrapper. Question 7 contains the full pinned upstream Comparator challenge, checked against its original text by the separate audit.
 
 Question-specific proof modules live in the corresponding question folder. Modules used by more than one implemented question live in [Shared](../Shared/README.md). The [layout manifest](../../layout-manifest.json) gives the complete path mapping. The original namespaces and theorem names are retained.
 
@@ -28,33 +30,33 @@ Each topic links to the [statement of the problem and what was known about it](#
 | [10](Q10/README.md) | [Analytic does not imply Tate](#problem-10) | Known answer or strengthened example | [Challenge](Q10/Challenge.lean) · [Solution](Q10/Solution.lean) |
 | [11](Q11/README.md) | [Base change of a classical rigid open immersion](#problem-11) | New/scoped result | [Challenge](Q11/Challenge.lean) · [Solution](Q11/Solution.lean) |
 | [12](Q12/README.md) | [Finite-group quotients of valuation spectra](#problem-12) | Known answer or strengthened example | [Challenge](Q12/Challenge.lean) · [Solution](Q12/Solution.lean) |
-| [13](Q13/README.md) | [Perfectoid subfields](#problem-13) | Not formalized here | [Status](Q13/README.md) |
-| [14](Q14/README.md) | [Arithmetically profinite extensions](#problem-14) | Not formalized here | [Status](Q14/README.md) |
-| [15](Q15/README.md) | [Coherence of Witt vectors](#problem-15) | Not formalized here | [Status](Q15/README.md) |
-| [16](Q16/README.md) | [Compact-cover quotient obstruction](#problem-16) | Partial result | [Challenge](Q16/Challenge.lean) · [Solution](Q16/Solution.lean) |
+| [13](Q13/README.md) | [Problem 13](#problem-13) | Not formalized here | [Status](Q13/README.md) |
+| [14](Q14/README.md) | [Problem 14](#problem-14) | Not formalized here | [Status](Q14/README.md) |
+| [15](Q15/README.md) | [Problem 15](#problem-15) | Not formalized here | [Status](Q15/README.md) |
+| [16](Q16/README.md) | [Compact supports and quotient criteria](#problem-16) | Partial result | [Challenge](Q16/Challenge.lean) · [Solution](Q16/Solution.lean) |
 | [17](Q17/README.md) | [Maximal ideals under rational localization](#problem-17) | Known answer or strengthened example | [Challenge](Q17/Challenge.lean) · [Solution](Q17/Solution.lean) |
-| [18](Q18/README.md) | [A finite-level trace criterion](#problem-18) | Partial result | [Challenge](Q18/Challenge.lean) · [Solution](Q18/Solution.lean) |
-| [19](Q19/README.md) | [Acyclicity and gluing without the Tate condition](#problem-19) | Not formalized here | [Status](Q19/README.md) |
-| [20](Q20/README.md) | [Uniform completion of seminormal integral algebras](#problem-20) | Partial result | [Challenge](Q20/Challenge.lean) · [Solution](Q20/Solution.lean) |
-| [21](Q21/README.md) | [Simultaneous approximation of residue-field roots](#problem-21) | Partial result | [Challenge](Q21/Challenge.lean) · [Solution](Q21/Solution.lean) |
+| [18](Q18/README.md) | [The trace test on a completed tower](#problem-18) | Partial result | [Challenge](Q18/Challenge.lean) · [Solution](Q18/Solution.lean) |
+| [19](Q19/README.md) | [Problem 19](#problem-19) | Not formalized here | [Status](Q19/README.md) |
+| [20](Q20/README.md) | [Seminormal integral extensions](#problem-20) | Partial result | [Challenge](Q20/Challenge.lean) · [Solution](Q20/Solution.lean) |
+| [21](Q21/README.md) | [Residue fields in a finite étale tower](#problem-21) | Partial result | [Challenge](Q21/Challenge.lean) · [Solution](Q21/Solution.lean) |
 | [22](Q22/README.md) | [Finiteness under tilting](#problem-22) | New/scoped result | [Challenge](Q22/Challenge.lean) · [Solution](Q22/Solution.lean) |
 | [23](Q23/README.md) | [An automorphism escaping the completed tame field](#problem-23) | New/scoped result | [Challenge](Q23/Challenge.lean) · [Solution](Q23/Solution.lean) |
 | [24](Q24/README.md) | [Nonflat perfectoid rational localization](#problem-24) | Known answer or strengthened example | [Challenge](Q24/Challenge.lean) · [Solution](Q24/Solution.lean) |
-| [25](Q25/README.md) | [Limits along an endomorphism](#problem-25) | Not formalized here | [Status](Q25/README.md) |
+| [25](Q25/README.md) | [Perfectoid dynamical towers](#problem-25) | Partial result | [Challenge](Q25/Challenge.lean) · [Solution](Q25/Solution.lean) |
 | [26](Q26/README.md) | [Acyclicity without affinoidness](#problem-26) | New/scoped result | [Challenge](Q26/Challenge.lean) · [Solution](Q26/Solution.lean) |
-| [27](Q27/README.md) | [Torsion in integral cohomology](#problem-27) | Not formalized here | [Status](Q27/README.md) |
+| [27](Q27/README.md) | [Problem 27](#problem-27) | Not formalized here | [Status](Q27/README.md) |
 | [28](Q28/README.md) | [A strict multiplier vanishing on a rational open](#problem-28) | New/scoped result | [Challenge](Q28/Challenge.lean) · [Solution](Q28/Solution.lean) |
-| [29](Q29/README.md) | [Flatness of Tate algebras](#problem-29) | Not formalized here | [Status](Q29/README.md) |
-| [30](Q30/README.md) | [Nonnoetherian analytic stalks](#problem-30) | Conditional in Lean; [explicit example](../../notes/Problem30Stalk.md) in prose | [Challenge](Q30/Challenge.lean) · [Solution](Q30/Solution.lean) |
-| [31](Q31/README.md) | [Strongly noetherian outside the ideal of definition](#problem-31) | Not formalized here | [Status](Q31/README.md) |
+| [29](Q29/README.md) | [Problem 29](#problem-29) | Not formalized here | [Status](Q29/README.md) |
+| [30](Q30/README.md) | [A derivation obstruction on the analytic stalk](#problem-30) | Conditional in Lean | [Challenge](Q30/Challenge.lean) · [Solution](Q30/Solution.lean) |
+| [31](Q31/README.md) | [Problem 31](#problem-31) | Not formalized here | [Status](Q31/README.md) |
 | [32](Q32/README.md) | [Sheafiness after perfectoid scalar extension](#problem-32) | New/scoped result | [Challenge](Q32/Challenge.lean) · [Solution](Q32/Solution.lean) |
-| [33](Q33/README.md) | [Sheafiness of Witt vectors](#problem-33) | Not formalized here | [Status](Q33/README.md) |
+| [33](Q33/README.md) | [Problem 33](#problem-33) | Not formalized here | [Status](Q33/README.md) |
 | [34](Q34/README.md) | [Perfectoid completed fibres and a nonperfectoid total space](#problem-34) | New/scoped result | [Challenge](Q34/Challenge.lean) · [Solution](Q34/Solution.lean) |
 | [35](Q35/README.md) | [Failure of a stably uniform replacement](#problem-35) | New/scoped result | [Challenge](Q35/Challenge.lean) · [Solution](Q35/Solution.lean) |
 | [36](Q36/README.md) | [When an endomorphism is an automorphism](#problem-36) | New/scoped result | [Challenge](Q36/Challenge.lean) · [Solution](Q36/Solution.lean) |
 | [37](Q37/README.md) | [Excellence of a one-variable Tate algebra](#problem-37) | New/scoped result | [Challenge](Q37/Challenge.lean) · [Solution](Q37/Solution.lean) |
-| [38](Q38/README.md) | [Subfields of a tilt](#problem-38) | Not formalized here | [Status](Q38/README.md) |
-| [39](Q39/README.md) | [Torsion cohomology and ring theory](#problem-39) | Not formalized here; prose proposals | [Status](Q39/README.md) |
+| [38](Q38/README.md) | [Problem 38](#problem-38) | Not formalized here | [Status](Q38/README.md) |
+| [39](Q39/README.md) | [Bounded integral cohomology](#problem-39) | Partial result | [Challenge](Q39/Challenge.lean) · [Solution](Q39/Solution.lean) |
 | [40](Q40/README.md) | [Fibrewise perfectoid tilde-limits](#problem-40) | New/scoped result | [Challenge](Q40/Challenge.lean) · [Solution](Q40/Solution.lean) |
 
 ## Problem statements and what was known
@@ -160,7 +162,7 @@ The statements below follow [Kedlaya's list][list], lightly edited for notation;
 
 **Known.** Yes if $A$ is sousperfectoid, since $B$ is then sousperfectoid too. In general $B$ is uniform, but its stable uniformity is recorded as unknown in [Hansen–Kedlaya][HK], Definition 3.13.
 
-**Here.** No for general Huber pairs. The example is not Tate, so the Tate case is not settled here. [Question 9](Q09/README.md)
+**Here.** No for general Huber pairs. The example is not Tate. For Tate pairs, ascent is proved when there is a suitable stably uniform splitting cover, and the general case is not formalized. [Question 9](Q09/README.md)
 
 ### Problem 10
 
@@ -230,7 +232,7 @@ The statements below follow [Kedlaya's list][list], lightly edited for notation;
 
 **Known.** $X/G$ is a diamond if $G$ acts freely on geometric points: Weinstein, *Gal($\overline{\mathbf Q}_p/\mathbf Q_p$) as a geometric fundamental group*, Proposition 4.3.2. For separated algebraic spaces, a categorical quotient by a finite group always exists (Deligne).
 
-**Here.** Partial: only a topological obstruction is formalized. [Question 16](Q16/README.md)
+**Here.** Partial: a topological obstruction, and criteria for quotients in a category satisfying stated hypotheses. These hypotheses are not verified for diamonds. [Question 16](Q16/README.md)
 
 ### Problem 17
 
@@ -280,7 +282,7 @@ The statements below follow [Kedlaya's list][list], lightly edited for notation;
 
 **Known.** Some condition is needed: Kedlaya's example for Problem 4 is stably uniform with perfectoid residue fields, but is not perfectoid. He singles out completed direct limits of finite étale towers of affinoid algebras over a perfectoid field as an important special case.
 
-**Here.** Partial: such an example, and an exact criterion in characteristic $p$. The finite étale tower case is not settled. [Question 21](Q21/README.md)
+**Here.** Partial: such an example, and an exact criterion in characteristic $p$. For every prime there is also a finite étale tower whose completed limit has perfectoid residue fields but is not a perfectoid ring. Whether that limit is sheafy is not settled. [Question 21](Q21/README.md)
 
 ### Problem 22
 
@@ -320,7 +322,7 @@ The statements below follow [Kedlaya's list][list], lightly edited for notation;
 
 **Known.** The limit is perfectoid for the $p$-th power map on a toric variety and for multiplication by $p$ on an abelian variety; for the latter see [Blakestad et al.][BGHSSWY]. Kedlaya notes that even the one-dimensional case would be of interest.
 
-**Here.** Not formalized.
+**Here.** Partial: for a closed polydisc, the completed residue field at the Gauss point of the limit is perfectoid exactly when the Jacobian of an iterate of $f$ vanishes on the special fibre. This does not decide whether the limit is a perfectoid space. [Question 25](Q25/README.md)
 
 ### Problem 26
 
@@ -460,7 +462,7 @@ The statements below follow [Kedlaya's list][list], lightly edited for notation;
 
 **Known.** For $j=1$ the condition is equivalent to $A$ being seminormal (Kedlaya's comment); [Hansen–Kedlaya][HK], Theorem 10.3, prove this for reduced $A$ in mixed characteristic. In characteristic zero, [Torti][Torti], Theorem 1.2, shows that normal affinoids satisfy the condition for every $j$, extending Bartenwerfer's result for smooth ones.
 
-**Here.** Not formalized; there are two prose proposals for review. [Question 39](Q39/README.md)
+**Here.** Partial: two algebraic steps on uniform annihilation and refinements of covers. A ring-theoretic description is not formalized; there are two proposals for review. [Question 39](Q39/README.md)
 
 ### Problem 40
 

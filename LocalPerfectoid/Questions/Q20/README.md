@@ -1,8 +1,8 @@
-# Problem 20 — Uniform completion of seminormal integral algebras
+# Problem 20 — Seminormal integral extensions
 
-**Status:** partial: characteristic p.
+The result holds in characteristic p and for absolutely integrally closed perfectoid Tate bases. The one-equation approximation descends through finite group actions under Frobenius surjectivity modulo p. The general nonsplit case remains.
 
-The uniform completion statement is proved for perfectoid Tate bases in characteristic p. The mixed-characteristic argument remains a mathematical proposal; the collision lemma is only one step.
+See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 
 ## Challenge and solution
 
@@ -15,6 +15,9 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 
 ## Proof code
 
+- [TwentyImproved.lean](TwentyImproved.lean)
+- [TwentyDescentCover.lean](TwentyDescentCover.lean)
+- [FixedApproximation.lean](FixedApproximation.lean)
 - [TwentyMain.lean](TwentyMain.lean)
 - [TwentyCollision.lean](TwentyCollision.lean)
 

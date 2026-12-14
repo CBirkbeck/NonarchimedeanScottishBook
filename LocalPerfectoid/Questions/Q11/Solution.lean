@@ -3,6 +3,7 @@ module
 public import LocalPerfectoid.Questions.Q11.Challenge
 public import LocalPerfectoid.Questions.Q11.ElevenMain
 public import LocalPerfectoid.Questions.Q11.SheafUnion
+public import LocalPerfectoid.Questions.Q11.PastedSheaf
 
 @[expose] public section
 noncomputable section

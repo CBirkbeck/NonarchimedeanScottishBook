@@ -4,7 +4,7 @@
 
 Tame algebraicity is sufficient but unnecessary for continuous maps. Without continuity it is insufficient even for a map fixing the parameter; no parameter-image-only characterization can work.
 
-The [continuous criterion](../../Shared/TameMain.lean) tests Taylor coefficients. The [abstract criterion](../../Shared/TameStatements.lean) tests algebraic generation. The [additive-polynomial criterion](Additive.lean) detects every strict positive upper bound on the distance from the parameter to the image. The [proof note](../../../notes/Problem36Parameters.md) groups these tests into finite minima and proves density of both outcomes.
+The [continuous criterion](../../Shared/TameMain.lean) tests Taylor coefficients. The [abstract criterion](../../Shared/TameStatements.lean) tests algebraic generation. The [additive-polynomial criterion](Additive.lean) detects every strict positive upper bound on the distance from the parameter to the image. Lean [clears denominators](FiniteTests.lean), proves the [finite minimum limit](Minima.lean), and constructs [all continuous parameters](Substitution.lean). The [density theorems](Density.lean) include the dense Gδ assertion and meagreness on every parameter sphere. Density of proper parameters takes one proper embedding as input, as in the [proof note](../../../notes/Problem36Parameters.md).
 
 ## Challenge and solution
 

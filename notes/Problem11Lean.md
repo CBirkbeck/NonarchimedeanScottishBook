@@ -85,7 +85,7 @@ finite initial segment in the original test. The latter direction works
 for any candidate strong open containing all the charts on which they
 are a covering family.
 
-For precision, the remaining classical gluing step can be expressed
+For precision, the classical gluing step formalised in §7 can be expressed
 without asserting an equivalence of general categories. Let $G$ be the
 ordinary rigid space obtained by gluing the affinoids $U_i$ along the
 full intersections $U_i\cap U_j$ with the identity identifications,
@@ -105,9 +105,7 @@ implications.
    sheaves. The composite $G\to V\to X$ equals $j$ on each chart.
 
 The argument applies separately to the original and extended diagrams.
-It uses the actual gluing property of the classical category. Lean
-compares the site predicates for these diagrams and does not construct
-the full category of glued rigid spaces or a functorial equivalence.
+Section 7 proves the comparison with pasted G-topologies and sheaves of rings in Lean.
 
 ## 6. The union as a sheaf on the strong site
 
@@ -146,3 +144,36 @@ refinement, and saturation again finishes the proof. This is
 concerns the ambient classical site itself. The identification of this
 description with the construction of a general glued ringed space is
 the short gluing argument in §5.
+
+## 7. Pasting and ring sections in Lean
+
+[Paste.lean](../LocalPerfectoid/Questions/Q11/Paste.lean) now constructs the
+underlying space in §4 directly. It takes the union on points and equips
+each piece with the restriction of the ambient G-topology. Tau Ceti's
+`GTopology.paste` implements BGR §9.1.3. The inclusion into the ambient
+space is a continuous map of G-spaces, and the pieces always cover the
+source admissibly.
+
+[OpenEmbedding.lean](../LocalPerfectoid/Questions/Q11/OpenEmbedding.lean)
+proves that this inclusion has a continuous inverse from an admissible
+open precisely when the family is an admissible cover of an ambient
+open. One direction transports the source cover using the inverse.
+In the other direction the image of each pasted open is admissible by
+locality on the cover. Locality of covering families proves continuity
+of the inverse. The result `problem11_paste` uses the actual strong
+classical G-topologies on the bidiscs over both fields.
+
+[Sections.lean](../LocalPerfectoid/Questions/Q11/Sections.lean) constructs
+a presheaf of commutative rings from compatible sections on the charts.
+[PastedSheaf.lean](../LocalPerfectoid/Questions/Q11/PastedSheaf.lean)
+proves the sheaf property on the pasted G-topology. The canonical
+comparison is natural under restriction, is bijective on every open
+inside a chart, and in the open-embedding case is bijective on every
+open of the image. This argument applies to **any** ambient sheaf of
+commutative rings, in particular the analytic structure sheaf. The
+failure after extension is already detected by the G-topologies.
+
+This is the gluing comparison for the spaces in the example. A construction
+of the strong analytic structure sheaf from scratch on all affinoids,
+and a general category of rigid spaces with a base-change functor, are
+outside these theorems.
