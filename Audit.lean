@@ -418,6 +418,10 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishThirtyNine.Charts.one_implies_chart
 #print axioms ScottishThirtyNine.Charts.chart_iff_one
 #print axioms ScottishThirtyNine.Charts.integral_criterion
+#print axioms ScottishThirtyNine.Charts.collect
+#print axioms ScottishThirtyNine.Charts.point_iff_one
+#print axioms ScottishThirtyNine.Charts.point_iff_equations
+#print axioms ScottishThirtyNine.Charts.bounded_iff
 #print axioms LocalPerfectoid.ScottishBook.problem32_graded
 #print axioms ScottishThirtyTwo.Weighted.Series.split
 #print axioms LocalPerfectoid.ScottishBook.problem36_zero_limit

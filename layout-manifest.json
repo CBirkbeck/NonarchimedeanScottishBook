@@ -1474,7 +1474,7 @@
       "number": 39,
       "title": "Bounded integral cohomology",
       "status": "partial",
-      "scope": "Lean identifies the denominator colimit with alternating \u010cech cohomology of the affine blowup chart rings and proves a denominator-one test for coherent rings. The comparison with adic sheaf cohomology remains.",
+      "scope": "Lean identifies the denominator colimit with alternating \u010cech cohomology of the affine blowup chart rings and proves a denominator-one test over coherent rings equivalent to annihilating each chart class after some refinement. The comparison with adic sheaf cohomology remains.",
       "challenge": "LocalPerfectoid/Questions/Q39/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q39/Solution.lean",
       "proof_modules": [
@@ -1491,7 +1491,10 @@
         "LocalPerfectoid/Questions/Q39/Refinement.lean",
         "LocalPerfectoid/Questions/Q39/Finite.lean",
         "LocalPerfectoid/Questions/Q39/Diagonal.lean",
-        "LocalPerfectoid/Questions/Q39/Criterion.lean"
+        "LocalPerfectoid/Questions/Q39/Criterion.lean",
+        "LocalPerfectoid/Questions/Q39/Further.lean",
+        "LocalPerfectoid/Questions/Q39/Pointwise.lean",
+        "LocalPerfectoid/Questions/Q39/Equations.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question39.solution"

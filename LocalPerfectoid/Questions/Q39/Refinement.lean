@@ -108,6 +108,23 @@ theorem step_refine_trans {l : ℕ} (hr : m ≤ r) (hl : r ≤ l) (k : ℕ) (x :
       refineClasses f h (hr.trans hl) k x := by
   rw [← step_refine _ _ hr,DirectedSystem.map_map' (step (combine f h) k),step_refine]
 
+theorem point_iff (k m : ℕ) (x : Level f k m) :
+    restrictClasses f h k (realizeClass f k m x) = 0 ↔
+    ∃ r, ∃ hmr : m ≤ r, refineClasses f h hmr k x = 0 := by
+  constructor
+  · intro hz
+    rw [naturality f h (le_refl m)] at hz
+    have hzero : Module.DirectLimit.of R ℕ _ (step (combine f h) k) m
+        (refineClasses f h (le_refl m) k x) = 0 := by
+      apply (comparison_bijective (combine f h) k).1
+      rw [comparison,Module.DirectLimit.lift_of,map_zero]
+      exact hz
+    obtain ⟨r,hmr,he⟩ := Module.DirectLimit.of.zero_exact hzero
+    rw [step_refine] at he
+    exact ⟨r,hmr,he⟩
+  rintro ⟨r,hmr,he⟩
+  rw [naturality f h hmr,he,map_zero]
+
 /-- On a specified pair of covers, without any stabilization or finite
 generation assumption, the exponent may depend on the individual class. -/
 theorem annihilation_iff (w : R) (k : ℕ) :
@@ -115,19 +132,8 @@ theorem annihilation_iff (w : R) (k : ℕ) :
     ∀ (m : ℕ) (x : Level f k m), ∃ r, ∃ hmr : m ≤ r, w • refineClasses f h hmr k x = 0 := by
   constructor
   · intro ha m x
-    let g := combine f h
-    have hz := ha (realizeClass f k m x)
-    rw [naturality f h (le_refl m),← map_smul] at hz
-    have hzero : Module.DirectLimit.of R ℕ _ (step g k) m
-        (w • refineClasses f h (le_refl m) k x) = 0 := by
-      apply (comparison_bijective g k).1
-      rw [comparison,Module.DirectLimit.lift_of,map_zero]
-      exact hz
-    obtain ⟨r,hmr,he⟩ := Module.DirectLimit.of.zero_exact hzero
-    refine ⟨r,hmr,?_⟩
-    rw [map_smul] at he
-    rw [step_refine] at he
-    exact he
+    simpa only [map_smul] using (point_iff f h k m (w • x)).mp
+      (by rw [map_smul,map_smul,ha])
   intro ha y
   obtain ⟨a,rfl⟩ := (comparison_bijective f k).2 y
   obtain ⟨m,x,rfl⟩ := Module.DirectLimit.exists_of a
@@ -138,16 +144,8 @@ theorem uniform_at (w : R) (k m : ℕ) [Module.Finite R (Level f k m)]
     (ha : ∀ x, w • restrictClasses f h k (realizeClass f k m x) = 0) :
     ∃ r, ∃ hmr : m ≤ r, ∀ x, w • refineClasses f h hmr k x = 0 := by
   have pt (x : Level f k m) : ∃ r, ∃ hmr : m ≤ r, w • refineClasses f h hmr k x = 0 := by
-    have hz := ha x
-    rw [naturality f h (le_refl m),← map_smul] at hz
-    have hzero : Module.DirectLimit.of R ℕ _ (step (combine f h) k) m
-        (w • refineClasses f h (le_refl m) k x) = 0 := by
-      apply (comparison_bijective (combine f h) k).1
-      rw [comparison,Module.DirectLimit.lift_of,map_zero]
-      exact hz
-    obtain ⟨r,hmr,he⟩ := Module.DirectLimit.of.zero_exact hzero
-    rw [map_smul,step_refine] at he
-    exact ⟨r,hmr,he⟩
+    simpa only [map_smul] using (point_iff f h k m (w • x)).mp
+      (by rw [map_smul,map_smul,ha])
   obtain ⟨s,hs⟩ := Module.Finite.fg_top (R := R) (M := Level f k m)
   choose r hr he using pt
   obtain ⟨a,ha⟩ := common (fun x : s ↦ r x.val)

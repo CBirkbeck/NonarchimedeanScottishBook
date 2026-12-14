@@ -1,6 +1,6 @@
 # Problem 39 — Bounded integral cohomology
 
-Lean identifies the denominator colimit with alternating Čech cohomology of the affine blowup chart rings and proves a denominator-one test for coherent rings. The comparison with adic sheaf cohomology remains.
+Lean identifies the denominator colimit with alternating Čech cohomology of the affine blowup chart rings and proves a denominator-one test over coherent rings equivalent to annihilating each chart class after some refinement. The comparison with adic sheaf cohomology remains.
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 
@@ -22,6 +22,8 @@ See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and t
 - [Finite.lean](Finite.lean) proves finite presentation over a coherent ring.
 - [Diagonal.lean](Diagonal.lean) recovers arbitrary source levels by restricting to constant words.
 - [Criterion.lean](Criterion.lean) proves `chart_iff_one` and `integral_criterion`. The chart test allows the auxiliary list to depend on the source exponent. The denominator-one test only uses exponent one for both lists. See [§5A](../../../notes/review/Problem39Modules.md#5a-a-test-at-denominator-one).
+- [Further.lean](Further.lean) and [Pointwise.lean](Pointwise.lean) prove the equivalence even when each individual chart class has its own auxiliary list.
+- [Equations.lean](Equations.lean) states the test using only arrays over the ring. The application to other groups in `bounded_iff` assumes both representability and detection of zero.
 
 Build with `lake build LocalPerfectoid.Questions.Q39.Solution` from the repository root.
 

@@ -126,7 +126,7 @@ The [derivation criterion](LocalPerfectoid/Questions/Q30/ThirtyDual.lean) concer
 
 ## 39. Finite levels and chart cohomology
 
-[Comparison.lean](LocalPerfectoid/Questions/Q39/Comparison.lean) proves an isomorphism from the direct limit of numerator cohomologies to alternating Čech cohomology on the chart rings. [Criterion.lean](LocalPerfectoid/Questions/Q39/Criterion.lean) proves that, over a coherent ring, annihilating the image of each source level on some product refinement is equivalent to the test with both exponents equal to one. Both tests use a single auxiliary list across the specified positive degrees. The Lean development stops before the identification with derived scheme cohomology and the passage to the adic space.
+[Comparison.lean](LocalPerfectoid/Questions/Q39/Comparison.lean) proves an isomorphism from the direct limit of numerator cohomologies to alternating Čech cohomology on the chart rings. [Criterion.lean](LocalPerfectoid/Questions/Q39/Criterion.lean) proves that, over a coherent ring, annihilating the image of each source level on some product refinement is equivalent to the test with both exponents equal to one. Both tests use a single auxiliary list across the specified positive degrees. [Pointwise.lean](LocalPerfectoid/Questions/Q39/Pointwise.lean) lets the first refinement depend on each class separately. [Equations.lean](LocalPerfectoid/Questions/Q39/Equations.lean) states the resulting ring test. Applying it to adic cohomology still requires proving that the chart maps represent every class and that they kill exactly the classes vanishing on a further refinement.
 
 ## 20. Collision approximation
 
