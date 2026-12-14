@@ -1,4 +1,5 @@
 module
+public import Mathlib.Topology.Sheaves.Sheafify
 public import TauCeti.RingTheory.Huber.ModuleTopology.Pair
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.StronglyNoetherian
 public import TauCeti.RingTheory.Affinoid.TopologicallyFiniteType
@@ -12,7 +13,8 @@ public import TauCeti.RingTheory.Huber.Pair.Complete
 
 The completed direct limit is specified by compatible topological embeddings,
 density and completeness. We also impose density on the power-bounded elements.
-The question here concerns the ring conclusion.
+The witness also has a point at which no neighbourhood has perfectoid
+sections after ordinary sheafification as rings.
 -/
 
 @[expose] public section
@@ -39,6 +41,20 @@ def ObstructedPoint (R : Type) [CommRing R] [TopologicalSpace R] [IsTopologicalR
     ∀ v : F →+* UniformSpace.Completion (Localization.Away q.den),
       Continuous v → v.comp u ≠ toCompletionLoc P q.num q.den _ q.hasDenominatorPower
 
+open CategoryTheory TopologicalSpace Opposite in
+/-- Obstruction on the ordinary sheafification of the underlying ring
+presheaf. The comparison is allowed to be an abstract ring isomorphism. -/
+def SheafifiedObstruction (R : Type) [CommRing R] [TopologicalSpace R]
+    [IsTopologicalRing R] [IsTateRing R] : Prop :=
+  ∃ x : spa (powerBoundedSubring R), ∀ P : PairOfDefinition R,
+    ∀ U : Opens ↥(spa (powerBoundedSubring R)), x ∈ U →
+    ∀ (B : Type) [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
+      [IsTopologicalRing B] [IsTateRing B] [CompleteSpace B] [T2Space B]
+      (q : ℕ) [Fact q.Prime] [IsPerfectoidTateRing q B],
+      ¬ Nonempty (B ≃+* (CategoryTheory.sheafify
+        (Opens.grothendieckTopology ↥(spa (powerBoundedSubring R)))
+        (presentationLimitPresheafInCommRingCat P (powerBoundedSubring R))).obj (op U))
+
 /-- A counterexample with finite free étale transitions of affinoid algebras. -/
 def EtaleTowerCounterexample : Prop :=
   ∃ (R : Type) (_ : CommRing R) (_ : UniformSpace R) (_ : IsUniformAddGroup R)
@@ -62,7 +78,8 @@ def EtaleTowerCounterexample : Prop :=
     (∀ i a, IsPowerBounded (ι i a) ↔ IsPowerBounded a) ∧
     Dense (⋃ i, Set.range (ι i)) ∧
     Dense {x : powerBoundedSubring R | ∃ i, ∃ y : powerBoundedSubring (D i), ι i y = x} ∧
-    CharP R p ∧ IsUniform R ∧ ObstructedPoint R ∧ (spa (powerBoundedSubring R)).Nonempty ∧
+    CharP R p ∧ IsUniform R ∧ ObstructedPoint R ∧
+    SheafifiedObstruction R ∧ (spa (powerBoundedSubring R)).Nonempty ∧
     (¬ ∃ q : ℕ, q.Prime ∧ IsPerfectoidTateRing q R) ∧
     ∀ v : spa (powerBoundedSubring R),
       letI := (isAnalyticPoint_of_isTateRing v.val).isTateRing_residueFieldCompletion

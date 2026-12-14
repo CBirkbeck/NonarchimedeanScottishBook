@@ -1032,11 +1032,14 @@
       "number": 9,
       "title": "Finite \u00e9tale extension and stable uniformity",
       "status": "new counterexample",
-      "scope": "The general Huber-pair statement fails in a nonanalytic example. Lean proves faithfully flat finite \u00e9tale descent for Tate pairs. The analytic ascent argument is in prose.",
+      "scope": "The general Huber-pair statement fails in a nonanalytic example. Lean proves faithfully flat finite \u00e9tale descent for Tate pairs. Lean proves ascent for split covers and for covers split by an independently stably uniform, faithfully flat finite \u00e9tale algebra. General Tate ascent still requires proof in Lean.",
       "challenge": "LocalPerfectoid/Questions/Q09/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q09/Solution.lean",
       "proof_modules": [
-        "LocalPerfectoid/Questions/Q09/NineMain.lean"
+        "LocalPerfectoid/Questions/Q09/NineMain.lean",
+        "LocalPerfectoid/Questions/Q09/Descent.lean",
+        "LocalPerfectoid/Questions/Q09/SplitAscent.lean",
+        "LocalPerfectoid/Questions/Q09/SplittingCover.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question09.solution"
@@ -1184,14 +1187,16 @@
       "number": 21,
       "title": "Residue fields in a finite \u00e9tale tower",
       "status": "partial",
-      "scope": "The ring implication fails for finite \u00e9tale towers at every prime. No perfectoid open atlas exists on the presentation. Sheafiness of the particular completed tower remains to be proved.",
+      "scope": "The ring implication fails for finite \u00e9tale towers at every prime. No perfectoid open atlas exists on the presentation. Sheafiness of the particular completed tower remains to be proved. At one point, the associated sheaf of rings has no perfectoid ring of sections on any open neighbourhood, at any prime.",
       "challenge": "LocalPerfectoid/Questions/Q21/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q21/Solution.lean",
       "proof_modules": [
         "LocalPerfectoid/Questions/Q21/ResidueCriterion.lean",
         "LocalPerfectoid/Shared/FibreStableResults.lean",
         "LocalPerfectoid/Questions/Q21/TwentyOneMain.lean",
-        "LocalPerfectoid/Questions/Q21/TwentyOneAtlas.lean"
+        "LocalPerfectoid/Questions/Q21/TwentyOneAtlas.lean",
+        "LocalPerfectoid/Questions/Q21/Stalk.lean",
+        "LocalPerfectoid/Questions/Q21/Sheafification.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question21.counterexample",

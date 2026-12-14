@@ -1,6 +1,6 @@
 # Problem 21 — Residue fields in a finite étale tower
 
-The ring implication fails for finite étale towers at every prime. No perfectoid open atlas exists on the presentation. Sheafiness of the particular completed tower remains to be proved.
+The ring implication fails for finite étale towers at every prime. No perfectoid open atlas exists on the presentation. At one point, the associated sheaf of rings has no perfectoid ring of sections on any open neighbourhood, at any prime. Sheafiness of the particular completed tower remains to be proved.
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 
@@ -16,7 +16,9 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 
 ## Proof code
 
-- [TwentyOneMain.lean](TwentyOneMain.lean)
+- [TwentyOneMain.lean](TwentyOneMain.lean) proves the strengthened [tower statement](TwentyOneQuestion.lean).
+- [Stalk.lean](Stalk.lean)
+- [Sheafification.lean](Sheafification.lean)
 - [TwentyOneAtlas.lean](TwentyOneAtlas.lean)
 - [ResidueCriterion.lean](ResidueCriterion.lean)
 - [FibreStableResults.lean](../../Shared/FibreStableResults.lean)
