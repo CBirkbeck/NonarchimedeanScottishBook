@@ -3,7 +3,6 @@ name: Publish Paper Forge edition
 on:
   push:
     branches:
-      - questions-and-paperforge-2026-12-14
       - main
     paths:
       - paper/deploy/site.zip
@@ -19,7 +18,7 @@ concurrency:
 
 jobs:
   prepare:
-    if: github.ref == 'refs/heads/questions-and-paperforge-2026-12-14' || github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

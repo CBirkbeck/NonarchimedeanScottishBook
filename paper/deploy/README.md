@@ -16,10 +16,9 @@ links, special files, duplicate members and encrypted entries, and requires
 `index.html`, `paper.html` and `paper.pdf`. Only the extracted paper site is
 uploaded to GitHub Pages; the repository checkout is never a publication input.
 
-Automatic deployment is restricted to pushes on
-`questions-and-paperforge-2026-12-14` or `main` that change the archive, its
-checksum manifest or the deployment workflow. A manual run is permitted on
-those same two branches. Preparation has read-only repository/Pages access;
+Automatic deployment is restricted to pushes on `main` that change the archive,
+its checksum manifest or the deployment workflow. A manual run is permitted on
+`main` only, following the existing GitHub Pages environment protection rule. Preparation has read-only repository/Pages access;
 only the deployment job receives Pages write and OIDC permissions, in the
 `github-pages` environment. Repository visibility is unaffected.
 
