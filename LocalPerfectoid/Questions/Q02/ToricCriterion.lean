@@ -2,6 +2,7 @@ module
 
 public import LocalPerfectoid.Questions.Q02.SignedCriterion
 public import LocalPerfectoid.Questions.Q02.Endpoints
+public import LocalPerfectoid.Questions.Q02.StableSquare
 
 /-!
 # The signed criterion with a genuine rational cover
@@ -15,6 +16,26 @@ a bound for a splitting, or the existence of roots in the global ring.
 namespace ScottishBook.Question02.Carry
 open TauCeti.ValuationSpectrum TauCeti.Huber TauCeti.Perfectoid ScottishBook.Question02.Graph
 
+/-- A natural number of norm strictly between zero and one has
+infinitely many distinct powers, even when tested in a target ring. -/
+private theorem charZero_of_small_nat {R T : Type*} [CommRing R] [NormedCommRing T]
+    [NormMulClass T] [NormOneClass T] (φ : R →+* T) (p : ℕ)
+    (hn : 0 < ‖(p:T)‖) (hs : ‖(p:T)‖ < 1) : CharZero R := by
+  apply charZero_of_inj_zero
+  intro q hq
+  by_contra h
+  have hq' : (q:T) = 0 := by rw [← map_natCast φ, hq, map_zero]
+  let a (n : ℕ) : Fin q := ⟨p^n % q, Nat.mod_lt _ (Nat.pos_of_ne_zero h)⟩
+  have he (n : ℕ) : ((a n).val : T) = (p:T)^n := by
+    have e := congrArg (fun x : ℕ => (x:T)) (Nat.mod_add_div (p^n) q)
+    simpa only [Nat.cast_add, Nat.cast_mul, hq', zero_mul, add_zero, Nat.cast_pow] using e
+  apply Infinite.not_finite (α := ℕ)
+  apply Finite.of_injective a
+  intro n m hnm
+  apply (pow_right_strictAnti₀ hn hs).injective
+  change ‖(p:T)‖ ^ n = ‖(p:T)‖ ^ m
+  rw [← norm_pow, ← norm_pow, ← he, ← he, hnm]
+
 variable {K : Type*} [NontriviallyNormedField K] [IsAlgClosed K] [IsUltrametricDist K]
   {B C D : Type} [NormedCommRing B] [NormedCommRing C] [NormedCommRing D]
   [NormOneClass B] [NormOneClass C] [NormOneClass D] [NormMulClass D]
@@ -24,9 +45,9 @@ variable {K : Type*} [NontriviallyNormedField K] [IsAlgClosed K] [IsUltrametricD
   {p : ℕ} [Fact p.Prime] {ι ιB ιC : Type*}
 
 set_option maxHeartbeats 1800000 in
-/-- A criterion for a complete uniform nonperfectoid domain admitting
-a cover by two perfectoid Laurent charts. The uniformity conclusion
-also applies to every other single Laurent cut. -/
+/-- A criterion for a complete stably uniform nonperfectoid domain
+in mixed characteristic admitting a cover by two perfectoid Laurent
+charts. The sheaf conclusion holds for every compatible presentation. -/
 theorem toric_criterion (hp3 : 3 ≤ p) (hn : 0 < ‖(p:K)‖) (hs : ‖(p:K)‖ < 1)
     (f : B →ₐ[K] D) (g : C →ₐ[K] D)
     (hf : ∀ x, ‖f x‖ = ‖x‖) (uB : B) (uC : C) (hu : f uB = g uC)
@@ -52,7 +73,9 @@ theorem toric_criterion (hp3 : 3 ≤ p) (hn : 0 < ‖(p:K)‖) (hs : ‖(p:K)‖
     IsPerfectoidTateRing p B ∧ IsPerfectoidTateRing p C ∧ IsPerfectoidTateRing p D ∧
     (square f.toRingHom g.toRingHom).Strict ∧
     ∃ (_hT : IsTateRing A) (_hcomp : CompleteSpace A),
-      IsDomain A ∧ IsUniform A ∧ ¬ IsPerfectoidTateRing p A ∧
+      IsDomain A ∧ CharZero A ∧ IsPseudoUniformizer (p:A) ∧
+      IsUniform A ∧ IsStablyUniform A ∧ IsSheafyRing A ∧
+      IsSheafyForEveryPresentation (powerBoundedSubring A) ∧ ¬ IsPerfectoidTateRing p A ∧
       (∀ (Q : PairOfDefinition A) (v w : A) (h : v = 1 ∨ w = 1), IsUniform (Laurent Q v w h)) ∧
       ∃ (U : Bool → Finset A) (d : Bool → A),
         (∀ j, Ideal.span (U j : Set A) = ⊤) ∧
@@ -87,7 +110,21 @@ theorem toric_criterion (hp3 : 3 ≤ p) (hn : 0 < ‖(p:K)‖) (hs : ‖(p:K)‖
     apply Function.Injective.isDomain (f.toRingHom.comp S.l)
     intro x y h
     exact Subtype.ext (Prod.ext (hi h) (E.inj ((S.comm x).symm.trans (h.trans (S.comm y)))))
-  refine ⟨hpb,hpc,hpd,H,hT,hcomp,hdom,hU,hnot,hL,?_⟩
+  have hpres : Presented p A := ⟨S,H.exact,H.cl,H.cr,H.cf,H.cg⟩
+  have hchar : CharZero A := charZero_of_small_nat (f.toRingHom.comp S.l) p
+    (by rwa [← map_natCast (algebraMap K D), norm_algebraMap'])
+    (by rwa [← map_natCast (algebraMap K D), norm_algebraMap'])
+  have hpseudo : IsPseudoUniformizer (p:A) := by
+    have huK := isUnit_iff_ne_zero.mpr (norm_pos_iff.mp hn)
+    apply IsPseudoUniformizer.of_norm_lt_one
+    · apply unit_equaliser
+      · simpa only [map_natCast] using huK.map (algebraMap K B)
+      · simpa only [map_natCast] using huK.map (algebraMap K C)
+    · apply norm_p_equaliser
+      · rwa [← map_natCast (algebraMap K B), norm_algebraMap']
+      · rwa [← map_natCast (algebraMap K C), norm_algebraMap']
+  refine ⟨hpb,hpc,hpd,H,hT,hcomp,hdom,hchar,hpseudo,hU,hpres.stable,hpres.sheafy,
+    hpres.sheafy_plus (isRingOfIntegralElements_powerBoundedSubring A),hnot,hL,?_⟩
   have hun : IsUnit (f uB) := hu.symm ▸ E.unit.map g
   have hnorm : ‖f uB‖ = 1 := hu.symm ▸ E.inner
   have ds : Shift S.f 1 (S.l u) :=

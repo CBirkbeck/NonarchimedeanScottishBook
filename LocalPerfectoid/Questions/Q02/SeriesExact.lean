@@ -55,7 +55,7 @@ private theorem coeff_series (x : (Fin 1 →₀ ℕ) → A) (hx : Tendsto x cofi
 
 namespace Square
 
-/-- A strict equaliser with bounded (not necessarily linear) lifts. -/
+/-- A strict equaliser with lifts of null families. No linearity of the lifts is needed. -/
 structure Strict (S : Square A B C D) : Prop where
   cl : Continuous S.l
   cr : Continuous S.r
@@ -63,7 +63,9 @@ structure Strict (S : Square A B C D) : Prop where
   cg : Continuous S.g
   inducing : IsInducing (fun a => (S.l a, S.r a))
   exact : S.Exact
-  bound : ∃ M : ℝ, ∀ d, ∃ b c, S.f b - S.g c = d ∧ ‖(b,c)‖ ≤ M * ‖d‖
+  lift : ∀ d : (Fin 1 →₀ ℕ) → D, Tendsto d cofinite (𝓝 0) →
+    ∃ y : (Fin 1 →₀ ℕ) → B × C, (∀ i, S.f (y i).1 - S.g (y i).2 = d i) ∧
+      Tendsto y cofinite (𝓝 0)
 
 namespace Strict
 variable {S : Square A B C D} (H : S.Strict)
@@ -76,8 +78,7 @@ def adjoin : Square (Restricted A) (Restricted B) (Restricted C) (Restricted D) 
   comm a := series_ext fun i => by
     simp only [coeff_extend, S.comm]
 
-/-- Apply the lift separately at each coefficient and use the same bound
-to prove both resulting families are restricted. -/
+/-- Lift the coefficients simultaneously to two restricted families. -/
 theorem exact_adjoin : H.adjoin.Exact := by
   constructor
   · intro a hl hr
@@ -99,18 +100,13 @@ theorem exact_adjoin : H.adjoin.Exact := by
     · rw [adjoin, coeff_extend, coeff_series, hl]
     · rw [adjoin, coeff_extend, coeff_series, hr]
   · intro d
-    obtain ⟨M, hM⟩ := H.bound
-    choose b c hbc hn using fun i => hM (coeff i d.val)
-    have h : Tendsto (fun i => (b i, c i)) cofinite (𝓝 0) := by
-      rw [tendsto_zero_iff_norm_tendsto_zero]
-      apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds _
-        (fun _ => norm_nonneg _) hn
-      simpa only [norm_zero, mul_zero] using (null d).norm.const_mul M
-    have hb : Tendsto b cofinite (𝓝 0) := (continuous_fst.tendsto (0 : B × C)).comp h
-    have hc : Tendsto c cofinite (𝓝 0) := (continuous_snd.tendsto (0 : B × C)).comp h
-    refine ⟨series b hb, series c hc, series_ext fun i => ?_⟩
+    obtain ⟨y,he,hy⟩ := H.lift _ (null d)
+    have hb := (continuous_fst.tendsto (0 : B × C)).comp hy
+    have hc := (continuous_snd.tendsto (0 : B × C)).comp hy
+    refine ⟨series _ hb, series _ hc, series_ext fun i => ?_⟩
     rw [AddSubgroupClass.coe_sub, map_sub, adjoin, coeff_extend, coeff_extend,
-      coeff_series, coeff_series, hbc]
+      coeff_series, coeff_series]
+    exact he i
 
 /-- Exactness on the four actual algebraic graph quotients. The overlap
 is the only term requiring a power-multiplicativity hypothesis here. -/

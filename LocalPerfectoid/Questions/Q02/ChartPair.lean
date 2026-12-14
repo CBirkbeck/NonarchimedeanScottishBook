@@ -15,7 +15,7 @@ the proposed charts have yet been identified with two of those localisations.
 @[expose] public section
 noncomputable section
 namespace ScottishBook.Question02.Carry
-open TauCeti.Huber TauCeti.Perfectoid Topology
+open TauCeti.Huber TauCeti.Perfectoid Topology Filter
 open ScottishBook.Question02.Graph
 
 variable {p : ℕ} {B C D : Type} [NormedCommRing B] [NormedCommRing C]
@@ -31,7 +31,7 @@ def square (f : B →+* D) (g : C →+* D) : Graph.Square (equaliser f g) B C D 
 theorem strict_square (hf : Continuous f) (hg : Continuous g) {M : ℝ}
     (lift : ∀ d, ∃ y, boundary f g y = d ∧ ‖y‖ ≤ M * ‖d‖) : (square f g).Strict := by
   refine ⟨continuous_fst.comp continuous_subtypeVal,
-    continuous_snd.comp continuous_subtypeVal, hf, hg, IsInducing.subtypeVal, ?_, M, ?_⟩
+    continuous_snd.comp continuous_subtypeVal, hf, hg, IsInducing.subtypeVal, ?_, ?_⟩
   · constructor
     · intro a ha ha'
       exact Subtype.ext (Prod.ext ha ha')
@@ -40,9 +40,13 @@ theorem strict_square (hf : Continuous f) (hg : Continuous g) {M : ℝ}
     · intro d
       obtain ⟨y, he, -⟩ := lift d
       exact ⟨y.1, y.2, he⟩
-  · intro d
-    obtain ⟨y, he, hn⟩ := lift d
-    exact ⟨y.1, y.2, he, hn⟩
+  · intro d hd
+    choose y he hn using fun i => lift (d i)
+    refine ⟨y, he, ?_⟩
+    rw [tendsto_zero_iff_norm_tendsto_zero]
+    apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds _
+      (fun _ => norm_nonneg _) hn
+    simpa only [norm_zero, mul_zero] using hd.norm.const_mul M
 
 variable [IsUltrametricDist B] [IsUltrametricDist C] [IsUltrametricDist D]
   [NormOneClass B] [NormOneClass C] [NormOneClass D] [NormMulClass D]

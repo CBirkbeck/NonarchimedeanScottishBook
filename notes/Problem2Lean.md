@@ -83,8 +83,9 @@ The stronger [toric_criterion](../LocalPerfectoid/Questions/Q02/ToricCriterion.l
 replaces the norm hypotheses by an isometric disc restriction and a
 description of the two endpoint norms on the annulus. It also requires
 that each overlap monomial can be cleared by a nonnegative integer power
-of $u$. It proves that the equaliser is a domain and gives a cover of
-its full adic spectrum by two perfectoid rational localisations.
+of $u$. It proves that the equaliser is a characteristic-zero domain with $p$
+a pseudouniformiser. It proves stable uniformity and sheafiness and gives
+a cover of its full adic spectrum by two perfectoid rational localisations.
 
 All paths below are relative to [the Q02 directory](../LocalPerfectoid/Questions/Q02).
 The namespaces are `ScottishBook.Question02.Carry` and `ScottishBook.Question02.Graph`.
@@ -142,13 +143,53 @@ The proof of the two tests is now internal to Lean.
   pass the two statements to completed series using density,
   bounded lifting and closedness of the principal ideals.
 
+## Stable uniformity and sheafiness
+
+The following statement is independent of the toric construction and
+works at **every prime**. Suppose $A$ is a complete Hausdorff Tate ring
+with a commutative square of continuous ring homomorphisms whose
+underlying difference sequence
+$
+ 0\longrightarrow A\longrightarrow B\oplus C\longrightarrow D
+ \longrightarrow 0
+$
+is exact. If $B,C,D$ are perfectoid at $p$, then $A$ is stably uniform
+and sheafy. The maps need not be given as rational restrictions.
+[Presented](../LocalPerfectoid/Questions/Q02/Presentation.lean) packages
+just these hypotheses. No strictness or uniformity of $A$ is assumed.
+
+1. The injection into the product has closed image. Open mapping gives
+   the induced topology and hence uniformity. Applying open mapping to
+   the difference gives lifts of coefficient families tending to zero.
+   [OpenLifts](../LocalPerfectoid/Questions/Q02/OpenLifts.lean) chooses a
+   preimage whose norm is within the target norm of the infimum in each
+   fibre. This works without a linear splitting.
+2. [SpectralModel](../LocalPerfectoid/Questions/Q02/SpectralModel.lean)
+   puts a power-multiplicative norm on each term without changing its
+   uniformity. The argument also works when a localisation vanishes.
+3. [Presented.laurent](../LocalPerfectoid/Questions/Q02/Iterate.lean)
+   applies the graph calculation. Each of the three local quotients is
+   a perfectoid rational localisation, so the new square satisfies
+   exactly the hypotheses needed at the next step.
+4. [Presented.stable](../LocalPerfectoid/Questions/Q02/StableSquare.lean)
+   adapts the finite tower argument from [ManyFractions](../LocalPerfectoid/Shared/ManyFractions.lean).
+   In the target $Y=A\langle f_1/g,\dots,f_m/g\rangle$ the element $g$
+   is a unit. For a pseudouniformiser $\pi$ of $A$, some $\pi^n/g$
+   is power-bounded in $Y$. Adjoin it first, then adjoin each $f_i/g$.
+   After scaling by a unit each step is a Laurent equation. The universal
+   property exhibits $Y$ as a continuous retract of the last ring in the
+   tower. Its power-bounded elements are therefore bounded.
+5. The same file proves `Presented.sheafy` and `Presented.sheafy_plus`
+   by the Buzzard–Verberkmoes theorem in Tau Ceti, including the
+   sheaf condition for complete separated topological rings on all opens.
+
 ## Boundary of the formalisation
 
 The Lean development still needs the concrete completed toric rings and
 their Gauss families, the countable triangular change and its inverse,
 and verification of the coefficient, endpoint and support hypotheses
-for those specific rings. The one-step uniformity theorem still needs iteration over arbitrary rational
-data to obtain stable uniformity and hence sheafiness. The all-prime
-argument and optimal splitting constant in the proposal remain separate
-from this odd-prime calculation. The original challenge and the existing
+for those specific rings. The global implication from those data,
+including stable uniformity, sheafiness and the perfectoid cover, is
+checked. The characteristic-two obstruction and the optimal splitting
+constant in the proposal remain separate from this odd-prime calculation. The original challenge and the existing
 nonsheafy counterexamples are unchanged.
