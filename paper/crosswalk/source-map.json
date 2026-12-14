@@ -1,0 +1,684 @@
+{
+ "draft": "inputs/draft/main.tex",
+ "spans": {
+  "prop-equalizer-gluing": {
+   "statement": {
+    "start": 5781,
+    "end": 6010,
+    "sha": "7a2f7a73a56fbab2"
+   },
+   "proof": {
+    "start": 6041,
+    "end": 6272,
+    "sha": "6f55d0c355f8d9f9"
+   },
+   "proof_envelope": {
+    "start": 6028,
+    "end": 6283,
+    "sha": "9179edde63445979"
+   },
+   "envelope": {
+    "start": 5733,
+    "end": 6283,
+    "sha": "1f263eca9d3a14ea"
+   }
+  },
+  "lem-bounded-generation": {
+   "statement": {
+    "start": 6921,
+    "end": 7253,
+    "sha": "48b50a3b73f93e7b"
+   },
+   "proof": {
+    "start": 7278,
+    "end": 7620,
+    "sha": "c091bf761c26f789"
+   },
+   "proof_envelope": {
+    "start": 7265,
+    "end": 7631,
+    "sha": "a9baee33f57e7b6c"
+   },
+   "envelope": {
+    "start": 6878,
+    "end": 7631,
+    "sha": "0709393611631f5c"
+   }
+  },
+  "prop-escaping-automorphism": {
+   "statement": {
+    "start": 8698,
+    "end": 8806,
+    "sha": "ee1aa41b7895a2bb"
+   },
+   "proof": {
+    "start": 8837,
+    "end": 9541,
+    "sha": "fb50c9d6cf5aa00a"
+   },
+   "proof_envelope": {
+    "start": 8824,
+    "end": 9552,
+    "sha": "4c3468e07e1ce9de"
+   },
+   "envelope": {
+    "start": 8645,
+    "end": 9552,
+    "sha": "4e96a8636a0f5f8a"
+   }
+  },
+  "lem-gauss": {
+   "statement": {
+    "start": 9933,
+    "end": 10201,
+    "sha": "11b6bf5c6f059926"
+   },
+   "proof": {
+    "start": 10226,
+    "end": 10773,
+    "sha": "614e99a4a0354d2e"
+   },
+   "proof_envelope": {
+    "start": 10213,
+    "end": 10784,
+    "sha": "3d81cfc07534f890"
+   },
+   "envelope": {
+    "start": 9903,
+    "end": 10784,
+    "sha": "b575f62f18104ef5"
+   }
+  },
+  "thm-q1": {
+   "statement": {
+    "start": 11494,
+    "end": 11557,
+    "sha": "11edfefbe36539a2"
+   },
+   "proof": {
+    "start": 11599,
+    "end": 13071,
+    "sha": "3a4c312d40c469a5"
+   },
+   "proof_envelope": {
+    "start": 11571,
+    "end": 13082,
+    "sha": "0ae59079e0f8f70b"
+   },
+   "envelope": {
+    "start": 11465,
+    "end": 13082,
+    "sha": "1aaf836ae0415c1d"
+   }
+  },
+  "thm-q22": {
+   "statement": {
+    "start": 13477,
+    "end": 13665,
+    "sha": "693a1d331840d5a5"
+   },
+   "proof": {
+    "start": 13707,
+    "end": 15436,
+    "sha": "a2cacdb46a81e061"
+   },
+   "proof_envelope": {
+    "start": 13679,
+    "end": 15447,
+    "sha": "bb2f2fe4202eb4a2"
+   },
+   "envelope": {
+    "start": 13447,
+    "end": 15447,
+    "sha": "437f5ae97770e3ca"
+   }
+  },
+  "thm-q23": {
+   "statement": {
+    "start": 16054,
+    "end": 16173,
+    "sha": "2b919b20e0ee7b51"
+   },
+   "proof": {
+    "start": 16200,
+    "end": 16315,
+    "sha": "0575add41689d9b4"
+   },
+   "proof_envelope": {
+    "start": 16187,
+    "end": 16326,
+    "sha": "11df07db550b4489"
+   },
+   "envelope": {
+    "start": 16023,
+    "end": 16326,
+    "sha": "0e48144f795f8132"
+   }
+  },
+  "thm-q36": {
+   "statement": {
+    "start": 16831,
+    "end": 17040,
+    "sha": "b2ebc5a79315cac5"
+   },
+   "proof": {
+    "start": 17082,
+    "end": 18907,
+    "sha": "ee33a6767545c4f4"
+   },
+   "proof_envelope": {
+    "start": 17054,
+    "end": 18918,
+    "sha": "ef768ff27ce16708"
+   },
+   "envelope": {
+    "start": 16801,
+    "end": 18918,
+    "sha": "bbd8f3582fc3b046"
+   }
+  },
+  "thm-q32": {
+   "statement": {
+    "start": 19453,
+    "end": 19646,
+    "sha": "9465dd7541bbf3a2"
+   },
+   "proof": {
+    "start": 19688,
+    "end": 22486,
+    "sha": "e6ca69c57878f0d8"
+   },
+   "proof_envelope": {
+    "start": 19660,
+    "end": 22497,
+    "sha": "28427e30ecba15c5"
+   },
+   "envelope": {
+    "start": 19423,
+    "end": 22497,
+    "sha": "a4954dbab1abadb8"
+   }
+  },
+  "thm-q7": {
+   "statement": {
+    "start": 22888,
+    "end": 23129,
+    "sha": "169e32e9aef57a86"
+   },
+   "proof": {
+    "start": 23168,
+    "end": 23875,
+    "sha": "88adaa4593081b7e"
+   },
+   "proof_envelope": {
+    "start": 23143,
+    "end": 23886,
+    "sha": "07a7139e766f4474"
+   },
+   "envelope": {
+    "start": 22828,
+    "end": 23886,
+    "sha": "e0b6f711d33fd147"
+   }
+  },
+  "thm-q2": {
+   "statement": {
+    "start": 24693,
+    "end": 25057,
+    "sha": "2fbdfc377c2ead9e"
+   },
+   "proof": {
+    "start": 25099,
+    "end": 26513,
+    "sha": "2c9832810e211421"
+   },
+   "proof_envelope": {
+    "start": 25072,
+    "end": 26524,
+    "sha": "896d2f7dec93a7d7"
+   },
+   "envelope": {
+    "start": 24664,
+    "end": 26524,
+    "sha": "4634fbeae8187896"
+   }
+  },
+  "thm-q5": {
+   "statement": {
+    "start": 27233,
+    "end": 27324,
+    "sha": "f7f28aa0847a9393"
+   },
+   "proof": {
+    "start": 27365,
+    "end": 28855,
+    "sha": "09b0798bca6cfafb"
+   },
+   "proof_envelope": {
+    "start": 27338,
+    "end": 28866,
+    "sha": "e8994504a75deff8"
+   },
+   "envelope": {
+    "start": 27204,
+    "end": 28866,
+    "sha": "6ec74d988794ccb2"
+   }
+  },
+  "thm-q9": {
+   "statement": {
+    "start": 29144,
+    "end": 29295,
+    "sha": "c2e73e72b5374a77"
+   },
+   "proof": {
+    "start": 29336,
+    "end": 30197,
+    "sha": "b2a0a09b85016c4e"
+   },
+   "proof_envelope": {
+    "start": 29309,
+    "end": 30208,
+    "sha": "2207fb5a11d7ff0d"
+   },
+   "envelope": {
+    "start": 29115,
+    "end": 30208,
+    "sha": "666737086f9ee1cf"
+   }
+  },
+  "thm-q11": {
+   "statement": {
+    "start": 30767,
+    "end": 30917,
+    "sha": "73cc9e64efed1e74"
+   },
+   "proof": {
+    "start": 30958,
+    "end": 31908,
+    "sha": "eaf1e5c2aa47604d"
+   },
+   "proof_envelope": {
+    "start": 30931,
+    "end": 31919,
+    "sha": "9090d72980ee7389"
+   },
+   "envelope": {
+    "start": 30737,
+    "end": 31919,
+    "sha": "cc4c2f46d0f1ca96"
+   }
+  },
+  "thm-q35": {
+   "statement": {
+    "start": 32516,
+    "end": 32730,
+    "sha": "7d2dd57c261f6264"
+   },
+   "proof": {
+    "start": 32771,
+    "end": 33679,
+    "sha": "8a8df77e062fc7f6"
+   },
+   "proof_envelope": {
+    "start": 32744,
+    "end": 33690,
+    "sha": "50f1b2bdce999be8"
+   },
+   "envelope": {
+    "start": 32486,
+    "end": 33690,
+    "sha": "6474f73e9ea57a8f"
+   }
+  },
+  "thm-q37": {
+   "statement": {
+    "start": 34087,
+    "end": 34274,
+    "sha": "77c0b696560181be"
+   },
+   "proof": {
+    "start": 34315,
+    "end": 35258,
+    "sha": "3681cc1de41ca958"
+   },
+   "proof_envelope": {
+    "start": 34288,
+    "end": 35269,
+    "sha": "0eb34a515a329c84"
+   },
+   "envelope": {
+    "start": 34057,
+    "end": 35269,
+    "sha": "0ea486d148a5cd08"
+   }
+  },
+  "thm-q28": {
+   "statement": {
+    "start": 35955,
+    "end": 36236,
+    "sha": "3d834c7cb8bfc610"
+   },
+   "proof": {
+    "start": 36263,
+    "end": 37026,
+    "sha": "ae3b26bf72cf7fb4"
+   },
+   "proof_envelope": {
+    "start": 36250,
+    "end": 37037,
+    "sha": "4764509243cb2d85"
+   },
+   "envelope": {
+    "start": 35925,
+    "end": 37037,
+    "sha": "c78be283f903c69f"
+   }
+  },
+  "prop-conductor": {
+   "statement": {
+    "start": 38220,
+    "end": 38348,
+    "sha": "19334c988cb4b747"
+   },
+   "proof": {
+    "start": 38393,
+    "end": 39754,
+    "sha": "580ae8176b390976"
+   },
+   "proof_envelope": {
+    "start": 38366,
+    "end": 39765,
+    "sha": "1e77af2685432cc7"
+   },
+   "envelope": {
+    "start": 38179,
+    "end": 39765,
+    "sha": "9e08c374bcae7cf3"
+   }
+  },
+  "thm-q34": {
+   "statement": {
+    "start": 40465,
+    "end": 40710,
+    "sha": "30df1fc3b25c71c6"
+   },
+   "proof": {
+    "start": 40751,
+    "end": 41709,
+    "sha": "23f92b2fe527bd73"
+   },
+   "proof_envelope": {
+    "start": 40724,
+    "end": 41720,
+    "sha": "7793c159b550b1d0"
+   },
+   "envelope": {
+    "start": 40435,
+    "end": 41720,
+    "sha": "64decd04099b8cf4"
+   }
+  },
+  "thm-q40": {
+   "statement": {
+    "start": 42563,
+    "end": 42770,
+    "sha": "cb9950e5f8c338f0"
+   },
+   "proof": {
+    "start": 42811,
+    "end": 43916,
+    "sha": "cd8dede3029beeb0"
+   },
+   "proof_envelope": {
+    "start": 42784,
+    "end": 43927,
+    "sha": "c720d01ad4808387"
+   },
+   "envelope": {
+    "start": 42533,
+    "end": 43927,
+    "sha": "d7aff8ee85c461cd"
+   }
+  },
+  "thm-q26": {
+   "statement": {
+    "start": 44500,
+    "end": 44693,
+    "sha": "6d731e89972e7c4a"
+   },
+   "envelope": {
+    "start": 44470,
+    "end": 44706,
+    "sha": "574341fd9cd580c7"
+   }
+  }
+ },
+ "paras": [
+  {
+   "start": 1153,
+   "end": 2078,
+   "sha": "fb6c13f88ad32442"
+  },
+  {
+   "start": 2117,
+   "end": 2568,
+   "sha": "9608d999b284f769"
+  },
+  {
+   "start": 2570,
+   "end": 3078,
+   "sha": "514a45cf239f2f7d"
+  },
+  {
+   "start": 3080,
+   "end": 3456,
+   "sha": "4681422619591725"
+  },
+  {
+   "start": 3458,
+   "end": 4187,
+   "sha": "fbcf4ab56296bea9"
+  },
+  {
+   "start": 4189,
+   "end": 4858,
+   "sha": "16eaaf5c03de6ec4"
+  },
+  {
+   "start": 4978,
+   "end": 5676,
+   "sha": "3e73ff8a41dc8fb9"
+  },
+  {
+   "start": 5678,
+   "end": 5732,
+   "sha": "3afbaf68b5ead466"
+  },
+  {
+   "start": 6284,
+   "end": 6521,
+   "sha": "cd791cc71898b2fa"
+  },
+  {
+   "start": 6691,
+   "end": 6877,
+   "sha": "eef027279e595181"
+  },
+  {
+   "start": 7633,
+   "end": 7984,
+   "sha": "e3c6d3641911e8a0"
+  },
+  {
+   "start": 8086,
+   "end": 8644,
+   "sha": "15bf40e12e0fd85c"
+  },
+  {
+   "start": 9621,
+   "end": 9902,
+   "sha": "b813ffe8a35d5c2e"
+  },
+  {
+   "start": 10785,
+   "end": 10968,
+   "sha": "80752da16afeb78b"
+  },
+  {
+   "start": 11258,
+   "end": 11464,
+   "sha": "ab5c3dba0f24689a"
+  },
+  {
+   "start": 13312,
+   "end": 13446,
+   "sha": "e252f8c93b929343"
+  },
+  {
+   "start": 15448,
+   "end": 15547,
+   "sha": "ca515de1c88aeddb"
+  },
+  {
+   "start": 15612,
+   "end": 15807,
+   "sha": "64411297d29e55f9"
+  },
+  {
+   "start": 15823,
+   "end": 16022,
+   "sha": "ff56a2a9ac135460"
+  },
+  {
+   "start": 16587,
+   "end": 16800,
+   "sha": "9c557703caec10c6"
+  },
+  {
+   "start": 18919,
+   "end": 19094,
+   "sha": "0a3e6034a3161c43"
+  },
+  {
+   "start": 19326,
+   "end": 19422,
+   "sha": "dddbb64e9c4e80e4"
+  },
+  {
+   "start": 22663,
+   "end": 22826,
+   "sha": "2de280ecd3453697"
+  },
+  {
+   "start": 23888,
+   "end": 23960,
+   "sha": "75034018be0b9f86"
+  },
+  {
+   "start": 24046,
+   "end": 24232,
+   "sha": "624dab81f70d2faa"
+  },
+  {
+   "start": 24445,
+   "end": 24662,
+   "sha": "0d2b5890de4e6bcb"
+  },
+  {
+   "start": 26526,
+   "end": 26811,
+   "sha": "24f40750791dbc95"
+  },
+  {
+   "start": 27090,
+   "end": 27202,
+   "sha": "e6d2aa7a455d0748"
+  },
+  {
+   "start": 29050,
+   "end": 29114,
+   "sha": "9d97d119eaa22bdf"
+  },
+  {
+   "start": 30209,
+   "end": 30345,
+   "sha": "365aa8b94d274d33"
+  },
+  {
+   "start": 30567,
+   "end": 30735,
+   "sha": "80e1494d2d025fe4"
+  },
+  {
+   "start": 31921,
+   "end": 32130,
+   "sha": "11221f27b5652cf1"
+  },
+  {
+   "start": 32359,
+   "end": 32484,
+   "sha": "13f828fed96004bb"
+  },
+  {
+   "start": 33903,
+   "end": 34055,
+   "sha": "7949d0200509e91d"
+  },
+  {
+   "start": 35270,
+   "end": 35378,
+   "sha": "fed8236f85cb0df4"
+  },
+  {
+   "start": 35668,
+   "end": 35924,
+   "sha": "f38ace31b7d101b8"
+  },
+  {
+   "start": 37038,
+   "end": 37432,
+   "sha": "34d1ef6f5e4abe2f"
+  },
+  {
+   "start": 37512,
+   "end": 38177,
+   "sha": "5aa6c4c28796f49c"
+  },
+  {
+   "start": 39998,
+   "end": 40434,
+   "sha": "4c37eda1cf33cf3b"
+  },
+  {
+   "start": 41721,
+   "end": 41976,
+   "sha": "6f8225991cdeed2b"
+  },
+  {
+   "start": 42255,
+   "end": 42532,
+   "sha": "057b1135332a2d9d"
+  },
+  {
+   "start": 43928,
+   "end": 44064,
+   "sha": "af439a5d51d18a97"
+  },
+  {
+   "start": 44276,
+   "end": 44469,
+   "sha": "edd5fa08d78fdf2b"
+  },
+  {
+   "start": 44707,
+   "end": 44833,
+   "sha": "8599ed8c049dd0a2"
+  },
+  {
+   "start": 46419,
+   "end": 46562,
+   "sha": "1c04883f6ecd92ad"
+  }
+ ]
+}

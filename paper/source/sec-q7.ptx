@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<section xml:id="sec-q7">
+  <title>Question 7: the earlier sheafy examples</title>
+  <p>
+    <alert>Question (Kedlaya).</alert> 
+Must a uniform sheafy Tate Huber pair be stably uniform?
+  </p>
+  <p>
+    Stable uniformity implies sheafiness <xref ref="bib-BV"/>. The converse is answered
+by the existing joint work of Birkbeck<ndash/>Torzewski; we recall it to compare
+the mechanisms.
+  </p>
+  <theorem xml:id="thm-q7">
+    <title>Birkbeck<ndash/>Torzewski <xref ref="bib-BT"/></title>
+    <statement>
+      <p>
+        Over a complete discretely valued field there are complete uniform,
+strongly sheafy Tate domains which are not stably uniform. There are
+examples whose offending rational chart is nonreduced, and examples
+whose offending chart is a domain.
+      </p>
+    </statement>
+    <proof>
+      <title>Proof idea</title>
+      <p>
+        For the first example, restrict the coefficients of <m>Q^0,Q^1</m> to
+<m>k\langle W\rangle</m>, but allow higher coefficients in
+<m>k\langle W,W^{-1}\rangle</m>. A strict pullback description transfers
+sheafiness from three strongly noetherian rings using
+Proposition<nbsp/><xref ref="prop-equalizer-gluing" text="global"/>. On <m>|W|\leq|\varpi|</m> the chart
+becomes <m>k\langle X,Q\rangle/(Q^2)</m>.
+The second construction uses weighted parity conditions on monomials.
+Finite rational data reduce to a noetherian finite-variable subring,
+where a bounded gluing operator acts coefficientwise. On the bad chart
+the weights produce power-bounded elements with no common bound, while
+an embedding into a power-series domain proves that the chart is a domain.
+      </p>
+    </proof>
+  </theorem>
+  <p>
+    These are recalled results, rather than new claims of the present paper.
+  </p>
+</section>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<section xml:id="sec-introduction">
+  <title>Introduction</title>
+  <p>
+    The questions of <xref ref="bib-Scottish"/> test how far familiar finiteness and
+locality principles extend beyond noetherian nonarchimedean geometry.
+Three distinctions recur: boundedness of each individual element versus
+a common bound, algebraic equations versus their solutions after
+completion, and analytic sections versus integral elements at
+higher-rank points. These distinctions explain both the positive
+theorems and the counterexamples in this paper.
+  </p>
+  <p>
+    The new results treated here concern Questions<nbsp/>1, 2, 5, 9, 11, 22, 23,
+26, 28, 32, 34, 35, 36 and 37, together with Question<nbsp/>40.
+Question<nbsp/>7 is the earlier joint work of Birkbeck<ndash/>Torzewski <xref ref="bib-BT"/>,
+recalled because its gluing method clarifies several later examples.
+For Questions<nbsp/>23 and 36 one sparse substitution supplies the common
+counterexample; for Questions<nbsp/>34 and 40 one affinoid morphism supplies
+both. Question<nbsp/>28 also gives a perfectoid strengthening of the known
+negative answer to Question<nbsp/>24.
+  </p>
+  <p>
+    We state each question before the result, and recall the relevant
+positive cases or earlier examples. Question<nbsp/>2 is treated in the
+uniform rational-cover formulation, Question<nbsp/>9 allows non-Tate Huber
+pairs, Question<nbsp/>22 concerns perfectoid Tate rings, and Question<nbsp/>32 uses
+strict affinoid algebras. For Question<nbsp/>34 the completed residue-pair
+convention is specified explicitly.
+  </p>
+  <p>
+    <alert>Conventions.</alert> 
+Rings are commutative with identity. A Tate ring contains a
+topologically nilpotent unit. Its power-bounded subring is denoted
+<m>A^\circ</m>; it is <em>uniform</em> when this subring is bounded and
+<em>stably uniform</em> when all completed rational localisations are
+uniform. A Huber pair <m>(A,A^+)</m> is <em>sheafy</em> when its rational
+structure presheaf is a sheaf. Unless stated otherwise, completions
+are separated completions, fields carry rank-one nonarchimedean norms,
+and adic points may have higher rank. Perfectoid rings in this paper
+are Tate rings in the analytic sense. The notation <m>A\langle f/s\rangle</m>
+denotes completed rational localisation; <m>\widehat\otimes</m> denotes
+the completed tensor product.
+  </p>
+  <p>
+    <alert>Detailed proofs and formalisation.</alert> 
+The long analytic estimates are recorded in the companion notes and
+Lean development <xref ref="bib-SBNotes"/>; proofs compressed here are labelled
+accordingly. The challenge files state the exact formal targets.
+In particular, the associated-space interpretation in Question<nbsp/>2
+and the passage from Laurent atlases to general classical rigid
+spaces in Question<nbsp/>11 are explained in prose. The two-variable
+model used in Question<nbsp/>28 gives a short mathematical proof; the formal
+existence theorem uses the larger comparison algebra described in
+the notes. Partial results on other questions are not counted as
+solutions in this account.
+  </p>
+</section>

@@ -1,0 +1,595 @@
+diff --git a/ingest/lean_declmap.py b/ingest/lean_declmap.py
+index 7833b4e..4db5d4c 100644
+--- a/ingest/lean_declmap.py
++++ b/ingest/lean_declmap.py
+@@ -28,7 +28,7 @@ KIND = {"theorem": "theorem", "thm": "theorem", "lemma": "lemma", "lem": "lemma"
+ DECL = re.compile(
+     r"^\s*(?:@\[[^\]]*\]\s*)*"
+     r"((?:private\s+|protected\s+|noncomputable\s+|nonrec\s+|partial\s+)*)"
+-    r"(theorem|lemma|def|abbrev|instance|structure|axiom)\s+([A-Za-z_][\w'.]*)")
++    r"(theorem|lemma|def|abbrev|instance|class|structure|axiom)\s+([A-Za-z_][\w'.]*)")
+ NS = re.compile(r"^\s*namespace\s+([A-Za-z_][\w'.]*)")
+ SECTION = re.compile(r"^\s*section\b")
+ END = re.compile(r"^\s*end\b")
+@@ -51,7 +51,7 @@ def iter_decls(lean_root: Path):
+     anonymous `section` scopes, and skips keyword matches inside block
+     comments. `private` matters downstream because doc-gen4 emits no doc
+     page for private declarations; `kind` is the declaring keyword
+-    (theorem/lemma/def/abbrev/instance/structure/axiom — axioms carry
++    (theorem/lemma/def/abbrev/instance/class/structure/axiom — axioms carry
+     badges too, e.g. from a trust-base table)."""
+     for f in sorted(lean_root.rglob("*.lean")):
+         if ".lake" in f.parts:
+diff --git a/ingest/tex2ptx.py b/ingest/tex2ptx.py
+index 7cfd9be..9fe03e6 100644
+--- a/ingest/tex2ptx.py
++++ b/ingest/tex2ptx.py
+@@ -66,6 +66,31 @@ def xml_escape(s: str) -> str:
+     return s.replace("&", "&amp;").replace("<", "&lt;")
+ 
+ 
++def xml_attr_escape(s: str) -> str:
++    return xml_escape(s).replace('"', "&quot;")
++
++
++_FULL_GIT_COMMIT = re.compile(r"[0-9a-fA-F]{40}")
++
++
++def lean_commit_attr(rec: dict) -> str:
++    """Return a safe ``commit`` attribute for a Lean declaration record.
++
++    Commit-aware validators need an unambiguous object name. Refuse short or
++    otherwise malformed hashes here instead of emitting a badge that appears
++    pinned but is actually validated against the working tree.
++    """
++    commit = rec.get("commit")
++    if commit is None:
++        return ""
++    if not isinstance(commit, str) or not _FULL_GIT_COMMIT.fullmatch(commit):
++        decl = rec.get("decl", "<unknown declaration>")
++        raise ValueError(
++            f"Lean declaration {decl!r} has invalid commit {commit!r}; "
++            "expected a full 40-character git commit hash")
++    return f' commit="{commit.lower()}"'
++
++
+ def find_env_end(text: str, start: int, env: str) -> int:
+     """Index just past \\end{env}, honoring nesting of the same env."""
+     depth = 1
+@@ -415,6 +440,37 @@ def convert_inline(s: str, refs: "RefMap") -> str:
+             out.append("<c>" + convert_inline(inner, refs) + "</c>")
+             i = j + 1
+             continue
++        m = re.match(r"\\href\{", s[i:])
++        if m:
++            url_end = match_brace(s, i + m.end() - 1)
++            text_start = url_end + 1
++            if text_start >= n or s[text_start] != "{":
++                raise ValueError(r"\href requires a second braced argument")
++            text_end = match_brace(s, text_start)
++            url = (s[i + m.end():url_end]
++                   .replace(r"\_", "_")
++                   .replace(r"\%", "%")
++                   .replace(r"\#", "#")
++                   .replace(r"\&", "&"))
++            text = s[text_start + 1:text_end]
++            out.append(
++                f'<url href="{xml_attr_escape(url)}">'
++                + convert_inline(text, refs) + "</url>")
++            i = text_end + 1
++            continue
++        m = re.match(r"\\url\{", s[i:])
++        if m:
++            url_end = match_brace(s, i + m.end() - 1)
++            url = (s[i + m.end():url_end]
++                   .replace(r"\_", "_")
++                   .replace(r"\%", "%")
++                   .replace(r"\#", "#")
++                   .replace(r"\&", "&"))
++            out.append(
++                f'<url href="{xml_attr_escape(url)}"><c>'
++                + xml_escape(url) + "</c></url>")
++            i = url_end + 1
++            continue
+         m = re.match(r"\\texorpdfstring\{", s[i:])
+         if m:
+             j = match_brace(s, i + m.end() - 1)
+@@ -689,7 +745,9 @@ def convert_theoremlike(env: str, body: str, ctx: Ctx) -> None:
+                 ann = (ctx.lean_ann.get(rec["decl"])
+                        or rec["decl"].rsplit(".", 1)[-1])
+                 text = f"Lean ({ann})"
+-            ctx.emit(f'<lean{pattr} ref="{rec["decl"]}">{text}</lean>')
++            cattr = lean_commit_attr(rec)
++            ctx.emit(
++                f'<lean{pattr}{cattr} ref="{rec["decl"]}">{text}</lean>')
+     ctx.indent -= 1
+     ctx.emit(f"</{PTX_THM[env]}>")
+     set_block(_CURRENT_DIVISION[0])     # back to division grain
+@@ -1139,16 +1197,16 @@ def extract_macros(preamble: str) -> str:
+     return "\n".join(macros)
+ 
+ 
+-def extract_title_author(preamble: str):
++def extract_title_authors(preamble: str):
+     tm = re.search(r"\\title(\[[^\]]*\])?\{", preamble)
+     title = ""
+     if tm:
+         j = match_brace(preamble, tm.end() - 1)
+         title = preamble[tm.end():j]
+         title = re.sub(r"\\texorpdfstring\{([^{}]*)\}\{[^{}]*\}", r"\1", title)
+-    am = re.search(r"\\author(\[[^\]]*\])?\{([^}]*)\}", preamble)
+-    author = am.group(2) if am else ""
+-    return title, author
++    authors = [m.group(2) for m in
++               re.finditer(r"\\author(\[[^\]]*\])?\{([^}]*)\}", preamble)]
++    return title, authors
+ 
+ 
+ def main() -> int:
+@@ -1279,7 +1337,7 @@ def main() -> int:
+                 else {})
+ 
+     preamble = tex.split(r"\begin{document}")[0]
+-    title, author = extract_title_author(preamble)
++    title, authors = extract_title_authors(preamble)
+     macros = extract_macros(preamble)
+     pre_chunk, units = parse_document(tex)
+ 
+@@ -1380,8 +1438,8 @@ def main() -> int:
+ 
+     if args.out:
+         title = convert_inline(title, refs)
+-        author = convert_inline(author, refs)
+-        write_tree(args.out, title, author, macros, abstract_ptx,
++        authors = [convert_inline(author, refs) for author in authors]
++        write_tree(args.out, title, authors, macros, abstract_ptx,
+                    out_lines_per_sec, extra_authors=args.authors,
+                    document_id=args.document_id or args.texfile.stem)
+     if args.numbering:
+@@ -1681,7 +1739,7 @@ def apply_insertions(secs) -> int:
+     return n
+ 
+ 
+-def write_tree(outdir: Path, title: str, author: str, macros: str,
++def write_tree(outdir: Path, title: str, draft_authors: list[str], macros: str,
+                abstract: str, secs, extra_authors: list[str] = (),
+                document_id: str = "paper") -> None:
+     outdir.mkdir(parents=True, exist_ok=True)
+@@ -1711,13 +1769,17 @@ def write_tree(outdir: Path, title: str, author: str, macros: str,
+     def _xml_escape(s: str) -> str:
+         return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+ 
+-    # --author specs in the order given; '@draft' places the draft's own
+-    # author (already inline-converted) explicitly, else it comes first
+-    draft_entry = f"        <author><personname>{author}</personname></author>"
+-    authors = []
++    # --author specs in the order given; '@draft' places all authors from the
++    # draft (already inline-converted) explicitly, else they come first.
++    draft_entries = [
++        f"        <author><personname>{author}</personname></author>"
++        for author in draft_authors]
++    author_entries = []
++    placed_draft = False
+     for spec in extra_authors:
+         if spec.strip() == "@draft":
+-            authors.append(draft_entry)
++            author_entries.extend(draft_entries)
++            placed_draft = True
+             continue
+         name, *aff = [p.strip() for p in spec.split("|")]
+         if len(aff) == 1:
+@@ -1728,11 +1790,12 @@ def write_tree(outdir: Path, title: str, author: str, macros: str,
+                     + "</institution>")
+         else:
+             inst = ""
+-        authors.append(f"        <author><personname>{_xml_escape(name)}"
+-                       f"</personname>{inst}</author>")
+-    if draft_entry not in authors:
+-        authors.insert(0, draft_entry)
+-    authors_block = "\n".join(authors)
++        author_entries.append(
++            f"        <author><personname>{_xml_escape(name)}"
++            f"</personname>{inst}</author>")
++    if not placed_draft:
++        author_entries[0:0] = draft_entries
++    authors_block = "\n".join(author_entries)
+ 
+     main = f"""{HEADER}<pretext xml:lang="en-US" xmlns:xi="http://www.w3.org/2001/XInclude">
+   <docinfo>
+diff --git a/tests/test_units.py b/tests/test_units.py
+index 2b89623..81d0266 100644
+--- a/tests/test_units.py
++++ b/tests/test_units.py
+@@ -186,6 +186,77 @@ def test_tex2ptx_rewrites_and_profile(tmp_path):
+     assert r.returncode == 1 and "unsupported numbering profile" in r.stderr
+ 
+ 
++def test_tex2ptx_href_and_url(tmp_path):
++    draft = tmp_path / "d.tex"
++    draft.write_text(
++        "\\documentclass{amsart}\n\\title{T}\\author{A}\n"
++        "\\begin{document}\n\\section{One}\\label{sec:one}\n"
++        "See \\href{https://example.test/a\\%20b?x=1\\&y=2}"
++        "{the \\emph{source}} and "
++        "\\url{https://example.test/file\\_name}.\n"
++        "\\end{document}\n")
++    out = tmp_path / "src"
++    r = subprocess.run(
++        [sys.executable, str(TOOL / "ingest" / "tex2ptx.py"), str(draft),
++         "--out", str(out),
++         "--numbering", str(tmp_path / "n.json")],
++        capture_output=True, text=True)
++    assert r.returncode == 0, r.stderr
++    body = (out / "sec-one.ptx").read_text()
++    assert ('<url href="https://example.test/a%20b?x=1&amp;y=2">'
++            'the <em>source</em></url>') in body
++    assert ('<url href="https://example.test/file_name">'
++            '<c>https://example.test/file_name</c></url>') in body
++
++
++def test_tex2ptx_preserves_multiple_draft_authors(tmp_path):
++    draft = tmp_path / "d.tex"
++    draft.write_text(
++        "\\documentclass{amsart}\n\\title{T}"
++        "\\author{First Author}\\author{Second Author}\n"
++        "\\begin{document}\n\\section{One}Text.\\end{document}\n")
++    out = tmp_path / "src"
++    r = subprocess.run(
++        [sys.executable, str(TOOL / "ingest" / "tex2ptx.py"), str(draft),
++         "--out", str(out), "--numbering", str(tmp_path / "n.json")],
++        capture_output=True, text=True)
++    assert r.returncode == 0, r.stderr
++    main = (out / "main.ptx").read_text()
++    assert main.count("<author>") == 2
++    assert "<personname>First Author</personname>" in main
++    assert "<personname>Second Author</personname>" in main
++
++
++def test_tex2ptx_emits_full_lean_commit(tmp_path):
++    commit = "0123456789abcdef0123456789abcdef01234567"
++    draft = tmp_path / "d.tex"
++    draft.write_text(
++        "\\documentclass{amsart}\n"
++        "\\newtheorem{theorem}{Theorem}[section]\n"
++        "\\title{T}\\author{A}\n\\begin{document}\n"
++        "\\section{One}\\label{sec:one}\n"
++        "\\begin{theorem}\\label{thm:pinned}Pinned.\\end{theorem}\n"
++        "\\end{document}\n")
++    lean_map = tmp_path / "lean.json"
++    lean_map.write_text(json.dumps({"thm-pinned": [{
++        "decl": "Demo.pinned", "commit": commit}]}))
++    out = tmp_path / "src"
++    base = [sys.executable, str(TOOL / "ingest" / "tex2ptx.py"), str(draft),
++            "--out", str(out), "--numbering", str(tmp_path / "n.json"),
++            "--lean-map", f"Demo={lean_map}"]
++    r = subprocess.run(base, capture_output=True, text=True)
++    assert r.returncode == 0, r.stderr
++    body = (out / "sec-one.ptx").read_text()
++    assert (f'<lean project="Demo" commit="{commit}" ref="Demo.pinned">'
++            in body)
++
++    lean_map.write_text(json.dumps({"thm-pinned": [{
++        "decl": "Demo.pinned", "commit": "not-a-commit"}]}))
++    r = subprocess.run(base, capture_output=True, text=True)
++    assert r.returncode == 1
++    assert "expected a full 40-character git commit hash" in r.stderr
++
++
+ def test_tex2ptx_tolerates_missing_maps(tmp_path):
+     draft = tmp_path / "d.tex"
+     draft.write_text(
+diff --git a/validators/paperforge_validators/lean_links.py b/validators/paperforge_validators/lean_links.py
+index f60d249..1b9052c 100644
+--- a/validators/paperforge_validators/lean_links.py
++++ b/validators/paperforge_validators/lean_links.py
+@@ -10,6 +10,10 @@ deprecated ``[inputs] lean_project`` / ``[inputs.formalizations.*]`` shape is
+ understood too). Badges without a project, or with an unlisted one, validate
+ against the primary. An instance with no formalization skips.
+ 
++Version-aware: a badge carrying a full commit hash is validated against that
++exact Git object, extracted without changing the formalization checkout. An
++unpinned badge is validated against the current working tree.
++
+ Approximation: declaration names are collected by scanning ``*.lean`` source with a
+ namespace stack, rather than from the compiled environment. That is enough to catch
+ the common failure (a decl renamed/removed by a refactor) but can miss names
+@@ -19,7 +23,11 @@ misses as errors.
+ """
+ from __future__ import annotations
+ 
++import io
+ import re
++import subprocess
++import tarfile
++import tempfile
+ from pathlib import Path
+ 
+ from . import Finding, formalization_roots, ptx_files
+@@ -27,6 +35,7 @@ from . import Finding, formalization_roots, ptx_files
+ _LEAN_TAG = re.compile(r"<lean\b[^>]*ref=\"[^\"]+\"[^>]*>")
+ _REF = re.compile(r"\bref=\"([^\"]+)\"")
+ _PROJ = re.compile(r"\bproject=\"([^\"]+)\"")
++_COMMIT = re.compile(r"\bcommit=\"([0-9a-fA-F]{40})\"")
+ 
+ 
+ def _load_scanner():
+@@ -45,13 +54,94 @@ def _lean_decls(project: Path) -> set[str]:
+     return {full for full, _doc, _f, _ln, _private, _kind in iter_decls(project)}
+ 
+ 
+-def _refs(config: dict) -> list[tuple[str, str, Path]]:
+-    out: list[tuple[str, str, Path]] = []
++def _run_git(cwd: Path, *args: str,
++             text: bool = True) -> subprocess.CompletedProcess:
++    try:
++        return subprocess.run(
++            ["git", "-C", str(cwd), *args], check=False,
++            text=text, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
++    except FileNotFoundError as exc:
++        raise RuntimeError(
++            "git is required to validate commit-pinned Lean links") from exc
++
++
++def _extract_git_archive(archive: tarfile.TarFile, destination: Path) -> None:
++    """Extract a local Git archive safely across supported Python versions.
++
++    ``tarfile`` extraction filters were added in Python 3.11.4, while
++    Paperforge supports Python 3.11 generally.  On an older patch release we
++    therefore perform the path check ourselves and allow only directories and
++    regular files before using the legacy extraction API.  Newer Pythons use
++    the standard ``data`` filter, which also permits safe links.
++    """
++    members = archive.getmembers()
++    for member in members:
++        target = (destination / member.name).resolve()
++        if not target.is_relative_to(destination):
++            raise RuntimeError("unsafe path in git archive")
++
++    if hasattr(tarfile, "data_filter"):
++        archive.extractall(destination, members=members, filter="data")
++        return
++
++    unsupported = [
++        member.name for member in members
++        if not (member.isdir() or member.isfile())
++    ]
++    if unsupported:
++        raise RuntimeError(
++            "git archive contains links or special files that cannot be "
++            "extracted safely by this Python 3.11 release: "
++            + ", ".join(unsupported))
++    archive.extractall(destination, members=members)
++
++
++def _lean_decls_at_commit(project: Path, commit: str) -> set[str]:
++    """Collect declarations from the project at an exact local Git commit."""
++    top_proc = _run_git(project, "rev-parse", "--show-toplevel")
++    if top_proc.returncode:
++        detail = top_proc.stderr.strip() or top_proc.stdout.strip()
++        raise RuntimeError(
++            f"cannot locate Git repository for {project}: {detail}")
++    repo = Path(top_proc.stdout.strip()).resolve()
++    try:
++        relative_project = project.resolve().relative_to(repo)
++    except ValueError as exc:
++        raise RuntimeError(
++            f"Lean project {project} is outside its Git repository {repo}") from exc
++
++    args = ["archive", "--format=tar", commit]
++    if relative_project != Path("."):
++        args.extend(["--", relative_project.as_posix()])
++    archive_proc = _run_git(repo, *args, text=False)
++    if archive_proc.returncode:
++        stderr = archive_proc.stderr.decode(errors="replace").strip()
++        raise RuntimeError(
++            f"cannot read Lean project at commit {commit}: "
++            f"{stderr or 'git archive failed'}")
++
++    with tempfile.TemporaryDirectory(prefix="paperforge-lean-") as td:
++        snapshot = Path(td).resolve()
++        with tarfile.open(fileobj=io.BytesIO(archive_proc.stdout),
++                          mode="r:") as archive:
++            _extract_git_archive(archive, snapshot)
++        snapshot_project = snapshot / relative_project
++        if not snapshot_project.is_dir():
++            raise RuntimeError(
++                f"Lean project {relative_project} does not exist at "
++                f"commit {commit}")
++        return _lean_decls(snapshot_project)
++
++
++def _refs(config: dict) -> list[tuple[str, str, str, Path]]:
++    out: list[tuple[str, str, str, Path]] = []
+     for f in ptx_files(config):
+         for tag in _LEAN_TAG.findall(f.read_text(errors="ignore")):
+             ref = _REF.search(tag)
+             proj = _PROJ.search(tag)
+-            out.append((ref.group(1), proj.group(1) if proj else "", f))
++            commit = _COMMIT.search(tag)
++            out.append((ref.group(1), proj.group(1) if proj else "",
++                        commit.group(1).lower() if commit else "", f))
+     return out
+ 
+ 
+@@ -64,7 +154,7 @@ def check(config: dict) -> list[Finding]:
+     findings: list[Finding] = []
+     if not roots:
+         # no formalization configured: badges, if any, cannot be checked
+-        stray = {ref for ref, _proj, _f in _refs(config)}
++        stray = {ref for ref, _proj, _commit, _f in _refs(config)}
+         if stray:
+             findings.append(Finding(
+                 "lean_links", "warning",
+@@ -73,8 +163,8 @@ def check(config: dict) -> list[Finding]:
+                 f"validate them against"))
+         return findings
+ 
+-    decls: dict[str, set[str]] = {}
+-    basenames: dict[str, set[str]] = {}
++    decls: dict[tuple[str, str], set[str]] = {}
++    basenames: dict[tuple[str, str], set[str]] = {}
+     for name, root in roots.items():
+         if not root.exists():
+             findings.append(Finding(
+@@ -82,24 +172,40 @@ def check(config: dict) -> list[Finding]:
+                 f"formalization root does not exist: {root}"
+                 + (f" (project {name})" if name else "")))
+             continue
+-        decls[name] = _lean_decls(root)
+-        basenames[name] = {n.rsplit(".", 1)[-1] for n in decls[name]}
+-
+-    for ref, proj, f in _refs(config):
+-        key = proj if proj in decls else ""
+-        if key not in decls:
++        decls[(name, "")] = _lean_decls(root)
++        basenames[(name, "")] = {
++            n.rsplit(".", 1)[-1] for n in decls[(name, "")]}
++
++    for ref, proj, commit, f in _refs(config):
++        project_name = proj if (proj, "") in decls else ""
++        current_key = (project_name, "")
++        if current_key not in decls:
+             continue                      # root missing: already reported
++        key = (project_name, commit)
++        if key not in decls:
++            try:
++                decls[key] = _lean_decls_at_commit(
++                    roots[project_name], commit)
++                basenames[key] = {
++                    n.rsplit(".", 1)[-1] for n in decls[key]}
++            except RuntimeError as exc:
++                findings.append(Finding(
++                    "lean_links", "error", str(exc), f.name))
++                continue
+         if ref in decls[key]:
+             continue
+         loc = f"{f.name}"
+-        where = roots[key].name
++        where = roots[project_name].name
++        version = f" at {commit[:12]}" if commit else ""
+         if ref.rsplit(".", 1)[-1] in basenames[key]:
+             findings.append(Finding(
+                 "lean_links", "warning",
+                 f"<lean ref=\"{ref}\"> not found as a fully-qualified name, but its "
+-                f"base name exists in {where} (namespace/alias mismatch?)", loc))
++                f"base name exists in {where}{version} "
++                "(namespace/alias mismatch?)", loc))
+         else:
+             findings.append(Finding(
+                 "lean_links", "error",
+-                f"<lean ref=\"{ref}\"> matches no declaration in {where}", loc))
++                f"<lean ref=\"{ref}\"> matches no declaration in "
++                f"{where}{version}", loc))
+     return findings
+diff --git a/validators/tests/test_lean_links.py b/validators/tests/test_lean_links.py
+new file mode 100644
+index 0000000..abcc516
+--- /dev/null
++++ b/validators/tests/test_lean_links.py
+@@ -0,0 +1,106 @@
++"""Tests for commit-pinned Lean declaration validation."""
++from __future__ import annotations
++
++import io
++import subprocess
++import sys
++import tarfile
++import warnings
++from pathlib import Path
++
++import pytest
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from paperforge_validators import lean_links  # noqa: E402
++
++
++def _git(repo: Path, *args: str) -> str:
++    proc = subprocess.run(
++        ["git", "-C", str(repo), *args], check=True,
++        text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
++    return proc.stdout.strip()
++
++
++def test_extract_git_archive_supports_early_python_311(tmp_path, monkeypatch):
++    archive_path = tmp_path / "snapshot.tar"
++    payload = b"namespace Demo\ntheorem historical : True := by trivial\n"
++    with tarfile.open(archive_path, "w") as archive:
++        directory = tarfile.TarInfo("project")
++        directory.type = tarfile.DIRTYPE
++        directory.mode = 0o755
++        archive.addfile(directory)
++        source = tarfile.TarInfo("project/Defs.lean")
++        source.size = len(payload)
++        source.mode = 0o644
++        archive.addfile(source, io.BytesIO(payload))
++
++    # Python 3.11.0--3.11.3 has no extraction-filter API.  Exercise that
++    # branch even when the test suite itself runs on a newer interpreter.
++    monkeypatch.delattr(tarfile, "data_filter", raising=False)
++    destination = tmp_path / "unpacked"
++    destination.mkdir()
++    with tarfile.open(archive_path, "r:") as archive:
++        with warnings.catch_warnings():
++            # Newer interpreters warn about the legacy call which this test
++            # deliberately exercises on behalf of Python 3.11.0--3.11.3.
++            warnings.simplefilter("ignore", DeprecationWarning)
++            lean_links._extract_git_archive(archive, destination)
++    assert (destination / "project/Defs.lean").read_bytes() == payload
++
++    unsafe_path = tmp_path / "linked.tar"
++    with tarfile.open(unsafe_path, "w") as archive:
++        link = tarfile.TarInfo("project/link")
++        link.type = tarfile.SYMTYPE
++        link.linkname = "Defs.lean"
++        archive.addfile(link)
++    with tarfile.open(unsafe_path, "r:") as archive:
++        with pytest.raises(RuntimeError, match="links or special files"):
++            lean_links._extract_git_archive(archive, destination)
++
++
++def test_lean_links_checks_exact_commit_and_recognises_classes(tmp_path):
++    repo = tmp_path / "formalization"
++    project = repo / "projects" / "Demo"
++    project.mkdir(parents=True)
++    _git(repo, "init")
++    _git(repo, "config", "user.name", "Paperforge Test")
++    _git(repo, "config", "user.email", "paperforge@example.invalid")
++    source = project / "Defs.lean"
++    source.write_text(
++        "namespace Demo\nclass Historical : Prop where\nend Demo\n")
++    _git(repo, "add", ".")
++    _git(repo, "commit", "-m", "historical declaration")
++    historical = _git(repo, "rev-parse", "HEAD")
++
++    source.write_text(
++        "namespace Demo\nclass Current : Prop where\nend Demo\n")
++    _git(repo, "add", ".")
++    _git(repo, "commit", "-m", "replace declaration")
++
++    instance = tmp_path / "paper"
++    ptx = instance / "source" / "main.ptx"
++    ptx.parent.mkdir(parents=True)
++    config = {
++        "_root": str(instance),
++        "formalizations": {
++            "primary": {"name": "Demo", "root": str(project)},
++        },
++    }
++
++    ptx.write_text(
++        f'<pretext><lean project="Demo" commit="{historical}" '
++        'ref="Demo.Historical">Lean</lean></pretext>')
++    assert lean_links.check(config) == []
++
++    ptx.write_text(
++        '<pretext><lean project="Demo" '
++        'ref="Demo.Historical">Lean</lean></pretext>')
++    findings = lean_links.check(config)
++    assert len(findings) == 1
++    assert findings[0].severity == "error"
++    assert "matches no declaration" in findings[0].message
++
++    ptx.write_text(
++        '<pretext><lean project="Demo" '
++        'ref="Demo.Current">Lean</lean></pretext>')
++    assert lean_links.check(config) == []

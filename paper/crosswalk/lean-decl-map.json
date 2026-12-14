@@ -1,0 +1,200 @@
+{
+  "thm-q1": [
+    {
+      "decl": "LocalPerfectoid.ScottishBook.problem1",
+      "kind": "theorem",
+      "file": "UniformMain.lean",
+      "commit": "a2363fa4ef848f9783896321d1ec950e2fd9a00f",
+      "question": 1,
+      "cited": "Question 1",
+      "via": "Manually reviewed correspondence with the paper result"
+    }
+  ],
+  "thm-q2": [
+    {
+      "decl": "LocalPerfectoid.solution",
+      "kind": "theorem",
+      "file": "Solution.lean",
+      "commit": "a2363fa4ef848f9783896321d1ec950e2fd9a00f",
+      "question": 2,
+      "cited": "Question 2",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "This endpoint gives the uniform ring with perfectoid rational charts. The discussion of its associated sheafification is a prose comparison."
+    }
+  ],
+  "thm-q5": [
+    {
+      "decl": "LocalPerfectoid.ScottishBook.problem5",
+      "kind": "theorem",
+      "file": "FiveMain.lean",
+      "commit": "a2363fa4ef848f9783896321d1ec950e2fd9a00f",
+      "question": 5,
+      "cited": "Question 5",
+      "via": "Manually reviewed correspondence with the paper result"
+    }
+  ],
+  "thm-q9": [
+    {
+      "decl": "LocalPerfectoid.ScottishBook.problem9_complete",
+      "kind": "theorem",
+      "file": "NineMain.lean",
+      "commit": "a2363fa4ef848f9783896321d1ec950e2fd9a00f",
+      "question": 9,
+      "cited": "Question 9",
+      "via": "Manually reviewed correspondence with the paper result"
+    }
+  ],
+  "thm-q11": [
+    {
+      "decl": "ScottishEleven.problem11",
+      "kind": "theorem",
+      "file": "ElevenMain.lean",
+      "commit": "a2363fa4ef848f9783896321d1ec950e2fd9a00f",
+      "question": 11,
+      "cited": "Question 11",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "This is the formal adic separated-disc endpoint. The relation to the original rigid-space formulation is explained in the paper."
+    }
+  ],
+  "thm-q22": [
+    {
+      "decl": "LocalPerfectoid.ScottishBook.problem22",
+      "kind": "theorem",
+      "file": "FinitePreservation.lean",
+      "commit": "a2363fa4ef848f9783896321d1ec950e2fd9a00f",
+      "question": 22,
+      "cited": "Question 22",
+      "via": "Manually reviewed correspondence with the paper result"
+    }
+  ],
+  "thm-q23": [
+    {
+      "decl": "LocalPerfectoid.ScottishBook.problem23",
+      "kind": "theorem",
+      "file": "TameMain.lean",
+      "commit": "a2363fa4ef848f9783896321d1ec950e2fd9a00f",
+      "question": 23,
+      "cited": "Question 23",
+      "via": "Manually reviewed correspondence with the paper result"
+    }
+  ],
+  "thm-q26": [
+    {
+      "decl": "ScottishTwentySix.exists_quasicoherent",
+      "kind": "theorem",
+      "file": "TwentySixMain.lean",
+      "commit": "a2363fa4ef848f9783896321d1ec950e2fd9a00f",
+      "question": 26,
+      "cited": "Question 26",
+      "via": "Manually reviewed correspondence with the paper result"
+    }
+  ],
+  "thm-q28": [
+    {
+      "decl": "LocalPerfectoid.ScottishBook.problem28",
+      "kind": "theorem",
+      "file": "Problem28.lean",
+      "commit": "a2363fa4ef848f9783896321d1ec950e2fd9a00f",
+      "question": 28,
+      "cited": "Question 28",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "The formal existence proof uses the larger comparison algebra. The short monoid presentation in the paper is a separate mathematical proof; the badges distinguish characteristic p and the mixed characteristic instance."
+    },
+    {
+      "decl": "LocalPerfectoid.ScottishBook.problem28_stable_Cp",
+      "kind": "theorem",
+      "file": "MixedSpace.lean",
+      "commit": "a2363fa4ef848f9783896321d1ec950e2fd9a00f",
+      "question": 28,
+      "cited": "Question 28",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "The formal existence proof uses the larger comparison algebra. The short monoid presentation in the paper is a separate mathematical proof; the badges distinguish characteristic p and the mixed characteristic instance."
+    }
+  ],
+  "thm-q32": [
+    {
+      "decl": "LocalPerfectoid.ScottishBook.problem32",
+      "kind": "theorem",
+      "file": "IndMain32.lean",
+      "commit": "a2363fa4ef848f9783896321d1ec950e2fd9a00f",
+      "question": 32,
+      "cited": "Question 32",
+      "via": "Manually reviewed correspondence with the paper result"
+    }
+  ],
+  "thm-q34": [
+    {
+      "decl": "LocalPerfectoid.Fibres.problem34",
+      "kind": "theorem",
+      "file": "AdicFibreResults.lean",
+      "commit": "a2363fa4ef848f9783896321d1ec950e2fd9a00f",
+      "question": 34,
+      "cited": "Question 34",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "The endpoint asserts existence of the stated completed-fibre counterexample. The prose construction discusses a family over coefficient fields."
+    }
+  ],
+  "thm-q35": [
+    {
+      "decl": "LocalPerfectoid.ScottishBook.problem35",
+      "kind": "theorem",
+      "file": "Problem35.lean",
+      "commit": "a2363fa4ef848f9783896321d1ec950e2fd9a00f",
+      "question": 35,
+      "cited": "Question 35",
+      "via": "Manually reviewed correspondence with the paper result"
+    }
+  ],
+  "thm-q36": [
+    {
+      "decl": "LocalPerfectoid.ScottishBook.problem36_topological",
+      "kind": "theorem",
+      "file": "TameStatements.lean",
+      "commit": "a2363fa4ef848f9783896321d1ec950e2fd9a00f",
+      "question": 36,
+      "cited": "Question 36",
+      "via": "Manually reviewed correspondence with the paper result"
+    },
+    {
+      "decl": "LocalPerfectoid.ScottishBook.problem36_abstract",
+      "kind": "theorem",
+      "file": "TameMain.lean",
+      "commit": "a2363fa4ef848f9783896321d1ec950e2fd9a00f",
+      "question": 36,
+      "cited": "Question 36",
+      "via": "Manually reviewed correspondence with the paper result"
+    },
+    {
+      "decl": "LocalPerfectoid.ScottishBook.problem36_no_parameter_criterion",
+      "kind": "theorem",
+      "file": "TameStatements.lean",
+      "commit": "a2363fa4ef848f9783896321d1ec950e2fd9a00f",
+      "question": 36,
+      "cited": "Question 36",
+      "via": "Manually reviewed correspondence with the paper result"
+    }
+  ],
+  "thm-q37": [
+    {
+      "decl": "LocalPerfectoid.ScottishBook.problem37",
+      "kind": "theorem",
+      "file": "ThirtySeven.lean",
+      "commit": "a2363fa4ef848f9783896321d1ec950e2fd9a00f",
+      "question": 37,
+      "cited": "Question 37",
+      "via": "Manually reviewed correspondence with the paper result"
+    }
+  ],
+  "thm-q40": [
+    {
+      "decl": "LocalPerfectoid.ScottishBook.Tower.problem40",
+      "kind": "theorem",
+      "file": "AdicTowerResults.lean",
+      "commit": "a2363fa4ef848f9783896321d1ec950e2fd9a00f",
+      "question": 40,
+      "cited": "Question 40",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "This endpoint concerns the identity tower counterexample, with the completed Huber-pair fibre convention. It does not settle the motivating abelian-variety case."
+    }
+  ]
+}

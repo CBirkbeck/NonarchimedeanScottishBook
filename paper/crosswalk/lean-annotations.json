@@ -1,0 +1,22 @@
+{
+  "annotations": {
+    "LocalPerfectoid.ScottishBook.problem1": "result",
+    "LocalPerfectoid.solution": "result",
+    "LocalPerfectoid.ScottishBook.problem5": "result",
+    "LocalPerfectoid.ScottishBook.problem9_complete": "result",
+    "ScottishEleven.problem11": "result",
+    "LocalPerfectoid.ScottishBook.problem22": "result",
+    "LocalPerfectoid.ScottishBook.problem23": "result",
+    "ScottishTwentySix.exists_quasicoherent": "result",
+    "LocalPerfectoid.ScottishBook.problem28": "characteristic p",
+    "LocalPerfectoid.ScottishBook.problem28_stable_Cp": "mixed characteristic instance",
+    "LocalPerfectoid.ScottishBook.problem32": "result",
+    "LocalPerfectoid.Fibres.problem34": "result",
+    "LocalPerfectoid.ScottishBook.problem35": "result",
+    "LocalPerfectoid.ScottishBook.problem36_topological": "continuous sufficiency",
+    "LocalPerfectoid.ScottishBook.problem36_abstract": "abstract counterexample",
+    "LocalPerfectoid.ScottishBook.problem36_no_parameter_criterion": "parameter-only obstruction",
+    "LocalPerfectoid.ScottishBook.problem37": "result",
+    "LocalPerfectoid.ScottishBook.Tower.problem40": "result"
+  }
+}

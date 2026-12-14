@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<section xml:id="sec-common">
+  <title>Common methods</title>
+  <subsection xml:id="sec-uniform-bounds">
+    <title>Uniform bounds and rational gluing</title>
+    <p>
+      Two elementary tests organise several of the constructions below. First, let
+<m>J</m> be a topological ring with neighbourhoods <m>\pi^nD</m>, where <m>D\subset J</m>
+is an open subring. The parameter <m>\pi</m> need not be invertible.
+Uniformity means that one exponent clears the denominators of all
+power-bounded elements:
+      <men xml:id="eq-uniform-bound">\exists M\geq0\ \forall x\in J,\qquad
+ \bigl(\exists d\geq0\ \forall n\geq0,\ \pi^d x^n\in D\bigr)
+       \Longrightarrow \pi^M x\in D.</men>
+      This follows directly from the definitions of boundedness and
+power-boundedness. In Questions<nbsp/>5, 9 and 35, each individual element has
+bounded powers, but the required common exponent does not exist.
+    </p>
+    <p>
+      Second, gluing can survive even when this bound fails.
+    </p>
+    <proposition xml:id="prop-equalizer-gluing">
+      <statement>
+        <p>
+          Suppose, functorially on rational domains <m>U</m>, that
+<me>\cO_A(U)\ \cong\
+ \cO_B(U)\times_{\cO_D(U)}\cO_C(U)</me>
+as topological rings. If the three comparison presheaves on this rational
+site are sheaves, then <m>\cO_A</m> is a sheaf.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          Glue a compatible family in the two factors. Their images agree in
+<m>\cO_D</m> by separatedness, and the displayed fibre product supplies the
+unique glued section. The topological identification gives the topological
+sheaf condition.
+        </p>
+      </proof>
+    </proposition>
+    <p>
+      In applying this observation to a square of rings, the main work is to
+prove that the square and its topology persist after rational localisation.
+An arbitrary cartesian square does not supply this automatically
+<xref ref="bib-BT" detail="Sections 4--6"/>.
+    </p>
+  </subsection>
+  <subsection xml:id="shared-approximation">
+    <title>Bounded approximation and roots of polynomials</title>
+    <p>
+      Write <m>A^\circ</m> for the power-bounded subring of a Tate ring <m>A</m>.
+The following form of successive approximation keeps track of a whole bounded
+family, rather than one element at a time.
+    </p>
+    <lemma xml:id="lem-bounded-generation">
+      <statement>
+        <p>
+          Let <m>f:A\to B</m> be a continuous map of complete Hausdorff uniform Tate rings, and let
+<m>\pi\in A</m> be a topologically nilpotent unit. Then <m>B</m> is finite over <m>A</m>
+if and only if there are <m>g_1,\ldots,g_r\in B</m> and maps
+<m>a_j:B^\circ\to A</m> with bounded images such that
+<me>b-\sum_j f(a_j(b))g_j\in f(\pi)B^\circ\qquad(b\in B^\circ).</me>
+        </p>
+      </statement>
+      <proof>
+        <p>
+          For a finite map, the open mapping theorem applied to <m>A^r\twoheadrightarrow B</m>
+gives bounded lifts of <m>B^\circ</m>. Conversely, apply the displayed approximation
+repeatedly to the error divided by <m>f(\pi)</m>. The coefficient series
+<m>\sum_{n\ge0}\pi^n a_j(b_n)</m> converge in <m>A</m>, giving exact expressions in the
+fixed <m>g_j</m>. Finally invert <m>\pi</m>.
+        </p>
+      </proof>
+    </lemma>
+    <p>
+      We also use an elementary root estimate. If a polynomial <m>P</m> splits over a
+nonarchimedean valued field and <m>P'(a)\ne0</m>, some root <m>b</m> satisfies
+      <men xml:id="eq-root-distance">|a-b|\le |P(a)/P'(a)|.</men>
+      When <m>P(a)\ne0</m>, this follows by taking absolute values in
+<m>P'(a)/P(a)=\sum_b(a-b)^{-1}</m>, with roots counted with multiplicity.
+    </p>
+  </subsection>
+  <subsection xml:id="shared-tame-substitution">
+    <title>A sparse substitution beyond the completed tame field</title>
+    <p>
+      For this construction put
+<m>F=\Fp((t))</m>, <m>K=\widehat{\overline F}</m> and
+<m>E=\widehat{F^{\mathrm{tame}}}\subset K</m>, and normalize <m>v(t)=1</m>.
+Here <m>F^{\mathrm{tame}}</m> is the union of finite separable extensions with
+ramification index prime to <m>p</m>; its completion has value group
+<m>\mathbb Z_{(p)}</m>. Unramified extensions of degree divisible by <m>p</m> are
+included: the restriction concerns ramification index, not extension degree.
+Define
+<me>q_i=4^i+p^{-i},\qquad s_n=t+\sum_{i=1}^n t^{q_i},\qquad x=\lim_n s_n.</me>
+The roots used here are the unique <m>p</m>-power roots.
+    </p>
+    <proposition xml:id="prop-escaping-automorphism">
+      <statement>
+        <p>
+          Substitution <m>t\mapsto x</m> extends to an isometric automorphism of <m>K</m>,
+and <m>x</m> is transcendental over <m>E</m>.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          Since <m>|x|=|t|</m>, extend the isometry <m>F\simeq\Fp((x))</m> to algebraic
+closures and completions. Its image <m>H</m> is closed and algebraically closed.
+The polynomials
+<me>P_n(T)=T^{p^n}+\sum_{i=1}^n T^{p^n q_i}-x^{p^n}</me>
+have all their roots in <m>H</m>. Equation<nbsp/><xref ref="eq-root-distance"/> gives roots
+<m>b_n\in H</m> with
+<m>v(t-b_n)\ge p^n(q_{n+1}-q_n)+1\to\infty</m>; hence <m>t\in H</m> and <m>H=K</m>.
+If <m>x</m> were algebraic over <m>E</m>, every <m>E</m>-automorphism of its algebraic
+closure is isometric, since <m>E</m> is complete. It fixes the purely inseparable
+elements <m>s_n</m>, hence their limit.
+Thus <m>x^{p^r}\in E</m> for some <m>r</m>. But <m>s_r^{p^r}\in E</m> and
+<me>v(x^{p^r}-s_r^{p^r})=p^r4^{r+1}+p^{-1}\notin\mathbb Z_{(p)},</me>
+a contradiction.
+        </p>
+      </proof>
+    </proposition>
+  </subsection>
+  <subsection xml:id="sec-gauss">
+    <title>Gauss algebras and missing monomials</title>
+    <p>
+      Let <m>K</m> be a complete nonarchimedean field and let <m>M</m> be a submonoid
+of an ordered abelian group. Write <m>K\langle M\rangle</m> for the completion
+of the monoid algebra for the coefficient supremum norm. Its elements
+are coefficient families tending to zero off finite subsets of <m>M</m>.
+    </p>
+    <lemma xml:id="lem-gauss">
+      <statement>
+        <p>
+          The Gauss norm on <m>K\langle M\rangle</m> is multiplicative, coefficient
+extraction is continuous, and multiplication by any monomial is an
+isometry with closed image. If <m>K</m> is perfectoid of residue
+characteristic <m>p</m> and <m>M=pM</m>, then <m>K\langle M\rangle</m> is perfectoid.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          Normalize two nonzero polynomials by coefficients of maximal norm.
+Their reductions have nonzero product in the monoid algebra over the
+residue field, since an ordered group algebra is a domain. Pass to
+limits. The other norm assertions follow coefficientwise.
+In characteristic <m>p</m>, take roots of coefficients and divide exponents
+by <m>p</m>. In mixed characteristic, reduction modulo <m>p</m> leaves only
+finitely many coefficients, and the same operation proves surjectivity
+of Frobenius. Apply the perfectoid criterion
+<xref ref="bib-Scholze" detail="Definition 5.1"/>.
+        </p>
+      </proof>
+    </lemma>
+    <p>
+      The useful feature is that omitting an exponent gives a closed
+obstruction: completion cannot manufacture its missing coefficient.
+This principle underlies Questions<nbsp/>2, 28, 34 and 40.
+    </p>
+  </subsection>
+</section>

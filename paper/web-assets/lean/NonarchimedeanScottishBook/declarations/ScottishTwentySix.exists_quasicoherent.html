@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ScottishTwentySix.exists_quasicoherent · Lean source</title><style>body{max-width:70rem;margin:2rem auto;padding:0 1rem;font:16px/1.6 system-ui,sans-serif}pre{overflow:auto;background:#f4f6f8;padding:1rem}code{font-family:ui-monospace,monospace}a{color:#176b43}.lean-source-meta{font-size:.85rem;color:#52606d}</style><nav><a href="../../../paper.html">Return to the paper</a></nav><div class="lean-knowl-head"><span class="lean-decl-kind">theorem</span> <code>ScottishTwentySix.exists_quasicoherent</code></div><pre class="lean-source"><code class="language-lean">theorem exists_quasicoherent :
+    ∃ X : AdicSpace.{0}, IsPerfectoidSpace 2 X.obj ∧
+      CompactSpace X.obj ∧ SpectralSpace X.obj ∧ IrreducibleSpace X.obj ∧
+      ¬ X.obj.isAffinoid ∧
+      (∃ Y : PreAdicSpace.{0}, IsPerfectoidAffinoid 2 Y ∧
+        ∃ i : X.obj ⟶ Y, PreAdicSpace.IsOpenImmersion i) ∧
+      ∀ M : SheafOfModules.{0} (analyticRing X), M.IsQuasicoherent →
+        (abelianSheaf M).IsFlasque ∧
+        ∀ n : ℕ, Subsingleton (Sheaf.H.{0} (abelianSheaf M) (n + 1)) ∧
+        ∀ U : Opens X.obj, Subsingleton (Sheaf.H&#x27;.{0} (abelianSheaf M) (n + 1) U)</code></pre><p class="lean-source-meta">LocalPerfectoid/TwentySixMain.lean:78 · commit a2363fa4ef84</p><p><a href="https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/a2363fa4ef848f9783896321d1ec950e2fd9a00f/LocalPerfectoid/TwentySixMain.lean#L78">Pinned theorem source</a> · <a href="https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/db21d80464e4f428a1ab319bef0c4a6615d994de/LocalPerfectoid/Questions/Q26/Challenge.lean">Question 26 challenge</a> · <a href="https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/db21d80464e4f428a1ab319bef0c4a6615d994de/LocalPerfectoid/Questions/Q26/Solution.lean">Question 26 solution</a></p><p>The theorem statement is extracted from the recorded Git object. Challenge and solution navigation follows the reorganized repository.</p></html>

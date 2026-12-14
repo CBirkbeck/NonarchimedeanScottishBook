@@ -1,0 +1,20 @@
+build/
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# Generated Paper Forge outputs and local dependencies
+output/
+.cache/
+.paperforge-venv
+.tools/
+__pycache__/
+*.egg-info/
+logs/
+.paperforge.local.toml
+xsl/core-local/
+*.fls
+*.fdb_latexmk
+node_modules

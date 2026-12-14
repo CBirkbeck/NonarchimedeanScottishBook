@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<section xml:id="sec-q37">
+  <title>Question 37: excellence of a Tate algebra</title>
+  <p>
+    <alert>Question (Kedlaya).</alert> 
+If a complete strongly noetherian Tate ring <m>A</m> is excellent, must
+<m>A\langle T\rangle</m> be excellent?
+  </p>
+  <p>
+    Gabber suggested a negative answer even with a noetherian ring of
+definition <xref ref="bib-Scottish" detail="Question 37"/>; the latter strengthening is
+not treated here.
+  </p>
+  <theorem xml:id="thm-q37">
+    <statement>
+      <p>
+        There is a complete strongly noetherian Tate ring whose underlying
+ring is a field of characteristic two, but whose one-variable Tate
+algebra is not a G-ring and hence is not excellent.
+      </p>
+    </statement>
+    <lean project="NonarchimedeanScottishBook" commit="a2363fa4ef848f9783896321d1ec950e2fd9a00f" ref="LocalPerfectoid.ScottishBook.problem37">Lean</lean>
+    <proof>
+      <title>Proof sketch</title>
+      <p>
+        Let <m>K=\mathbb F_2(u_0,u_1,\ldots)((\pi))</m> and let <m>D_i</m> denote
+coefficientwise differentiation in <m>u_i</m>. Form
+<me>A=\{x\in K:|\pi|^{-2i}|D_ix|\longrightarrow0\},\qquad
+ \|x\|=\max\{|x|,\sup_i|\pi|^{-2i}|D_ix|\}.</me>
+The closed-graph description proves completeness; the inverse rule
+shows that <m>A</m> is a field, hence excellent. Squares have zero derivatives
+and act by exact norm scaling. Weierstrass division applied to squares
+then proves noetherianity of every finite-variable Tate algebra.
+      </p>
+      <p>
+        The formal series <m>g=\sum_i\pi^iu_iT^i</m> has <m>g^2\in A\langle T\rangle</m>
+but <m>g\notin\operatorname{Frac}(A\langle T\rangle)</m>, as weighted
+differentiation of a putative denominator relation gives unbounded
+coefficients. The generic formal fibre at <m>(T)</m> contains <m>g</m>.
+After adjoining this purely inseparable square root to the fraction
+field, the fibre becomes nonreduced. This violates the G-ring condition
+<xref ref="bib-SBNotes" detail="\texttt{Problem37Lean.md}"/>.
+      </p>
+    </proof>
+  </theorem>
+  <p>
+    The topology of <m>A</m> is nonuniform: the <m>u_i</m> are power-bounded although
+their displayed norms are unbounded.
+  </p>
+</section>

@@ -1,0 +1,62 @@
+{
+  "bib-BV": {
+    "label": "1",
+    "sort": "001"
+  },
+  "bib-BT": {
+    "label": "2",
+    "sort": "002"
+  },
+  "bib-Scottish": {
+    "label": "3",
+    "sort": "003"
+  },
+  "bib-KL": {
+    "label": "4",
+    "sort": "004"
+  },
+  "bib-ConradNotes": {
+    "label": "5",
+    "sort": "005"
+  },
+  "bib-ConradComponents": {
+    "label": "6",
+    "sort": "006"
+  },
+  "bib-SBNotes": {
+    "label": "7",
+    "sort": "007"
+  },
+  "bib-Scholze": {
+    "label": "8",
+    "sort": "008"
+  },
+  "bib-BGHSSWY": {
+    "label": "9",
+    "sort": "009"
+  },
+  "bib-Liu": {
+    "label": "10",
+    "sort": "010"
+  },
+  "bib-KedBanach": {
+    "label": "11",
+    "sort": "011"
+  },
+  "bib-KedTemkin": {
+    "label": "12",
+    "sort": "012"
+  },
+  "bib-KedPerfectSeries": {
+    "label": "13",
+    "sort": "013"
+  },
+  "bib-KL2": {
+    "label": "14",
+    "sort": "014"
+  },
+  "bib-HK": {
+    "label": "15",
+    "sort": "015"
+  }
+}
