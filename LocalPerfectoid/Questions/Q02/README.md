@@ -10,7 +10,7 @@ The question asks whether a complete Tate Huber pair `(A, A⁺)` whose associate
 | Uniform, characteristic `p` | Negative; the complete uniform domain here has a perfectoid rational cover and fails sheafiness. |
 | Uniform, mixed characteristic | Negative; the corresponding example exists over every `ℂ_p` and also fails sheafiness. |
 | Sheafy or stably uniform, characteristic `p` | Positive; the known descent argument is formalized in `Shared/StableDescent.lean`. |
-| Sheafy or stably uniform, mixed characteristic | Negative in the [new proof](../../../notes/Problem2Sheafy.md). The analytic construction is outside Lean. |
+| Sheafy or stably uniform, mixed characteristic | Negative in the [new proof](../../../notes/Problem2Sheafy.md). The [odd-prime criterion](SignedCriterion.lean) is formalised. The existence of the toric data and full stable uniformity remain to be checked in Lean. |
 | Sheafy, with affinoid perfectoid tilt | Positive by the existing affinoid-untilt theorem. |
 | An affinoid subdomain of one affinoid perfectoid space | Positive by Kedlaya's 10 September 2020 observation, with the actual affinoid presentation and its global sections. |
 
@@ -26,6 +26,10 @@ The challenge displays the quantified ring structures, the failure of Frobenius 
 ## The two-chart example
 
 The [standalone proof](../../../notes/Problem2Sheafy.md) changes the gluing map on a perfectoid circle. The tilted difference has dense proper image, while the untilted difference admits bounded linear splittings. Section 5 recovers the completed Laurent charts and §6 proves stable uniformity. The optimal splitting constant attains the critical value in the [gap theorem](../../../notes/Problem2Gap.md).
+
+The [Lean proof guide](../../../notes/Problem2Lean.md) explains the signed variant for odd primes. Its main theorem is [`ScottishBook.Question02.Carry.signed_criterion`](SignedCriterion.lean). It takes explicit Gauss families, monomial roots, restriction maps and coefficient tests. It proves perfectoidness of all three local rings, strict exactness, failure of global perfectoidness and uniformity for both halves of every single Laurent cut. This is a conditional result. It does not instantiate the toric construction or prove stable uniformity for all rational data.
+
+[`Square.Strict.perfectoid_cover`](LaurentRecovery.lean) reduces a cover by two perfectoid completed rational localisations to two local bijectivity tests on restricted-series quotients. The valuations in the cover can have arbitrary rank.
 
 [BinomialCarry.lean](BinomialCarry.lean) checks the constant coefficient cancellation in characteristic $p$ and the exceptional coefficient congruence in mixed characteristic.
 

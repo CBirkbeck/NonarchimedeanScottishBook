@@ -1,0 +1,126 @@
+# Question 2 in Lean: the signed construction
+
+The [proposed example](Problem2Sheafy.md) uses a change of coordinates on
+a perfectoid circle. This note gives a direct argument for **odd primes**
+which avoids tilting the global ring. The main Lean declarations are
+conditional on data on the three local algebras. Constructing those data
+is a separate step.
+
+## A direct obstruction to Frobenius
+
+Write $f:B\to D$, $g:C\to D$ for the restrictions and $\rho=|p|<1$.
+Keep the notation of §§1–2 of the proposed example. For this argument
+one change per monomial suffices. Use the signed tilt change
+$W\mapsto w(1-a)$ with $a_1=(a^{1/p})^\sharp=pz/w$.
+Here $p$ in the expression for $a_1$ is an element of the untilt.
+Choose a tower $a_n$ of compatible roots in $D$ extending $a_1$.
+Thus $s=p$ in the notation of §4, which is in the required interval
+for $p\ge3$. Take $\delta=\rho^{1/p}<1$.
+
+In Lean the symbols `Change.w` and `Change.W` stand for the **first roots**
+$w_1,W_1$. The restriction of $W_1$ is specified by the limit
+$$g(W_1)=f(w_1)\lim_{n\to\infty}(1-a_{1+n})^{p^n}.$$
+For $q_j=\lim_n(1-a_{j+n})^{p^n}$ the corrected difference theorem gives
+$q_{j+1}^p=q_j$. At $j=1$ the first finite approximation has error at
+most $\rho^2$. The mixed terms of $(1-a_2)^p$ have norm at most
+$\rho\delta$, so $\|q_1-(1-a_1)\|\le\rho\delta$.
+In particular $\|q_1-1\|\le\rho$. Linearising $(1+x)^p$ at $x=q_1-1$
+gives
+$$
+ \|q_0-(1-pa_1)\|\le\max(\rho^p,\rho^3,\rho^2\delta)
+ \le\rho^2\delta .
+$$
+Consequently
+$$
+ \|f(w)-g(W)-p^2z\|\le\rho^2\delta,\qquad
+ \|g(W_1)-f(w_1)\|\le\rho.
+$$
+The first inequality on a Gauss family yields a lift of every $d\in D$
+of norm at most $\rho^{-2}\|d\|$ by geometric correction. The lift need
+not be linear. This bound suffices for the construction and makes no
+claim of optimality.
+
+Choose $z=u^{-1}v^3$ and $t=(p^2)^{1/p}u^{2/p}y^{3/p}$ on the annulus.
+Then $\|t\|=1$ and $g(t^p)=p^2z$. In the product $B\times C$ consider
+$$x=(w,W+t^p).$$
+Its discrepancy has norm at most $\rho^2\delta$. Subtracting a lift of
+norm at most $\delta$ produces an integral global element $a$ with
+$\|a-x\|<1$.
+
+Let $P$ extract the coefficient of $u^{-1/p}v^{3/p}$ at torus exponent
+zero. It vanishes on $f(B)$. On untwisted annulus monomials this coefficient
+can only come from $u^{2/p}y^{3/p}$, giving the bound $\rho^{2/p}$ on the
+unit ball. On a monomial involving a latest torus variable it is at most
+$\rho$. For a positive numerator $m$ of its exponent the only possible
+constant term has $m=pj$, and $p$ divides $\binom{pj}{j}$. For a negative
+numerator write $X=x_0+y_0$ modulo $p$, where the two terms have degrees
+$1$ and $1-p$ in that variable. With $V=X^{-1}$ and $u_0=x_0^{-1}$, use
+$V=u_0-u_0 y_0 V$ modulo $p$. Iteration forces a coefficient larger than
+$\rho$ to persist after multiplying by arbitrarily high powers of $y_0$,
+contrary to $\|y_0\|<1$. These calculations extend to the completion by
+the Gauss approximation property.
+
+Suppose $a$ had an integral global root $b$ modulo $p$. Then
+$\|b_C^p-(W_1+t)^p\|<1$. Power multiplicativity and the binomial estimate
+give $\|b_C-(W_1+t)\|<1$. Applying $P g$ gives a contradiction since
+$$
+ P g(b_C)=0,\qquad \|P g(W_1)\|\le\rho
+ <\rho^{2/p}=\|P g(t)\|,\qquad
+ \|P g\|\le\rho^{2/p}.
+$$
+This produces a failure of integral Frobenius on the actual subring
+$B\times_D C$.
+
+## What is checked
+
+The combined theorem [signed_criterion](../LocalPerfectoid/Questions/Q02/SignedCriterion.lean)
+assumes no perfectoidness or splitting. It uses the monomial data to prove
+that all three input rings are perfectoid, that their difference square is
+strict, and that the global ring is a complete uniform nonperfectoid Tate
+ring with uniform completed localisations at each single Laurent cut.
+
+All paths below are relative to [the Q02 directory](../LocalPerfectoid/Questions/Q02).
+The namespaces are `ScottishBook.Question02.Carry` and `ScottishBook.Question02.Graph`.
+
+| Declaration | Content |
+| --- | --- |
+| [GaussFamily.perfectoid](../LocalPerfectoid/Questions/Q02/GaussPerfectoid.lean) | Perfectoidness from monomial roots on a normalised Gauss family, also for a power-multiplicative annulus norm. |
+| [tower](../LocalPerfectoid/Questions/Q02/CarryEstimate.lean), [Change.bounds](../LocalPerfectoid/Questions/Q02/SignedChange.lean) | Compatible corrected roots, both quantitative estimates and their transfer to the coordinate change. |
+| [lift_of_monomials](../LocalPerfectoid/Questions/Q02/BoundedLift.lean), [split](../LocalPerfectoid/Questions/Q02/SignedChange.lean) | A bounded preimage for every element of the completed overlap. |
+| [positive_projection and negative_projection](../LocalPerfectoid/Questions/Q02/Projection.lean) | Cancellation for both signs, including the estimate modulo $p$. |
+| [no_root](../LocalPerfectoid/Questions/Q02/RootObstruction.lean), [not_perfectoid_of_no_root](../LocalPerfectoid/Questions/Q02/FibreProduct.lean) | Gluing the witness, excluding roots and applying Tau Ceti’s integral Frobenius theorem. |
+| [gauss_obstruction](../LocalPerfectoid/Questions/Q02/GaussObstruction.lean) | The complete uniform Tate equaliser fails `IsPerfectoidTateRing p`, given the displayed chart, Gauss family, coordinate change and monomial tests. |
+| [tilted_not_surjective](../LocalPerfectoid/Questions/Q02/TiltedDifference.lean) | In characteristic $p$, tests with unit coefficient and annulus weights tending to zero contradict open mapping. Density follows separately when the second chart has dense image. |
+| [closed_relation](../LocalPerfectoid/Questions/Q02/GraphBound.lean) | Closedness and injectivity for each Laurent equation in the restricted-series presentation, assuming square multiplicativity. |
+| [Exact.modOut](../LocalPerfectoid/Questions/Q02/GraphExact.lean), [Strict.exact_graph](../LocalPerfectoid/Questions/Q02/SeriesExact.lean) | Exactness of the graph quotients from a strict difference square. Cancellation is needed only on the overlap. |
+| [Strict.uniform_graph](../LocalPerfectoid/Questions/Q02/UniformSquare.lean), [Strict.uniform_laurent](../LocalPerfectoid/Questions/Q02/LaurentStep.lean) | The closed range theorem gives the induced topology. Uniformity transfers to the actual completed Laurent localisations. |
+| [signed_laurent](../LocalPerfectoid/Questions/Q02/ChartPair.lean) | Both halves of every single Laurent cut on the signed equaliser are uniform, given the change data and perfectoid input charts. |
+
+## Recovering the two opens
+
+[Square.Strict.perfectoid_cover](../LocalPerfectoid/Questions/Q02/LaurentRecovery.lean)
+uses the strict square from the criterion. For a cut $u$, the remaining
+local computations are bijectivity of
+$$
+ C\langle X\rangle/(u-X)\to D\langle X\rangle/(u-X),\qquad
+ B\langle X\rangle/(1-uX)\to D\langle X\rangle/(1-uX).
+$$
+Here each occurrence of $u$ denotes its own restriction. These are the
+two tests in the theorem. They involve no quotient of the global ring.
+Once they hold, exactness identifies the global quotient on either side
+with the corresponding local quotient on the chart that remains.
+Open mapping gives the inverse continuity. The result is a cover of
+$\operatorname{Spa}(A,A^\circ)$ by two rational subsets with perfectoid
+completed localisations for every pair of definition of $A$.
+
+## Boundary of the formalisation
+
+The Lean development still needs the concrete completed toric rings and
+their Gauss families, the countable triangular change and its inverse,
+the support tests for these rings, and the two local
+bijectivity tests above. The
+one-step uniformity theorem still needs iteration over arbitrary rational
+data to obtain stable uniformity and hence sheafiness. The all-prime
+argument and optimal splitting constant in the proposal remain separate
+from this odd-prime calculation. The original challenge and the existing
+nonsheafy counterexamples are unchanged.
