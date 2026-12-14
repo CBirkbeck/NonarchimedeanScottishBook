@@ -1265,13 +1265,14 @@
       "number": 25,
       "title": "Perfectoid dynamical towers",
       "status": "partial",
-      "scope": "Lean proves the Jacobian criterion on the completed Gauss field and the completed ring for finite flat self-maps of closed polydiscs. The general rigid-space question remains.",
+      "scope": "Lean proves the polydisc Jacobian criterion and a bound of c*d iterations for c permuted component fields of p-rank at most d with the stated reduction data. The general rigid-space question remains.",
       "challenge": "LocalPerfectoid/Questions/Q25/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q25/Solution.lean",
       "proof_modules": [
         "LocalPerfectoid/Questions/Q25/TwentyFivePoint.lean",
         "LocalPerfectoid/Questions/Q25/TwentyFiveComponents.lean",
-        "LocalPerfectoid/Questions/Q25/TwentyFiveSingular.lean"
+        "LocalPerfectoid/Questions/Q25/TwentyFiveSingular.lean",
+        "LocalPerfectoid/Questions/Q25/Permutation.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question25.solution"
@@ -1319,14 +1320,16 @@
       "number": 30,
       "title": "A derivation obstruction on the analytic stalk",
       "status": "conditional",
-      "scope": "The coordinate criterion implies nonnoetherianity of the actual stalk. Constructing the proposed strongly noetherian domain with the required coordinates remains.",
+      "scope": "Lean constructs the rational coefficient derivations and extends them from a dense ring under norm bounds, giving a nonnoetherian stalk. A strongly noetherian analytic example is still required in Lean.",
       "challenge": "LocalPerfectoid/Questions/Q30/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q30/Solution.lean",
       "proof_modules": [
         "LocalPerfectoid/Questions/Q30/ThirtyDual.lean",
         "LocalPerfectoid/Questions/Q30/ThirtyConstruction.lean",
         "LocalPerfectoid/Questions/Q30/ThirtyNextChart.lean",
-        "LocalPerfectoid/Questions/Q30/ThirtyNextDifference.lean"
+        "LocalPerfectoid/Questions/Q30/ThirtyNextDifference.lean",
+        "LocalPerfectoid/Questions/Q30/Rational.lean",
+        "LocalPerfectoid/Questions/Q30/Dense.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question30.solution"

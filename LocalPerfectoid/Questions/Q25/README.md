@@ -1,6 +1,6 @@
 # Problem 25 — Perfectoid dynamical towers
 
-Lean proves the Jacobian criterion on the completed Gauss field and the completed ring for finite flat self-maps of closed polydiscs. The general rigid-space question remains.
+Lean proves the polydisc Jacobian criterion and a bound of c*d iterations for c permuted component fields of p-rank at most d with the stated reduction data. The general rigid-space question remains.
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 
@@ -9,6 +9,7 @@ See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and t
 ## Further proofs
 
 - [TwentyFivePoint.lean](TwentyFivePoint.lean)
+- [Permutation.lean](Permutation.lean)
 - [TwentyFiveComponents.lean](TwentyFiveComponents.lean)
 - [TwentyFiveSingular.lean](TwentyFiveSingular.lean)
 

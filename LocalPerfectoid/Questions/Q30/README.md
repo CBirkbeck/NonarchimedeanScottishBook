@@ -1,6 +1,6 @@
 # Problem 30 — A derivation obstruction on the analytic stalk
 
-The coordinate criterion implies nonnoetherianity of the actual stalk. Constructing the proposed strongly noetherian domain with the required coordinates remains.
+Lean constructs the rational coefficient derivations and extends them from a dense ring under norm bounds, giving a nonnoetherian stalk. A strongly noetherian analytic example is still required in Lean.
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 
@@ -18,6 +18,8 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 ## Proof code
 
 - [ThirtyConstruction.lean](ThirtyConstruction.lean)
+- [Rational.lean](Rational.lean)
+- [Dense.lean](Dense.lean)
 - [ThirtyNextChart.lean](ThirtyNextChart.lean)
 - [ThirtyNextDifference.lean](ThirtyNextDifference.lean)
 - [ThirtyDual.lean](ThirtyDual.lean)
