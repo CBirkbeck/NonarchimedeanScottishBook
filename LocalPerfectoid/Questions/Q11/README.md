@@ -2,7 +2,7 @@
 
 **Status:** new scoped counterexample.
 
-This is the separated Laurent-atlas and affinoid-test formulation of the classical rigid question. The [strong site comparison](StrongSite.lean) identifies this test with the covering predicate in Tau Ceti’s classical strong G-topology. The [sheaf comparison](SheafUnion.lean) proves equivalence to representability of the union by a strong open and to unique gluing for every sheaf of sets. The [proof note](../../../notes/Problem11Lean.md) explains the further passage to glued rigid spaces.
+This is the separated Laurent-atlas and affinoid-test formulation of the classical rigid question. The [strong site comparison](StrongSite.lean) identifies this test with the covering predicate in Tau Ceti’s classical strong G-topology. The [sheaf comparison](SheafUnion.lean) proves equivalence to representability of the union by a strong open and to unique gluing for every sheaf of sets. Lean now constructs the [pasted G-topology](Paste.lean), proves the counterexample for [its inclusion](OpenEmbedding.lean), and glues [ring sections](Sections.lean) into [a sheaf](PastedSheaf.lean) for every ambient sheaf of rings. See [§7 of the proof note](../../../notes/Problem11Lean.md) for the scope of this comparison.
 
 ## Challenge and solution
 
