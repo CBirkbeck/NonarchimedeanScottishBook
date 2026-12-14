@@ -1,10 +1,12 @@
 # Problem 9. Finite étale ascent and descent on the analytic locus
 
-**Theorem.** Suppose $A$ is a complete Hausdorff analytic Huber ring and
+**Theorem.** Suppose $A$ is an analytic Huber ring and
 $B/A$ is finite étale with the finite-module topology. If $A$ is stably
 uniform then $B$ is stably uniform. If $B$ is faithfully flat over $A$,
 the converse holds too. This includes Tate rings. No hypothesis of
-noetherianity or of a perfectoid ground field is needed.
+noetherianity, completeness or a perfectoid ground field is needed.
+We first work with complete Hausdorff rings. Section 5 removes that
+assumption for the completed rational rings in the question.
 
 This is a mathematical proof, refining the [analytic draft](review/Problem9Analytic.md).
 The [Lean counterexample](../LocalPerfectoid/Questions/Q09/NineMain.lean)
@@ -207,5 +209,40 @@ is the whole ring by reduction at each maximal ideal, since every fibre
 is nonzero by faithful flatness. Thus $A\to B$ has an $A$-linear
 retraction. Tensoring gives a continuous linear retraction onto $C$
 and hence a topological embedding of rings $C\hookrightarrow B\otimes_A C$.
-Stable uniformity of $B$ now bounds $C^\circ$ inside this product and
+Stable uniformity of $B$ now bounds $C^\circ$ inside this tensor product and
 hence in $C$. No division by the rank is needed.
+
+## 5. Incomplete and nonseparated presentations
+
+We use stable uniformity in the sense of uniformity of every **completed**
+rational ring, as in [the question](../LocalPerfectoid/Shared/NineQuestion.lean).
+For an analytic Huber ring $A$, this property is equivalent to the same
+property of its separated completion $R$. Indeed for data over $A$ the
+completed rings agree by the universal property. Continuous maps to
+complete Hausdorff rings extend uniquely to $R$, with the same conditions
+of invertibility and power-boundedness on the prescribed ratios.
+
+Here is the converse approximation, since a tuple close to generating
+the unit ideal in $A$ need not generate it. Let $A_0,I$ be a pair of
+definition, write $R_0$ for the closure of $A_0$ in $R$ and $J=IR_0$.
+Given a datum $f_0=g,f_1,\ldots,f_m$ over $R$, choose $c_i\in R$ with
+$\sum c_i f_i=1$. Choose $N$ so large that $J^N c_i\subseteq J$ for
+all $i$. Approximate all $f_i$ by $f_i'\in A$ modulo $J^N$. Use
+$g'=f_0'$ as denominator and **append generators of $I^N$** to the
+new numerators. This is an admissible datum over $A$ since $IA=A$.
+
+In the original chart $g^{-1}=\sum c_i(f_i/g)$, so $J^N/g$ consists
+of topologically nilpotent elements. Indeed $J$ maps into the
+topologically nilpotent elements and the ratios are power-bounded.
+Thus $g'/g$ is one plus a topologically nilpotent, and all new ratios
+are power-bounded. Conversely in the new chart over $R$, put
+$u=\sum c_i f_i'\in1+J$. Since $u^{-1}\in R_0$ and
+$(g')^{-1}=u^{-1}\sum c_i(f_i'/g')$, the same argument gives the
+original conditions. The two maps are inverse by the universal
+property. Every completed chart of $R$ therefore comes from $A$.
+
+Finally the separated completion of $B$ in its finite-module topology
+is $B\otimes_A R$, by splitting the defining finite projective idempotent
+before and after completion. Finite étaleness and, when imposed, faithful
+flatness persist under this base change. Applying §§1–4 to the completions
+gives the theorem without any completeness or separation assumption.

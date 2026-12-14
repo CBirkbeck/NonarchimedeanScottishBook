@@ -2,7 +2,7 @@
 
 **Status:** new counterexample.
 
-The general Huber-pair question has a negative answer. The Lean example is non-Tate and nonanalytic. The [analytic proof for review](../../../notes/Problem9Tate.md) gives a positive result for complete Tate rings and more generally for complete analytic Huber rings. This part remains open in Lean.
+The general Huber-pair question has a negative answer. The Lean example is non-Tate and nonanalytic. The [analytic proof for review](../../../notes/Problem9Tate.md) gives a positive result for Tate rings and more generally for analytic Huber rings. It includes incomplete presentations by comparing completed rational rings. This part remains open in Lean.
 
 ## Challenge and solution
 
