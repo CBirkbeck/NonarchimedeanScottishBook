@@ -1,9 +1,11 @@
-# Problem 2. A gap in the norm of Laurent splitting
+# Problem 2. Perfectoid descent and closed images
 
 The nonsheafy [examples](../SCOPE.md) do not settle sheafy descent in mixed
-characteristic. This note gives a positive result with a numerical hypothesis
-and a restriction on possible counterexamples. The estimates below are in
-prose. In particular **no unconditional mixed-characteristic descent theorem
+characteristic. We give two criteria, one quantitative and one topological.
+Over a Tate $\mathbf Q_p$-algebra the topological criterion in §7 says
+that descent holds exactly when the first Čech difference on the **tilted**
+charts has closed image. In general §8 gives the same test after one tame
+extension. Both arguments are in prose. In particular **no unconditional mixed-characteristic descent theorem
 is claimed**.
 
 ## The statement
@@ -231,3 +233,184 @@ perfectoid, so the two-chart bound applies to that node. This reduces
 the open question to the existence of a Laurent split with perfectoid
 sides and the large loss above. Ordinary strict exactness supplies a
 finite bound only. It does not exclude this range.
+
+## 7. A closed-image criterion on the tilt
+
+There is a second, qualitative test. It only uses the tilts of the
+perfectoid members of the cover and their intersections. No affinoid
+tilt of the source is assumed. Let
+$$
+ D:\prod_i B_i^\flat\longrightarrow\prod_{i<j}B_{ij}^\flat
+$$
+be the first difference map on these rings. Use the spectral norms
+$\|v\|=\|v^\sharp\|$ with the normalisations of §1. These are complete
+power-multiplicative norms. Restrictions are contractive. Recall that
+$\|(v-w)\|=\lim_n\|(v^{1/p^n})^\sharp-(w^{1/p^n})^\sharp\|^{p^n}$
+by the definition of addition in the tilt.
+
+**Closed-image theorem.** Suppose $q>\rho^{p/(p-1)}$, in particular
+when $A$ is a Tate $\mathbf Q_p$-algebra and $t=p$. The following are
+equivalent.
+
+1. $A$ is perfectoid.
+2. The image of $D$ is closed.
+3. The additive group $\overline{\operatorname{im}D}/\operatorname{im}D$
+   is at most countable.
+
+Thus the first Čech cohomology of the tilted cover is either zero or
+has an uncountable closure of zero. In particular Hausdorffness suffices,
+with no vanishing assumption. Section 8 gives a version for arbitrary
+$t$ using a single finite free extension.
+
+The forward implication follows by tilting the rational cover and
+Čech acyclicity on the affinoid tilt. The second condition implies the
+third immediately. We prove the converse without applying an open
+mapping theorem over a field of scalars common to all tilts.
+
+**Approximate lifts.** Write $E$ for the source of $D$, $I$ for its
+image, and $J$ for the closure of $I$. If $J/I$ is countable, then $J$
+is a countable union of translates of the closures of the images of
+the balls of integral radii in $E$. These closures are additive subgroups.
+Baire gives $C<\infty$ and $\delta>0$ such that every member of $J$ of norm
+less than $\delta$ can be approximated arbitrarily closely by differences
+of cochains of norm at most $C$.
+
+It follows that **for each $H>1$ every member of $J$ of norm less than
+one** can be approximated arbitrarily closely by differences of cochains
+of norm at most $H$. Indeed take its $p^m$th power, choosing $m$ so that
+the power has norm less than $\delta$ and $C^{1/p^m}\le H$. Approximate
+to the $p^m$th power of the requested accuracy, and take roots. Frobenius
+is an automorphism and commutes with $D$.
+
+**An approximate scaling unit.** Write $Q=q^{-1}>1$. We construct a tuple
+$v$ of units in $E$ scaling on every chart by $Q$, with $\|Dv\|<1$.
+Choose $\rho^{p/(p-1)}<\eta<q$. On each chart start with $a_0=t^{-1}$
+and apply (1) successively at scales $Q^{1/p^n}$, so that
+$$
+ a_{n+1}^p/a_n\in 1+\{z:\|z\|\le\eta\}.
+$$
+All $a_n$ are units scaling by $Q^{1/p^n}$, by induction. The limits
+$c_j=\lim_{m\to\infty}a_{j+m}^{p^m}$ exist and satisfy $c_{j+1}^p=c_j$.
+Indeed the ratio of consecutive approximants differs from one by at
+most the $m$th iterate of $s\mapsto\max(s^p,\rho s)$ at $\eta$, tending
+to zero. In particular $\|c_0t-1\|\le\eta$. The sequence gives a tilted
+unit $v_i$ whose sharp is $c_0$.
+
+On the overlap the ratio $w=v_i/v_j$ has $\|w^\sharp-1\|\le\eta$.
+If $e_n=\|(w^{1/p^n})^\sharp-1\|$ then
+$e_n^p\le\max(e_{n-1},\rho e_n)$, by the binomial formula and $e_n\le1$.
+Consequently $e_n\le\eta^{1/p^n}$, since
+$\eta>\rho^{p/(p-1)}$. Thus $\|w-1\|\le\eta$ in the tilt and
+$\|Dv\|\le Q\eta<1$. These estimates on restrictions use that a unit
+scaling by $Q$ and its inverse have bounds $Q,Q^{-1}$, which persist
+under restriction.
+
+**From approximate to exact.** Fix $1<H<Q$. By approximate lifting,
+subtract from $v$ cochains of norm at most $H$ to obtain tuples of
+scaling units of factor $Q$ with arbitrarily small differences. For
+each fixed $k\ge1$, taking $k$th powers gives tuples $s$ of factor
+$Q^k$ with $\|Ds\|$ arbitrarily small.
+
+We claim that whenever $y=Dx$ has norm less than $Q^{-k}$, it can be
+approximated arbitrarily closely by differences of cochains of norm
+at most $HQ^{-k}$. Choose such an $s$ so that
+$$
+ \|D(sx)\|\le\max(Q^k\|y\|,\|Ds\|\|x\|)<1 .
+$$
+Choose $z$ of norm at most $H$ making $D(sx)-Dz$ arbitrarily small.
+Division component by component gives
+$$
+ \|y-D(z/s)\|
+ \le \max\big(Q^{-k}\|D(sx)-Dz\|,
+             Q^{-k}\|Ds\|\max(\|x\|,HQ^{-k})\big).
+$$
+This follows by expanding $D(s(x-z/s))$ on each overlap. Both errors
+can be made arbitrarily small, even when the initial lift $x$ is large.
+
+Apply this to the residual of the initial approximation to $Dv$ once
+that residual has norm less than $Q^{-1}$. At stage $k$ leave an error
+less than $Q^{-(k+1)}$. All residuals are actual differences. The
+corrections converge in sum and have total norm at most $H$. This
+gives an **exactly matching** tuple of units of factor $Q$. Its inverse
+and all its $p$-power roots match too. We now have common scalings of
+dense factors on the tilted complex, and by sharp and the equaliser
+also on the original cover.
+
+With these scalings, every $y\in I$ has lifts of norm at most
+$(1+\epsilon)\|y\|$ for any $\epsilon>0$. Indeed divide by a common
+unit of factor just above $\|y\|$, apply approximate lifting with $H$
+arbitrarily near one, and rescale. Repeat with errors decreasing
+geometrically and sum.
+
+**Return to the untilt.** Let $a$ be an integral tuple in the original
+degree zero with $\|d_0a\|\le c$ for $\rho<c<1$. Choose integral
+tilted lifts $b_i$ with $b_i^\sharp\equiv a_i\bmod p$, by successive
+Frobenius lifts as in §5. Then $\|Db\|\le c$ by additivity of sharp
+modulo $p$. Lift this exact difference at cost at most $c'$ where
+$c<c'<1$. Subtracting the lift gives a matching integral tuple whose
+sharp differs from $a$ by at most $c'$, again by additivity modulo $p$.
+
+In particular, for any $d_0a=y\ne0$ and $\|a\|>\|y\|/c$, divide first
+by a common scaling unit of factor in $[\|a\|,h\|a\|)$ with $1<h<1/c'$.
+After subtraction and rescaling the new lift has norm at most
+$hc'\|a\|$. Iterating finitely gives a lift of norm at most $\|y\|/c$.
+Letting $c$ tend to one proves $L_1\le1$. Section 4 proves perfectoidness.
+This completes the equivalence.
+
+## 8. Removing the restriction on the original scale
+
+For a general $t$ choose a positive integer $n$ prime to $p$ so large
+that $q^{1/n}>\rho^{p/(p-1)}$. Replace $A$ and each ring on the cover by
+$$
+ R'=R[T]/(T^n-t),\qquad
+ \Big\|\sum_{i=0}^{n-1}a_iT^i\Big\|=\max_i \|a_i\|q^{i/n}.
+$$
+Apply the closed-image test to these new charts with parameter $T$.
+**The test is equivalent to perfectoidness of the original $A$.**
+The choice $n=1$ recovers §7. We give details so that the reduction
+does not depend on the proposed answer to Problem 9.
+
+The norm is spectral. Over each rank-one seminorm in the spectral
+formula, pass to a completed algebraic closure and evaluate at all
+$n$ roots. The maximum of the values is exactly the maximum weighted
+coefficient norm there, by finite Fourier inversion. Indeed $n$ has
+norm one with inverse of norm one since $p$ is topologically nilpotent,
+and the roots of unity have norm one. Taking suprema proves the claim.
+The topology is the complete finite free one. Rational restrictions
+from the base commute with the construction coefficient by coefficient.
+The equaliser and strict Čech exactness on the given cover persist by
+finite direct sums. These are all the properties of the source used
+in the reverse implication of §7.
+
+For each perfectoid $R$, its $R'$ is perfectoid. For an integral
+element and $j$ with $0\le j<n$, write $pj=nk+i$ with $0\le i<n$.
+The indices $i$ occur once each. Approximate $a_i/t^k$ by $b_j^p$
+using (1) at scale $q^{-pj/n}$ with fixed $\eta<1$. Then
+$\|b_jT^j\|\le1$. The $p$th power of the sum approximates the input
+to error at most $\max(\eta,\rho)<1$. A sharp scaling unit of $R$
+of factor sufficiently near one supplies a parameter whose $p$th
+power has norm larger than this error and $\rho$. The criterion in
+§4 applies. Thus the extended charts and intersections are perfectoid.
+If $A$ is perfectoid, the same argument applies to $A'$, so the
+tilted image in question is closed.
+
+Conversely suppose the test holds. By §7 the extension $A'$ is
+perfectoid. For $a\in A$ of norm $r>0$, approximate it in $A'$ by a
+$p$th power at scale $r$ as in (1). Taking coefficient zero shows
+$$
+ \|a-b_0^p\|\le\max(\eta,\rho)r .
+$$
+Indeed the only pure term contributing to this coefficient is the
+one at $j=0$ since $n$ is prime to $p$. Mixed terms cost at most
+$\rho r$ in the weighted norm. This fixed relative error less than
+one suffices. Apply the estimate first to $t$ and then to its
+successive approximate roots to obtain scaling units in $A$ with
+factors tending up to one. Choose one whose $p$th power has norm
+greater than $\max(\eta,\rho)$, and apply the estimate to the entire
+unit ball. This proves perfectoidness of $A$.
+
+The unresolved step is to prove that the tilted difference image is
+always closed in this situation, or to construct a sheafy example
+where it fails to be closed. The original untilted difference is
+strict and has closed image. Tilting that assertion directly would
+assume the conclusion about the source.

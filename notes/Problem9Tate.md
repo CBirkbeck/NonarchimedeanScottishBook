@@ -198,17 +198,14 @@ Tate rings. This proves ascent.
 
 ## 4. Faithfully flat descent
 
-For a rational localisation $A\to C$, the same datum over $B$ has ring
-$B\otimes_A C$. One may check this before completion on the finite
-projective summand of a finite free module, with the topology defined
-by the same ratios. More explicitly the rational graph presentation
-commutes with a finite projective summand, including the closure of
-the relations, since the defining idempotent is continuous.
+For a rational localisation $A\to C$ the same datum over $B$ has ring
+$B\otimes_A C$. The graph presentation commutes with taking the finite
+projective summand defined by $B$, including the closure of the relations,
+since the defining idempotent is continuous.
 The unit $1\in B$ is unimodular as an $A$-module element. Its order ideal
 is the whole ring by reduction at each maximal ideal, since every fibre
 is nonzero by faithful flatness. Thus $A\to B$ has an $A$-linear
 retraction. Tensoring gives a continuous linear retraction onto $C$
 and hence a topological embedding of rings $C\hookrightarrow B\otimes_A C$.
-If $B$ is stably uniform then the latter ring is uniform, so the images
-of $C^\circ$ are bounded and the induced topology gives uniformity of $C$.
-This argument never divides by the rank.
+Stable uniformity of $B$ now bounds $C^\circ$ inside this product and
+hence in $C$. No division by the rank is needed.

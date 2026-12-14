@@ -15,7 +15,7 @@ from urllib.parse import urljoin
 base = "https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/research/scottish-book-extensions/notes/"
 notes = Path(__file__).resolve().parents[1] / "notes"
 items = [
-    ("2Gap", "Perfectoid descent", "A quantitative criterion and the remaining obstruction"),
+    ("2Gap", "Perfectoid descent", "A splitting estimate and a closed-image criterion on the tilt"),
     ("9Tate", r"Finite \'etale maps", "Ascent and descent of stable uniformity on the analytic locus"),
     ("11Lean", "Classical rigid spaces", "A comparison with the strong G-topology"),
     ("30Stalk", "A nonnoetherian stalk", "A one-dimensional Tate domain in each positive characteristic"),
@@ -25,7 +25,7 @@ items = [
 
 print(r"""
 \documentclass[11pt,a4paper]{article}
-\usepackage[left=26mm,right=26mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
 \usepackage{lmodern,amsmath,amssymb,fancyhdr,titlesec,xcolor,hyperref}
 \definecolor{ink}{HTML}{16344A}
 \definecolor{sea}{HTML}{086966}
@@ -53,8 +53,8 @@ pdftitle={Nonarchimedean Scottish Book - Six research notes}}
 {\fontsize{26}{31}\selectfont\bfseries\color{ink}Six questions from the\\Nonarchimedean Scottish Book\par}
 \vspace{6mm}
 The notes below separate mathematical arguments from their Lean
-counterparts. Problem 2 remains open in mixed characteristic without
-a bound on the loss in lifting cocycles. Problems 9, 30 and 32 include
+counterparts. Problem 2 reduces in mixed characteristic to closedness
+of a tilted difference image, which remains open. Problems 9, 30 and 32 include
 proofs for review beyond the formal results. Problem 11 compares the
 site predicates, and Problem 36 gives a more explicit criterion.\par
 \vspace{6mm}

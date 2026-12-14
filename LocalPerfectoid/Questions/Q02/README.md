@@ -4,7 +4,7 @@
 
 This independent target is the uniform equal-characteristic rational-cover statement. The solution also imports the mixed-characteristic and geometric variants. The presentation is nonsheafy; the sheafification interpretation is in SCOPE.md.
 
-The [gap theorem](../../../notes/Problem2Gap.md) gives a sufficient bound on Čech lifting constants and proves that any sheafy counterexample must violate it. This is a mathematical argument for review. The unrestricted mixed-characteristic sheafy case remains open here.
+The [gap theorem](../../../notes/Problem2Gap.md) gives a sufficient bound on Čech lifting constants and proves that any sheafy counterexample must violate it. Over a Tate $\mathbf Q_p$-algebra, descent is equivalent to closedness of the first Čech difference image on the tilted cover. For general Tate rings the same test works after a prime-to-$p$ root extension. These are mathematical arguments for review. The unrestricted mixed-characteristic sheafy case remains open here.
 
 ## Challenge and solution
 
