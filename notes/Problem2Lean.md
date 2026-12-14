@@ -232,14 +232,43 @@ just these hypotheses. No strictness or uniformity of $A$ is assumed.
    by the Buzzard–Verberkmoes theorem in Tau Ceti, including the
    sheaf condition for complete separated topological rings on all opens.
 
+## The concrete disc and overlap
+
+The current endpoint is
+[reduce_to_annulus](../LocalPerfectoid/Questions/Q02/AnnulusCriterion.lean).
+It chooses a complete Gauss field by the repository's fraction-field
+construction. It then constructs the disc, circle, coefficient projection
+and changed coordinate towers before invoking the remaining annulus
+hypothesis. The field $K$ here is complete, algebraically closed,
+ultrametric and of characteristic zero, with $|p|<1$ and $p\ge3$.
+
+* [Exponents](../LocalPerfectoid/Questions/Q02/Exponents.lean) uses
+  $\mathbf Q^2\times\mathbf Q^{(\mathbf N)}$ as the ambient group and
+  imposes the $\mathbf Z[1/p]$ and sign conditions by submonoids. To
+  assign a fresh index to $x$, pair a strict upper bound for its support
+  with an injective natural number code for $x$. Every variable in $x$
+  and all its successive roots has index strictly less than this one.
+  Unassigned indices can remain unchanged.
+* [GaussCharts](../LocalPerfectoid/Questions/Q02/GaussCharts.lean) takes
+  the closures of the two monoid algebras in a common complete Gauss
+  field. [Coordinates](../LocalPerfectoid/Questions/Q02/Coordinates.lean)
+  extends each coefficient functional continuously from finite sums.
+* [Disc](../LocalPerfectoid/Questions/Q02/Disc.lean) proves perfectoidness
+  of both rings, isometry of the inclusion, denominator clearing and the
+  claimed coefficient identities. In particular the test functional
+  annihilates the image of the completed disc.
+* [MonomialTowers](../LocalPerfectoid/Questions/Q02/MonomialTowers.lean)
+  constructs the towers for all monomials, with a common choice of roots
+  of $p$ and $\delta=|p^{1/p}|$.
+
 ## Boundary of the formalisation
 
-The Lean development still needs the concrete completed toric rings,
-their Gauss families and the actual restriction maps. This includes
-assigning a fresh variable to each monomial and verifying the triangular
-support, endpoint, grading and projection hypotheses in those rings.
-The inverse calculation and density implication are checked. The global implication from those data,
-including stable uniformity, sheafiness and the perfectoid cover, is
-checked. The characteristic-two obstruction and the optimal splitting
+The remaining input to the odd-prime argument is the predicate
+[Annulus](../LocalPerfectoid/Questions/Q02/AnnulusCriterion.lean).
+It asks for the completed annulus with its two endpoint norms, its
+injective restriction realising the specified corrected towers, the
+algebraic support and generation properties, the test element, and a
+normalised rooted family satisfying the latest-variable conditions.
+There is no Lean proof yet that this input exists. The characteristic-two obstruction and the optimal splitting
 constant in the proposal remain separate from this odd-prime calculation. The original challenge and the existing
 nonsheafy counterexamples are unchanged.
