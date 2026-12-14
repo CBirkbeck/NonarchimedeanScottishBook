@@ -1,8 +1,8 @@
-# Problem 21 — Simultaneous approximation of residue-field roots
+# Problem 21 — Residue fields in a finite étale tower
 
-**Status:** partial: field-test counterexample and criterion.
+The ring implication fails for finite étale towers at every prime. No perfectoid open atlas exists on the presentation. Sheafiness of the particular completed tower remains to be proved.
 
-Perfectoid residue fields alone do not suffice. The criterion below is for complete uniform Tate rings in characteristic p. The motivating finite étale tower case remains separate.
+See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 
 ## Challenge and solution
 
@@ -16,6 +16,8 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 
 ## Proof code
 
+- [TwentyOneMain.lean](TwentyOneMain.lean)
+- [TwentyOneAtlas.lean](TwentyOneAtlas.lean)
 - [ResidueCriterion.lean](ResidueCriterion.lean)
 - [FibreStableResults.lean](../../Shared/FibreStableResults.lean)
 

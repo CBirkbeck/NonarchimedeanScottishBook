@@ -1,9 +1,18 @@
-# Problem 39
+# Problem 39 — Bounded integral cohomology
 
-**Status: no challenge or solution is formalized in this repository.**
+The finite-module criterion and the integral homotopy reducing product refinements to denominator one are checked. The comparison with blowup cohomology remains.
 
-This directory is a navigation entry for [Problem 39 in the Scottish Book](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book#Problem_39). It contains no `Challenge.lean`, `Solution.lean`, placeholder proof or claim of a new solution. The absence of a formalization here does not assert that the mathematical problem is open.
+See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 
-There are two mathematical proposals for review: the [intrinsic ring criterion](../../../notes/review/Problem39.md) and its [finite-module refinement](../../../notes/review/Problem39Modules.md). Neither is a Lean theorem in this repository.
+[Challenge.lean](Challenge.lean) states the comparison proved in [Solution.lean](Solution.lean) by `ScottishBook.Question39.solution`.
+
+## Further proofs
+
+- [ThirtyNine.lean](ThirtyNine.lean)
+- [ProductRefinement.lean](ProductRefinement.lean)
+- [IntegralPrism.lean](IntegralPrism.lean)
+- [Prism.lean](Prism.lean)
+
+Build with `lake build LocalPerfectoid.Questions.Q39.Solution` from the repository root.
 
 [All forty questions](../README.md) · [Statement scope](../../../STATEMENTS.md)

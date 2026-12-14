@@ -1,8 +1,8 @@
-# Problem 16 — Compact-cover quotient obstruction
+# Problem 16 — Compact supports and quotient criteria
 
-**Status:** partial: topology only.
+The topological obstruction is unconditional. The two universal properties are proved for effective gluings with a locally compact equalizer test and the specified models. Instantiation for diamonds remains.
 
-This target is the proved topological kernel obstruction for every compact cover. It is not a theorem about diamonds; the reduction from diamonds remains outside the Lean result.
+See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 
 ## Challenge and solution
 
@@ -15,6 +15,9 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 
 ## Proof code
 
+- [Quotient.lean](Quotient.lean)
+- [SixteenAdvance.lean](SixteenAdvance.lean)
+- [SixteenNextDescent.lean](SixteenNextDescent.lean)
 - [SixteenMain.lean](SixteenMain.lean)
 
 This folder contains 4 relocated question-specific proof modules. Reused dependencies remain in [Shared](../../Shared/README.md); they are not duplicated. The [layout manifest](../../../layout-manifest.json) records every old and new source path. Existing theorem names are unchanged.

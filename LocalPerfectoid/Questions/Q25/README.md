@@ -1,7 +1,17 @@
-# Problem 25
+# Problem 25 — Perfectoid dynamical towers
 
-**Status: no challenge or solution is formalized in this repository.**
+Lean proves the Jacobian criterion on the completed Gauss field and the completed ring for finite flat self-maps of closed polydiscs. The general rigid-space question remains.
 
-This directory is a navigation entry for [Problem 25 in the Scottish Book](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book#Problem_25). It contains no `Challenge.lean`, `Solution.lean`, placeholder proof or claim of a new solution. The absence of a formalization here does not assert that the mathematical problem is open.
+See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
+
+[Challenge.lean](Challenge.lean) states the comparison proved in [Solution.lean](Solution.lean) by `ScottishBook.Question25.solution`.
+
+## Further proofs
+
+- [TwentyFivePoint.lean](TwentyFivePoint.lean)
+- [TwentyFiveComponents.lean](TwentyFiveComponents.lean)
+- [TwentyFiveSingular.lean](TwentyFiveSingular.lean)
+
+Build with `lake build LocalPerfectoid.Questions.Q25.Solution` from the repository root.
 
 [All forty questions](../README.md) · [Statement scope](../../../STATEMENTS.md)

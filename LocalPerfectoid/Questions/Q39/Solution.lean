@@ -1,0 +1,13 @@
+module
+
+public import LocalPerfectoid.Questions.Q39.Challenge
+public import LocalPerfectoid.Questions.Q39.ProductRefinement
+
+public section
+namespace ScottishBook.Question39
+
+theorem solution : Statement := by
+  intro R _ ι _ _ _ _ H _ _ _ F _ a
+  exact ScottishThirtyNine.finite_refinement_iff F a
+
+end ScottishBook.Question39

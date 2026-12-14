@@ -1032,7 +1032,7 @@
       "number": 9,
       "title": "Finite \u00e9tale extension and stable uniformity",
       "status": "new counterexample",
-      "scope": "The general Huber-pair question has a negative answer. The example is non-Tate and nonanalytic; the Tate variant is not settled here.",
+      "scope": "The general Huber-pair statement fails in a nonanalytic example. Lean proves faithfully flat finite \u00e9tale descent for Tate pairs. The analytic ascent argument is in prose.",
       "challenge": "LocalPerfectoid/Questions/Q09/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q09/Solution.lean",
       "proof_modules": [
@@ -1066,7 +1066,7 @@
       "number": 11,
       "title": "Base change of a classical rigid open immersion",
       "status": "new scoped counterexample",
-      "scope": "This is the separated Laurent-atlas and affinoid-test formulation of the classical rigid question. Its identification with the usual glued rigid category is explained in the proof note.",
+      "scope": "The classical separated Laurent atlas, the pasted strong G-topology and gluing for an arbitrary ambient sheaf of rings are checked. The full category and scalar extension of arbitrary rigid spaces remain outside the target.",
       "challenge": "LocalPerfectoid/Questions/Q11/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q11/Solution.lean",
       "proof_modules": [
@@ -1100,13 +1100,16 @@
     },
     "16": {
       "number": 16,
-      "title": "Compact-cover quotient obstruction",
-      "status": "partial: topology only",
-      "scope": "This target is the proved topological kernel obstruction for every compact cover. It is not a theorem about diamonds; the reduction from diamonds remains outside the Lean result.",
+      "title": "Compact supports and quotient criteria",
+      "status": "partial",
+      "scope": "The topological obstruction is unconditional. The two universal properties are proved for effective gluings with a locally compact equalizer test and the specified models. Instantiation for diamonds remains.",
       "challenge": "LocalPerfectoid/Questions/Q16/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q16/Solution.lean",
       "proof_modules": [
-        "LocalPerfectoid/Questions/Q16/SixteenMain.lean"
+        "LocalPerfectoid/Questions/Q16/SixteenMain.lean",
+        "LocalPerfectoid/Questions/Q16/Quotient.lean",
+        "LocalPerfectoid/Questions/Q16/SixteenAdvance.lean",
+        "LocalPerfectoid/Questions/Q16/SixteenNextDescent.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question16.solution"
@@ -1137,15 +1140,17 @@
     },
     "18": {
       "number": 18,
-      "title": "A finite-level trace criterion",
-      "status": "partial: spectral tower criterion",
-      "scope": "The target is an exact criterion for a spectral tower completion. Constructing the tower from a local system is in prose; no general geometric monodromy classification is asserted.",
+      "title": "The trace test on a completed tower",
+      "status": "partial",
+      "scope": "The canonical spectral completion and the trace equivalence are checked for towers of affinoids with finite injective transitions and power-multiplicative norms. The frame tower of an arbitrary local system remains.",
       "challenge": "LocalPerfectoid/Questions/Q18/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q18/Solution.lean",
       "proof_modules": [
         "LocalPerfectoid/Questions/Q18/EighteenTower.lean",
         "LocalPerfectoid/Questions/Q18/EighteenMain.lean",
-        "LocalPerfectoid/Questions/Q18/EighteenEtale.lean"
+        "LocalPerfectoid/Questions/Q18/EighteenEtale.lean",
+        "LocalPerfectoid/Questions/Q18/Affinoid.lean",
+        "LocalPerfectoid/Questions/Q18/Completion.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question18.solution"
@@ -1156,14 +1161,17 @@
     },
     "20": {
       "number": 20,
-      "title": "Uniform completion of seminormal integral algebras",
-      "status": "partial: characteristic p",
-      "scope": "The uniform completion statement is proved for perfectoid Tate bases in characteristic p. The mixed-characteristic argument remains a mathematical proposal; the collision lemma is only one step.",
+      "title": "Seminormal integral extensions",
+      "status": "partial",
+      "scope": "The result holds in characteristic p and for absolutely integrally closed perfectoid Tate bases. The one-equation approximation descends through finite group actions under Frobenius surjectivity modulo p. The general nonsplit case remains.",
       "challenge": "LocalPerfectoid/Questions/Q20/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q20/Solution.lean",
       "proof_modules": [
         "LocalPerfectoid/Questions/Q20/TwentyMain.lean",
-        "LocalPerfectoid/Questions/Q20/TwentyCollision.lean"
+        "LocalPerfectoid/Questions/Q20/TwentyCollision.lean",
+        "LocalPerfectoid/Questions/Q20/TwentyImproved.lean",
+        "LocalPerfectoid/Questions/Q20/TwentyDescentCover.lean",
+        "LocalPerfectoid/Questions/Q20/FixedApproximation.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question20.solution"
@@ -1174,14 +1182,16 @@
     },
     "21": {
       "number": 21,
-      "title": "Simultaneous approximation of residue-field roots",
-      "status": "partial: field-test counterexample and criterion",
-      "scope": "Perfectoid residue fields alone do not suffice. The criterion below is for complete uniform Tate rings in characteristic p. The motivating finite \u00e9tale tower case remains separate.",
+      "title": "Residue fields in a finite \u00e9tale tower",
+      "status": "partial",
+      "scope": "The ring implication fails for finite \u00e9tale towers at every prime. No perfectoid open atlas exists on the presentation. Sheafiness of the particular completed tower remains to be proved.",
       "challenge": "LocalPerfectoid/Questions/Q21/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q21/Solution.lean",
       "proof_modules": [
         "LocalPerfectoid/Questions/Q21/ResidueCriterion.lean",
-        "LocalPerfectoid/Shared/FibreStableResults.lean"
+        "LocalPerfectoid/Shared/FibreStableResults.lean",
+        "LocalPerfectoid/Questions/Q21/TwentyOneMain.lean",
+        "LocalPerfectoid/Questions/Q21/TwentyOneAtlas.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question21.counterexample",
@@ -1246,6 +1256,25 @@
         "Statement"
       ]
     },
+    "25": {
+      "number": 25,
+      "title": "Perfectoid dynamical towers",
+      "status": "partial",
+      "scope": "Lean proves the Jacobian criterion on the completed Gauss field and the completed ring for finite flat self-maps of closed polydiscs. The general rigid-space question remains.",
+      "challenge": "LocalPerfectoid/Questions/Q25/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q25/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q25/TwentyFivePoint.lean",
+        "LocalPerfectoid/Questions/Q25/TwentyFiveComponents.lean",
+        "LocalPerfectoid/Questions/Q25/TwentyFiveSingular.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question25.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
     "26": {
       "number": 26,
       "title": "Acyclicity without affinoidness",
@@ -1284,12 +1313,15 @@
     "30": {
       "number": 30,
       "title": "A derivation obstruction on the analytic stalk",
-      "status": "partial: obstruction criterion",
-      "scope": "This target is a sufficient criterion for the actual analytic stalk to be nonnoetherian. The required strongly noetherian example and its derivation witnesses are not yet formalized.",
+      "status": "conditional",
+      "scope": "The coordinate criterion implies nonnoetherianity of the actual stalk. Constructing the proposed strongly noetherian domain with the required coordinates remains.",
       "challenge": "LocalPerfectoid/Questions/Q30/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q30/Solution.lean",
       "proof_modules": [
-        "LocalPerfectoid/Questions/Q30/ThirtyDual.lean"
+        "LocalPerfectoid/Questions/Q30/ThirtyDual.lean",
+        "LocalPerfectoid/Questions/Q30/ThirtyConstruction.lean",
+        "LocalPerfectoid/Questions/Q30/ThirtyNextChart.lean",
+        "LocalPerfectoid/Questions/Q30/ThirtyNextDifference.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question30.solution"
@@ -1302,7 +1334,7 @@
       "number": 32,
       "title": "Sheafiness after perfectoid scalar extension",
       "status": "new affirmative answer",
-      "scope": "The coefficient algebra is any strict Tate affinoid algebra over the perfectoid field, including singular and nonreduced algebras. Arbitrary real polyradii are outside this convention.",
+      "scope": "The theorem covers strict affinoids and radii in the divisible hull of the value group. Split descent on every rational chart is proved. Constructing a splitting for arbitrary radii remains.",
       "challenge": "LocalPerfectoid/Questions/Q32/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q32/Solution.lean",
       "proof_modules": [
@@ -1368,7 +1400,7 @@
       "number": 36,
       "title": "When an endomorphism is an automorphism",
       "status": "new answers to the proposed tests",
-      "scope": "Tame algebraicity is sufficient but unnecessary for continuous maps. Without continuity it is insufficient even for a map fixing the parameter; no parameter-image-only characterization can work.",
+      "scope": "The proposed tests are settled. Additional finite tests compute decreasing distance bounds. Density of proper parameters uses existence of one proper embedding as an explicit hypothesis.",
       "challenge": "LocalPerfectoid/Questions/Q36/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q36/Solution.lean",
       "proof_modules": [
@@ -1393,6 +1425,26 @@
       ],
       "solution_declarations": [
         "ScottishBook.Question37.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
+    "39": {
+      "number": 39,
+      "title": "Bounded integral cohomology",
+      "status": "partial",
+      "scope": "The finite-module criterion and the integral homotopy reducing product refinements to denominator one are checked. The comparison with blowup cohomology remains.",
+      "challenge": "LocalPerfectoid/Questions/Q39/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q39/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q39/ThirtyNine.lean",
+        "LocalPerfectoid/Questions/Q39/ProductRefinement.lean",
+        "LocalPerfectoid/Questions/Q39/IntegralPrism.lean",
+        "LocalPerfectoid/Questions/Q39/Prism.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question39.solution"
       ],
       "targets": [
         "Statement"
