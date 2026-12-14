@@ -98,7 +98,7 @@ that every prose formulation or proof sketch was newly checked by Lean.
 - Formal theorem excerpts are extracted from Git objects at
   `a2363fa4ef848f9783896321d1ec950e2fd9a00f`.
 - Challenge and solution navigation points to the reorganized layout at
-  `db21d80464e4f428a1ab319bef0c4a6615d994de`.
+  `397acc017e55134df088f780b0c4aa0ce9730026`.
 - [`crosswalk/lean-decl-map.json`](crosswalk/lean-decl-map.json) records exact
   declaration names, source files, source commits and relevant scope notes.
 

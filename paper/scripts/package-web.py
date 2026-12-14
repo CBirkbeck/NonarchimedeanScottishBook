@@ -22,7 +22,7 @@ Lean badges identify associated formal source declarations, with explicit
 scope notes. They do not certify all prose formulations or prove that the
 manuscript's arguments were newly run through Lean. Formal sources are pinned
 to a2363fa4ef848f9783896321d1ec950e2fd9a00f; reorganized challenge/solution links
-are pinned to db21d80464e4f428a1ab319bef0c4a6615d994de.
+are pinned to 397acc017e55134df088f780b0c4aa0ce9730026.
 
 The included reproducibility.json records the toolchain pins and build hashes.
 This is an unpublished research draft; its author field is intentionally unset.

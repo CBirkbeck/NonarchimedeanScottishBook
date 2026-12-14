@@ -1,13 +1,13 @@
 # Online Paper Forge edition
 
 The publication URL is <https://cbirkbeck.github.io/NonarchimedeanScottishBook/>.
-The first deployment is performed by the `Publish Paper Forge edition` workflow.
+Publication is performed by the `Publish Paper Forge edition` workflow.
 
 `site.zip` is an unchanged copy of the validated portable edition. It is
-8,494,715 bytes and has SHA-256:
+8,494,735 bytes and has SHA-256:
 
 ```text
-20ebd5929604f1e260b9d23d94a897637369b05d63c9604fbdc3270a9734e74d
+4d8d0bf073692473d6099809e382b0c59a62d3e12a5efd0ccd92e917d2985d63
 ```
 
 `SHA256SUMS` records the same checksum. The workflow checks both the checksum
@@ -31,8 +31,12 @@ unrelated repository files. Lean source excerpts and links are intentional
 parts of the published paper. GitHub links into the private repository still
 require repository access.
 
-The existing edition was validated offline, including all mathematical
-rendering and Lean badges. Deployment uses its existing files without a
-mathematical rebuild. For a future edition, regenerate and validate the site,
+The edition was validated offline, including all mathematical rendering and
+Lean badges. Its 14 December 2026 navigation refresh was rebuilt through Paper
+Forge with Challenge/Solution links pinned to
+`397acc017e55134df088f780b0c4aa0ce9730026`. The manuscript, both PDFs, all
+mathematical text and numbering are unchanged. The theorem excerpts remain
+pinned to `a2363fa4ef848f9783896321d1ec950e2fd9a00f`. Deployment uses this
+validated static archive without compiling the mathematics. For a future edition, regenerate and validate the site,
 replace the archive and checksum, and update the workflow's explicit expected
 hash and byte count in the same change.
