@@ -1,56 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
 <section xml:id="sec-common">
-  <title>Common methods</title>
+  <title>Preliminaries</title>
   <subsection xml:id="sec-uniform-bounds">
-    <title>Uniform bounds and rational gluing</title>
+    <title>Uniform bounds and gluing</title>
     <p>
-      Two elementary tests organise several of the constructions below. First, let
-<m>J</m> be a topological ring with neighbourhoods <m>\pi^nD</m>, where <m>D\subset J</m>
-is an open subring. The parameter <m>\pi</m> need not be invertible.
-Uniformity means that one exponent clears the denominators of all
+      Several of the examples below are constructed so that uniformity fails for the
+following reason. Let <m>J</m> be a topological ring with a basis of neighbourhoods of zero
+<m>\pi^nD</m>, where <m>D\subset J</m> is an open subring. The element <m>\pi</m> need not be
+invertible. Then <m>J</m> is uniform if and only if a single exponent bounds all the
 power-bounded elements:
       <men xml:id="eq-uniform-bound">\exists M\geq0\ \forall x\in J,\qquad
  \bigl(\exists d\geq0\ \forall n\geq0,\ \pi^d x^n\in D\bigr)
        \Longrightarrow \pi^M x\in D.</men>
-      This follows directly from the definitions of boundedness and
-power-boundedness. In Questions<nbsp/>5, 9 and 35, each individual element has
-bounded powers, but the required common exponent does not exist.
+      In Questions<nbsp/>5, 9 and 35 we exhibit power-bounded elements for which there is no common
+exponent.
     </p>
     <p>
-      Second, gluing can survive even when this bound fails.
+      A ring that is not stably uniform can still be sheafy. One way to see this is to write
+it as a fibre product.
     </p>
     <proposition xml:id="prop-equalizer-gluing">
       <statement>
         <p>
-          Suppose, functorially on rational domains <m>U</m>, that
+          Suppose, functorially on rational subsets <m>U</m>, that
 <me>\cO_A(U)\ \cong\
  \cO_B(U)\times_{\cO_D(U)}\cO_C(U)</me>
-as topological rings. If the three comparison presheaves on this rational
-site are sheaves, then <m>\cO_A</m> is a sheaf.
+as topological rings. If the three presheaves on the right are sheaves, then <m>\cO_A</m> is
+a sheaf.
         </p>
       </statement>
       <proof>
         <p>
-          Glue a compatible family in the two factors. Their images agree in
-<m>\cO_D</m> by separatedness, and the displayed fibre product supplies the
-unique glued section. The topological identification gives the topological
-sheaf condition.
+          Glue a compatible family in the two factors. The resulting sections of <m>\cO_B</m> and
+<m>\cO_C</m> agree in <m>\cO_D</m>, since <m>\cO_D</m> is separated, and so define a unique section of
+<m>\cO_A</m>. The same holds for the topologies.
         </p>
       </proof>
     </proposition>
     <p>
-      In applying this observation to a square of rings, the main work is to
-prove that the square and its topology persist after rational localisation.
-An arbitrary cartesian square does not supply this automatically
-<xref ref="bib-BT" detail="Sections 4--6"/>.
+      A fibre product of rings need not remain one after rational localization, so the
+hypothesis has to be checked in each case <xref ref="bib-BT" detail="Sections 4--6"/>.
+Proposition<nbsp/><xref ref="prop-exact-square" text="global"/> gives a situation in which it is automatic.
     </p>
   </subsection>
   <subsection xml:id="shared-approximation">
-    <title>Bounded approximation and roots of polynomials</title>
+    <title>Successive approximation and roots of polynomials</title>
     <p>
-      Write <m>A^\circ</m> for the power-bounded subring of a Tate ring <m>A</m>.
-The following form of successive approximation keeps track of a whole bounded
-family, rather than one element at a time.
+      The following criterion for module finiteness is used in Question<nbsp/>22. The point is that the
+coefficients <m>a_j(b)</m> are bounded independently of <m>b</m>.
     </p>
     <lemma xml:id="lem-bounded-generation">
       <statement>
@@ -80,48 +77,8 @@ nonarchimedean valued field and <m>P'(a)\ne0</m>, some root <m>b</m> satisfies
 <m>P'(a)/P(a)=\sum_b(a-b)^{-1}</m>, with roots counted with multiplicity.
     </p>
   </subsection>
-  <subsection xml:id="shared-tame-substitution">
-    <title>A sparse substitution beyond the completed tame field</title>
-    <p>
-      For this construction put
-<m>F=\Fp((t))</m>, <m>K=\widehat{\overline F}</m> and
-<m>E=\widehat{F^{\mathrm{tame}}}\subset K</m>, and normalize <m>v(t)=1</m>.
-Here <m>F^{\mathrm{tame}}</m> is the union of finite separable extensions with
-ramification index prime to <m>p</m>; its completion has value group
-<m>\mathbb Z_{(p)}</m>. Unramified extensions of degree divisible by <m>p</m> are
-included: the restriction concerns ramification index, not extension degree.
-Define
-<me>q_i=4^i+p^{-i},\qquad s_n=t+\sum_{i=1}^n t^{q_i},\qquad x=\lim_n s_n.</me>
-The roots used here are the unique <m>p</m>-power roots.
-    </p>
-    <proposition xml:id="prop-escaping-automorphism">
-      <statement>
-        <p>
-          Substitution <m>t\mapsto x</m> extends to an isometric automorphism of <m>K</m>,
-and <m>x</m> is transcendental over <m>E</m>.
-        </p>
-      </statement>
-      <proof>
-        <p>
-          Since <m>|x|=|t|</m>, extend the isometry <m>F\simeq\Fp((x))</m> to algebraic
-closures and completions. Its image <m>H</m> is closed and algebraically closed.
-The polynomials
-<me>P_n(T)=T^{p^n}+\sum_{i=1}^n T^{p^n q_i}-x^{p^n}</me>
-have all their roots in <m>H</m>. Equation<nbsp/><xref ref="eq-root-distance"/> gives roots
-<m>b_n\in H</m> with
-<m>v(t-b_n)\ge p^n(q_{n+1}-q_n)+1\to\infty</m>; hence <m>t\in H</m> and <m>H=K</m>.
-If <m>x</m> were algebraic over <m>E</m>, every <m>E</m>-automorphism of its algebraic
-closure is isometric, since <m>E</m> is complete. It fixes the purely inseparable
-elements <m>s_n</m>, hence their limit.
-Thus <m>x^{p^r}\in E</m> for some <m>r</m>. But <m>s_r^{p^r}\in E</m> and
-<me>v(x^{p^r}-s_r^{p^r})=p^r4^{r+1}+p^{-1}\notin\mathbb Z_{(p)},</me>
-a contradiction.
-        </p>
-      </proof>
-    </proposition>
-  </subsection>
   <subsection xml:id="sec-gauss">
-    <title>Gauss algebras and missing monomials</title>
+    <title>Completed monoid algebras</title>
     <p>
       Let <m>K</m> be a complete nonarchimedean field and let <m>M</m> be a submonoid
 of an ordered abelian group. Write <m>K\langle M\rangle</m> for the completion
@@ -152,9 +109,9 @@ of Frobenius. Apply the perfectoid criterion
       </proof>
     </lemma>
     <p>
-      The useful feature is that omitting an exponent gives a closed
-obstruction: completion cannot manufacture its missing coefficient.
-This principle underlies Questions<nbsp/>2, 28, 34 and 40.
+      Since extracting a coefficient is continuous, a monomial whose exponent is not in <m>M</m> is not
+a limit of elements of <m>K[M]</m>. We use this repeatedly, in Questions<nbsp/>2, 34 and 40, to show
+that a <m>p</m>-th root is missing from a ring.
     </p>
   </subsection>
 </section>

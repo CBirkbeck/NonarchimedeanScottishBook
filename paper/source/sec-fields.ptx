@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<section xml:id="sec-fields">
+  <title>Fields and excellence</title>
+  <subsection xml:id="sec-q1">
+    <title>Question 1: uniform Banach fields</title>
+    <p>
+      <alert>Question.</alert> 
+Suppose a commutative nonarchimedean Banach ring is algebraically a field,
+and its norm is equivalent to a power-multiplicative norm. Must a
+multiplicative nonarchimedean norm induce its topology?
+    </p>
+    <p>
+      Kedlaya proved this for Banach algebras over a nondiscretely valued field,
+and in particular for perfectoid rings that are fields
+<xref ref="bib-KedBanach" detail="Theorems 3.7 and 4.2"/>. Uniformity cannot simply be omitted
+<xref ref="bib-KedBanach" detail="Example 2.15"/>. Jiang's thesis describes the structure of a
+hypothetical counterexample and leaves its existence open
+<xref ref="bib-Jiang" detail="Theorem 2.4.2"/>.
+    </p>
+    <theorem xml:id="thm-q1">
+      <statement>
+        <p>
+          Let <m>A</m> be a commutative nonarchimedean Banach ring which is a field, and whose norm is equivalent
+to a power-multiplicative norm. Then the topology of <m>A</m> is defined by a multiplicative
+nonarchimedean norm.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="a2363fa4ef848f9783896321d1ec950e2fd9a00f" ref="LocalPerfectoid.ScottishBook.problem1">Lean</lean>
+      <proof>
+        <title>Sketch of proof</title>
+        <p>
+          The discrete case uses the trivial norm. Otherwise the spectral formula,
+followed by normalization at the inverse of a small nonzero element, gives a compact family
+of absolute values <m>v_\alpha</m> and a complete compatible norm
+<m>N(a)=\max_\alpha v_\alpha(a)</m>, with <m>v_\alpha(\pi)=2</m> for one <m>\pi</m>.
+Put <m>m(a)=\min_\alpha v_\alpha(a)>0</m> for <m>a\ne0</m>.
+        </p>
+        <p>
+          If the absolute values differ, some <m>f</m> and <m>h</m> satisfy
+<m>v_h(f)>4m(f)</m> and
+          <men xml:id="eq-perturbation-lower-bound">N(g-f)\le4m(f)\quad\Longrightarrow\quad m(g)\ge m(f)/2.</men>
+          Indeed, otherwise successive counterexamples have geometrically decreasing
+minima and converge to an element nonzero at <m>h</m>. Its positive minimum
+contradicts those decreasing minima.
+        </p>
+        <p>
+          Put <m>m=m(f)</m> and <m>k_n=4^n</m>. Choose integral powers <m>\lambda_n</m> of <m>\pi</m>
+with <m>2m^{k_n}\le v_\alpha(\lambda_n)\le4m^{k_n}</m>, independently of <m>\alpha</m>.
+Set
+<me>d_n=\lambda_n f^{1-k_n},\qquad x_n=f/(f-d_n),\qquad
+ y_n=\prod_{j&lt;n}x_j.</me>
+The denominators are nonzero by <xref ref="eq-perturbation-lower-bound"/>.
+For <m>r=v_\alpha(f)/m</m>, a factor has value at most <m>3/4</m> if
+<m>r^{k_n}\le3/2</m>, and has value one and distance at most <m>4/r^{k_n}</m>
+from one if <m>r^{k_n}>4</m>. There is at most one intermediate index.
+These estimates give
+<m>N(y_{n+1}-y_n)\le64(3/4)^L</m> for <m>n\ge2L+1</m>.
+Thus <m>y_n</m> converges to an element vanishing at a point attaining <m>m(f)</m>
+but of value one at <m>h</m>, impossible in a field. All <m>v_\alpha</m> therefore
+agree, so <m>N</m> is multiplicative.
+        </p>
+      </proof>
+    </theorem>
+  </subsection>
+  <subsection xml:id="shared-tame-substitution">
+    <title>An automorphism which does not preserve the completed tame closure</title>
+    <p>
+      Put
+<m>F=\Fp((t))</m>, <m>K=\widehat{\overline F}</m> and
+<m>E=\widehat{F^{\mathrm{tame}}}\subset K</m>, and normalize <m>v(t)=1</m>.
+Here <m>F^{\mathrm{tame}}</m> is the union of finite separable extensions with
+ramification index prime to <m>p</m>; its completion has value group
+<m>\mathbb Z_{(p)}</m>. Unramified extensions of degree divisible by <m>p</m> are
+included.
+Define
+<me>q_i=4^i+p^{-i},\qquad s_n=t+\sum_{i=1}^n t^{q_i},\qquad x=\lim_n s_n.</me>
+The roots used here are the unique <m>p</m>-power roots.
+    </p>
+    <proposition xml:id="prop-escaping-automorphism">
+      <statement>
+        <p>
+          Substitution <m>t\mapsto x</m> extends to an isometric automorphism of <m>K</m>,
+and <m>x</m> is transcendental over <m>E</m>.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          Since <m>|x|=|t|</m>, extend the isometry <m>F\simeq\Fp((x))</m> to algebraic
+closures and completions. Its image <m>H</m> is closed and algebraically closed.
+The polynomials
+<me>P_n(T)=T^{p^n}+\sum_{i=1}^n T^{p^n q_i}-x^{p^n}</me>
+have all their roots in <m>H</m>. Equation<nbsp/><xref ref="eq-root-distance"/> gives roots
+<m>b_n\in H</m> with
+<m>v(t-b_n)\ge p^n(q_{n+1}-q_n)+1\to\infty</m>; hence <m>t\in H</m> and <m>H=K</m>.
+If <m>x</m> were algebraic over <m>E</m>, every <m>E</m>-automorphism of its algebraic
+closure is isometric, since <m>E</m> is complete. It fixes the purely inseparable
+elements <m>s_n</m>, hence their limit.
+Thus <m>x^{p^r}\in E</m> for some <m>r</m>. But <m>s_r^{p^r}\in E</m> and
+<me>v(x^{p^r}-s_r^{p^r})=p^r4^{r+1}+p^{-1}\notin\mathbb Z_{(p)},</me>
+a contradiction.
+        </p>
+      </proof>
+    </proposition>
+  </subsection>
+  <subsection xml:id="sec-q23">
+    <title>Question 23: endomorphisms and the tame closure</title>
+    <p>
+      Let <m>K</m> and <m>E</m> be as in Section<nbsp/><xref ref="shared-tame-substitution" text="global"/>.
+<alert>Question.</alert> 
+If a continuous endomorphism <m>f:K\to K</m> sends <m>t</m> to an element not
+integral over <m>E</m>, must <m>f</m> fail to be surjective?
+    </p>
+    <p>
+      Nonsurjective continuous endomorphisms exist by a theorem of
+Matignon<ndash/>Reversat <xref ref="bib-MatignonReversat" detail="Théorème 2"/>; Kedlaya<ndash/>Temkin
+gave a simpler proof in this case <xref ref="bib-KedTemkin" detail="Theorem 1.2"/>. For the completed perfect closure, the contrasting
+automorphism theorem is due to Kedlaya <xref ref="bib-KedPerfectSeries"/>.
+    </p>
+    <theorem xml:id="thm-q23">
+      <statement>
+        <p>
+          For every prime <m>p</m> there is an isometric automorphism of <m>K</m> which
+sends <m>t</m> to an element transcendental over <m>E</m>.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="a2363fa4ef848f9783896321d1ec950e2fd9a00f" ref="LocalPerfectoid.ScottishBook.problem23">Lean</lean>
+    </theorem>
+    <p>
+      So the answer to the question is no.
+    </p>
+    <proof>
+      <p>
+        This is Proposition<nbsp/><xref ref="prop-escaping-automorphism" text="global"/>, since being algebraic and being
+integral over the field <m>E</m> are equivalent.
+      </p>
+    </proof>
+  </subsection>
+  <subsection xml:id="sec-q36">
+    <title>Question 36: surjectivity of endomorphisms</title>
+    <p>
+      <alert>Question.</alert> 
+When is an endomorphism of <m>K=\widehat{\overline{\Fp((t))}}</m> an
+automorphism? In particular, is algebraicity of <m>f(t)</m> over <m>E</m> necessary
+or sufficient?
+    </p>
+    <p>
+      The nonsurjective maps of <xref ref="bib-MatignonReversat"/>, <xref ref="bib-KedTemkin"/> motivate the
+question. Temkin showed that the analytic algebraically closed subfields of
+<m>K</m> are totally ordered by inclusion
+<xref ref="bib-TemkinTTD" detail="Section 1.2.2 and Theorem 5.3.9"/>, and later parametrized
+such chains for extensions of a nontrivially valued field
+<xref ref="bib-TemkinSmall" detail="Theorem 3.1.13"/>. These results organize the possible
+images of <m>f</m>; they do not refer to the tame field <m>E</m>.
+Question<nbsp/>23 is about continuous endomorphisms. Here continuity is not assumed, so we consider both
+cases.
+    </p>
+    <theorem xml:id="thm-q36">
+      <statement>
+        <p>
+          For continuous endomorphisms, algebraicity of <m>f(t)</m> over <m>E</m> is sufficient
+and is not necessary. Without continuity it is insufficient, and no
+condition depending only on <m>f(t)</m> characterizes automorphisms.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="a2363fa4ef848f9783896321d1ec950e2fd9a00f" ref="LocalPerfectoid.ScottishBook.problem36_topological">Lean (continuous sufficiency)</lean>
+      <lean project="NonarchimedeanScottishBook" commit="a2363fa4ef848f9783896321d1ec950e2fd9a00f" ref="LocalPerfectoid.ScottishBook.problem36_abstract">Lean (abstract counterexample)</lean>
+      <lean project="NonarchimedeanScottishBook" commit="a2363fa4ef848f9783896321d1ec950e2fd9a00f" ref="LocalPerfectoid.ScottishBook.problem36_no_parameter_criterion">Lean (parameter-only obstruction)</lean>
+      <proof>
+        <title>Sketch of proof</title>
+        <p>
+          For continuous <m>f</m>, put <m>x=f(t)</m> and <m>H=f(K)</m>.
+Comparison of powers shows that <m>f^{-1}:H\to K</m> is uniformly continuous;
+hence <m>H</m> is closed, as well as algebraically closed.
+Assume <m>t\notin H</m> and choose <m>\delta>0</m> with <m>|t-a|\ge\delta</m> for all
+<m>a\in H</m>. As an algebraically closed subfield, <m>H</m> contains all elements of
+<m>K</m> algebraic over <m>\Fp</m>, regardless of how <m>f</m> acts on them.
+Let <m>L</m> be the closure of the field generated by <m>H</m> and the
+prime-to-<m>p</m> roots of <m>t</m>; it therefore contains <m>E</m>.
+For <m>z^e=t</m> with <m>p\nmid e</m>, the same lower bound <m>\delta</m> separates <m>z</m>
+from <m>H</m>. Apply <xref ref="eq-root-distance"/> to
+<m>T^eQ(T)^p-P(T)^p</m> at <m>z</m>, for <m>P,Q\in H[T]</m> and <m>Q(z)\ne0</m>. This gives
+<me>|t-(P(z)/Q(z))^p|\ge\delta|t|.</me>
+Thus <m>t\notin L^p</m>, and <m>1,t,\ldots,t^{p-1}</m> are independent over <m>L^p</m>.
+On the other hand, <m>E=E^p(t)</m>: this follows from the description by tame
+roots, Bézout's identity, and completeness.
+        </p>
+        <p>
+          Suppose <m>x</m> algebraic over <m>E</m>. Decompose each coefficient of its minimal
+polynomial in the basis <m>1,t,\ldots,t^{p-1}</m> over <m>E^p</m> and take its
+<m>p</m>-th root in <m>H</m>. The independence just proved shows that this root has
+the same degree over <m>E</m> as <m>x</m>. Iterating forces every coefficient of the
+original minimal polynomial into <m>\bigcap_n E^{p^n}</m>.
+All nonzero elements of this intersection have valuation zero, because
+<m>\bigcap_n p^n\mathbb Z_{(p)}=0</m>. Its nonzero constant term therefore
+dominates at <m>0&lt;|x|&lt;1</m>, a contradiction. Hence <m>t\in H</m>, so <m>H=K</m>.
+Nonnecessity follows from Proposition<nbsp/><xref ref="prop-escaping-automorphism" text="global"/>.
+        </p>
+        <p>
+          Finally the uncountable field <m>K</m> has an infinite transcendence basis over
+the countable field <m>\Fp(t)</m>.
+Embedding this basis into a proper subset and extending to algebraic
+closures gives a nonsurjective endomorphism fixing <m>t</m>. It has the same value at <m>t</m> as the identity.
+        </p>
+      </proof>
+    </theorem>
+    <p>
+      A continuous <m>f</m> is surjective if and only if
+<m>t\in\overline{\Fp(f(t))^{\mathrm{alg}}}</m> inside <m>K</m>:
+its image is exactly this closed algebraically closed subfield.
+    </p>
+  </subsection>
+  <subsection xml:id="sec-q37">
+    <title>Question 37: excellence of Tate algebras</title>
+    <p>
+      <alert>Question (Kedlaya).</alert> 
+If a complete strongly noetherian Tate ring <m>A</m> is excellent, must
+<m>A\langle T\rangle</m> be excellent?
+    </p>
+    <p>
+      Gabber suggested a negative answer even with a noetherian ring of
+definition <xref ref="bib-Scottish" detail="Question 37"/>; we do not
+treat this stronger form. There is a positive result when <m>A</m> has an excellent
+noetherian ring of definition <m>A_0</m>: ideal-adic completion preserves
+excellence, by a theorem of Gabber proved in <xref ref="bib-KuranoShimomoto" detail="Main Theorem 2"/>,
+so <m>A_0\langle T\rangle</m> and its localization <m>A\langle T\rangle</m> are excellent.
+    </p>
+    <theorem xml:id="thm-q37">
+      <statement>
+        <p>
+          There is a complete strongly noetherian Tate ring whose underlying
+ring is a field of characteristic two, but whose one-variable Tate
+algebra is not a G-ring and hence is not excellent.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="a2363fa4ef848f9783896321d1ec950e2fd9a00f" ref="LocalPerfectoid.ScottishBook.problem37">Lean</lean>
+      <proof>
+        <title>Sketch of proof</title>
+        <p>
+          Let <m>K=\mathbb F_2(u_0,u_1,\ldots)((\pi))</m> and let <m>D_i</m> denote
+coefficientwise differentiation in <m>u_i</m>. Form
+<me>A=\{x\in K:|\pi|^{-2i}|D_ix|\longrightarrow0\},\qquad
+ \|x\|=\max\{|x|,\sup_i|\pi|^{-2i}|D_ix|\}.</me>
+Since the derivations <m>D_i</m> are closed, <m>A</m> is complete. The formula for the derivative of an
+inverse shows that <m>A</m> is a field, hence excellent. Squares have zero derivatives, so
+multiplication by a square scales the norm. Weierstrass division applied to squares
+then proves noetherianity of every finite-variable Tate algebra.
+        </p>
+        <p>
+          The formal series <m>g=\sum_i\pi^iu_iT^i</m> has <m>g^2\in A\langle T\rangle</m>
+but <m>g\notin\operatorname{Frac}(A\langle T\rangle)</m>, as weighted
+differentiation of a putative denominator relation gives unbounded
+coefficients. The generic formal fibre at <m>(T)</m> contains <m>g</m>.
+After adjoining this purely inseparable square root to the fraction
+field, the fibre becomes nonreduced. This violates the G-ring condition
+<xref ref="bib-SBNotes" detail="\texttt{notes/Problem37Lean.md}"/>.
+        </p>
+      </proof>
+    </theorem>
+    <p>
+      The ring <m>A</m> is not uniform: the <m>u_i</m> are power-bounded although
+their displayed norms are unbounded.
+    </p>
+  </subsection>
+</section>

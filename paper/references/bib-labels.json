@@ -58,5 +58,69 @@
   "bib-HK": {
     "label": "15",
     "sort": "015"
+  },
+  "bib-KedAWS": {
+    "label": "16",
+    "sort": "016"
+  },
+  "bib-Mihara": {
+    "label": "17",
+    "sort": "017"
+  },
+  "bib-Jiang": {
+    "label": "18",
+    "sort": "018"
+  },
+  "bib-MatignonReversat": {
+    "label": "19",
+    "sort": "019"
+  },
+  "bib-TemkinTTD": {
+    "label": "20",
+    "sort": "020"
+  },
+  "bib-TemkinSmall": {
+    "label": "21",
+    "sort": "021"
+  },
+  "bib-INS": {
+    "label": "22",
+    "sort": "022"
+  },
+  "bib-KuranoShimomoto": {
+    "label": "23",
+    "sort": "023"
+  },
+  "bib-MaculanPoineau": {
+    "label": "24",
+    "sort": "024"
+  },
+  "bib-Zavyalov": {
+    "label": "25",
+    "sort": "025"
+  },
+  "bib-LiuAinf": {
+    "label": "26",
+    "sort": "026"
+  },
+  "bib-Torti": {
+    "label": "27",
+    "sort": "027"
+  },
+  "bib-HeSen": {
+    "label": "28",
+    "sort": "028"
+  },
+  "bib-QiuYu": {
+    "label": "29",
+    "sort": "029"
+  },
+  "bib-IshizukaNavarro": {
+    "label": "30",
+    "sort": "030"
+  },
+  "bib-FuSun": {
+    "label": "31",
+    "sort": "031"
   }
 }

@@ -1,8 +1,8 @@
-# Which part of Problem 2 does the example settle?
+# The hypotheses in Problem 2
 
-**The uniform rational-cover question has a negative answer, already in equal characteristic.** This is the uniform variant of Kiran Kedlaya's Problem 2. The original question without uniformity already had a counterexample. The distinction between the original presheaf and the associated space matters here.
+Problem 2 asks whether $A$ is perfectoid when $\mathrm{Spa}(A,A^+)$ is a perfectoid space. The answers for uniform, stably uniform and sheafy rings are in the [folder for Question 2](LocalPerfectoid/Questions/Q02/README.md), and the formal statements are in its [challenge file](LocalPerfectoid/Questions/Q02/Challenge.lean).
 
-**[Lean now proves a negative answer even for stably uniform sheafy presentations](LocalPerfectoid/Questions/Q02/PerfectoidSpace.lean).** For every prime the [geometric statement](LocalPerfectoid/Questions/Q02/Geometric.lean) gives a nonempty adic space with a two-open perfectoid rational cover. Its complete ring is nonperfectoid at every prime. The proof uses [Question 26’s definition of a perfectoid space](LocalPerfectoid/Questions/Q26/Challenge.lean) on the original sheafy presentation. The [proof guide](notes/Problem2Lean.md) distinguishes this construction from the earlier nonsheafy eight-chart examples discussed below.
+If $(A,A^+)$ is sheafy, the hypothesis needs no explanation. This covers the positive result in characteristic $p$ and the stably uniform counterexample in mixed characteristic. If $(A,A^+)$ is not sheafy, $\mathrm{Spa}(A,A^+)$ is not an adic space. This file explains the hypothesis in that case, which is needed for the uniform counterexamples.
 
 ## Reading the sources
 
@@ -11,7 +11,7 @@
 3. [Kedlaya–Liu, *Relative p-adic Hodge theory: Foundations*, Proposition 3.1.16 and Remark 3.1.17, p. 71](https://arxiv.org/pdf/1301.0792#page=71). For the characteristic-p question the local algebras are perfect uniform and Scholze's proposed extra hypothesis is uniformity. Sheafiness suffices for the positive result. See also [Remarks 3.6.27–28](https://arxiv.org/pdf/1301.0792#page=100) for the separate mixed-characteristic discussion.
 4. [Kedlaya–Liu, Definition 8.2.3 and Remark 8.2.4](https://arxiv.org/pdf/1301.0792#page=159) explain the associated preadic affinoid functor for a general pair. The point of the distinction is that this functor can be an adic space even when the original presentation is nonsheafy. [Definition 8.3.1](https://arxiv.org/pdf/1301.0792#page=166) gives the open-cover criterion.
 
-## What Lean proves
+## The uniform example in characteristic $p$
 
 The file [Problem.lean](LocalPerfectoid/Shared/Problem.lean) imports only Tau Ceti and Mathlib. The theorem `LocalPerfectoid.solution` in [Solution.lean](LocalPerfectoid/Shared/Solution.lean) has no input besides a natural number and its primality. It proves the existence of all the following data in a single statement.
 
@@ -26,7 +26,7 @@ The additional theorem `LocalPerfectoid.ScottishBook.uniform_counterexample` in 
 
 The new theorem proves that **the same ring is not stably uniform and its original structure presheaf is not a sheaf**. In [Descent.lean](LocalPerfectoid/Shared/Descent.lean) the local p-th roots are unique. The rational intersections have perfect section rings, so the roots agree. The sheaf condition would glue the roots, and uniqueness of gluing would identify the p-th power with the original element. The global sections of the original presheaf are identified with the given complete ring. This contradicts the missing root. The stable uniformity criterion then rules out stable uniformity.
 
-## Scope of the earlier eight-chart results
+## The associated perfectoid space in the uniform examples
 
 The Lean theorem supplies the rational cover and the restricted pre-adic spaces. For the associated space in the functorial convention of Kedlaya–Liu, the last step uses the cited definitions. The rational localisations give a covering family in the rational site. After sheafification the corresponding subfunctors are open subspaces and still cover. Each is already represented by a sheafy perfectoid affinoid. This supplies a perfectoid atlas for the associated space. The identification with that functorial construction is a mathematical interpretation outside the Lean files.
 

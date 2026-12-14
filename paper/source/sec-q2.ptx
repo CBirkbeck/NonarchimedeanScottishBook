@@ -1,37 +1,387 @@
 <?xml version="1.0" encoding="utf-8"?>
 <section xml:id="sec-q2">
-  <title>Question 2: a uniform presentation with perfectoid charts</title>
-  <p>
-    The original question asks whether a Tate Huber pair whose associated
-adic space is perfectoid must itself be perfectoid. Its uniform variant
-leads to the following concrete formulation.
-  </p>
-  <p>
-    <alert>Question (Uniform rational-cover form of Question<nbsp/>2).</alert> 
-If a complete uniform Tate ring has a rational cover with perfectoid
-completed coordinate rings, must the original ring be perfectoid?
-  </p>
-  <p>
-    Buzzard<ndash/>Verberkmoes gave a counterexample without uniformity
-<xref ref="bib-BV" detail="Proposition 13"/>. In characteristic <m>p</m>, sheafiness gives a positive
-answer by gluing the unique local <m>p</m>-th roots
-<xref ref="bib-KL" detail="Proposition 3.1.16"/>.
-  </p>
-  <theorem xml:id="thm-q2">
-    <statement>
-      <p>
-        For every prime <m>p</m> there is a complete Hausdorff uniform Tate domain
-of characteristic <m>p</m>, with nonempty adic spectrum and a cover indexed
-by eight rational opens whose completed coordinate rings are perfectoid,
-although the domain is not perfectoid at any prime. There is also such
-a domain over <m>\Cp</m>. Both presentations are nonsheafy and not stably uniform.
-      </p>
-    </statement>
-    <lean project="NonarchimedeanScottishBook" commit="a2363fa4ef848f9783896321d1ec950e2fd9a00f" ref="LocalPerfectoid.solution">Lean</lean>
+  <title>Question 2: is perfectoidness local?</title>
+  <introduction>
+    <p>
+      <alert>Question (Kedlaya).</alert> 
+Let <m>(A,A^+)</m> be a Tate Huber pair such that <m>\Spa(A,A^+)</m> is a perfectoid space for
+some prime <m>p</m>. Is <m>A</m> perfectoid?
+    </p>
+  </introduction>
+  <subsection xml:id="sec-q2cases">
+    <title>Known results and statements</title>
+    <p>
+      Without further hypotheses the answer is no, by an example of Buzzard and Verberkmoes
+<xref ref="bib-BV" detail="Proposition 13"/>. One then asks what happens if <m>A</m> is uniform, stably uniform
+or sheafy. The answers are as follows.
+    </p>
+    <ul>
+      <li>
+        <p>
+          <em><m>A</m> sheafy or stably uniform, of characteristic <m>p</m>.</em> Yes
+<xref ref="bib-BV" detail="Corollary 10"/>, <xref ref="bib-KL" detail="Proposition 3.1.16"/>; see
+Proposition<nbsp/><xref ref="prop-q2charp" text="global"/>.
+        </p>
+      </li>
+      <li>
+        <p>
+          <em><m>A</m> sheafy or stably uniform, of mixed characteristic.</em> No, by
+Theorem<nbsp/><xref ref="thm-q2stable" text="global"/>.
+        </p>
+      </li>
+      <li>
+        <p>
+          <em><m>A</m> uniform.</em> No, in both characteristics, by Theorem<nbsp/><xref ref="thm-q2" text="global"/>.
+        </p>
+      </li>
+    </ul>
+    <p>
+      Stably uniform rings are sheafy. Conversely, if <m>(A,A^+)</m> is sheafy and has a finite
+rational cover with perfectoid completed localizations, then <m>A</m> is stably uniform
+<xref ref="bib-KL" detail="Remark 2.8.11"/>. Indeed, let <m>V</m> be a rational subset. By the sheaf property,
+<m>\cO(V)</m> has the subspace topology from the product of the rings of functions on the
+intersections of <m>V</m> with the members of the cover. These rings are perfectoid, hence
+uniform, so <m>\cO(V)</m> is uniform. Thus for this question there is no difference between
+sheafy and stably uniform rings.
+    </p>
+    <p>
+      There are also positive results in mixed characteristic. If <m>(A,A^+)</m> is sheafy and
+the tilt of the perfectoid space <m>\Spa(A,A^+)</m> is affinoid perfectoid, then <m>A</m> is
+perfectoid <xref ref="bib-KL2" detail="Proposition 3.4.10"/>. The same holds if <m>\Spa(A,A^+)</m> is an affinoid
+subdomain of an affinoid perfectoid space, as Kedlaya observes in the comments on the
+question <xref ref="bib-Scottish"/>.
+    </p>
+    <proposition xml:id="prop-q2charp">
+      <title>Buzzard<ndash/>Verberkmoes, Kedlaya<ndash/>Liu</title>
+      <statement>
+        <p>
+          Let <m>(A,A^+)</m> be a complete sheafy Tate Huber pair of characteristic <m>p</m>. If
+<m>\Spa(A,A^+)</m> is a perfectoid space, then <m>A</m> is perfectoid.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="d8d1e18bb447273d46878534d33820ccacc0800c" ref="LocalPerfectoid.ScottishBook.problem2_sheafy">Lean</lean>
+      <proof>
+        <p>
+          The rings of functions on the affinoid perfectoid rational subsets are perfect. Hence
+an element <m>a\in A</m> has a unique <m>p</m>-th root on each member of a cover by such subsets.
+By uniqueness the roots agree on overlaps, so they glue to the unique <m>p</m>-th root of
+<m>a</m>. Thus <m>A</m> is perfect, and a perfect complete Tate ring of characteristic <m>p</m> is
+perfectoid.
+        </p>
+      </proof>
+    </proposition>
+    <theorem xml:id="thm-q2stable">
+      <statement>
+        <p>
+          Let <m>K</m> be a complete algebraically closed nonarchimedean field of characteristic zero
+with <m>|p|&lt;1</m>. There are a complete stably uniform Tate domain <m>A</m> over <m>K</m> and an element
+<m>u\in A</m> such that <m>A\langle u\rangle</m>, <m>A\langle u^{-1}\rangle</m> and
+<m>A\langle u,u^{-1}\rangle</m> are nonzero perfectoid rings, but <m>A</m> is not perfectoid.
+In particular <m>(A,A^\circ)</m> is sheafy, and <m>\Spa(A,A^\circ)</m> is a perfectoid space.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="d8d1e18bb447273d46878534d33820ccacc0800c" ref="ScottishBook.Question02.perfectoid_space_over">Lean</lean>
+    </theorem>
+    <theorem xml:id="thm-q2">
+      <statement>
+        <p>
+          For every prime <m>p</m> there is a complete uniform Tate domain <m>A</m> of characteristic <m>p</m>
+which is not perfectoid, such that <m>\Spa(A,A^\circ)</m> is nonempty and has a finite cover
+by rational subsets whose completed localizations are perfectoid. There is also such a
+domain over <m>\Cp</m>. In both cases <m>(A,A^\circ)</m> is not sheafy.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="d8d1e18bb447273d46878534d33820ccacc0800c" ref="LocalPerfectoid.ScottishBook.uniform_counterexample">Lean (uniform_counterexample)</lean>
+      <lean project="NonarchimedeanScottishBook" commit="d8d1e18bb447273d46878534d33820ccacc0800c" ref="LocalPerfectoid.ScottishBook.problem2_mixed_obstruction">Lean (problem2_mixed_obstruction)</lean>
+    </theorem>
+  </subsection>
+  <subsection xml:id="sec-q2squares">
+    <title>Exact squares and stable uniformity</title>
+    <p>
+      We first show that a ring glued from two stably uniform rings along a third is stably
+uniform, provided that every function on the overlap is a difference. Here <m>K</m> can be
+any complete nontrivially valued nonarchimedean field.
+    </p>
+    <proposition xml:id="prop-exact-square">
+      <statement>
+        <p>
+          Consider a commutative square of continuous homomorphisms of Banach <m>K</m>-algebras
+<m>A\to B\to D</m> and <m>A\to C\to D</m> such that the sequence
+          <men xml:id="eq-exact-square">0\to A\to B\oplus C\to D\to0,</men>
+          whose second map is the difference, is exact. Suppose that <m>B</m>, <m>C</m> and <m>D</m> are stably
+uniform. Then <m>A</m> is stably uniform. Moreover, for every rational subset of the adic
+spectrum of <m>A</m>, the sequence of completed rational localizations of the four rings is
+again exact.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="d8d1e18bb447273d46878534d33820ccacc0800c" ref="ScottishBook.Question02.Presented.stable">Lean</lean>
+      <proof>
+        <p>
+          By the open mapping theorem, <m>A</m> has the subspace topology from <m>B\times C</m>. Since <m>B</m>
+and <m>C</m> are uniform, so is <m>A</m>. We next treat localizations defined by one inequality,
+of the form
+<me>F\langle q/g\rangle=F\langle U\rangle/(gU-q)\quad(q\in K^\times),\qquad
+ F\langle b\rangle=F\langle U\rangle/(U-b),</me>
+with <m>g,b\in A</m>. Let <m>\theta</m> be <m>gU-q</m> or <m>U-b</m>.
+        </p>
+        <p>
+          Let <m>F</m> be <m>B</m>, <m>C</m> or <m>D</m>, with its spectral norm. The norm on <m>F\langle U\rangle</m> is the
+supremum of the Gauss norms attached to the bounded multiplicative seminorms of <m>F</m>. For
+each of these Gauss norms, <m>\theta</m> has norm at least <m>|q|</m> in the first case and at
+least <m>1</m> in the second. Hence multiplication by <m>\theta</m> on <m>F\langle U\rangle</m> is
+injective with closed image, and the quotient is the completed localization.
+        </p>
+        <p>
+          By the open mapping theorem, sequences in <m>D</m> tending to zero lift to sequences in
+<m>B\oplus C</m> tending to zero. Thus <xref ref="eq-exact-square"/> remains exact after
+replacing each ring <m>F</m> by <m>F\langle U\rangle</m>. Apply the snake lemma to multiplication by
+<m>\theta</m> on this sequence. It is injective on each term, so the sequence of quotients is
+exact. In particular the ideal generated by <m>\theta</m> in <m>A\langle U\rangle</m> is the kernel
+of a continuous map to a Hausdorff ring. It is therefore closed, and the first quotient is
+the completed localization of <m>A</m>. The localizations of <m>B</m>, <m>C</m> and <m>D</m> are again stably
+uniform, so the new sequence satisfies the hypotheses of the proposition.
+        </p>
+        <p>
+          A general rational subset has the form <m>\{|f_1|,\ldots,|f_m|\le|g|\ne0\}</m>, where the
+<m>f_i</m> generate the unit ideal. By quasicompactness there is <m>q\in K^\times</m> with
+<m>|q|\le|g|</m> on this subset. We can therefore obtain it by first imposing <m>|q|\le|g|</m>,
+after which <m>g</m> is invertible, and then imposing <m>|f_i/g|\le1</m> for each <m>i</m> in turn.
+Each step is of the kind just treated. The last ring is uniform by the first paragraph.
+        </p>
+      </proof>
+    </proposition>
+  </subsection>
+  <subsection xml:id="sec-q2construction">
+    <title>The construction</title>
+    <p>
+      Let <m>K</m> be as in Theorem<nbsp/><xref ref="thm-q2stable" text="global"/>, with <m>|p|=p^{-1}</m>, and write <m>k=K^\flat</m>.
+Put <m>G=\mathbb Z[1/p]</m> and <m>G_{\ge0}=G\cap[0,\infty)</m>. Let <m>I</m> be a countable set, to be
+chosen below. Consider three <m>K</m>-algebras of convergent series, in which all the
+variables have compatible systems of <m>p</m>-power roots:
+    </p>
+    <ul>
+      <li>
+        <p>
+          <m>B</m>, the functions on the disc <m>|u|\le1</m>, with monomials <m>u^av^bw^e</m> for
+<m>a,b\in G_{\ge0}</m>;
+        </p>
+      </li>
+      <li>
+        <p>
+          <m>C</m>, the functions on the annulus <m>1\le|u|\le p</m>, with monomials <m>u^ay^bW^e</m> for
+<m>a\in G</m> and <m>b\in G_{\ge0}</m>;
+        </p>
+      </li>
+      <li>
+        <p>
+          <m>D</m>, the functions on the circle <m>|u|=1</m>, with monomials <m>u^av^bw^e</m> for <m>a\in G</m>
+and <m>b\in G_{\ge0}</m>.
+        </p>
+      </li>
+    </ul>
+    <p>
+      Here <m>w=(w_i)_{i\in I}</m> and <m>W=(W_i)_{i\in I}</m> are families of coordinates of absolute
+value one, and <m>e\in G^{(I)}</m> has finite support. The variables <m>v</m> and <m>y</m> range over
+closed unit discs. Thus <m>B</m> and <m>D</m> carry the Gauss norm, and <m>C</m> is the
+completion for the norm
+<me>\Bigl\|\sum c_{a,b,e}u^ay^bW^e\Bigr\|=\max|c_{a,b,e}|\,p^{\max(a,0)}.</me>
+These three rings are perfectoid. They are domains, since Gauss norms are
+multiplicative. Their tilts are given by the same formulas over <m>k</m>, with the sharp map
+sending each monomial to the monomial with the same name. Let <m>D_C</m> be the ring of
+functions on the circle <m>|u|=1</m> in the annulus. It is the completion of the same
+polynomials as <m>C</m> for the Gauss norm, and <m>C\to D_C</m> is injective with dense image.
+    </p>
+    <p>
+      If we identified <m>D_C</m> with <m>D</m> by <m>y=u^{-1}v</m> and <m>W_i=w_i</m>, the function <m>u^{-1}v^m</m> on
+the circle would extend to the annulus as <m>u^{m-1}y^m</m>, of norm <m>p^{m-1}</m>. Since these
+norms are unbounded, suitable infinite sums of the functions <m>u^{-1}v^m</m> are not
+differences of functions on the disc and the annulus. We change the identification of the
+<m>W_i</m> with the <m>w_i</m> so as to make such functions differences in characteristic zero, but not
+on the tilts.
+    </p>
+    <p>
+      Choose a rational number <m>s</m> with
+      <men xml:id="eq-q2s">\frac p{p-1}&lt;s&lt;\frac{p^2}{p-1},</men>
+      and <m>\alpha\in k</m> with <m>|\alpha|=p^{-s}</m>. Choose the set <m>I</m> in stages, starting with
+the empty set. At each stage, add one index <m>i=i(z)</m> for every monomial <m>z=u^av^bw^e</m>, with
+coefficient one, in the variables already present which does not yet have an index. After countably many stages every
+monomial <m>z</m> of <m>D</m> has an index <m>i(z)</m>, and <m>z</m> involves only variables added before
+<m>w_{i(z)}</m>. For <m>i=i(z)</m> we write <m>z_i=z</m>.
+    </p>
+    <lemma xml:id="lem-q2twist">
+      <statement>
+        <p>
+          There is a unique isometric isomorphism <m>\Phi^\flat\colon D_C^\flat\to D^\flat</m> of
+<m>k</m>-algebras such that
+          <men xml:id="eq-q2twist">\Phi^\flat(u)=u,\qquad \Phi^\flat(y)=u^{-1}v,\qquad
+ \Phi^\flat(W_i)=w_i\bigl(1+\alpha z_i^pw_i^{-p}\bigr).</men>
+        </p>
+      </statement>
+      <proof>
+        <p>
+          The elements on the right have unique <m>p</m>-power roots in the perfect ring <m>D^\flat</m>. They
+have norm at most one, and <m>u</m> and the images of the <m>W_i</m> are units whose inverses have
+norm one. This defines a unique continuous homomorphism <m>\Phi^\flat</m> of norm at most one.
+Modulo elements of norm less than one it sends distinct monomials to distinct monomials.
+Hence it is an isometry, and its image <m>H</m> is closed.
+        </p>
+        <p>
+          We show that <m>w_i\in H</m> by induction on the stage at which <m>i</m> was added. Put
+<m>a=\alpha z_i^p</m> and <m>W=\Phi^\flat(W_i)</m>. Then <m>a\in H</m> by induction, and
+<m>W=w_i+aw_i^{1-p}</m>. The map <m>x\mapsto W-ax^{1-p}</m> sends the closed ball of radius <m>|\alpha|</m> about
+<m>W</m> to itself, and multiplies distances by at most <m>|\alpha|&lt;1</m>. Its unique fixed point
+is <m>w_i</m>. Since it preserves the intersection of this ball with the closed subring <m>H</m>,
+we have <m>w_i\in H</m>. The same argument gives <m>w_i^{-1}\in H</m>, as <m>w_i</m> is congruent to the unit <m>W</m>
+of <m>H</m> modulo elements of norm less than one. Finally, <m>H</m> is perfect because <m>D_C^\flat</m> is,
+so it contains the <m>p</m>-power roots of <m>u</m>, <m>v</m> and <m>w_i^{\pm1}</m>.
+        </p>
+      </proof>
+    </lemma>
+    <p>
+      Let <m>\Phi\colon D_C\to D</m> be the untilt of <m>\Phi^\flat</m>. Map <m>B</m> to <m>D</m> by the inclusion and
+<m>C</m> to <m>D</m> by <m>C\to D_C\xrightarrow{\Phi}D</m>, and define
+<me>A=B\times_DC.</me>
+Both maps to <m>D</m> are injective, so <m>A\to B</m> is injective and <m>A</m> is a domain. The element
+<m>u</m> lies in <m>A</m>.
+    </p>
+  </subsection>
+  <subsection xml:id="sec-q2proof">
+    <title>Proof of the main theorem</title>
     <proof>
-      <title>Proof sketch</title>
+      <title>Proof of Theorem<nbsp/><xref ref="thm-q2stable" text="global"/></title>
       <p>
-        Put <m>G=\mathbb Z[1/p]</m>, <m>N_0=1</m> and <m>N_k=100p^kN_{k-1}</m>.
+        <em>Step 1: the difference map <m>B\oplus C\to D</m> is surjective.</em>
+Put <m>c=p(\alpha^{1/p})^\sharp\in K</m>, so that <m>|c|=p^{-1-s/p}</m>. We claim that there is
+<m>\varepsilon>0</m>, depending only on <m>p</m> and <m>s</m>, such that for every monomial <m>z</m> of <m>D</m> and
+<m>i=i(z)</m>,
+        <men xml:id="eq-q2estimate">\|\Phi(W_i)-w_i-cz\|\le p^{-\varepsilon}|c|.</men>
+        Put <m>a=\alpha z^pw_i^{-p}\in D^\flat</m>. By definition of the sharp map,
+<me>\Phi(W_i)=w_i(1+a)^\sharp
+ =w_i\lim_{n\to\infty}\bigl(1+(a^{1/p^n})^\sharp\bigr)^{p^n}.</me>
+Let <m>1\le j\le p^n</m> and write <m>j/p^n=m/p^r</m> in lowest terms. Since
+<m>v_p\binom{p^n}j=n-v_p(j)=r</m>, the <m>j</m>-th term of the binomial expansion has norm
+<m>p^{-(r+sm/p^r)}</m>. By <xref ref="eq-q2s"/>, <m>r+s/p^r</m> has its unique minimum at <m>r=1</m>. Hence
+the unique largest term is the one with <m>r=m=1</m>, that is, with <m>j=p^{n-1}</m>. It equals
+<me>\binom{p^n}{p^{n-1}}(a^{1/p})^\sharp,\qquad
+ \binom{p^n}{p^{n-1}}\equiv p\pmod{p^2},</me>
+and <m>w_ip(a^{1/p})^\sharp=p(\alpha^{1/p})^\sharp z=cz</m>. This proves
+<xref ref="eq-q2estimate"/>, with
+<me>\varepsilon=\min\bigl\{1,\ s-1-s/p,\ 1+s/p^2-s/p,\ s/p\bigr\}.</me>
+      </p>
+      <p>
+        Now let <m>S\colon D\to B\oplus C</m> be the continuous <m>K</m>-linear map with
+<m>S(z)=(-w_{i(z)}/c,\,-W_{i(z)}/c)</m> for every monomial <m>z</m>. It is well defined, since these
+elements have norm <m>|c|^{-1}</m> and the coefficients of an element of <m>D</m> tend to zero. If
+<m>d</m> denotes the difference map, then <m>\|dS-1\|\le p^{-\varepsilon}&lt;1</m> by
+<xref ref="eq-q2estimate"/>. Hence <m>dS</m> is invertible and <m>d</m> is surjective.
+      </p>
+      <p>
+        <em>Step 2: <m>A</m> is stably uniform, and the two rational subsets are affinoid
+perfectoid.</em> By Step<nbsp/>1 the sequence <m>0\to A\to B\oplus C\to D\to0</m> is exact. Perfectoid
+rings are stably uniform, so <m>A</m> is stably uniform by Proposition<nbsp/><xref ref="prop-exact-square" text="global"/>,
+and therefore sheafy. The proposition also computes the localizations. On the rational
+subset <m>|u|\le1</m> the rings <m>B</m> and <m>D</m> do not change, and <m>C</m> becomes <m>D_C</m>. We obtain an
+exact sequence
+<me>0\to A\langle u\rangle\to B\oplus D_C\to D\to0</me>
+in which <m>D_C\to D</m> is the isomorphism <m>\Phi</m>. Hence <m>A\langle u\rangle\cong B</m>. On the subset
+<m>|u|\ge1</m> the rings <m>C</m> and <m>D</m> do not change and <m>B</m> becomes <m>D</m>, so
+<m>A\langle u^{-1}\rangle\cong C</m>. In the same way <m>A\langle u,u^{-1}\rangle\cong D</m>. These
+rings are nonzero and perfectoid.
+      </p>
+      <p>
+        <em>Step 3: the map <m>B^\flat\oplus C^\flat\to D^\flat</m> is not surjective.</em>
+Let <m>D_0^\flat\subset D^\flat</m> be the closed subalgebra of series which do not involve
+the variables <m>w_i</m>, and let <m>\rho\colon D^\flat\to D_0^\flat</m> take the part of exponent
+<m>e=0</m>. We claim that
+        <men xml:id="eq-q2projection">\rho\bigl(\Phi^\flat(u^ay^bW^e)\bigr)=
+ \begin{cases}u^{a-b}v^b&amp;\text{if }e=0,\\0&amp;\text{if }e\ne0.\end{cases}</men>
+        The first case is clear. If <m>e\ne0</m>, choose an index <m>i</m> in the support of <m>e</m> added at the
+latest stage, and write <m>e_i=m/p^h</m> with <m>m\in\mathbb Z</m>. Then
+<me>\Phi^\flat(W_i)^{m/p^h}=
+ w_i^{m/p^h}\sum_{j\ge0}\binom mj(\alpha z_i^p)^{j/p^h}w_i^{-pj/p^h},</me>
+and <m>w_i</m> occurs neither in <m>z_i</m> nor in the images of the other factors. A term with
+exponent zero in <m>w_i</m> must have <m>m=pj</m>. This is impossible for <m>m&lt;0</m>, and for <m>m>0</m> we have <m>j>0</m>. In the second case its coefficient is
+<me>\binom{pj}j=p\binom{pj-1}{j-1}=0\quad\text{in }k.</me>
+This proves <xref ref="eq-q2projection"/>.
+      </p>
+      <p>
+        Choose <m>\lambda\in k</m> with <m>|\lambda|=p^{-1}</m>, and consider
+<me>h=\sum_{m\ge2}\lambda^{\lfloor m/2\rfloor}u^{-1}v^m\in D_0^\flat.</me>
+Suppose that <m>h</m> is the difference of the images of an element of <m>B^\flat</m> and an element
+of <m>C^\flat</m>, and apply <m>\rho</m>. Elements of <m>B^\flat</m> have no monomials with a negative
+power of <m>u</m>. By <xref ref="eq-q2projection"/>, the element of <m>C^\flat</m> must therefore
+have coefficient <m>-\lambda^{\lfloor m/2\rfloor}</m> at <m>u^{m-1}y^m</m> for all <m>m\ge2</m>. The
+corresponding terms have norm <m>p^{m-1-\lfloor m/2\rfloor}\ge1</m>, and do not tend to zero.
+This is a contradiction.
+      </p>
+      <p>
+        <em>Step 4: <m>A</m> is not perfectoid.</em> Suppose that <m>A</m> is perfectoid. Then
+<m>\Spa(A^\flat,A^{\flat\circ})</m> is covered by the rational subsets corresponding to
+<m>\{|u|\le1\}</m> and <m>\{|u|\ge1\}</m>. Since tilting commutes with rational localization, the rings
+of functions on these subsets and on their intersection are <m>B^\flat</m>, <m>C^\flat</m> and <m>D^\flat</m>, and the
+restriction maps are the tilts of the maps <m>B\to D</m> and <m>C\to D</m>. By Tate's
+acyclicity theorem for perfectoid rings <xref ref="bib-Scholze" detail="Theorem 6.3"/>, the difference map
+<m>B^\flat\oplus C^\flat\to D^\flat</m> is surjective, contrary to Step<nbsp/>3.
+      </p>
+    </proof>
+  </subsection>
+  <subsection xml:id="sec-q2remarks">
+    <title>Remarks</title>
+    <remark xml:id="rem-q2tilt">
+      <statement>
+        <p>
+          Let <m>X=\Spa(A,A^\circ)</m>. Steps<nbsp/>1 and<nbsp/>3 show that <m>H^1(X,\cO_X)=0</m>, whereas
+<m>H^1(X^\flat,\cO_{X^\flat})\ne0</m>. Thus <m>X^\flat</m> is a perfectoid space which is the union of
+two affinoid perfectoid subsets but is not affinoid perfectoid. This is consistent with
+<xref ref="bib-KL2" detail="Proposition 3.4.10"/>. The image of <m>B^\flat\oplus C^\flat</m> in <m>D^\flat</m> is dense, because
+<m>C^\flat</m> is dense in <m>D_C^\flat</m>.
+        </p>
+      </statement>
+    </remark>
+    <remark xml:id="rem-q2constant">
+      <statement>
+        <p>
+          Surjectivity of the difference map with a good enough constant does imply that <m>A</m> is
+perfectoid. For spectral norms and a cover by two rational subsets as above,
+it is enough that every <m>x\in D</m> lifts to an element of <m>B\oplus C</m> of norm at most <m>M\|x\|</m>,
+for some <m>M&lt;p^{p/(p-1)}</m>. The constant in Step<nbsp/>1 is <m>|c|^{-1}=p^{1+s/p}</m>, which approaches
+<m>p^{p/(p-1)}</m> as <m>s</m> approaches <m>p/(p-1)</m>. See
+<xref ref="bib-SBNotes" detail="\texttt{notes/Problem2Sheafy.md}"/>, and <xref ref="bib-KL" detail="Remark 3.6.27"/> for the
+role of such constants. This remark has not been formalized.
+        </p>
+      </statement>
+    </remark>
+    <remark xml:id="rem-q2lean">
+      <statement>
+        <p>
+          The formal proof does not use the tilts. It changes the
+coordinates <m>W_i</m> directly in characteristic zero, by compatible systems of units analogous
+to <xref ref="eq-q2twist"/>. It then produces <m>a\in A^\circ</m> for which there are no
+<m>b,y\in A^\circ</m> with <m>b^p\equiv a</m> and <m>y^p\equiv b</m> modulo <m>p</m>. Hence Frobenius is not
+surjective on <m>A^\circ/p</m> <xref ref="bib-SBNotes" detail="\texttt{notes/Problem2Lean.md}"/>. The argument includes <m>p=2</m>.
+Proposition<nbsp/><xref ref="prop-exact-square" text="global"/> is formalized when <m>B</m>, <m>C</m> and <m>D</m> are perfectoid.
+        </p>
+      </statement>
+    </remark>
+  </subsection>
+  <subsection xml:id="sec-q2uniform">
+    <title>Uniform rings which are not sheafy</title>
+    <p>
+      We now sketch the proof of Theorem<nbsp/><xref ref="thm-q2" text="global"/>. If <m>(A,A^+)</m> is not sheafy then
+<m>\Spa(A,A^+)</m> is not an adic space, and the hypothesis of the question needs an
+interpretation. Following <xref ref="bib-BV"/> and <xref ref="bib-HK" detail="Remark 3.19"/>, we require a finite
+rational cover with perfectoid completed localizations. The adic space associated with
+<m>(A,A^+)</m> by sheafification, in the sense of <xref ref="bib-KL" detail="Section 8.2"/>, is then a perfectoid
+space. Hansen and Kedlaya ask whether a uniform ring <m>A</m> with such a cover can fail to
+surject onto <m>H^0(\Spa(A,A^+),\cO)</m> <xref ref="bib-HK" detail="Remark 3.19"/>; see also
+<xref ref="bib-KedAWS" detail="Remark 1.2.24"/>. The example in characteristic <m>p</m> has this property, since
+the <m>p</m>-th root missing from <m>A</m> exists in <m>H^0</m>.
+    </p>
+    <proof>
+      <title>Sketch of proof of Theorem<nbsp/><xref ref="thm-q2" text="global"/></title>
+      <p>
+        Consider first characteristic <m>p</m>.
+Put <m>G=\mathbb Z[1/p]</m>, <m>N_0=1</m> and <m>N_k=100p^kN_{k-1}</m>.
 Let <m>M\subset G^3</m> be generated by
 <me>\{(a,b,0):a\geq |b|\},\qquad (0,0,1),\qquad
  (-N_k,(-1)^k2N_k,p^{-k})\quad(k\geq1).</me>
@@ -41,30 +391,27 @@ roots of the coordinates, take the closed <m>K</m>-linear span of
 <me>P^aQ^bX^iY^jZ^d,\qquad
  (a,i,d),(b,j,d)\in M,</me>
 where <m>P+Q=w^2</m>. Its multiplicative norm gives uniformity.
-The largest sparse generator dominates all smaller ones: if
-<m>(a,0,d)\in M</m> and <m>0&lt;d&lt;1</m>, then <m>a\geq1</m>. Contractive coefficient
-projection followed by evaluation at <m>P=0</m> therefore puts <m>Z^{1/p}</m> at
-distance at least one from the ring.
+One checks that if
+<m>(a,0,d)\in M</m> and <m>0&lt;d&lt;1</m>, then <m>a\geq1</m>. Projecting to the relevant coefficients and then evaluating at
+<m>P=0</m>, both of which do not increase norms, shows that <m>Z^{1/p}</m> has distance at least one from
+the ring. Hence the ring is not perfect.
       </p>
       <p>
-        Conversely, sparse generators of either sign permit arbitrarily large
-shifts of a positive-degree monomial. On four inner charts these shifts
-force such monomials to vanish; on four outer charts they permit all
-positive-degree exponents. Each chart is a continuous retract of a
-rational localisation of a perfectoid comparison ring.
-In mixed characteristic, compatible roots replace the identity
-<m>P+Q=w^2</m> by that identity up to a bounded unit. The same estimates
-exclude a root modulo <m>p</m>.
-The local roots, or their pole-cleared fractions, cannot glue globally,
-which proves nonsheafiness. Full estimates are in
-<xref ref="bib-SBNotes" detail="\texttt{PROOF.md}, \texttt{MixedGluingLean.md}"/>.
+        On the other hand, <m>M</m> contains elements with positive third coordinate, arbitrarily negative
+first coordinate, and second coordinate of either sign. There is a cover by eight rational subsets. On four of them
+this forces all monomials of positive degree in <m>Z</m> to vanish. On the other four it makes all
+exponents of positive degree in <m>Z</m> available. In each case the completed localization is a
+continuous retract of a rational localization of a perfectoid ring, and is perfectoid.
+In mixed characteristic one chooses compatible roots of <m>P</m> and <m>Q</m>, and the relation <m>P+Q=w^2</m>
+holds up to a bounded unit. The same estimates show that <m>Z</m> has no <m>p</m>-th root modulo <m>p</m>.
+      </p>
+      <p>
+        In characteristic <m>p</m> the ring is not sheafy by Proposition<nbsp/><xref ref="prop-q2charp" text="global"/>. In mixed
+characteristic one finds <m>f,g\in A</m> such that <m>g</m> does not divide <m>f</m> in <m>A</m>, while on each member
+of the cover either <m>g</m> is invertible or <m>f=0</m>. The quotients <m>f/g</m> are compatible sections which do
+not come from a global section. The details are in
+<xref ref="bib-SBNotes" detail="\texttt{PROOF.md}, \texttt{notes/MixedGluingLean.md}"/>.
       </p>
     </proof>
-  </theorem>
-  <p>
-    The statement concerns the rational presentation. Interpreting its atlas
-as a perfectoid space uses the associated sheafified functor
-<xref ref="bib-KL" detail="Section 8.2"/>; the original structure presheaf remains nonsheafy.
-The sheafy and stably uniform mixed-characteristic variants remain separate.
-  </p>
+  </subsection>
 </section>

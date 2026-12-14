@@ -1,58 +1,177 @@
 <?xml version="1.0" encoding="utf-8"?>
 <section xml:id="sec-introduction">
   <title>Introduction</title>
-  <p>
-    The questions of <xref ref="bib-Scottish"/> test how far familiar finiteness and
-locality principles extend beyond noetherian nonarchimedean geometry.
-Three distinctions recur: boundedness of each individual element versus
-a common bound, algebraic equations versus their solutions after
-completion, and analytic sections versus integral elements at
-higher-rank points. These distinctions explain both the positive
-theorems and the counterexamples in this paper.
-  </p>
-  <p>
-    The new results treated here concern Questions<nbsp/>1, 2, 5, 9, 11, 22, 23,
-26, 28, 32, 34, 35, 36 and 37, together with Question<nbsp/>40.
-Question<nbsp/>7 is the earlier joint work of Birkbeck<ndash/>Torzewski <xref ref="bib-BT"/>,
-recalled because its gluing method clarifies several later examples.
-For Questions<nbsp/>23 and 36 one sparse substitution supplies the common
-counterexample; for Questions<nbsp/>34 and 40 one affinoid morphism supplies
-both. Question<nbsp/>28 also gives a perfectoid strengthening of the known
-negative answer to Question<nbsp/>24.
-  </p>
-  <p>
-    We state each question before the result, and recall the relevant
-positive cases or earlier examples. Question<nbsp/>2 is treated in the
-uniform rational-cover formulation, Question<nbsp/>9 allows non-Tate Huber
-pairs, Question<nbsp/>22 concerns perfectoid Tate rings, and Question<nbsp/>32 uses
-strict affinoid algebras. For Question<nbsp/>34 the completed residue-pair
-convention is specified explicitly.
-  </p>
-  <p>
-    <alert>Conventions.</alert> 
-Rings are commutative with identity. A Tate ring contains a
-topologically nilpotent unit. Its power-bounded subring is denoted
-<m>A^\circ</m>; it is <em>uniform</em> when this subring is bounded and
-<em>stably uniform</em> when all completed rational localisations are
-uniform. A Huber pair <m>(A,A^+)</m> is <em>sheafy</em> when its rational
-structure presheaf is a sheaf. Unless stated otherwise, completions
-are separated completions, fields carry rank-one nonarchimedean norms,
-and adic points may have higher rank. Perfectoid rings in this paper
-are Tate rings in the analytic sense. The notation <m>A\langle f/s\rangle</m>
-denotes completed rational localisation; <m>\widehat\otimes</m> denotes
-the completed tensor product.
-  </p>
-  <p>
-    <alert>Detailed proofs and formalisation.</alert> 
-The long analytic estimates are recorded in the companion notes and
-Lean development <xref ref="bib-SBNotes"/>; proofs compressed here are labelled
-accordingly. The challenge files state the exact formal targets.
-In particular, the associated-space interpretation in Question<nbsp/>2
-and the passage from Laurent atlases to general classical rigid
-spaces in Question<nbsp/>11 are explained in prose. The two-variable
-model used in Question<nbsp/>28 gives a short mathematical proof; the formal
-existence theorem uses the larger comparison algebra described in
-the notes. Partial results on other questions are not counted as
-solutions in this account.
-  </p>
+  <subsection xml:id="sec-intro-local">
+    <title>Is perfectoidness local?</title>
+    <p>
+      A perfectoid space is an adic space covered by the adic spectra of perfectoid
+Tate rings. If an affinoid adic space <m>\Spa(A,A^+)</m> is a perfectoid space, it is
+natural to ask whether the ring <m>A</m> is itself perfectoid. This is Question<nbsp/>2 of
+Kedlaya's list <xref ref="bib-Scottish"/>. In characteristic <m>p</m> a complete Tate ring is
+perfectoid if and only if it is perfect. If <m>(A,A^+)</m> is sheafy, the <m>p</m>-th roots
+which exist on a cover are unique, hence glue, and the answer is yes. In mixed
+characteristic there is no such uniqueness, and Hansen and Kedlaya call the
+locality of the perfectoid property an outstanding open problem
+<xref ref="bib-HK" detail="Remark 3.19"/>. Our main result is that it fails.
+    </p>
+    <theorem xml:id="thm-intro">
+      <statement>
+        <p>
+          For every prime <m>p</m> there is a complete stably uniform Tate domain <m>A</m> over
+<m>\Cp</m> such that <m>\Spa(A,A^\circ)</m> is a perfectoid space, but <m>A</m> is not
+perfectoid.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="d8d1e18bb447273d46878534d33820ccacc0800c" ref="ScottishBook.Question02.negative_answer">Lean</lean>
+    </theorem>
+    <p>
+      In our example there is an element <m>u\in A</m> for which the rational subsets
+<m>\{|u|\le1\}</m> and <m>\{|u|\ge1\}</m> are affinoid perfectoid. If <m>B</m>, <m>C</m> and <m>D</m> denote
+the rings of functions on these subsets and on their intersection, then
+<me>0\to A\to B\oplus C\to D\to0</me>
+is exact, but the corresponding map of tilts <m>B^\flat\oplus C^\flat\to D^\flat</m> is
+not surjective. Thus, if <m>X=\Spa(A,A^\circ)</m>, then <m>H^1(X^\flat,\cO_{X^\flat})\ne0</m>, and the
+perfectoid space <m>X^\flat</m> is not affinoid perfectoid.
+Theorem<nbsp/><xref ref="thm-q2stable" text="global"/> is a more precise statement. Section<nbsp/><xref ref="sec-q2" text="global"/> gives
+the proof, and discusses the other hypotheses on <m>A</m> that have been considered.
+    </p>
+  </subsection>
+  <subsection xml:id="sec-intro-further">
+    <title>Further questions</title>
+    <p>
+      The rest of the paper answers other questions from the list, grouped by subject.
+We number questions as in <xref ref="bib-Scottish"/>.
+    </p>
+    <ul>
+      <li>
+        <p>
+          Section<nbsp/><xref ref="sec-stable" text="global"/>, on stable uniformity and sheafiness. Uniform
+sheafy Tate rings need not be stably uniform (Question<nbsp/>7, due to
+Birkbeck<ndash/>Torzewski <xref ref="bib-BT"/>). Stable uniformity is not preserved by the
+Witt-vector construction of Question<nbsp/>5, nor by finite étale morphisms of Huber
+pairs (Question<nbsp/>9). A Tate pair cannot always be replaced by a stably uniform one
+with the same spectrum and completed residue fields (Question<nbsp/>35). The completed
+tensor product of a perfectoid algebra with an affinoid algebra is sheafy
+(Question<nbsp/>32).
+        </p>
+      </li>
+      <li>
+        <p>
+          Section<nbsp/><xref ref="sec-perfectoid" text="global"/>, on perfectoid rings. Module finiteness of a
+morphism is equivalent to module finiteness of its tilt (Question<nbsp/>22). A rational
+localization of a perfectoid ring can kill an element for which multiplication on
+the ring is an isometry; in particular it need not be flat (Questions<nbsp/>24 and<nbsp/>28).
+        </p>
+      </li>
+      <li>
+        <p>
+          Section<nbsp/><xref ref="sec-conductor" text="global"/>, on morphisms with perfectoid fibres. Uniformity
+and perfectoid fibres over a perfectoid base do not imply that the source is
+perfectoid (Question<nbsp/>34), and perfectoid limits of the fibres of a tower do not
+give a perfectoid limit of the tower (Question<nbsp/>40).
+        </p>
+      </li>
+      <li>
+        <p>
+          Section<nbsp/><xref ref="sec-spaces" text="global"/>, on affinoid and rigid spaces. There is a
+quasicompact perfectoid space which is not affinoid, although every quasicoherent
+module on it is flasque (Question<nbsp/>26). Open immersions of rigid spaces are not
+preserved by extension of the ground field (Question<nbsp/>11).
+        </p>
+      </li>
+      <li>
+        <p>
+          Section<nbsp/><xref ref="sec-fields" text="global"/>, on fields and excellence. The topology of a uniform
+Banach field is defined by a multiplicative norm (Question<nbsp/>1). We construct
+automorphisms of the completed algebraic closure of <m>\Fp((t))</m> which move <m>t</m> out of
+the completed tame closure, and study which endomorphisms are surjective
+(Questions<nbsp/>23 and<nbsp/>36). A one-variable Tate algebra over an excellent, strongly
+noetherian Tate ring need not be excellent (Question<nbsp/>37).
+        </p>
+      </li>
+    </ul>
+    <p>
+      Each question is followed by what was known before, our result, and a proof or a
+sketch of one. When only a sketch is given, the estimates we omit are in the notes
+accompanying the formalization <xref ref="bib-SBNotes"/>.
+    </p>
+    <p>
+      In some cases our answer concerns only part of the question. The counterexample to
+Question<nbsp/>9 is not Tate, Question<nbsp/>22 is answered for perfectoid Tate rings, and
+Question<nbsp/>32 for strict affinoid algebras. For Questions<nbsp/>34 and<nbsp/>40 the fibre at <m>x</m> is
+formed over the completed residue field with its full valuation ring, as explained
+in Section<nbsp/><xref ref="sec-q34" text="global"/>.
+    </p>
+  </subsection>
+  <subsection xml:id="sec-related">
+    <title>Other work on the list</title>
+    <p>
+      Zavyalov answered Question<nbsp/>31 <xref ref="bib-Zavyalov"/>, and Z.<nbsp/>Liu proved that
+<m>A_{\mathrm{inf}}(R^+)</m> is sheafy for an analytic perfectoid pair <m>(R,R^+)</m> of
+characteristic <m>p</m>, the setting of Question<nbsp/>33
+<xref ref="bib-LiuAinf" detail="Theorem 1.1"/>. Torti's theorem on normal affinoids in
+characteristic zero partially addresses Questions<nbsp/>27 and 39 <xref ref="bib-Torti"/>.
+For Question<nbsp/>18, He and Qiu<ndash/>Yu study perfectoidness of towers and torsors
+through Sen operators <xref ref="bib-HeSen"/>, <xref ref="bib-QiuYu"/>. Ishizuka and Navarro Chafloque
+study perfectoidizations of finite algebras over a perfectoid ring, a
+subject close to Question<nbsp/>20 <xref ref="bib-IshizukaNavarro"/>. Fu and Sun show that
+a finite quotient of a sousperfectoid adic space need not be adic
+<xref ref="bib-FuSun"/>. We do not treat these questions.
+    </p>
+  </subsection>
+  <subsection xml:id="sec-lean">
+    <title>Formal verification</title>
+    <p>
+      The main theorems, except Theorem<nbsp/><xref ref="thm-q7" text="global"/>, which is proved in <xref ref="bib-BT"/>, have been
+formalized in Lean<nbsp/>4 using Mathlib and the Tau Ceti library <xref ref="bib-SBNotes"/>. The proofs
+in this paper are written to be read independently of the formalization, and they
+differ from the formal proofs in the following places.
+    </p>
+    <ul>
+      <li>
+        <p>
+          In Question<nbsp/>2, the formal proof shows directly that Frobenius is not
+surjective on <m>A^\circ/p</m>, using a variant of the same construction; see
+Remark<nbsp/><xref ref="rem-q2lean" text="global"/>. The proof by tilting in Section<nbsp/><xref ref="sec-q2proof" text="global"/> has not
+been formalized.
+        </p>
+      </li>
+      <li>
+        <p>
+          In Question<nbsp/>11, the formal statement concerns a union of Laurent domains in a
+bidisc. The comparison with classical rigid spaces is explained in
+Section<nbsp/><xref ref="sec-q11" text="global"/>.
+        </p>
+      </li>
+      <li>
+        <p>
+          In Question<nbsp/>28, the formal proof uses a larger ring than the two-variable
+example given here.
+        </p>
+      </li>
+    </ul>
+  </subsection>
+  <subsection xml:id="sec-conventions">
+    <title>Conventions</title>
+    <p>
+      Rings are commutative with identity. Completions are separated, and <m>p</m> is a prime.
+A Tate ring is a Huber ring containing a topologically nilpotent unit. We write <m>A^\circ</m>
+for the subring of power-bounded elements. A Tate ring <m>A</m> is <em>uniform</em> if
+<m>A^\circ</m> is bounded, and <em>stably uniform</em> if every completed rational localization
+of <m>A</m> is uniform. A Huber pair <m>(A,A^+)</m> is <em>sheafy</em> if the structure presheaf on
+<m>\Spa(A,A^+)</m> is a sheaf. Stably uniform Tate rings are sheafy, for every choice of
+<m>A^+</m> <xref ref="bib-BV"/>, <xref ref="bib-Mihara"/>.
+    </p>
+    <p>
+      A complete Tate ring <m>A</m> is <em>perfectoid</em> if it is uniform and there is a
+topologically nilpotent unit <m>\varpi</m> with <m>\varpi^p</m> dividing <m>p</m> in <m>A^\circ</m>, such that
+Frobenius <m>A^\circ/\varpi\to A^\circ/\varpi^p</m> is bijective. Its tilt is denoted <m>A^\flat</m>,
+and <m>x\mapsto x^\sharp</m> is the usual multiplicative map <m>A^\flat\to A</m>. Rational
+localizations of perfectoid rings are perfectoid, and commute with tilting
+<xref ref="bib-Scholze" detail="Theorem 6.3"/>, <xref ref="bib-KL"/>. We write
+<m>A\langle f_1/g,\ldots,f_m/g\rangle</m> for the completed rational localization at
+<m>\{|f_i|\le|g|\ne0\}</m>, and <m>\widehat\otimes</m> for the completed tensor product. Fields
+carry nonarchimedean norms of rank one, but points of adic spaces can have higher rank.
+    </p>
+  </subsection>
 </section>

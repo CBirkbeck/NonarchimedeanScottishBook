@@ -1,16 +1,21 @@
 # Perfectoid rings and the Nonarchimedean Scottish Book
 
+**[Read the paper online (Paper Forge)](https://cbirkbeck.github.io/NonarchimedeanScottishBook/)** · [PDF](https://cbirkbeck.github.io/NonarchimedeanScottishBook/paper.pdf)
+
 This Lean 4 project uses [Tau Ceti](https://github.com/TauCetiProject/TauCeti) and Mathlib. Problem numbers refer to [Kedlaya’s list](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book). The [research notes](notes/ScottishBookNotes.pdf) give the mathematics. The theorem statements linked below specify exactly what is verified.
 
-Start with the [index of all forty questions](LocalPerfectoid/Questions/README.md) to find each challenge, solution and supporting code. The new [Paper Forge research paper](paper/README.md) gives a concise account of the sixteen-question result catalogue, with shared methods, precise statements, earlier work and proofs or proof sketches. Read the [online Paper Forge edition](https://cbirkbeck.github.io/NonarchimedeanScottishBook/). Its editable source is [the LaTeX manuscript](paper/inputs/draft/main.tex); the same source builds the interactive edition and PDFs.
+Start with the [index of all forty questions](LocalPerfectoid/Questions/README.md) to find each challenge, solution and supporting code. The [paper](paper/README.md) presents the results on sixteen questions, with what was known before and proofs or sketches of proofs. Read it [online](https://cbirkbeck.github.io/NonarchimedeanScottishBook/). Its editable source is [the LaTeX manuscript](paper/inputs/draft/main.tex); the same source builds the interactive edition and PDFs.
 
 **Problems 1, 23 and 36.** The [five-page proof](notes/Problems1-23-36.pdf) covers the uniform Banach field theorem and endomorphisms of the completed algebraic closure of $\mathbf F_p((t))$. The [question file](LocalPerfectoid/Shared/FieldQuestions.lean) states the comparison targets before the solutions are imported. The [statement review](STATEMENTS.md) records the conventions and remaining limitations for these and the earlier entries.
 
-**Problem 2 has a Lean-checked negative answer even for stably uniform, sheafy presentations.** For every prime, [negative_answer](LocalPerfectoid/Questions/Q02/PerfectoidSpace.lean) gives a complete Tate domain over $\mathbf C_p$ with two perfectoid rational charts and nonperfectoid global sections. The [Lean proof guide](notes/Problem2Lean.md) explains the direct Frobenius obstruction. The separate [six-page argument](notes/Problem2Sheafy.pdf) studies the optimal splitting constant $p^{p/(p-1)}$ in prose.
+**Problem 2: is perfectoidness local?** Let $(A,A^+)$ be a complete Tate Huber pair such that $\mathrm{Spa}(A,A^+)$ is a perfectoid space. Is $A$ perfectoid? All cases are answered, for every prime, and stated in one [challenge file](LocalPerfectoid/Questions/Q02/Challenge.lean).
 
-**The two earlier Lean counterexamples to Problem 2 are uniform.** The source is a complete Hausdorff uniform Tate domain with nonempty adic spectrum. Its rational cover is indexed by eight opens. Every completed rational localisation in that cover is perfectoid, for every pair of definition. On each nonempty member, Lean constructs an isomorphism of pre-adic spaces to a sheafy affinoid perfectoid model. The source fails to be perfectoid at any prime.
+| Hypothesis on $A$ | Characteristic $p$ | Mixed characteristic |
+| --- | --- | --- |
+| Uniform | No | No |
+| Sheafy, or stably uniform | Yes (Buzzard–Verberkmoes, Kedlaya–Liu) | **No** |
 
-Both presentations fail the sheaf condition and stable uniformity. [SCOPE.md](SCOPE.md) explains the convention on a perfectoid rational cover of a nonsheafy presentation. The comparison with the functor obtained by sheafification is given in prose. The positive descent result for sheafy or stably uniform presentations is proved in characteristic $p$. The new mixed-characteristic construction above uses a different ring.
+In the last case there is a stably uniform Tate domain over $\mathbf C_p$ covered by two affinoid perfectoid rational subsets, which is not perfectoid. Section 3 of the [paper](https://cbirkbeck.github.io/NonarchimedeanScottishBook/) gives a proof, and [Problem2Lean.md](notes/Problem2Lean.md) follows the formal one. The uniform examples are not sheafy; [SCOPE.md](SCOPE.md) explains the hypothesis in that case. See the [folder for Question 2](LocalPerfectoid/Questions/Q02/README.md).
 
 **Problem 32 has an affirmative answer.** For any perfectoid ring $A$ over a perfectoid field $K$ and any strict affinoid $K$-algebra $B$, the completed tensor product $A\widehat\otimes_K B$ is sheafy. See the [six-page proof](notes/Problem32.pdf) and the [Lean statements](LocalPerfectoid/Questions/Q32/IndMain32.lean).
 

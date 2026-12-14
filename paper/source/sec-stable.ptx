@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<section xml:id="sec-stable">
+  <title>Stable uniformity and sheafiness</title>
+  <subsection xml:id="sec-q7">
+    <title>Question 7: uniform sheafy rings</title>
+    <p>
+      <alert>Question (Kedlaya).</alert> 
+Must a uniform sheafy Tate Huber pair be stably uniform?
+    </p>
+    <p>
+      Stable uniformity implies sheafiness <xref ref="bib-BV"/>, <xref ref="bib-Mihara"/>. The converse, recorded
+as open in <xref ref="bib-HK" detail="Remark 3.16"/> and <xref ref="bib-KedAWS" detail="Problem 1.2.20"/>, is answered
+by Birkbeck and Torzewski. We recall their result, since similar constructions appear
+below.
+    </p>
+    <theorem xml:id="thm-q7">
+      <title>Birkbeck<ndash/>Torzewski <xref ref="bib-BT"/></title>
+      <statement>
+        <p>
+          Over a complete discretely valued field there are complete uniform,
+strongly sheafy Tate domains which are not stably uniform. The
+nonuniform rational localization can be chosen nonreduced, and it can be chosen to be a domain.
+        </p>
+      </statement>
+      <proof>
+        <title>Idea of proof</title>
+        <p>
+          For the first example, restrict the coefficients of <m>Q^0,Q^1</m> to
+<m>k\langle W\rangle</m>, but allow higher coefficients in
+<m>k\langle W,W^{-1}\rangle</m>. A strict pullback description transfers
+sheafiness from three strongly noetherian rings using
+Proposition<nbsp/><xref ref="prop-equalizer-gluing" text="global"/>. The localization at <m>|W|\leq|\varpi|</m>
+is <m>k\langle X,Q\rangle/(Q^2)</m>, which is not uniform.
+In the second construction the exponents of the monomials satisfy weighted parity conditions.
+A rational subset is defined over a noetherian subring in finitely many variables, where
+sections can be glued coefficientwise with bounded norm. On one rational subset the weights
+give power-bounded elements with no common bound. The localization embeds in a
+power series ring which is a domain.
+        </p>
+      </proof>
+    </theorem>
+  </subsection>
+  <subsection xml:id="sec-q5">
+    <title>Question 5: an extension by Witt vectors</title>
+    <p>
+      <alert>Question (Hansen).</alert> 
+For a stably uniform Tate <m>\Qp</m>-algebra <m>A</m> and a characteristic-<m>p</m>
+perfectoid pair <m>(R,R^+)</m>, is
+<me>E=\bigl(W(R^+)\otimes_{\Zp}A^\circ\bigr)^\wedge_p[1/p]</me>
+stably uniform?
+    </p>
+    <p>
+      The answer is known to be positive when <m>A</m> is finite étale over a
+Tate algebra <xref ref="bib-Scottish" detail="Question 5"/>.
+    </p>
+    <theorem xml:id="thm-q5">
+      <statement>
+        <p>
+          For every prime <m>p</m> there are a stably uniform Tate <m>\Qp</m>-algebra <m>A</m> and a perfectoid pair
+<m>(R,R^+)</m> of characteristic <m>p</m>, both complete, such that <m>E</m> is not stably uniform.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="a2363fa4ef848f9783896321d1ec950e2fd9a00f" ref="LocalPerfectoid.ScottishBook.problem5">Lean</lean>
+      <proof>
+        <title>Sketch of proof</title>
+        <p>
+          Set <m>F_0=T</m>, <m>F_{i+1}=F_i^2-F_i+1</m> and <m>g_i=F_i^{i+1}</m>.
+The <m>g_i</m> are pairwise comaximal. Let <m>A</m> be the separated completion
+of <m>H[1/p]</m> for the neighbourhoods <m>p^nH</m>, where
+<me>H=\{(a,(a_i))\in\mathbb Z[T]\times\prod_i\mathbb Z[T]:
+              a_i\equiv a\bmod g_i,\ a_i=a\text{ eventually}\}.</me>
+Before completion, the elements defining a rational subset satisfy <m>a_i=a</m> for all but
+finitely many <m>i</m>. Finiteness of normalization bounds the power-bounded elements in these
+finitely many coordinates, and an argument modulo <m>p</m> bounds them in the remaining ones. The bounds pass to completed localizations,
+proving stable uniformity.
+        </p>
+        <p>
+          Take <m>R</m> to be the bounded sequences in the completed algebraic closure
+of <m>\Fp((t))</m>. Choose roots <m>\alpha_i</m> of <m>F_i</m> and put
+<m>\tau=[(\alpha_i)]\in W(R^+)</m>. Write <m>e_i</m> for the coordinate idempotent
+and <m>z_i</m> for the tuple supported at <m>i</m> with value <m>g_i</m>.
+On <m>|T-\tau|\leq|p|</m> the elements
+<m>v_i=e_i z_i/p^{i+1}</m> satisfy <m>v_i^2=c_i^{i+1}v_i</m> with <m>c_i</m> integral,
+so each is power-bounded. In the decomposition
+<m>H=\mathbb Z[T]\oplus\bigoplus_i\mathbb Z[T]z_i</m>, extract the <m>z_i</m>
+coefficient, apply the <m>i</m>-th Witt-coordinate map, and evaluate at
+<m>[\alpha_i]</m>. This additive map kills <m>(T-\tau)H'[1/p]</m>, where
+<m>H'=W(R^+)\otimes_{\mathbb Z}H</m>, and hence sends the open subring <m>H'[(T-\tau)/p]</m> of
+the localization into <m>W(K^\circ)</m>; here
+<m>K=\widehat{\overline{\Fp((t))}}</m>. Its value on <m>v_i</m> is <m>p^{-(i+1)}</m>.
+Thus <xref ref="eq-uniform-bound"/> fails.
+The compatibility with tensor products and completions is checked in
+<xref ref="bib-SBNotes" detail="\texttt{notes/Problem5Lean.md}"/>.
+        </p>
+      </proof>
+    </theorem>
+  </subsection>
+  <subsection xml:id="sec-q9">
+    <title>Question 9: finite étale morphisms</title>
+    <p>
+      <alert>Question (Kedlaya).</alert> 
+Does a finite étale morphism of Huber pairs preserve stable uniformity?
+    </p>
+    <p>
+      The sousperfectoid case is positive <xref ref="bib-Scottish" detail="Question 9"/>. In general
+a finite étale extension of a stably uniform ring is uniform, but its
+stable uniformity is recorded as unknown <xref ref="bib-HK" detail="Definition 3.13"/>.
+    </p>
+    <theorem xml:id="thm-q9">
+      <statement>
+        <p>
+          There is a finite étale morphism <m>(R,R^\circ)\to(S,S^\circ)</m> of complete Huber pairs
+such that <m>R</m> is stably uniform and <m>S</m> is not.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="a2363fa4ef848f9783896321d1ec950e2fd9a00f" ref="LocalPerfectoid.ScottishBook.problem9_complete">Lean</lean>
+      <proof>
+        <title>Sketch of proof</title>
+        <p>
+          Map <m>\mathbb R[u,v]</m> into <m>P=\mathbb C[X,Y]</m> by
+<m>u\mapsto X+Y</m>, <m>v\mapsto i(X-Y)</m>, and set
+<me>M=P_{(X)}/P_{(X,Y)},\qquad
+ N=\bigoplus_{j\geq1}M[\pi]/\pi^jM[\pi].</me>
+An element of <m>\mathbb R[u,v]</m> vanishes on <m>X=0</m> if and only if it vanishes on the conjugate
+line <m>Y=0</m>. Consequently <m>N\to N[1/a]</m> is surjective for every
+<m>a\in\mathbb R[u,v]</m>. For the square-zero extension
+<m>\mathbb R[u,v,\pi]\ltimes N</m>, the bounds for the reduced quotient, which come from
+finiteness of normalization, therefore lift to every rational localization.
+        </p>
+        <p>
+          After tensoring with <m>\mathbb C</m> we can localize at <m>(u-iv)/2=X</m>. The summands
+<m>M[\pi]/\pi^jM[\pi]</m> of <m>N</m>, for <m>j</m> arbitrarily large, give elements of square zero in the
+rational localization at <m>|\pi|\le|X|</m>. These are power-bounded, but have no common bound.
+Completion preserves the finite free étale morphism and these computations
+<xref ref="bib-SBNotes" detail="\texttt{notes/Problem9Lean.md}"/>.
+        </p>
+      </proof>
+    </theorem>
+    <p>
+      In this example the adic spectrum has nonanalytic points. The question for Tate rings is not
+answered by it.
+    </p>
+  </subsection>
+  <subsection xml:id="sec-q35">
+    <title>Question 35: replacing a Tate ring by a stably uniform one</title>
+    <p>
+      <alert>Question (Kedlaya).</alert> 
+Does every Tate Huber pair have a morphism to a stably uniform pair which induces a
+bijection on adic spectra and isomorphisms on completed residue fields?
+    </p>
+    <p>
+      Kedlaya suggests looking for an obstruction, since there is only one candidate for the
+stably uniform ring <xref ref="bib-Scottish" detail="Question 35"/>.
+    </p>
+    <theorem xml:id="thm-q35">
+      <statement>
+        <p>
+          There is a complete uniform Tate Huber pair which has no such morphism.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="a2363fa4ef848f9783896321d1ec950e2fd9a00f" ref="LocalPerfectoid.ScottishBook.problem35">Lean</lean>
+      <proof>
+        <title>Sketch of proof</title>
+        <p>
+          Over <m>\mathbb C_3</m>, glue the <m>i</m>-th pair of unit discs at <m>2(i+1)</m> points
+of common absolute value <m>\rho&lt;1</m>, mutually at distance <m>\rho</m>.
+Take bounded families of polynomial pairs agreeing at these points,
+invert a scalar <m>\pi</m> of norm <m>\rho</m>, and complete. Coordinate Gauss norms
+show that the result is uniform.
+        </p>
+        <p>
+          Scaled polynomials vanishing at the marked points give elements <m>z_i</m>
+which become power-bounded on one rational subset. A morphism
+as in the question would give a common exponent <m>N</m> in
+<xref ref="eq-uniform-bound"/>. Approximation in the completed residue fields
+then compares the values on the two discs. A Schwarz estimate, obtained by counting
+zeros along Gauss radii, bounds the difference of the two values of
+<m>\pi^Nz_i</m> at the origins by <m>\rho^{2(i+1)}</m>.
+Its explicit value is <m>\rho^{N+i+1}</m>.
+Taking <m>i=N</m> gives <m>\rho^{2N+1}\leq\rho^{2N+2}</m>, a contradiction
+<xref ref="bib-SBNotes" detail="\texttt{notes/Problem35Lean.md}"/>.
+        </p>
+      </proof>
+    </theorem>
+  </subsection>
+  <subsection xml:id="sec-q32">
+    <title>Question 32: tensor products with affinoid algebras</title>
+    <p>
+      <alert>Question.</alert> 
+For a perfectoid <m>K</m>-algebra <m>A</m> and an affinoid <m>K</m>-algebra <m>B</m>, with
+<m>K</m> perfectoid, is <m>A\widehat\otimes_K B</m> sheafy?
+    </p>
+    <p>
+      For seminormal <m>B</m>, weak sousperfectoidness supplies the known positive
+case <xref ref="bib-HK"/>, <xref ref="bib-Scottish"/>. In general a completed tensor product of sheafy
+Huber rings is not known to be sheafy <xref ref="bib-KedAWS" detail="Section 2.4"/>.
+    </p>
+    <theorem xml:id="thm-q32">
+      <statement>
+        <p>
+          Let <m>K</m> be a perfectoid field, <m>A</m> a perfectoid <m>K</m>-algebra, and
+<m>B=K\langle X_1,\ldots,X_n\rangle/J</m> a strict affinoid algebra, with <m>J</m> an arbitrary ideal. Then
+<m>A\widehat\otimes_KB</m> is sheafy, for every ring of integral elements.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="a2363fa4ef848f9783896321d1ec950e2fd9a00f" ref="LocalPerfectoid.ScottishBook.problem32">Lean</lean>
+      <proof>
+        <title>Sketch of proof</title>
+        <p>
+          Put <m>T_n=K\langle X_1,\ldots,X_n\rangle</m> and
+<m>C=A\widehat\otimes_K T_n</m>. The relative polydisc <m>C</m> is a continuous
+module summand of its perfectoid extension obtained by adjoining all
+<m>p</m>-power roots of the variables; projection retains integral exponents.
+Thus <m>C</m> is stably uniform.
+For every rational localization <m>D</m> of <m>C</m>, we prove
+simultaneously
+          <men xml:id="eq-tensor-localization">D\text{ is }T_n\text{-flat},\qquad JD\text{ is closed for every }J\subset T_n.</men>
+        </p>
+        <p>
+          We use induction on <m>n</m>, for all <m>D</m> at once. Call <m>J</m> good if <m>JD</m> is closed and
+<m>\operatorname{Tor}_1^{T_n}(T_n/J,D)=0</m>. If <m>J+(a)</m> and <m>(J:a)</m> are good, then so is <m>J</m>, by
+the short exact sequence relating them and the open mapping theorem. Since <m>T_n</m> is noetherian,
+it suffices to treat nonzero prime ideals <m>J</m>.
+After a triangular coordinate change, Weierstrass preparation gives a
+monic <m>f(Z)\in J</m>, with <m>M=T_n/J</m> finite over
+<m>S=K\langle X_1,\ldots,X_{n-1}\rangle</m>.
+Put <m>I=J\cap S</m>, <m>E=D/ID</m> and <m>N=D\otimes_S M</m>.
+The induction hypothesis embeds <m>N</m> as a closed submodule of <m>E^r</m>.
+If <m>H</m> denotes multiplication by <m>Z</m> on <m>M</m> and <m>z</m> its image in <m>D</m>,
+the presentation by <m>Z-H</m> reduces the claim to proving that multiplication
+by <m>f(z)</m> on <m>E</m> is a closed embedding.
+        </p>
+        <p>
+          The ring <m>E</m> need not be uniform, and we argue as follows.
+Let <m>R</m> be the bounded open image of <m>D^\circ</m> in <m>E</m> and fix a scalar
+pseudouniformizer <m>\varpi</m>. Small translations <m>\tau_d:Z\mapsto Z+d</m>
+act on <m>E</m> with <m>(1-\tau_d)R\subset\varpi R</m>.
+For <m>g(Y)=f(z+Y)</m>, comparing the absolute values of its coefficients gives a
+finite Laurent cover on each member of which <m>g(d)</m> is a unit for all <m>d</m> in some
+small annulus. Choose <m>d_i</m> there with strictly increasing norms.
+Every nonempty sum of these scalars stays in that annulus.
+Writing <m>\Delta_h=\prod_{i=1}^h(1-\tau_{d_i})</m>, we have
+<m>\Delta_h(R)\subset\varpi^hR</m>, while every term <m>L</m> in <m>1-\Delta_h</m>
+satisfies
+<me>L(g(0)u)=g\Bigl(\sum_{i\in L}d_i\Bigr)L(u).</me>
+Here the translations are applied before restricting to a member of the cover, which need not be
+invariant under them. Since the factors <m>g(\sum_{i\in L}d_i)</m> are units, it follows that sufficiently small
+<m>g(0)u</m> forces <m>u</m> small, first for <m>u\in R</m> and then by rescaling.
+By gluing along the Laurent cover, the same estimate holds on <m>E</m>, and the image is closed by
+completeness. The divided-difference identity for <m>f</m> now makes <m>z-H</m>
+a closed embedding on <m>N</m>, proving both parts of
+<xref ref="eq-tensor-localization"/>.
+        </p>
+        <p>
+          Consequently <m>A\widehat\otimes_K B=C/JC</m>, and its rational localizations are
+the quotients <m>D/JD</m>. The Čech sequence of a Laurent cover for <m>C</m> stays exact after tensoring with
+<m>T_n/J</m>, since its last term is flat over <m>T_n</m>. Hence <m>C/JC</m> is sheafy by <xref ref="bib-KL" detail="Proposition 2.4.21"/>. The ideal <m>J</m> need not be radical.
+        </p>
+      </proof>
+    </theorem>
+  </subsection>
+</section>

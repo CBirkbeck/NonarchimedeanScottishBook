@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<section xml:id="sec-spaces">
+  <title>Affinoid and rigid spaces</title>
+  <subsection xml:id="sec-q26">
+    <title>Question 26: a cohomological criterion for affinoid spaces</title>
+    <p>
+      <alert>Question.</alert> 
+Can a quasicompact perfectoid space fail to be affinoid although every
+coherent analytic sheaf is acyclic?
+    </p>
+    <p>
+      Qing Liu established the analogous failure of the cohomological
+criterion in rigid geometry <xref ref="bib-Liu"/>; Maculan<ndash/>Poineau relate these spaces
+to notions of Stein space <xref ref="bib-MaculanPoineau"/>. The example below
+depends on points of higher rank and on the choice of the ring of integral elements.
+    </p>
+    <theorem xml:id="thm-q26">
+      <statement>
+        <p>
+          There is a quasicompact perfectoid space which is not affinoid, and on which every
+quasicoherent <m>\cO</m>-module is flasque. In particular, every coherent
+module has vanishing higher cohomology, on every open.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="a2363fa4ef848f9783896321d1ec950e2fd9a00f" ref="ScottishTwentySix.exists_quasicoherent">Lean</lean>
+    </theorem>
+    <p>
+      Here an <m>\cO</m>-module is quasicoherent if locally it is a cokernel of a map between direct
+sums of copies of <m>\cO</m>.
+    </p>
+    <proof>
+      <title>Sketch of proof</title>
+      <p>
+        Let <m>K</m> be the completed algebraic closure of
+<m>\mathbb F_2(x,y)((t))</m> and let <m>\kappa</m> be its residue field.
+Let <m>D,D_x,D_y</m> be the integral closures in <m>\kappa</m> of
+<m>\mathbb F_2[x,y]</m>, <m>\mathbb F_2[x,y,1/x]</m> and
+<m>\mathbb F_2[x,y,1/y]</m>. Write <m>E^*</m> for the inverse image of
+<m>E\subset\kappa</m> under reduction. In
+<m>Y=\Spa(K,D^*)</m> take the union <m>X</m> of the two rational opens
+<m>|x|\geq1</m> and <m>|y|\geq1</m>, using the natural lifts.
+Then <m>X</m> is quasicompact and perfectoid. A residue valuation centred
+over <m>(x,y)</m>, composed with the valuation of <m>K</m>, gives a point of
+<m>Y</m> outside <m>X</m>.
+      </p>
+      <p>
+        Minimal polynomials and
+<m>\mathbb F_2[x,y,1/x]\cap\mathbb F_2[x,y,1/y]=\mathbb F_2[x,y]</m>
+give <m>D_x\cap D_y=D</m>. If <m>X=\Spa(C,C^+)</m> were affinoid with <m>C</m>
+complete, the two factorizations
+of <m>\Spa(K,D_x^*)</m> and <m>\Spa(K,D_y^*)</m> through <m>X</m> would induce the
+same map <m>C\to K</m>, since they agree on <m>\Spa(K,K^\circ)</m> and complete
+sheafy affinoid pairs embed fully faithfully into adic spaces.
+The image of <m>C^+</m> lies in the intersection <m>D^*</m>, which gives a
+map <m>Y\to X</m> whose composite with <m>X\hookrightarrow Y</m> is the identity.
+This is impossible, since <m>X\ne Y</m>.
+      </p>
+      <p>
+        The original rank-one point <m>\eta</m> belongs to every nonempty open,
+and every nonempty rational localization has analytic ring <m>K</m>.
+Hence <m>\cO_X(W)=K</m> on every nonempty open, with identity restrictions.
+Local presentations show that a quasicoherent module <m>\mathcal M</m>
+is <m>i_*\mathcal M_\eta</m>, for <m>i:\{\eta\}\hookrightarrow X</m>.
+It is therefore flasque and acyclic
+<xref ref="bib-SBNotes" detail="\texttt{notes/Problem26Lean.md}"/>.
+      </p>
+    </proof>
+    <p>
+      The failure of <m>X</m> to be affinoid comes from the rings of integral elements. We make no claim about
+the cohomology of <m>\cO_X^+</m>.
+    </p>
+  </subsection>
+  <subsection xml:id="sec-q11">
+    <title>Question 11: open immersions and extension of the ground field</title>
+    <p>
+      <alert>Question (Conrad).</alert> 
+Is an open immersion of separated classical rigid spaces preserved by
+extension of the complete ground field?
+    </p>
+    <p>
+      The quasicompact and Zariski-open cases are positive
+<xref ref="bib-ConradComponents" detail="Section 3.1"/>. Conrad leaves the general case open
+<xref ref="bib-ConradComponents" detail="Sections 1 and 3.1"/>. Admissible opens are those of
+<xref ref="bib-ConradNotes" detail="Definition 2.2.6"/>.
+    </p>
+    <theorem xml:id="thm-q11">
+      <statement>
+        <p>
+          There is an admissible open of the closed bidisc over <m>\mathbb Q_2</m>
+whose inclusion ceases to be an open immersion after a complete field
+extension.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="a2363fa4ef848f9783896321d1ec950e2fd9a00f" ref="ScottishEleven.problem11">Lean</lean>
+      <proof>
+        <title>Sketch of proof</title>
+        <p>
+          Choose <m>0&lt;r&lt;1</m> outside <m>2^{\mathbb Q}</m> and nested intervals
+<m>[a_n,b_n]</m> with endpoints in <m>2^{\mathbb Q}</m> and intersection <m>\{r\}</m>.
+In the bidisc put
+<me>F_n=YZ\prod_{i=1}^n(Z^i-1),\qquad
+ U_n=\{a_n\leq|Y|\leq b_n,\ |F_n|\leq a_n\}.</me>
+Let <m>V\to\bigcup_nU_n</m> be a map given by a morphism from an affinoid space <m>V</m> to the bidisc,
+and let <m>W_n\subset V</m> be the preimage of <m>U_0\cup\cdots\cup U_n</m>. Since the canonical reduction
+of <m>\cO(V)</m> is noetherian, there is <m>N</m> such that if the set where <m>|f|</m> attains its maximum
+<m>\rho(f)>0</m> lies in some <m>W_j</m>, then it lies in <m>W_N</m>. Apply this to <m>F_N</m>. Its norm lies in <m>2^{\mathbb Q}\cup\{0\}</m>, so it is different from <m>r</m>.
+If <m>\rho(F_N)>r</m>, then <m>|F_N|</m> attains its maximum only on some <m>W_j</m>, hence on <m>W_N</m>, where <m>|F_N|&lt;r</m>, a
+contradiction. If <m>\rho(F_N)&lt;a_M</m> with <m>M\ge N</m>, one checks that <m>V=W_M</m>. Hence
+<m>\bigcup_nU_n</m> is an admissible open.
+        </p>
+        <p>
+          Complete <m>\mathbb Q_2(t)</m> for the Gauss norm with <m>|t|=r</m>.
+After this extension, every classical point of the disc <m>Y=t</m> lies in some <m>U_n</m>:
+the reduction of <m>Z</m> is either zero or belongs to a finite multiplicative
+group, so <m>F_n</m> eventually has norm less than <m>r</m> at that point.
+However, the Gauss norm of every <m>F_n(t,Z)</m> is <m>r</m>, so the disc is not covered by finitely many of the <m>U_n</m>. This would be necessary if the
+morphism were an open immersion <xref ref="bib-SBNotes" detail="\texttt{notes/Problem11Lean.md}"/>.
+        </p>
+      </proof>
+    </theorem>
+    <p>
+      The formal statement concerns the union of the Laurent domains <m>U_n</m> and the extension of
+scalars on each <m>U_n</m>. Its translation into a statement about rigid spaces uses the
+description of extension of scalars by gluing <xref ref="bib-ConradComponents" detail="Section 3.1"/>.
+    </p>
+  </subsection>
+</section>
