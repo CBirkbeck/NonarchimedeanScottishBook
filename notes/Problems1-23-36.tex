@@ -181,30 +181,30 @@ conclusions are incompatible on a field. This proves the theorem.
 \begin{itemize}
 \tightlist
 \item
-  \href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/UniformNormalize.lean}{UniformNormalize.lean},
-  \href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/UniformSup.lean}{UniformSup.lean},
-  \href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/UniformMetric.lean}{UniformMetric.lean} and
-  \href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/UniformChange.lean}{UniformChange.lean}
+  \href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Questions/Q01/UniformNormalize.lean}{UniformNormalize.lean},
+  \href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Questions/Q01/UniformSup.lean}{UniformSup.lean},
+  \href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Questions/Q01/UniformMetric.lean}{UniformMetric.lean} and
+  \href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Questions/Q01/UniformChange.lean}{UniformChange.lean}
   handle the change of norm.
 \item
-  \href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/UniformPerturb.lean}{UniformPerturb.lean}
+  \href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Questions/Q01/UniformPerturb.lean}{UniformPerturb.lean}
   proves (1).
 \item
-  \href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/UniformFactor.lean}{UniformFactor.lean}
+  \href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Questions/Q01/UniformFactor.lean}{UniformFactor.lean}
   chooses the scalars and constructs the rational factors.
 \item
-  \href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/UniformProduct.lean}{UniformProduct.lean}
+  \href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Questions/Q01/UniformProduct.lean}{UniformProduct.lean}
   proves uniform convergence and the contradiction in
   \texttt{rigidity}.
 \item
-  \href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/UniformMain.lean}{UniformMain.lean} deduces
+  \href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Questions/Q01/UniformMain.lean}{UniformMain.lean} deduces
   \texttt{LocalPerfectoid.ScottishBook.problem1} with equality of
   topologies and completeness for the resulting norm.
 \item
-  \href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/UniformStatements.lean}{UniformStatements.lean}
+  \href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Questions/Q01/UniformStatements.lean}{UniformStatements.lean}
   checks the standalone statement and proves nontriviality for
   nondiscrete fields.
-  \href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/UniformHuber.lean}{UniformHuber.lean} also
+  \href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Questions/Q01/UniformHuber.lean}{UniformHuber.lean} also
   deduces the result from boundedness of the power-bounded elements.
 \end{itemize}
 
@@ -221,18 +221,18 @@ and disproves necessity in 36. For a continuous endomorphism the
 condition \(f(t)\) algebraic over \(E\) is sufficient. Without
 continuity there is even a nonsurjective endomorphism fixing \(t\).
 
-\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/TameMain.lean}{The Lean statements} are in the
+\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Shared/TameMain.lean}{The Lean statements} are in the
 namespace \texttt{LocalPerfectoid.ScottishBook}. The formalisation
 constructs \(K\) for every prime in
-\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/TameModel.lean}{TameModel}. It proves that the
+\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Shared/TameModel.lean}{TameModel}. It proves that the
 closure of the field generated over \(F\) by the algebraic constants and
 the prime-to-\(p\) roots of \(t\) equals the closure of the union of
 finite separable extensions of \(F\) in \(K\) with ramification index
 prime to \(p\). The index in
-\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/TameIndex.lean}{TameIndex} is the relative
+\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Shared/TameIndex.lean}{TameIndex} is the relative
 index of the two multiplicative value groups. The residue field of \(F\)
 is finite, hence perfect.
-\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/TameSeparable.lean}{TameSeparable} checks
+\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Shared/TameSeparable.lean}{TameSeparable} checks
 separability explicitly.
 
 \subsection{1. When is a continuous substitution
@@ -264,8 +264,8 @@ exist a nonzero \(P\in\mathbf F_p(x)[T]\) and \(j>0\) such that
 A root within distance \(<r\) gives the inequality by substitution.
 Conversely if all roots are at distance at least \(r\), expansion into
 linear factors gives \(|c_j|r^j\le |P(t)|\) for every \(j\). See
-\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/TameRoot.lean}{TameRoot} and
-\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/TameImage.lean}{TameImage}.
+\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Shared/TameRoot.lean}{TameRoot} and
+\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Shared/TameImage.lean}{TameImage}.
 
 \clearpage\subsection{2. An automorphism escaping the tame
 field}\label{an-automorphism-escaping-the-tame-field}
@@ -294,7 +294,7 @@ and
 
 This contradicts the prime-to-\(p\) denominator bound for \(E\). The
 value group is unchanged by completion. See
-\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/TameEscape.lean}{TameEscape}.
+\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Shared/TameEscape.lean}{TameEscape}.
 
 \textbf{Surjectivity.} For \(n\ge1\) put
 
@@ -314,8 +314,8 @@ with
 \]
 
 Thus \(t\in H\). See
-\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/TameRecover.lean}{TameRecover} and
-\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/TameEmbed.lean}{TameEmbed}.
+\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Shared/TameRecover.lean}{TameRecover} and
+\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Shared/TameEmbed.lean}{TameEmbed}.
 
 \subsection{3. Separation from p-th powers}\label{sufficiency-by-frobenius-descent}
 
@@ -340,7 +340,7 @@ its roots belong to \(H\), and \(D'(z)=e z^{e-1}Q(z)^p\ne0\). Hence
 \]
 
 This uniform bound passes to \(L\). See
-\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/TameSeparate.lean}{TameSeparate}.
+\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Shared/TameSeparate.lean}{TameSeparate}.
 
 \clearpage\subsection{4. Descent through Frobenius} We have \(E=E^p(t)\). Indeed \(E^p\) is complete, so
 its finite extension \(E^p(t)\) is closed. It contains the algebraic
@@ -367,9 +367,9 @@ Every nonzero element of this intersection has valuation zero, since
 \(\bigcap_n p^n\mathbf Z_{(p)}=0\). Thus the nonzero constant term of
 \(P\) has norm one and dominates all the other terms at \(x\). This
 contradicts \(0<|x|<1\) and \(P(x)=0\). See
-\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/TameBasis.lean}{TameBasis},
-\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/TameDescent.lean}{TameDescent} and
-\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/TameTrivial.lean}{TameTrivial}.
+\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Shared/TameBasis.lean}{TameBasis},
+\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Shared/TameDescent.lean}{TameDescent} and
+\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Shared/TameTrivial.lean}{TameTrivial}.
 
 \subsection{5. Abstract field maps}\label{abstract-field-maps}
 
@@ -380,7 +380,7 @@ onto a proper subset of itself and extend the resulting embedding of
 rational function fields to an embedding of their algebraic closures.
 Its image misses any omitted basis element. This gives a nonsurjective
 endomorphism fixing \(t\), necessarily discontinuous by §§3--4. See
-\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/TameAbstract.lean}{TameAbstract}.
+\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Shared/TameAbstract.lean}{TameAbstract}.
 
 The identity has the same value at \(t\) as this proper embedding. Hence
 \textbf{no condition on \(f(t)\) alone} characterises abstract
@@ -390,9 +390,9 @@ when \(K\) is algebraic over \(\mathbf F_p(f(S))\). Indeed the image of
 \(f\) is itself algebraically closed and contains this field. The
 converse follows by applying the automorphism to algebraic relations.
 
-\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/FieldQuestions.lean}{FieldQuestions} states the
+\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Shared/FieldQuestions.lean}{FieldQuestions} states the
 questions separately.
-\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/TameStatements.lean}{TameStatements} proves
+\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Shared/TameStatements.lean}{TameStatements} proves
 existence and uniqueness of the specified \(E\) and checks the answers
 against those statements.
 

@@ -4,7 +4,7 @@ Let $p$ be prime, $F=\mathbf F_p((t))$, $K=\widehat{\overline F}$ and $E=\wideha
 
 **Results.** There is an isometric automorphism $f$ of $K$ for which $f(t)$ is transcendental over $E$. This answers 23 negatively and disproves necessity in 36. For a continuous endomorphism the condition $f(t)$ algebraic over $E$ is sufficient. Without continuity there is even a nonsurjective endomorphism fixing $t$.
 
-[The Lean statements](../LocalPerfectoid/TameMain.lean) are in the namespace `LocalPerfectoid.ScottishBook`. The formalisation constructs $K$ for every prime in [TameModel](../LocalPerfectoid/TameModel.lean). It proves that the closure of the field generated over $F$ by the algebraic constants and the prime-to-$p$ roots of $t$ equals the closure of the union of finite separable extensions of $F$ in $K$ with ramification index prime to $p$. The index in [TameIndex](../LocalPerfectoid/TameIndex.lean) is the relative index of the two multiplicative value groups. The residue field of $F$ is finite, hence perfect. [TameSeparable](../LocalPerfectoid/TameSeparable.lean) checks separability explicitly.
+[The Lean statements](../LocalPerfectoid/Shared/TameMain.lean) are in the namespace `LocalPerfectoid.ScottishBook`. The formalisation constructs $K$ for every prime in [TameModel](../LocalPerfectoid/Shared/TameModel.lean). It proves that the closure of the field generated over $F$ by the algebraic constants and the prime-to-$p$ roots of $t$ equals the closure of the union of finite separable extensions of $F$ in $K$ with ramification index prime to $p$. The index in [TameIndex](../LocalPerfectoid/Shared/TameIndex.lean) is the relative index of the two multiplicative value groups. The residue field of $F$ is finite, hence perfect. [TameSeparable](../LocalPerfectoid/Shared/TameSeparable.lean) checks separability explicitly.
 
 ## 1. When is a continuous substitution onto?
 
@@ -18,7 +18,7 @@ $$
  P(t+Y)=\sum c_i Y^i,\qquad |P(t)|<|c_j|r^j.
 $$
 
-A root within distance $<r$ gives the inequality by substitution. Conversely if all roots are at distance at least $r$, expansion into linear factors gives $|c_j|r^j\le |P(t)|$ for every $j$. See [TameRoot](../LocalPerfectoid/TameRoot.lean) and [TameImage](../LocalPerfectoid/TameImage.lean).
+A root within distance $<r$ gives the inequality by substitution. Conversely if all roots are at distance at least $r$, expansion into linear factors gives $|c_j|r^j\le |P(t)|$ for every $j$. See [TameRoot](../LocalPerfectoid/Shared/TameRoot.lean) and [TameImage](../LocalPerfectoid/Shared/TameImage.lean).
 
 ## 2. An automorphism escaping the tame field
 
@@ -36,7 +36,7 @@ $$
  v(x^{p^r}-s_r^{p^r})=p^r q_{r+1}=p^r4^{r+1}+1/p\notin\mathbf Z_{(p)}.
 $$
 
-This contradicts the prime-to-$p$ denominator bound for $E$. The value group is unchanged by completion. See [TameEscape](../LocalPerfectoid/TameEscape.lean).
+This contradicts the prime-to-$p$ denominator bound for $E$. The value group is unchanged by completion. See [TameEscape](../LocalPerfectoid/Shared/TameEscape.lean).
 
 **Surjectivity.** For $n\ge1$ put
 
@@ -50,7 +50,7 @@ $$
  v(t-b_n)\ge p^n(q_{n+1}-q_n)+1\longrightarrow\infty.
 $$
 
-Thus $t\in H$. See [TameRecover](../LocalPerfectoid/TameRecover.lean) and [TameEmbed](../LocalPerfectoid/TameEmbed.lean).
+Thus $t\in H$. See [TameRecover](../LocalPerfectoid/Shared/TameRecover.lean) and [TameEmbed](../LocalPerfectoid/Shared/TameEmbed.lean).
 
 ## 3. Sufficiency by Frobenius descent
 
@@ -64,7 +64,7 @@ $$
  |t-(P(z)/Q(z))^p|\ge d |z|^{e-1}\ge d|t|.
 $$
 
-This uniform bound passes to $L$. See [TameSeparate](../LocalPerfectoid/TameSeparate.lean).
+This uniform bound passes to $L$. See [TameSeparate](../LocalPerfectoid/Shared/TameSeparate.lean).
 
 **Descent.** We have $E=E^p(t)$. Indeed $E^p$ is complete, so its finite extension $E^p(t)$ is closed. It contains the algebraic constants, and Bézout's identity for $e,p$ recovers $z$ from $z^p$ and $z^e=t$. Consequently $1,t,\ldots,t^{p-1}$ span $E$ over $E^p$. These same powers are independent over $L^p$, since $t\notin L^p$.
 
@@ -76,12 +76,12 @@ $$
 
 Independence implies each inner sum is zero. At least one of these polynomials is nonzero, giving $\deg_E y\le\deg_E x$. The reverse follows from $x=y^p$. Applying Frobenius to the coefficients of the minimal polynomial of $y$ therefore gives $P$. Iteration shows that every coefficient of $P$ lies in $\bigcap_n E^{p^n}$.
 
-Every nonzero element of this intersection has valuation zero, since $\bigcap_n p^n\mathbf Z_{(p)}=0$. Thus the nonzero constant term of $P$ has norm one and dominates all the other terms at $x$. This contradicts $0<|x|<1$ and $P(x)=0$. See [TameBasis](../LocalPerfectoid/TameBasis.lean), [TameDescent](../LocalPerfectoid/TameDescent.lean) and [TameTrivial](../LocalPerfectoid/TameTrivial.lean).
+Every nonzero element of this intersection has valuation zero, since $\bigcap_n p^n\mathbf Z_{(p)}=0$. Thus the nonzero constant term of $P$ has norm one and dominates all the other terms at $x$. This contradicts $0<|x|<1$ and $P(x)=0$. See [TameBasis](../LocalPerfectoid/Shared/TameBasis.lean), [TameDescent](../LocalPerfectoid/Shared/TameDescent.lean) and [TameTrivial](../LocalPerfectoid/Shared/TameTrivial.lean).
 
 ## 4. Abstract field maps
 
-The field $K$ is uncountable by completeness and the Baire category theorem. A transcendence basis over the countable field $\mathbf F_p(t)$ is therefore infinite. Map this basis injectively onto a proper subset of itself and extend the resulting embedding of rational function fields to an embedding of their algebraic closures. Its image misses any omitted basis element. This gives a nonsurjective endomorphism fixing $t$, necessarily discontinuous by §3. See [TameAbstract](../LocalPerfectoid/TameAbstract.lean).
+The field $K$ is uncountable by completeness and the Baire category theorem. A transcendence basis over the countable field $\mathbf F_p(t)$ is therefore infinite. Map this basis injectively onto a proper subset of itself and extend the resulting embedding of rational function fields to an embedding of their algebraic closures. Its image misses any omitted basis element. This gives a nonsurjective endomorphism fixing $t$, necessarily discontinuous by §3. See [TameAbstract](../LocalPerfectoid/Shared/TameAbstract.lean).
 
 The identity has the same value at $t$ as this proper embedding. Hence **no condition on $f(t)$ alone** characterises abstract automorphisms. There is a general criterion using more data. If $S$ is any transcendence basis over the prime field, then $f$ is onto exactly when $K$ is algebraic over $\mathbf F_p(f(S))$. Indeed the image of $f$ is itself algebraically closed and contains this field. The converse follows by applying the automorphism to algebraic relations.
 
-[FieldQuestions](../LocalPerfectoid/FieldQuestions.lean) states the questions separately. [TameStatements](../LocalPerfectoid/TameStatements.lean) proves existence and uniqueness of the specified $E$ and checks the answers against those statements.
+[FieldQuestions](../LocalPerfectoid/Shared/FieldQuestions.lean) states the questions separately. [TameStatements](../LocalPerfectoid/Shared/TameStatements.lean) proves existence and uniqueness of the specified $E$ and checks the answers against those statements.

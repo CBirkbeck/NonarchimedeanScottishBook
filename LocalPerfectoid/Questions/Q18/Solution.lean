@@ -1,0 +1,19 @@
+module
+
+public import LocalPerfectoid.Questions.Q18.Challenge
+public import LocalPerfectoid.Questions.Q18.EighteenTower
+public import LocalPerfectoid.Questions.Q18.EighteenMain
+public import LocalPerfectoid.Questions.Q18.EighteenEtale
+
+@[expose] public section
+noncomputable section
+
+open ScottishEighteen TauCeti TauCeti.Huber TauCeti.Perfectoid Topology Filter
+
+namespace ScottishBook.Question18
+
+theorem solution : Statement := by
+  exact @ScottishEighteen.perfectoid_iff_spectral
+
+end ScottishBook.Question18
+end

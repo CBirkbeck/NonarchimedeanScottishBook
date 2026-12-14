@@ -1,0 +1,25 @@
+module
+
+public import LocalPerfectoid.Questions.Q21.Challenge
+public import LocalPerfectoid.Questions.Q21.ResidueCriterion
+public import LocalPerfectoid.Shared.FibreStableResults
+
+@[expose] public section
+noncomputable section
+
+universe u
+open LocalPerfectoid.ScottishBook TauCeti.Huber TauCeti.Perfectoid
+
+namespace ScottishBook.Question21
+
+theorem counterexample : Counterexample.{u} := by
+  exact LocalPerfectoid.ScottishBook.problem6_and_21
+
+theorem rootCriterion : RootCriterion := by
+  exact @LocalPerfectoid.ScottishBook.problem21_ring
+
+end ScottishBook.Question21
+end
+
+#check LocalPerfectoid.ScottishBook.problem21_space
+#check LocalPerfectoid.ScottishBook.problem21_powers

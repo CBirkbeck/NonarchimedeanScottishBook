@@ -88,9 +88,9 @@ Completeness and the ultrametric inequality give a limit $y\in A$. At $\ell$ eve
 
 ## Lean correspondence
 
-* [UniformNormalize.lean](../LocalPerfectoid/UniformNormalize.lean), [UniformSup.lean](../LocalPerfectoid/UniformSup.lean), [UniformMetric.lean](../LocalPerfectoid/UniformMetric.lean) and [UniformChange.lean](../LocalPerfectoid/UniformChange.lean) handle the change of norm.
-* [UniformPerturb.lean](../LocalPerfectoid/UniformPerturb.lean) proves (1).
-* [UniformFactor.lean](../LocalPerfectoid/UniformFactor.lean) chooses the scalars and constructs the rational factors.
-* [UniformProduct.lean](../LocalPerfectoid/UniformProduct.lean) proves uniform convergence and the contradiction in `ScottishBookUniform.rigidity`.
-* [UniformMain.lean](../LocalPerfectoid/UniformMain.lean) deduces `LocalPerfectoid.ScottishBook.problem1` with equality of topologies and completeness for the resulting norm.
-* [UniformStatements.lean](../LocalPerfectoid/UniformStatements.lean) checks the standalone statement and proves nontriviality for nondiscrete fields. [UniformHuber.lean](../LocalPerfectoid/UniformHuber.lean) also deduces the result from boundedness of the power-bounded elements.
+* [UniformNormalize.lean](../LocalPerfectoid/Questions/Q01/UniformNormalize.lean), [UniformSup.lean](../LocalPerfectoid/Questions/Q01/UniformSup.lean), [UniformMetric.lean](../LocalPerfectoid/Questions/Q01/UniformMetric.lean) and [UniformChange.lean](../LocalPerfectoid/Questions/Q01/UniformChange.lean) handle the change of norm.
+* [UniformPerturb.lean](../LocalPerfectoid/Questions/Q01/UniformPerturb.lean) proves (1).
+* [UniformFactor.lean](../LocalPerfectoid/Questions/Q01/UniformFactor.lean) chooses the scalars and constructs the rational factors.
+* [UniformProduct.lean](../LocalPerfectoid/Questions/Q01/UniformProduct.lean) proves uniform convergence and the contradiction in `ScottishBookUniform.rigidity`.
+* [UniformMain.lean](../LocalPerfectoid/Questions/Q01/UniformMain.lean) deduces `LocalPerfectoid.ScottishBook.problem1` with equality of topologies and completeness for the resulting norm.
+* [UniformStatements.lean](../LocalPerfectoid/Questions/Q01/UniformStatements.lean) checks the standalone statement and proves nontriviality for nondiscrete fields. [UniformHuber.lean](../LocalPerfectoid/Questions/Q01/UniformHuber.lean) also deduces the result from boundedness of the power-bounded elements.

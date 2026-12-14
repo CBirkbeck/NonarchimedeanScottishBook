@@ -1,0 +1,18 @@
+module
+
+public import LocalPerfectoid.Questions.Q16.Challenge
+public import LocalPerfectoid.Questions.Q16.SixteenMain
+
+@[expose] public section
+noncomputable section
+
+universe u v
+open Set Topology OnePoint ScottishSixteen
+
+namespace ScottishBook.Question16
+
+theorem solution : Statement.{u,v} := by
+  exact @ScottishSixteen.kernel_obstruction
+
+end ScottishBook.Question16
+end

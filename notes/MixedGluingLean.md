@@ -1,6 +1,6 @@
 # Rational localisations and the mixed-characteristic counterexample
 
-For every prime $p$, [MixedGluing.lean](../LocalPerfectoid/MixedGluing.lean) proves the following statement over $K=\mathbf C_p$.
+For every prime $p$, [MixedGluing.lean](../LocalPerfectoid/Questions/Q02/MixedGluing.lean) proves the following statement over $K=\mathbf C_p$.
 
 There is a complete uniform Tate domain $A$ with an isometric embedding of $K$ whose nonempty spectrum $\operatorname{Spa}(A,A^\circ)$ has a cover indexed by eight rational opens. The restriction to each nonempty member is isomorphic as a pre-adic space to a sheafy, stably uniform affinoid perfectoid model. The ring $A$ is not perfectoid at any prime. For every pair of definition the original structure presheaf fails the sheaf condition. In particular $A$ is neither sheafy nor stably uniform.
 
@@ -22,7 +22,7 @@ Here $R[x_n]$ denotes an image ring. The rings are nested because $x_{n+1}^p=x_n
 $$
  g_0 x_n^i=g_n^{p^n-r} f_n^r x_0^m .
 $$
-Consequently $g_0D\subset R[x_0]$. The latter is bounded, by boundedness of the image of $R$ and of the powers of $x_0$. Since $g_0$ is a unit of $S$, this bounds $D$ simultaneously at all levels. See [FractionBounds.lean](../LocalPerfectoid/FractionBounds.lean).
+Consequently $g_0D\subset R[x_0]$. The latter is bounded, by boundedness of the image of $R$ and of the powers of $x_0$. Since $g_0$ is a unit of $S$, this bounds $D$ simultaneously at all levels. See [FractionBounds.lean](../LocalPerfectoid/Shared/FractionBounds.lean).
 
 ### Clearing relations
 
@@ -35,7 +35,7 @@ $$
  u_0u_j=c_j u_0+f b_0 u_{j+1},\qquad
  u_{i+1}u_j=c_j u_{i+1}+u_i u_{j+1}-c_i u_{j+1}.
 $$
-Each $u_i$ is therefore integral over $R$, hence belongs to $R$. The same follows for $f b_i$. This proves the estimate in [GaussRelation.lean](../LocalPerfectoid/GaussRelation.lean).
+Each $u_i$ is therefore integral over $R$, hence belongs to $R$. The same follows for $f b_i$. This proves the estimate in [GaussRelation.lean](../LocalPerfectoid/Shared/GaussRelation.lean).
 
 Choose a pseudouniformiser $w\in R$ with $w^{4p}\mid p$ in $R$. One can use the second compatible root of a pseudouniformiser $\pi$ with $\pi^p\mid p$. If $f_0$ is a unit in $A$, then $f_0\mid w^m$ in $R$ for some $m$ by topological nilpotence. For large $n$, $f_n^{p^n}=f_0$ divides $(w^p)^{p^n}$. Since $w^p/f_n$ lies in $A$ and its $p^n$-th power belongs to $R$, we have $f_n\mid w^p$ in $R$. The same argument applies if $g_0$ is a unit. For all sufficiently large $n$ the estimate gives
 $$
@@ -53,7 +53,7 @@ Choose a common sufficiently high level so that $a=E(x_n)$ and $a^p=w^{2p}H(x_n)
 $$
  w^p(E^p-w^{2p}H)=(g_nX-f_n)C,\qquad C\in R[X].
 $$
-Frobenius induces an isomorphism $R/(w^2)\to R/(w^{2p})$. Surjectivity follows from Frobenius surjectivity modulo $p$. Injectivity follows since $(a/w^2)^p\in R$ implies $a/w^2\in R$. Compose reduction modulo $w^{2p}$ with its inverse and then with the map into $D/(w^2)$. The resulting ring map sends $r^p$ to the class of $r$. Extend it to polynomials by sending $X$ to the class of $x_{n+1}$. The right side vanishes since $g_{n+1}x_{n+1}=f_{n+1}$, and the left side gives $wE(x_n)$ modulo $w^2$. Multiplication by $w$ is injective in $D$ because $w$ is a unit in $S$. This proves (1). See [RootPolynomial.lean](../LocalPerfectoid/RootPolynomial.lean) and [FractionStep.lean](../LocalPerfectoid/FractionStep.lean).
+Frobenius induces an isomorphism $R/(w^2)\to R/(w^{2p})$. Surjectivity follows from Frobenius surjectivity modulo $p$. Injectivity follows since $(a/w^2)^p\in R$ implies $a/w^2\in R$. Compose reduction modulo $w^{2p}$ with its inverse and then with the map into $D/(w^2)$. The resulting ring map sends $r^p$ to the class of $r$. Extend it to polynomials by sending $X$ to the class of $x_{n+1}$. The right side vanishes since $g_{n+1}x_{n+1}=f_{n+1}$, and the left side gives $wE(x_n)$ modulo $w^2$. Multiplication by $w$ is injective in $D$ because $w$ is a unit in $S$. This proves (1). See [RootPolynomial.lean](../LocalPerfectoid/Shared/RootPolynomial.lean) and [FractionStep.lean](../LocalPerfectoid/Shared/FractionStep.lean).
 
 For power-bounded $z\in S$, choose $N$ with $w^Nz^j\in D$ for all $j\geq 0$. If $N>3$, then $pN\geq 2p+N$ and
 $$
@@ -63,17 +63,17 @@ By (1) we can decrease $N$ by one. Thus $w^3 S^\circ\subset D$, proving uniformi
 $$
  z-(b/w^3)^p\in w^pD .
 $$
-The quotient $b/w^3$ is power-bounded since its $p$-th power is. Density extends the approximation to the separated completion. Its power-bounded elements can be approximated modulo $w^p$ in the unit ball by elements of $S^\circ$, since power-boundedness of elements of $S$ is detected in the completion. This gives the perfectoid criterion in [AlmostStep.lean](../LocalPerfectoid/AlmostStep.lean).
+The quotient $b/w^3$ is power-bounded since its $p$-th power is. Density extends the approximation to the separated completion. Its power-bounded elements can be approximated modulo $w^p$ in the unit ball by elements of $S^\circ$, since power-boundedness of elements of $S$ is detected in the completion. This gives the perfectoid criterion in [AlmostStep.lean](../LocalPerfectoid/Shared/AlmostStep.lean).
 
 ## 2. From a single fraction to arbitrary rational data
 
 Call an element a sharp if it admits a compatible sequence of $p$-power roots. The Lean predicate `Good` also permits multiplication by a unit whose two directions are power-bounded. For a single fraction of such elements, simultaneous scaling by a large power of $\pi$ makes both sequences integral. The ratio changes by a power-bounded unit with power-bounded inverse, so the same universal bounds apply.
 
-For a finite list of these fractions with common denominator $g$, first impose the single fraction $\pi^k/g$ with $k$ large enough that this is power-bounded on the given completed localisation. Such a $k$ exists because $g$ is invertible there. Now $g$ is a unit, so the other fractions can be imposed one at a time. At each step the map to the given completed localisation extends by the universal property. At the end the prescribed bounds also give a map from the given localisation into the tower. Their composite on the given localisation is the identity, by uniqueness. A continuous retract of a perfectoid Tate ring is perfectoid in this setting. Indeed both maps preserve power-bounded elements, so boundedness and the Frobenius approximation pass to the retract. See [SingleFraction.lean](../LocalPerfectoid/SingleFraction.lean), [ManyFractions.lean](../LocalPerfectoid/ManyFractions.lean) and [PerfectoidRetract.lean](../LocalPerfectoid/PerfectoidRetract.lean).
+For a finite list of these fractions with common denominator $g$, first impose the single fraction $\pi^k/g$ with $k$ large enough that this is power-bounded on the given completed localisation. Such a $k$ exists because $g$ is invertible there. Now $g$ is a unit, so the other fractions can be imposed one at a time. At each step the map to the given completed localisation extends by the universal property. At the end the prescribed bounds also give a map from the given localisation into the tower. Their composite on the given localisation is the identity, by uniqueness. A continuous retract of a perfectoid Tate ring is perfectoid in this setting. Indeed both maps preserve power-bounded elements, so boundedness and the Frobenius approximation pass to the retract. See [SingleFraction.lean](../LocalPerfectoid/Shared/SingleFraction.lean), [ManyFractions.lean](../LocalPerfectoid/Shared/ManyFractions.lean) and [PerfectoidRetract.lean](../LocalPerfectoid/Shared/PerfectoidRetract.lean).
 
 ### A sharp approximation that works before uniformity
 
-Fix an integral sharp pseudouniformiser $\pi$ with $\pi^p\mid p$. The central estimate in [SharpApproximation.lean](../LocalPerfectoid/SharpApproximation.lean) has the following form. Given $a\in A$ and $k\geq 0$, we can choose a sharp $a'$ such that for every continuous homomorphism $\rho:A\to B$ to a Tate ring and every unit $b\in B$,
+Fix an integral sharp pseudouniformiser $\pi$ with $\pi^p\mid p$. The central estimate in [SharpApproximation.lean](../LocalPerfectoid/Shared/SharpApproximation.lean) has the following form. Given $a\in A$ and $k\geq 0$, we can choose a sharp $a'$ such that for every continuous homomorphism $\rho:A\to B$ to a Tate ring and every unit $b\in B$,
 $$
  \frac{\rho(a)}b,\ \frac{\rho(\pi^k)}b\in B^\circ
  \quad\Longrightarrow\quad
@@ -113,11 +113,11 @@ In a complete separated Tate target, the estimate (2) is symmetric in $a$ and $a
 
 Choose $k$ as above for a chart with arbitrary denominator $g$ and numerators $f_i$. Approximate all of them with this same $k$ and form the new chart with denominator $g'$ and numerators $f_i',\pi^k$. On the original chart, (2) shows that $g'/g$ differs from $1$ by a topologically nilpotent element. Its inverse is power-bounded by the geometric series. The bounds for $f_i'/g'$ and $\pi^k/g'$ follow. Symmetry yields the reverse comparison. The same retraction argument now proves perfectoidness of the original chart. This proves stable uniformity, as the numerators of a rational chart in a Tate ring generate the unit ideal whenever their ideal is open.
 
-The relevant Lean results are in [ChangeBound.lean](../LocalPerfectoid/ChangeBound.lean), [ChangeChart.lean](../LocalPerfectoid/ChangeChart.lean) and [PerfectoidStable.lean](../LocalPerfectoid/PerfectoidStable.lean). They impose no common coefficient field and no hypothesis on a chosen presentation of a completed rational localisation.
+The relevant Lean results are in [ChangeBound.lean](../LocalPerfectoid/Shared/ChangeBound.lean), [ChangeChart.lean](../LocalPerfectoid/Shared/ChangeChart.lean) and [PerfectoidStable.lean](../LocalPerfectoid/Shared/PerfectoidStable.lean). They impose no common coefficient field and no hypothesis on a chosen presentation of a completed rational localisation.
 
 ## 4. The mixed-characteristic sparse ring and the incompatible global quotient
 
-Return to $K=\mathbf C_p$. The [sparse monoid](../LocalPerfectoid/Sparse.lean) is the one described in the [characteristic-$p$ proof](../PROOF.md). Write $G=\mathbf Z[1/p]$. Choose $w\in K$ with $|p|<|w|^2<1$ and compatible $p$-power roots $\lambda_i$ of $\lambda_0=w^2$. In a Gauss algebra on a coordinate $P$ with all exponents in $G$, put
+Return to $K=\mathbf C_p$. The [sparse monoid](../LocalPerfectoid/Shared/Sparse.lean) is the one described in the [characteristic-$p$ proof](../PROOF.md). Write $G=\mathbf Z[1/p]$. Choose $w\in K$ with $|p|<|w|^2<1$ and compatible $p$-power roots $\lambda_i$ of $\lambda_0=w^2$. In a Gauss algebra on a coordinate $P$ with all exponents in $G$, put
 $$
  Q_r=\lim_{n\to\infty}(\lambda_{n+r}-P^{1/p^{n+r}})^{p^n},
  \qquad Q=Q_0.
@@ -136,7 +136,7 @@ where $M$ is the sparse monoid. The norm is multiplicative. The degree-zero part
 
 These inequalities cover all ranks by the ultrametric inequality and the product identities for opposite signs. On each inner chart all positive-degree monomials vanish by the sparse shift estimate. For example on an inner $P$ chart any such monomial has image divisible by $P^N$ with a uniformly bounded quotient for every $N$. Here $P$ is topologically nilpotent, so this image is zero. The chart map factors through the degree-zero comparison algebra.
 
-On an outer chart the map factors through the comparison algebra allowing all grid exponents in positive degree while retaining the same degree-zero part. The shift argument bounds the map after combining terms at each fixed $(i,j,d)$, which accounts for all cancellations among powers of $P,Q$. The two comparison algebras are perfectoid by taking roots modulo $p$ in their coefficient blocks. For the degree-zero blocks the coefficient disc uses nonnegative powers of $P$ and contains every nonnegative grid power of $Q$ by the limit formula. These arguments appear in [MixedInner](../LocalPerfectoid/MixedInner.lean), [MixedOuter](../LocalPerfectoid/MixedOuter.lean) and [MixedBase](../LocalPerfectoid/MixedBase.lean). The chart is a continuous retract of the corresponding rational localisation of its comparison algebra. The coordinates here satisfy the compatible-root condition up to integral units, so [MixedCharts](../LocalPerfectoid/MixedCharts.lean) already uses the finite-fraction theorem from Section 2. General rational stability from Section 3 supplies sheafiness and stable uniformity of the chart models.
+On an outer chart the map factors through the comparison algebra allowing all grid exponents in positive degree while retaining the same degree-zero part. The shift argument bounds the map after combining terms at each fixed $(i,j,d)$, which accounts for all cancellations among powers of $P,Q$. The two comparison algebras are perfectoid by taking roots modulo $p$ in their coefficient blocks. For the degree-zero blocks the coefficient disc uses nonnegative powers of $P$ and contains every nonnegative grid power of $Q$ by the limit formula. These arguments appear in [MixedInner](../LocalPerfectoid/Shared/MixedInner.lean), [MixedOuter](../LocalPerfectoid/Shared/MixedOuter.lean) and [MixedBase](../LocalPerfectoid/Shared/MixedBase.lean). The chart is a continuous retract of the corresponding rational localisation of its comparison algebra. The coordinates here satisfy the compatible-root condition up to integral units, so [MixedCharts](../LocalPerfectoid/Shared/MixedCharts.lean) already uses the finite-fraction theorem from Section 2. General rational stability from Section 3 supplies sheafiness and stable uniformity of the chart models.
 
 The element $\zeta=Z^{1/p}$ in the ambient field is at distance at least one from every finite sum defining $A$. Indeed in a term contributing to $(i,j,d)=(0,0,1/p)$ the sparse gap gives $m,n\geq 1$. Evaluation at $P=0$ kills its coefficient, whereas the coefficient of $\zeta$ evaluates to $1$. Coefficient projection and evaluation are contractive. Thus $\zeta\notin A$. An integral $p$-th root of $Z$ modulo $p$ would be at distance strictly less than one from $\zeta$ by the binomial estimate. This rules out perfectoidness at $p$. No other prime is topologically nilpotent.
 
@@ -157,4 +157,4 @@ All names below lie in `LocalPerfectoid.ScottishBook`.
 | `problem2_mixed_obstruction` and `problem2_obstruction_C2` | The uniform counterexample over $\mathbf C_p$ and its closed instance at $p=2$ |
 | `problem28_stable_Cp` and `problem28_stable_C2` | A nonflat completed rational localisation over $\mathbf C_p$ with both rings stably uniform, sheafy and perfectoid |
 
-[MixedSpace.lean](../LocalPerfectoid/MixedSpace.lean) uses the isomorphism between a rational restriction and the spectrum of its completed localisation with the completed integral subring. The field embedding into the chart model is the composite through $A$. [MixedGluing.lean](../LocalPerfectoid/MixedGluing.lean) proves the local-to-global divisibility lemma for the actual presentation presheaf and applies it to $a,d_0$.
+[MixedSpace.lean](../LocalPerfectoid/Shared/MixedSpace.lean) uses the isomorphism between a rational restriction and the spectrum of its completed localisation with the completed integral subring. The field embedding into the chart model is the composite through $A$. [MixedGluing.lean](../LocalPerfectoid/Questions/Q02/MixedGluing.lean) proves the local-to-global divisibility lemma for the actual presentation presheaf and applies it to $a,d_0$.
