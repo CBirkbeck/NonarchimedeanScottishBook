@@ -17,6 +17,24 @@ In the formula, `f.spaComap` is the usual contravariant map on spectra and
 field at `x`. The last equality is the compatibility condition; an arbitrary
 abstract isomorphism of residue fields would not suffice. The target ring may
 lie in any universe `u`; it is not assumed complete or Hausdorff.
+
+## The problem as posed
+
+Problem 35 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, 29 October 2020 (wording lightly edited):
+
+Let `(A, A⁺)` be a Tate Huber pair. Is there always a map to a stably uniform
+Huber pair `(B, B⁺)` inducing a homeomorphism of adic spectra and isomorphisms
+of completed residue fields?
+
+## What was known before
+
+Kedlaya notes that one can construct a specific pair from `(A, A⁺)` which must
+be `(B, B⁺)` if the latter exists, and suggests using it to look for a
+counterexample. We found no earlier answer.
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

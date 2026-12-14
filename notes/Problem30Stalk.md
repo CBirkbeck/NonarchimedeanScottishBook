@@ -1,0 +1,346 @@
+# Problem 30. A one-dimensional domain with a nonnoetherian analytic stalk
+
+**Negative answer, in every positive characteristic.** For every prime $p$
+there is a complete strongly noetherian Tate **domain** $A$ of Krull dimension
+one and a rank-one point $x$ of $\operatorname{Spa}(A,A^\circ)$ with support
+zero such that, for $S=\mathcal O_{X,x}$ and its maximal ideal $\mathfrak m$,
+
+* $S$ has dimension zero and $z^p=0$ for every $z\in\mathfrak m$,
+* $\mathfrak m$ is not nilpotent,
+* $\dim_{\kappa(x)}\mathfrak m/\mathfrak m^2=\aleph_0$, where $\kappa(x)=S/\mathfrak m$.
+
+In particular $S$ is not noetherian. The global norm is nonuniform. This
+example does not answer the question with a uniformity assumption.
+
+This proof develops the [ordinary exponent construction](review/Problem30Ordinary.md)
+and the [patching method](review/Problem30.md). We identify actual completed
+rational neighbourhoods and compute the stalk directly. Section 7 also
+supplies every witness for the existing [Lean criterion](../LocalPerfectoid/Questions/Q30/ThirtyDual.lean).
+The analytic construction and its strong noetherianity below are mathematical
+proofs outside Lean.
+
+## 1. The radii and the derivations
+
+Take $a=1$, $b=2+\sum_{j\ge1}4^{-j!}$ and write the truncation through $j=i$
+as $r_i=h_i/L_i$ with $L_i=4^{i!}$. Then $a<r_1<r_2<\cdots\to b$,
+$b$ is irrational by the unbounded gaps in its base-four digits, and
+$\sum_i(bL_i-h_i)<\infty$ since the scaled tails are at most
+$2\cdot4^{-i\cdot i!}$. Choose irrational $s_i\in(r_i,r_{i+1})$.
+
+Let $k$ be rational over $\mathbf F_p$ on disjoint sets of variables indexed
+by $i\ge1$, and put $K=k((\pi))$, $|\pi|=e^{-1}$. We specify the variables
+and commuting derivations $D_i$ on $k[\pi^{\pm1},T^{\pm1},Y_1,\ldots,Y_n]$.
+They kill $\pi,T,Y$ and all variables with other indices. Write
+$|\pi^d T^m|_s=e^{-d+sm}$ and give $Y$ unit weight.
+
+Start at index $i$ with $u_{i,n}$ for $n\ge0$ and
+$$D_i u_{i,n}=\pi^{\lceil s_i n\rceil}T^n.$$
+In particular $D_i u_{i,0}=1$. At each of countably many stages, for each
+monomial $f$ in the variables so far at this index and each pair of integers
+$h,L$ with $L>0$, add a fresh variable $w$ with
+$$
+ D_iw=
+ \begin{cases}
+   \pi^h T^L D_i f & h/L>s_i,\\
+   \pi^{-h} T^{-L}(D_i f)_{\ge L} & h/L<s_i .
+ \end{cases}
+$$
+The truncation keeps degrees in $T$ at least $L$. These assignments involve
+only earlier symbols. Each derivative of a variable has nonnegative $T$-degrees
+and norm at most one at $s_i$, by induction. The Leibniz and quotient rules
+give the same assertions on $k$, since nonzero constants in $k$ have norm
+one. Distinct $D_i$ commute by disjointness. No condition on $D_i^2$ is used.
+
+## 2. Banach rings with derivative constraints
+
+For a compact interval $I=[l,r]\subseteq[a,b]$ let $R_I(n)$ consist of
+restricted Laurent series $\sum c_{m,\nu}T^mY^\nu$ over $K$ with
+$m\in\mathbf Z$, $\nu\in\mathbf N^n$ and
+$|c_{m,\nu}|\max(e^{lm},e^{rm})\to0$ off finite sets. The norm is the
+maximum of the endpoint Gauss norms. At each $s\in I$ the Gauss norm is
+multiplicative, by breaking ties by a monomial order on finite sums and
+passing to limits. Restrictions are injective by uniqueness of coefficients.
+Write a singleton as a subscript $s$. For $r\le s_i$, $D_i$ extends
+contractively by density. On a common such interval all products $D_J$ of
+distinct contractive derivatives form a null family on each input, first on
+polynomials over $k[\pi^{\pm1}]$ and then by approximation.
+
+Inside the Banach algebra of restricted sums
+$\sum_J g_J\epsilon_J$ over $R_I(n)$ use the supremum norm, $J$ ranging over
+finite subsets of positive integers, with commuting $\epsilon_i^2=0$ and
+$\epsilon_J=\prod_{i\in J}\epsilon_i$. Define $A_I(n)$ by the closed equations
+$$
+      g_{J\cup\{i\}}=D_i g_J\quad\text{on } I\cap(-\infty,s_i],
+      \qquad i\notin J,
+$$
+omitting empty intervals. Leibniz proves closure under products. For any $g$
+we have $g^p=g_\varnothing^p$ by continuity from finite sums. All these
+algebras are Banach over $F=\mathbf F_p((\pi))$. We use this **smaller**
+field for open mapping, since constants from $k$ can have nonzero derivatives.
+Regrouping null families gives $A_I(n)=A_I(0)\langle Y_1,\ldots,Y_n\rangle$.
+
+An index $i$ with $s_i<l$ is free. When $l<b$ there are finitely many of
+these. The ring is the finite free extension of its subring omitting the
+free coordinates by adjoining those square-zero variables. In that subring
+the empty component is injective by induction on $|J|$ and injectivity of
+restriction to any nonempty interval. In particular $A=A_{[a,b]}(0)$ is a
+domain. It is complete and Tate, with unit ball as ring of definition and
+topologically nilpotent unit $\pi$. Away from all $s_i$ and $b$, on any
+interval avoiding them, the ring is just $R_I(n)$ with the finitely many
+free square-zero variables adjoined. Indeed all other components are the
+contractive mixed derivatives of these free components. This identification
+is isometric, also at a rational singleton.
+
+For finite polynomials over $k[\pi^{\pm1}]$ the **graph lift**
+$H\mapsto\sum_J D_JH\,\epsilon_J$ is defined on every interval. It is a
+finite sum and multiplicative, by commutation and the iterated Leibniz rule.
+
+## 3. Exactness at rational cuts
+
+For $l<t<r$, $t$ rational, we prove strict exactness of
+$$
+ 0\longrightarrow A_{[l,r]}(n)\longrightarrow
+ A_{[l,t]}(n)\oplus A_{[t,r]}(n)
+ \xrightarrow{\mathrm{difference}} A_t(n)\longrightarrow 0. \tag{1}
+$$
+Matching is coefficientwise. Both restrictions have dense image. For
+$i\in P=\{i:s_i<t\}$ the graph lift of
+$u_{i,n}\pi^{-\lceil s_i n\rceil} T^{-n}$ tends to $\epsilon_i$ at $t$.
+Thus the closure contains all free variables. For a polynomial $H$ its
+graph lift has free components $D_JH$ for $J\subset P$. Multiplying such
+lifts by $\epsilon_J$ and working downwards in $|J|$ isolates every
+polynomial in every free component.
+
+Here is the uniform estimate for surjectivity. For $i\in P$ choose
+$s_i<h'_i/L'_i<t$. For $i\notin P$ keep $h_i,L_i$ above except for finitely
+many changes to ensure $t<h_i/L_i<s_i$. With positive denominators we have
+$$
+ \gamma=\inf\big(\{tL'_i-h'_i:i\in P\}\cup
+                  \{h_i-tL_i:i\notin P\}\big)>0,\qquad
+ C=\sum_{i\in P}(h'_i-aL'_i)+\sum_{i\notin P}(bL_i-h_i)<\infty.
+$$
+For the first assertion use $h_i/L_i\to b>t$. The second is the scaled tail
+estimate of §1.
+
+Prescribe a free component $J\subseteq P$. Expand its coefficients in $\pi$.
+The basic terms are
+$$
+ H=\pi^d c^p T^mY^\nu\prod_{i\in E}f_i ,
+$$
+where $E$ is finite, $0\ne c\in k$ and each $f_i$ is a single monomial in
+variables at $i$. Indeed write a rational function $u/v$ as
+$uv^{p-1}/v^p$ and expand the numerator, grouping by index. No term costs
+more than the original coefficient. This grouping is essential for a bound
+independent of degrees.
+
+* For $m\ge0$, on the left replace $f_i$ for $i\in E\cap P$ by
+  $f_i-\pi^{-h'_i}T^{-L'_i}w$, using the first assignment of §1. Its
+  derivative vanishes. The correction costs at most $e^{-\gamma}$ at $t$
+  and $e^{h'_i-aL'_i}$ on the left. All remaining derivatives are
+  contractive there. Take the full graph lift of the modified term and
+  multiply by $\prod_{i\in J}(u_{i,0}+\epsilon_i)$. The norm is at most
+  $e^C|H|_t$. At $t$ the $J$-component is the modified term and additional
+  free components occur only at proper subsets of $J$.
+* For $m<0$, on the right replace $f_i$ for $i\in E\setminus P$ by
+  $f_i-\pi^{h_i}T^{L_i}w$, using the second assignment. Its derivative is
+  $(D_i f_i)_{<L_i}$, bounded by $e^{(b-s_i)L_i}\le e^{bL_i-h_i}$ on the
+  right. The correction costs at most $e^{-\gamma}$ at $t$ and
+  $e^{bL_i-h_i}$ on the right. Take the graph lift using only indices
+  outside $P$, multiply by $\epsilon_J$, and negate for the difference
+  map. Indices in $P$ are free throughout the right interval. The same
+  bound $e^C|H|_t$ holds and only the desired free component occurs at $t$.
+
+The residual in component $J$ expands into finitely many terms of the same
+kind of norm at most $e^{-\gamma}|H|_t$. Repeat according to the current
+sign of $m$. At depth $j$ the bound decays by $e^{-j\gamma}$, so the lifts
+converge with the original uniform bound. Sum over the null family and
+correct the smaller components in descending order of cardinality. This
+proves (1). Strictness also follows from open mapping over $F$.
+
+## 4. Quotients and patching
+
+For $g$ with nonzero empty component multiplication by $g$ is a closed
+embedding on every subinterval. Multiplication by $g^p$ acts componentwise
+and is bounded below by the smaller of the two positive endpoint norms of
+$g_\varnothing^p$. Boundedness of multiplication by $g^{p-1}$ gives the
+claim. Hence $C_I=A_I(n)/(g)$ is Banach, and (1) stays exact modulo $g$
+by the snake lemma, with dense restrictions to the overlap.
+
+For either side $J$ of a cut $t=h/L$, use $u=\pi^{-h}T^{-L}$ on the left
+and $u=\pi^hT^L$ on the right. Its norm is one at $t$ and greater than one
+at the other endpoint. Then
+$$
+ A_J(n)\langle U\rangle/(U-u)\simeq A_t(n). \tag{2}
+$$
+Multiplication by $U-u$ is bounded below by one on each component by the
+endpoint Gauss norms, so the quotient is complete. Polynomials reduce to
+constants. The quotient norm of a constant $z$ is at least $\|z\|_t$ by
+evaluation and at most $\|u^{-N}z\|_J$ by the representative
+$U^Nu^{-N}z$. The latter tends to $\|z\|_t$. Density proves (2), and
+coefficientwise lifting gives $C_t=C_J\langle U\rangle/(U-u)$.
+
+If $C_J$ is noetherian, its map to $C_t$ is flat. Here are the details.
+Submodules of finite free modules over a noetherian Banach $F$-algebra $C$
+are closed. Choose finite generators for the closure, and approximate them
+by elements of the submodule. The original surjection from a finite free
+module has bounded lifts by open mapping. Perturbing its generators by less
+than half the inverse lifting bound leaves it surjective, by geometric
+iteration. Thus the closure is contained in the submodule. Finite modules
+accordingly have quotient Banach topologies with all maps strict, by
+presentations and open mapping. Taking null sequences is exact on them and
+equals tensoring with $C\langle U\rangle$ by finite presentation. This gives
+flatness of the series algebra. Multiplication by $U-u$ on such sequences
+is injective by the coefficient recurrence since $u$ is a unit. The resulting
+two-term flat resolution proves vanishing of first Tor with every finite
+module, hence the asserted flatness.
+
+Suppose both side quotients are noetherian. The overlap $C_t$ is noetherian
+by the rational singleton description in §5 below. For any finite tuple
+in the fibre product, the two modules of relations map densely into the
+overlap relation module by flatness and density of the coefficient maps.
+Their difference is onto. Indeed choose generators of the overlap relation
+module, which is a closed kernel in a finite free module. Open mapping
+gives bounded lifts to coefficients in these generators. Split the
+coefficients into differences with a uniform bound by (1) modulo $g$.
+Approximating each generator by relations from both sides now yields the
+desired difference to within half the original norm, provided the generator
+errors are smaller than half the inverse product of the two lifting bounds.
+Iterating proves surjectivity.
+
+For any ideal in the fibre product choose a finite tuple from it generating
+both extended ideals. For each element of the ideal the two coefficient
+vectors expressing it differ on the overlap by a relation. Subtract the
+just-constructed lifts of this relation from the vectors. They now glue.
+This proves noetherianity of the quotient on the union.
+
+## 5. Strong noetherianity and dimension
+
+When the endpoints $l=h/L,r=j/L$ are rational, $R_I(n)$ is finite over
+the image of $K\langle Y,U,V\rangle$ with $U=\pi^jT^L$ and
+$V=\pi^{-h}T^{-L}$. Group exponents by residue modulo $L$ and separate
+positive and negative multiples of $L$. The remaining bounded powers of
+$T$ change weights by a bounded factor, so the resulting series are
+restricted. This proves noetherianity by the Tate algebra theorem, also
+at a rational singleton. For $n=0$ the dimension is at most one since
+$UV=\pi^{j-h}$, using the ordinary dimension theorem for the two-variable
+Tate algebra.
+
+Induct on $n$ for nondegenerate intervals with rational left endpoint and
+right endpoint rational or $b$. It suffices to show $A_I(n)/(g)$ noetherian
+for each $g$ with nonzero empty component. Indeed remove the finitely many
+free variables. The remaining ring injects into $R_I(n)$, and each of its
+nonzero principal quotients is a quotient of the corresponding $A_I(n)/(g)$
+by killing the free variables. Choosing a nonzero member of any nonzero
+ideal now proves finite generation. Restore the free variables by a finite
+extension.
+
+Away from the thresholds and $b$ use small rational intervals and the
+ordinary description of §2. At $s=s_i$ or $b$, irrationality gives just one
+pair of exponents of $\pi,T$ among the leading terms of $g^p$. Divide by
+that monomial. On a sufficiently small closed neighbourhood the result is
+a nonzero polynomial $P(Y)$ over $k^p$ plus an error of norm strictly below
+one. Indeed only finitely many terms can compete by the null family
+condition on $I$. The estimate holds in the constrained norm itself since
+$g^p$ and this polynomial have only empty components.
+
+For $n=0$ the result is a unit. For $n>0$ use the isometric substitution
+$Y_j\mapsto Y_j+Y_n^{m_j}$ for $j<n$ with powers large enough to separate
+the weighted degrees of the finitely many monomials. The leading coefficient
+in $Y_n$ is now a nonzero element of $k^p$. Divide by it. Division by the
+monic polynomial part is contractive on polynomials, extends to restricted
+series, and geometric iteration corrects the strictly smaller error. Thus
+the quotient by $g^p$ is finite over $A_J(n-1)$ on each sufficiently small
+interval $J$. The same holds modulo $g$. Take a finite subdivision with
+rational interior cuts subordinate to these neighbourhoods and patch by §4.
+This proves the induction.
+
+In fact for $n=0$ every nonzero principal quotient of $A$ is Artinian.
+In the preceding subdivision choose the interior cuts to avoid ties for
+the dominant exponent of $g_\varnothing$. Only finitely many ties occur
+since only finitely many Laurent terms can dominate on the compact interval.
+At those cuts $g$ is a unit, by the same monomial argument applied to
+$g^p$. Thus (1) modulo $g$ identifies the quotient with the finite product
+of the local quotients. They are zero near the irrational thresholds and
+$b$. Elsewhere the ordinary annulus is a domain of dimension at most one
+and $g_\varnothing\ne0$, so its quotient by $g_\varnothing^p$ is Artinian,
+as is any finite algebra over it. Finally $1-\pi T$ is nonzero and vanishes
+under empty-component evaluation at $T=\pi^{-1}$ at the left endpoint.
+Thus $A$ is not a field and has dimension exactly one.
+
+## 6. The actual stalk
+
+Take $x$ given by the empty component at $b$. The Gauss ring $R_b(0)$ is a
+complete field by the unique largest monomial and geometric inversion.
+The evaluation $\rho:A\to R_b(0)$ is continuous and injective, and sends
+power-bounded elements into the unit ball.
+
+For rational $t=h/L\in(a,b)$ put $u=\pi^{-h}T^{-L}$. The rational
+neighbourhood $|u|\le1$ has ring **exactly** $A_{[t,b]}(0)$. To see this,
+adjoin the Tate variable $U$ throughout (1), and take the cokernels of
+multiplication by $U-u$. The multipliers are injective by the coefficient
+recurrence. On the left the cokernel is $A_t(0)$ by (2), on the right it
+is $A_{[t,b]}(0)$ by bounded evaluation, and on the overlap it is $A_t(0)$
+again. The left-to-overlap map is the identity in these descriptions.
+The snake lemma therefore identifies the global algebraic quotient with
+the right ring by restriction. Its defining ideal is closed as a kernel
+and open mapping identifies the topologies. This is the separated completed
+rational localisation. The identifications commute with restriction by
+density.
+
+These neighbourhoods are cofinal. For any datum containing $x$, a nonzero
+denominator $g$ has a unique dominant Laurent term in its empty component at
+$b$, hence on some $[t,b]$. Inverting $g^p$ by a geometric series there
+inverts $g$. For each nonzero numerator $f$ with $|\rho(f)|\le|\rho(g)|$
+the inequality persists near $b$. In case of equality the dominant terms
+have the same $\pi,T$ exponents by irrationality. Hence $(f/g)^p$ has norm
+at most one there, so $f/g$ is power-bounded. In the canonical plus ring
+of the rational neighbourhood one must also check the higher-rank points.
+For this, the leading coefficient of $(f/g)^p$ in the equality case is in
+$k^p$ and is already a global power-bounded constant. The remaining terms
+have norm strictly less than one after shrinking. In the strict case the
+whole ratio to the $p$th power has norm less than one. Topologically
+nilpotent elements belong to every open integrally closed plus ring,
+and integral closedness gives the desired bounds on the ratios.
+
+Huber's sheaf theorem applies by §5. Consequently
+$$
+ S=\varinjlim_{t\uparrow b} A_{[t,b]}(0)
+$$
+with injective transition maps, all inside the restricted algebra of
+$\epsilon$'s over $R_b(0)$. An element of nonzero empty component becomes
+a unit by the preceding argument. At each stage the kernel of the empty
+component is the ideal of the finitely many free variables, by §2. Hence
+$\mathfrak m=(\epsilon_1,\epsilon_2,\ldots)$ in the stalk and every member
+has $p$th power zero. Every product of distinct variables survives by
+evaluation at $b$. Moreover every product of two elements of $\mathfrak m$
+has zero singleton coefficients. Taking singleton coefficients therefore
+proves linear independence of the displayed generators modulo
+$\mathfrak m^2$ over the residue field. This gives all claims, including
+the strictly increasing chain $(\epsilon_1,\ldots,\epsilon_n)$.
+
+## 7. Explicit derivations for the Lean statement
+
+Reindex positive integers from zero. Let $d_i$ be singleton coefficient
+$i$ at $b$ in the same field as $\rho$. It is continuous by the norm and
+satisfies the derivation rule by convolution. Choose $s_i<h/L<b$, $L>0$,
+and write $a_n=\lceil s_i nL\rceil$. Set
+$$
+ U_i=\pi^{-h}T^{-L},\quad
+ z_i(n)=u_{i,nL}\pi^{-a_n}T^{-nL}+\epsilon_i,\quad
+ H_i(n)=\pi^{hn}\big(u_{i,(n+1)L}\pi^{-a_{n+1}}T^{-L}
+                         -u_{i,nL}\pi^{-a_n}\big).
+$$
+The middle expression is a graph lift, and the derivatives in the last
+cancel, so all three belong to $A$. Directly,
+$$
+ d_jz_i(n)=\delta_{ij},\qquad z_i(n+1)-z_i(n)=H_i(n)U_i^n,\qquad
+ \|H_i(n)\|\le e^{1+(s_i-a)L-(h-s_iL)n}.
+$$
+Also $|\rho(U_i)|<1$ and $|\rho(z_i(n))|\le e^{1-(b-s_i)nL}\to0$.
+These verify the hypotheses of
+[nonnoetherian_stalk_of_derivations](../LocalPerfectoid/Questions/Q30/ThirtyDual.lean)
+without assuming existence of unspecified maps.
+
+Finally the graph lifts of $u_{i,n}$ have $p$th powers of norm one and
+norm at least $e^{(b-s_i)n-1}$. Thus $A^\circ$ is unbounded. This explains
+why the topology cannot be replaced by the supremum norm in this example.

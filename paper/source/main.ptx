@@ -21,41 +21,32 @@
       </titlepage>
       <abstract>
 <p>
-  We collect results on uniform Banach fields, perfectoid rings, rational
-localisation and adic geometry, organized around questions in Kedlaya's
-<em>Nonarchimedean Scottish Book</em>. Positive results concern the topology
-of uniform Banach fields, module finiteness under tilting, and sheafiness
-of tensor products with arbitrary strict affinoid algebras. Counterexamples
-separate several forms of uniformity and perfectoidness and show that
-perfectoid completed fibres need not yield a perfectoid total space or
-a global perfectoid limit. A sparse change of parameter resolves two
-questions about endomorphisms of completed algebraic closures. Shared
-boundedness estimates, rational gluing and monomial constructions are
-introduced first. The earlier sheafy examples of Birkbeck<ndash/>Torzewski
-are recalled with attribution. We give concise proofs or proof sketches,
-with references to the detailed arguments and formal statements.
+  Let <m>(A,A^+)</m> be a Tate Huber pair whose adic spectrum is a perfectoid space.
+Must <m>A</m> be perfectoid? This is Question<nbsp/>2 of Kedlaya's <em>Nonarchimedean
+Scottish Book</em>. The answer is known to be yes when <m>A</m> is sheafy of
+characteristic <m>p</m>. We show that it is no in mixed characteristic, even when
+<m>A</m> is stably uniform: for every prime <m>p</m> there is a stably uniform Tate domain
+over <m>\mathbb C_p</m> which is not perfectoid, although its adic spectrum is the
+union of two affinoid perfectoid rational subsets. We also give uniform
+counterexamples in both characteristics; these are not sheafy.
+</p>
+<p>
+  We then answer further questions from the same list, on stable uniformity and
+sheafiness, module finiteness under tilting, rational localization of perfectoid
+rings, morphisms with perfectoid fibres, affinoid and rigid spaces, uniform
+Banach fields, endomorphisms of completed algebraic closures, and excellence of
+Tate algebras. The main results have been formalized in Lean.
 </p>
       </abstract>
     </frontmatter>
     <xi:include href="./sec-introduction.ptx"/>
     <xi:include href="./sec-common.ptx"/>
-    <xi:include href="./sec-q1.ptx"/>
-    <xi:include href="./sec-q22.ptx"/>
-    <xi:include href="./sec-q23.ptx"/>
-    <xi:include href="./sec-q36.ptx"/>
-    <xi:include href="./sec-q32.ptx"/>
-    <xi:include href="./sec-q7.ptx"/>
     <xi:include href="./sec-q2.ptx"/>
-    <xi:include href="./sec-q5.ptx"/>
-    <xi:include href="./sec-q9.ptx"/>
-    <xi:include href="./sec-q11.ptx"/>
-    <xi:include href="./sec-q35.ptx"/>
-    <xi:include href="./sec-q37.ptx"/>
-    <xi:include href="./sec-q28.ptx"/>
+    <xi:include href="./sec-stable.ptx"/>
+    <xi:include href="./sec-perfectoid.ptx"/>
     <xi:include href="./sec-conductor.ptx"/>
-    <xi:include href="./sec-q34.ptx"/>
-    <xi:include href="./sec-q40.ptx"/>
-    <xi:include href="./sec-q26.ptx"/>
+    <xi:include href="./sec-spaces.ptx"/>
+    <xi:include href="./sec-fields.ptx"/>
     <backmatter xml:id="backmatter">
 
       <references xml:id="references">
@@ -64,7 +55,7 @@ with references to the detailed arguments and formal statements.
       K.<nbsp/>Buzzard and A.<nbsp/>Verberkmoes, <em>Stably uniform affinoids are sheafy</em>, J. Reine Angew. Math. <alert>740</alert> (2018), 25<ndash/>39, <url href="https://arxiv.org/abs/1404.7020">arXiv:1404.7020</url>.
       </biblio>
       <biblio type="raw" xml:id="bib-BT" label="2">
-      C.<nbsp/>Birkbeck and A.<nbsp/>Torzewski, <em>Uniform sheafy Tate rings that are not stably uniform</em>, 2026, <url href="https://cbirkbeck.github.io/uniform-sheafy-tate-domains/">article</url>. The source consulted is <url href="https://github.com/CBirkbeck/uniform-sheafy-tate-domains/tree/052607b2a781bfd005427fc8f7e9c38202090af9">revision <c>052607b2a</c></url>.
+      C.<nbsp/>Birkbeck and A.<nbsp/>Torzewski, <em>Uniform sheafy Tate rings that are not stably uniform</em>, 2026, <url href="https://hexagonmath.org/2610.00558v1">Hexagon:2610.00558</url>; <url href="https://cbirkbeck.github.io/uniform-sheafy-tate-domains/">web edition</url>. The source consulted is <url href="https://github.com/CBirkbeck/uniform-sheafy-tate-domains/tree/052607b2a781bfd005427fc8f7e9c38202090af9">revision <c>052607b2a</c></url>.
       </biblio>
       <biblio type="raw" xml:id="bib-Scottish" label="3">
       K.<nbsp/>S.<nbsp/>Kedlaya, <em>The Nonarchimedean Scottish Book</em>, <url href="https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book">author's problem list</url>, consulted 14 December 2026.
@@ -79,7 +70,7 @@ with references to the detailed arguments and formal statements.
       B.<nbsp/>Conrad, <em>Irreducible components of rigid spaces</em>, author's version of 27 January 1999, <url href="https://math.stanford.edu/~conrad/papers/irredpaper.pdf">PDF</url>.
       </biblio>
       <biblio type="raw" xml:id="bib-SBNotes" label="7">
-      <em>Nonarchimedean Scottish Book: mathematical notes and Lean formalisation</em>, 2026, <url href="https://github.com/CBirkbeck/NonarchimedeanScottishBook/tree/a2363fa4ef848f9783896321d1ec950e2fd9a00f">revision <c>a2363fa4e</c></url>. Detailed arguments are in the indicated files under <c>notes/</c>, with <c>PROOF.md</c> at the repository root.
+      <em>Nonarchimedean Scottish Book: notes and Lean formalization</em>, 2026, <url href="https://github.com/CBirkbeck/NonarchimedeanScottishBook/tree/d8d1e18bb447273d46878534d33820ccacc0800c">revision <c>d8d1e18bb</c></url>. References are to files in this repository.
       </biblio>
       <biblio type="raw" xml:id="bib-Scholze" label="8">
       P.<nbsp/>Scholze, <em>Perfectoid spaces</em>, Publ. Math. Inst. Hautes Études Sci. <alert>116</alert> (2012), 245<ndash/>313, <url href="https://doi.org/10.1007/s10240-012-0042-x">doi:10.1007/s10240-012-0042-x</url>.
@@ -103,7 +94,55 @@ with references to the detailed arguments and formal statements.
       K.<nbsp/>S.<nbsp/>Kedlaya and R.<nbsp/>Liu, <em>Relative <m>p</m>-adic Hodge theory, II: Imperfect period rings</em>, <url href="https://arxiv.org/abs/1602.06899">arXiv:1602.06899</url>, version<nbsp/>3 (2019).
       </biblio>
       <biblio type="raw" xml:id="bib-HK" label="15">
-      D.<nbsp/>Hansen and K.<nbsp/>S.<nbsp/>Kedlaya, <em>Sheafiness criteria for Huber rings</em>, preprint, <url href="https://kskedlaya.org/papers/criteria.pdf">author's text</url>.
+      D.<nbsp/>Hansen and K.<nbsp/>S.<nbsp/>Kedlaya, <em>Sheafiness criteria for Huber rings</em>, preprint, version of 23 April 2025, <url href="https://kskedlaya.org/papers/criteria.pdf">author's text</url>.
+      </biblio>
+      <biblio type="raw" xml:id="bib-KedAWS" label="16">
+      K.<nbsp/>S.<nbsp/>Kedlaya, <em>Sheaves, stacks, and shtukas</em>, in <em>Perfectoid spaces: lectures from the 2017 Arizona Winter School</em>, Math. Surveys Monogr. <alert>242</alert>, Amer. Math. Soc., 2019, <url href="https://swc-math.github.io/aws/2017/2017KedlayaNotes.pdf">extended notes</url>.
+      </biblio>
+      <biblio type="raw" xml:id="bib-Mihara" label="17">
+      T.<nbsp/>Mihara, <em>On Tate's acyclicity and uniformity of Berkovich spectra and adic spectra</em>, <url href="https://arxiv.org/abs/1403.7856">arXiv:1403.7856</url>.
+      </biblio>
+      <biblio type="raw" xml:id="bib-Jiang" label="18">
+      Z.<nbsp/>Jiang, <em>Non-archimedean analysis and GAGA</em>, Ph.D. thesis, University of California San Diego, 2019, <url href="https://escholarship.org/uc/item/0fq2m1vk">eScholarship</url>.
+      </biblio>
+      <biblio type="raw" xml:id="bib-MatignonReversat" label="19">
+      M.<nbsp/>Matignon and M.<nbsp/>Reversat, <em>Sous-corps fermés d'un corps valué</em>, J. Algebra <alert>90</alert> (1984), 491<ndash/>515, <url href="https://www.math.u-bordeaux.fr/~mmatigno/MR-JAl.pdf">author's copy</url>.
+      </biblio>
+      <biblio type="raw" xml:id="bib-TemkinTTD" label="20">
+      M.<nbsp/>Temkin, <em>Topological transcendence degree</em>, <url href="https://arxiv.org/abs/1610.09162">arXiv:1610.09162</url>, version<nbsp/>2 (2018).
+      </biblio>
+      <biblio type="raw" xml:id="bib-TemkinSmall" label="21">
+      M.<nbsp/>Temkin, <em>Small extensions of analytic fields</em>, <url href="https://arxiv.org/abs/2503.17749">arXiv:2503.17749</url>, version<nbsp/>2 (2025).
+      </biblio>
+      <biblio type="raw" xml:id="bib-INS" label="22">
+      S.<nbsp/>Ishiro, K.<nbsp/>Nakazato and K.<nbsp/>Shimomoto, <em>Perfectoid towers and their tilts: with an application to the étale cohomology groups of local log-regular rings</em>, <url href="https://arxiv.org/abs/2203.16400">arXiv:2203.16400</url>, version<nbsp/>4 (2025).
+      </biblio>
+      <biblio type="raw" xml:id="bib-KuranoShimomoto" label="23">
+      K.<nbsp/>Kurano and K.<nbsp/>Shimomoto, <em>Ideal-adic completion of quasi-excellent rings (after Gabber)</em>, <url href="https://arxiv.org/abs/1609.09246">arXiv:1609.09246</url>, version<nbsp/>2 (2019).
+      </biblio>
+      <biblio type="raw" xml:id="bib-MaculanPoineau" label="24">
+      M.<nbsp/>Maculan and J.<nbsp/>Poineau, <em>Notions of Stein spaces in non-archimedean geometry</em>, <url href="https://arxiv.org/abs/1711.04008">arXiv:1711.04008</url>, version<nbsp/>2 (2018).
+      </biblio>
+      <biblio type="raw" xml:id="bib-Zavyalov" label="25">
+      B.<nbsp/>Zavyalov, <em>Sheafiness of strongly rigid-noetherian Huber pairs</em>, <url href="https://arxiv.org/abs/2102.02776">arXiv:2102.02776</url>.
+      </biblio>
+      <biblio type="raw" xml:id="bib-LiuAinf" label="26">
+      Z.<nbsp/>Liu, <em>Adic sheafiness of <m>A_{\mathrm{inf}}</m> Witt vectors over perfectoid rings</em>, <url href="https://arxiv.org/abs/2411.03573">arXiv:2411.03573</url>, version<nbsp/>2 (2024).
+      </biblio>
+      <biblio type="raw" xml:id="bib-Torti" label="27">
+      E.<nbsp/>Torti, <em>On the torsion in the cohomology of the integral structure sheaf of affinoid adic spaces</em>, <url href="https://arxiv.org/abs/2504.12468">arXiv:2504.12468</url> (2025).
+      </biblio>
+      <biblio type="raw" xml:id="bib-HeSen" label="28">
+      T.<nbsp/>He, <em>Perfectoidness via Sen theory and applications to Shimura varieties</em>, <url href="https://arxiv.org/abs/2407.14488">arXiv:2407.14488</url>.
+      </biblio>
+      <biblio type="raw" xml:id="bib-QiuYu" label="29">
+      T.<nbsp/>Qiu and J.<nbsp/>Yu, <em>On the surjectivity of the geometric Sen map of perfectoid torsors</em>, <url href="https://arxiv.org/abs/2609.08287">arXiv:2609.08287</url> (2026).
+      </biblio>
+      <biblio type="raw" xml:id="bib-IshizukaNavarro" label="30">
+      R.<nbsp/>Ishizuka and L.<nbsp/>Navarro Chafloque, <em>On perfectoidization of finite algebras over a perfectoid ring</em>, <url href="https://arxiv.org/abs/2606.12229">arXiv:2606.12229</url> (2026).
+      </biblio>
+      <biblio type="raw" xml:id="bib-FuSun" label="31">
+      X.-M.<nbsp/>Fu and T.<nbsp/>Sun, <em>Finite quotients of sousperfectoid adic spaces need not be adic</em>, <url href="https://arxiv.org/abs/2608.10481">arXiv:2608.10481</url>, version<nbsp/>2 (2026).
       </biblio>
       </references>
     </backmatter>

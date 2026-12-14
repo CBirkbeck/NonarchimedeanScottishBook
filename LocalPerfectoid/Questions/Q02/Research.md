@@ -1,12 +1,12 @@
-# Question 2: cases, descent, and the remaining obstruction
+# Question 2 — cases, descent and the counterexample
 
-Date: 14 December 2026. The general mixed-characteristic sheafy case is not solved here.
+14 December 2026. [Lean proves the negative answer](PerfectoidSpace.lean) for complete sheafy stably uniform Tate domains in mixed characteristic at all primes, using [two successive roots](../../../notes/Problem2Lean.md). The separate [proof for review](../../../notes/Problem2Sheafy.md) constructs a mixed-characteristic stably uniform counterexample. Sections 3 and 4 of that proof explain how the [binomial identities](BinomialCarry.lean) change the image of a difference map under tilting. The quantitative Lean results reviewed below remain sufficient conditions for descent.
 
 ## The question and all cases mentioned in the book
 
 Let `(A,A⁺)` be a complete Tate Huber pair. If its associated space is perfectoid at a prime `p`, must `A` be perfectoid? Completeness is part of the convention: an incomplete ring cannot in general be recovered from the global sections of its completed spectrum.
 
-The original rational presheaf must be distinguished from the associated space in the functorial convention. The uniform counterexamples here have genuine perfectoid completed rational localisations covering the spectrum, but their original presheaves fail the sheaf condition. They do not answer the case with sheafiness imposed. See [SCOPE.md](../../../SCOPE.md) for the formal geometric endpoint and its interpretation.
+The original rational presheaf must be distinguished from the associated space in the functorial convention. The earlier eight-chart counterexamples have genuine perfectoid completed rational localisations covering the spectrum, but their original presheaves fail the sheaf condition. They do not answer the case with sheafiness imposed. See [SCOPE.md](../../../SCOPE.md) for the formal geometric endpoint and its interpretation.
 
 | Additional hypothesis | Conclusion and provenance |
 | --- | --- |
@@ -15,7 +15,7 @@ The original rational presheaf must be distinguished from the associated space i
 | Uniform, mixed characteristic | Negative over every `ℂ_p`, by the mixed construction here. |
 | Sheafy, characteristic `p` | Positive; the known descent proof is formalized in `Shared/StableDescent.lean`. |
 | Stably uniform, characteristic `p` | Positive, because stable uniformity implies sheafiness. |
-| Sheafy or stably uniform, mixed characteristic | Unresolved here. The two hypotheses are equivalent under the perfectoid rational cover. |
+| Sheafy or stably uniform, mixed characteristic | Negative over every `ℂ_p`, proved in [PerfectoidSpace.lean](PerfectoidSpace.lean). |
 | Sheafy, with affinoid perfectoid tilt | Positive by the affinoid-untilt theorem. |
 | An affinoid subdomain of one affinoid perfectoid space | Positive by Kedlaya's 10 September 2020 observation, for the actual affinoid presentation and its global sections. |
 
@@ -31,7 +31,7 @@ This is Kedlaya–Liu, Foundations, Remark 2.8.11, now checked in [LocalUniformi
 
 In characteristic `p`, the stronger descent argument works because the local roots are unique. They agree on overlaps and therefore glue by sheafiness. Reducedness also descends, giving injectivity of Frobenius as well as surjectivity. The corresponding proof is in [StableDescent.lean](../../Shared/StableDescent.lean).
 
-## What has actually been established in this investigation
+## Earlier sufficient conditions for positive descent
 
 There is a rigorous quantitative sufficient condition. Its new formalization is
 `LocalPerfectoid/Questions/Q02/CechCriterion.lean`. The two public theorems are
@@ -239,12 +239,10 @@ case added in September 2020, beyond the earlier paper formulations.
   https://www.math.uni-bonn.de/people/scholze/pAdicHodgeTheory.pdf
   Lemma 5.5 (the standard Kummer tower and its coefficientwise cohomology calculation).
 
-The general mixed-characteristic sheafy/stably uniform implication is not
-proved or disproved by this investigation. Searching did not locate a later
-general resolution; absence from a search is not a proof of the current
-literature's complete status.
+The preceding literature discussion concerns the earlier search. The new
+two-chart argument is separate, and no priority claim is intended.
 
-## Verification of the repository additions
+## Verification at the original descent commit 97174b2
 
 The integrated main project built successfully with the pinned Lean 4.37.0-rc2 toolchain. The module-origin audit checked 5,781 declarations, including 4,331 theorem declarations, across 425 project modules; every transitive axiom was one of `propext`, `Classical.choice`, and `Quot.sound`. The layout check confirmed that the 353 original modules retain their non-import source, accounting for the 26 previously recorded literal definition moves. Historical verification logs were not changed.
 

@@ -16,6 +16,24 @@ closed plus subring of the power-bounded elements of `R`. The spectrum
 subring. An analytic point is one whose support is not an open ideal. Since
 `R` is already required to be a Huber ring, `¬ IsTateRing R` says precisely that
 it has no topologically nilpotent unit.
+
+## The problem as posed
+
+Problem 10 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, 18 December 2015 (wording lightly edited):
+
+Let `(A, A⁺)` be a Huber pair such that `Spa(A, A⁺)` is analytic, i.e. no point
+carries a trivial valuation. Is `A` necessarily Tate?
+
+## What was known before
+
+No. Kedlaya gave a counterexample in December 2016, a quotient of a weighted
+Tate algebra by the ideal `(ax+by-1)`; Gabber suggested essentially the same
+one. The spectrum is analytic exactly when the topologically nilpotent elements
+generate the unit ideal (Kedlaya–Liu I, arXiv:1301.0792, Remark 2.3.9).
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

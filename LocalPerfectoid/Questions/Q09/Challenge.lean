@@ -21,6 +21,23 @@ the integral closure of the image of the source plus ring.
 
 The quantifiers concern general Huber pairs. The proved counterexample is
 non-Tate and nonanalytic; this statement does not settle the Tate-only variant.
+
+## The problem as posed
+
+Problem 9 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, 18 December 2015 (wording lightly edited):
+
+Let `(A, A⁺)` be a stably uniform Huber pair, and let `(A, A⁺) → (B, B⁺)` be
+finite étale. Is `(B, B⁺)` again stably uniform?
+
+## What was known before
+
+Yes if `A` is sousperfectoid, since `B` is then sousperfectoid too. In general
+`B` is uniform, but its stable uniformity is recorded as unknown in
+Hansen–Kedlaya (<https://kskedlaya.org/papers/criteria.pdf>), Definition 3.13.
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

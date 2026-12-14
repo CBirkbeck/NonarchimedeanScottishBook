@@ -1,5 +1,9 @@
 module
 
+public import LocalPerfectoid.Questions.Q20.FixedApproximation
+public import LocalPerfectoid.Questions.Q20.TwentyDescentCover
+public import LocalPerfectoid.Questions.Q20.TwentyImproved
+public import LocalPerfectoid.Questions.Q20.TwentyImprovedQuotients
 public import LocalPerfectoid.Questions.Q20.Challenge
 public import LocalPerfectoid.Questions.Q20.TwentyMain
 public import LocalPerfectoid.Questions.Q20.TwentyCollision

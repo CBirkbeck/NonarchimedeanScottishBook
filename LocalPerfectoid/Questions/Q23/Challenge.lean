@@ -30,6 +30,27 @@ endomorphisms; they need not fix the Laurent series base or its parameter.
 
 The existing proof gives an isometric automorphism as a counterexample. That
 stronger witness is not built into, or needed to interpret, this target.
+
+## The problem as posed
+
+Problem 23 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, 28 April 2016 (wording lightly edited):
+
+Let `K` be a completed algebraic closure of `𝔽_p((t))`, and let `f: K → K` be a
+continuous endomorphism such that `f(t)` is not integral over the completion of
+the maximal tamely ramified extension of `𝔽_p((t))` in `K`. Must `f` fail to be
+surjective?
+
+## What was known before
+
+Nonsurjective continuous endomorphisms exist, by Matignon–Reversat (1984,
+<https://www.math.u-bordeaux.fr/~mmatigno/MR-JAl.pdf>), Theorem 2;
+Kedlaya–Temkin (arXiv:1506.00742) gave a simpler proof in this case. The
+corresponding question for the completed perfect closure has a positive answer
+(Kedlaya, arXiv:1602.09051).
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

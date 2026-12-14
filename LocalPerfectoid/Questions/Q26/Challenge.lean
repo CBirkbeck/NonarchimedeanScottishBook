@@ -19,6 +19,25 @@ explicit below. Adic spaces, affinoidness and spectra are TauCeti notions;
 `SheafOfModules`, `IsFinitePresentation` and `Sheaf.H` are Mathlib's module-sheaf
 and cohomology notions. `Subsingleton` says the cohomology group is zero.
 No project construction or cohomological proof is imported.
+
+## The problem as posed
+
+Problem 26 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, 2 January 2017 (wording lightly edited):
+
+By examples of Qing Liu, acyclicity of coherent sheaves does not pick out the
+affinoid spaces among quasicompact rigid analytic spaces. Is there a similar
+failure for affinoid perfectoid spaces among perfectoid spaces?
+
+## What was known before
+
+Only the rigid analytic case, from Liu's 1988 note
+(<https://www.math.u-bordeaux.fr/~qliu/articles/cras.pdf>). Maculan–Poineau
+(arXiv:1711.04008) relate his examples to notions of Stein space. We found no
+earlier perfectoid example.
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

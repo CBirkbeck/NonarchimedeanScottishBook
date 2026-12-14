@@ -15,6 +15,22 @@ is again perfectoid at the same prime. The group order may be divisible by `p`.
 `ContinuousConstSMul` says each group element acts continuously. The imported
 Huber infrastructure supplies the subspace uniformity and Tate-ring structure;
 no local invariant-root argument or solution theorem is imported here.
+
+## The problem as posed
+
+Problem 3 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by David Hansen,
+17 December 2015 (wording lightly edited):
+
+Let `A` be a perfectoid Tate ring with an action of a finite group `G`. Is the
+fixed subring `A^G` perfectoid?
+
+## What was known before
+
+Yes. The list credits the case over a perfectoid field to Shen, Proposition 2.5,
+and the general case to Kedlaya–Liu II (arXiv:1602.06899), Theorem 3.3.24.
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

@@ -102,3 +102,46 @@ equations. `paperforge check` again reported **0 errors and 33 warnings**, with
 the same reference-corpus limitations documented above. The earlier browser
 rendering checks apply to the unchanged mathematical and interaction content;
 this refresh additionally checked all 36 generated navigation URLs.
+
+## Literature update — 14 December 2026
+
+Sixteen bibliography entries (16--31) were added, with prose locating the results
+relative to them. No theorem statement, proof or label was changed. The complete
+`build.sh` pipeline was rerun: canonical PDF 16 pages, AMS PDF 18 pages, no
+unresolved citations, and the same 49/49 labels, 21 HTML theorem-like items and
+6 equations match. `paperforge check`: **0 errors, 51 warnings**; the extra
+warnings are unverified locators for the new citations, for the same missing
+reference corpus. The browser rendering check above was **not** repeated.
+
+Versions of `lxml` from 6.2 fail to load PreTeXt 2.45.0's entity files, so
+`requirements.txt` now pins `lxml==6.0.4`. This build used TeX Live 2026.
+The page counts and checksums in the tables above describe the earlier edition.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `inputs/draft/main.tex` | `0578e15745ce935ef2df7c2ba453ee4fe331878f5265dbeada8268e8f4aff69a` |
+| Canonical PDF | `faf8794b31568b55c0589bce6530ffa6940e3b4714ff376cfa2f29b23a68e8aa` |
+| AMS PDF | `04c41c46ee0f896ea81dfb10912c7426fb09aef790eff3e10d2e5348bdf1b265` |
+| Web archive | `87579e8c48a2ddfc58a05f6e15a8ac3004b405efe5e78f9fddca846124919819` |
+
+## Question 2 and reorganization, 14 December 2026
+
+The paper was reorganized by subject, and the section on Question 2 was rewritten
+to include the stably uniform counterexample. The tables above describe earlier
+editions. Results for this edition, built with the full `build.sh`:
+
+- PDF: 21 pages. AMS PDF: 24 pages. No unresolved references or overfull boxes.
+- All 79 numbered or labelled items agree between the two PDFs; the 26 theorems and
+  11 equations of the web edition agree as well.
+- `paperforge check`: 0 errors, 62 warnings. 61 say that a cited passage could not be
+  compared with a local copy of the source, and one that the plagiarism check was
+  skipped for the same reason.
+- In headless Chromium: 1086 formulas, no MathJax or JavaScript errors, no failed
+  and no external requests.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `inputs/draft/main.tex` | `a33304f49b767aedfe15b0b032a15bea268089f312fb1c45ec63457c3dbb28c2` |
+| PDF | `1e891fe67f8372326257dd58b96941368d7313815cb8efe22dde224fc3f552fe` |
+| AMS PDF | `0a4de869f0929896693d31c0c36561c3ce9b04ff4e70fb29e4563f508306dc61` |
+| Web archive | `42a88fc62327bfb7ff0fecd1e752584674211b679ce716a51aed6f3c51585770` |

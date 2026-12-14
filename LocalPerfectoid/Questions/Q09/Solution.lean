@@ -2,6 +2,8 @@ module
 
 public import LocalPerfectoid.Questions.Q09.Challenge
 public import LocalPerfectoid.Questions.Q09.NineMain
+public import LocalPerfectoid.Questions.Q09.Descent
+public import LocalPerfectoid.Questions.Q09.SplittingCover
 
 @[expose] public section
 noncomputable section

@@ -1,51 +1,73 @@
-# Problem 2 — Locality of perfectoidness
+# Problem 2. Is perfectoidness local?
 
-**Status:** uniform counterexamples in both characteristics. The general mixed-characteristic sheafy/stably uniform variant remains unresolved here.
+Let $(A,A^+)$ be a complete Tate Huber pair such that $\mathrm{Spa}(A,A^+)$ is a perfectoid space for some prime $p$. Is $A$ perfectoid?
 
-The question asks whether a complete Tate Huber pair `(A, A⁺)` whose associated space is perfectoid must have a perfectoid ring `A`. The [case audit and proof note](Research.md) distinguishes every variant mentioned in the book. The counterexamples have nonsheafy presentations; [SCOPE.md](../../../SCOPE.md) explains the associated-space convention and the boundary of the Lean geometric statements.
+## The answer
 
-| Hypothesis | Answer and status |
+| Hypothesis on $A$ | Characteristic $p$ | Mixed characteristic |
+| --- | --- | --- |
+| Uniform | No | No |
+| Sheafy, or stably uniform | Yes | **No** |
+
+The counterexamples exist for every prime $p$, including $p=2$. Those in mixed characteristic are algebras over $\mathbf C_p$. With no hypothesis on $A$ the answer was already known to be no, by Buzzard–Verberkmoes, Proposition 13.
+
+- **Stably uniform, mixed characteristic.** There is a complete stably uniform Tate domain $A$ over $\mathbf C_p$ such that $\mathrm{Spa}(A,A^\circ)$ is a perfectoid space, but $A$ is not perfectoid. It is covered by the two rational subsets $|u|\le1$ and $|u|\ge1$ for some $u\in A$, and the two completed rational localizations are perfectoid.
+- **Uniform.** There are complete uniform Tate domains with a finite rational cover whose completed localizations are perfectoid, but which are not perfectoid. They are neither sheafy nor stably uniform, so $\mathrm{Spa}(A,A^\circ)$ is not an adic space. [SCOPE.md](../../../SCOPE.md) explains how to attach a perfectoid space to such a pair.
+- **Sheafy, characteristic $p$.** The $p$-th roots on the members of the cover are unique, so they agree on overlaps and glue. This is due to Buzzard–Verberkmoes and Kedlaya–Liu.
+- **Sheafy versus stably uniform.** Suppose $(A,A^+)$ has a finite rational cover with perfectoid completed localizations. Then it is sheafy if and only if $A$ is stably uniform (Kedlaya–Liu, *Foundations*, Remark 2.8.11).
+
+Two further positive results are in the literature and are not formalized here: the case where the tilt of $\mathrm{Spa}(A,A^+)$ is affinoid perfectoid (Kedlaya–Liu, *Imperfect period rings*, Proposition 3.4.10), and the case of an affinoid subdomain of an affinoid perfectoid space (Kedlaya, 2020).
+
+## Statements and proofs
+
+[Challenge.lean](Challenge.lean) states every case. [Solution.lean](Solution.lean) proves them.
+
+| Statement | Proof in `Solution.lean` | Main source |
+| --- | --- | --- |
+| `SheafyCharP` | `sheafyCharP` | [AdicFibreAtlas.lean](../../Shared/AdicFibreAtlas.lean) |
+| `StablyUniformMixed` | `stablyUniformMixed` | [PerfectoidSpace.lean](PerfectoidSpace.lean), [Sheafy.lean](Sheafy.lean) |
+| `UniformCharP` | `uniformCharP` | [Shared/Solution.lean](../../Shared/Solution.lean), [Descent.lean](../../Shared/Descent.lean) |
+| `UniformMixed` | `uniformMixed` | [MixedGluing.lean](MixedGluing.lean), [MixedBase.lean](../../Shared/MixedBase.lean) |
+| `SheafyIffStablyUniform` | `sheafyIffStablyUniform` | [LocalUniformity.lean](LocalUniformity.lean) |
+| `Statement` (all five) | `solution` | |
+
+The stably uniform example exists over every complete algebraically closed nonarchimedean field of characteristic zero with $|p|<1$; this is `perfectoid_space_over` in [PerfectoidSpace.lean](PerfectoidSpace.lean).
+
+## The stably uniform example
+
+Glue functions on a disc and an annulus in a coordinate $u$ along the circle $|u|=1$, after adjoining countably many unit coordinates and changing the identification of these coordinates on the circle. The change is chosen so that
+
+- every function on the circle is a difference of functions on the disc and the annulus, so that $0\to A\to B\oplus C\to D\to0$ is exact, but
+- the corresponding map of tilts $B^\flat\oplus C^\flat\to D^\flat$ is not surjective, so $A$ is not perfectoid.
+
+Where to read the proof:
+
+- the paper, Section 3, gives a complete proof using tilting;
+- [Problem2Sheafy.md](../../../notes/Problem2Sheafy.md) gives more detail, and determines the best constant for lifting functions on the circle;
+- [Problem2Lean.md](../../../notes/Problem2Lean.md) follows the formal proof, which shows directly that Frobenius is not surjective on $A^\circ/p$.
+
+The main steps of the formal proof:
+
+| Step | Files |
 | --- | --- |
-| No uniformity assumption | Negative already in Buzzard–Verberkmoes, Proposition 13. |
-| Uniform, characteristic `p` | Negative; the complete uniform domain here has a perfectoid rational cover and fails sheafiness. |
-| Uniform, mixed characteristic | Negative; the corresponding example exists over every `ℂ_p` and also fails sheafiness. |
-| Sheafy or stably uniform, characteristic `p` | Positive; the known descent argument is formalized in `Shared/StableDescent.lean`. |
-| Sheafy or stably uniform, mixed characteristic | No general answer here. The two hypotheses are equivalent under the perfectoid rational cover. |
-| Sheafy, with affinoid perfectoid tilt | Positive by the existing affinoid-untilt theorem. |
-| An affinoid subdomain of one affinoid perfectoid space | Positive by Kedlaya's 10 September 2020 observation, with the actual affinoid presentation and its global sections. |
+| The disc, the circle and the coordinates | [Disc](Disc.lean), [GaussCharts](GaussCharts.lean), [MonomialTowers](MonomialTowers.lean) |
+| The change of unit coordinates | [Twist](Twist.lean), [DeepEstimate](DeepEstimate.lean), [Triangular](Triangular.lean) |
+| The annulus | [AnnulusRing](AnnulusRing.lean), [Generation](Generation.lean), [LastIndex](LastIndex.lean) |
+| Lifting functions on the circle | [BoundedLift](BoundedLift.lean), [SignedChange](SignedChange.lean) |
+| Frobenius is not surjective on $A^\circ/p$ | [SecondRoot](SecondRoot.lean), [DeepObstruction](DeepObstruction.lean), [DeepCriterion](DeepCriterion.lean) |
+| The rational localizations at $\lvert u\rvert\le1$ and $\lvert u\rvert\ge1$ | [LaurentRecovery](LaurentRecovery.lean), [Endpoints](Endpoints.lean) |
+| Stable uniformity | [Iterate](Iterate.lean), [StableSquare](StableSquare.lean) |
 
-## Challenge and solution
+## Further results
 
-- [Challenge.lean](Challenge.lean) states the exact target as a proposition, without importing this question's final proof module.
-- [Solution.lean](Solution.lean) imports the existing proofs and checks the target using the declarations below.
+- [StableSquare.lean](StableSquare.lean): if $0\to A\to B\oplus C\to D\to0$ is exact for a commutative square of complete Tate rings with $B$, $C$, $D$ perfectoid, then $A$ is stably uniform and sheafy.
+- [CechCriterion.lean](CechCriterion.lean): a condition on the constant in the open mapping theorem for the Čech complex under which $A$ is perfectoid.
+- [Research.md](Research.md): comparison with the literature and with each comment on the problem.
 
-- `ScottishBook.Question02.solution`
-
-The challenge displays the quantified ring structures, the failure of Frobenius and perfectoidness, and all eight completed rational localisations and the covering condition. It imports upstream definitions and no final proof module. Its target is the uniform characteristic-`p` counterexample. No solved theorem in this folder asserts the unresolved mixed-characteristic implication.
-
-## Further checked descent results
-
-- [LocalUniformity.lean](LocalUniformity.lean) proves `LocalPerfectoid.ScottishBook.sheafy_iff_stably_uniform_of_perfectoid_rational_cover`. Its intermediate theorem allows a cover by stably uniform coordinate rings. This formalizes Kedlaya–Liu, Foundations, Remark 2.8.11.
-- [CechCriterion.lean](CechCriterion.lean) proves `ScottishBook.Question02.CechCriterion.perfectoid_of_small_cech_lifting`. For an explicitly specified isometric equalizer of contractive ring maps, it proves perfectoidness when the lifting bound `c` satisfies `c ^ p * |p| < 1`. Compatible pseudouniformiser roots, uniformity, completeness, and all norm and equalizer hypotheses are explicit. The theorem does not infer this bound from sheafiness.
-- [Research.md](Research.md) gives the proof, the remaining obstruction, the known geometric positive cases, and Tongmu He's 2024 theorem for filtered limits of semistable affine models.
-
-## Proof code
-
-- [Solution.lean](../../Shared/Solution.lean)
-- [ScottishBook.lean](../../Shared/ScottishBook.lean)
-- [StableDescent.lean](../../Shared/StableDescent.lean)
-- [MixedResults.lean](../../Shared/MixedResults.lean)
-- [MixedGluing.lean](MixedGluing.lean)
-- [MixedSpace.lean](../../Shared/MixedSpace.lean)
-
-This folder contains the relocated mixed-characteristic gluing proof and the two additional descent modules. Reused dependencies remain in [Shared](../../Shared/README.md). The [layout manifest](../../../layout-manifest.json) records every relocated source path. Existing theorem names are unchanged.
-
-From the repository root, build this question with:
+## Build
 
 ```bash
 lake build +LocalPerfectoid.Questions.Q02.Solution:elabArts
 ```
 
-The main `bash verify.sh` command builds all main-project questions and runs the module-origin axiom audit.
-
-[All forty questions](../README.md) · [Statement scope](../../../STATEMENTS.md) · [Original Problem 2](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book#Problem_2)
+[All forty questions](../README.md) · [Comparison of the statements with the problem list](../../../STATEMENTS.md) · [Problem 2 on Kedlaya's list](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book#Problem_2)

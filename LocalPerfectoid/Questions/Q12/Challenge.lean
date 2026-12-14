@@ -20,6 +20,23 @@ Tau Ceti's valuation spectra; `MulAction.orbitRel.Quotient` carries the quotient
 topology. No assumption on completeness, sheafiness or invertibility of the
 group order is made. This challenge imports the group action and quotient-space
 infrastructure, not the theorem constructing the spectral quotient homeomorphism.
+
+## The problem as posed
+
+Problem 12 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by David
+Hansen, 20 December 2015 (wording lightly edited):
+
+Let `A` be a Tate ring with an action of a finite group `G`. Is the natural map
+`Cont(A)/G → Cont(A^G)` always a homeomorphism? Is the corresponding map for
+`Spa(A, A⁺)`?
+
+## What was known before
+
+Yes to both, in full generality: Hansen, *Quotients of adic spaces by finite
+groups*, announced in a comment of 2016.
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

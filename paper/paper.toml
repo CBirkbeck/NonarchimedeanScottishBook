@@ -42,10 +42,6 @@ from = "\\begin{question}[Hansen]"
 to = "\\paragraph{Question (Hansen).}"
 
 [[ingest.literal_rewrites]]
-from = "\\begin{question}[Uniform rational-cover form of Question~2]"
-to = "\\paragraph{Question (Uniform rational-cover form of Question~2).}"
-
-[[ingest.literal_rewrites]]
 from = "\\begin{question}"
 to = "\\paragraph{Question.}"
 
@@ -91,4 +87,4 @@ dir = "web-assets/site"
 # Every listed section opens with its original question and explanatory prose.
 # They intentionally do not duplicate that text as a separate introduction.
 [validators.section_summaries]
-exempt = ["sec-q1", "sec-q2", "sec-q5", "sec-q7", "sec-q9", "sec-q11", "sec-q22", "sec-q23", "sec-q26", "sec-q28", "sec-q32", "sec-q34", "sec-q35", "sec-q36", "sec-q37", "sec-q40", "sec-conductor", "sec-common", "sec-introduction"]
+exempt = ["sec-introduction", "sec-common", "sec-q2", "sec-stable", "sec-perfectoid", "sec-conductor", "sec-spaces", "sec-fields"]

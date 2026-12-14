@@ -19,6 +19,23 @@ perfectoid neighbourhoods are defined below.
 perfectoidness are standard TauCeti notions. Models here are actual isomorphisms
 of pre-adic spaces, including presheaves and valuations. No project proof or
 counterexample-construction module is imported.
+
+## The problem as posed
+
+Problem 4 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by David Hansen,
+18 December 2015 (wording lightly edited):
+
+Let `A` be a sheafy Tate ring, and suppose some dense Zariski-open subset of
+some `Spa(A, A⁺)` is a perfectoid space. Is `A` perfectoid?
+
+## What was known before
+
+Kedlaya proposed a counterexample in April 2016, for `p > 2`: the ring
+`K⟨T^(1/p^∞)⟩[T^(1/2)]`. In December 2016 he added that it is stably uniform and
+that all its residue fields are perfectoid.
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

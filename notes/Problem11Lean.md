@@ -64,3 +64,116 @@ If the extended inclusion were an open immersion, its admissible open image woul
 [ElevenAtlas](../LocalPerfectoid/Questions/Q11/ElevenAtlas.lean) describes the union glued along full intersections by local analytic lifts on finite affinoid covers. Lifts are unique on each piece and agree on overlaps. The theorem identifying open immersion with the affinoid test allows an arbitrary admissible open image, with no restriction on the cardinality or type of its witnessing cover.
 
 [ElevenMain](../LocalPerfectoid/Questions/Q11/ElevenMain.lean) checks the closed diagonals, the mapping property of scalar extension on the bidisc, charts and overlaps, and compatibility with restrictions, as well as the positive and negative tests. The formal language is that of separated Laurent atlases and their functors on strict affinoids. The identification of this presentation with the usual glued classical rigid spaces uses the standard gluing description explained above. No comparison functor to a separately implemented general category of classical rigid spaces is claimed.
+
+## 5. Comparison with the strong classical site
+
+[StrongSite.lean](../LocalPerfectoid/Questions/Q11/StrongSite.lean)
+uses [Tau Ceti's strong G-topology](https://github.com/TauCetiProject/TauCeti/blob/f2e4a00f16f2b6a94d1826ce71989c0f62a7f8a5/TauCeti/AlgebraicGeometry/Rigid/Affinoid/StrongSite/Basic.lean).
+For every countable Laurent atlas in every dimension,
+`isOpenImmersion_iff_strongCover` compares the earlier predicate with
+the existence of a `StrongAdmissibleOpen` covered by the given charts
+in `StrongAdmissibleOpen.strongGTopology`. The theorem
+`problem11_strong` gives the counterexample directly with this covering
+relation on both sides.
+
+The two directions use different features of the strong site. Given a
+finite list covering the image of an affinoid test, pull back the actual
+subdomain maps to obtain a finite affinoid refinement of the test space.
+Conversely a finite affinoid refinement determines finitely many indices,
+one for each refining piece. An upper bound on these indices gives the
+finite initial segment in the original test. The latter direction works
+for any candidate strong open containing all the charts on which they
+are a covering family.
+
+For precision, the classical gluing step formalised in §7 can be expressed
+without asserting an equivalence of general categories. Let $G$ be the
+ordinary rigid space obtained by gluing the affinoids $U_i$ along the
+full intersections $U_i\cap U_j$ with the identity identifications,
+and let $j:G\to X$ be the induced map to the polydisc. There are two
+implications.
+
+1. If $j$ identifies $G$ with an admissible open $V$, the atlas of $G$
+   transports to an admissible cover of $V$ by the $U_i$, with their
+   original subdomain maps. In particular $V$ witnesses the strong
+   covering predicate, regardless of how $V$ was initially presented.
+2. Given a strong open $V$ and such a cover, the morphisms $U_i\to G$
+   agree on the pairwise intersections in $V$. They glue to $V\to G$.
+   The maps $U_i\to V$ also glue to $G\to V$. Both composites are
+   identities because their restrictions to every member of the
+   respective admissible covers are identities. This argument glues
+   maps of ringed spaces and hence also accounts for the structure
+   sheaves. The composite $G\to V\to X$ equals $j$ on each chart.
+
+The argument applies separately to the original and extended diagrams.
+Section 7 proves the comparison with pasted G-topologies and sheaves of rings in Lean.
+
+## 6. The union as a sheaf on the strong site
+
+[SheafUnion.lean](../LocalPerfectoid/Questions/Q11/SheafUnion.lean) gives
+two more Lean comparisons. They apply to every countable Laurent atlas
+of any closed polydisc. The underlying site lemmas work for any saturated
+G-topology.
+
+Let $J$ be the Grothendieck topology of the strong site. The sieve $R$
+on the whole polydisc consists of the strong opens contained in some
+chart. Its $J$-closure consists of the opens covered admissibly by
+pieces in $R$. This is the union of the chart subobjects in sheaves
+of sets. Indeed a subterminal sheaf here is specified by the opens
+where it has a section. They are closed under restriction and local
+membership, precisely the conditions of a $J$-closed sieve. Hence taking
+the least closed sieve containing the charts gives their union.
+
+An admissible open $V$ gives the principal sieve of opens contained
+in $V$. It is closed since covers cover all classical points. Equality
+of the union with this principal sieve implies that all the charts
+are contained in $V$ and that $V$ admits an admissible refinement by
+pieces lying in the charts. Saturation makes the charts an admissible
+cover of $V$. Conversely such a cover pulls back to every open inside
+$V$, giving equality. The theorem `isOpenImmersion_iff_openUnion`
+proves this comparison, and `problem11_union` states the counterexample
+using only this closed-sieve equality to express representability of the
+union.
+
+Equivalently, one may ask for a strong open containing the charts on
+which **every sheaf of sets** has unique gluing for the given family.
+The forward implication is the sheaf axiom. In the reverse direction
+Mathlib's sheaf of closed sieves detects covering sieves. Applying it
+to the sieve generated by the chart inclusions gives an admissible
+refinement, and saturation again finishes the proof. This is
+`isOpenImmersion_iff_sheaf_gluing`. In particular the counterexample
+concerns the ambient classical site itself. The identification of this
+description with the construction of a general glued ringed space is
+the short gluing argument in §5.
+
+## 7. Pasting and ring sections in Lean
+
+[Paste.lean](../LocalPerfectoid/Questions/Q11/Paste.lean) now constructs the
+underlying space in §4 directly. It takes the union on points and equips
+each piece with the restriction of the ambient G-topology. Tau Ceti's
+`GTopology.paste` implements BGR §9.1.3. The inclusion into the ambient
+space is a continuous map of G-spaces, and the pieces always cover the
+source admissibly.
+
+[OpenEmbedding.lean](../LocalPerfectoid/Questions/Q11/OpenEmbedding.lean)
+proves that this inclusion has a continuous inverse from an admissible
+open precisely when the family is an admissible cover of an ambient
+open. One direction transports the source cover using the inverse.
+In the other direction the image of each pasted open is admissible by
+locality on the cover. Locality of covering families proves continuity
+of the inverse. The result `problem11_paste` uses the actual strong
+classical G-topologies on the bidiscs over both fields.
+
+[Sections.lean](../LocalPerfectoid/Questions/Q11/Sections.lean) constructs
+a presheaf of commutative rings from compatible sections on the charts.
+[PastedSheaf.lean](../LocalPerfectoid/Questions/Q11/PastedSheaf.lean)
+proves the sheaf property on the pasted G-topology. The canonical
+comparison is natural under restriction, is bijective on every open
+inside a chart, and in the open-embedding case is bijective on every
+open of the image. This argument applies to **any** ambient sheaf of
+commutative rings, in particular the analytic structure sheaf. The
+failure after extension is already detected by the G-topologies.
+
+This is the gluing comparison for the spaces in the example. A construction
+of the strong analytic structure sheaf from scratch on all affinoids,
+and a general category of rigid spaces with a base-change functor, are
+outside these theorems.

@@ -1,5 +1,9 @@
 module
 
+public import LocalPerfectoid.Questions.Q30.ThirtyConstruction
+public import LocalPerfectoid.Questions.Q30.Dense
+public import LocalPerfectoid.Questions.Q30.ThirtyNextChart
+public import LocalPerfectoid.Questions.Q30.ThirtyNextDifference
 public import LocalPerfectoid.Questions.Q30.Challenge
 public import LocalPerfectoid.Questions.Q30.ThirtyDual
 

@@ -25,6 +25,25 @@ tensor topology along the displayed adic structure maps. `IsSheafyRing` means
 that for every ring of integral elements in its completion, the canonical
 structure presheaf on the associated adic spectrum is a sheaf of topological
 rings. No choice of a plus ring is suppressed as an extra hypothesis.
+
+## The problem as posed
+
+Problem 32 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, 7 July 2020 (wording lightly edited):
+
+Let `A` be a perfectoid ring over a perfectoid field `K`, and let `B` be an
+affinoid algebra over `K`. Is `A ⊗̂_K B` sheafy?
+
+## What was known before
+
+Yes if `B` is seminormal, because `B` is then weakly sousperfectoid in the sense
+of Hansen–Kedlaya (<https://kskedlaya.org/papers/criteria.pdf>) and this passes
+to the completed tensor product. In general, completed tensor products of sheafy
+rings are not known to be sheafy (Kedlaya's 2017 lecture notes,
+<https://swc-math.github.io/aws/2017/2017KedlayaNotes.pdf>, Section 2.4).
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

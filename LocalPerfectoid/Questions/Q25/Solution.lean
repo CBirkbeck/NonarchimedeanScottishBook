@@ -1,0 +1,17 @@
+module
+
+public import LocalPerfectoid.Questions.Q25.Challenge
+public import LocalPerfectoid.Questions.Q25.Permutation
+public import LocalPerfectoid.Questions.Q25.TwentyFivePoint
+public import LocalPerfectoid.Questions.Q25.TwentyFiveComponents
+public import LocalPerfectoid.Questions.Q25.TwentyFiveConductor
+public import LocalPerfectoid.Questions.Q25.TwentyFiveSingular
+
+public section
+namespace ScottishBook.Question25
+
+theorem solution : Statement := by
+  intro I K _ _ _ _ F hfin hflat p _ _
+  exact ScottishTwentyFive.Disc.problem25_point F hfin hflat p
+
+end ScottishBook.Question25
