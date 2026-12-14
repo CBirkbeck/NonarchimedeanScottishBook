@@ -20,10 +20,14 @@ The parent project's Lake build and axiom audit do not cover these modules.
 
 ## Challenge and solution entry points
 
-[Challenge.lean](Challenge.lean) points to the upstream Mathlib-only challenge.
+[Challenge.lean](Challenge.lean) contains the complete upstream Mathlib-only
+Palomar challenge, including its definitions of the rings, topology, rational
+localizations, adic spectrum, sheafiness and stable uniformity. The mathematical
+source below its provenance header is a byte-for-byte copy of the pinned
+upstream `Challenge.lean`; it can be read directly in this question's folder.
 [Solution.lean](Solution.lean) imports the three upstream solution modules in their
-own pinned environment. These files are navigation and audit entry points; they
-are not a port of the proof into the parent project's Lean version.
+own pinned environment. These files use the upstream Lean version and do not
+port its proof into the parent project's Lean version.
 
 | Upstream challenge | Upstream solution |
 | --- | --- |
@@ -31,7 +35,9 @@ are not a port of the proof into the parent project's Lean version.
 | [Finite jets](upstream/Adic%20spaces/Comparator/Challenge.lean) | [Finite jets](upstream/Adic%20spaces/Comparator/Solution.lean) |
 | [Weighted parity](upstream/Adic%20spaces/Comparator/WPChallenge.lean) | [Weighted parity](upstream/Adic%20spaces/Comparator/WPSolution.lean) |
 
-The upstream challenge templates contain the placeholders required by Comparator.
+The visible challenge and upstream challenge templates contain the intentional
+theorem placeholders required by Comparator; these are statement specifications,
+and their proved counterparts are in the solution modules.
 The parent aggregate never imports those templates. `audit.sh --certify` performs
 the upstream comparison in the separate toolchain, then checks the solution
 entry point and [Audit.lean](Audit.lean).
@@ -112,7 +118,10 @@ bash LocalPerfectoid/Questions/Q07/audit.sh
 ```
 
 The first audit command compares [REVISION](REVISION), the committed gitlink and
-the submodule's clean checkout. The default run checks the generated Palomar
+the submodule's clean checkout. It also verifies that all bytes after the
+`BEGIN PINNED UPSTREAM CHALLENGE` marker in the visible [Challenge.lean](Challenge.lean)
+match the upstream challenge exactly. This identity check also runs in the
+default audit and certification modes. The default run checks the generated Palomar
 definitions, gets the Mathlib cache, verifies dependency revisions, builds the
 library and explicitly builds all three solution modules. It then runs Lean on
 [Audit.lean](Audit.lean) in the upstream environment. The audit prints each
@@ -141,5 +150,6 @@ eight audit declarations are outside those configurations.
 and three successful Comparator runs in the pinned commit. Here the revision,
 toolchains, manifest, configured names and corresponding challenge and solution
 sources were checked. The authors' `gen-defs.py --check` passed on the pinned
-files. The local audit driver passed a shell syntax check. The complete upstream
+files. The visible challenge's source suffix was verified against the exact
+pinned Git blob, and the local audit driver passed a shell syntax check. The complete upstream
 Lean build, concrete conjunction and Comparator replays have not been run here.

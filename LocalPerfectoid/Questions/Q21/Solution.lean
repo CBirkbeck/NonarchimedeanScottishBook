@@ -1,10 +1,7 @@
-module
+import LocalPerfectoid.Questions.Q21.Challenge
+import LocalPerfectoid.Questions.Q21.ResidueCriterion
+import LocalPerfectoid.Shared.FibreStableResults
 
-public import LocalPerfectoid.Questions.Q21.Challenge
-public import LocalPerfectoid.Questions.Q21.ResidueCriterion
-public import LocalPerfectoid.Shared.FibreStableResults
-
-@[expose] public section
 noncomputable section
 
 universe u

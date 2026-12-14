@@ -1,25 +1,75 @@
 module
 
-public import LocalPerfectoid.Questions.Q04.FibreStableOpenDefinitions
+public import Mathlib.Topology.MetricSpace.Ultra.Basic
+public import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.RationalOpen
+public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Rational.Perfect
+public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.CompletedHomeomorph
+public import TauCeti.RingTheory.Huber.StableUniform
+public import TauCeti.RingTheory.Perfectoid.PerfectRing
 
 /-!
-# Problem 4: challenge
+# Problem 4: explicit challenge
 
-For every odd prime, a stably uniform sheafy Tate domain has a proper dense principal perfectoid open but is itself nonperfectoid.
+For every odd prime, exhibit a complete stably uniform sheafy Tate domain
+with a dense principal perfectoid open whose complement is one point, although
+the whole ring is perfectoid at no prime. The existence statement and its
+perfectoid neighbourhoods are defined below.
 
-This file states the target without importing this question's solution entry point.
-The propositions contain no placeholder proofs.
+`spa`, presentation-limit spectra, stable uniformity, sheafiness and Tate
+perfectoidness are standard TauCeti notions. Models here are actual isomorphisms
+of pre-adic spaces, including presheaves and valuations. No project proof or
+counterexample-construction module is imported.
 -/
 
 @[expose] public section
 noncomputable section
+set_option maxHeartbeats 2000000
+universe u v
 
-open LocalPerfectoid.ScottishBook
+open CategoryTheory TopologicalSpace TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.Perfectoid TauCeti.ValuationSpectrum
 
 namespace ScottishBook.Question04
 
+def HasPerfectoidModel (p : ℕ) (X : PreAdicSpace.{0}) : Prop :=
+  ∃ (B : Type) (_r : CommRing B) (_nt : Nontrivial B) (_ch : CharP B p)
+    (_u : UniformSpace B) (_a : IsUniformAddGroup B) (_i : IsTopologicalRing B)
+    (_t : IsTateRing B) (_c : CompleteSpace B) (_s : T2Space B)
+    (Bplus : Subring B) (hB : IsRingOfIntegralElements Bplus)
+    (Q : PairOfDefinition B) (hQ : Q.ringOfDefinition ≤ Bplus),
+    IsPerfectoidTateRing p B ∧ PerfectRing B p ∧ IsUniform B ∧ IsSheafyRing B ∧
+    Presheaf.IsSheaf (Opens.grothendieckTopology ↥(spa Bplus))
+      (presentationLimitPresheaf Q Bplus) ∧
+    Nonempty (X ≅ presentationLimitPreAdicSpace Q Bplus hB.isPowerBounded_of_mem hQ)
+
+variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
+  [IsTopologicalRing A] [IsTateRing A]
+
+/-- The principal open D(t), defined by the support of each valuation. -/
+def nonvanishing (t : A) : Set ↥(spa (powerBoundedSubring A)) :=
+  {v | t ∉ v.val.supp}
+
+/-- Every point of the principal open has an ambient rational neighbourhood
+contained in that open and isomorphic to a nonempty perfectoid affinoid. -/
+def PerfectoidOn (p : ℕ) (P : PairOfDefinition A) (t : A) : Prop :=
+  let B := powerBoundedSubring A
+  let X := presentationLimitPreAdicSpace P B
+    (isRingOfIntegralElements_powerBoundedSubring A).isPowerBounded_of_mem
+    P.le_powerBoundedSubring
+  PreAdicSpace.isPreAdic X ∧
+  ∀ v ∈ nonvanishing t, ∃ U ∈ spaRationalOpens B,
+    v ∈ U ∧ (U : Set ↥(spa B)) ⊆ nonvanishing t ∧
+    HasPerfectoidModel p (X.restrict (Opens.isOpenEmbedding (X := X.toTopCat) U))
+
 def Statement : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime], Odd p → DensePerfectoidOpen p
+  ∀ (p : ℕ) [Fact p.Prime], Odd p →
+  ∃ (R : Type) (_ : NormedCommRing R) (_ : IsDomain R) (_ : CharP R p)
+    (_ : IsUltrametricDist R) (_ : CompleteSpace R) (_ : IsTateRing R),
+    IsStablyUniform R ∧ IsUniform R ∧ IsSheafyRing R ∧
+    (spa (powerBoundedSubring R)).Nonempty ∧
+    (¬ ∃ q : ℕ, q.Prime ∧ IsPerfectoidTateRing q R) ∧
+    ∃ t : R, t ≠ 0 ∧ IsOpen (nonvanishing t) ∧ Dense (nonvanishing t) ∧
+      (∃ z : spa (powerBoundedSubring R), (nonvanishing t)ᶜ = {z}) ∧
+      ∀ P : PairOfDefinition R, PerfectoidOn p P t
 
 end ScottishBook.Question04
 end

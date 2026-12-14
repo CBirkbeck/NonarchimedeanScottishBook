@@ -1,10 +1,7 @@
-module
+import LocalPerfectoid.Shared.AdicTowerGap
+import LocalPerfectoid.Shared.FibreStableResults
+import LocalPerfectoid.Shared.ScottishBook
 
-public import LocalPerfectoid.Shared.AdicTowerGap
-public import LocalPerfectoid.Shared.FibreStableResults
-public import LocalPerfectoid.Shared.ScottishBook
-
-@[expose] public section
 set_option maxHeartbeats 2000000
 noncomputable section
 

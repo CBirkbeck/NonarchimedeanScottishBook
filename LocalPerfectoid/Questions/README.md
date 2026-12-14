@@ -6,7 +6,7 @@ The new or scoped-result catalogue covers **1, 2, 5, 7, 9, 11, 22, 23, 26, 28, 3
 
 ## How to read a question
 
-For each main-project question, `Challenge.lean` defines an explicit mathematical proposition and `Solution.lean` proves the comparison with the existing theorems. The challenge does not import that question's final proof module or any new question solution wrapper. Supporting definitions and lemmas may be shared. Question 7 instead preserves its upstream Comparator challenges and solutions under its own toolchain.
+For each main-project question, `Challenge.lean` writes out the quantified claim and defines its problem-specific predicates and constructions in the same file. Standard Mathlib and Tau Ceti concepts are imported and explained where needed. Twenty-seven challenges use only those upstream libraries; Question 11 retains its existing chart type and scalar-extension map, with the chart fields and the mathematical predicates visible in the challenge. `Solution.lean` proves the stated claim using the existing theorems. The challenge does not import its final proof module or any new question solution wrapper. Question 7 contains the full pinned upstream Comparator challenge, checked against its original text by the separate audit.
 
 Question-specific proof modules live in the corresponding question folder. Modules used by more than one implemented question live in [Shared](../Shared/README.md). The [layout manifest](../../layout-manifest.json) gives the complete path mapping. The original namespaces and theorem names are retained.
 

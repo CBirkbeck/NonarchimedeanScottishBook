@@ -1,15 +1,21 @@
 module
 
-public import LocalPerfectoid.Questions.Q10.OtherLaurent
-public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Support
+public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Analytic
+public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.HuberPair
+public import TauCeti.RingTheory.Huber.Normed
 
 /-!
-# Problem 10: challenge
+# Problem 10: an analytic spectrum does not force a Tate ring
 
-A complete Huber domain can have a nonempty analytic spectrum without a topologically nilpotent unit.
+A complete nonarchimedean normed Huber domain can have a nonempty adic spectrum
+all of whose points are analytic, while having no topologically nilpotent unit.
 
-This file states the target without importing this question's solution entry point.
-The propositions contain no placeholder proofs.
+The standard Huber-pair structure `S : Pair R` specifies an open, integrally
+closed plus subring of the power-bounded elements of `R`. The spectrum
+`spa S.plus` consists of the continuous valuations bounded by one on that plus
+subring. An analytic point is one whose support is not an open ideal. Since
+`R` is already required to be a Huber ring, `¬ IsTateRing R` says precisely that
+it has no topologically nilpotent unit.
 -/
 
 @[expose] public section

@@ -1,9 +1,6 @@
-module
+import LocalPerfectoid.Questions.Q06.Challenge
+import LocalPerfectoid.Shared.FibreStableResults
 
-public import LocalPerfectoid.Questions.Q06.Challenge
-public import LocalPerfectoid.Shared.FibreStableResults
-
-@[expose] public section
 noncomputable section
 
 universe u

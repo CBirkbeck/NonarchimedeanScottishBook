@@ -1,22 +1,46 @@
 module
 
-public import LocalPerfectoid.Questions.Q30.ThirtyDualDefinitions
+public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Stalk.Basic
+public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.NormedField
+public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Comap
+public import TauCeti.RingTheory.Huber.Normed
+public import Mathlib.RingTheory.Noetherian.Basic
 
 /-!
-# Problem 30: challenge
+# Problem 30: a criterion for a nonnoetherian analytic stalk
 
-This target is a sufficient criterion for the actual analytic stalk to be nonnoetherian. The required strongly noetherian example and its derivation witnesses are not yet formalized.
+The target is a sufficient criterion, not a completed counterexample to the
+original question. A continuous map `ρ` to a complete nonarchimedean field
+determines the point defined below by composing `ρ` with the norm valuation.
+The conclusion concerns the stalk of the actual rational-section structure
+presheaf `presentationLimitPresheafInCommRingCat P Ap` at this point.
 
-This file states the target without importing this question's solution entry point.
-The propositions contain no placeholder proofs.
+The displayed hypotheses specify continuous derivations, convergent difference
+sequences, and triangular evaluations of these derivations. Together they
+force that stalk to be nonnoetherian. A strongly noetherian example satisfying
+all these hypotheses and its derivation witnesses are not yet formalized.
 -/
 
 @[expose] public section
 noncomputable section
 
-open ScottishThirty TauCeti TauCeti.ValuationSpectrum TauCeti.Huber Filter Topology
+open TauCeti TauCeti.ValuationSpectrum TauCeti.Huber Filter Topology
 
 namespace ScottishBook.Question30
+
+section Point
+
+variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K]
+variable {A : Type} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
+  [IsTateRing A] {Ap : Subring A} (hAp : ∀ ⦃a⦄, a ∈ Ap → IsPowerBounded a)
+
+/-- The adic point obtained by composing `ρ` with the norm valuation of `K`. -/
+def point (ρ : A →+* K) (hρ : Continuous ρ) : spa Ap :=
+  ⟨ValuationSpectrum.comap ρ (normSpaPoint K).val,
+    comap_mem_spa hρ (fun _ ha => mem_powerBoundedSubring.mpr
+      ((hAp ha).map_of_isTateRing hρ.continuousAt)) (normSpaPoint K).property⟩
+
+end Point
 
 def Statement : Prop :=
   ∀ {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K]
@@ -24,14 +48,14 @@ def Statement : Prop :=
       [IsTateRing A] {Ap : Subring A} [CompleteSpace K]
       (P : PairOfDefinition A) (hAp : ∀ ⦃a⦄, a ∈ Ap → IsPowerBounded a)
     (ρ : A →+* K) (hρ : Continuous ρ)
-    (d : ℕ → A →+ K) (hc : ∀ i, Continuous (d i))
-    (hd : ∀ i a b, d i (a*b) = ρ a * d i b + ρ b * d i a)
-    (u : ℕ → A) (hu : ∀ i, ‖ρ (u i)‖ ≤ 1)
-    (z h : ℕ → ℕ → A) (hh : ∀ i, Tendsto (h i) atTop (𝓝 0))
-    (hz : ∀ i n, z i (n+1) - z i n = h i n * (u i)^n)
-    (hlim : ∀ i, Tendsto (fun n => ρ (z i n)) atTop (𝓝 0))
-    (hone : ∀ i n, d i (z i n) = 1)
-    (hzero : ∀ i j, i < j → ∀ n, d j (z i n) = 0),
+    (d : ℕ → A →+ K) (_hc : ∀ i, Continuous (d i))
+    (_hd : ∀ i a b, d i (a*b) = ρ a * d i b + ρ b * d i a)
+    (u : ℕ → A) (_hu : ∀ i, ‖ρ (u i)‖ ≤ 1)
+    (z h : ℕ → ℕ → A) (_hh : ∀ i, Tendsto (h i) atTop (𝓝 0))
+    (_hz : ∀ i n, z i (n+1) - z i n = h i n * (u i)^n)
+    (_hlim : ∀ i, Tendsto (fun n => ρ (z i n)) atTop (𝓝 0))
+    (_hone : ∀ i n, d i (z i n) = 1)
+    (_hzero : ∀ i j, i < j → ∀ n, d j (z i n) = 0),
     ¬IsNoetherianRing ((presentationLimitPresheafInCommRingCat P Ap).stalk
       (point hAp ρ hρ))
 

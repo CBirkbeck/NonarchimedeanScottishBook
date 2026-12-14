@@ -1,25 +1,43 @@
 module
 
-public import LocalPerfectoid.Shared.NineQuestion
+public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Rational.Basic
+public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Basis
+public import TauCeti.RingTheory.Huber.ModuleTopology.Pair
+public import TauCeti.RingTheory.Huber.Uniform
 
 /-!
-# Problem 9: challenge
+# Problem 9: finite étale morphisms need not preserve stable uniformity
 
-The general Huber-pair question has a negative answer. The example is non-Tate and nonanalytic; the Tate variant is not settled here.
+For a Huber pair `S`, the rational-section condition below says that the completed
+ring of sections on every rational open of `Spa(S)` is uniform. The structure
+presheaf `presentationLimitPresheaf P S.plus` is the usual one assembled from
+completed rational localizations, with `P` a pair of definition for the topology.
 
-This file states the target without importing this question's solution entry point.
-The propositions contain no placeholder proofs.
+The assertion being disproved is written out in full: a finite étale morphism
+`f : S.Hom T` need not carry this condition from the source to the target. Here
+`f.IsFiniteEtale` is the standard Huber-pair condition: its underlying ring map
+is finite étale, the target has the finite module topology, and its plus ring is
+the integral closure of the image of the source plus ring.
+
+The quantifiers concern general Huber pairs. The proved counterexample is
+non-Tate and nonanalytic; this statement does not settle the Tate-only variant.
 -/
 
 @[expose] public section
 noncomputable section
-
-
-
+open TauCeti.Huber TauCeti.ValuationSpectrum Opposite
 namespace ScottishBook.Question09
 
 def Statement : Prop :=
-  ¬ ScottishBookQuestions.Question9.{0}
+  ¬ ∀ {A B : Type}
+      [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
+      [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
+      (S : Pair A) (T : Pair B) (f : S.Hom T),
+      f.IsFiniteEtale → ∀ (P : PairOfDefinition A) (Q : PairOfDefinition B),
+        (∀ W ∈ spaRationalOpens S.plus,
+          IsUniform ((presentationLimitPresheaf P S.plus).obj (op W))) →
+        (∀ W ∈ spaRationalOpens T.plus,
+          IsUniform ((presentationLimitPresheaf Q T.plus).obj (op W)))
 
 end ScottishBook.Question09
 end

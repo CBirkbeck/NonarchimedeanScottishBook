@@ -12,7 +12,11 @@ open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum Topology
 namespace ScottishBook.Question12
 
 theorem adicSpectrum : AdicSpectrum.{u,v} := by
-  exact @LocalPerfectoid.ScottishBook.problem12_spa
+  intro A _ _ _ _ G _ _ _ _ P _
+  have hplus : integralInvariants G P.plus = (invariantPair G P).plus :=
+    (TauCeti.Huber.invariantPair_plus (G := G) P).symm
+  rw [hplus]
+  exact LocalPerfectoid.ScottishBook.problem12_spa A G P
 
 theorem continuousSpectrum : ContinuousSpectrum.{u,v} := by
   exact @LocalPerfectoid.ScottishBook.problem12_cont

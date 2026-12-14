@@ -68,14 +68,57 @@ def closure(graph: dict[str, list[str]], roots: list[str]) -> set[str]:
         seen.add(node); todo.extend(graph.get(node, []))
     return seen
 
+def proposition_names(text: str) -> set[str]:
+    """Names of project predicates; a readability guard, not a Lean resolver."""
+    code = without_comments(text)
+    starts = list(re.finditer(
+        r'^(?:(?:noncomputable|private|protected|unsafe)\s+)*'
+        r'(def|abbrev|structure|class|theorem|lemma|instance)\b', code, re.M))
+    result: set[str] = set()
+    for i, start in enumerate(starts):
+        if start.group(1) not in ('def', 'abbrev', 'structure', 'class'):
+            continue
+        end = starts[i + 1].start() if i + 1 < len(starts) else len(code)
+        declaration = code[start.start():end]
+        name = re.search(r'\b(?:def|abbrev|structure|class)\s+([\w.\']+)', declaration)
+        header = re.split(r':=|\bwhere\b', declaration, maxsplit=1)[0].rstrip()
+        if name and re.search(r':\s*Prop\s*$', header):
+            result.add(name.group(1).rsplit('.', 1)[-1])
+    return result
+
+def check_visible_predicates(code: str, project_predicates: set[str], label: str) -> None:
+    """Flag known project predicates that have no visible local definition."""
+    local_names = set(re.findall(
+        r'^(?:(?:noncomputable|private|protected|unsafe)\s+)*'
+        r'(?:def|abbrev|structure|class)\s+([\w\']+)', code, re.M))
+    # Module paths and namespace-opening commands are not predicate uses.
+    body = re.sub(r'^(?:public\s+)?import[^\n]*\n?', '', code, flags=re.M)
+    body = re.sub(r'^(?:namespace|end)[^\n]*\n?', '', body, flags=re.M)
+    body = re.sub(r'^open[^\n]*(?:\n[ \t]+[^\n]+)*\n?', '', body, flags=re.M)
+    used_names = set(re.findall(
+        r"(?<![\w'])[A-Za-z_][A-Za-z_0-9']*(?![\w']|\s*\.)", body))
+    hidden = (project_predicates & used_names) - local_names
+    check(not hidden, f'{label}: project predicates must be defined visibly here: '
+          + ', '.join(sorted(hidden)))
+    check(not re.search(r'\b(?:LocalPerfectoid\.Statement|'
+                        r'ScottishBookQuestions\.Question\d+)\b', code),
+          f'{label}: target still refers to an opaque external question statement')
+
 def structural_checks() -> tuple[int, int]:
     excluded = MANIFEST['separate_toolchain_prefix']
     files = [ROOT / 'LocalPerfectoid.lean'] + sorted((ROOT / 'LocalPerfectoid').rglob('*.lean'))
     files = [p for p in files if not str(p.relative_to(ROOT)).startswith(excluded)]
     texts = {module(str(p.relative_to(ROOT))): p.read_text() for p in files}
+    project_predicates = set().union(*(proposition_names(s) for m, s in texts.items()
+                                      if not m.endswith(('.Challenge', '.Solution'))))
     graph = {m: [i for i in imports(s) if i.startswith('LocalPerfectoid')] for m, s in texts.items()}
     for m, deps in graph.items():
-        for dep in deps: check(dep in graph, f'{m}: missing local import {dep}')
+        uses_module = without_comments(texts[m]).lstrip().startswith('module\n')
+        for dep in deps:
+            check(dep in graph, f'{m}: missing local import {dep}')
+            if uses_module and dep in texts:
+                check(without_comments(texts[dep]).lstrip().startswith('module\n'),
+                      f'{m}: a module cannot import legacy non-module {dep}')
     state: dict[str, int] = {}
     def visit(node: str, trail: list[str]) -> None:
         if state.get(node) == 2: return
@@ -97,6 +140,7 @@ def structural_checks() -> tuple[int, int]:
         check(not (deps & qsolutions), f'{cm} imports a question Solution entry point')
         check(module(q['proof_modules'][0]) not in deps, f'{cm} imports its principal proof module')
         code = without_comments(c.read_text())
+        check_visible_predicates(code, project_predicates, cm)
         check(not re.search(r'\b(?:sorry|admit|axiom|native_decide)\b', code), f'{cm}: prohibited placeholder/axiom')
         for target in q['targets']:
             check(bool(re.search(r'^def\s+' + re.escape(target) + r'\s*:\s*Prop\s*:=', code, re.M)), f'{cm}: missing proposition {target}')
