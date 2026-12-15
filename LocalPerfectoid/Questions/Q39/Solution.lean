@@ -13,6 +13,8 @@ public import LocalPerfectoid.Questions.Q39.Projections
 public import LocalPerfectoid.Questions.Q39.SpecialFibre
 public import LocalPerfectoid.Questions.Q39.LimitCohomology
 public import LocalPerfectoid.Questions.Q39.Modulo
+public import LocalPerfectoid.Questions.Q39.PairTest
+public import LocalPerfectoid.Questions.Q39.ThickComparison
 public import LocalPerfectoid.Questions.Q39.GermMap
 public import LocalPerfectoid.Questions.Q39.Challenge
 public import LocalPerfectoid.Questions.Q39.ProductRefinement

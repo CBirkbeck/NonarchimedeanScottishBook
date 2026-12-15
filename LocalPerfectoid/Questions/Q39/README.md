@@ -1,10 +1,18 @@
 # Problem 39 — Bounded integral cohomology
 
-Lean proves the denominator-one equations criterion for integral chart rings, computes the adic space as a spectral limit and identifies cohomology of the integral sheaf modulo powers with a direct limit of cohomology on the special fibres in every degree. The integral comparison holds in degree zero. The positive-degree comparison with the ring equations remains open in Lean.
+Lean gives a necessary and sufficient special-fibre test for bounded integral adic cohomology on any complete Hausdorff strongly noetherian Tate pair. It uses the abstract plus-ring, a pseudouniformizer and one thickening for the entire degree range. The further comparison with denominator-one equations and the presentation-free criterion remain open in Lean.
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 
 [Challenge.lean](Challenge.lean) states the comparison proved in [Solution.lean](Solution.lean) by `ScottishBook.Question39.solution`.
+
+## A test on the plus-ring
+
+[PairTest.lean](PairTest.lean) proves `ScottishThirtyNine.Charts.Center.Fibre.bounded_iff` for an actual complete Hausdorff strongly noetherian Tate pair. Fix a pseudouniformizer $\pi$ in the plus-ring and a range of degrees $1,\ldots,j+1$. The required annihilators exist exactly when some $N$ passes [the following test](FixedTest.lean) on the plus-ring.
+
+For every finitely generated ideal containing a power of $\pi$, use the special fibre and its sheaf of local fractions modulo $\pi^{N+1}$. Multiply each class in degrees $0,\ldots,j$ by $\pi^N$. In degree zero one may subtract a constant from the plus-ring. Each resulting class must vanish on some product refinement. [AlgebraicStep.lean](AlgebraicStep.lean) specifies the maps using only principal opens and maps of local rings. [Scalars.lean](Scalars.lean) identifies the action and constants under the comparison.
+
+[Vanishing.lean](Vanishing.lean) proves the fixed-thickening argument. [Ordered.lean](Ordered.lean), [OrderedPullback.lean](OrderedPullback.lean) and [Leray.lean](Leray.lean) prove the comparison for covers with the indicated section isomorphisms and acyclic intersections. [Thick.lean](Thick.lean) and [ThickComparison.lean](ThickComparison.lean) give the corresponding alternating quotient complex, including degree zero. Identifying these complexes with the special-fibre computation still requires checking the cover hypotheses.
 
 ## Further proofs
 

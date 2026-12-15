@@ -347,6 +347,54 @@ order of each element proves the claimed bound. For $q=0$ the integral
 lifts on the right may all be sought among denominator-one chart cycles.
 The left image still involves a sheaf quotient.
 
+### A criterion using a single thickening
+
+[PairTest.lean](../../LocalPerfectoid/Questions/Q39/PairTest.lean)
+gives a different answer applicable to a complete Hausdorff strongly
+noetherian Tate pair $(B,R)$, where $R$ **is** the plus-ring. Choose any
+pseudouniformizer $\pi$ in $R$. For $j\ge0$ consider the following test
+for an integer $N\ge0$.
+
+* Use every finitely generated ideal $I$ containing a power of $\pi$.
+  Use the sheaf of local fractions modulo $\pi^{N+1}$ on $Z_I$ as above.
+* Multiply a class in any degree $0\le q\le j$ by $\pi^N$. In degree
+  zero allow subtraction of a constant $r\in R$.
+* The resulting class must vanish after pullback to $Z_{IJ}$ for
+  some finitely generated $J$ containing a power of $\pi$. The choice
+  of $J$ may depend on the class.
+
+[AlgebraicStep.lean](../../LocalPerfectoid/Questions/Q39/AlgebraicStep.lean)
+specifies this pullback using the preimages of principal opens and the
+reductions of the maps on local rings over $R$. The test has no analytic
+input beyond the choice of $(R,\pi)$. It does use ordinary sheaf
+cohomology on these algebraically defined spaces.
+
+[FixedTest.lean](../../LocalPerfectoid/Questions/Q39/FixedTest.lean)
+proves that the test is equivalent to annihilation by $\pi^N$ on
+$H^i(X_R,\mathcal O^+)$ for $1\le i\le j+1$. Indeed, write $M^q$ for
+integral adic cohomology and $V_t^q$ for cohomology of the sheaf quotient
+modulo $\pi^t$. For the bound in degree $q+1$ it suffices to annihilate
+$M^{q+1}[\pi^{N+1}]$ by elementwise torsion. This subgroup is the image
+of the connecting map from $V_{N+1}^q$. Thus the bound says exactly
+that $\pi^N V_{N+1}^q$ lifts to $M^q$. In degree zero all these lifts
+are constants in $R$ by integral closedness. In positive degree,
+suppose inductively that $\pi^N M^q=0$. Multiplication by $\pi^N$
+on $V_{N+1}^q$ factors through $V_1^q$ by reduction followed by the
+map induced by multiplication by $\pi^N$. The first image lifts
+integrally by the bound in degree $q+1$ and the second map kills all
+integral lifts. Conversely vanishing implies liftability. This proves
+the assertion by induction, using the special-fibre form of (6).
+[Vanishing.lean](../../LocalPerfectoid/Questions/Q39/Vanishing.lean)
+checks these maps including the connecting homomorphisms.
+
+Finally, a unit of $B$ in $R$ divides a power of $\pi$ in $R$, since
+its inverse times $\pi^m$ tends to zero and $R$ is open. Take a common
+exponent in the finite range. Increasing an exponent of zero to one
+gives a topologically nilpotent unit too. Hence the existence of the
+annihilators in the question is equivalent to success for some $N$.
+This result uses the given plus-ring. The stronger tests in Sections
+5A and 7 require separate comparisons.
+
 ## 5. Proof of the finite-module criterion
 
 Apply (3) with the presentation ring $R$. By Section 1 the bound for $X_R$ is equivalent to the requested bound on the original adic spectrum. For each $f$, Section 2 and (2) identify $H^i(W_I,\mathcal O)$ with the finitely presented $H^{i+1}(C_{M_f}(f))$ for all $i>0$. If $\pi^N$ kills the limit for $1\le i\le j$, the images of finite sets of generators multiplied by $\pi^N$ vanish at some common further stage, since the system is directed. Write this stage as $fh$. The map on the stabilized complexes is $P_{m,r}$. Thus (1) holds. Conversely (1) kills every class in the indicated colimits after multiplication by the same $\pi^N$, proving the theorem.

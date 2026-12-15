@@ -1539,7 +1539,7 @@
       "number": 39,
       "title": "Bounded integral cohomology",
       "status": "partial",
-      "scope": "Lean proves the denominator-one equations criterion for integral chart rings, computes the adic space as a spectral limit and identifies cohomology of the integral sheaf modulo powers with a direct limit of cohomology on the special fibres in every degree. The integral comparison holds in degree zero. The positive-degree comparison with the ring equations remains open in Lean.",
+      "scope": "Lean gives a necessary and sufficient special-fibre test for bounded integral adic cohomology on any complete Hausdorff strongly noetherian Tate pair. It uses the abstract plus-ring, a pseudouniformizer and one thickening for the entire degree range. The further comparison with denominator-one equations and the presentation-free criterion remain open in Lean.",
       "challenge": "LocalPerfectoid/Questions/Q39/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q39/Solution.lean",
       "proof_modules": [
@@ -1594,7 +1594,17 @@
         "LocalPerfectoid/Questions/Q39/Transition.lean",
         "LocalPerfectoid/Questions/Q39/Detect.lean",
         "LocalPerfectoid/Questions/Q39/AnalyticMap.lean",
-        "LocalPerfectoid/Questions/Q39/Modulo.lean"
+        "LocalPerfectoid/Questions/Q39/Modulo.lean",
+        "LocalPerfectoid/Questions/Q39/Vanishing.lean",
+        "LocalPerfectoid/Questions/Q39/AlgebraicStep.lean",
+        "LocalPerfectoid/Questions/Q39/Scalars.lean",
+        "LocalPerfectoid/Questions/Q39/FixedTest.lean",
+        "LocalPerfectoid/Questions/Q39/PairTest.lean",
+        "LocalPerfectoid/Questions/Q39/Ordered.lean",
+        "LocalPerfectoid/Questions/Q39/OrderedPullback.lean",
+        "LocalPerfectoid/Questions/Q39/Leray.lean",
+        "LocalPerfectoid/Questions/Q39/Thick.lean",
+        "LocalPerfectoid/Questions/Q39/ThickComparison.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question39.solution"
