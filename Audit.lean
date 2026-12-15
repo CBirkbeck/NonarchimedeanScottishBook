@@ -581,7 +581,7 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishThirtyNine.Continuity.Coefficients.lift_zero
 #print axioms ScottishThirtyNine.Continuity.Coefficients.continuity
 #print axioms ScottishThirtyNine.Inverse.whole_connect
-#print axioms ScottishThirtyNine.Inverse.Stages.integral_bijective
+#print axioms ScottishThirtyNine.Inverse.integral_bijective
 #print axioms ScottishThirtyNine.GermMap.induced_glue
 #print axioms ScottishThirtyNine.GermMap.glue_comp_of_eq
 #print axioms ScottishThirtyNine.Charts.Center.Fibre.spectral_stage
