@@ -1539,7 +1539,7 @@
       "number": 39,
       "title": "Bounded integral cohomology",
       "status": "partial",
-      "scope": "Lean identifies the denominator colimit with alternating \u010cech cohomology of the affine blowup chart rings and proves a denominator-one test over coherent rings equivalent to annihilating each chart class after some refinement. Lean identifies the adic spectrum with compatible special-fibre centers, compares integral stalks modulo powers and proves the degree-zero comparison. The positive-degree comparison still requires a cohomological argument.",
+      "scope": "Lean identifies the denominator colimit with alternating \u010cech cohomology of affine blowup chart rings and proves a denominator-one test over coherent rings. It recovers the adic spectrum from special-fibre centers, compares integral stalks modulo powers, proves the degree-zero comparison and establishes elementwise torsion for positive integral adic cohomology. Comparison in positive degrees remains open in Lean.",
       "challenge": "LocalPerfectoid/Questions/Q39/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q39/Solution.lean",
       "proof_modules": [
@@ -1566,7 +1566,14 @@
         "LocalPerfectoid/Questions/Q39/Transfer.lean",
         "LocalPerfectoid/Questions/Q39/Pullback.lean",
         "LocalPerfectoid/Questions/Q39/Limit.lean",
-        "LocalPerfectoid/Questions/Q39/Stalk.lean"
+        "LocalPerfectoid/Questions/Q39/Stalk.lean",
+        "LocalPerfectoid/Questions/Q39/StalkLimit.lean",
+        "LocalPerfectoid/Questions/Q39/MayerVietoris.lean",
+        "LocalPerfectoid/Questions/Q39/Laurent.lean",
+        "LocalPerfectoid/Questions/Q39/TorsionTree.lean",
+        "LocalPerfectoid/Questions/Q39/Clearing.lean",
+        "LocalPerfectoid/Questions/Q39/Torsion.lean",
+        "LocalPerfectoid/Questions/Q39/DegreeZero.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question39.solution"

@@ -6,6 +6,8 @@ public import LocalPerfectoid.Questions.Q39.GlobalSections
 public import LocalPerfectoid.Questions.Q39.Pullback
 public import LocalPerfectoid.Questions.Q39.Limit
 public import LocalPerfectoid.Questions.Q39.Stalk
+public import LocalPerfectoid.Questions.Q39.StalkLimit
+public import LocalPerfectoid.Questions.Q39.DegreeZero
 public import LocalPerfectoid.Questions.Q39.Challenge
 public import LocalPerfectoid.Questions.Q39.ProductRefinement
 

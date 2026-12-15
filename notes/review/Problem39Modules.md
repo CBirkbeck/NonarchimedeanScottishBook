@@ -170,7 +170,13 @@ Here quotients are sheaf quotients. We check (5) on stalks.
 two elementwise assertions below for the actual stalk of the integral
 presheaf, using the localizations at the chart centers. In particular,
 a list of length three suffices to represent a class, and a single product
-with a list of length three detects a zero class. These are local statements.
+with a list of length three detects a zero class. [StalkLimit.lean](../../LocalPerfectoid/Questions/Q39/StalkLimit.lean)
+expresses this as the universal property of the filtered colimit both in
+commutative rings and in abelian groups. The index preorder consists of
+charts through the point, ordered by product refinement. The transition
+maps on localized rings are independent of the choice of factorization,
+since the original denominator remains regular on the product chart.
+These are local statements.
 Assembling them into a comparison on cohomology requires additional work.
 
 An element of $L$ at a given point $x$ has the form $a/b$ with $a,b\in R$ and $b$ dividing a power of $\pi$ in $L$. Indeed one can put the numerator and denominator of a chart local fraction over the same power of $f_i$, and the chart denominator fraction is a local unit. In particular $b$ is regular in $L$ and nonzero at $x$. If the analytic germ vanishes modulo $\pi^n$, then $|a(x)|\le|\pi^n b(x)|$. Refine by the list
@@ -205,10 +211,35 @@ uses the global-section isomorphism and the stalk valuations to prove
 that the injective maps from the chart groups to the global sections
 of the integral presheaf are compatible and jointly surjective for
 complete separated $B$.
+[DegreeZero.lean](../../LocalPerfectoid/Questions/Q39/DegreeZero.lean)
+checks linearity and the same comparison properties with target the
+ordinary sheaf cohomology group $H^0(X_R,\mathcal O^+)$ when the
+analytic presheaf is a sheaf.
 
 In degree zero (3) is injective by schematic density of $D(\pi)=\operatorname{Spec}B$ and Tate's theorem on global functions. Indeed the pullback of a regular section equals its generic function in $B$, as can be checked as an equality of fractions on each chart. For surjectivity let $a/\pi^m\in B$, with $a\in R$, be integral on $X_R$. In the blowup of $(a,\pi^m)$ the $\pi^m$-chart contains every special point by surjectivity of the center map and the integral bound. It also contains the generic open. Thus this chart is the whole blowup, and $a/\pi^m$ is a regular section.
 
 In every positive degree both sides of (3) are elementwise $\pi$-power torsion. On the left localize the finite affine Čech complex at $\pi$, yielding cohomology of the affine generic open. On the right $\mathcal O^+[1/\pi]=\mathcal O$, and cohomology on the spectral space commutes with filtered colimits by [Stacks Project, Lemma 20.19.1](https://stacks.math.columbia.edu/tag/01FE). Apply Tate acyclicity.
+
+**Elementwise torsion in Lean.** The proof in
+[Torsion.lean](../../LocalPerfectoid/Questions/Q39/Torsion.lean)
+applies more generally to complete separated Tate rings with sheafy
+rational sections, an open subring of power-bounded elements and a
+compatible pair of definition. It includes the strongly noetherian case.
+It does not require higher Tate acyclicity.
+
+A positive-degree cohomology class vanishes locally. In the Ext
+description, pull back along an epimorphism effacing the class, then
+lift the free generator locally. Refine this cover by the binary Laurent
+tree from Problem 9. Induct on the degree and then up the tree. If the
+restrictions to both halves are torsion, multiply by one power of $\pi$
+to kill both. By Mayer–Vietoris the result comes from a class one degree
+lower on the intersection. In degrees above one the outer induction
+applies immediately. For degree one, split an ordinary section on the
+intersection as a difference of restrictions. On either half the
+integral subring is open in the completed rational ring, so both lifts
+become integral after multiplication by a sufficiently large common
+power of $\pi$. This kills the connecting image. The argument gives
+elementwise torsion with no bound independent of the class.
 
 Write $M^q,N^q$ for the two sides of (3). Multiplication by $\pi^n$ is injective on both kinds of sheaves. Its long exact sequences, filtered on the algebraic side, put the degree $q$ groups in (6) between $M^q/\pi^n$ and $M^{q+1}[\pi^n]$, and respectively between $N^q/\pi^n$ and $N^{q+1}[\pi^n]$, in natural short exact sequences. Starting from $M^0\simeq N^0$, (6) identifies the $\pi^n$-torsion in the next degree for all $n$. Since these subgroups exhaust that degree, induction proves (3). In particular no passage of cohomology through a $\pi$-adic inverse limit has been assumed.
 

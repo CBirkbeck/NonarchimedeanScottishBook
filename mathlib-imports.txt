@@ -491,6 +491,7 @@ Mathlib.CategoryTheory.Abelian.Exact
 Mathlib.CategoryTheory.Abelian.FunctorCategory
 Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic
 Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.FunctorCategory
+Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
 Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.SheafOfModules
 Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
 Mathlib.CategoryTheory.Abelian.Images
@@ -1519,8 +1520,11 @@ Mathlib.Topology.Separation.Regular
 Mathlib.Topology.Sets.Compacts
 Mathlib.Topology.Sets.Opens
 Mathlib.Topology.Sheaves.Abelian
+Mathlib.Topology.Sheaves.AddCommGrpCat
 Mathlib.Topology.Sheaves.Flasque
 Mathlib.Topology.Sheaves.Functors
+Mathlib.Topology.Sheaves.LocallySurjective
+Mathlib.Topology.Sheaves.MayerVietoris
 Mathlib.Topology.Sheaves.Presheaf
 Mathlib.Topology.Sheaves.Sheaf
 Mathlib.Topology.Sheaves.SheafCondition.PairwiseIntersections

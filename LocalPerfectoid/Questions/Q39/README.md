@@ -1,6 +1,6 @@
 # Problem 39 — Bounded integral cohomology
 
-Lean identifies the denominator colimit with alternating Čech cohomology of the affine blowup chart rings and proves a denominator-one test over coherent rings equivalent to annihilating each chart class after some refinement. Lean identifies the adic spectrum with compatible special-fibre centers, compares integral stalks modulo powers and proves the degree-zero comparison. The positive-degree comparison still requires a cohomological argument.
+Lean identifies the denominator colimit with alternating Čech cohomology of affine blowup chart rings and proves a denominator-one test over coherent rings. It recovers the adic spectrum from special-fibre centers, compares integral stalks modulo powers, proves the degree-zero comparison and establishes elementwise torsion for positive integral adic cohomology. Comparison in positive degrees remains open in Lean.
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 
@@ -33,6 +33,12 @@ See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and t
 - [Stalk.lean](Stalk.lean) maps local rings at centers to the integral presheaf stalk. Modulo $\pi^n$ every class comes from a three-generator chart, and the kernel is detected by a product refinement.
 - [GlobalFunctions.lean](GlobalFunctions.lean) and [GlobalSections.lean](GlobalSections.lean) map the unaugmented degree-zero chart groups to global sections of the actual plus presheaf on a complete separated ring. These maps are injective, compatible with refinements and jointly surjective even at denominator one.
 - [Transfer.lean](Transfer.lean) proves explicit torsion bounds for the algebraic levels. The transfer theorem uses comparison modulo $\pi$ up to the requested degree, surjectivity in degree zero and elementwise torsion in positive degrees. [Pullback.lean](Pullback.lean) proves naturality for the pullback on sheaf cohomology. The comparison of positive-degree cohomology groups remains open in Lean.
+
+## Ordinary integral sheaf cohomology
+
+[StalkLimit.lean](StalkLimit.lean) realizes the quotient of the integral stalk by $\pi^n$ as a filtered colimit in commutative rings and additive groups. [DegreeZero.lean](DegreeZero.lean) gives the comparison maps into Mathlib's degree-zero cohomology, with linearity, injectivity, compatibility and joint surjectivity.
+
+[Torsion.lean](Torsion.lean) proves elementwise torsion in positive degrees for a complete separated Tate ring with sheafy rational sections, in particular for a strongly noetherian one. [MayerVietoris.lean](MayerVietoris.lean) proves local vanishing and the binary induction. [Laurent.lean](Laurent.lean) and [TorsionTree.lean](TorsionTree.lean) use the rational refinements from Problem 9. [Clearing.lean](Clearing.lean) clears the denominators of the two ordinary section lifts by a common power. The exponent may depend on the class.
 
 Build with `lake build LocalPerfectoid.Questions.Q39.Solution` from the repository root.
 
