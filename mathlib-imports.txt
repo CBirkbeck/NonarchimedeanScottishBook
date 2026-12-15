@@ -402,6 +402,7 @@ Mathlib.AlgebraicGeometry.Pullbacks
 Mathlib.AlgebraicGeometry.QuasiAffine
 Mathlib.AlgebraicGeometry.ResidueField
 Mathlib.AlgebraicGeometry.Stalk
+Mathlib.AlgebraicGeometry.StructureSheaf
 Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 Mathlib.Analysis.AbsoluteValue.Equivalence
 Mathlib.Analysis.Asymptotics.AsymptoticEquivalent

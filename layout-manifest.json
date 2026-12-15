@@ -1539,7 +1539,7 @@
       "number": 39,
       "title": "Bounded integral cohomology",
       "status": "partial",
-      "scope": "Lean gives a necessary and sufficient special-fibre test for bounded integral adic cohomology on any complete Hausdorff strongly noetherian Tate pair. It uses the abstract plus-ring, a pseudouniformizer and one thickening for the entire degree range. The further comparison with denominator-one equations and the presentation-free criterion remain open in Lean.",
+      "scope": "Lean gives a necessary and sufficient algebraic test for bounded integral adic cohomology on any complete Hausdorff strongly noetherian Tate pair. It uses alternating arrays on affine blowup charts of the abstract plus-ring and one modulus for the entire degree range. The presentation-free criterion remains open in Lean.",
       "challenge": "LocalPerfectoid/Questions/Q39/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q39/Solution.lean",
       "proof_modules": [
@@ -1604,7 +1604,23 @@
         "LocalPerfectoid/Questions/Q39/OrderedPullback.lean",
         "LocalPerfectoid/Questions/Q39/Leray.lean",
         "LocalPerfectoid/Questions/Q39/Thick.lean",
-        "LocalPerfectoid/Questions/Q39/ThickComparison.lean"
+        "LocalPerfectoid/Questions/Q39/ThickComparison.lean",
+        "LocalPerfectoid/Questions/Q39/AffineSheaf.lean",
+        "LocalPerfectoid/Questions/Q39/Acyclic.lean",
+        "LocalPerfectoid/Questions/Q39/Principal.lean",
+        "LocalPerfectoid/Questions/Q39/EvalGlobal.lean",
+        "LocalPerfectoid/Questions/Q39/Power.lean",
+        "LocalPerfectoid/Questions/Q39/PowerSections.lean",
+        "LocalPerfectoid/Questions/Q39/TupleEval.lean",
+        "LocalPerfectoid/Questions/Q39/TupleChart.lean",
+        "LocalPerfectoid/Questions/Q39/TupleEquiv.lean",
+        "LocalPerfectoid/Questions/Q39/ArrayTest.lean",
+        "LocalPerfectoid/Questions/Q39/Successive.lean",
+        "LocalPerfectoid/Questions/Q39/LiftChart.lean",
+        "LocalPerfectoid/Questions/Q39/Divide.lean",
+        "LocalPerfectoid/Questions/Q39/ZeroEvaluation.lean",
+        "LocalPerfectoid/Questions/Q39/ZeroCoh.lean",
+        "LocalPerfectoid/Questions/Q39/ZeroExtend.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question39.solution"

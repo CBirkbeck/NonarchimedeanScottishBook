@@ -15,6 +15,10 @@ public import LocalPerfectoid.Questions.Q39.LimitCohomology
 public import LocalPerfectoid.Questions.Q39.Modulo
 public import LocalPerfectoid.Questions.Q39.PairTest
 public import LocalPerfectoid.Questions.Q39.ThickComparison
+public import LocalPerfectoid.Questions.Q39.ArrayTest
+public import LocalPerfectoid.Questions.Q39.Divide
+public import LocalPerfectoid.Questions.Q39.ZeroCoh
+public import LocalPerfectoid.Questions.Q39.ZeroExtend
 public import LocalPerfectoid.Questions.Q39.GermMap
 public import LocalPerfectoid.Questions.Q39.Challenge
 public import LocalPerfectoid.Questions.Q39.ProductRefinement

@@ -1,6 +1,6 @@
 # Problem 39 — Bounded integral cohomology
 
-Lean gives a necessary and sufficient special-fibre test for bounded integral adic cohomology on any complete Hausdorff strongly noetherian Tate pair. It uses the abstract plus-ring, a pseudouniformizer and one thickening for the entire degree range. The further comparison with denominator-one equations and the presentation-free criterion remain open in Lean.
+Lean gives a necessary and sufficient algebraic test for bounded integral adic cohomology on any complete Hausdorff strongly noetherian Tate pair. It uses alternating arrays on affine blowup charts of the abstract plus-ring and one modulus for the entire degree range. The presentation-free criterion remains open in Lean.
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 
@@ -12,7 +12,9 @@ See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and t
 
 For every finitely generated ideal containing a power of $\pi$, use the special fibre and its sheaf of local fractions modulo $\pi^{N+1}$. Multiply each class in degrees $0,\ldots,j$ by $\pi^N$. In degree zero one may subtract a constant from the plus-ring. Each resulting class must vanish on some product refinement. [AlgebraicStep.lean](AlgebraicStep.lean) specifies the maps using only principal opens and maps of local rings. [Scalars.lean](Scalars.lean) identifies the action and constants under the comparison.
 
-[Vanishing.lean](Vanishing.lean) proves the fixed-thickening argument. [Ordered.lean](Ordered.lean), [OrderedPullback.lean](OrderedPullback.lean) and [Leray.lean](Leray.lean) prove the comparison for covers with the indicated section isomorphisms and acyclic intersections. [Thick.lean](Thick.lean) and [ThickComparison.lean](ThickComparison.lean) give the corresponding alternating quotient complex, including degree zero. Identifying these complexes with the special-fibre computation still requires checking the cover hypotheses.
+[Vanishing.lean](Vanishing.lean) proves the fixed-thickening argument. [Ordered.lean](Ordered.lean), [OrderedPullback.lean](OrderedPullback.lean) and [Leray.lean](Leray.lean) prove the comparison for covers with the indicated section isomorphisms and acyclic intersections. [Thick.lean](Thick.lean) and [ThickComparison.lean](ThickComparison.lean) give the corresponding alternating quotient complex, including degree zero. [TupleEquiv.lean](TupleEquiv.lean) verifies these hypotheses and compares the maps. [ArrayTest.lean](ArrayTest.lean) gives the resulting ring test in `ScottishThirtyNine.Charts.bounded_iff_arrays`. It uses the alternating complex on the chart rings reduced modulo $\pi^{N+1}$ before taking cohomology. In particular the right side needs no sheaves or topological spaces.
+
+[AffineSheaf.lean](AffineSheaf.lean) and [Acyclic.lean](Acyclic.lean) compare the restriction of the local fraction sheaf to an individual chart with the affine structure sheaf. [Principal.lean](Principal.lean) gives acyclicity for intersections. [Power.lean](Power.lean) and [PowerSections.lean](PowerSections.lean) identify the blowup of an ideal with that of a positive power on these special fibres and sheaves. [TupleEval.lean](TupleEval.lean) and [TupleChart.lean](TupleChart.lean) therefore compute all the intersection sections using exactly the product denominators in the alternating complex.
 
 ## Further proofs
 
@@ -40,7 +42,7 @@ For every finitely generated ideal containing a power of $\pi$, use the special 
 - [Limit.lean](Limit.lean) recovers the topological space from compatible primes in the special fibres. Every open cover admits a refinement by the full product of any prescribed admissible list with a new list.
 - [Stalk.lean](Stalk.lean) maps local rings at centers to the integral presheaf stalk. Modulo $\pi^n$ every class comes from a three-generator chart, and the kernel is detected by a product refinement.
 - [GlobalFunctions.lean](GlobalFunctions.lean) and [GlobalSections.lean](GlobalSections.lean) map the unaugmented degree-zero chart groups to global sections of the actual plus presheaf on a complete separated ring. These maps are injective, compatible with refinements and jointly surjective even at denominator one.
-- [Transfer.lean](Transfer.lean) proves explicit torsion bounds for the algebraic levels. The transfer theorem uses comparison modulo $\pi$ up to the requested degree, surjectivity in degree zero and elementwise torsion in positive degrees. [Pullback.lean](Pullback.lean) proves naturality for the pullback on sheaf cohomology. The comparison of positive-degree cohomology groups remains open in Lean.
+- [Transfer.lean](Transfer.lean) proves explicit torsion bounds for the algebraic levels. The transfer theorem uses comparison modulo $\pi$ up to the requested degree, surjectivity in degree zero and elementwise torsion in positive degrees. [Pullback.lean](Pullback.lean) proves naturality for the pullback on sheaf cohomology. The proof by a single thickening avoids an integral isomorphism in positive degrees.
 
 ## Ordinary integral sheaf cohomology
 
@@ -54,7 +56,7 @@ For every finitely generated ideal containing a power of $\pi$, use the special 
 
 [Fibre.lean](Fibre.lean) constructs the spaces at individual stages and proves the limit property in TopCat. [Opens.lean](Opens.lean) controls descent of compact opens. [Continuity.lean](Continuity.lean) proves a local-to-global comparison by Mayer–Vietoris and [Directed.lean](Directed.lean) passes to directed colimits with eventual exactness. [Inverse.lean](Inverse.lean) proves compatibility of pullback over opens with composition and connecting maps. [Projections.lean](Projections.lean) constructs the directed families of cohomology groups for systems of sheaves. [Descent.lean](Descent.lean) and [LocalStages.lean](LocalStages.lean) verify eventual Mayer–Vietoris exactness and the local hypotheses. [LimitCohomology.lean](LimitCohomology.lean) proves continuity for abelian sheaves from comparison on germs. [SpecialFibre.lean](SpecialFibre.lean) supplies the projection system for the blowups.
 
-[GermMap.lean](GermMap.lean) glues compatible maps from local formulas on stalks. [ExactStages.lean](ExactStages.lean) reduces integral comparison to one reduction given degree-zero surjectivity and elementwise torsion on both sides. Applying the results to the algebraic chart complexes in positive degrees remains.
+[GermMap.lean](GermMap.lean) glues compatible maps from local formulas on stalks. [ExactStages.lean](ExactStages.lean) reduces integral comparison to one reduction given degree-zero surjectivity and elementwise torsion on both sides. [LiftChart.lean](LiftChart.lean), [Successive.lean](Successive.lean) and [Divide.lean](Divide.lean) give a direct test for the annihilator in the integral chart complex by lifting on a single thickening. [ZeroExtend.lean](ZeroExtend.lean) represents integral sections above any prescribed list. [ZeroCoh.lean](ZeroCoh.lean) compares their reductions in degree zero.
 
 ## Comparison modulo powers
 

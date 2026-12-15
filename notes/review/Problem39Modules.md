@@ -366,8 +366,23 @@ for an integer $N\ge0$.
 [AlgebraicStep.lean](../../LocalPerfectoid/Questions/Q39/AlgebraicStep.lean)
 specifies this pullback using the preimages of principal opens and the
 reductions of the maps on local rings over $R$. The test has no analytic
-input beyond the choice of $(R,\pi)$. It does use ordinary sheaf
-cohomology on these algebraically defined spaces.
+input beyond the choice of $(R,\pi)$. There is also an equivalent formulation without sheaves.
+[AffineSheaf.lean](../../LocalPerfectoid/Questions/Q39/AffineSheaf.lean)
+compares the local fraction sheaf on a chart to the affine structure
+sheaf modulo $\pi^{N+1}$. Localization at the center gives the stalk
+isomorphism. Each intersection is a principal open in the first
+chart, hence acyclic by [Principal.lean](../../LocalPerfectoid/Questions/Q39/Principal.lean).
+To identify its sections, take the blowup of $I^k$, for $k$ the
+length of the tuple. Its special fibre maps homeomorphically to
+$Z_I$ and induces an isomorphism on the fraction sheaves by
+[PowerSections.lean](../../LocalPerfectoid/Questions/Q39/PowerSections.lean).
+The preimage of the intersection is the single chart for $d_t$.
+Consequently its sections are exactly $R[I^k/d_t]/\pi^{N+1}$.
+[TupleEquiv.lean](../../LocalPerfectoid/Questions/Q39/TupleEquiv.lean)
+identifies cohomology, scalar action, constants and product pullback
+with those on the alternating array complex, reduced **before**
+taking cohomology. [ArrayTest.lean](../../LocalPerfectoid/Questions/Q39/ArrayTest.lean)
+proves the equivalence for each $N$ using only these arrays on the right.
 
 [FixedTest.lean](../../LocalPerfectoid/Questions/Q39/FixedTest.lean)
 proves that the test is equivalent to annihilation by $\pi^N$ on
