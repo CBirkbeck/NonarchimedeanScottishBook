@@ -6,7 +6,7 @@ See the [companion note](Problem39.md) for the initial criterion using only the 
 
 Let $K$ be a complete nontrivially valued nonarchimedean field and $A$ a $K$-affinoid algebra, in the usual Tate sense, a quotient of a finite-variable Tate algebra. Write $j$ for the upper degree in [Kedlaya's question](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book#Problem_39). The cohomology is on the adic space with its ordinary topology. Section 8 treats arbitrary affinoid radii.
 
-Here is a proposed answer in both characteristics. It has a uniform quantifier over finitely generated ideals. **For each ideal one auxiliary ideal works simultaneously for all the classes and all the requested degrees.** With a finite-type presentation of the affinoid, the test for a proposed pair of ideals involves only finitely presented modules and finite systems of linear equations. There is also a presentation-free version using only the underlying abstract ring. The criterion is not a decision algorithm, and it does not assume resolution of singularities, smoothness, normality, seminormality, or an assertion about the cohomology of normal affinoids. [Section 5A](#5a-a-test-at-denominator-one) gives a denominator-one variant. Its equivalence to the cohomological bound on the canonical spectrum of a Tate affinoid is proved in Lean via a single thickening. The stronger integral comparison is a mathematical argument for review.
+Here is a proposed answer in both characteristics. It has a uniform quantifier over finitely generated ideals. **For each ideal one auxiliary ideal works simultaneously for all the classes and all the requested degrees.** With a finite-type presentation of the affinoid, the test for a proposed pair of ideals involves only finitely presented modules and finite systems of linear equations. There is also a presentation-free version using only the underlying abstract ring. The criterion is not a decision algorithm, and it does not assume resolution of singularities, smoothness, normality, seminormality, or an assertion about the cohomology of normal affinoids. [Section 5A](#5a-a-test-at-denominator-one) gives a denominator-one variant. Its equivalence to the cohomological bound on the spectrum of a Tate affinoid for every plus-ring is proved in Lean via a single thickening and transfer between models. The stronger integral comparison is a mathematical argument for review.
 
 Pass to $B=A_{\mathrm{red}}$. Choose any surjection
 $$
@@ -464,6 +464,42 @@ subring. [AffinoidCriterion.lean](../../LocalPerfectoid/Questions/Q39/AffinoidCr
 therefore applies the simultaneous equations to the canonical spectrum
 directly, without first passing to the reduction. The presentation-free
 version in §7 is a separate argument.
+
+### Changing the plus-ring by transferring arrays
+
+The following direct comparison of bounds also works for nonreduced
+rings. Let $R,S$ be open subrings of a complete Hausdorff strongly
+noetherian Tate ring $B$, consisting of power-bounded elements.
+Suppose $uS$ is integral over $R$ and $vR$ over $S$. If the individual
+chart test holds over $R$ with multiplier $w$, it holds over $S$ with
+multiplier $vwu$ whenever this belongs to $S$.
+
+Indeed, work with finite lists in $B$ generating the unit ideal and
+the $R$- or $S$-span of their words of the required lengths.
+[Shift.lean](../../LocalPerfectoid/Questions/Q39/Shift.lean) verifies this
+description. Express the finitely many entries of the input cycle as
+linear combinations over $S$. Adjoining the coefficients multiplied
+by $u$ gives a finite $R$-module. Choose generators including $1$ and
+scale the entire list by a common power of a pseudouniformizer so
+that its products with the old list lie in $R$. Its span remains
+stable under all the selected integral multipliers. Thus after product
+refinement the cycle multiplied by $u$ has coefficients in the required
+powers over $R$, by [Stable.lean](../../LocalPerfectoid/Questions/Q39/Stable.lean).
+Use the test there and repeat the transfer for the primitive, using
+$v$. [Change.lean](../../LocalPerfectoid/Questions/Q39/Change.lean)
+reassociates the three auxiliary lists and proves the desired identity.
+
+A topologically nilpotent element is integral over any open subring,
+since some positive power belongs to it. Hence $u,v$ can both be taken
+topologically nilpotent units. When $R$ is the image of the integral
+Tate algebra, every plus-ring $S$ is integral over $R$, so take $u=1$.
+For the canonical plus-ring both scalars can be taken equal to one.
+[PlusStep.lean](../../LocalPerfectoid/Questions/Q39/PlusStep.lean)
+bounds the loss by one exponent for a general plus-ring and zero for
+the canonical one. [PlusCriterion.lean](../../LocalPerfectoid/Questions/Q39/PlusCriterion.lean)
+proves independence without assuming boundedness or coherence of
+either plus-ring. Its tests quantify over a multiplier in the model
+which is a unit in $B$, eliminating the choice of pseudouniformizer.
 
 ## 5. Proof of the finite-module criterion
 
