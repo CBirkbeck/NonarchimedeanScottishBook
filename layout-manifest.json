@@ -1095,7 +1095,7 @@
       "number": 11,
       "title": "Base change of a classical rigid open immersion",
       "status": "new scoped counterexample",
-      "scope": "The separated Laurent atlas, the pasted strong G-topology and the map of associated analytic ring sheaves are checked. Tate acyclicity on all weak covers and the full base-change functor for general rigid spaces remain outside the target.",
+      "scope": "Lean checks the separated Laurent atlas, the pasted strong G-topology and the map of associated analytic ring sheaves. The Gerritzen–Grauert theorem gives finite rational refinements for arbitrary affinoid subdomains. Tate gluing and a general rigid-space scalar-extension functor remain outside the target.",
       "challenge": "LocalPerfectoid/Questions/Q11/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q11/Solution.lean",
       "proof_modules": [
@@ -1107,7 +1107,15 @@
         "LocalPerfectoid/Questions/Q11/Sections.lean",
         "LocalPerfectoid/Questions/Q11/PastedSheaf.lean",
         "LocalPerfectoid/Questions/Q11/AnalyticSheaf.lean",
-        "LocalPerfectoid/Questions/Q11/AffinoidSections.lean"
+        "LocalPerfectoid/Questions/Q11/AffinoidSections.lean",
+        "LocalPerfectoid/Questions/Q11/Diagonal.lean",
+        "LocalPerfectoid/Questions/Q11/Cramer.lean",
+        "LocalPerfectoid/Questions/Q11/Contract.lean",
+        "LocalPerfectoid/Questions/Q11/Solve.lean",
+        "LocalPerfectoid/Questions/Q11/Charts.lean",
+        "LocalPerfectoid/Questions/Q11/Pullback.lean",
+        "LocalPerfectoid/Questions/Q11/Clopen.lean",
+        "LocalPerfectoid/Questions/Q11/Approx.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question11.solution"
@@ -1184,7 +1192,7 @@
       "number": 18,
       "title": "The trace test on a completed tower",
       "status": "partial",
-      "scope": "The canonical spectral completion and the trace equivalence are checked for towers of affinoids with finite injective transitions and power-multiplicative norms. The frame tower of an arbitrary local system remains.",
+      "scope": "Lean constructs the frame tower and proves the trace test for continuous integral p-adic monodromy over connected Spec A. For complete stably uniform Tate bases it also uses the automorphism group of the fibre functor on global finite \u00e9tale affinoid covers with all adic morphisms. The comparison with arbitrary analytic local systems remains.",
       "challenge": "LocalPerfectoid/Questions/Q18/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q18/Solution.lean",
       "proof_modules": [
@@ -1192,6 +1200,12 @@
         "LocalPerfectoid/Questions/Q18/EighteenMain.lean",
         "LocalPerfectoid/Questions/Q18/EighteenEtale.lean",
         "LocalPerfectoid/Questions/Q18/Affinoid.lean",
+        "LocalPerfectoid/Questions/Q18/Analytic.lean",
+        "LocalPerfectoid/Questions/Q18/FrameSet.lean",
+        "LocalPerfectoid/Questions/Q18/Galois.lean",
+        "LocalPerfectoid/Questions/Q18/Huber.lean",
+        "LocalPerfectoid/Questions/Q18/Plus.lean",
+        "LocalPerfectoid/Questions/Q18/Adic.lean",
         "LocalPerfectoid/Questions/Q18/Completion.lean"
       ],
       "solution_declarations": [
@@ -1205,7 +1219,7 @@
       "number": 20,
       "title": "Seminormal integral extensions",
       "status": "partial",
-      "scope": "Lean proves uniform completion for integral Swan-seminormal extensions in characteristic p, and for elementwise split equations over any perfectoid Tate base. It proves the one-equation approximation for every integral perfectoid ring, including rings with p-torsion. Quotients by closures of radicals are perfectoid for complete Hausdorff perfectoid Tate rings. General nonsplit descent remains.",
+      "scope": "Lean proves uniform completion in characteristic p, for split equations, for equations split by perfectoid finite-group covers and for full Kummer algebras of units with p invertible. It proves integral approximation with p-torsion, perfectoidness of quotients by closures of radicals and descent through collisions. General nonsplit covers remain.",
       "challenge": "LocalPerfectoid/Questions/Q20/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q20/Solution.lean",
       "proof_modules": [
@@ -1243,7 +1257,21 @@
         "LocalPerfectoid/Questions/Q20/Scalar.lean",
         "LocalPerfectoid/Questions/Q20/Matrix.lean",
         "LocalPerfectoid/Questions/Q20/UniformApprox.lean",
-        "LocalPerfectoid/Questions/Q20/Applications.lean"
+        "LocalPerfectoid/Questions/Q20/Applications.lean",
+        "LocalPerfectoid/Questions/Q20/CollisionAction.lean",
+        "LocalPerfectoid/Questions/Q20/CollisionFamily.lean",
+        "LocalPerfectoid/Questions/Q20/Evaluation.lean",
+        "LocalPerfectoid/Questions/Q20/Residues.lean",
+        "LocalPerfectoid/Questions/Q20/Cover.lean",
+        "LocalPerfectoid/Questions/Q20/BoundedLift.lean",
+        "LocalPerfectoid/Questions/Q20/LiftFamily.lean",
+        "LocalPerfectoid/Questions/Q20/Scaled.lean",
+        "LocalPerfectoid/Questions/Q20/Mono.lean",
+        "LocalPerfectoid/Questions/Q20/Divider.lean",
+        "LocalPerfectoid/Questions/Q20/ReducedTrace.lean",
+        "LocalPerfectoid/Questions/Q20/LatticeTrace.lean",
+        "LocalPerfectoid/Questions/Q20/ScaledRoot.lean",
+        "LocalPerfectoid/Questions/Q20/KummerPerfect.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question20.solution",
@@ -1363,14 +1391,20 @@
       "number": 25,
       "title": "Perfectoid dynamical towers",
       "status": "partial",
-      "scope": "Lean proves the polydisc Jacobian criterion and a bound of c*d iterations for c permuted component fields of p-rank at most d with the stated reduction data. The general rigid-space question remains.",
+      "scope": "Lean proves a fixed-precision criterion for the canonical completion and globally dense affinoid tilde-limits of finite injective self-maps of reduced strict affinoids. The generic field test is necessary and is also sufficient for distinguished presentations, including singular and reducible cases. The polydisc has a Jacobian test. The general rigid-space question remains.",
       "challenge": "LocalPerfectoid/Questions/Q25/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q25/Solution.lean",
       "proof_modules": [
         "LocalPerfectoid/Questions/Q25/TwentyFivePoint.lean",
         "LocalPerfectoid/Questions/Q25/TwentyFiveComponents.lean",
         "LocalPerfectoid/Questions/Q25/TwentyFiveSingular.lean",
-        "LocalPerfectoid/Questions/Q25/Permutation.lean"
+        "LocalPerfectoid/Questions/Q25/Permutation.lean",
+        "LocalPerfectoid/Questions/Q25/Generic.lean",
+        "LocalPerfectoid/Questions/Q25/Degree.lean",
+        "LocalPerfectoid/Questions/Q25/Affinoid.lean",
+        "LocalPerfectoid/Questions/Q25/Stationary.lean",
+        "LocalPerfectoid/Questions/Q25/Necessary.lean",
+        "LocalPerfectoid/Questions/Q25/Paths.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question25.solution"

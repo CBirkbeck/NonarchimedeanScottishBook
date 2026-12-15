@@ -536,6 +536,7 @@ Mathlib.CategoryTheory.Functor.EpiMono
 Mathlib.CategoryTheory.Functor.KanExtension.Preserves
 Mathlib.CategoryTheory.Functor.OfSequence
 Mathlib.CategoryTheory.Functor.ReflectsIso.Jointly
+Mathlib.CategoryTheory.Galois.Equivalence
 Mathlib.CategoryTheory.Generator.Basic
 Mathlib.CategoryTheory.Generator.Preadditive
 Mathlib.CategoryTheory.Generator.StrongGenerator

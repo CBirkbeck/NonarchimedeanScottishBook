@@ -4,6 +4,10 @@
 
 This is the separated Laurent-atlas and affinoid-test formulation of the classical rigid question. The [strong site comparison](StrongSite.lean) identifies this test with the covering predicate in Tau Ceti’s classical strong G-topology. The [sheaf comparison](SheafUnion.lean) proves equivalence to representability of the union by a strong open and to unique gluing for every sheaf of sets. Lean now constructs the [pasted G-topology](Paste.lean), proves the counterexample for [its inclusion](OpenEmbedding.lean), and glues [ring sections](Sections.lean) into [a sheaf](PastedSheaf.lean) for every ambient sheaf of rings. The [associated analytic sheaf](AnalyticSheaf.lean) now gives a concrete instance with a natural morphism on sections and [finite affinoid representatives](AffinoidSections.lean). See [§§7–8 of the proof note](../../../notes/Problem11Lean.md) for the scope of this comparison.
 
+## Rational charts
+
+[Pullback.lean](Pullback.lean) and [Clopen.lean](Clopen.lean) show that any affinoid subdomain is clopen after restriction to finitely many rational charts covering the subdomain. [Approx.lean](Approx.lean) deduces the Gerritzen–Grauert theorem. Every affinoid subdomain is a finite union of ambient rational domains, including over nonreduced algebras. See [the argument](../../../notes/Problem11Lean.md#9-rational-charts-for-an-arbitrary-affinoid-subdomain).
+
 ## Challenge and solution
 
 - [Challenge.lean](Challenge.lean) states the exact target as a proposition, without importing this question's final proof module.

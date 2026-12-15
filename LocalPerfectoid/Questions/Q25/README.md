@@ -1,10 +1,14 @@
 # Problem 25 — Perfectoid dynamical towers
 
-Lean proves the polydisc Jacobian criterion and a bound of c*d iterations for c permuted component fields of p-rank at most d with the stated reduction data. The general rigid-space question remains.
+Lean proves a fixed-precision criterion for the canonical completion and globally dense affinoid tilde-limits of finite injective self-maps of reduced strict affinoids. The generic field test is necessary and is also sufficient for distinguished presentations, including singular and reducible cases. The polydisc has a Jacobian test. The general rigid-space question remains.
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 
 [Challenge.lean](Challenge.lean) states the comparison proved in [Solution.lean](Solution.lean) by `ScottishBook.Question25.solution`.
+
+## The affinoid test
+
+[Generic.lean](Generic.lean) and [Degree.lean](Degree.lean) construct the fields of the minimal primes, the action and the bound on the iterate. [Affinoid.lean](Affinoid.lean) treats distinguished quotients. [Stationary.lean](Stationary.lean) constructs the completed analytic tower with no multiplicative norm assumption. [Necessary.lean](Necessary.lean) and [Paths.lean](Paths.lean) give the implications for arbitrary reduced strict affinoids. [The proof](../../../notes/Problem25Affinoid.md) distinguishes global and local density.
 
 ## Further proofs
 

@@ -205,3 +205,15 @@ This construction uses the associated sheaf definition. The theorem
 supplies the sheaf property of the unmodified weak presheaf. The existence
 part of Tate gluing for arbitrary finite affinoid covers and the construction
 of a scalar extension functor on all rigid spaces remain outside the proof.
+
+## 9. Rational charts for an arbitrary affinoid subdomain
+
+Suppose $A\to B$ represents an affinoid subdomain $V$. [Refine.local_surjective](../LocalPerfectoid/Questions/Q11/Pullback.lean) constructs finitely many rational subdomains $W_j$ of the ambient affinoid with $V\subseteq\bigcup W_j$. For any affinoid mapping into one $W_j$, the pullback of $V$ is represented by a **surjective** algebra map. [Refine.clopen](../LocalPerfectoid/Questions/Q11/Clopen.lean) shows that such a subdomain is cut out by an idempotent.
+
+Choose generators $b_i$ giving $B=A\langle Y\rangle/I$. In the quotient of $B\langle Y\rangle$ by the extended ideal, the two maps from $B$ agree by the universal property. Thus $Y_i-b_i$ is in that ideal. [Diagonal.lean](../LocalPerfectoid/Questions/Q11/Diagonal.lean) approximates the coefficients in an ideal expression by polynomials, absorbs the monomials into $I$ and clears scalars. Including a constant column gives approximate expressions for $Y_i$ as bounded linear combinations of columns that evaluate to elements of $A$ in $B$.
+
+[Simultaneous coefficient control](../LocalPerfectoid/Questions/Q11/Solve.lean) uses finitely many rows. All omitted coefficients of every column are small. Adjoining a small scalar multiple of an identity matrix absorbs the residual errors and guarantees a unit ideal of maximal minors. [Cramer's rule](../LocalPerfectoid/Questions/Q11/Cramer.lean) gives rational charts on which one minor dominates the others and the relevant replaced-column determinants. On the inverse image the generators are constants up to a strictly contracting restricted series in the generators. [Contract.lean](../LocalPerfectoid/Questions/Q11/Contract.lean) proves surjectivity by iteration and closedness.
+
+Finally, if $C\to C/J$ is a surjective subdomain map, $\operatorname{Sp}(C/J^2)$ has the same image as $\operatorname{Sp}(C/J)$. The universal property forces the quotient map to factor through $C/J$, whence $J=J^2$. Finite generation gives an idempotent. This argument includes nonreduced algebras.
+
+[Refine.gerritzen_grauert](../LocalPerfectoid/Questions/Q11/Approx.lean) now gives a finite union of ambient rational domains. On a chart with denominator $g$, approximate the idempotent $e$ of the clopen piece by an algebraic fraction $a/g^k$ with error strictly less than one at every point of the chart. Density of the localization supplies this approximation. Since $e$ takes values zero and one, the piece is characterized there by $|g|^k\le |a|$. The threshold lemma writes the intersection as a single rational domain. Taking the finitely many intersections yields the entire subdomain.

@@ -1,6 +1,6 @@
 # Problem 20 — Seminormal integral extensions
 
-Lean proves uniform completion for integral Swan-seminormal extensions in characteristic p, and for elementwise split equations over any perfectoid Tate base. It proves the one-equation approximation for every integral perfectoid ring, including rings with p-torsion. Quotients by closures of radicals are perfectoid for complete Hausdorff perfectoid Tate rings. General nonsplit descent remains.
+Lean proves uniform completion in characteristic p, for split equations, for equations split by perfectoid finite-group covers and for full Kummer algebras of units with p invertible. It proves integral approximation with p-torsion, perfectoidness of quotients by closures of radicals and descent through collisions. General nonsplit covers remain.
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 
@@ -11,6 +11,12 @@ See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and t
 [Kummer.lean](Kummer.lean) obtains compatible roots of a unit multiple of $p$ and Frobenius surjectivity modulo $p$ for an integral perfectoid ring. The normalized Kummer coordinates generate an integral extension retaining these properties. [KummerTrace.lean](KummerTrace.lean) constructs a linear retraction of the full monic algebra with an explicit bound on integral elements. [UniformApprox.lean](UniformApprox.lean) combines compatible finite trace formulas with the Fourier arrays and proves the [integral limit theorem](../../../notes/Problem20Integral.md). The proof keeps track of the principal quotients throughout the limit.
 
 [Applications.lean](Applications.lean) gives the perfectoid radical quotient, ideal lattice and simultaneous collision results. It proves perfectoidness of the uniform completion of any Swan-seminormal subalgebra of a finite power of the base and, more generally, of integral Swan-seminormal algebras with elementwise split equations over the power-bounded subring. No restriction on the residue prime or the characteristic is needed.
+
+## Nonsplit equations
+
+[Scaled.lean](Scaled.lean) proves the uniform-completion assertion for integral Swan-seminormal algebras when a perfectoid ring $P$ with a continuous finite group action has $A=P^G$ topologically and splits an equation for each bounded element. Roots need no boundedness or ordering hypothesis. [Mono.lean](Mono.lean) treats every Swan-seminormal quotient of a single equation split by the cover, and every Swan-seminormal subalgebra of a finite power of $P$. This leaves the existence of such covers in general. See [the descent argument](../../../notes/Problem20Integral.md#descent-from-a-perfectoid-ring-with-a-finite-group-action).
+
+For a nonzero complete Hausdorff perfectoid Tate ring $A$ in which $p$ is invertible and any $u\in(A^\circ)^\times$, [KummerPerfect.lean](KummerPerfect.lean) proves perfectoidness of the uniform completion of $A[X]/(X^p-u)$. This uses no splitting hypothesis. See the [divided difference argument](../../../notes/Problem20Integral.md#a-full-nonsplit-kummer-algebra).
 
 ## Challenge and solution
 

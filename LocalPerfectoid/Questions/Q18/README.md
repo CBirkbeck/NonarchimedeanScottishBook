@@ -1,8 +1,16 @@
 # Problem 18 — The trace test on a completed tower
 
-The canonical spectral completion and the trace equivalence are checked for towers of affinoids with finite injective transitions and power-multiplicative norms. The frame tower of an arbitrary local system remains.
+Lean constructs the frame tower and proves the trace test for continuous integral p-adic monodromy over connected Spec A. For complete stably uniform Tate bases it also uses the automorphism group of the fibre functor on global finite étale affinoid covers with all adic morphisms. The comparison with arbitrary analytic local systems remains.
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
+
+## The frame tower
+
+[FrameSet.lean](FrameSet.lean) and [Galois.lean](Galois.lean) start with a geometric point of a connected affine scheme $\operatorname{Spec} A$ and a continuous representation of its étale fundamental group on $\mathbf Z_p^d$. The frame sets are $\mathrm{GL}_d(\mathbf Z/p^{n+1})$, with the left action of monodromy. Reduction maps are surjective. The Galois equivalence realizes them as a tower of finite étale algebras with faithfully flat transitions, including when the covers are disconnected.
+
+[Huber.lean](Huber.lean) equips these algebras with their natural finite module topologies over a complete Hausdorff uniform Tate base. When $p$ is invertible or zero, the trace test is necessary and sufficient for the perfectoidness of the completed union. For stably uniform bases the maps of adic spaces are finite étale surjections, for any choice of base plus ring. This uses the ascent theorem of Problem 9.
+
+[Analytic.lean](Analytic.lean) constructs the topology using the union of the power-bounded subrings and a pseudo-uniformizer at the first level. [Plus.lean](Plus.lean) identifies the spectrum of the completion with the inverse limit for arbitrary compatible plus rings and descends each rational open. For frames the plus rings at finite levels are the integral closures of the chosen base plus ring. [Adic.lean](Adic.lean) works directly with the full subcategory of adic spaces over the base arising from finite étale algebras. It proves a topological group isomorphism on monodromy and the frame and trace results starting with this group's representations. The comparison with all locally defined analytic covers and arbitrary sheaf local systems remains.
 
 ## Challenge and solution
 
