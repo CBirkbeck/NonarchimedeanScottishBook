@@ -445,6 +445,7 @@ Mathlib.Analysis.Normed.Module.Completion
 Mathlib.Analysis.Normed.Module.FiniteDimension
 Mathlib.Analysis.Normed.Module.RCLike.Basic
 Mathlib.Analysis.Normed.Module.RCLike.Real
+Mathlib.Analysis.Normed.Module.RieszLemma
 Mathlib.Analysis.Normed.Module.Seminorm.Norm
 Mathlib.Analysis.Normed.MulAction
 Mathlib.Analysis.Normed.Operator.Banach

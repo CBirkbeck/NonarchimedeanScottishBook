@@ -1,8 +1,10 @@
 # Problem 20 — Seminormal integral extensions
 
-Lean proves uniform completion in characteristic p, for split equations and for equations split by perfectoid finite-group covers. With p invertible it also treats full Kummer algebras of units, sums of tame radicals and cyclic actions with enough roots of unity, including involutions at odd primes. The sharp integral approximation allows p-torsion. General nonsplit extensions remain.
+Lean proves uniform completion in characteristic p, for split equations and for equations split by perfectoid finite-group covers. With p invertible it also treats full Kummer algebras of units, sums of tame radicals, tame cyclic actions with enough roots of unity, and all integral quadratic equations including at p = 2. The sharp integral approximation allows p-torsion. General nonsplit extensions remain.
 
 [Sharp.lean](Sharp.lean) constructs almost roots with exact principal divisibility. [TameAction.lean](TameAction.lean) applies this to cyclic actions and elementwise quadratic equations. See the [ramification argument](../../../notes/Problem20Tame.md).
+
+[WildCompletion.lean](WildCompletion.lean) treats quadratic equations over the base lattice at every prime invertible in the Tate ring, using [a uniform estimate at two](WildQuadratic.lean).
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 

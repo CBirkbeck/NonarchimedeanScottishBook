@@ -495,6 +495,8 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishEighteen.Patch.pair_glue
 #print axioms ScottishEighteen.Patch.Square.glue
 #print axioms ScottishEighteen.Patch.laurent_square
+#print axioms ScottishEighteen.Patch.Chart.presentation
+#print axioms ScottishEighteen.Affinoid.covers_iff
 #print axioms ScottishTwenty.Collision.AlgebraicApproximation.fixed
 #print axioms ScottishTwenty.Kummer.data_of_integral
 #print axioms ScottishTwenty.Kummer.data_of_perfectoid
@@ -573,6 +575,13 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishTwenty.Tame.perfectoid_cyclic
 #print axioms ScottishTwenty.Tame.perfectoid_involution
 #print axioms ScottishTwenty.Tame.perfectoid_quadratic
+#print axioms ScottishTwenty.Wild.divide_difference
+#print axioms ScottishTwenty.Wild.root_discriminant
+#print axioms ScottishTwenty.Wild.error_pow
+#print axioms ScottishTwenty.Wild.quadratic
+#print axioms ScottishTwenty.Wild.frobenius_two
+#print axioms ScottishTwenty.Wild.perfectoid_quadratic
+#print axioms ScottishTwenty.Wild.perfectoid_involution
 #print axioms ScottishBook.Question20.split
 #print axioms LocalPerfectoid.ScottishBook.problem21_etale_exists
 #print axioms ScottishTwentyOne.Gauss.no_model_after_sheafification
@@ -644,6 +653,12 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishTwentyFive.Eventual.Scalar.descends
 #print axioms ScottishTwentyFive.Eventual.Scalar.criterion
 #print axioms ScottishTwentyFive.Eventual.criterion_galois
+#print axioms ScottishTwentyFive.Eventual.almost_orthogonal
+#print axioms ScottishTwentyFive.Eventual.perfectoid_extension
+#print axioms ScottishTwentyFive.Eventual.bounded_test
+#print axioms ScottishTwentyFive.Eventual.scalar_ascent
+#print axioms ScottishTwentyFive.Eventual.Scalar.finite_extension_iff
+#print axioms ScottishTwentyFive.Eventual.Scalar.arbitrary_extension_iff
 #print axioms ScottishThirty.Rational.Bounds.nonnoetherian_stalk
 #print axioms ScottishThirty.Coordinates.not_uniform_of_isometry
 #print axioms LocalPerfectoid.ScottishBook.problem32_polyradius

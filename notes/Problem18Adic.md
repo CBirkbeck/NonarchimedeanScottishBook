@@ -20,4 +20,4 @@ A_j[Z]/(Z^p-\pi^{2p}Z-a).
 $$
 Here $\pi,a$ denote the images at level $j$. The ring theorem `Frames.perfectoid_iff` also works over a complete Hausdorff uniform Tate base given monodromy on the algebraic finite étale category.
 
-The comparison with arbitrary sheaf-theoretic local systems on the adic étale site remains open in this formalisation. In particular, Tau Ceti's general finite étale condition is local on the target. Global presentation of every such map by a finite étale Huber pair over $S$ would need a further argument. The inverse limit assertion above concerns spectra and rational opens.
+[Global presentation](Problem18Patching.md) identifies this category with all finite étale adic morphisms to the base in the target-local definition. The comparison with arbitrary sheaf-theoretic local systems on the adic étale site remains open in this formalisation. The inverse limit assertion above concerns spectra and rational opens.

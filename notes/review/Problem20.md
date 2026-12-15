@@ -234,4 +234,4 @@ as topological rings, proving the proposed theorem. $\square$
 
 ## 9. Tame ramification in Lean
 
-The [almost-root estimate and tame applications](../Problem20Tame.md) give additional nonsplit cases with ramification. The general splitting construction in this note remains a proposed argument.
+The [almost-root estimate and ramified applications](../Problem20Tame.md) prove additional nonsplit cases, including arbitrary quadratic equations at $p=2$ with $2$ invertible in the Tate base. The general splitting construction in this note remains a proposed argument.

@@ -1211,7 +1211,7 @@
       "number": 18,
       "title": "The trace test on a completed tower",
       "status": "partial",
-      "scope": "Lean constructs the frame tower and proves the trace test for continuous integral p-adic monodromy over connected Spec A. It treats global finite étale affinoid covers with all adic morphisms and proves binary gluing of finite étale Huber pairs over complete stably uniform Tate rings. The comparison with arbitrary analytic local systems remains.",
+      "scope": "Lean proves global affinoid presentation for every target-locally finite étale adic morphism over a complete Hausdorff stably uniform Tate pair. It constructs the frame tower and proves the trace test for continuous integral p-adic monodromy on connected bases. Comparison with arbitrary analytic local systems remains.",
       "challenge": "LocalPerfectoid/Questions/Q18/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q18/Solution.lean",
       "proof_modules": [
@@ -1238,6 +1238,15 @@
         "LocalPerfectoid/Questions/Q18/PairGlue.lean",
         "LocalPerfectoid/Questions/Q18/CoverGlue.lean",
         "LocalPerfectoid/Questions/Q18/LaurentSquare.lean",
+        "LocalPerfectoid/Questions/Q18/ChartSpa.lean",
+        "LocalPerfectoid/Questions/Q18/Binary.lean",
+        "LocalPerfectoid/Questions/Q18/Model.lean",
+        "LocalPerfectoid/Questions/Q18/Leaf.lean",
+        "LocalPerfectoid/Questions/Q18/Overlap.lean",
+        "LocalPerfectoid/Questions/Q18/Join.lean",
+        "LocalPerfectoid/Questions/Q18/Step.lean",
+        "LocalPerfectoid/Questions/Q18/Cut.lean",
+        "LocalPerfectoid/Questions/Q18/Global.lean",
         "LocalPerfectoid/Questions/Q18/Completion.lean"
       ],
       "solution_declarations": [
@@ -1251,7 +1260,7 @@
       "number": 20,
       "title": "Seminormal integral extensions",
       "status": "partial",
-      "scope": "Lean proves uniform completion in characteristic p, for split equations and for equations split by perfectoid finite-group covers. With p invertible it also treats full Kummer algebras of units, sums of tame radicals and cyclic actions with enough roots of unity, including involutions at odd primes. The sharp integral approximation allows p-torsion. General nonsplit extensions remain.",
+      "scope": "Lean proves uniform completion in characteristic p, for split equations and for equations split by perfectoid finite-group covers. With p invertible it also treats full Kummer algebras of units, sums of tame radicals, tame cyclic actions with enough roots of unity, and all integral quadratic equations including at p = 2. The sharp integral approximation allows p-torsion. General nonsplit extensions remain.",
       "challenge": "LocalPerfectoid/Questions/Q20/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q20/Solution.lean",
       "proof_modules": [
@@ -1319,7 +1328,14 @@
         "LocalPerfectoid/Questions/Q20/TamePrecision.lean",
         "LocalPerfectoid/Questions/Q20/TameSum.lean",
         "LocalPerfectoid/Questions/Q20/TameCyclic.lean",
-        "LocalPerfectoid/Questions/Q20/TameAction.lean"
+        "LocalPerfectoid/Questions/Q20/TameAction.lean",
+        "LocalPerfectoid/Questions/Q20/WildDivision.lean",
+        "LocalPerfectoid/Questions/Q20/WildError.lean",
+        "LocalPerfectoid/Questions/Q20/WildGood.lean",
+        "LocalPerfectoid/Questions/Q20/WildStep.lean",
+        "LocalPerfectoid/Questions/Q20/WildScale.lean",
+        "LocalPerfectoid/Questions/Q20/WildQuadratic.lean",
+        "LocalPerfectoid/Questions/Q20/WildCompletion.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question20.solution",
@@ -1439,7 +1455,7 @@
       "number": 25,
       "title": "Perfectoid dynamical towers",
       "status": "partial",
-      "scope": "Lean proves a fixed-precision test on the original power-bounded ring for any finite endomorphism of a nonzero strict affinoid over a perfectoid field and globally dense affinoid tilde-limits. The bounded generic-field test is necessary and is sufficient given a distinguished presentation, also after finite Galois extension to a perfectoid field on a reduced iterate image. The general rigid-space question remains.",
+      "scope": "Lean proves a fixed-precision criterion and invariance under arbitrary finite scalar extension for finite endomorphisms of nonzero strict affinoids over perfectoid fields with globally dense affinoid tilde-limits. The bounded generic-field test is necessary and is sufficient given a distinguished presentation, also after finite Galois extension on a reduced iterate image. The general rigid-space question remains.",
       "challenge": "LocalPerfectoid/Questions/Q25/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q25/Solution.lean",
       "proof_modules": [
@@ -1465,7 +1481,18 @@
         "LocalPerfectoid/Questions/Q25/FiniteDescent.lean",
         "LocalPerfectoid/Questions/Q25/ScalarAction.lean",
         "LocalPerfectoid/Questions/Q25/ScalarCriterion.lean",
-        "LocalPerfectoid/Questions/Q25/Criterion.lean"
+        "LocalPerfectoid/Questions/Q25/Criterion.lean",
+        "LocalPerfectoid/Questions/Q25/Riesz.lean",
+        "LocalPerfectoid/Questions/Q25/PowerBasis.lean",
+        "LocalPerfectoid/Questions/Q25/FieldExtension.lean",
+        "LocalPerfectoid/Questions/Q25/Galois.lean",
+        "LocalPerfectoid/Questions/Q25/Displace.lean",
+        "LocalPerfectoid/Questions/Q25/Projector.lean",
+        "LocalPerfectoid/Questions/Q25/ScalarInvariance.lean",
+        "LocalPerfectoid/Questions/Q25/GaloisAscent.lean",
+        "LocalPerfectoid/Questions/Q25/TowerAction.lean",
+        "LocalPerfectoid/Questions/Q25/PerfectBase.lean",
+        "LocalPerfectoid/Questions/Q25/ArbitraryExtension.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question25.solution"

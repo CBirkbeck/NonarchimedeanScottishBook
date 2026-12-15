@@ -1,4 +1,4 @@
-# Problem 20. Tame ramification and almost roots
+# Problem 20. Almost roots, tame ramification and wild quadratics
 
 ## An integral statement
 
@@ -66,3 +66,29 @@ For a fixed $m$ the same precision works for any finite sum of such elements. If
 * At odd primes the involution case needs no roots of unity beyond $-1$. More generally, if each integral element satisfies some monic quadratic equation over $S$, completing the square gives the two required summands. This is `Tame.perfectoid_quadratic`.
 
 The argument gives no general decomposition of an arbitrary integral Swan extension into such sums. The condition that $p$ is invertible is used when dividing out a small root in $B$.
+
+## Quadratic equations at two
+
+Let $p=2$ be invertible in the complete Hausdorff perfectoid Tate ring $A$. Write $S=A^\circ$ and let $T$ be its integral closure in the integral Swan-seminormal $A$-algebra $B$. We suppress the map $S\to T$ in equations. It can have a kernel. We show that every $b\in T$ with $b^2=s b+c$, $s,c\in S$, is a square modulo $t_7$ in $T$. The precision is independent of the coefficients and of $B$.
+
+Put $x=2b-s$ and $f=s^2+4c$, so $x^2=f$. The integral estimate gives $h,z\in S$ such that
+$$
+ h^4\equiv t_9 f\pmod 2,\qquad h^5=fz.
+$$
+By Swan division applied to $(h^3)^5=x^6 z^3$, take $\delta\in T$ with $x\delta=h^3$ and $\delta^5=xz^3$. Then $\delta^2=hz$. Indeed $w=\delta^2-hz$ satisfies $x^2w=0$, hence $xw=0$ by reducedness. The fifth-power equations give $\delta w=hw=0$, hence $w^2=0$. This argument also works when $x$ is a zero divisor.
+
+Set $G=hz$, $\lambda=t_{10}^3$ and $E=G^2-t_9^3 f$. Since $fG=h^6$, we have $2\mid f^2 E$. Since $f\mid G^5$, also $f\mid E^5$. Thus $2\mid E^{11}$. Now $(G-\lambda s)^2\equiv E\bmod 2$, so $2\mid(G-\lambda s)^{22}$. Raising the exponent to $32$ and using integral closedness gives $t_5\mid G-\lambda s$ in $T$.
+
+Take $L=t_1\cdots t_9$ and $v=\epsilon t_9$, so $Lv=2$ and $2\mid L^2$. The iterative approximation `Kummer.Data.approx` gives $a,C\in S$ with $G=a^2+L^2C$. Whenever $X^2=A_0^2+L^2 C_0$, division by $L$ in the ambient ring gives an integral element $Y=(X-A_0)/L$, since $Y^2+v A_0Y=C_0$. Applying this first to $\delta$ in $B$ and then to $h^3$ in $A$ gives
+$$
+ \delta=a+Ly,\qquad y^2+vay=C,\qquad LW=h^3+s a
+$$
+with $y\in T$ and $W\in S$. For the last assertion use $h^6=(-s a)^2+L^2(s^2C+v^2 cG)$.
+
+Put $u=v^2\lambda$ and $Z=ub+vay$. Expanding and using $LW=(2b-s)(a+Ly)+sa$ gives
+$$
+ Z^2-(us-v^2a^2)Z=u^2c+(va)^2C+uvaW.
+$$
+The trace coefficient is divisible by $t_5$ since $a^2\equiv G\equiv\lambda s\bmod t_5$. Thus $Z^2$ agrees with a base element modulo $t_5$. Take two successive square roots of that element modulo $2$ in $S$. If the last root is $r$, then $t_5\mid(Z-r^2)^2$, whence $t_6\mid Z-r^2$ in $T$. Since $ub=Z-C+y^2$, it too is a square modulo $t_6$. Finally $u=(\epsilon t_{11}^7)^2$ and $u t_7\mid t_6$. Integral closedness lets us divide the approximating root by $\epsilon t_{11}^7$ and obtain the asserted square modulo $t_7$.
+
+[Wild.quadratic](../LocalPerfectoid/Questions/Q20/WildQuadratic.lean) proves this uniform estimate. When every element of $T$ has such an equation, successive correction gives Frobenius surjectivity modulo $2$. Combining with the odd-prime result gives [Wild.perfectoid_quadratic and Wild.perfectoid_involution](../LocalPerfectoid/Questions/Q20/WildCompletion.lean) for every prime invertible in $A$. For an involution with fixed ring $A\subseteq B$, the sum and product of an integral element and its conjugate are integral in $A$ and therefore lie in $S$. No splitting hypothesis is used.

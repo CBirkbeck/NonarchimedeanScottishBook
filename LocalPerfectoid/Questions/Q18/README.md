@@ -1,8 +1,10 @@
 # Problem 18 — The trace test on a completed tower
 
-Lean constructs the frame tower and proves the trace test for continuous integral p-adic monodromy over connected Spec A. It treats global finite étale affinoid covers with all adic morphisms and proves binary gluing of finite étale Huber pairs over complete stably uniform Tate rings. The comparison with arbitrary analytic local systems remains.
+Lean proves global affinoid presentation for every target-locally finite étale adic morphism over a complete Hausdorff stably uniform Tate pair. It constructs the frame tower and proves the trace test for continuous integral p-adic monodromy on connected bases. Comparison with arbitrary analytic local systems remains.
 
 [LaurentSquare.lean](LaurentSquare.lean) verifies the actual Laurent square used by [Square.glue](CoverGlue.lean). See [finite étale descent](../../../notes/Problem18Patching.md) for the proof and the remaining comparison.
+
+[Global.lean](Global.lean) passes from target-local affinoid presentations to a single finite étale pair, with no connectedness assumption on the base for this step.
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 
