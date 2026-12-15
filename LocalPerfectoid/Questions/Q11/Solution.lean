@@ -7,6 +7,7 @@ public import LocalPerfectoid.Questions.Q11.PastedSheaf
 public import LocalPerfectoid.Questions.Q11.AffinoidSections
 public import LocalPerfectoid.Questions.Q11.Clopen
 public import LocalPerfectoid.Questions.Q11.Approx
+public import LocalPerfectoid.Questions.Q11.Refinement
 
 @[expose] public section
 noncomputable section

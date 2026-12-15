@@ -8,6 +8,10 @@ This is the separated Laurent-atlas and affinoid-test formulation of the classic
 
 [Pullback.lean](Pullback.lean) and [Clopen.lean](Clopen.lean) show that any affinoid subdomain is clopen after restriction to finitely many rational charts covering the subdomain. [Approx.lean](Approx.lean) deduces the Gerritzen–Grauert theorem. Every affinoid subdomain is a finite union of ambient rational domains, including over nonreduced algebras. See [the argument](../../../notes/Problem11Lean.md#9-rational-charts-for-an-arbitrary-affinoid-subdomain).
 
+## Tate gluing
+
+[Standard.lean](Standard.lean) and [Refinement.lean](Refinement.lean) prove the sheaf property for the original coordinate algebras on the weak site. `Analytic.bijective_fromCoordinates` identifies them with the sections of the associated analytic sheaf, naturally under restriction. This works for every finite affinoid cover and includes nonreduced algebras. The [proof](../../../notes/Problem11Lean.md#10-tate-gluing-and-the-comparison-on-all-affinoids) uses two stages of standard covers.
+
 ## Challenge and solution
 
 - [Challenge.lean](Challenge.lean) states the exact target as a proposition, without importing this question's final proof module.

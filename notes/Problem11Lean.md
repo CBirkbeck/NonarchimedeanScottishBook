@@ -200,11 +200,9 @@ After extension even a continuous inverse on an admissible image is
 impossible. The base extension here is on charts, intersections and the
 maps of the diagram, as in §1–§6.
 
-This construction uses the associated sheaf definition. The theorem
-`isIso_of_isSheaf` identifies the comparison with an isomorphism if one
-supplies the sheaf property of the unmodified weak presheaf. The existence
-part of Tate gluing for arbitrary finite affinoid covers and the construction
-of a scalar extension functor on all rigid spaces remain outside the proof.
+The construction uses the associated sheaf. Sections 9 and 10 prove
+the sheaf property of the original weak presheaf, which turns the
+comparison into an isomorphism by `isIso_of_isSheaf`.
 
 ## 9. Rational charts for an arbitrary affinoid subdomain
 
@@ -212,8 +210,76 @@ Suppose $A\to B$ represents an affinoid subdomain $V$. [Refine.local_surjective]
 
 Choose generators $b_i$ giving $B=A\langle Y\rangle/I$. In the quotient of $B\langle Y\rangle$ by the extended ideal, the two maps from $B$ agree by the universal property. Thus $Y_i-b_i$ is in that ideal. [Diagonal.lean](../LocalPerfectoid/Questions/Q11/Diagonal.lean) approximates the coefficients in an ideal expression by polynomials, absorbs the monomials into $I$ and clears scalars. Including a constant column gives approximate expressions for $Y_i$ as bounded linear combinations of columns that evaluate to elements of $A$ in $B$.
 
-[Simultaneous coefficient control](../LocalPerfectoid/Questions/Q11/Solve.lean) uses finitely many rows. All omitted coefficients of every column are small. Adjoining a small scalar multiple of an identity matrix absorbs the residual errors and guarantees a unit ideal of maximal minors. [Cramer's rule](../LocalPerfectoid/Questions/Q11/Cramer.lean) gives rational charts on which one minor dominates the others and the relevant replaced-column determinants. On the inverse image the generators are constants up to a strictly contracting restricted series in the generators. [Contract.lean](../LocalPerfectoid/Questions/Q11/Contract.lean) proves surjectivity by iteration and closedness.
+[Simultaneous coefficient control](../LocalPerfectoid/Questions/Q11/Solve.lean) uses finitely many rows. All omitted coefficients of every column are small. Adjoining a small scalar multiple of an identity matrix absorbs the residual errors and guarantees a unit ideal of maximal minors. [Cramer's rule](../LocalPerfectoid/Questions/Q11/Cramer.lean) gives rational charts on which the chosen minor dominates one fixed unit minor and the relevant replaced-column determinants. Maximizing among all minors proves coverage. On the inverse image the generators are constants up to a strictly contracting restricted series in the generators. [Contract.lean](../LocalPerfectoid/Questions/Q11/Contract.lean) proves surjectivity by iteration and closedness.
 
 Finally, if $C\to C/J$ is a surjective subdomain map, $\operatorname{Sp}(C/J^2)$ has the same image as $\operatorname{Sp}(C/J)$. The universal property forces the quotient map to factor through $C/J$, whence $J=J^2$. Finite generation gives an idempotent. This argument includes nonreduced algebras.
 
 [Refine.gerritzen_grauert](../LocalPerfectoid/Questions/Q11/Approx.lean) now gives a finite union of ambient rational domains. On a chart with denominator $g$, approximate the idempotent $e$ of the clopen piece by an algebraic fraction $a/g^k$ with error strictly less than one at every point of the chart. Density of the localization supplies this approximation. Since $e$ takes values zero and one, the piece is characterized there by $|g|^k\le |a|$. The threshold lemma writes the intersection as a single rational domain. Taking the finitely many intersections yields the entire subdomain.
+
+## 10. Tate gluing and the comparison on all affinoids
+
+[Standard.lean](../LocalPerfectoid/Questions/Q11/Standard.lean) and
+[Refinement.lean](../LocalPerfectoid/Questions/Q11/Refinement.lean) prove
+degree-zero Tate gluing on the classical weak site. Let $V$ be an affinoid
+subdomain of a strict affinoid over a complete nontrivially valued
+nonarchimedean field. Let $B$ denote its algebra of sections. Given any
+finite affinoid cover of $V$, we pull the members back to
+$\operatorname{Sp} B$ and apply §9 there. The resulting finite rational
+cover admits a refinement in just two stages of standard covers.
+
+Write the rational domains as $R_i$, with finite sets $S_i\subset B$
+generating the unit ideal and distinguished elements $g_i\in S_i$.
+A point belongs to $R_i$ exactly when $|g_i|$ is nonzero and attains
+the maximum on $S_i$. A standard cover for a finite set $T$ generating
+the unit ideal consists of the domains of this form with $g$ running
+through $T$.
+
+1. Use the standard cover for the set of all products
+   $t=\prod_i a_i$ with $a_i\in S_i$. These products generate the unit
+   ideal, since at each maximal ideal one can choose every factor
+   outside the ideal. Fix a factorisation for each $t$. On its standard
+   domain $|t|$ is nonzero. Comparing with the products obtained by
+   replacing just the $i$th factor shows that $|a_i|$ attains the
+   maximum on $S_i$ simultaneously for all $i$. This is
+   `Refine.simultaneous`.
+2. On this domain each $a_i$ is a unit in its affinoid algebra, so form
+   $r_i=g_i/a_i$. At every classical point all $|r_i|$ are at most
+   one, with equality for at least one $i$ by the original cover.
+   Thus the $r_i$ generate the unit ideal. On a standard domain where
+   $|r_i|$ is maximal, it is one, so the domain lies in $R_i$.
+   This is `Refine.ratios`.
+
+The passage from subdomains of $\operatorname{Sp} B$ to subdomains of
+the original ambient space uses the universal property of their
+representing algebras. It identifies the restriction maps as well as
+the rings. In `Refine.relative_glue`, the degree-zero part of Tau Ceti's
+`AffinoidSubdomain.quasiIso_cechAugmentation_of_span_eq_top` therefore
+gives gluing on either stage of the refinement.
+
+To glue a compatible family on the given cover, consider the property
+of a subdomain $X\subseteq V$ that some section on $X$ agrees with the
+family on every common subdomain of $X$ and a cover member. This holds
+on every piece of the refinement. It passes up a standard cover since
+sections on two pieces agree on their intersection after restriction
+to its finite cover by the original members. Faithful flatness gives
+equality on the intersection, so standard gluing applies. The same
+separatedness argument verifies agreement of the glued section with
+each original member. The empty domain is treated directly.
+The result `Analytic.tate_gluing` gives existence and uniqueness for
+the original algebras, including all nilpotent functions.
+
+Every covering sieve in the weak topology contains a finite affinoid
+cover. Restricting a compatible family to that cover, gluing, and
+checking all other arrows by separatedness proves
+`Analytic.coordinates_isSheaf`. Consequently
+`Analytic.isIso_fromCoordinates` and
+`Analytic.bijective_fromCoordinates` identify the strong analytic sheaf
+of §8 with the original coordinate rings on every affinoid subdomain,
+naturally under restriction.
+
+This completes the sheaf comparison needed for the pasted spaces in
+Problem 11. The verified scalar-extension statement concerns the
+polydisc, the Laurent charts, their overlaps and the compatible maps
+between them. A general category of classical rigid spaces with a
+scalar-extension functor, together with an identification of its values
+on these diagrams, remains outside this formalisation.

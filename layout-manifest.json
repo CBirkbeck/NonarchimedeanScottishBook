@@ -1095,7 +1095,7 @@
       "number": 11,
       "title": "Base change of a classical rigid open immersion",
       "status": "new scoped counterexample",
-      "scope": "Lean checks the separated Laurent atlas, the pasted strong G-topology and the map of associated analytic ring sheaves. The Gerritzen–Grauert theorem gives finite rational refinements for arbitrary affinoid subdomains. Tate gluing and a general rigid-space scalar-extension functor remain outside the target.",
+      "scope": "Lean checks the separated Laurent atlas, the pasted strong G-topology and the map of associated analytic ring sheaves. The Gerritzen–Grauert theorem gives finite rational refinements for arbitrary affinoid subdomains. Tate gluing identifies the analytic sheaf with the original coordinate algebras on all affinoids. A general rigid-space scalar-extension functor remains outside the target.",
       "challenge": "LocalPerfectoid/Questions/Q11/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q11/Solution.lean",
       "proof_modules": [
@@ -1115,7 +1115,9 @@
         "LocalPerfectoid/Questions/Q11/Charts.lean",
         "LocalPerfectoid/Questions/Q11/Pullback.lean",
         "LocalPerfectoid/Questions/Q11/Clopen.lean",
-        "LocalPerfectoid/Questions/Q11/Approx.lean"
+        "LocalPerfectoid/Questions/Q11/Approx.lean",
+        "LocalPerfectoid/Questions/Q11/Standard.lean",
+        "LocalPerfectoid/Questions/Q11/Refinement.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question11.solution"
