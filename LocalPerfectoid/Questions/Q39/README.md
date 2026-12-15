@@ -1,6 +1,6 @@
 # Problem 39 — Bounded integral cohomology
 
-Lean identifies the denominator colimit with alternating Čech cohomology of affine blowup chart rings and proves a denominator-one test over coherent rings. It recovers the adic spectrum from special-fibre centers, compares integral stalks modulo powers, proves the degree-zero comparison and establishes elementwise torsion for positive integral adic cohomology. Comparison in positive degrees remains open in Lean.
+Lean proves the denominator-one equations criterion on blowup chart rings, the spectral inverse limit, the quotient-sheaf stalk comparison, the integral degree-zero comparison and elementwise torsion in positive adic cohomology. A specified bound is equivalent to lifting reductions from one thickening. Relating this to the ring test in positive degrees remains open in Lean.
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 
@@ -39,6 +39,12 @@ See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and t
 [StalkLimit.lean](StalkLimit.lean) realizes the quotient of the integral stalk by $\pi^n$ as a filtered colimit in commutative rings and additive groups. [DegreeZero.lean](DegreeZero.lean) gives the comparison maps into Mathlib's degree-zero cohomology, with linearity, injectivity, compatibility and joint surjectivity.
 
 [Torsion.lean](Torsion.lean) proves elementwise torsion in positive degrees for a complete separated Tate ring with sheafy rational sections, in particular for a strongly noetherian one. [MayerVietoris.lean](MayerVietoris.lean) proves local vanishing and the binary induction. [Laurent.lean](Laurent.lean) and [TorsionTree.lean](TorsionTree.lean) use the rational refinements from Problem 9. [Clearing.lean](Clearing.lean) clears the denominators of the two ordinary section lifts by a common power. The exponent may depend on the class.
+
+## A specified bound and the remaining comparison
+
+[Bockstein.lean](Bockstein.lean) proves that $\pi^N$ kills $H^{q+1}(\mathcal O^+)$ if and only if every class in $H^q(\mathcal O^+/\pi^{N+1})$ lifts integrally after reduction modulo $\pi$. In degree one [the integral lift](DegreeZero.lean) may be taken at denominator one. [Quotient.lean](Quotient.lean) uses the sheaf cokernel to identify the actual quotient-sheaf stalks with the filtered colimits.
+
+[Fibre.lean](Fibre.lean) constructs the spaces at individual stages and proves the limit property in TopCat. [Opens.lean](Opens.lean) controls descent of compact opens. [Continuity.lean](Continuity.lean) proves a local-to-global comparison by Mayer–Vietoris and [Directed.lean](Directed.lean) passes to directed colimits with eventual exactness. [Inverse.lean](Inverse.lean) proves compatibility of pullback over opens with composition and connecting maps. [Projections.lean](Projections.lean) constructs the directed families of cohomology groups for systems of sheaves. Applying those results to the algebraic chart complexes in positive degrees remains.
 
 Build with `lake build LocalPerfectoid.Questions.Q39.Solution` from the repository root.
 

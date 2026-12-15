@@ -88,6 +88,7 @@ Mathlib.Algebra.CharP.Quotient
 Mathlib.Algebra.CharP.Reduced
 Mathlib.Algebra.CharP.Two
 Mathlib.Algebra.CharZero.Defs
+Mathlib.Algebra.Colimit.Module
 Mathlib.Algebra.DirectSum.Decomposition
 Mathlib.Algebra.DirectSum.Finsupp
 Mathlib.Algebra.DirectSum.Module
@@ -528,6 +529,7 @@ Mathlib.CategoryTheory.EpiMono
 Mathlib.CategoryTheory.EqToHom
 Mathlib.CategoryTheory.EssentialImage
 Mathlib.CategoryTheory.EssentiallySmall
+Mathlib.CategoryTheory.Filtered.Basic
 Mathlib.CategoryTheory.Filtered.Final
 Mathlib.CategoryTheory.Functor.EpiMono
 Mathlib.CategoryTheory.Functor.KanExtension.Preserves

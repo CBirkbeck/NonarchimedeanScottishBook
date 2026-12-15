@@ -157,6 +157,17 @@ Indeed the condition on a continuous valuation is just that it be bounded by one
 
 To see surjectivity take a compatible family of centers $z_I$, and put $L=\varinjlim_I\mathcal O_{W_I,z_I}$. It is local with $\pi$ a nonunit nonzerodivisor. Choose a prime avoiding $\pi$ by localizing, quotient by it, and dominate the resulting local domain by a valuation ring $V$ of its fraction field. In $V$ the ideal $P=\bigcap_{n\ge1}\pi^n V$ is prime. Indeed each element outside it divides some power of $\pi$, and so does any product of two such elements, whereas no element in $P$ does. Thus $V/P$ is a valuation ring with $\pi\ne0$ and its powers cofinal towards zero. The map from $R$ to this ring determines a continuous valuation of $B=R[1/\pi]$, since $R$ is open bounded and $\pi^n R$ is a basis at zero. It has the required centers. The chosen local ring maps are local, and a chart denominator $f_i$ divides a power of $\pi$ in the corresponding chart so it is never killed. The same construction starting at a single local ring $\mathcal O_{W_I,z}$ shows that every $z\in Z_I$ occurs as a center.
 
+[Fibre.lean](../../LocalPerfectoid/Questions/Q39/Fibre.lean) constructs
+each individual $Z_I$ from its chart coordinates with the principal-open
+topology. The thickened affine charts have open embeddings, all the
+projections and transition maps are spectral surjections, and the cone
+is a limit in the category of topological spaces. For a compact open $U$
+of the limit, [Opens.lean](../../LocalPerfectoid/Questions/Q39/Opens.lean)
+uses the largest open of a stage with preimage contained in $U$ once
+$U$ descends. Before that it takes the whole stage. This choice yields
+contravariant transition maps at all indices and respects finite unions
+and intersections eventually.
+
 ### Sheaves modulo powers of $\pi$
 
 The center maps $p_I:X_R\to W_I$ carry regular functions to integral analytic functions. This is immediate on the chart rings, and localizing a chart at a principal open just inverts an element of value one on its inverse image. Its inverse is analytic there by rational localization. For each $n\ge1$ the compatible sheaf maps give
@@ -183,6 +194,21 @@ An element of $L$ at a given point $x$ has the form $a/b$ with $a,b\in R$ and $b
 $(\pi^n b,a,\pi^l)$ with $l$ large enough that $|\pi^l(x)|\le|\pi^n b(x)|$. The center lies in the first chart, so $a/(\pi^n b)\in L$. This proves injectivity.
 
 Conversely a germ on the right lifts to an integral analytic function on some chart domain. On such a domain the algebraic fractions $B[1/f_i]$ are dense in the analytic ring by the construction of rational localization with ring of definition $R[I/f_i]$ before completion. The closure of this ring of definition consists of integral sections. Hence an approximation can be made with error in $\pi^n\mathcal O^+$. The approximant $a/b$, a fraction in $B[1/f_i]$ written with $a,b\in R$ and $b=\pi^e f_i^s$, has value at most one at $x$. The same refinement by $(b,a,\pi^l)$ puts this fraction in $L$. This proves surjectivity.
+
+[Quotient.lean](../../LocalPerfectoid/Questions/Q39/Quotient.lean)
+identifies the stalk of the cokernel in abelian sheaves with the
+corresponding filtered colimit. For the continuity step,
+[Continuity.lean](../../LocalPerfectoid/Questions/Q39/Continuity.lean)
+uses Mayer–Vietoris on compact opens. To prove injectivity in a given
+degree, first treat kernel elements vanishing on both halves. Their
+primitives on the intersection can be adjusted by classes on the two
+halves using bijectivity in the preceding degree. Then glue local lifts
+using injectivity on the intersection and correct the discrepancy by a
+connecting image. [Directed.lean](../../LocalPerfectoid/Questions/Q39/Directed.lean)
+needs only eventual exactness for each pair of opens. The functorial
+pullbacks in [Inverse.lean](../../LocalPerfectoid/Questions/Q39/Inverse.lean)
+respect the connecting maps. Matching the resulting cohomology with the
+algebraic chart complex is a separate task.
 
 By [Stacks Project, Lemma 20.19.3](https://stacks.math.columbia.edu/tag/01FE), cohomology commutes with systems of abelian sheaves on such a cofiltered inverse limit of spectral spaces. Apply it to (5) on the $Z_I$. The quotient sheaves on the $W_I$ are supported on $Z_I$, and closed direct image is exact and preserves injectives. Therefore for every $q\ge0$ and $n\ge1$
 $$
@@ -262,6 +288,24 @@ compatibility with the connecting maps for a change of site. These
 results require (6) only for $n=1$ and $0\le q\le j$. The remaining
 formalization includes that cohomological comparison and its relation
 to the chart complex.
+
+**Testing a given exponent directly.** For a complete separated
+Tate ring with sheafy rational sections as above,
+[Bockstein.lean](../../LocalPerfectoid/Questions/Q39/Bockstein.lean)
+proves the equivalence
+$$
+ \pi^N H^{q+1}(X_R,\mathcal O^+)=0
+ \quad\Longleftrightarrow\quad
+ \operatorname{im}\big(H^q(\mathcal O^+/\pi^{N+1})\to H^q(\mathcal O^+/\pi)\big)
+ \subseteq
+ \operatorname{im}\big(H^q(\mathcal O^+)\to H^q(\mathcal O^+/\pi)\big).
+$$
+Indeed applying the connecting map modulo $\pi$ to the left image gives
+precisely $\pi^N H^{q+1}(\mathcal O^+)[\pi^{N+1}]$, by naturality.
+If this vanishes and the group is elementwise torsion, induction on the
+order of each element proves the claimed bound. For $q=0$ the integral
+lifts on the right may all be sought among denominator-one chart cycles.
+The left image still involves a sheaf quotient.
 
 ## 5. Proof of the finite-module criterion
 
