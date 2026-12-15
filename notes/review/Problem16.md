@@ -1,6 +1,6 @@
 # Problem 16. Finite quotients of diamonds
 
-A proposed mathematical solution for review. The topological obstruction in §5 has been checked in Lean. The [two-sheet gluing and its quotient for arbitrary adic targets](../../LocalPerfectoid/Questions/Q16/AdicQuotient.lean) are also checked. The diamond-theoretic arguments remain mathematical proofs. No priority claim is intended.
+A proposed mathematical solution for review. The topological obstruction in §5 has been checked in Lean. The [two-sheet gluing and its quotient for arbitrary adic targets](../../LocalPerfectoid/Questions/Q16/AdicQuotient.lean) are also checked. For the twisted involutions, Lean proves the [two criteria and explicit examples](#diamond-atlases-and-two-quotient-criteria-in-lean) on the affinoid perfectoid v-site. The general diamond-theoretic arguments remain mathematical proofs. No priority claim is intended.
 
 [Hansen's question](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book#Problem_16) asks for criteria for the sheaf quotient and for a categorical quotient in diamonds. Take a diamond $X$ with an action of a finite group $G$. Write $P$ for the quotient in pro-étale sheaves on $\mathrm{Perf}$ and $Q$ for the quotient in v-sheaves. The categorical target category here is all diamonds and all their morphisms.
 
@@ -171,7 +171,7 @@ In this example the underlying pointwise orbit relation on $A$ is even the orbit
 * [SixteenGluing.lean](../../LocalPerfectoid/Questions/Q16/SixteenGluing.lean) realizes the gluing as a topological quotient and proves the compactness, failure of quasi-separatedness and the involution properties.
 * [SixteenArrow.lean](../../LocalPerfectoid/Questions/Q16/SixteenArrow.lean) realizes $E_{\mathbf k}$ as a closed subspace of $(A\times A)\times\mathbf N$ using coordinate 0 on the compact summand and $n+1$ on the exceptional summand of row $n$. It proves the continuity of the structure maps and of the maps from each row.
 
-The Lean proofs depend only on `propext`, `Classical.choice`, and `Quot.sound`. The passage from diamonds to the topological obstruction still uses [S], in particular the correspondence between profinite sets and affinoid pro-étale spaces over $D$, existence of atlases, and effectiveness of pro-étale equivalence relations. The categorical nonexistence assertion itself is not a Lean theorem in these files.
+The Lean proofs depend only on `propext`, `Classical.choice`, and `Quot.sound`. The passage from diamonds to the topological obstruction still uses [S], in particular the correspondence between profinite sets and affinoid pro-étale spaces over $D$, existence of atlases, and effectiveness of pro-étale equivalence relations. The alternative construction below proves categorical nonexistence in Lean using effective atlases.
 
 ## The ambient coequalizer in Lean
 
@@ -181,13 +181,61 @@ Let $K=\beta\mathbf N$, $K^*=K\setminus\mathbf N$ and $P_S=K^*\cup S$. In the sh
 
 To identify this gluing with the quotient, one needs descent for the two closed sheets of the profinite double along $K^*$. A map landing in a closed profinite subspace factors through its chart by bounded extension of continuous functions and clopen idempotents. Intersecting the supports of the points over a closed subset gives a perfectoid quotient realizing its inverse image. Thus the two closed sheets give a v-cover. [OpenPush.lean](../../LocalPerfectoid/Questions/Q16/OpenPush.lean) handles the gluing along opens of the original adic space. The two universal properties and the overlap equations prove [v_quotient](../../LocalPerfectoid/Questions/Q16/Ambient.lean) for every target v-sheaf. This computes the ambient quotient. The next argument verifies the target tests using closed probes.
 
-## Atlas tests for the twisted involution
+## Diamond atlases and two quotient criteria in Lean
 
-[ProCriteria.lean](../../LocalPerfectoid/Questions/Q16/ProCriteria.lean) gives both criteria for the two-sheet example. For a target class containing all the explicit pro-étale presentations below and contained in the class admitting relation atlases, the v-sheaf quotient belongs to that class exactly when $I$ has a greatest element modulo finite sets. The categorical quotient exists exactly when $I^\perp$ has such an element. The morphisms are all maps of v-sheaves.
+The Lean theorems here concern the twisted involution on the perfectoid double associated to an ideal $I$ of subsets of $\mathbf N$ containing the finite sets. The base field may be any perfectoid field of characteristic $p$. All morphisms between tests are allowed, without requiring them to preserve the base field. Write $K=\beta\mathbf N$, $K^*=K\setminus\mathbf N$, $P_S=K^*\cup S$, and
+$$
+ H_J=\{S\subseteq\mathbf N : S\cap J\text{ is finite}\},
+ \qquad I^\perp=\{J:I\subseteq H_J\}.
+$$
+A greatest member modulo finite sets of $I$ is some $T\in I$ such that $S\setminus T$ is finite for every $S\in I$. This is equivalent to $I=H_{T^c}$ for some $T$.
 
-* For necessity, take two maps from the Stone chart into a target with a relation atlas. Suppose they agree on $P_S$ for every finite $S$. Lift the maps simultaneously to atlas charts after a finite jointly surjective family. On each member, [the relation bound](../../LocalPerfectoid/Questions/Q16/RelationBound.lean) gives a single agreement set containing, up to a finite error, every other agreement set restricted to the principal points in that image. Taking the union over the family gives the required greatest element. This uses open affinoid charts on the relations and does not require their quasi-compactness.
-* For sufficiency write the ideal as $\{S\mid S\cap J\text{ finite}\}$. The cross relation is represented by an open in a profinite chart, covered by the pieces $P_{J^c\cup H}$ for finite $H$. [ProProbe.lean](../../LocalPerfectoid/Questions/Q16/ProProbe.lean) constructs cofiltered diagrams of clopen neighbourhoods with étale structure maps and proves the required limit property for each closed probe. This gives the positive models with pro-étale projections.
-* For the ideal dual to a free ultrafilter, [Separation.lean](../../LocalPerfectoid/Questions/Q16/Separation.lean) proves that the projection to the Stone chart is universal even for all targets with relation atlases. The ambient v-sheaf quotient admits no such atlas. This example separates the two criteria. The different example of §5 uses a separate compactness obstruction.
+Recall the action. Form the profinite double of $K$ with the two copies identified over $K^*$. Glue two copies of this double along the inverse image of $\bigcup_{S\in I}\overline S$, using the swap of the two inner sheets. The involution interchanges the two outer copies by the identity on double coordinates. The gluing is quasi-compact, and is non-quasi-separated for proper $I$. The two charts are actual perfectoid adic spaces. The proof of `action_pro` uses the open immersions, pullback and pushout for this gluing to give a perfectoid atlas of its associated v-sheaf.
+
+The following results are in `ScottishSixteen.Support.Perf`.
+
+| Result for this family | Lean theorem |
+| --- | --- |
+| The v-sheaf quotient is a diamond exactly when $I$ has a greatest member modulo finite sets | `diamond_criteria`, first conjunct |
+| The coequalizer in diamonds exists exactly when $I^\perp$ has a greatest member modulo finite sets | `hasCoequalizer_iff` |
+| A nonidentity involution can have no coequalizer in diamonds | `involution_no_coequalizer` |
+| An affinoid perfectoid categorical quotient can exist even though the v-sheaf quotient is not a diamond | `separate_diamond_quotient` |
+
+### Definitions and comparison with the two sites
+
+[Diamonds.lean](../../LocalPerfectoid/Questions/Q16/Diamonds.lean) uses the effective atlas description on the affinoid perfectoid v-site. Each object of the atlas is an affinoid perfectoid space, and maps into the target from affinoid tests lift locally for finite jointly surjective families. The relation of every two atlas charts is represented on all such tests by an adic space with pro-étale projections. The condition `ProEtale` uses open affinoid perfectoid neighbourhoods in source and target and small cofiltered limits in the category of affinoid perfectoids. Étaleness at each stage is Tau Ceti's `AdicSpace.IsEtaleLocalDescription`. The two projections can use different presentations. Limits can be tested on affinoids since maps from general perfectoid spaces glue over affinoid opens. This is the affinoid basis form of [Scholze, Definition 7.8](https://www.math.uni-bonn.de/people/scholze/EtCohDiamonds.pdf#page=32).
+
+For the Lean definition `Diamond`, [Effective.lean](../../LocalPerfectoid/Questions/Q16/Effective.lean) proves that the family is effective epimorphic in the actual sheaf category. It proves descent on a test by choosing local lifts and applying the sheaf axiom. Uniqueness makes the descended sections natural in the test. [RelationPullback.lean](../../LocalPerfectoid/Questions/Q16/RelationPullback.lean) identifies each relation square with a pullback in this category using left exactness of sheafification. No subcanonicity axiom is used. [Coequalizer.lean](../../LocalPerfectoid/Questions/Q16/Coequalizer.lean) forms the full subcategory and proves the categorical test for Mathlib's `HasCoequalizer`.
+
+Here is the mathematical comparison with the usual definition on all perfectoid spaces. We use the usual smallness convention and restriction to the affinoid basis. Starting from a diamond in [Scholze, Definitions 11.1–11.2](https://www.math.uni-bonn.de/people/scholze/EtCohDiamonds.pdf#page=54), refine the presenting space by its affinoid opens. Proposition 11.3 identifies the kernel relation and shows that the refinement again presents the same diamond. Proposition 11.9 gives the v-sheaf property. The covering and pairwise presentation conditions above follow. Conversely take the disjoint union of the affinoids in a v-atlas and the disjoint union of its pairwise representing spaces. By subcanonicity these give a representable equivalence relation with pro-étale projections. Its pro-étale sheaf quotient is a diamond and hence already a v-sheaf by [Proposition 11.9](https://www.math.uni-bonn.de/people/scholze/EtCohDiamonds.pdf#page=56). It is therefore the v-sheaf quotient of the same relation, which is the original target by effective descent. This comparison of the two topoi is a mathematical argument using the cited results, beyond the Lean theorem on the affinoid v-site.
+
+### The obstruction for arbitrary targets
+
+The negative direction needs only an atlas whose pairwise relations have open affinoid perfectoid charts. In particular there is no assumption that these relations are quasi-compact. Consider two sections of such a target on $K$ agreeing on all $P_S$ with $S$ finite. Let $H$ consist of the $S$ for which they agree on $P_S$. The proof of [Atlas.top](../../LocalPerfectoid/Questions/Q16/Atlas.lean) shows directly that $H$ has a greatest member modulo finite sets.
+
+Lift the pair jointly over a finite v-cover by tests $X\to K$. On a fixed test each open affinoid chart of the relation defines a locus in $|X|$ where both lifts can be realized by that chart after further base change. This locus commutes with base change by the compatible-point lifting property for the completed tensor product. It is exactly the image of one affinoid perfectoid test. Impose the first equality using a fibre product and the second using the quotient by the intersection of supports where the pulled-back functions agree. The principal points of its image in $K$ constitute a member of $H$, by adjoining the remainder and descending over a finite v-cover.
+
+Above $K^*$ these loci pull back to an open cover of a compact test, so choose finitely many there. For each $S\in H$ use the test over $P_S$. The same selected loci pull back to opens, and the complement of their union is compact with image contained in the discrete set of principal points. Its image is finite. Thus the principal supports of the selected charts dominate $S$ modulo finitely many points in the image of $X$. Taking the finite union over the original cover gives a member of $H$ dominating every $S\in H$. This avoids any choice of a splitting atlas.
+
+### The positive models
+
+For $H_J$ the cross relation on the two copies of $K$ is
+$$
+ L_J=P_{J^c}\amalg\coprod_{n\in J}\{n\}.
+$$
+[Representing.lean](../../LocalPerfectoid/Questions/Q16/Representing.lean) realizes this as an open subspace of the chart of $P_{J^c}\amalg K$. Every map into it from an affinoid test lands in a finite block $P_{J^c}\amalg (A\cap J)$ for some finite $A$. That block projects as the inclusion $P_{J^c\cup A}\to K$. Conversely, agreement on a test implies the base maps agree, by the common retraction and faithfulness on affinoids. The principal support meets $J$ finitely. This gives a unique lift to a finite block and hence to $L_J$.
+
+[ProProbe.lean](../../LocalPerfectoid/Questions/Q16/ProProbe.lean) presents each $P_S\to K$ as a cofiltered limit of actual clopen immersions. At a finite set $d$ delete the principal points of $d\setminus S$. A compatible cone lands in every such neighbourhood and so factors uniquely through the closed chart, by the analytic closed factorization theorem. Both projections of the relation are thus pro-étale. Diagonal and source charts also have pro-étale presentations. [ProCriteria.lean](../../LocalPerfectoid/Questions/Q16/ProCriteria.lean) proves the two criteria simultaneously for any target class containing these pro-étale presentations and admitting the open relation chart test above. This broader theorem isolates exactly what is needed from diamond theory.
+
+For this family the same sheaf criterion holds mathematically for the pro-étale topology. If that quotient is a diamond it is already a v-sheaf, and the necessity follows. Conversely for $I=H_J$ the covers used to identify invariant maps with agreeing pairs also work pro-étale locally. The two closed sheets of the double have complements consisting of isolated points. They are limits of the clopen immersions deleting finite subsets of those complements, by the same closed factorization argument. Likewise $P_S$ is covered by $K^*$ and $\overline S$ using pro-étale maps. Thus the relation $L_J$ gives exactly the prescribed agreement by its finite blocks. The pro-étale sheaf quotient is the diamond of this relation. This paragraph is a comparison in prose.
+
+### Two explicit involutions
+
+[Rows.lean](../../LocalPerfectoid/Questions/Q16/Rows.lean) numbers $\mathbf N$ by pairs and takes the ideal of subsets supported on finitely many rows. Any proposed greatest member misses a whole row. The ideal is countably generated, so the diagonal argument in [SixteenNextDescent.lean](../../LocalPerfectoid/Questions/Q16/SixteenNextDescent.lean) also excludes a greatest member of its orthogonal. This gives the nonexistence result above, independently of the earlier row-space construction.
+
+For separation take the ideal of sets omitted by a fixed free ultrafilter. Its orthogonal consists of finite sets. The ideal itself is proper and has no greatest member modulo finite sets. The projection to the original chart of $K$ is universal even for targets with open relation charts, while the ambient v-sheaf quotient has no representable atlas relation.
+
+These results classify the twisted involutions for all support ideals. The proposed general tests for arbitrary finite actions in §§1–4 still require separate formalization.
 
 ## Literature and scope
 

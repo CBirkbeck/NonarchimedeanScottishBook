@@ -1,6 +1,6 @@
 # Problem 25. Testing a stationary affinoid tower
 
-The first two sections establish the result for injective dynamics on a reduced affinoid. The last two sections remove those restrictions and treat Galois scalar extension.
+The first two sections establish the result for injective dynamics on a reduced affinoid. The later sections remove those restrictions and treat finite extensions and the completed algebraic closure.
 
 Let $A$ be a nonzero reduced strict affinoid over a perfectoid field $K$ of residue characteristic $p$. Let $f:A\to A$ be a finite injective $K$-algebra homomorphism. Flatness is unnecessary for the results here. Use $A^\circ$ as plus ring. Write $B$ for the separated completion of the stationary colimit with the topology given by the union of the power-bounded subrings.
 
@@ -88,3 +88,28 @@ Here $\operatorname{red}$ is ordinary coefficientwise reduction. If $J$ is radic
 For an integral list of equations $F_1,\ldots,F_s$ generating the kernel, one cannot in general compute $J$ by simply reducing the list. `Eventual.leading_of_regular` proves this equality when the reductions form a weakly regular sequence in the residue polynomial ring. Add an equation $F$ to the previous ideal $H$. Write $x\equiv Fy\bmod H$ for an integral element in the enlarged ideal and minimize the norm of $y$ modulo $H$. If $\|y\|=|c|>1$, reduction of $x/c-F(y/c)$ shows that $\overline F\operatorname{red}(y/c)$ belongs to the previous initial ideal. Regularity gives the same for $\operatorname{red}(y/c)$ and thus a smaller representative for $y$. Therefore $y$ is integral, proving the induction step.
 
 In particular, `Eventual.regular_test` and `Eventual.regular_test_extension` require only the equation list of the presentation, weak regularity of its reductions and radicality of the polynomial ideal they generate. This includes singular hypersurfaces with nonzero squarefree reduction. No uniform integral lifting condition is an input to these theorems. Existence of an appropriate presentation for every reduced affinoid after a finite extension remains outside the formalization.
+
+## A comparison over the completed algebraic closure
+
+Let $K$ be perfectoid of residue characteristic $p$ and $C=\widehat{\overline K}$. For any strict presentation $A=K\langle X_1,\ldots,X_n\rangle/I$, define
+$$
+Y=\left(C\langle X_1,\ldots,X_n\rangle/(I)\right)_{\mathrm{red}}.
+$$
+The map $f$ extends to an endomorphism $g$ of $Y$. For $x\in Y^\circ$, write $E(m,x,y)=|g^m(x)-y^p|_{\mathrm{sup}}$. The theorem `Eventual.Geometric.closure_reduction` proves both equivalences
+$$
+\begin{aligned}
+\operatorname{Condition}(A,f,p)&\iff
+   \forall x\in Y^\circ\ \exists m,y\quad E(m,x,y)<1,\\
+\operatorname{AffinoidLimit}(f,p)&\iff
+   \exists\delta<1\ \forall x\in Y^\circ\ \exists m,y\quad E(m,x,y)\le\delta.
+\end{aligned}
+$$
+The root $y$ lies in $Y$, and is automatically integral under either inequality. These comparisons do not require either presentation to be distinguished. The construction uses the actual quotient by the extended ideal and its nilradical. The finite stages $L\otimes_K A$ for finite $K\subseteq L\subseteq C$ have dense union in $Y$. Their maps preserve the spectral seminorm. Contractivity follows from integral equations with controlled coefficients, and the reverse bound from extending every geometric character of $A$ to $Y$.
+
+Descent requires an estimate independent of $[L:K]$. After a finite Galois enlargement, for any $v\in K$ with $0<|v|<1$ and $|p|\le |v|^{2p}$ there exists an integral scalar $c$ with trace $v$. To prove this, choose a scalar $t$ sufficiently close to the unit sphere so that $|v|\le|t|^{|G|-1}$. Interpolate on the Galois group by multiplying the constant function one by factors $h\mapsto a(hu-gu)$ for each $g\ne 1$, with $a,u$ integral and $a(u-gu)=t$. The resulting sum is $t^{|G|-1}$ and the ultrametric inequality bounds it by the absolute value of a single integral trace. Rescaling gives $c$.
+
+If an invariant integral element $x$ has an approximate root $y$ upstairs with $|x-y^p|_{\mathrm{sup}}\le |v|^{2p}$, every conjugate of $y$ agrees with it modulo $v^2$. Thus $\sum_g g(cy)$ differs from $vy$ by a multiple of $v^2$, and division by $v$ gives an invariant integral element agreeing with $y$ modulo $v$. Its $p$-th power approximates $x$ with error at most $|v|^p$. This proves `Eventual.Scalar.reflect_finite` and permits approximation of a single root over $C$ by one at any sufficiently accurate finite stage.
+
+The theorem `Eventual.Geometric.closure_test` therefore suffices with a distinguished presentation only of $Y$ over $C$. Establishing such a presentation in Lean for all reduced strict affinoids over algebraically closed complete fields, or otherwise obtaining the uniform error bound from the first equivalence, remains open in this formalization. The Grauert–Remmert finiteness theorem already in Tau Ceti gives finite generation after reduction and alone does not supply integral lifts.
+
+**Mathematical conclusion using a published theorem.** The distinguished-presentation theorem of Bosch–Güntzer–Remmert, §6.4.3, applies to every reduced strict affinoid over an algebraically closed complete field. See the statement and integral lifting argument immediately before and in [Proposition 2.2 of *Non-Archimedean normal families*](https://aif.centre-mersenne.org/item/10.5802/aif.3432.pdf#page=10). The algebra $Y$ satisfies precisely these hypotheses. Choose the resulting surjection with quotient norm equal to the supremum norm on $Y$. Every coset has a least-norm representative, so integral elements lift to integral series. Consequently the bounded test is sufficient for every nonzero strict affinoid and every finite endomorphism in this setting. The Lean theorem `Geometric.criterion_of_algebraically_closed` proves this implication from the classical theorem in its quotient-norm formulation. It does not itself formalize the classical theorem.

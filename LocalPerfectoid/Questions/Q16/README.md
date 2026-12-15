@@ -1,10 +1,12 @@
 # Problem 16 — Compact supports and quotient criteria
 
-Lean constructs the twisted involution of an analytic adic space covered by two affinoid perfectoids. It computes the adic and ambient v-sheaf quotients. The two criteria hold for all target classes between the explicit pro-étale presentations and the open-chart relation atlases, giving strict separation on the affinoid perfectoid site.
+Lean computes both quotient criteria for the twisted involutions in the full category of diamonds defined by effective pro-étale atlases on the affinoid perfectoid v-site. It exhibits a nonidentity involution without a coequalizer and a different involution with an affinoid perfectoid categorical quotient whose v-sheaf quotient is not a diamond. Comparison with the original pro-étale sheaf definition is in the notes.
 
 [Ambient.lean](Ambient.lean) constructs the ambient v-sheaf quotient. [AffFibres.lean](AffFibres.lean) identifies the topology on affinoid perfectoid tests by finite joint surjectivity.
 
 [ProCriteria.lean](ProCriteria.lean) proves the two criteria via pro-étale presentations and the open-chart bound for atlas relations. [Separation.lean](Separation.lean) gives the strict separation example.
+
+[Coequalizer.lean](Coequalizer.lean) proves the categorical criterion using Mathlib coequalizers. [Rows.lean](Rows.lean) gives examples with no coequalizer and with distinct outcomes for the two criteria. See the [definition and comparison](../../../notes/review/Problem16.md#diamond-atlases-and-two-quotient-criteria-in-lean).
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 

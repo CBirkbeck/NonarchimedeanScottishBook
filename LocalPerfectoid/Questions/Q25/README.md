@@ -1,12 +1,14 @@
 # Problem 25 — Perfectoid dynamical towers
 
-Lean proves a fixed-precision criterion and invariance under arbitrary finite scalar extension for finite endomorphisms of nonzero strict affinoids over perfectoid fields with globally dense affinoid tilde-limits. The bounded generic-field test is sufficient given a distinguished presentation on a reduced iterate image after any finite extension. A radical initial ideal suffices, including weakly regular lists with radical reduction. The general rigid-space question remains.
+Lean proves the fixed-precision criterion for finite endomorphisms of nonzero strict affinoids over perfectoid fields with globally dense affinoid tilde-limits. It proves finite scalar invariance and reduces the bounded generic-field criterion to the classical distinguished-presentation theorem over the completed algebraic closure. The classical theorem and the general rigid-space comparison remain outside this proof.
 
 [Precision.lean](Precision.lean) works on the original power-bounded ring. [Criterion.lean](Criterion.lean) proves the generic-field test using an iterate image after finite Galois base change. See [the affinoid proof](../../../notes/Problem25Affinoid.md).
 
 [ArbitraryExtension.lean](ArbitraryExtension.lean) proves invariance of the affinoid limit criterion under any finite extension of the ground field. [FieldExtension.lean](FieldExtension.lean) proves perfectoidness of finite normed field extensions.
 
 [InitialIdeal.lean](InitialIdeal.lean) and [RegularModel.lean](RegularModel.lean) prove sufficient polynomial tests for a distinguished presentation after any finite scalar extension.
+
+[ClosureFinal.lean](ClosureFinal.lean) proves the geometric comparison. [ClosureQuotient.lean](ClosureQuotient.lean) reduces the bounded criterion to the classical quotient-norm theorem. See [the proof](../../../notes/Problem25Affinoid.md#a-comparison-over-the-completed-algebraic-closure).
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 

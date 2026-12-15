@@ -6,6 +6,7 @@ public import LocalPerfectoid.Questions.Q25.Paths
 public import LocalPerfectoid.Questions.Q25.Criterion
 public import LocalPerfectoid.Questions.Q25.ArbitraryExtension
 public import LocalPerfectoid.Questions.Q25.RegularModel
+public import LocalPerfectoid.Questions.Q25.ClosureQuotient
 public import LocalPerfectoid.Questions.Q25.TwentyFivePoint
 public import LocalPerfectoid.Questions.Q25.TwentyFiveComponents
 public import LocalPerfectoid.Questions.Q25.TwentyFiveConductor

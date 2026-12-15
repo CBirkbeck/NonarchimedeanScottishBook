@@ -1166,7 +1166,7 @@
       "number": 16,
       "title": "Compact supports and quotient criteria",
       "status": "partial",
-      "scope": "Lean constructs the twisted involution of an analytic adic space covered by two affinoid perfectoids. It computes the adic and ambient v-sheaf quotients. The two criteria hold for all target classes between the explicit pro-étale presentations and the open-chart relation atlases, giving strict separation on the affinoid perfectoid site.",
+      "scope": "Lean computes both quotient criteria for the twisted involutions in the full category of diamonds defined by effective pro-étale atlases on the affinoid perfectoid v-site. It exhibits a nonidentity involution without a coequalizer and a different involution with an affinoid perfectoid categorical quotient whose v-sheaf quotient is not a diamond. Comparison with the original pro-étale sheaf definition is in the notes.",
       "challenge": "LocalPerfectoid/Questions/Q16/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q16/Solution.lean",
       "proof_modules": [
@@ -1211,6 +1211,12 @@
         "LocalPerfectoid/Questions/Q16/ProRelation.lean",
         "LocalPerfectoid/Questions/Q16/ProCriteria.lean",
         "LocalPerfectoid/Questions/Q16/OpenPresentation.lean",
+        "LocalPerfectoid/Questions/Q16/Source.lean",
+        "LocalPerfectoid/Questions/Q16/Diamonds.lean",
+        "LocalPerfectoid/Questions/Q16/Rows.lean",
+        "LocalPerfectoid/Questions/Q16/RelationPullback.lean",
+        "LocalPerfectoid/Questions/Q16/Effective.lean",
+        "LocalPerfectoid/Questions/Q16/Coequalizer.lean",
         "LocalPerfectoid/Questions/Q16/SixteenAdvance.lean",
         "LocalPerfectoid/Questions/Q16/SixteenNextDescent.lean"
       ],
@@ -1245,7 +1251,7 @@
       "number": 18,
       "title": "The trace test on a completed tower",
       "status": "partial",
-      "scope": "Lean constructs frame towers from sheaves on the finite étale site and from sheaves on the full small étale site trivialized at each level by a finite étale cover. The trace test applies on connected bases with p invertible or zero. Arbitrary étale neighbourhoods admit a rational and finite étale refinement followed by an ordinary open cover. Effective descent from such covers remains.",
+      "scope": "Lean constructs frame towers on the finite étale site and for sheaves on the full small étale site split at each level by a finite étale cover. The trace test applies on connected bases with p invertible or zero. General étale neighbourhoods admit rational and finite étale refinement followed by an ordinary open cover. Finite étale representability descends on finite étale tests. Ordinary open gluing remains.",
       "challenge": "LocalPerfectoid/Questions/Q18/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q18/Solution.lean",
       "proof_modules": [
@@ -1303,6 +1309,8 @@
         "LocalPerfectoid/Questions/Q18/Refinement.lean",
         "LocalPerfectoid/Questions/Q18/Torsor.lean",
         "LocalPerfectoid/Questions/Q18/Dominance.lean",
+        "LocalPerfectoid/Questions/Q18/Effective.lean",
+        "LocalPerfectoid/Questions/Q18/AffineLocal.lean",
         "LocalPerfectoid/Questions/Q18/Completion.lean"
       ],
       "solution_declarations": [
@@ -1534,7 +1542,7 @@
       "number": 25,
       "title": "Perfectoid dynamical towers",
       "status": "partial",
-      "scope": "Lean proves a fixed-precision criterion and invariance under arbitrary finite scalar extension for finite endomorphisms of nonzero strict affinoids over perfectoid fields with globally dense affinoid tilde-limits. The bounded generic-field test is sufficient given a distinguished presentation on a reduced iterate image after any finite extension. A radical initial ideal suffices, including weakly regular lists with radical reduction. The general rigid-space question remains.",
+      "scope": "Lean proves the fixed-precision criterion for finite endomorphisms of nonzero strict affinoids over perfectoid fields with globally dense affinoid tilde-limits. It proves finite scalar invariance and reduces the bounded generic-field criterion to the classical distinguished-presentation theorem over the completed algebraic closure. The classical theorem and the general rigid-space comparison remain outside this proof.",
       "challenge": "LocalPerfectoid/Questions/Q25/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q25/Solution.lean",
       "proof_modules": [
@@ -1574,7 +1582,23 @@
         "LocalPerfectoid/Questions/Q25/ArbitraryExtension.lean",
         "LocalPerfectoid/Questions/Q25/ViaFinite.lean",
         "LocalPerfectoid/Questions/Q25/InitialIdeal.lean",
-        "LocalPerfectoid/Questions/Q25/RegularModel.lean"
+        "LocalPerfectoid/Questions/Q25/RegularModel.lean",
+        "LocalPerfectoid/Questions/Q25/TraceField.lean",
+        "LocalPerfectoid/Questions/Q25/TraceRoot.lean",
+        "LocalPerfectoid/Questions/Q25/TraceDescent.lean",
+        "LocalPerfectoid/Questions/Q25/ClosureNorm.lean",
+        "LocalPerfectoid/Questions/Q25/ClosureDensity.lean",
+        "LocalPerfectoid/Questions/Q25/ClosureDescent.lean",
+        "LocalPerfectoid/Questions/Q25/ClosureContract.lean",
+        "LocalPerfectoid/Questions/Q25/ClosureApprox.lean",
+        "LocalPerfectoid/Questions/Q25/ClosureCriterion.lean",
+        "LocalPerfectoid/Questions/Q25/ClosureTate.lean",
+        "LocalPerfectoid/Questions/Q25/ClosurePresentation.lean",
+        "LocalPerfectoid/Questions/Q25/ClosureField.lean",
+        "LocalPerfectoid/Questions/Q25/ClosureReduced.lean",
+        "LocalPerfectoid/Questions/Q25/ClosureFinal.lean",
+        "LocalPerfectoid/Questions/Q25/ClosureTest.lean",
+        "LocalPerfectoid/Questions/Q25/ClosureQuotient.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question25.solution"

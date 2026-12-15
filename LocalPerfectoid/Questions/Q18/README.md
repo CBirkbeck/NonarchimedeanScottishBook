@@ -1,6 +1,6 @@
 # Problem 18 — The trace test on a completed tower
 
-Lean constructs frame towers from sheaves on the finite étale site and from sheaves on the full small étale site trivialized at each level by a finite étale cover. The trace test applies on connected bases with p invertible or zero. Arbitrary étale neighbourhoods admit a rational and finite étale refinement followed by an ordinary open cover. Effective descent from such covers remains.
+Lean constructs frame towers on the finite étale site and for sheaves on the full small étale site split at each level by a finite étale cover. The trace test applies on connected bases with p invertible or zero. General étale neighbourhoods admit rational and finite étale refinement followed by an ordinary open cover. Finite étale representability descends on finite étale tests. Ordinary open gluing remains.
 
 [LaurentSquare.lean](LaurentSquare.lean) verifies the actual Laurent square used by [Square.glue](CoverGlue.lean). See [finite étale descent](../../../notes/Problem18Patching.md) for the proof and the remaining comparison.
 
@@ -9,6 +9,8 @@ Lean constructs frame towers from sheaves on the finite étale site and from she
 [System.lean](System.lean) constructs and represents the frame tower from sheaves on the finite étale site. [Joint.lean](Joint.lean) identifies the covers by joint surjectivity on adic spaces.
 
 [EtaleSystem.lean](EtaleSystem.lean) extends the construction to sheaves on the small étale site trivialized by finite étale covers. [Dominance.lean](Dominance.lean) refines general étale neighbourhoods.
+
+[AffineLocal.lean](AffineLocal.lean) proves effective descent of finite étale representability on finite étale tests over affinoid opens.
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 

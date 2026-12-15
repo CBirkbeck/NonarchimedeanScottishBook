@@ -529,6 +529,7 @@ Mathlib.CategoryTheory.Comma.StructuredArrow.Small
 Mathlib.CategoryTheory.ConcreteCategory.Basic
 Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 Mathlib.CategoryTheory.Conj
+Mathlib.CategoryTheory.EffectiveEpi.Basic
 Mathlib.CategoryTheory.Endomorphism
 Mathlib.CategoryTheory.EpiMono
 Mathlib.CategoryTheory.EqToHom
@@ -588,6 +589,7 @@ Mathlib.CategoryTheory.Limits.Shapes.RegularMono
 Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
 Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
 Mathlib.CategoryTheory.Limits.Types.Products
+Mathlib.CategoryTheory.Limits.Types.Pullbacks
 Mathlib.CategoryTheory.Linear.Basic
 Mathlib.CategoryTheory.Linear.FunctorCategory
 Mathlib.CategoryTheory.Linear.LinearFunctor
@@ -759,6 +761,7 @@ Mathlib.Data.Nat.Factorization.Defs
 Mathlib.Data.Nat.Find
 Mathlib.Data.Nat.GCD.Basic
 Mathlib.Data.Nat.ModEq
+Mathlib.Data.Nat.Pairing
 Mathlib.Data.Nat.Periodic
 Mathlib.Data.Nat.Prime.Basic
 Mathlib.Data.Nat.Prime.Defs
@@ -1077,6 +1080,7 @@ Mathlib.RingTheory.DiscreteValuationRing.TFAE
 Mathlib.RingTheory.DualNumber
 Mathlib.RingTheory.EssentialFiniteness
 Mathlib.RingTheory.Etale.Basic
+Mathlib.RingTheory.Etale.Descent
 Mathlib.RingTheory.Etale.Field
 Mathlib.RingTheory.Etale.Kaehler
 Mathlib.RingTheory.Etale.Locus

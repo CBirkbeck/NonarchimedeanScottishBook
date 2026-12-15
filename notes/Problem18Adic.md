@@ -73,3 +73,13 @@ Theorem `ScottishEighteen.Patch.Chart.dominance` works for a complete Hausdorff 
 3. The locus in the torsor where the map to $X$ factors locally through $Y$ is open. Every point over the same base point lies in this locus, by transitivity on adic fibres. Finite étale openness and another rational restriction give the claimed result. The argument does not isolate one point of a higher-rank fibre in a clopen piece.
 
 What remains is effective descent of the finite local system from such ordinary open covers and finite étale surjections to a global finite étale trivialization.
+
+## Effective finite étale descent on affinoid opens
+
+For a stably uniform affinoid open $U$ of $X$, let $F$ be the restriction of an étale sheaf on $X$ to the finite étale algebras over $R=\mathcal O(U)$. Assume there is a finite faithfully flat étale $R$-algebra $S$ over which this restriction is represented by a finite étale $S$-algebra $B$. Theorem `ScottishEighteen.Affinoid.effective_on_open` shows the restriction is represented by a finite étale $R$-algebra. No connectedness hypothesis on $U$ is needed.
+
+For the algebraic theorem `ScottishEighteen.Effective.effective`, the universal section $x\in F(B)$ defines a map $\theta:B\to S\otimes_R B$ of $S$-algebras by requiring its image under $\theta$ to be the restriction of $x$ along the right inclusion. The counit and coassociativity identities follow by uniqueness. Tau Ceti's effective descent theorem for algebras produces the subalgebra $D$ where $\theta(b)=1\otimes b$, with $S\otimes_R D\simeq B$. Finiteness and étaleness descend. Any two maps out of $B$ agreeing on $D$ give the same image of $x$, by evaluating the two factors of $S\otimes_R B$ along the two maps. Thus $x$ descends to a section $z\in F(D)$. For any $y\in F(A)$ the corresponding $S$-map $B\to S\otimes_R A$ respects the coactions, again by uniqueness. This gives a map $D\to A$ taking $z$ to $y$, unique after faithfully flat base change.
+
+The analytic input `descent_algebras` verifies the sheaf equalizer for the actual finite étale affinoid tests. An injective map of finite étale algebras induces a surjection of adic spaces by integral lying over and the support comparison. Compatibility on finite étale tests suffices for the full sheaf equalizer because their pullbacks are also pullbacks in the category of adic spaces.
+
+The conclusion concerns finite étale tests over $U$. One still needs a representing object over the ordinary open trivializations and compatibility with further rational restrictions to glue over $X$.
