@@ -1454,7 +1454,7 @@
       "number": 30,
       "title": "A nonnoetherian analytic stalk on a strongly noetherian domain",
       "status": "new counterexample",
-      "scope": "In every prime characteristic there is a complete strongly noetherian nonuniform Tate domain of Krull dimension one with a nonnoetherian analytic local ring at a rank-one point of support zero. The assertion concerns the original sheaf for every pair of definition.",
+      "scope": "In every prime characteristic there is a complete strongly noetherian nonuniform Tate domain of Krull dimension one with a nonnoetherian analytic local ring at a rank-one point of support zero. For every pair of definition the stalk of the original sheaf has dimension zero, maximal ideal of elementwise p-th power zero with nonzero powers of every order, and countably infinite cotangent dimension.",
       "challenge": "LocalPerfectoid/Questions/Q30/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q30/Solution.lean",
       "proof_modules": [
@@ -1506,7 +1506,20 @@
         "LocalPerfectoid/Questions/Q30/Analytic.lean",
         "LocalPerfectoid/Questions/Q30/OrdinaryDimension.lean",
         "LocalPerfectoid/Questions/Q30/Specialization.lean",
-        "LocalPerfectoid/Questions/Q30/Dimension.lean"
+        "LocalPerfectoid/Questions/Q30/Dimension.lean",
+        "LocalPerfectoid/Questions/Q30/Products.lean",
+        "LocalPerfectoid/Questions/Q30/Cotangent.lean",
+        "LocalPerfectoid/Questions/Q30/Countable.lean",
+        "LocalPerfectoid/Questions/Q30/LocalEval.lean",
+        "LocalPerfectoid/Questions/Q30/Thick.lean",
+        "LocalPerfectoid/Questions/Q30/Linear.lean",
+        "LocalPerfectoid/Questions/Q30/Outer.lean",
+        "LocalPerfectoid/Questions/Q30/OuterKernel.lean",
+        "LocalPerfectoid/Questions/Q30/Extend.lean",
+        "LocalPerfectoid/Questions/Q30/Factor.lean",
+        "LocalPerfectoid/Questions/Q30/OuterChart.lean",
+        "LocalPerfectoid/Questions/Q30/Model.lean",
+        "LocalPerfectoid/Questions/Q30/Structure.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question30.counterexample",

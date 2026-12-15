@@ -10,8 +10,8 @@
 4. [Reduction.lean](Reduction.lean) normalizes all coefficients simultaneously near each irrational radius and applies [Weierstrass division](Distinguished.lean) to a multiple of the generator's $p$-th power. [Strong.lean](Strong.lean) completes the induction for Tau Ceti's restricted power series completions.
 5. [Analytic.lean](Analytic.lean) proves the result for analytic affinoid adic spaces with any choice of ring of integral elements.
 6. [OrdinaryDimension.lean](OrdinaryDimension.lean) and [Specialization.lean](Specialization.lean) compute the dimension of ordinary rational pieces. [Dimension.lean](Dimension.lean) proves that every quotient of the example by a nonzero ideal is Artinian and computes its Krull dimension.
-
-[The mathematical note](../../../notes/Problem30Stalk.md) also describes the stalk and its maximal ideal in more detail than the Lean theorem.
+7. [OuterChart.lean](OuterChart.lean) and [Outer.lean](Outer.lean) give both directions of the comparison on rational outer annuli. [Factor.lean](Factor.lean) provides a return map on each piece through a completed rational localization. [Model.lean](Model.lean) embeds the stalk into the square-free algebra over the endpoint field.
+8. [Structure.lean](Structure.lean) computes the [local ring](../../../notes/Problem30Stalk.md#9-computing-the-stalk-in-lean). It has Krull dimension zero. Each element of the maximal ideal has zero $p$-th power, but every power of that ideal is nonzero. The cotangent space over the actual residue field has dimension $\aleph_0$.
 
 ## Challenge and solution
 

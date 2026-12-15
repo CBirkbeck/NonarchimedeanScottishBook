@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Valuation.RankOne
 public import Mathlib.RingTheory.Noetherian.Basic
 public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.Artinian.Defs
+public import Mathlib.RingTheory.Ideal.Cotangent
+public import Mathlib.LinearAlgebra.Dimension.Basic
 
 /-!
 # Problem 30: a strongly noetherian Tate domain with a nonnoetherian analytic stalk
@@ -17,7 +19,9 @@ public import Mathlib.RingTheory.Artinian.Defs
 `Counterexample` is the unconditional target in each prime characteristic.
 The domain has Krull dimension one, and every quotient by a nonzero ideal is Artinian.
 The point has rank one and support zero. The nonnoetherian local ring is the
-stalk of the structure sheaf itself, for every pair of definition.
+stalk of the structure sheaf itself, for every pair of definition. Its maximal
+ideal has nonzero powers of every order, although every element of that ideal
+has zero p-th power. The cotangent dimension is exactly countably infinite.
 
 The earlier `Statement` gives the derivation criterion used to detect this
 failure. A continuous map to a complete nonarchimedean field determines
@@ -57,7 +61,12 @@ def Counterexample : Prop :=
       ∃ x : spa (powerBoundedSubring A), x.val.supp = ⊥ ∧ Nonempty x.val.valuation.RankOne ∧
         ∀ P : PairOfDefinition A,
           let O := presentationLimitPresheafInCommRingCat P (powerBoundedSubring A)
-          O.IsSheaf ∧ IsLocalRing (O.stalk x) ∧ ¬IsNoetherianRing (O.stalk x)
+          let S := ↥(O.stalk x)
+          O.IsSheaf ∧ ¬IsNoetherianRing S ∧ ∃ _ : IsLocalRing S,
+            ringKrullDim S = 0 ∧ (∀ z ∈ IsLocalRing.maximalIdeal S, z ^ p = 0) ∧
+            ¬IsNilpotent (IsLocalRing.maximalIdeal S) ∧
+            Module.rank (IsLocalRing.ResidueField S) (IsLocalRing.CotangentSpace S) =
+              Cardinal.aleph0
 
 def Statement : Prop :=
   ∀ {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K]

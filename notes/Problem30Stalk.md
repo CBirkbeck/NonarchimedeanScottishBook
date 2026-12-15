@@ -1,8 +1,8 @@
 # Problem 30. A one-dimensional domain with a nonnoetherian analytic stalk
 
-**Negative answer in every prime characteristic.** The [unconditional Lean theorem](../LocalPerfectoid/Questions/Q30/Solution.lean) constructs a complete strongly noetherian Tate domain of Krull dimension one with a nonnoetherian analytic stalk at a rank-one point of support zero. The further assertions about the dimension of the stalk and its maximal ideal remain to be formalized.
+**Negative answer in every prime characteristic.** The [unconditional Lean theorem](../LocalPerfectoid/Questions/Q30/Solution.lean) constructs a complete strongly noetherian Tate domain of Krull dimension one with a nonnoetherian analytic stalk at a rank-one point of support zero. The [stalk computation](../LocalPerfectoid/Questions/Q30/Structure.lean) proves all three local assertions below.
 
-**Proposed refinement.** For every prime $p$
+**Verified refinement.** For every prime $p$
 there is a complete strongly noetherian Tate **domain** $A$ of Krull dimension
 one and a rank-one point $x$ of $\operatorname{Spa}(A,A^\circ)$ with support
 zero such that, for $S=\mathcal O_{X,x}$ and its maximal ideal $\mathfrak m$,
@@ -522,3 +522,61 @@ dimension exactly one.
 The relevant results are `Annulus.ordinary_dimension` in `OrdinaryDimension`,
 `Annulus.ordinary_dimension_eq` and `Annulus.not_field` in `Specialization`,
 and `Annulus.artinian_quotient` and `Annulus.dimension` in `Dimension`.
+
+## 9. Computing the stalk in Lean
+
+The formal proof obtains the union in §6 by factoring germs through complete
+rings. This avoids a separate identification of the plus ring of every
+outer annulus. Write $B_q=A_{[q,b]}(0)$ for a rational cut $a<q<b$, and
+$u=\pi^{-h}T^{-L}$ for $q=h/L$ with $L>0$.
+
+* [OuterChart.lean](../LocalPerfectoid/Questions/Q30/OuterChart.lean) proves
+  that $A\to B_q$ is injective with dense image. Indeed, approximate the
+  restriction to the overlap by a left section. Use a bounded lift of the
+  remaining difference to obtain a pair agreeing exactly and glue it.
+  This uses density on the singleton at the cut. For $\|x\|_{B_q}<\delta$
+  the telescoping expansion writes $x=\sum_{i<N}u^i a_i$ with
+  $\|a_i\|_A\le C_q\delta$ uniformly in $N$.
+  [Extend.lean](../LocalPerfectoid/Questions/Q30/Extend.lean) uses open
+  additive subgroups to deduce continuity in the right-hand norm for
+  every continuous map from $A$ into a complete Hausdorff nonarchimedean
+  ring in which the image of $u$ is power bounded. The map therefore
+  extends to $B_q$. Applying this to a completed rational chart with $u$
+  bounded gives one map $B_q\to S$ for each cut.
+* Conversely, take any rational presentation containing the outer point.
+  [Outer.lean](../LocalPerfectoid/Questions/Q30/Outer.lean) inverts its
+  denominator on a sufficiently short outer interval. Each ordinary ratio
+  has norm at most one at $b$. By irrationality its reduction there is a
+  constant. Subtracting that constant gives a strict inequality which
+  persists on a shorter interval. One rational cut suffices for the
+  finitely many ratios. Frobenius kills the nonempty components of the
+  graph ratios and proves power boundedness. The rational localization
+  now maps to $B_q$. [Factor.lean](../LocalPerfectoid/Questions/Q30/Factor.lean)
+  checks on a common refinement that the composite to $S$ gives the
+  original germ. This step uses the universal property of the separated
+  completed localization.
+* [Thick.lean](../LocalPerfectoid/Questions/Q30/Thick.lean) constructs a
+  single evaluation into the full square-free algebra over $R_b$. A
+  nonzero constant coefficient gives a unit and a constant coefficient
+  of norm at most one gives a power-bounded element, both by taking
+  $p$-th powers. On each $B_q$ this evaluation agrees by density with
+  coefficientwise evaluation, which is injective. Hence the evaluation
+  of $S$ is injective and its image is precisely the union of the images
+  of the $B_q$. This is `Annulus.stalk_model`.
+* [LocalEval.lean](../LocalPerfectoid/Questions/Q30/LocalEval.lean) verifies
+  that the scalar map induces the actual stalk valuation and is local.
+  [OuterKernel.lean](../LocalPerfectoid/Questions/Q30/OuterKernel.lean)
+  computes the scalar kernel on each piece. These finite lists for the
+  countable set of cuts generate the maximal ideal. Every element of the
+  ideal has zero $p$-th power, so every prime is maximal.
+* The geometric sequences of §7 yield germs with zero scalar and the
+  Kronecker matrix of singleton coefficients. [Products.lean](../LocalPerfectoid/Questions/Q30/Products.lean)
+  proves that the coefficient indexed by any finite set in the product
+  of the corresponding germs is one. This uses only the constant and
+  singleton coefficients. Each power of the maximal ideal is therefore
+  nonzero. [Cotangent.lean](../LocalPerfectoid/Questions/Q30/Cotangent.lean)
+  proves linear independence over the residue field by lifting a finite
+  relation to the maximal ideal and applying the singleton derivations,
+  which kill its square. [Countable.lean](../LocalPerfectoid/Questions/Q30/Countable.lean)
+  gives the matching upper bound. The argument does not identify the
+  residue field with the completed endpoint field.

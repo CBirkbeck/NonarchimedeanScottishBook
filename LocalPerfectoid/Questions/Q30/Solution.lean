@@ -2,6 +2,7 @@ module
 
 public import LocalPerfectoid.Questions.Q30.Ordinary
 public import LocalPerfectoid.Questions.Q30.Dimension
+public import LocalPerfectoid.Questions.Q30.Structure
 public import LocalPerfectoid.Questions.Q30.Analytic
 public import LocalPerfectoid.Questions.Q30.Noetherian
 public import LocalPerfectoid.Questions.Q30.Difference
@@ -27,18 +28,25 @@ theorem solution : Statement := by
   exact @ScottishThirty.nonnoetherian_stalk_of_derivations
 
 /-- For each prime the complete strongly noetherian Tate domain of dimension one has
-a rank-one point of support zero with a nonnoetherian analytic local ring. -/
+a rank-one point of support zero with a zero-dimensional nonnoetherian
+analytic local ring of countably infinite cotangent dimension. -/
 theorem counterexample : Counterexample := by
   intro p hp
   have : Fact p.Prime := ⟨hp⟩
   let F := ZMod p
   have hs := Annulus.strongly_noetherian (F := F) p
-  exact ⟨Annulus.A F, inferInstance, inferInstance, inferInstance, inferInstance,
+  refine ⟨Annulus.A F, inferInstance, inferInstance, inferInstance, inferInstance,
     Annulus.domain, Annulus.dimension p, Annulus.artinian_quotient p,
     Annulus.char_p p, hs, Annulus.nonuniform p, Annulus.sheafy F,
     Annulus.sheafy_every F (isRingOfIntegralElements_powerBoundedSubring _),
     IsHuberRing.nonempty_pairOfDefinition, Annulus.x F, Annulus.support F,
-    Annulus.rank_one F, Annulus.analytic_stalk F⟩
+    Annulus.rank_one F, fun P ↦ ?_⟩
+  obtain ⟨hO,hS,hn⟩ := Annulus.analytic_stalk F P
+  refine ⟨hO,hn,hS,?_⟩
+  have hAp : ∀ ⦃a⦄, a ∈ powerBoundedSubring (Annulus.A F) → IsPowerBounded a :=
+    fun _ hx ↦ mem_powerBoundedSubring.mp hx
+  have : IsLocalRing (Annulus.GermRing F P hAp) := hS
+  exact Annulus.stalk_structure F p P P.le_powerBoundedSubring hAp
 
 end ScottishBook.Question30
 end
