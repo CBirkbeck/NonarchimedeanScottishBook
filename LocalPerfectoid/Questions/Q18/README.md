@@ -1,12 +1,14 @@
 # Problem 18 — The trace test on a completed tower
 
-Lean proves global presentation of finite étale adic morphisms and constructs the frame tower from sheaves on the finite étale site with epimorphic transitions and free finite fibres. The trace test applies on connected bases with p invertible or zero. Comparison with local systems on the full étale site remains.
+Lean constructs frame towers from sheaves on the finite étale site and from sheaves on the full small étale site trivialized at each level by a finite étale cover. The trace test applies on connected bases with p invertible or zero. Arbitrary étale neighbourhoods admit a rational and finite étale refinement followed by an ordinary open cover. Effective descent from such covers remains.
 
 [LaurentSquare.lean](LaurentSquare.lean) verifies the actual Laurent square used by [Square.glue](CoverGlue.lean). See [finite étale descent](../../../notes/Problem18Patching.md) for the proof and the remaining comparison.
 
 [Global.lean](Global.lean) passes from target-local affinoid presentations to a single finite étale pair, with no connectedness assumption on the base for this step.
 
 [System.lean](System.lean) constructs and represents the frame tower from sheaves on the finite étale site. [Joint.lean](Joint.lean) identifies the covers by joint surjectivity on adic spaces.
+
+[EtaleSystem.lean](EtaleSystem.lean) extends the construction to sheaves on the small étale site trivialized by finite étale covers. [Dominance.lean](Dominance.lean) refines general étale neighbourhoods.
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 

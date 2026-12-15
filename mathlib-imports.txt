@@ -550,6 +550,7 @@ Mathlib.CategoryTheory.GuitartExact.KanExtension
 Mathlib.CategoryTheory.HomCongr
 Mathlib.CategoryTheory.Idempotents.Basic
 Mathlib.CategoryTheory.InducedCategory
+Mathlib.CategoryTheory.Limits.Connected
 Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
 Mathlib.CategoryTheory.Limits.Constructions.Over.Connected
 Mathlib.CategoryTheory.Limits.EssentiallySmall
@@ -625,6 +626,7 @@ Mathlib.CategoryTheory.Sites.Adjunction
 Mathlib.CategoryTheory.Sites.CartesianMonoidal
 Mathlib.CategoryTheory.Sites.ConstantSheaf
 Mathlib.CategoryTheory.Sites.Continuous
+Mathlib.CategoryTheory.Sites.CoverPreserving
 Mathlib.CategoryTheory.Sites.Coverage
 Mathlib.CategoryTheory.Sites.DenseSubsite.Basic
 Mathlib.CategoryTheory.Sites.DenseSubsite.InducedTopology
@@ -1499,6 +1501,7 @@ Mathlib.Topology.Instances.TrivSqZeroExt
 Mathlib.Topology.KrullDimension
 Mathlib.Topology.LocalAtTarget
 Mathlib.Topology.LocallyClosed
+Mathlib.Topology.LocallyConstant.Algebra
 Mathlib.Topology.LocallyConstant.Basic
 Mathlib.Topology.LocallyFinite
 Mathlib.Topology.Maps.Basic

@@ -1,12 +1,14 @@
 # Problem 20 — Seminormal integral extensions
 
-Lean proves uniform completion in characteristic p, for split equations and for equations split by perfectoid finite-group covers. With p invertible it also treats full Kummer algebras of units, sums of tame radicals, tame cyclic actions with enough roots of unity, all integral quadratic equations and wild order-p actions with a cyclotomic parameter. General nonsplit extensions remain.
+Lean proves uniform completion in characteristic p, for split equations and for equations split by perfectoid finite-group covers. With p invertible it also treats full Kummer algebras of units, sums of tame radicals, tame cyclic actions with enough roots of unity, all integral quadratic equations and arbitrary cyclic actions of order p with the base as fixed ring. General nonsplit extensions remain.
 
 [Sharp.lean](Sharp.lean) constructs almost roots with exact principal divisibility. [TameAction.lean](TameAction.lean) applies this to cyclic actions and elementwise quadratic equations. See the [ramification argument](../../../notes/Problem20Tame.md).
 
 [WildCompletion.lean](WildCompletion.lean) treats quadratic equations over the base lattice at every prime invertible in the Tate ring, using [a uniform estimate at two](WildQuadratic.lean).
 
 [WildCyclic.lean](WildCyclic.lean) handles actions of order $p$ with a cyclotomic parameter. The [proof](../../../notes/Problem20Tame.md#wild-cyclic-actions) combines Swan division with uniform estimates in a reduced quotient of sequences.
+
+[PrimeAction.lean](PrimeAction.lean) removes the cyclotomic parameter by proving Swan ascent and descending Frobenius through the cyclotomic factor.
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 

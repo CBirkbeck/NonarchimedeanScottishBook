@@ -151,3 +151,21 @@ $$
 Multiplication by $F^q$ gives equality using $Fd=h^{\ell+1}$ and $h^q=\tau F^p$. Both sides annihilate $\operatorname{Ann}(F)$ since $h\mid d^p$, so reducedness gives the equality.
 
 Consequently $((\Delta z)^p)^\ell=(r^p)^\ell\tau^{\ell+1}((p-1)!a^{p-1})^p$. Its $m$-th power divides $(u a)^\ell$ in the invariant ring. In fact $m\le p$, $m(\ell+1)\le 2p\ell$ and $mp(p-1)\le\ell$. Taking an invariant $\ell$-th root of the explicit multiplier yields the required $w$. See [Orbit.weight](../LocalPerfectoid/Questions/Q20/OrbitWeight.lean) and [Tail.perfect](../LocalPerfectoid/Questions/Q20/TailEnd.lean).
+
+## Removing the cyclotomic hypothesis
+
+[PrimeAction.lean](../LocalPerfectoid/Questions/Q20/PrimeAction.lean) proves the following. Let $A$ be a complete Hausdorff perfectoid Tate ring with $p$ invertible. Let $A\hookrightarrow B$ be an integral extension with $B$ Swan-seminormal and let $g$ be an $A$-endomorphism of $B$ with $g^p=1$ under composition and $B^g=A$. The uniform completion of $B$ is perfectoid. There is no freeness condition on the action or choice of roots of unity in $A$. Even before completion Frobenius is surjective modulo $p$ on the integral closure $T$ of $S=A^\circ$ in $B$.
+
+**Ascent of Swan seminormality.** [SwanAscent.lean](../LocalPerfectoid/Questions/Q20/SwanAscent.lean) treats an injective integral map $C\to D$ with finite family of $C$-endomorphisms $\sigma_i$ including $\sigma_e=1$. Assume $\sum_i \sigma_i(x)$ is scalar for each $x$, and there are finite families $u_j,v_j$ with
+$$
+\sum_j u_j\sigma_i(v_j)=\delta_{ie}.
+$$
+If $C$ is Swan-seminormal then so is $D$. Indeed, for nilpotent $x$, the traces of $v_jx$ vanish by reducedness of $C$, so the identity gives $x=0$. Embed $D$ into the integral closure of $C$ in the product of the residue fields at all primes of $D$. For $a^3=b^2$ solve $y_i^2=\sigma_i(a)$, $y_i^3=\sigma_i(b)$ in this overring by taking the ratio on the nonzero locus and zero elsewhere.
+
+The sums $\sum_i\sigma_i(v)y_i$ are scalar by integral descent. To see the fibre condition at a prime of $C$, strip the initial coefficients in that prime from a monic equation for $a$. On the reduced fibre the equation reads $a^m(s+aQ(a))=0$ with $s$ outside the prime. Multiplying by the corresponding $y_i$ after applying $\sigma_i$ and using reducedness gives $s y_i=-\sigma_i(bQ(a))$ there. Thus $s$ times each sum is scalar. Descent and the displayed identity recover $y_e$ in $D$.
+
+Apply this to $D=C[X]/\Phi_p$ for $p$ invertible, with $\zeta$ the image of $X$ and twists $\zeta\mapsto\zeta^i$ for $1\le i<p$. Geometric sums give scalar traces, and dual pairs are $p^{-1}\zeta^{(p-1)j},\zeta^j$ for $0\le j<p$. In particular $B[\zeta]$ is Swan-seminormal, where adjoining $\zeta$ here always means this entire cyclotomic factor.
+
+**The base lattice.** Let $L$ be the integral closure of $S$ in $A[\zeta]$. Every $y\in L$ lifts integrally through $A[X]/(X^p-1)$. Write $y=(\zeta-1)P(\zeta)$ using invertibility of $\zeta-1$. For a monic annihilator $f$ of $y$, the lift $z=(X-1)P(X)$ satisfies $(X-1)f(z)=0$ and hence $zf(z)=0$. The full Kummer theorem gives surjectivity of Frobenius modulo $p$ on $L$. [EtaleLattice.lean](../LocalPerfectoid/Questions/Q20/EtaleLattice.lean) promotes this to integral perfectoidness using completeness for the finite topology and root closedness of the integral lattice. The binomial equation gives $(\zeta-1)^{p-1}=-p(1+(\zeta-1)c)$ in $L$. The second factor is a unit since $\zeta-1$ lies in the Jacobson radical.
+
+**Return to the original extension.** Extend $g$ coefficientwise to $B[\zeta]$. Uniqueness of the power basis expansion identifies the fixed ring with $A[\zeta]$, and injectivity detects integrality on this subring. The wild cyclic theorem above now applies on the integral lattice in $B[\zeta]$. For $x\in T$ and $y^p\equiv x\bmod p$ upstairs, take the negative sum of the $p-1$ cyclotomic conjugates of $y$. This lies in $T$, with $p$-th power congruent to $-(p-1)x\equiv x$ upstairs. Division by $p$ in $B$ and detection of integrality show the congruence holds in $T$. This works also at $p=2$.

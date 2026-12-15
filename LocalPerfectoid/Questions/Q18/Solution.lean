@@ -9,6 +9,8 @@ public import LocalPerfectoid.Questions.Q18.LaurentSquare
 public import LocalPerfectoid.Questions.Q18.Global
 public import LocalPerfectoid.Questions.Q18.System
 public import LocalPerfectoid.Questions.Q18.Joint
+public import LocalPerfectoid.Questions.Q18.EtaleSystem
+public import LocalPerfectoid.Questions.Q18.Dominance
 public import LocalPerfectoid.Questions.Q18.EighteenTower
 public import LocalPerfectoid.Questions.Q18.EighteenMain
 public import LocalPerfectoid.Questions.Q18.EighteenEtale

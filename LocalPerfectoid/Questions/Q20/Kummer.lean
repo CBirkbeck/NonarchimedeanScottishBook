@@ -45,7 +45,7 @@ theorem scale_eq (m : ℕ) : scale t m ^ (p-1) * t m = t 0 := by
     rw [scale_succ,mul_pow,mul_assoc,← pow_succ,Nat.sub_add_cancel hp.pos,ht,ih]
 
 include hp in
-private theorem binomial (a b : A) :
+theorem binomial (a b : A) :
     ∃ c : A, (a+b)^p = a^p + b^p + (p : A) * b * (a^(p-1) + b*c) := by
   let F (i : ℕ) := b^i * a^(p-i) * (↑(p.choose i / p) : A)
   have h : (1 : ℕ) ∈ Ioo 0 p := mem_Ioo.mpr ⟨Nat.zero_lt_one,hp.one_lt⟩
