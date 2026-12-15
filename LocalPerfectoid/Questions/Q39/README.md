@@ -1,6 +1,6 @@
 # Problem 39 — Bounded integral cohomology
 
-Lean proves the denominator-one equations criterion on blowup chart rings, the spectral inverse limit, the quotient-sheaf stalk comparison, the integral degree-zero comparison and elementwise torsion in positive adic cohomology. It gives a lifting test for a prescribed bound and proves continuity of sheaf cohomology from hypotheses on the projections and germs. The positive-degree comparison with the ring equations remains open in Lean.
+Lean proves the denominator-one equations criterion for integral chart rings, computes the adic space as a spectral limit and identifies cohomology of the integral sheaf modulo powers with a direct limit of cohomology on the special fibres in every degree. The integral comparison holds in degree zero. The positive-degree comparison with the ring equations remains open in Lean.
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 
@@ -47,6 +47,12 @@ See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and t
 [Fibre.lean](Fibre.lean) constructs the spaces at individual stages and proves the limit property in TopCat. [Opens.lean](Opens.lean) controls descent of compact opens. [Continuity.lean](Continuity.lean) proves a local-to-global comparison by Mayer–Vietoris and [Directed.lean](Directed.lean) passes to directed colimits with eventual exactness. [Inverse.lean](Inverse.lean) proves compatibility of pullback over opens with composition and connecting maps. [Projections.lean](Projections.lean) constructs the directed families of cohomology groups for systems of sheaves. [Descent.lean](Descent.lean) and [LocalStages.lean](LocalStages.lean) verify eventual Mayer–Vietoris exactness and the local hypotheses. [LimitCohomology.lean](LimitCohomology.lean) proves continuity for abelian sheaves from comparison on germs. [SpecialFibre.lean](SpecialFibre.lean) supplies the projection system for the blowups.
 
 [GermMap.lean](GermMap.lean) glues compatible maps from local formulas on stalks. [ExactStages.lean](ExactStages.lean) reduces integral comparison to one reduction given degree-zero surjectivity and elementwise torsion on both sides. Applying the results to the algebraic chart complexes in positive degrees remains.
+
+## Comparison modulo powers
+
+[ModelSheaf.lean](ModelSheaf.lean) constructs the sheaf of local fractions modulo $\pi^n$ on each special fibre and identifies its stalks. [Transition.lean](Transition.lean) proves compatibility of the pullback maps. [ChartSection.lean](ChartSection.lean), [Residue.lean](Residue.lean) and [AnalyticMap.lean](AnalyticMap.lean) construct the actual map to the analytic quotient sheaf. [Detect.lean](Detect.lean) uses a three-generator ideal to lift a germ or detect its vanishing on a product refinement.
+
+[Modulo.lean](Modulo.lean) proves the resulting direct-limit isomorphism in every degree. Its source uses sheaf cohomology of the special fibres with the indicated local fractions. Its target uses the sheaf cokernel on the adic spectrum. This comparison does not assume a prior cohomological comparison or acyclicity of the model charts.
 
 Build with `lake build LocalPerfectoid.Questions.Q39.Solution` from the repository root.
 

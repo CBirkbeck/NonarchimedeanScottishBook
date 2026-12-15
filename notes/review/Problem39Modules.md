@@ -231,6 +231,32 @@ $$
        \simeq H^q(X_R,\mathcal O^+/\pi^n). \tag{6}
 $$
 
+**Special-fibre form of (6) in Lean.**
+[ModelSheaf.lean](../../LocalPerfectoid/Questions/Q39/ModelSheaf.lean)
+defines the sheaf on $Z_I$ directly. At each point choose an active
+chart and take its local ring modulo $\pi^n$. Sections are functions
+with these values locally represented by a fraction on an active
+chart, with denominator outside the center. The stalk is the specified
+quotient. On an overlap the two evaluations agree by regularity of
+the chart denominators before reduction.
+[Transition.lean](../../LocalPerfectoid/Questions/Q39/Transition.lean)
+constructs the transition maps by evaluating the fractions on the
+product charts and checks the composition law.
+
+[ChartSection.lean](../../LocalPerfectoid/Questions/Q39/ChartSection.lean)
+spreads a representative of an integral germ to a local section by
+clearing denominators and shrinking until the cleared identity holds.
+Cancellation is in the analytic stalk. [AnalyticMap.lean](../../LocalPerfectoid/Questions/Q39/AnalyticMap.lean)
+then glues the evaluation maps on stalks to give a morphism of sheaves.
+[Detect.lean](../../LocalPerfectoid/Questions/Q39/Detect.lean)
+verifies both germ conditions by products with three-generator ideals.
+[Modulo.lean](../../LocalPerfectoid/Questions/Q39/Modulo.lean) proves
+the direct-limit isomorphism with the local fraction sheaves on $Z_I$
+on the left, for a complete Hausdorff Tate ring with sheafy rational
+sections, an open subring of power-bounded elements containing the chosen
+ring of definition and a pseudouniformizer in that subring. The proof
+works for all degrees and all powers.
+
 ### Passing to integral sections without an inverse-limit assumption
 
 **Degree zero in Lean.** [GlobalFunctions.lean](../../LocalPerfectoid/Questions/Q39/GlobalFunctions.lean)
@@ -300,9 +326,8 @@ lifts from the source by surjectivity in degree $q-1$. Injectivity of the
 modulo $\pi$ comparison then gives vanishing.
 [Pullback.lean](../../LocalPerfectoid/Questions/Q39/Pullback.lean) checks
 compatibility with the connecting maps for a change of site. These
-results require (6) only for $n=1$ and $0\le q\le j$. The remaining
-formalization includes that cohomological comparison and its relation
-to the chart complex.
+results require (6) only for $n=1$ and $0\le q\le j$. The remaining formalization includes the comparison of the
+special-fibre calculation with the integral chart complexes.
 
 **Testing a given exponent directly.** For a complete separated
 Tate ring with sheafy rational sections as above,

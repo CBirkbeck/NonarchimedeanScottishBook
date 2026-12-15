@@ -1525,6 +1525,7 @@ Mathlib.Topology.Sheaves.Abelian
 Mathlib.Topology.Sheaves.AddCommGrpCat
 Mathlib.Topology.Sheaves.Flasque
 Mathlib.Topology.Sheaves.Functors
+Mathlib.Topology.Sheaves.LocalPredicate
 Mathlib.Topology.Sheaves.LocallySurjective
 Mathlib.Topology.Sheaves.MayerVietoris
 Mathlib.Topology.Sheaves.Presheaf
