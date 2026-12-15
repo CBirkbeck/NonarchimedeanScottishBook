@@ -1,6 +1,6 @@
 # Problem 39 — Bounded integral cohomology
 
-Lean proves the denominator-one equations criterion on blowup chart rings, the spectral inverse limit, the quotient-sheaf stalk comparison, the integral degree-zero comparison and elementwise torsion in positive adic cohomology. A specified bound is equivalent to lifting reductions from one thickening. Relating this to the ring test in positive degrees remains open in Lean.
+Lean proves the denominator-one equations criterion on blowup chart rings, the spectral inverse limit, the quotient-sheaf stalk comparison, the integral degree-zero comparison and elementwise torsion in positive adic cohomology. It gives a lifting test for a prescribed bound and proves continuity of sheaf cohomology from hypotheses on the projections and germs. The positive-degree comparison with the ring equations remains open in Lean.
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 
@@ -44,7 +44,9 @@ See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and t
 
 [Bockstein.lean](Bockstein.lean) proves that $\pi^N$ kills $H^{q+1}(\mathcal O^+)$ if and only if every class in $H^q(\mathcal O^+/\pi^{N+1})$ lifts integrally after reduction modulo $\pi$. In degree one [the integral lift](DegreeZero.lean) may be taken at denominator one. [Quotient.lean](Quotient.lean) uses the sheaf cokernel to identify the actual quotient-sheaf stalks with the filtered colimits.
 
-[Fibre.lean](Fibre.lean) constructs the spaces at individual stages and proves the limit property in TopCat. [Opens.lean](Opens.lean) controls descent of compact opens. [Continuity.lean](Continuity.lean) proves a local-to-global comparison by Mayer–Vietoris and [Directed.lean](Directed.lean) passes to directed colimits with eventual exactness. [Inverse.lean](Inverse.lean) proves compatibility of pullback over opens with composition and connecting maps. [Projections.lean](Projections.lean) constructs the directed families of cohomology groups for systems of sheaves. Applying those results to the algebraic chart complexes in positive degrees remains.
+[Fibre.lean](Fibre.lean) constructs the spaces at individual stages and proves the limit property in TopCat. [Opens.lean](Opens.lean) controls descent of compact opens. [Continuity.lean](Continuity.lean) proves a local-to-global comparison by Mayer–Vietoris and [Directed.lean](Directed.lean) passes to directed colimits with eventual exactness. [Inverse.lean](Inverse.lean) proves compatibility of pullback over opens with composition and connecting maps. [Projections.lean](Projections.lean) constructs the directed families of cohomology groups for systems of sheaves. [Descent.lean](Descent.lean) and [LocalStages.lean](LocalStages.lean) verify eventual Mayer–Vietoris exactness and the local hypotheses. [LimitCohomology.lean](LimitCohomology.lean) proves continuity for abelian sheaves from comparison on germs. [SpecialFibre.lean](SpecialFibre.lean) supplies the projection system for the blowups.
+
+[GermMap.lean](GermMap.lean) glues compatible maps from local formulas on stalks. [ExactStages.lean](ExactStages.lean) reduces integral comparison to one reduction given degree-zero surjectivity and elementwise torsion on both sides. Applying the results to the algebraic chart complexes in positive degrees remains.
 
 Build with `lake build LocalPerfectoid.Questions.Q39.Solution` from the repository root.
 

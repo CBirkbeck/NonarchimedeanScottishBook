@@ -1534,6 +1534,7 @@ Mathlib.Topology.Sheaves.SheafCondition.Sites
 Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 Mathlib.Topology.Sheaves.Sheafify
 Mathlib.Topology.Sheaves.Skyscraper
+Mathlib.Topology.Sheaves.Stalks
 Mathlib.Topology.Spectral.Basic
 Mathlib.Topology.Spectral.ConstructibleTopology
 Mathlib.Topology.Spectral.Hom

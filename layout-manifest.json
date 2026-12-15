@@ -1539,7 +1539,7 @@
       "number": 39,
       "title": "Bounded integral cohomology",
       "status": "partial",
-      "scope": "Lean proves the denominator-one equations criterion on blowup chart rings, the spectral inverse limit, the quotient-sheaf stalk comparison, the integral degree-zero comparison and elementwise torsion in positive adic cohomology. A specified bound is equivalent to lifting reductions from one thickening. Relating this to the ring test in positive degrees remains open in Lean.",
+      "scope": "Lean proves the denominator-one equations criterion on blowup chart rings, the spectral inverse limit, the quotient-sheaf stalk comparison, the integral degree-zero comparison and elementwise torsion in positive adic cohomology. It gives a lifting test for a prescribed bound and proves continuity of sheaf cohomology from hypotheses on the projections and germs. The positive-degree comparison with the ring equations remains open in Lean.",
       "challenge": "LocalPerfectoid/Questions/Q39/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q39/Solution.lean",
       "proof_modules": [
@@ -1581,7 +1581,13 @@
         "LocalPerfectoid/Questions/Q39/Directed.lean",
         "LocalPerfectoid/Questions/Q39/Opens.lean",
         "LocalPerfectoid/Questions/Q39/Inverse.lean",
-        "LocalPerfectoid/Questions/Q39/Projections.lean"
+        "LocalPerfectoid/Questions/Q39/Projections.lean",
+        "LocalPerfectoid/Questions/Q39/Descent.lean",
+        "LocalPerfectoid/Questions/Q39/LocalStages.lean",
+        "LocalPerfectoid/Questions/Q39/GermMap.lean",
+        "LocalPerfectoid/Questions/Q39/ExactStages.lean",
+        "LocalPerfectoid/Questions/Q39/SpecialFibre.lean",
+        "LocalPerfectoid/Questions/Q39/LimitCohomology.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question39.solution"

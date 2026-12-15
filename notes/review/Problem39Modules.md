@@ -210,6 +210,21 @@ pullbacks in [Inverse.lean](../../LocalPerfectoid/Questions/Q39/Inverse.lean)
 respect the connecting maps. Matching the resulting cohomology with the
 algebraic chart complex is a separate task.
 
+[LimitCohomology.lean](../../LocalPerfectoid/Questions/Q39/LimitCohomology.lean)
+proves continuity for surjective projections with eventual descent of compact opens.
+Given compatible maps of abelian sheaves, it suffices that every germ lifts
+from some stage and a germ mapping to zero dies on a refinement.
+[LocalStages.lean](../../LocalPerfectoid/Questions/Q39/LocalStages.lean)
+shrinks to a compact neighbourhood and descends that neighbourhood
+to turn both germ conditions into local statements about sections.
+Higher classes vanish locally already on their stage of definition.
+[Descent.lean](../../LocalPerfectoid/Questions/Q39/Descent.lean)
+verifies Mayer–Vietoris exactness once the opens descend. The maps
+in the conclusion are pullback and change of coefficients.
+[ExactStages.lean](../../LocalPerfectoid/Questions/Q39/ExactStages.lean)
+proves compatibility with the connecting maps for multiplication
+by a regular scalar and the integral transfer theorem for these maps.
+
 By [Stacks Project, Lemma 20.19.3](https://stacks.math.columbia.edu/tag/01FE), cohomology commutes with systems of abelian sheaves on such a cofiltered inverse limit of spectral spaces. Apply it to (5) on the $Z_I$. The quotient sheaves on the $W_I$ are supported on $Z_I$, and closed direct image is exact and preserves injectives. Therefore for every $q\ge0$ and $n\ge1$
 $$
     \varinjlim_I H^q(W_I,\mathcal O_{W_I}/\pi^n)

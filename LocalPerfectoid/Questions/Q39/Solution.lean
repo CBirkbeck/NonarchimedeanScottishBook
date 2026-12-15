@@ -10,6 +10,9 @@ public import LocalPerfectoid.Questions.Q39.StalkLimit
 public import LocalPerfectoid.Questions.Q39.DegreeZero
 public import LocalPerfectoid.Questions.Q39.Bockstein
 public import LocalPerfectoid.Questions.Q39.Projections
+public import LocalPerfectoid.Questions.Q39.SpecialFibre
+public import LocalPerfectoid.Questions.Q39.LimitCohomology
+public import LocalPerfectoid.Questions.Q39.GermMap
 public import LocalPerfectoid.Questions.Q39.Challenge
 public import LocalPerfectoid.Questions.Q39.ProductRefinement
 

@@ -575,6 +575,15 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishThirtyNine.Transfer.sheaf_integral
 #print axioms ScottishThirtyNine.Transfer.integral_stages
 #print axioms ScottishThirtyNine.Transfer.pull_integral
+#print axioms ScottishThirtyNine.Charts.Center.Fibre.projections
+#print axioms ScottishThirtyNine.Continuity.Coefficients.stages
+#print axioms ScottishThirtyNine.Continuity.Coefficients.kernel_zero
+#print axioms ScottishThirtyNine.Continuity.Coefficients.lift_zero
+#print axioms ScottishThirtyNine.Continuity.Coefficients.continuity
+#print axioms ScottishThirtyNine.Inverse.whole_connect
+#print axioms ScottishThirtyNine.Inverse.Stages.integral_bijective
+#print axioms ScottishThirtyNine.GermMap.induced_glue
+#print axioms ScottishThirtyNine.GermMap.glue_comp_of_eq
 #print axioms ScottishThirtyNine.Charts.Center.Fibre.spectral_stage
 #print axioms ScottishThirtyNine.Charts.Center.Fibre.transition_spectral
 #print axioms ScottishThirtyNine.Charts.Center.Fibre.isLimit
