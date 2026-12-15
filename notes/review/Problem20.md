@@ -2,7 +2,7 @@
 
 The [characteristic-p Lean proof](../Problem20CharP.md) covers arbitrary integral Swan-seminormal algebras in positive characteristic.
 
-**Research argument for review.** We give an affirmative answer to the uniform-completion question for every perfectoid Tate ring. The general argument below is mathematical. Two ingredients of the mixed-characteristic proof are now checked. The [cyclotomic construction](../Problem20Fourier.md) gives the instance of Lemma 1 needed below, with $b=1/p+1/p^2$. [KummerTrace.lean](../../LocalPerfectoid/Questions/Q20/KummerTrace.lean) gives an explicit retraction for a full Kummer step. The general Lemma 2 and the nonsplit argument remain unverified in Lean. It uses a quantitative part of the proof of Fresnel and de Mathan, finite étale almost purity, and the existence of perfectoidizations of finite integral algebras. The topology on an infinite seminormalization requires some care. The statement below specifies the uniform topology intrinsically. It does not assert anything about the ordinary completion for an independently chosen, possibly nonuniform topology.
+**Research argument for review.** We give an affirmative answer to the uniform-completion question for every perfectoid Tate ring. The general argument below is mathematical. The [cyclotomic construction](../Problem20Fourier.md) gives the required instance of Lemma 1. The [weighted trace and limit proof](../Problem20Integral.md) gives Lemma 2 with explicit uniform exponents, without invoking almost purity. [Applications.lean](../../LocalPerfectoid/Questions/Q20/Applications.lean) proves the perfectoid quotient assertion in Proposition 3, the ideal lattice result, Lemma 5 and the uniform-completion theorem for elementwise split equations. The nonsplit construction in Sections 5–7 still requires work in Lean. The topology on an infinite seminormalization requires some care. The statement below specifies the uniform topology intrinsically. It does not assert anything about the ordinary completion for an independently chosen, possibly nonuniform topology.
 
 Let $A$ be a perfectoid Tate ring at the prime $p$, let $C$ be a module-finite commutative $A$-algebra and let $B=C^{\mathrm{sn}}$ be its seminormalization in the sense of Swan. Fix a topologically nilpotent unit $\pi$ of $A$ with $\pi^p\mid p$ in $A^\circ$. As usual, after replacing it by a unit multiple in $A^\circ$, take $\pi$ to have compatible $p$-power roots. Write
 $$
@@ -50,6 +50,8 @@ $$
 Indeed conjugation permutes the characters up to conjugating the values, and the only denominator is the order of $H_{s_j}$. In particular there is no dependence on the coefficient field degree. $\square$
 
 ## 3. An algebraic approximation lemma
+
+The proof below records the original approach. The [formal proof](../Problem20Integral.md) instead tracks explicit principal quotients in a compatible pair of towers. Its exponents in Lemma 2 are $d=p^5(p^3+3)+p^3+1$ and $k=4$.
 
 Call an integral perfectoid ring simply integral perfectoid here, to distinguish it from a Tate ring.
 

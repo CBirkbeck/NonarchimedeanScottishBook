@@ -32,7 +32,15 @@ Write $N=|G|$, $m=v_p(N)$ and $q=p^m$. By induction choose $y\in\sqrt{(f)}$ with
 
 [FourierApprox.lean](../LocalPerfectoid/Questions/Q20/FourierApprox.lean) proves `ScottishTwenty.Fourier.approximation_exists` for every prime $p$. It gives margin $1/p+1/p^2$ and uniform decay for products of $p^3+1$ independent character twists of Galois conjugates. [KummerTrace.lean](../LocalPerfectoid/Questions/Q20/KummerTrace.lean) proves `ScottishTwenty.Kummer.Data.adjoin_retract`. For a unit $u$ of the base lattice $S$ and a nonzero $S$-algebra $A$ with $p$ invertible, the full algebra $A[X]/(X^p-u)$ has an $A$-linear retraction sending integral elements over $S$ back to elements integral over $S$ after multiplication by the prescribed $p^m$-th root of a unit multiple of $p$. The compatible roots and Frobenius hypotheses on $S$ hold for every integral perfectoid ring. See the [explicit construction](Problem20Fourier.md).
 
-The finite-group theorem descends the hypothesis of the [collision theorem](../LocalPerfectoid/Questions/Q20/TwentyAdvance.lean). An arbitrary perfectoid lattice still needs a proof of that hypothesis, and the general splitting presentations still need to be constructed. See the [proposed argument](review/Problem20.md).
+Put $d=p^3+1$. For every integral perfectoid ring $S$, including rings with $p$-torsion, and every $x,z\in S$, [UniformApprox.lean](../LocalPerfectoid/Questions/Q20/UniformApprox.lean) constructs $h\in S$ with
+$$
+ x^p+pz\mid h^{p^5(d+2)+d},\qquad p\mid(h-x)^{p^4}.
+$$
+The [proof](Problem20Integral.md) uses two compatible Kummer towers and keeps the quotients in the principal divisibilities Cauchy. It requires no closedness of the principal ideal.
+
+For every complete Hausdorff perfectoid Tate ring $A$, [Applications.lean](../LocalPerfectoid/Questions/Q20/Applications.lean) proves that $A/\overline{\sqrt I}$ is perfectoid for every ideal $I$. It also proves simultaneous approximation by tuples satisfying ordinary radical collision conditions. Consequently the [split theorem](../LocalPerfectoid/Questions/Q20/Solution.lean) gives uniformity and perfectoid uniform completion for every integral Swan-seminormal $A$-algebra $B$ in which each element integral over $A^\circ$ satisfies a monic equation split over $A^\circ$. The splitting family can vary with the element. This includes Swan-seminormal subalgebras of finite powers of $A$.
+
+The general nonsplit presentations in the [proposed argument](review/Problem20.md) still need to be constructed.
 
 ## 21. The finite étale tower
 

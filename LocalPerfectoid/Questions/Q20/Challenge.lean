@@ -21,8 +21,8 @@ checks that inverting this image recovers `B`; it does not prove uniformity or
 perfectoidness. `PerfectoidCompletion` then states both uniformity of this
 specified topology and perfectoidness of its separated completion.
 
-The target is the characteristic-`p` result. It asserts nothing about the
-mixed-characteristic case of the original question.
+The second target allows mixed characteristic and requires split equations for
+each element of the specified ring of definition. The splitting may depend on the element.
 -/
 
 @[expose] public section
@@ -85,6 +85,19 @@ def Statement : Prop :=
       (∀ x y : B, x ^ 3 = y ^ 2 → ∃ z : B, z ^ 2 = x ∧ z ^ 3 = y) →
       ∀ (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)),
         letI : Algebra.IsIntegral A B := Algebra.IsIntegral.trans C
+        PerfectoidCompletion B w p hw
+
+/-- In all characteristics, allow a separate split equation for each bounded element. -/
+def SplitStatement : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime],
+    ∀ (A : Type) [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
+        [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A] [T2Space A]
+        [IsPerfectoidTateRing p A]
+        (B : Type) [CommRing B] [Algebra A B] [Algebra.IsIntegral A B],
+      (∀ x y : B, x ^ 3 = y ^ 2 → ∃ z : B, z ^ 2 = x ∧ z ^ 3 = y) →
+      (∀ b : plus A B, ∃ (n : ℕ) (x : Fin n → powerBoundedSubring A),
+        (∏ i, (b.val - algebraMap A B (x i : A))) = 0) →
+      ∀ (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)),
         PerfectoidCompletion B w p hw
 
 end ScottishBook.Question20

@@ -3,6 +3,7 @@ module
 public import LocalPerfectoid.Questions.Q20.FixedApproximation
 public import LocalPerfectoid.Questions.Q20.KummerTrace
 public import LocalPerfectoid.Questions.Q20.FourierApprox
+public import LocalPerfectoid.Questions.Q20.Applications
 public import LocalPerfectoid.Questions.Q20.TwentyDescentCover
 public import LocalPerfectoid.Questions.Q20.TwentyImproved
 public import LocalPerfectoid.Questions.Q20.TwentyImprovedQuotients
@@ -19,6 +20,10 @@ namespace ScottishBook.Question20
 
 theorem solution : Statement := by
   exact LocalPerfectoid.ScottishBook.problem20_charP
+
+theorem split : SplitStatement := by
+  intro p hp A _ _ _ _ _ _ _ _ B _ _ _ hs h w hw
+  exact ScottishTwenty.Split.perfectoid_split p hs h w hw
 
 end ScottishBook.Question20
 end

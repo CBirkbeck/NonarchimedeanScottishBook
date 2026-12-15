@@ -64,3 +64,5 @@ $$
  v(\widehat a_j(\chi))\ge \frac{p-1}{p^3}N_j-2.
 $$
 For any integer $d>p^3/(p-1)$, products of $d$ conjugates twisted independently by characters have every coefficient of valuation at least $((p-1)d/p^3-1)N_j-2d$ by finite inversion. This tends to infinity and is uniform over the choices. The argument includes $p=2$.
+
+The [integral approximation proof](Problem20Integral.md) applies this estimate to a pair of compatible Kummer towers.

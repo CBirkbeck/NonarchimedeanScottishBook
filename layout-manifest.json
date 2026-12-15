@@ -1205,7 +1205,7 @@
       "number": 20,
       "title": "Seminormal integral extensions",
       "status": "partial",
-      "scope": "The result holds in characteristic p and for absolutely integrally closed perfectoid Tate bases. Lean proves descent of the one-equation approximation through finite group actions, a quantitative cyclotomic Fourier approximation for every prime and integral trace bounds for Kummer extensions. General mixed-characteristic approximation and nonsplit descent remain.",
+      "scope": "Lean proves uniform completion for integral Swan-seminormal extensions in characteristic p, and for elementwise split equations over any perfectoid Tate base. It proves the one-equation approximation for every integral perfectoid ring, including rings with p-torsion. Quotients by closures of radicals are perfectoid for complete Hausdorff perfectoid Tate rings. General nonsplit descent remains.",
       "challenge": "LocalPerfectoid/Questions/Q20/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q20/Solution.lean",
       "proof_modules": [
@@ -1222,10 +1222,32 @@
         "LocalPerfectoid/Questions/Q20/FourierPhase.lean",
         "LocalPerfectoid/Questions/Q20/FourierChain.lean",
         "LocalPerfectoid/Questions/Q20/FourierProduct.lean",
-        "LocalPerfectoid/Questions/Q20/FourierApprox.lean"
+        "LocalPerfectoid/Questions/Q20/FourierApprox.lean",
+        "LocalPerfectoid/Questions/Q20/Limit.lean",
+        "LocalPerfectoid/Questions/Q20/IntegralLimit.lean",
+        "LocalPerfectoid/Questions/Q20/Fold.lean",
+        "LocalPerfectoid/Questions/Q20/Carries.lean",
+        "LocalPerfectoid/Questions/Q20/Projection.lean",
+        "LocalPerfectoid/Questions/Q20/Coefficient.lean",
+        "LocalPerfectoid/Questions/Q20/Twists.lean",
+        "LocalPerfectoid/Questions/Q20/Near.lean",
+        "LocalPerfectoid/Questions/Q20/Stage.lean",
+        "LocalPerfectoid/Questions/Q20/Weighted.lean",
+        "LocalPerfectoid/Questions/Q20/TraceSplit.lean",
+        "LocalPerfectoid/Questions/Q20/Node.lean",
+        "LocalPerfectoid/Questions/Q20/SplitNode.lean",
+        "LocalPerfectoid/Questions/Q20/First.lean",
+        "LocalPerfectoid/Questions/Q20/Tower.lean",
+        "LocalPerfectoid/Questions/Q20/Table.lean",
+        "LocalPerfectoid/Questions/Q20/CycloGal.lean",
+        "LocalPerfectoid/Questions/Q20/Scalar.lean",
+        "LocalPerfectoid/Questions/Q20/Matrix.lean",
+        "LocalPerfectoid/Questions/Q20/UniformApprox.lean",
+        "LocalPerfectoid/Questions/Q20/Applications.lean"
       ],
       "solution_declarations": [
-        "ScottishBook.Question20.solution"
+        "ScottishBook.Question20.solution",
+        "ScottishBook.Question20.split"
       ],
       "targets": [
         "Statement"
