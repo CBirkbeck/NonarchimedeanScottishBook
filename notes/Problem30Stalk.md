@@ -1,6 +1,8 @@
 # Problem 30. A one-dimensional domain with a nonnoetherian analytic stalk
 
-**Proposed negative answer, in every positive characteristic.** For every prime $p$
+**Negative answer in every prime characteristic.** The [unconditional Lean theorem](../LocalPerfectoid/Questions/Q30/Solution.lean) constructs a complete strongly noetherian Tate domain with a nonnoetherian analytic stalk at a rank-one point of support zero. The stronger description below includes further claims on dimension and the maximal ideal that remain to be formalized.
+
+**Proposed refinement.** For every prime $p$
 there is a complete strongly noetherian Tate **domain** $A$ of Krull dimension
 one and a rank-one point $x$ of $\operatorname{Spa}(A,A^\circ)$ with support
 zero such that, for $S=\mathcal O_{X,x}$ and its maximal ideal $\mathfrak m$,
@@ -16,7 +18,7 @@ This proof develops the [ordinary exponent construction](review/Problem30Ordinar
 and the [patching method](review/Problem30.md). We identify actual completed
 rational neighbourhoods and compute the stalk directly. Section 7 also
 supplies every witness for the existing [Lean criterion](../LocalPerfectoid/Questions/Q30/ThirtyDual.lean).
-[The concrete Lean construction](../LocalPerfectoid/Questions/Q30/Noetherian.lean) now proves ordinary noetherianity and the nonnoetherian stalk assertion for this complete nonuniform Tate domain, independently of strong noetherianity. [Section 8](#8-verification-and-patching-details) records the exact scope of the verification.
+[Strong.lean](../LocalPerfectoid/Questions/Q30/Strong.lean) proves strong noetherianity on the same concrete graph used in the derivation argument. [Section 8](#8-verification-and-patching-details) records the exact scope of the verification.
 
 ## 1. The radii and the derivations
 
@@ -445,5 +447,40 @@ then splits each principal quotient as a product of the two side quotients.
 subintervals with the endpoints prescribed in §5. `Annulus.noetherian_example`
 combines this with the stalk obstruction on exactly the same domain.
 
-The positive-variable induction and the finer dimension and stalk
-computations still require Lean proofs.
+The following steps complete the strong noetherianity proof.
+
+* `ScalarField` takes the closed subring of series supported on the
+  $\pi$-axis and killed by every derivative. Inversion preserves both
+  conditions. The norm of these scalars is unchanged on every piece.
+  This supplies a common complete nontrivially normed field for open
+  mapping. In particular one need not make the full residue field act on
+  the constrained graph.
+* `Restricted` lifts the cut coefficientwise. Isometric gluing and a
+  uniform bound for difference lifts preserve the null family condition.
+  `Endpoints` uses the same shift on every coefficient. The proof of
+  `rational_series_noetherian` uses the method of point 2 above. It
+  applies to an arbitrary series, including one that is a nonunit on the
+  overlap. No flatness assertion over the original ring enters.
+* `SeriesPrincipal` slices a restricted family in the finite set of free
+  indices. These operations are contractions, so the finite extension
+  and retract argument of §5 carries over to restricted series.
+* `Packet` chooses a coefficient of maximal scalar norm at the irrational
+  point and a leading Laurent monomial of that coefficient. After dividing
+  by that monomial every scalar coefficient differs from a constant by an
+  element of norm strictly below one at the point. A common neighbourhood
+  works by the null family property. At least one residue is nonzero.
+  `Constants` raises the scaled coefficients to the $p$-th power so that
+  the same bound holds in the graph norm. The constants now act by
+  $a\mapsto a^p$ in the empty coordinate.
+* `Distinguished` and `Reduction` use triangular substitution and
+  Weierstrass division over this complete ultrametric ring. The quotient
+  is finite over the restricted algebra in one fewer variable.
+  `Strong` uses `patch_intervals` and the induction hypothesis on the
+  smaller intervals. The equivalence `strongly_iff_global_series`
+  transports the conclusion to Tau Ceti's actual completed algebras.
+* `Analytic` proves rank one and sheafiness, then gives the conclusion
+  directly for Tau Ceti's analytic adic spaces. In particular
+  `adic_counterexample` allows any ring of integral elements on the
+  example. The independent target `Question30.Counterexample` takes
+  $A^+=A^\circ$ and asks for the local ring assertion for every pair of
+  definition.

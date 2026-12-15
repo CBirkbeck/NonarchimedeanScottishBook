@@ -164,8 +164,8 @@ theorem closed_mul (p : ℕ) [Fact p.Prime] [CharP F p] (g : A F) (hg : g ≠ 0)
   exact Graph.isClosedEmbedding_mul p (gaussNorm le_rfl a_le_b) (gaussNorm a_le_b le_rfl)
     (endpoints a_le_b) g hg
 
-/-- An unconditional example in each prime characteristic. Strong
-noetherianity of this same domain is a separate remaining problem. -/
+/-- An unconditional example in each prime characteristic. The proof
+of strong noetherianity for this same domain is in `Strong.lean`. -/
 theorem example_at_prime (p : ℕ) [Fact p.Prime] :
     let B := A (ZMod p)
     CompleteSpace B ∧ IsTateRing B ∧ IsDomain B ∧ CharP B p ∧ ¬IsUniform B ∧

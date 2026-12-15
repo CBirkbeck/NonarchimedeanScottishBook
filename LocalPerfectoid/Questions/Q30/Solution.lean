@@ -1,6 +1,7 @@
 module
 
 public import LocalPerfectoid.Questions.Q30.Ordinary
+public import LocalPerfectoid.Questions.Q30.Analytic
 public import LocalPerfectoid.Questions.Q30.Noetherian
 public import LocalPerfectoid.Questions.Q30.Difference
 public import LocalPerfectoid.Questions.Q30.Point
@@ -23,6 +24,19 @@ namespace ScottishBook.Question30
 
 theorem solution : Statement := by
   exact @ScottishThirty.nonnoetherian_stalk_of_derivations
+
+/-- For each prime the same complete strongly noetherian Tate domain has
+a rank-one point of support zero with a nonnoetherian analytic local ring. -/
+theorem counterexample : Counterexample := by
+  intro p hp
+  have : Fact p.Prime := ⟨hp⟩
+  let F := ZMod p
+  have hs := Annulus.strongly_noetherian (F := F) p
+  exact ⟨Annulus.A F, inferInstance, inferInstance, inferInstance, inferInstance,
+    Annulus.domain, Annulus.char_p p, hs, Annulus.nonuniform p, Annulus.sheafy F,
+    Annulus.sheafy_every F (isRingOfIntegralElements_powerBoundedSubring _),
+    IsHuberRing.nonempty_pairOfDefinition, Annulus.x F, Annulus.support F,
+    Annulus.rank_one F, Annulus.analytic_stalk F⟩
 
 end ScottishBook.Question30
 end

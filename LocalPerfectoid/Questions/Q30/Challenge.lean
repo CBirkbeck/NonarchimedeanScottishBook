@@ -4,21 +4,21 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Stalk.Ba
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.NormedField
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Comap
 public import TauCeti.RingTheory.Huber.Normed
+public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.SheafyRing
+public import TauCeti.RingTheory.Huber.StronglyNoetherian
+public import Mathlib.RingTheory.Valuation.RankOne
 public import Mathlib.RingTheory.Noetherian.Basic
 
 /-!
-# Problem 30: a criterion for a nonnoetherian analytic stalk
+# Problem 30: a strongly noetherian Tate domain with a nonnoetherian analytic stalk
 
-The target is a sufficient criterion, not a completed counterexample to the
-original question. A continuous map `ρ` to a complete nonarchimedean field
-determines the point defined below by composing `ρ` with the norm valuation.
-The conclusion concerns the stalk of the actual rational-section structure
-presheaf `presentationLimitPresheafInCommRingCat P Ap` at this point.
+`Counterexample` is the unconditional target in each prime characteristic.
+The point has rank one and support zero. The nonnoetherian local ring is the
+stalk of the structure sheaf itself, for every pair of definition.
 
-The displayed hypotheses specify continuous derivations, convergent difference
-sequences, and triangular evaluations of these derivations. Together they
-force that stalk to be nonnoetherian. A strongly noetherian example satisfying
-all these hypotheses and its derivation witnesses are not yet formalized.
+The earlier `Statement` gives the derivation criterion used to detect this
+failure. A continuous map to a complete nonarchimedean field determines
+the point by pulling back the norm valuation.
 -/
 
 @[expose] public section
@@ -41,6 +41,18 @@ def point (ρ : A →+* K) (hρ : Continuous ρ) : spa Ap :=
       ((hAp ha).map_of_isTateRing hρ.continuousAt)) (normSpaPoint K).property⟩
 
 end Point
+
+def Counterexample : Prop :=
+  ∀ p : ℕ, p.Prime →
+    ∃ (A : Type) (_ : NormedCommRing A) (_ : IsUltrametricDist A)
+      (_ : CompleteSpace A) (_ : IsTateRing A),
+      IsDomain A ∧ CharP A p ∧ IsStronglyNoetherian A ∧ ¬IsUniform A ∧
+      IsSheafyRing A ∧ IsSheafyForEveryPresentation (powerBoundedSubring A) ∧
+      Nonempty (PairOfDefinition A) ∧
+      ∃ x : spa (powerBoundedSubring A), x.val.supp = ⊥ ∧ Nonempty x.val.valuation.RankOne ∧
+        ∀ P : PairOfDefinition A,
+          let O := presentationLimitPresheafInCommRingCat P (powerBoundedSubring A)
+          O.IsSheaf ∧ IsLocalRing (O.stalk x) ∧ ¬IsNoetherianRing (O.stalk x)
 
 def Statement : Prop :=
   ∀ {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K]

@@ -1328,9 +1328,9 @@
     },
     "30": {
       "number": 30,
-      "title": "A derivation obstruction on the analytic stalk",
-      "status": "partial",
-      "scope": "In every prime characteristic Lean constructs a complete noetherian nonuniform Tate domain with a nonnoetherian stalk. It proves strong noetherianity on rational pieces crossing no threshold. The global assertion with positive numbers of Tate variables remains open in Lean.",
+      "title": "A nonnoetherian analytic stalk on a strongly noetherian domain",
+      "status": "new counterexample",
+      "scope": "In every prime characteristic there is a complete strongly noetherian nonuniform Tate domain with a nonnoetherian analytic local ring at a rank-one point of support zero. The theorem concerns the original structure sheaf for every pair of definition.",
       "challenge": "LocalPerfectoid/Questions/Q30/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q30/Solution.lean",
       "proof_modules": [
@@ -1369,12 +1369,24 @@
         "LocalPerfectoid/Questions/Q30/Locus.lean",
         "LocalPerfectoid/Questions/Q30/Separate.lean",
         "LocalPerfectoid/Questions/Q30/Subdivision.lean",
-        "LocalPerfectoid/Questions/Q30/Noetherian.lean"
+        "LocalPerfectoid/Questions/Q30/Noetherian.lean",
+        "LocalPerfectoid/Questions/Q30/ScalarField.lean",
+        "LocalPerfectoid/Questions/Q30/Restricted.lean",
+        "LocalPerfectoid/Questions/Q30/Endpoints.lean",
+        "LocalPerfectoid/Questions/Q30/SeriesPrincipal.lean",
+        "LocalPerfectoid/Questions/Q30/Constants.lean",
+        "LocalPerfectoid/Questions/Q30/Packet.lean",
+        "LocalPerfectoid/Questions/Q30/Distinguished.lean",
+        "LocalPerfectoid/Questions/Q30/Reduction.lean",
+        "LocalPerfectoid/Questions/Q30/Strong.lean",
+        "LocalPerfectoid/Questions/Q30/Analytic.lean"
       ],
       "solution_declarations": [
+        "ScottishBook.Question30.counterexample",
         "ScottishBook.Question30.solution"
       ],
       "targets": [
+        "Counterexample",
         "Statement"
       ]
     },

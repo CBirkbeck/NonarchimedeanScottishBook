@@ -2,9 +2,9 @@
 
 Every question has a directory. **Thirty-one questions have implemented results.** Thirty use the main Lean project and Question 7 retains its separately pinned upstream project. The other nine directories contain only a status README. Partial results are identified explicitly; a directory is not a claim that the full problem has been solved.
 
-The new or scoped-result catalogue covers **1, 2, 5, 7, 9, 11, 22, 23, 26, 28, 32, 34, 35, 36, 37 and 40**, with the scope and attribution recorded in each folder and [STATEMENTS.md](../../STATEMENTS.md). Question 7 is the existing Birkbeck–Torzewski solution. This classification distinguishes the repository's result catalogue from prior known answers and partial formalizations; it is not an independent priority claim.
+The new or scoped-result catalogue covers **1, 2, 5, 7, 9, 11, 22, 23, 26, 28, 30, 32, 34, 35, 36, 37 and 40**, with the scope and attribution recorded in each folder and [STATEMENTS.md](../../STATEMENTS.md). Question 7 is the existing Birkbeck–Torzewski solution. This classification distinguishes the repository's result catalogue from prior known answers and partial formalizations; it is not an independent priority claim.
 
-See [the seven partial results](../../notes/SevenQuestions.md) for exact scope, proofs and outstanding comparisons.
+See [the six partial results and the solution to Question 30](../../notes/SevenQuestions.md) for exact scope, proofs and outstanding comparisons.
 
 ## How to read a question
 
@@ -45,7 +45,7 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [27](Q27/README.md) | Problem 27 | Not formalized here | [Status](Q27/README.md) |
 | [28](Q28/README.md) | A strict multiplier vanishing on a rational open | New/scoped result | [Challenge](Q28/Challenge.lean) · [Solution](Q28/Solution.lean) |
 | [29](Q29/README.md) | Problem 29 | Not formalized here | [Status](Q29/README.md) |
-| [30](Q30/README.md) | A nonnoetherian stalk on a complete noetherian Tate domain | Partial | [Challenge](Q30/Challenge.lean) · [Solution](Q30/Solution.lean) |
+| [30](Q30/README.md) | A nonnoetherian analytic stalk on a strongly noetherian domain | New counterexample | [Challenge](Q30/Challenge.lean) · [Solution](Q30/Solution.lean) |
 | [31](Q31/README.md) | Problem 31 | Not formalized here | [Status](Q31/README.md) |
 | [32](Q32/README.md) | Sheafiness after perfectoid scalar extension | New/scoped result | [Challenge](Q32/Challenge.lean) · [Solution](Q32/Solution.lean) |
 | [33](Q33/README.md) | Problem 33 | Not formalized here | [Status](Q33/README.md) |

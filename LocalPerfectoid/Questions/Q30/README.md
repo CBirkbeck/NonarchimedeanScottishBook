@@ -1,17 +1,24 @@
-# Problem 30 — A nonnoetherian stalk on a complete noetherian Tate domain
+# Problem 30 — A nonnoetherian analytic stalk on a strongly noetherian domain
 
-[`ScottishThirty.Annulus.example_at_prime`](Example.lean) constructs the graph over the two-endpoint Laurent completion for every prime, including two. It proves completeness, the Tate property, the domain property, characteristic $p$, nonuniformity and the failure of noetherianity of the rational-section stalk. [Point.lean](Point.lean) proves support zero and transfers the obstruction to the ordinary associated sheaf. The explicit evaluation uses the irrational outer Gauss field.
+[`ScottishBook.Question30.counterexample`](Solution.lean) answers the question negatively in every prime characteristic, including two. The example is a complete strongly noetherian Tate domain. The point has rank one and support zero. For every pair of definition, the original structure presheaf is a sheaf and its stalk at this point is a nonnoetherian local ring. The domain is nonuniform.
 
-The [proposed solution](../../../notes/Problem30Stalk.md) requires strong noetherianity of this same ring. Lean proves the [uniform correction estimates](Correction.lean), [closed multiplication](Principal.lean) and [isometric gluing](Local.lean). [Difference.lean](Difference.lean) proves strict exactness of the constrained rings at every rational cut with no extra Tate variables. [PieceNoeth.lean](PieceNoeth.lean) proves strong noetherianity on rational intervals crossing no threshold.
+## Proof
 
-[`Annulus.noetherian_example`](Noetherian.lean) proves ordinary noetherianity of the same domain. For each principal generator, [Locus.lean](Locus.lean) detects the finitely many radii where its scalar component can fail to be a unit. [Subdivision.lean](Subdivision.lean) avoids these radii, so [Separate.lean](Separate.lean) splits the principal quotient at each cut. Positive numbers of Tate variables still require the Weierstrass and patching steps. The [proof guide](../../../notes/SevenQuestions.md) distinguishes these steps.
+1. [Example.lean](Example.lean) constructs the graph on a two-endpoint Laurent completion. The derivatives give the obstruction on the actual stalk. [Point.lean](Point.lean) proves the support assertion.
+2. [Difference.lean](Difference.lean) proves exactness at rational cuts by correcting Laurent terms. [ScalarField.lean](ScalarField.lean) constructs a common field of derivative constants for Banach open mapping. [Restricted.lean](Restricted.lean) lifts exactness to every finite number of Tate variables. [Endpoints.lean](Endpoints.lean) patches principal quotients using endpoint shifts.
+3. [Noetherian.lean](Noetherian.lean) proves the base case by avoiding finitely many exceptional radii. [PieceNoeth.lean](PieceNoeth.lean) proves strong noetherianity on rational intervals crossing no threshold.
+4. [Reduction.lean](Reduction.lean) normalizes all coefficients simultaneously near each irrational radius and applies [Weierstrass division](Distinguished.lean) to a multiple of the generator's $p$-th power. [Strong.lean](Strong.lean) completes the induction for Tau Ceti's restricted power series completions.
+5. [Analytic.lean](Analytic.lean) proves the result for analytic affinoid adic spaces with any choice of ring of integral elements.
+
+[The mathematical note](../../../notes/Problem30Stalk.md) gives the construction and discusses additional claims on dimension and the maximal ideal. Those finer assertions go beyond the counterexample proved here.
 
 ## Challenge and solution
 
 - [Challenge.lean](Challenge.lean) states the exact target as a proposition, without importing this question's final proof module.
 - [Solution.lean](Solution.lean) imports the existing proofs and checks the target using the declarations below.
 
-- `ScottishBook.Question30.solution`
+- `ScottishBook.Question30.counterexample` proves the unconditional existence theorem.
+- `ScottishBook.Question30.solution` retains the derivation criterion.
 
 The challenge may use shared definitions and supporting lemmas. It is an explicit target, not a separate Mathlib-only development or a Comparator certificate. The import-closure check verifies that the corresponding final proof module is absent from the challenge's dependencies.
 
@@ -50,6 +57,16 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 - [Separate.lean](Separate.lean)
 - [Subdivision.lean](Subdivision.lean)
 - [Noetherian.lean](Noetherian.lean)
+- [ScalarField.lean](ScalarField.lean)
+- [Restricted.lean](Restricted.lean)
+- [Endpoints.lean](Endpoints.lean)
+- [SeriesPrincipal.lean](SeriesPrincipal.lean)
+- [Constants.lean](Constants.lean)
+- [Packet.lean](Packet.lean)
+- [Distinguished.lean](Distinguished.lean)
+- [Reduction.lean](Reduction.lean)
+- [Strong.lean](Strong.lean)
+- [Analytic.lean](Analytic.lean)
 - [ThirtyNextChart.lean](ThirtyNextChart.lean)
 - [ThirtyNextDifference.lean](ThirtyNextDifference.lean)
 - [ThirtyDual.lean](ThirtyDual.lean)

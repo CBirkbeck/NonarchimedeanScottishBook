@@ -107,8 +107,8 @@ open TauCeti.ValuationSpectrum
 attribute [local instance] atB
 
 /-- In each prime characteristic the same complete noetherian Tate domain
-has a nonnoetherian stalk. The unrestricted strong noetherianity assertion
-requires control of positive numbers of Tate variables. -/
+has a nonnoetherian stalk. The induction for positive numbers of Tate
+variables is in `Strong.lean`. -/
 theorem noetherian_example (p : ℕ) [Fact p.Prime] :
     let B := A (ZMod p)
     CompleteSpace B ∧ IsTateRing B ∧ IsDomain B ∧ IsNoetherianRing B ∧ CharP B p ∧

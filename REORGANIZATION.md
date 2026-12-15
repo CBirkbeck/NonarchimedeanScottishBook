@@ -42,8 +42,8 @@ original proofs, then proves a named comparison in `ScottishBook.QuestionNN`.
 
 The targets retain the source hypotheses and limitations. For example, Question
 16 gives a topological obstruction, Question 18 a spectral-tower trace criterion,
-Question 20 a characteristic-p theorem, and Question 30 a sufficient criterion
-whose proposed example is not formalized. Question 21 retains the distinction
+and Question 20 a characteristic-p theorem. Question 30 now includes both the
+derivation criterion and an unconditional strongly noetherian example. Question 21 retains the distinction
 between a residue-field counterexample and the motivating finite étale tower
 question. Their presence does not claim solutions of the full open problems.
 

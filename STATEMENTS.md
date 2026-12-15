@@ -96,7 +96,13 @@ The [question](LocalPerfectoid/Questions/Q37/ThirtySevenQuestion.lean) imports j
 
 [ThirtySevenStrong.lean](LocalPerfectoid/Questions/Q37/ThirtySevenStrong.lean) proves noetherianity for all finite numbers of restricted variables. [ThirtySevenExcellent.lean](LocalPerfectoid/Questions/Q37/ThirtySevenExcellent.lean) proves excellence for arbitrary fields in universe zero. The failure of the G-ring property uses the actual completed local ring. An injective map of formal power series into that completion suffices, with the correct restriction on convergent series. The argument neither assumes nor produces a noetherian ring of definition. That condition is part of Gabber's additional suggestion, outside the stated problem. See the [three-page proof](notes/Problem37.pdf).
 
-## Additional results on 16, 18, 20, 21, 25, 30 and 39
+## 30. A nonnoetherian analytic stalk on a strongly noetherian domain
+
+The [challenge](LocalPerfectoid/Questions/Q30/Challenge.lean) now states both the original derivation criterion and an unconditional counterexample. For every prime $p$, [`ScottishBook.Question30.counterexample`](LocalPerfectoid/Questions/Q30/Solution.lean) gives a complete strongly noetherian nonuniform Tate domain of characteristic $p$ and a rank-one point of support zero. The original rational-section presheaf is a sheaf for every pair of definition. Its stalk at this point is a nonnoetherian local ring.
+
+[Strong.lean](LocalPerfectoid/Questions/Q30/Strong.lean) proves noetherianity of all the completed restricted power series rings in Tau Ceti's definition. [Analytic.lean](LocalPerfectoid/Questions/Q30/Analytic.lean) gives a nonnoetherian stalk in the analytic affinoid adic space for every ring of integral elements. The [mathematical note](notes/Problem30Stalk.md) also proposes a dimension calculation and a description of the maximal ideal. The Lean theorem leaves these refinements and the uniform variant outside its scope.
+
+## Additional results on 16, 18, 20, 21, 25 and 39
 
 The [proof guide](notes/SevenQuestions.md) distinguishes the earlier targets below from the extensions, including the conditional categorical quotient criteria, the canonical completed tower, fixed-ring descent, the Gauss path and the integral homotopy for product refinements.
 
@@ -119,12 +125,6 @@ The spectral version uses the original complete normed Tate rings with power-mul
 ## 25. A bound for permuted components
 
 [Permutation.lean](LocalPerfectoid/Questions/Q25/Permutation.lean) proves an equivalence assuming a uniform analytic presentation, the reduction data, a faithful map of the reduction to a product of fields generating each field by fractions, the normalization hypotheses and an injective compatible endomorphism of that product. If there are $c$ fields of $p$-rank at most $d$, the test is that the $cd$-th iterate takes every element of the product to a $p$-th power in the product. This includes nontrivial permutations. Constructing all the data from a general rigid dynamical system remains open in Lean.
-
-## 30. A nonnoetherian stalk on a complete noetherian Tate domain
-
-[Example.lean](LocalPerfectoid/Questions/Q30/Example.lean) instantiates the [derivation criterion](LocalPerfectoid/Questions/Q30/ThirtyDual.lean) for the explicit graph annulus in every prime characteristic. The same complete Tate domain is nonuniform, has closed multiplication by every nonzero element, and has a point of support zero where the stalk of Tau Ceti's rational-section presheaf is nonnoetherian for every pair of definition. [Point.lean](LocalPerfectoid/Questions/Q30/Point.lean) transports the obstruction to the ordinary associated sheaf of rings.
-
-[Difference.lean](LocalPerfectoid/Questions/Q30/Difference.lean) proves strict exactness on this graph at each interior rational cut with no extra Tate variables. [Noetherian.lean](LocalPerfectoid/Questions/Q30/Noetherian.lean) proves ordinary noetherianity on the whole annulus, and [PieceNoeth.lean](LocalPerfectoid/Questions/Q30/PieceNoeth.lean) proves strong noetherianity on rational pieces crossing no threshold. The original question requires global strong noetherianity. The [mathematical argument](notes/Problem30Stalk.md) for that property, the dimension and the detailed structure of the stalk still goes beyond the Lean theorems. Ordinary sheafification does not prove sheafiness of the presheaf.
 
 ## 39. Finite levels and chart cohomology
 
