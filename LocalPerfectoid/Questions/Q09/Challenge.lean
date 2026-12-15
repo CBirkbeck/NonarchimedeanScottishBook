@@ -19,8 +19,9 @@ The assertion being disproved is written out in full: a finite étale morphism
 is finite étale, the target has the finite module topology, and its plus ring is
 the integral closure of the image of the source plus ring.
 
-The quantifiers concern general Huber pairs. The proved counterexample is
-non-Tate and nonanalytic; this statement does not settle the Tate-only variant.
+The counterexample is non-Tate and nonanalytic. The independent positive
+target `TateStatement` imposes the Tate hypotheses on the two rings.
+Neither target assumes completeness or separatedness.
 -/
 
 @[expose] public section
@@ -32,6 +33,18 @@ def Statement : Prop :=
   ¬ ∀ {A B : Type}
       [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
       [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
+      (S : Pair A) (T : Pair B) (f : S.Hom T),
+      f.IsFiniteEtale → ∀ (P : PairOfDefinition A) (Q : PairOfDefinition B),
+        (∀ W ∈ spaRationalOpens S.plus,
+          IsUniform ((presentationLimitPresheaf P S.plus).obj (op W))) →
+        (∀ W ∈ spaRationalOpens T.plus,
+          IsUniform ((presentationLimitPresheaf Q T.plus).obj (op W)))
+
+/-- Ascent for Tate Huber pairs, on all completed rational sections. -/
+def TateStatement : Prop :=
+  ∀ {A B : Type}
+      [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsTateRing A]
+      [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsTateRing B]
       (S : Pair A) (T : Pair B) (f : S.Hom T),
       f.IsFiniteEtale → ∀ (P : PairOfDefinition A) (Q : PairOfDefinition B),
         (∀ W ∈ spaRationalOpens S.plus,

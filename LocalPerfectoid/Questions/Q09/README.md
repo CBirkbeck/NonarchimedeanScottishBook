@@ -1,8 +1,6 @@
 # Problem 9 — Finite étale extension and stable uniformity
 
-**Status:** new counterexample.
-
-The general Huber-pair question has a negative answer. The Lean example is non-Tate and nonanalytic. The [analytic proof for review](../../../notes/Problem9Tate.md) gives a positive result for Tate rings and more generally for analytic Huber rings. It includes incomplete presentations by comparing completed rational rings. The [descent theorem](Descent.lean) is checked for faithfully flat finite étale maps of Tate Huber pairs. The underlying module argument works for every faithfully flat projective algebra with the module topology. Lean proves ascent for split covers and for covers split by an independently stably uniform, faithfully flat finite étale algebra. [PerfectAscent.lean](PerfectAscent.lean) proves ascent for every finite étale cover over a complete Hausdorff perfect Tate ring in characteristic $p$. [PerfectRetract.lean](PerfectRetract.lean) allows any Tate base admitting a continuous module retraction from such a ring. General Tate ascent still requires proof in Lean.
+**No in general, yes for Tate rings.** The [counterexample](NineMain.lean) is nonanalytic. [TateAscent.lean](TateAscent.lean) proves finite étale ascent for Tate rings with the module topology. The theorem `problem9_tate_ascent` applies to all rational sections of Tate Huber pairs. With faithful flatness, `problem9_tate_iff` combines it with [descent](Descent.lean). Neither result requires completeness or separatedness. The [note](../../../notes/Problem9Tate.md) gives a further argument for analytic Huber rings.
 
 ## Cutting branches
 
@@ -12,7 +10,9 @@ Let $A$ be a uniform Tate ring and $b$ a root of an integral polynomial $P$ with
 
 [Neighbourhood.lean](Neighbourhood.lean) proves `ScottishNine.Branch.etale_neighbourhood`. Let $R/A$ be finite étale with continuous structure map, where $A$ is complete Hausdorff Tate and $R$ is Tate. Fix $g,f_i$ in $R$ and a unit $q$ of $A$. Each base point has a rational neighbourhood on which the successive equations $gX=q$ and $gT_i=f_i$ give closed embeddings and uniform algebraic quotients in every complete Hausdorff uniform Tate algebra realizing the neighbourhood bounds. The proof constructs all perturbations, relations and bounds.
 
-[DescendSteps.lean](DescendSteps.lean) descends those assertions through any strict binary cut of complete Tate rings. General ascent still requires the global covering argument and identification with the requested completed rational rings.
+[DescendSteps.lean](DescendSteps.lean) descends those assertions through any strict binary cut of complete Tate rings. [LaurentTree.lean](LaurentTree.lean) refines the cover of the base by a finite tree of Laurent cuts. [LaurentCover.lean](LaurentCover.lean) proves strict exactness for the base and [EtaleCut.lean](EtaleCut.lean) transports it to the finite projective algebra. [GlobalSteps.lean](GlobalSteps.lean) performs descent for the whole graph. No stably uniform splitting cover is assumed.
+
+[GraphComparison.lean](GraphComparison.lean) uses the universal property to identify the last quotient with the requested completed localization. [Completion.lean](Completion.lean) transfers finite étaleness and the module topology to separated completions.
 
 ## Challenge and solution
 
@@ -46,6 +46,15 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 - [LocalSteps.lean](LocalSteps.lean)
 - [DescendSteps.lean](DescendSteps.lean)
 - [Neighbourhood.lean](Neighbourhood.lean)
+- [Realize.lean](Realize.lean)
+- [GraphComparison.lean](GraphComparison.lean)
+- [LaurentTree.lean](LaurentTree.lean)
+- [EtaleCut.lean](EtaleCut.lean)
+- [LaurentCover.lean](LaurentCover.lean)
+- [TensorSteps.lean](TensorSteps.lean)
+- [GlobalSteps.lean](GlobalSteps.lean)
+- [Completion.lean](Completion.lean)
+- [TateAscent.lean](TateAscent.lean)
 
 This folder contains 13 relocated question-specific proof modules. Reused dependencies remain in [Shared](../../Shared/README.md); they are not duplicated. The [layout manifest](../../../layout-manifest.json) records every old and new source path. Existing theorem names are unchanged.
 

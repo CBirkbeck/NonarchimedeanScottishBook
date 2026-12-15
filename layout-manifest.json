@@ -1032,7 +1032,7 @@
       "number": 9,
       "title": "Finite \u00e9tale extension and stable uniformity",
       "status": "new counterexample",
-      "scope": "The general Huber-pair assertion fails. Tate descent holds for faithfully flat covers. Tate ascent holds for split covers, covers split after a suitable base change and all finite \u00e9tale maps over a continuous module retract of a complete perfect Tate ring in positive characteristic. For arbitrary uniform Tate rings, Lean proves strictness and quotient uniformity for a simple root of an integral polynomial with one coefficient equal to one, including the completed rational chart. On a rational neighbourhood of each point of a complete Tate base, the graph equations for any finite \u00e9tale algebra with an extra unit numerator are strict with uniform successive quotients in every complete uniform realization. These properties descend across strict binary cuts.",
+      "scope": "The general Huber-pair assertion fails. For Tate Huber pairs stable uniformity ascends along every finite \u00e9tale map and descends under faithful flatness. No completeness or separatedness is required.",
       "challenge": "LocalPerfectoid/Questions/Q09/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q09/Solution.lean",
       "proof_modules": [
@@ -1056,7 +1056,16 @@
         "LocalPerfectoid/Questions/Q09/Steps.lean",
         "LocalPerfectoid/Questions/Q09/LocalSteps.lean",
         "LocalPerfectoid/Questions/Q09/DescendSteps.lean",
-        "LocalPerfectoid/Questions/Q09/Neighbourhood.lean"
+        "LocalPerfectoid/Questions/Q09/Neighbourhood.lean",
+        "LocalPerfectoid/Questions/Q09/Realize.lean",
+        "LocalPerfectoid/Questions/Q09/GraphComparison.lean",
+        "LocalPerfectoid/Questions/Q09/LaurentTree.lean",
+        "LocalPerfectoid/Questions/Q09/EtaleCut.lean",
+        "LocalPerfectoid/Questions/Q09/LaurentCover.lean",
+        "LocalPerfectoid/Questions/Q09/TensorSteps.lean",
+        "LocalPerfectoid/Questions/Q09/GlobalSteps.lean",
+        "LocalPerfectoid/Questions/Q09/Completion.lean",
+        "LocalPerfectoid/Questions/Q09/TateAscent.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question09.solution"

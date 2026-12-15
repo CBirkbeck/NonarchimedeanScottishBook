@@ -8,7 +8,7 @@ noetherianity, completeness or a perfectoid ground field is needed.
 We first work with complete Hausdorff rings. Section 5 removes that
 assumption for the completed rational rings in the question.
 
-The [Lean descent proof](../LocalPerfectoid/Questions/Q09/Descent.lean) covers Tate rings without a completeness or separation assumption. It splits the inclusion as a continuous linear map by applying faithful flatness to the ideal of evaluations of linear forms at one. The branch lemma in §1, the construction of the local graph equations in §2 and binary descent are verified for Tate rings. The global passage to arbitrary completed rational localizations still requires formalisation.
+The [Lean descent proof](../LocalPerfectoid/Questions/Q09/Descent.lean) covers Tate rings without a completeness or separation assumption. It splits the inclusion as a continuous linear map by applying faithful flatness to the ideal of evaluations of linear forms at one. The [Lean ascent proof](../LocalPerfectoid/Questions/Q09/TateAscent.lean) covers all finite étale maps of Tate rings with the natural module topology, also without completeness or separation. It uses the binary argument in §3. The extension to general analytic Huber rings and the stronger Koszul assertions below remain mathematical arguments for review.
 
 **Ascent with a splitting cover.** [SplitAscent.lean](../LocalPerfectoid/Questions/Q09/SplitAscent.lean) proves stable uniformity of a Tate ring $B$ from finitely many continuous homomorphisms $e_i:B\to D_i$ to stably uniform Tate rings with continuous $B$-linear maps $r_i:D_i\to B$ and $\sum_i r_i(1)=1$. On every rational localization the image of the power-bounded set under multiplication by $r_i(1)$ is bounded. Indeed the localization of $r_i$ applied to the image of a power-bounded element gives precisely this multiple. A fixed power of a pseudouniformizer clears the bound, and summing over $i$ gives uniformity.
 
@@ -272,6 +272,49 @@ representatives to be corrected by small elements. This proves strict
 exactness after taking the algebraic quotients, so uniformity descends
 and the argument repeats for the next equation.
 
+### Globalizing the Tate proof in Lean
+
+[LaurentTree.lean](../LocalPerfectoid/Questions/Q09/LaurentTree.lean)
+refines the base cover by a finite tree. Pass to a finite rational
+refinement and, in each list, include the denominator and an extra unit
+of strictly smaller value than the maximum at every point. Consider the
+products selecting one entry from each list, with at least one selected
+entry a denominator. A maximizing product identifies a member of the
+cover. Indeed choose a slot where the product uses a denominator. If
+some other slot witnesses membership in the cover, change that slot to
+its denominator first, then vary the original slot. Maximality shows
+that no numerator in the original slot exceeds its denominator. The
+product of the extra units is a lower bound. Compare the candidates
+successively, starting at this unit. At every step the current maximum
+is invertible on the current domain, so the next comparison is a
+Laurent cut, including for valuations of arbitrary rank.
+
+[LaurentCover.lean](../LocalPerfectoid/Questions/Q09/LaurentCover.lean)
+obtains the difference surjection without noetherianity by proving an
+open surjection before completion. With the stably uniform Laurent
+gluing theorem this gives strict exactness. A finite projective dual
+basis [transports exactness](../LocalPerfectoid/Questions/Q09/EtaleCut.lean)
+through tensoring with $B$, and open mapping restores strictness. In
+[GlobalSteps.lean](../LocalPerfectoid/Questions/Q09/GlobalSteps.lean)
+the assertion on a domain quantifies over every complete Hausdorff
+stably uniform Tate ring $D$ receiving a continuous homomorphism from
+$A$ whose adic image lies there. It asks for the successive graph
+equations on $D\otimes_A B$. At the leaves, inclusion of the adic
+image implies the required units and power bounds. The finite étale
+algebra has ordinary uniformity by the trace theorem. At an internal
+node take the Laurent cut in $D$ itself. The three rational rings are
+stably uniform, so binary descent applies. Taking $D=A$ proves the
+global assertion.
+
+Finally [GraphComparison.lean](../LocalPerfectoid/Questions/Q09/GraphComparison.lean)
+identifies the terminal quotient by its universal property. Choose $q$
+a power of the base pseudouniformizer with a power-bounded linear
+expression in the numerators of the given chart. On the completed
+chart this produces a bounded solution for $X$. On the graph quotient
+the first equation forces $g$ to be a unit, and the other equations
+give power-bounded fractions. The two maps are inverse by uniqueness
+of extension. This recovers the actual completed ring with its topology.
+
 ## 4. Faithfully flat descent
 
 For a rational localisation $A\to C$ the same datum over $B$ has ring
@@ -320,3 +363,11 @@ is $B\otimes_A R$, by splitting the defining finite projective idempotent
 before and after completion. Finite étaleness and, when imposed, faithful
 flatness persist under this base change. Applying §§1–4 to the completions
 gives the theorem without any completeness or separation assumption.
+
+For Tate rings [Completion.lean](../LocalPerfectoid/Questions/Q09/Completion.lean)
+constructs the comparison from the tensor product to the completion.
+Its inverse extends the map from the original algebra into the tensor
+product, which is complete since it is finite projective with the module
+topology over the completed base. Density on the two factors gives the
+inverse identities. Tau Ceti's stable uniformity comparison for separated
+completion then applies on both sides.
