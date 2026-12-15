@@ -8,11 +8,14 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.SheafyRi
 public import TauCeti.RingTheory.Huber.StronglyNoetherian
 public import Mathlib.RingTheory.Valuation.RankOne
 public import Mathlib.RingTheory.Noetherian.Basic
+public import Mathlib.RingTheory.KrullDimension.Basic
+public import Mathlib.RingTheory.Artinian.Defs
 
 /-!
 # Problem 30: a strongly noetherian Tate domain with a nonnoetherian analytic stalk
 
 `Counterexample` is the unconditional target in each prime characteristic.
+The domain has Krull dimension one, and every quotient by a nonzero ideal is Artinian.
 The point has rank one and support zero. The nonnoetherian local ring is the
 stalk of the structure sheaf itself, for every pair of definition.
 
@@ -46,7 +49,9 @@ def Counterexample : Prop :=
   ∀ p : ℕ, p.Prime →
     ∃ (A : Type) (_ : NormedCommRing A) (_ : IsUltrametricDist A)
       (_ : CompleteSpace A) (_ : IsTateRing A),
-      IsDomain A ∧ CharP A p ∧ IsStronglyNoetherian A ∧ ¬IsUniform A ∧
+      IsDomain A ∧ ringKrullDim A = 1 ∧
+      (∀ I : Ideal A, I ≠ ⊥ → IsArtinianRing (A ⧸ I)) ∧
+      CharP A p ∧ IsStronglyNoetherian A ∧ ¬IsUniform A ∧
       IsSheafyRing A ∧ IsSheafyForEveryPresentation (powerBoundedSubring A) ∧
       Nonempty (PairOfDefinition A) ∧
       ∃ x : spa (powerBoundedSubring A), x.val.supp = ⊥ ∧ Nonempty x.val.valuation.RankOne ∧

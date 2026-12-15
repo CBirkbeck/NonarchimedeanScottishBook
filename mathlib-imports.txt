@@ -1160,6 +1160,7 @@ Mathlib.RingTheory.KrullDimension.Basic
 Mathlib.RingTheory.KrullDimension.Field
 Mathlib.RingTheory.KrullDimension.Module
 Mathlib.RingTheory.KrullDimension.NonZeroDivisors
+Mathlib.RingTheory.KrullDimension.PID
 Mathlib.RingTheory.KrullDimension.Regular
 Mathlib.RingTheory.KrullDimension.Zero
 Mathlib.RingTheory.LaurentSeries

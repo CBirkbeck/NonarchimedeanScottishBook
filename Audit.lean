@@ -485,6 +485,13 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishThirty.Annulus.analytic_stalk
 #print axioms ScottishThirty.Annulus.affinoid_stalk
 #print axioms ScottishThirty.Annulus.adic_counterexample
+#print axioms ScottishThirty.Annulus.ordinary_dimension
+#print axioms ScottishThirty.Annulus.ordinary_dimension_eq
+#print axioms ScottishThirty.Annulus.not_field
+#print axioms ScottishThirty.Graph.Interval.artinian_mod_of_dimension
+#print axioms ScottishThirty.Annulus.artinian_principal
+#print axioms ScottishThirty.Annulus.artinian_quotient
+#print axioms ScottishThirty.Annulus.dimension
 #print axioms ScottishBook.Question30.counterexample
 #print axioms ScottishThirtyNine.Charts.reesEquiv
 #print axioms ScottishThirtyNine.Charts.alternating_iff

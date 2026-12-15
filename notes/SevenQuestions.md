@@ -42,6 +42,8 @@ Constructing these data, controlling density on arbitrary affinoids and comparin
 
 ## 30. A strongly noetherian counterexample
 
+The [global example](../LocalPerfectoid/Questions/Q30/Solution.lean) has [Krull dimension one](../LocalPerfectoid/Questions/Q30/Dimension.lean). All quotients by nonzero ideals are Artinian.
+
 [The coordinate criterion](../LocalPerfectoid/Questions/Q30/ThirtyConstruction.lean) produces the sequences in the [derivation obstruction](../LocalPerfectoid/Questions/Q30/ThirtyDual.lean) from bounded ordinary coordinates with prescribed derivatives. The [patching](../LocalPerfectoid/Questions/Q30/ThirtyPatching.lean) and [chart estimates](../LocalPerfectoid/Questions/Q30/ThirtyNextChart.lean) are additional ingredients.
 
 [Rational.lean](../LocalPerfectoid/Questions/Q30/Rational.lean) constructs the dual evaluation on a rational function field for arbitrary weights. Nonzero denominators go to units since their scalar components are nonzero. In [Dense.lean](../LocalPerfectoid/Questions/Q30/Dense.lean) write $W_i=\pi U_i$ and use independent variables $v_{i,n}$ of weight $W_i^{-n}$ for coordinate $i$ and zero for other coordinates. Additional independent variables may have arbitrary weights. In the notation of [§7](Problem30Stalk.md#7-explicit-derivations-for-the-lean-statement), choose $s_i L+1<h<bL$ by taking $L$ sufficiently large. Then $v_{i,n}=u_{i,nL}\pi^{(h-1)n-a_n}$ is an ordinary bounded variable after rescaling over the ground field containing $\pi,T$. Its graph lift times $W_i^n$ gives the desired sequence.

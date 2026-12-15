@@ -1,6 +1,6 @@
 # Problem 30 — A nonnoetherian analytic stalk on a strongly noetherian domain
 
-[`ScottishBook.Question30.counterexample`](Solution.lean) answers the question negatively in every prime characteristic, including two. The example is a complete strongly noetherian Tate domain. The point has rank one and support zero. For every pair of definition, the original structure presheaf is a sheaf and its stalk at this point is a nonnoetherian local ring. The domain is nonuniform.
+[`ScottishBook.Question30.counterexample`](Solution.lean) answers the question negatively in every prime characteristic, including two. The example is a complete strongly noetherian Tate domain of Krull dimension one. The point has rank one and support zero. For every pair of definition, the original structure presheaf is a sheaf and its stalk at this point is a nonnoetherian local ring. The domain is nonuniform.
 
 ## Proof
 
@@ -9,8 +9,9 @@
 3. [Noetherian.lean](Noetherian.lean) proves the base case by avoiding finitely many exceptional radii. [PieceNoeth.lean](PieceNoeth.lean) proves strong noetherianity on rational intervals crossing no threshold.
 4. [Reduction.lean](Reduction.lean) normalizes all coefficients simultaneously near each irrational radius and applies [Weierstrass division](Distinguished.lean) to a multiple of the generator's $p$-th power. [Strong.lean](Strong.lean) completes the induction for Tau Ceti's restricted power series completions.
 5. [Analytic.lean](Analytic.lean) proves the result for analytic affinoid adic spaces with any choice of ring of integral elements.
+6. [OrdinaryDimension.lean](OrdinaryDimension.lean) and [Specialization.lean](Specialization.lean) compute the dimension of ordinary rational pieces. [Dimension.lean](Dimension.lean) proves that every quotient of the example by a nonzero ideal is Artinian and computes its Krull dimension.
 
-[The mathematical note](../../../notes/Problem30Stalk.md) gives the construction and discusses additional claims on dimension and the maximal ideal. Those finer assertions go beyond the counterexample proved here.
+[The mathematical note](../../../notes/Problem30Stalk.md) also describes the stalk and its maximal ideal in more detail than the Lean theorem.
 
 ## Challenge and solution
 
@@ -67,6 +68,9 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 - [Reduction.lean](Reduction.lean)
 - [Strong.lean](Strong.lean)
 - [Analytic.lean](Analytic.lean)
+- [OrdinaryDimension.lean](OrdinaryDimension.lean)
+- [Specialization.lean](Specialization.lean)
+- [Dimension.lean](Dimension.lean)
 - [ThirtyNextChart.lean](ThirtyNextChart.lean)
 - [ThirtyNextDifference.lean](ThirtyNextDifference.lean)
 - [ThirtyDual.lean](ThirtyDual.lean)

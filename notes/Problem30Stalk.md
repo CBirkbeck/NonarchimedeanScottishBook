@@ -1,6 +1,6 @@
 # Problem 30. A one-dimensional domain with a nonnoetherian analytic stalk
 
-**Negative answer in every prime characteristic.** The [unconditional Lean theorem](../LocalPerfectoid/Questions/Q30/Solution.lean) constructs a complete strongly noetherian Tate domain with a nonnoetherian analytic stalk at a rank-one point of support zero. The stronger description below includes further claims on dimension and the maximal ideal that remain to be formalized.
+**Negative answer in every prime characteristic.** The [unconditional Lean theorem](../LocalPerfectoid/Questions/Q30/Solution.lean) constructs a complete strongly noetherian Tate domain of Krull dimension one with a nonnoetherian analytic stalk at a rank-one point of support zero. The further assertions about the dimension of the stalk and its maximal ideal remain to be formalized.
 
 **Proposed refinement.** For every prime $p$
 there is a complete strongly noetherian Tate **domain** $A$ of Krull dimension
@@ -484,3 +484,41 @@ The following steps complete the strong noetherianity proof.
   example. The independent target `Question30.Counterexample` takes
   $A^+=A^\circ$ and asks for the local ring assertion for every pair of
   definition.
+
+### Computing the dimension in Lean
+
+For the ordinary rational annulus the Lean proof of the dimension bound
+uses the integral model. Write $l=t/m$ and $r=h/m$ for integers $t\le h$
+and $m>0$. In the closed unit ball $B$ the two monomials
+$U=\pi^h T^m$ and $V=\pi^{-t}T^{-m}$ satisfy $UV=\pi^{h-t}$.
+In $B/(\pi)$ their product is zero for $l<r$ and one for $l=r$. In either
+case they are integral over $k[X]$ acting by $X\mapsto U+V$, since both
+satisfy $Z^2-XZ+UV=0$. The $m$-th power of an integral monomial with
+coefficient one is a product of a nonnegative power of $\pi$ and a
+nonnegative power of $U$ or $V$. Therefore every integral Laurent
+polynomial has integral image. The ideal $(\pi)$ is open, so density
+gives integrality of the full special fibre. Its dimension is at most
+one by incomparability.
+
+The noetherian domain $B$ is $\pi$-adically complete, so $\pi$ belongs
+to its Jacobson radical. The principal ideal dimension formula gives
+$\dim B\le 2$. Every maximal ideal of $B[1/\pi]$ contracts to a prime of
+the same height strictly below a maximal ideal of $B$, hence of height
+at most one. For a rational $q=u/v$ in the interval, the substitutions
+$\pi=S^v$ and $T=S^{-u}$ at $|S|=e^{-1/v}$ define a contractive map
+annihilating $1-\pi^uT^v\ne0$. This proves dimension exactly one even
+for rational singletons.
+
+On each ordinary graph piece the empty coefficient map is onto, and
+each element in its kernel has $p$-th power zero. Thus every prime
+containing $g$ with $g_\varnothing\ne0$ corresponds to a nonzero prime
+of the ordinary annulus and is maximal. The resulting principal quotient
+is Artinian since it is noetherian. Patching at cuts avoiding the finite
+nonunit locus proves the same for the full graph. Every quotient by a
+nonzero ideal is a quotient of such a principal quotient. At the inner
+endpoint, $1-\pi T$ has a horizontal lift, so the global domain has
+dimension exactly one.
+
+The relevant results are `Annulus.ordinary_dimension` in `OrdinaryDimension`,
+`Annulus.ordinary_dimension_eq` and `Annulus.not_field` in `Specialization`,
+and `Annulus.artinian_quotient` and `Annulus.dimension` in `Dimension`.

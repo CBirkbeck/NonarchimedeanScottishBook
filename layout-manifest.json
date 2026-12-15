@@ -1336,7 +1336,7 @@
       "number": 30,
       "title": "A nonnoetherian analytic stalk on a strongly noetherian domain",
       "status": "new counterexample",
-      "scope": "In every prime characteristic there is a complete strongly noetherian nonuniform Tate domain with a nonnoetherian analytic local ring at a rank-one point of support zero. The theorem concerns the original structure sheaf for every pair of definition.",
+      "scope": "In every prime characteristic there is a complete strongly noetherian nonuniform Tate domain of Krull dimension one with a nonnoetherian analytic local ring at a rank-one point of support zero. The assertion concerns the original sheaf for every pair of definition.",
       "challenge": "LocalPerfectoid/Questions/Q30/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q30/Solution.lean",
       "proof_modules": [
@@ -1385,7 +1385,10 @@
         "LocalPerfectoid/Questions/Q30/Distinguished.lean",
         "LocalPerfectoid/Questions/Q30/Reduction.lean",
         "LocalPerfectoid/Questions/Q30/Strong.lean",
-        "LocalPerfectoid/Questions/Q30/Analytic.lean"
+        "LocalPerfectoid/Questions/Q30/Analytic.lean",
+        "LocalPerfectoid/Questions/Q30/OrdinaryDimension.lean",
+        "LocalPerfectoid/Questions/Q30/Specialization.lean",
+        "LocalPerfectoid/Questions/Q30/Dimension.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question30.counterexample",
