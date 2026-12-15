@@ -1032,7 +1032,7 @@
       "number": 9,
       "title": "Finite \u00e9tale extension and stable uniformity",
       "status": "new counterexample",
-      "scope": "The general Huber-pair assertion fails. Tate descent holds for faithfully flat covers. Tate ascent holds for split covers, covers split after a suitable base change and all finite \u00e9tale maps over a continuous module retract of a complete perfect Tate ring in positive characteristic.",
+      "scope": "The general Huber-pair assertion fails. Tate descent holds for faithfully flat covers. Tate ascent holds for split covers, covers split after a suitable base change and all finite \u00e9tale maps over a continuous module retract of a complete perfect Tate ring in positive characteristic. For arbitrary uniform Tate rings, Lean proves strictness and quotient uniformity for a simple root of an integral polynomial with one coefficient equal to one, including the completed rational chart.",
       "challenge": "LocalPerfectoid/Questions/Q09/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q09/Solution.lean",
       "proof_modules": [
@@ -1041,7 +1041,13 @@
         "LocalPerfectoid/Questions/Q09/SplitAscent.lean",
         "LocalPerfectoid/Questions/Q09/SplittingCover.lean",
         "LocalPerfectoid/Questions/Q09/PerfectAscent.lean",
-        "LocalPerfectoid/Questions/Q09/PerfectRetract.lean"
+        "LocalPerfectoid/Questions/Q09/PerfectRetract.lean",
+        "LocalPerfectoid/Questions/Q09/Branch.lean",
+        "LocalPerfectoid/Questions/Q09/RootBound.lean",
+        "LocalPerfectoid/Questions/Q09/Strict.lean",
+        "LocalPerfectoid/Questions/Q09/BranchQuotient.lean",
+        "LocalPerfectoid/Questions/Q09/BranchUniform.lean",
+        "LocalPerfectoid/Questions/Q09/BranchFamily.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question09.solution"

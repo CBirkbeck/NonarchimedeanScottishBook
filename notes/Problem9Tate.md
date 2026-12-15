@@ -8,7 +8,7 @@ noetherianity, completeness or a perfectoid ground field is needed.
 We first work with complete Hausdorff rings. Section 5 removes that
 assumption for the completed rational rings in the question.
 
-The [Lean descent proof](../LocalPerfectoid/Questions/Q09/Descent.lean) covers Tate rings without a completeness or separation assumption. It splits the inclusion as a continuous linear map by applying faithful flatness to the ideal of evaluations of linear forms at one. The general analytic ascent proof below remains to be formalised.
+The [Lean descent proof](../LocalPerfectoid/Questions/Q09/Descent.lean) covers Tate rings without a completeness or separation assumption. It splits the inclusion as a continuous linear map by applying faithful flatness to the ideal of evaluations of linear forms at one. The branch lemma in §1 is verified. The passage to arbitrary rational data and general analytic ascent remains to be formalised.
 
 **Ascent with a splitting cover.** [SplitAscent.lean](../LocalPerfectoid/Questions/Q09/SplitAscent.lean) proves stable uniformity of a Tate ring $B$ from finitely many continuous homomorphisms $e_i:B\to D_i$ to stably uniform Tate rings with continuous $B$-linear maps $r_i:D_i\to B$ and $\sum_i r_i(1)=1$. On every rational localization the image of the power-bounded set under multiplication by $r_i(1)$ is bounded. Indeed the localization of $r_i$ applied to the image of a power-bounded element gives precisely this multiple. A fixed power of a pseudouniformizer clears the bound, and summing over $i$ gives uniformity.
 
@@ -32,59 +32,67 @@ degrees.
 
 ## 1. Cutting a branch by the unit disc
 
-Use a complete uniform Tate ring $R$ with its spectral norm. A gauge from
-powers of a topologically nilpotent unit gives a Banach norm with that
-unit scaling by a constant factor. Its spectral norm has the same scaling
-property and induces the topology by uniformity. We use the spectral
-formula as a supremum over the compact Berkovich spectrum $M(R)$
-([Kedlaya–Liu, Theorem 2.3.10](https://arxiv.org/abs/1301.0792)).
-The zero ring may simply be omitted.
+The following [Lean theorem](../LocalPerfectoid/Questions/Q09/BranchQuotient.lean)
+strengthens the branch argument. Let $R$ be a uniform Tate ring and
+$P\in R^\circ[T]$ have a coefficient equal to one. Suppose $P(b)=0$
+and $P'(b)$ is a unit in $R$. Then the algebraic quotient
+$R\langle T\rangle/(T-b)$ with its quotient topology is uniform.
+If $R$ is complete Hausdorff then multiplication by $T-b$ is a closed
+embedding. The leading coefficient may be a nonunit and other roots
+may be multiple.
 
-Suppose $P\in R^\circ[T]$ has a coefficient equal to one, invertible leading
-coefficient in $R$, and $UP+VP'=1$ in $R[T]$. For any root $b\in R$,
-$$
-  T-b:R\langle T\rangle\longrightarrow R\langle T\rangle
-$$
-is a closed embedding and its quotient is uniform.
+**Integral projections.** For each $N$, multiplication by $P$ on
+polynomials of degree less than $N$ has an integral left inverse $L_N$.
+Indeed, after reduction at any maximal ideal of $R^\circ$, let $j$ be
+the first nonzero coefficient of $P$. Rows $j,\ldots,j+N-1$ of the
+multiplication matrix give a triangular minor with diagonal entry $P_j$.
+Thus the corresponding determinants generate the unit ideal. Combine
+the adjugates with weights from a unit ideal identity. This defines
+$L_N$ on all polynomials, compatibly with base change. Put
+$D_N=1-P L_N$. The [matrix proof](../LocalPerfectoid/Questions/Q09/Branch.lean)
+gives the same integral estimates for all $N$.
 
-To prove this, multiplication by $P$ is isometric by the Gauss lemma at
-each $y\in M(R)$ and the coefficient equal to one. Put $d=\deg P$.
-Multiplication on polynomials of degrees $\le N$ into those of degrees
-$\le N+d$ has a left inverse $L_N$ over $R^\circ$. Indeed after every
-residue field reduction the polynomial stays nonzero, so the maximal
-minors of this rectangular matrix generate the unit ideal. Combine the
-corresponding adjugates. Put $D_N=1-P L_N$. It is a contractive projection
-with kernel the image, even over any valued field extension of each
-$\mathcal H(y)$. Consequently
+**One denominator for every power.** Write $P=(T-b)Q$. Then
+$Q(b)=P'(b)$ is invertible. Choose $m$ so that
+$E=\pi^m Q/Q(b)$ is integral, for a pseudouniformizer $\pi$.
+If $x^n=f(b)$ for $n>0$ and $f$ integral, then
 $$
- \|D_Nh\|_y=\inf_{\deg q\le N}\|h-Pq\|_y
+  (f-x^n)E=Pq
 $$
-there. One inequality uses the projection, the other $q=L_Nh$.
+for some polynomial $q$ over $R$. Choose $N>\deg q$. Both $D_N E$
+and $x^n D_N E=D_N(fE)$ are integral. For each coefficient $a$ of
+$D_N E$, the power $(xa)^n=(x^n a)a^{n-1}$ is power-bounded. Therefore
+$xa$ is power-bounded. The polynomial $xD_N E$ is integral and evaluates
+to $\pi^m x$ at $b$. In particular the denominator is independent of
+$x$, $f$ and $n$. See [RootBound.lean](../LocalPerfectoid/Questions/Q09/RootBound.lean).
 
-For fixed polynomial $h$, let $s$ be its spectral seminorm in
-$R\langle T\rangle/(P)$. At $y$ split $P$ over a finite field extension.
-The roots are simple. Modulo $P$ in the Tate algebra over that field,
-$h$ is represented by
-$$
- \sum_{P(\lambda)=0,\ |\lambda|\le1}
- h(\lambda)\frac{P(T)}{(T-\lambda)P'(\lambda)}.
-$$
-Indeed the other linear factors are units and the difference vanishes
-at every inside root. The displayed norm is at most $\|V\|s$ by evaluation,
-the Bézout identity and the Gauss lemma. Approximate the difference
-quotient by polynomials. Thus $\inf_N\|D_N h\|_y\le\|V\|s$. For
-$N\ge\deg h$ these functions are continuous and decreasing, even though
-the left inverses were chosen independently. For any $\eta>\|V\|s$ the
-increasing open sets where the functions are $<\eta$ cover $M(R)$.
-Compactness gives one $N$ working everywhere. Now $D_Nh$ is a global
-representative of norm at most $\eta$. By density the quotient norm is
-bounded by $\|V\|$ times the spectral seminorm on the entire quotient.
-This proves uniformity.
+**The topology.** Uniformity makes $R^\circ$ a ring of definition.
+Its integral series have open bounded image $D$ in the quotient.
+A constant belongs to $D$ precisely when it belongs to $R^\circ[b]$.
+Indeed, in an expression $x=h+(T-b)q$ with $h$ integral, approximate
+$q$ by a polynomial closely enough that $x-(T-b)q_{\rm poly}$ is
+still integral. This polynomial evaluates to $x$. For a power-bounded
+constant $x$, some positive power of $\pi x$ belongs to $D$, so
+$\pi^{m+1}x\in D$ by the preceding paragraph. The constants are dense
+and the power-bounded subring is open. The same bound therefore holds
+on the entire power-bounded subring since $D$ is closed.
 
-Finally $P=(T-b)Q$ with $Q(b)=P'(b)$ invertible. The desired quotient
-is a direct factor by the Chinese remainder theorem, topologically as
-well since the complementary idempotents act continuously. And
-$\|h\|=\|Ph\|\le\|Q\|\cdot\|(T-b)h\|$ proves the embedding assertion.
+For strictness, take any open additive subgroup $U$ of $R$ and choose
+an open subgroup $V$ with $V R^\circ\subseteq U$. If the coefficients
+of $Pg$ belong to $V$ for a polynomial $g$, the inverse $L_N$ for
+$N>\deg g$ gives all coefficients of $g$ in $U$. Both conditions are
+clopen, so the implication persists for restricted series. Thus
+multiplication by $P$ induces the original topology. This descends to
+the factor $T-b$ and gives the closed embedding by completeness and
+separatedness. See [Strict.lean](../LocalPerfectoid/Questions/Q09/Strict.lean).
+
+[BranchUniform.lean](../LocalPerfectoid/Questions/Q09/BranchUniform.lean)
+proves the bound directly on completed rational localizations as well.
+[BranchFamily.lean](../LocalPerfectoid/Questions/Q09/BranchFamily.lean)
+allows a nontrivial denominator on a previous uniform chart and proves
+the simultaneous result for any finite family of such roots with
+denominator one. No step of this branch argument requires a spectral
+formula, compactness of the Berkovich spectrum or a field extension.
 
 ## 2. Local regularity of the actual graph equations
 

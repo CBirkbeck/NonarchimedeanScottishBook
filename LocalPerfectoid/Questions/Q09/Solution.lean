@@ -1,6 +1,8 @@
 module
 
 public import LocalPerfectoid.Questions.Q09.PerfectRetract
+public import LocalPerfectoid.Questions.Q09.BranchFamily
+public import LocalPerfectoid.Questions.Q09.BranchQuotient
 
 public import LocalPerfectoid.Questions.Q09.Challenge
 public import LocalPerfectoid.Questions.Q09.NineMain

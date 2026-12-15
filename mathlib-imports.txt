@@ -290,6 +290,7 @@ Mathlib.Algebra.Order.GroupWithZero.Basic
 Mathlib.Algebra.Order.GroupWithZero.Defs
 Mathlib.Algebra.Order.GroupWithZero.Finset
 Mathlib.Algebra.Order.Hom.MonoidWithZero
+Mathlib.Algebra.Order.Hom.RingNorm
 Mathlib.Algebra.Order.Monoid.Prod
 Mathlib.Algebra.Order.Monoid.Submonoid
 Mathlib.Algebra.Order.Ring.Abs
