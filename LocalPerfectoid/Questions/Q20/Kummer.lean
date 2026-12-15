@@ -370,7 +370,7 @@ def next (hp : p.Prime) (hB : IsUnit (p:B)) (hX : X^p = φ u.val) :
   surj := D.surjective hp φ u X hB hX
 
 open Polynomial in
-private theorem scaled_integral (φ : S →+* B) {z : B} {a c L r : S}
+theorem scaled_integral (φ : S →+* B) {z : B} {a c L r : S}
     (hL : IsUnit (φ L)) (hr : (p:S) = L^(p-1)*r)
     (hc : (φ a + φ L*z)^p = φ (a^p+L^p*c)) (hp : p.Prime) : φ.IsIntegralElem z := by
   let g (i : ℕ) := r * L^(i-1) * a^(p-i) * (↑(p.choose i / p) : S)

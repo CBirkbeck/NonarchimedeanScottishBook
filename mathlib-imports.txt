@@ -49,6 +49,7 @@ Mathlib.Algebra.Category.Grp.Adjunctions
 Mathlib.Algebra.Category.Grp.Colimits
 Mathlib.Algebra.Category.Grp.EpiMono
 Mathlib.Algebra.Category.Grp.FilteredColimits
+Mathlib.Algebra.Category.Grp.ForgetCorepresentable
 Mathlib.Algebra.Category.Grp.Limits
 Mathlib.Algebra.Category.Grp.Preadditive
 Mathlib.Algebra.Category.Grp.Ulift
@@ -127,6 +128,7 @@ Mathlib.Algebra.Group.Fin.Basic
 Mathlib.Algebra.Group.Finsupp
 Mathlib.Algebra.Group.ForwardDiff
 Mathlib.Algebra.Group.Hom.Defs
+Mathlib.Algebra.Group.Hom.End
 Mathlib.Algebra.Group.Idempotent
 Mathlib.Algebra.Group.Int.TypeTags
 Mathlib.Algebra.Group.Invertible.Basic
@@ -507,6 +509,7 @@ Mathlib.CategoryTheory.Abelian.Projective.Resolution
 Mathlib.CategoryTheory.Abelian.ShortExact
 Mathlib.CategoryTheory.Abelian.Subcategory
 Mathlib.CategoryTheory.Abelian.Transfer
+Mathlib.CategoryTheory.Adhesive.Basic
 Mathlib.CategoryTheory.Adjunction.Additive
 Mathlib.CategoryTheory.Adjunction.Basic
 Mathlib.CategoryTheory.Adjunction.CompositionIso
@@ -537,6 +540,7 @@ Mathlib.CategoryTheory.Functor.EpiMono
 Mathlib.CategoryTheory.Functor.KanExtension.Preserves
 Mathlib.CategoryTheory.Functor.OfSequence
 Mathlib.CategoryTheory.Functor.ReflectsIso.Jointly
+Mathlib.CategoryTheory.Functor.TypeValuedFlat
 Mathlib.CategoryTheory.Galois.Equivalence
 Mathlib.CategoryTheory.Generator.Basic
 Mathlib.CategoryTheory.Generator.Preadditive
@@ -555,6 +559,7 @@ Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 Mathlib.CategoryTheory.Limits.Lattice
 Mathlib.CategoryTheory.Limits.MonoCoprod
 Mathlib.CategoryTheory.Limits.Preserves.Basic
+Mathlib.CategoryTheory.Limits.Preserves.Creates.Finite
 Mathlib.CategoryTheory.Limits.Preserves.Filtered
 Mathlib.CategoryTheory.Limits.Preserves.Finite
 Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
@@ -627,9 +632,13 @@ Mathlib.CategoryTheory.Sites.EpiMono
 Mathlib.CategoryTheory.Sites.Equivalence
 Mathlib.CategoryTheory.Sites.GlobalSections
 Mathlib.CategoryTheory.Sites.IsSheafFor
+Mathlib.CategoryTheory.Sites.JointlySurjective
 Mathlib.CategoryTheory.Sites.LeftExact
 Mathlib.CategoryTheory.Sites.Limits
 Mathlib.CategoryTheory.Sites.LocallyBijective
+Mathlib.CategoryTheory.Sites.Point.Category
+Mathlib.CategoryTheory.Sites.Point.Skyscraper
+Mathlib.CategoryTheory.Sites.PrecoverageToGrothendieck
 Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
 Mathlib.CategoryTheory.Sites.PreservesSheafification
 Mathlib.CategoryTheory.Sites.Pullback

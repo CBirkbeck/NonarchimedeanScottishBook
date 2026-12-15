@@ -21,3 +21,25 @@ $$
 Here $\pi,a$ denote the images at level $j$. The ring theorem `Frames.perfectoid_iff` also works over a complete Hausdorff uniform Tate base given monodromy on the algebraic finite étale category.
 
 [Global presentation](Problem18Patching.md) identifies this category with all finite étale adic morphisms to the base in the target-local definition. The comparison with arbitrary sheaf-theoretic local systems on the adic étale site remains open in this formalisation. The inverse limit assertion above concerns spectra and rational opens.
+
+## Recovering integral monodromy from finite fibres
+
+Theorems `ScottishEighteen.Frames.compatible_bases` and `reconstruct` begin with finite abelian groups $M_n$ individually isomorphic to $(\mathbf Z/p^{n+1})^d$, surjective additive transition maps and compatible actions by additive automorphisms of a topological group $G$. Assume the orbit maps to the finite fibres are locally constant. Then compatible bases exist, and a continuous representation $G\to\mathrm{GL}_d(\mathbf Z_p)$ induces the given actions and transitions in these bases.
+
+Indeed, in arbitrary bases a surjective additive transition has the form $v\mapsto A\bar v$. Its columns are the images of the standard generators. The matrix $A$ is surjective on the smaller free module and therefore invertible by finiteness. Lift $A^{-1}$ to an invertible matrix one level higher and change the basis there. Recursion yields compatible bases. The finite action matrices are now compatible entrywise. Taking $p$-adic limits of their entries gives matrices respecting multiplication, identity and hence inverses. Continuity follows by imposing a single finite congruence at a time.
+
+## From sheaves on the finite étale site to the analytic frame tower
+
+Suppose $S=(A,A^+)$ is a complete Hausdorff stably uniform Tate pair with $\operatorname{Spec} A$ connected. Choose a geometric point $x$ of the latter. Use the full category of finite étale maps of adic spaces to $\operatorname{Spa}(S)$, as identified by `covers_iff`. Its finite étale topology is defined by joint surjectivity on the geometric fibre $F$ at $x$.
+
+Take any sequence $L_n$ of sheaves of abelian groups on this site, with epimorphisms $L_{n+1}\to L_n$. The assumption on the fibres is just that at $F$ the $n$th stalk is isomorphic as an abelian group to $(\mathbf Z/p^{n+1})^d$. There is no input of a representation, compatible bases, finite étale trivializations or representability.
+
+* The site point attached to $F$ has stalk functor the filtered colimit over pointed neighbourhoods. Every automorphism of $F$ acts additively on the stalk by moving the point of a germ. Orbit maps to discrete stalks are locally constant since a germ has a representative on one finite object. The stalk functor sends epimorphisms of sheaves to surjections. The integral reconstruction result thus gives continuous monodromy and compatible coordinates.
+* A section over a finite cover $U$ is exactly an equivariant assignment of stalk elements to the points of $F(U)$. Equality of all germs gives equality over a covering family, proving uniqueness. For existence, lift each designated germ over a pointed cover, then lift that point together with the specified one on $U$ to a single transitive cover by the Galois category result. Equivariance gives all required germs there. Uniqueness makes these sections compatible, so they glue.
+* Frames on $U$ are tuples of $d$ sections giving bases on all of $F(U)$. Equivalently they are equivariant assignments of invertible matrices to the finite fibre. The Galois equivalence now gives natural bijections between frames and maps over the base to the finite étale adic stages. The projections act on sections by the given transition maps.
+
+The main statement is `ScottishEighteen.Affinoid.frame_tower`. When $p$ is invertible or zero in $A$, it gives those natural bijections, compatibility with reduction, finite étale surjectivity of all maps, and the equivalence of perfectoidness of the separated completion with the finite trace test.
+
+This directly treats sheaves on the finite étale site. Passage from the full small étale site would require showing that each locally constant finite sheaf there is recovered from its restriction to finite étale maps. The proof uses the geometric fibre convention for the finite étale topology.
+
+The theorem `ScottishEighteen.Affinoid.adic_cover_iff` proves that the geometric fibre condition on any family of arrows of the finite étale site is precisely joint surjectivity on the underlying adic spaces. Indeed, the image on adic spectra of each finite étale pair map is the inverse image under the support map of its image on prime spectra. Every maximal ideal is the support of an adic point, and images on prime spectra are stable under generalization by flatness. This gives equivalence of joint surjectivity on the adic and prime spectra. The finite étale Galois category theorem comparing the scheme and geometric fibre conditions completes the proof.

@@ -1,10 +1,12 @@
 # Problem 25 — Perfectoid dynamical towers
 
-Lean proves a fixed-precision criterion and invariance under arbitrary finite scalar extension for finite endomorphisms of nonzero strict affinoids over perfectoid fields with globally dense affinoid tilde-limits. The bounded generic-field test is necessary and is sufficient given a distinguished presentation, also after finite Galois extension on a reduced iterate image. The general rigid-space question remains.
+Lean proves a fixed-precision criterion and invariance under arbitrary finite scalar extension for finite endomorphisms of nonzero strict affinoids over perfectoid fields with globally dense affinoid tilde-limits. The bounded generic-field test is sufficient given a distinguished presentation on a reduced iterate image after any finite extension. A radical initial ideal suffices, including weakly regular lists with radical reduction. The general rigid-space question remains.
 
 [Precision.lean](Precision.lean) works on the original power-bounded ring. [Criterion.lean](Criterion.lean) proves the generic-field test using an iterate image after finite Galois base change. See [the affinoid proof](../../../notes/Problem25Affinoid.md).
 
 [ArbitraryExtension.lean](ArbitraryExtension.lean) proves invariance of the affinoid limit criterion under any finite extension of the ground field. [FieldExtension.lean](FieldExtension.lean) proves perfectoidness of finite normed field extensions.
+
+[InitialIdeal.lean](InitialIdeal.lean) and [RegularModel.lean](RegularModel.lean) prove sufficient polynomial tests for a distinguished presentation after any finite scalar extension.
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 

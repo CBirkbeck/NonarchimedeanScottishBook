@@ -1,6 +1,6 @@
 module
 
-public import LocalPerfectoid.Questions.Q25.Galois
+public import LocalPerfectoid.Questions.Q25.FieldExtension
 public import Mathlib.Analysis.Normed.Unbundled.SpectralNorm
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.FieldTheory.Galois.Basic

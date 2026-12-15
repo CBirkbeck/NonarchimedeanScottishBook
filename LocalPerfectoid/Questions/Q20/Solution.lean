@@ -8,6 +8,7 @@ public import LocalPerfectoid.Questions.Q20.Mono
 public import LocalPerfectoid.Questions.Q20.KummerPerfect
 public import LocalPerfectoid.Questions.Q20.TameAction
 public import LocalPerfectoid.Questions.Q20.WildCompletion
+public import LocalPerfectoid.Questions.Q20.WildCyclic
 public import LocalPerfectoid.Questions.Q20.TwentyDescentCover
 public import LocalPerfectoid.Questions.Q20.TwentyImproved
 public import LocalPerfectoid.Questions.Q20.TwentyImprovedQuotients

@@ -92,3 +92,62 @@ $$
 The trace coefficient is divisible by $t_5$ since $a^2\equiv G\equiv\lambda s\bmod t_5$. Thus $Z^2$ agrees with a base element modulo $t_5$. Take two successive square roots of that element modulo $2$ in $S$. If the last root is $r$, then $t_5\mid(Z-r^2)^2$, whence $t_6\mid Z-r^2$ in $T$. Since $ub=Z-C+y^2$, it too is a square modulo $t_6$. Finally $u=(\epsilon t_{11}^7)^2$ and $u t_7\mid t_6$. Integral closedness lets us divide the approximating root by $\epsilon t_{11}^7$ and obtain the asserted square modulo $t_7$.
 
 [Wild.quadratic](../LocalPerfectoid/Questions/Q20/WildQuadratic.lean) proves this uniform estimate. When every element of $T$ has such an equation, successive correction gives Frobenius surjectivity modulo $2$. Combining with the odd-prime result gives [Wild.perfectoid_quadratic and Wild.perfectoid_involution](../LocalPerfectoid/Questions/Q20/WildCompletion.lean) for every prime invertible in $A$. For an involution with fixed ring $A\subseteq B$, the sum and product of an integral element and its conjugate are integral in $A$ and therefore lie in $S$. No splitting hypothesis is used.
+
+## Wild cyclic actions
+
+Let $A$ be a complete Hausdorff perfectoid Tate ring, $p$ invertible in $A$, $S=A^\circ$. Suppose
+$$
+ \zeta\in S,\qquad \zeta^p=1,\qquad (\zeta-1)^{p-1}\sim p
+$$
+where the last relation means equality up to a unit of $S$. Let $A\hookrightarrow B$ be integral with $B$ Swan-seminormal, and let $g$ be an $A$-endomorphism with $g^p=1$ and $B^g=A$. Then the separated uniform completion of $B$ is perfectoid. This is [Wild.perfectoid_cyclic](../LocalPerfectoid/Questions/Q20/WildCyclic.lean). Write $T$ for the integral closure of $S$ in $B$. It is Swan-seminormal, integrally closed in $B$, and $T^g=S$. There is no freeness assumption at the ramification locus.
+
+### An auxiliary reduced ring
+
+Write $t_i$ for the compatible roots in the first section. Form
+$$
+ J=\{(x_n)\in T^{\mathbf N}\mid p\mid x_n\text{ for all sufficiently large }n\},
+ \qquad R=T^{\mathbf N}/\sqrt J.
+$$
+A sequence represents zero exactly when some single $t_e$ divides all sufficiently late terms. Indeed $t_e^{p^e}$ is associated to $p$. If a fixed power $x_n^d$ is eventually divisible by $p$, choose $p^e\ge d$ and apply integral closedness to $x_n/t_e$.
+
+The class $\tau$ of $(t_n)$ has a useful property. If $\tau x$ is a $p$-th power in $R$, so is $x$. For representatives, suppose $t_n x_n-y_n^p$ is eventually divisible by $t_e$. For $n\ge e+1$ we have $t_nt_{e+1}\mid t_e$. Thus $t_{n+1}\mid y_n$ by integral closedness, and $y_n/t_{n+1}$ works modulo $t_{e+1}$. This gives [Tail.unscale](../LocalPerfectoid/Questions/Q20/Tail.lean). If Frobenius is onto on $R$, every $x\in T$ has a root modulo a fixed $t_e$ independent of $x$. Otherwise take $x_n$ with no root modulo $t_n$ and apply surjectivity to this sequence. Successive correction now gives Frobenius surjectivity modulo $p$ on $T$.
+
+The induced action on $R$ has perfect invariants. If $x$ is fixed, the termwise orbit product of a representative is a sequence in $S$ representing $x^p$. Take two successive roots modulo $p$ in $S$. Injectivity of Frobenius on $R$ gives a fixed root of $x$.
+
+### Lowering the order of a difference
+
+Put $\Delta=g-1$ on $R$. Then $\Delta^p=0$ and $\Delta^{p-1}=\sum_{i=0}^{p-1}g^i$. If $\Delta c=a$ is invariant, then $\Delta^m(c^m)=m!a^m$.
+
+We will find a fixed $u$ with the same division property as $\tau$ and show that for every such $c$ and $1\le m<p$ there exist $z,w\in R$ with $\Delta z,w$ fixed and
+$$
+ w(\Delta z)^{pm}=u a.
+$$
+This suffices by induction on $\Delta^{m+1}x=0$. The case $m=0$ is perfectness of the invariants. Otherwise take $c=\Delta^{m-1}x$. Choose $b$ fixed with $b^p=w/m!$. Applying $\Delta^m$ to $ux-(bz^m)^p$ gives zero. The induction hypothesis makes $ux$ a $p$-th power, and division gives the conclusion. See [Orbit.surjective](../LocalPerfectoid/Questions/Q20/OrbitSurjective.lean).
+
+### Constructing the correction
+
+Put $L_n=t_1\cdots t_n$, so $p=\epsilon L_n^{p-1}t_n$. By integral closedness in $A$, $\zeta-1=L_n r_n$ with $r_n\in S$ and $r_n^{p-1}\sim t_n$. Write $r$ for the class of $(r_n)$ in $R$. We use $u=(r^p\tau^2)^p$. Since $r\mid\tau$, multiplying an equation $ux=y^p$ by a suitable $p$-th power reduces division by $u$ to repeated division by $\tau$.
+
+Lift $c^{p-1}$ to a sequence $X_n$ and put
+$$
+ F_n=\sum_{i=0}^{p-1}\zeta^i g^i X_n .
+$$
+Then $\zeta g F_n=F_n$, so $F_n^p\in S$. In $R$ we have $\zeta=1$ by reducedness. Thus $F=(p-1)!a^{p-1}$ there by the trace identity.
+
+Fix $\ell=p^3$, $q=\ell p$. At index $n$ apply the sharp estimate to obtain $h,s\in S$ satisfying
+$$
+ h^q\equiv t_n F_n^p\bmod p,\qquad h^{q+1}=F_n^p s .
+$$
+By [Swan division](../LocalPerfectoid/Questions/Q20/WildRoot.lean) there is $d\in T$ such that
+$$
+ F_nd=h^{\ell+1},\qquad d^p=h^{p-1}s,\qquad \operatorname{Ann}(F_n)d=0.
+$$
+Indeed $(h^{\ell+1})^{q+1}=F_n^{q+2}F_n^{p-2}s^{\ell+1}$. The last condition follows from the resulting power equation, and allows cancellation in the other identities even on components where $F_n$ vanishes. It gives $gd=\zeta d$.
+
+Since $d^p\in S$, choose $b,C\in S$ with $d^p=b^p+L_n^p C$. Then $z_n=(d-b)/L_n$ lies in $T$. Expanding the equation gives a monic polynomial for $z_n$ because $L_n^{p-1}\mid p$. We have $gz_n-z_n=r_n d$. Thus $\Delta z=rd$ is invariant in $R$, writing $d$ also for the class of the sequence. In $R$,
+$$
+ (d^p)^\ell=\tau^{\ell+1} F^p.
+$$
+Multiplication by $F^q$ gives equality using $Fd=h^{\ell+1}$ and $h^q=\tau F^p$. Both sides annihilate $\operatorname{Ann}(F)$ since $h\mid d^p$, so reducedness gives the equality.
+
+Consequently $((\Delta z)^p)^\ell=(r^p)^\ell\tau^{\ell+1}((p-1)!a^{p-1})^p$. Its $m$-th power divides $(u a)^\ell$ in the invariant ring. In fact $m\le p$, $m(\ell+1)\le 2p\ell$ and $mp(p-1)\le\ell$. Taking an invariant $\ell$-th root of the explicit multiplier yields the required $w$. See [Orbit.weight](../LocalPerfectoid/Questions/Q20/OrbitWeight.lean) and [Tail.perfect](../LocalPerfectoid/Questions/Q20/TailEnd.lean).

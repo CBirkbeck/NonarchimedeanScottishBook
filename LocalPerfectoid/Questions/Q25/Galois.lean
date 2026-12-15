@@ -1,11 +1,8 @@
 module
 
-public import LocalPerfectoid.Questions.Q25.Criterion
-public import LocalPerfectoid.Questions.Q25.FieldExtension
-public import Mathlib.Analysis.Normed.Algebra.Ultra
-public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import LocalPerfectoid.Questions.Q25.ViaFinite
 
-/-! # A single presentation over a finite Galois extension suffices -/
+/-! # A single presentation over a finite extension suffices -/
 
 @[expose] public section
 noncomputable section
@@ -18,10 +15,11 @@ variable {K A : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [Complet
     [Nontrivial A] (hA : IsAffinoidAlgebra K A) (f : A →ₐ[K] A) (hf : f.Finite)
     (p : ℕ) [Fact p.Prime] [IsPerfectoidField p K]
     (n : ℕ) {L : Type} [NontriviallyNormedField L] [NormedAlgebra K L]
-    [FiniteDimensional K L] [IsGalois K L]
+    [FiniteDimensional K L]
 
+set_option maxHeartbeats 1200000 in
 include hf in
-/-- On the reduced image of a chosen iterate after a finite Galois
+/-- On the reduced image of a chosen iterate after a finite
 extension, assume only a Tate presentation surjective on integral
 elements. Perfectoidness of the extension follows from the base field. -/
 theorem bounded_test :
@@ -33,7 +31,6 @@ theorem bounded_test :
         (AffinoidLimit f.toRingHom p ↔ Condition hA f p) := by
   have : IsUltrametricDist L := IsUltrametricDist.of_normedAlgebra K
   have : CompleteSpace L := FiniteDimensional.completeSpace K L
-  have := perfectoid_extension K L p
   intro I _ π hπ hb
   have hL : IsAffinoidAlgebra L (L ⊗[K] Q f n) := by
     apply (isAffinoidAlgebra_tate (K := L) (σ := I)).of_surjective π
@@ -42,7 +39,10 @@ theorem bounded_test :
   let := hL.residueNormedAlgebra
   let := hL.isUltrametricDist_residueNormedCommRing
   let := hL.completeSpace_residueNormedCommRing
-  apply criterion_galois hA f hf p n hL π
+  apply of_image hA f hf p n
+  let := hA.isClosed_ideal (equations f n)
+  have := nontrivial f n
+  apply (via_finite (hA.quotient _) (next f n) (finite f n hf) p hL π ?_).mpr
   intro x
   obtain ⟨y, hy, hxy⟩ := hb x
     (hL.isPowerBounded_iff_supSeminorm_le_one.mp (Huber.mem_powerBoundedSubring.mp x.property))

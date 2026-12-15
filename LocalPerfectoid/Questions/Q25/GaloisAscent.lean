@@ -2,7 +2,9 @@ module
 
 public import LocalPerfectoid.Questions.Q25.Projector
 public import LocalPerfectoid.Questions.Q25.Displace
-public import LocalPerfectoid.Questions.Q25.Galois
+public import LocalPerfectoid.Questions.Q25.Criterion
+public import Mathlib.Analysis.Normed.Algebra.Ultra
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-! # Ascent of perfectoid limits across a finite field extension
 

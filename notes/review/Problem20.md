@@ -235,3 +235,5 @@ as topological rings, proving the proposed theorem. $\square$
 ## 9. Tame ramification in Lean
 
 The [almost-root estimate and ramified applications](../Problem20Tame.md) prove additional nonsplit cases, including arbitrary quadratic equations at $p=2$ with $2$ invertible in the Tate base. The general splitting construction in this note remains a proposed argument.
+
+The [wild cyclic argument](../Problem20Tame.md#wild-cyclic-actions) also treats order-$p$ actions when $p$ is invertible and the base lattice has a $p$-th root of unity $\zeta$ with $(\zeta-1)^{p-1}$ associated to $p$. It constructs the correction at the fixed locus using Swan division and a reduced quotient of sequences.

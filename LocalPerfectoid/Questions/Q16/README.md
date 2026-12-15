@@ -1,6 +1,8 @@
 # Problem 16 — Compact supports and quotient criteria
 
-Lean constructs the twisted involution on a quasi-compact, non-quasi-separated analytic adic space covered by two affinoid perfectoids and proves its categorical quotient for arbitrary adic targets. The topological equalizer obstruction and abstract quotient criteria are verified. The diamond interpretation remains open in Lean.
+Lean constructs the twisted involution on a quasi-compact, non-quasi-separated analytic adic space covered by two affinoid perfectoids. It computes the categorical quotient for arbitrary adic targets and the ambient coequalizer in v-sheaves on affinoid perfectoid tests. The equalizer obstruction and abstract criteria are verified. The full diamond comparison remains.
+
+[Ambient.lean](Ambient.lean) constructs the ambient v-sheaf quotient. [AffFibres.lean](AffFibres.lean) identifies the topology on affinoid perfectoid tests by finite joint surjectivity.
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 
