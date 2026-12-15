@@ -1,8 +1,10 @@
-# Problem 30 — A nonnoetherian stalk on a complete Tate domain
+# Problem 30 — A nonnoetherian stalk on a complete noetherian Tate domain
 
 [`ScottishThirty.Annulus.example_at_prime`](Example.lean) constructs the graph over the two-endpoint Laurent completion for every prime, including two. It proves completeness, the Tate property, the domain property, characteristic $p$, nonuniformity and the failure of noetherianity of the rational-section stalk. [Point.lean](Point.lean) proves support zero and transfers the obstruction to the ordinary associated sheaf. The explicit evaluation uses the irrational outer Gauss field.
 
-The [proposed solution](../../../notes/Problem30Stalk.md) requires strong noetherianity of this same ring. Lean proves the [uniform correction estimates](Correction.lean), [closed multiplication](Principal.lean) and [isometric gluing](Local.lean). [Difference.lean](Difference.lean) proves strict exactness of the constrained rings at every rational cut with no extra Tate variables. [Density.lean](Density.lean) reduces noetherianity on an interval crossing no threshold to ordinary annulus noetherianity. The induction over restricted power series remains. The [proof guide](../../../notes/SevenQuestions.md) distinguishes these steps.
+The [proposed solution](../../../notes/Problem30Stalk.md) requires strong noetherianity of this same ring. Lean proves the [uniform correction estimates](Correction.lean), [closed multiplication](Principal.lean) and [isometric gluing](Local.lean). [Difference.lean](Difference.lean) proves strict exactness of the constrained rings at every rational cut with no extra Tate variables. [PieceNoeth.lean](PieceNoeth.lean) proves strong noetherianity on rational intervals crossing no threshold.
+
+[`Annulus.noetherian_example`](Noetherian.lean) proves ordinary noetherianity of the same domain. For each principal generator, [Locus.lean](Locus.lean) detects the finitely many radii where its scalar component can fail to be a unit. [Subdivision.lean](Subdivision.lean) avoids these radii, so [Separate.lean](Separate.lean) splits the principal quotient at each cut. Positive numbers of Tate variables still require the Weierstrass and patching steps. The [proof guide](../../../notes/SevenQuestions.md) distinguishes these steps.
 
 ## Challenge and solution
 
@@ -41,6 +43,13 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 - [Scalar.lean](Scalar.lean)
 - [Overlap.lean](Overlap.lean)
 - [Difference.lean](Difference.lean)
+- [Generators.lean](Generators.lean)
+- [OrdNoeth.lean](OrdNoeth.lean)
+- [PieceNoeth.lean](PieceNoeth.lean)
+- [Locus.lean](Locus.lean)
+- [Separate.lean](Separate.lean)
+- [Subdivision.lean](Subdivision.lean)
+- [Noetherian.lean](Noetherian.lean)
 - [ThirtyNextChart.lean](ThirtyNextChart.lean)
 - [ThirtyNextDifference.lean](ThirtyNextDifference.lean)
 - [ThirtyDual.lean](ThirtyDual.lean)

@@ -1,6 +1,7 @@
 module
 
 public import LocalPerfectoid.Questions.Q30.Ordinary
+public import LocalPerfectoid.Questions.Q30.Noetherian
 public import LocalPerfectoid.Questions.Q30.Difference
 public import LocalPerfectoid.Questions.Q30.Point
 public import LocalPerfectoid.Questions.Q30.Local

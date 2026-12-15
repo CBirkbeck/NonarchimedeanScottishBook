@@ -1330,7 +1330,7 @@
       "number": 30,
       "title": "A derivation obstruction on the analytic stalk",
       "status": "partial",
-      "scope": "For every prime Lean constructs a complete nonuniform Tate domain with an injective Gauss evaluation and a nonnoetherian stalk. It proves closed multiplication and strict exactness at every interior rational cut without extra Tate variables. Strong noetherianity remains open in Lean.",
+      "scope": "In every prime characteristic Lean constructs a complete noetherian nonuniform Tate domain with a nonnoetherian stalk. It proves strong noetherianity on rational pieces crossing no threshold. The global assertion with positive numbers of Tate variables remains open in Lean.",
       "challenge": "LocalPerfectoid/Questions/Q30/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q30/Solution.lean",
       "proof_modules": [
@@ -1362,7 +1362,14 @@
         "LocalPerfectoid/Questions/Q30/Lifts.lean",
         "LocalPerfectoid/Questions/Q30/Scalar.lean",
         "LocalPerfectoid/Questions/Q30/Overlap.lean",
-        "LocalPerfectoid/Questions/Q30/Difference.lean"
+        "LocalPerfectoid/Questions/Q30/Difference.lean",
+        "LocalPerfectoid/Questions/Q30/Generators.lean",
+        "LocalPerfectoid/Questions/Q30/OrdNoeth.lean",
+        "LocalPerfectoid/Questions/Q30/PieceNoeth.lean",
+        "LocalPerfectoid/Questions/Q30/Locus.lean",
+        "LocalPerfectoid/Questions/Q30/Separate.lean",
+        "LocalPerfectoid/Questions/Q30/Subdivision.lean",
+        "LocalPerfectoid/Questions/Q30/Noetherian.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question30.solution"
