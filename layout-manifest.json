@@ -1095,7 +1095,7 @@
       "number": 11,
       "title": "Base change of a classical rigid open immersion",
       "status": "new scoped counterexample",
-      "scope": "Lean checks the separated Laurent atlas, the pasted strong G-topology and the map of associated analytic ring sheaves. The Gerritzen–Grauert theorem gives finite rational refinements for arbitrary affinoid subdomains. Tate gluing identifies the analytic sheaf with the original coordinate algebras on all affinoids. A general rigid-space scalar-extension functor remains outside the target.",
+      "scope": "Lean proves failure of preservation of open immersions for separated classical rigid spaces presented as sheaves on strict affinoids. Both spaces have scalar extensions characterized by their mapping property against arbitrary rigid targets. The functor is defined on all morphisms between spaces with these representatives.",
       "challenge": "LocalPerfectoid/Questions/Q11/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q11/Solution.lean",
       "proof_modules": [
@@ -1117,7 +1117,24 @@
         "LocalPerfectoid/Questions/Q11/Clopen.lean",
         "LocalPerfectoid/Questions/Q11/Approx.lean",
         "LocalPerfectoid/Questions/Q11/Standard.lean",
-        "LocalPerfectoid/Questions/Q11/Refinement.lean"
+        "LocalPerfectoid/Questions/Q11/Refinement.lean",
+        "LocalPerfectoid/Questions/Q11/RigidSections.lean",
+        "LocalPerfectoid/Questions/Q11/RigidScalar.lean",
+        "LocalPerfectoid/Questions/Q11/RigidAff.lean",
+        "LocalPerfectoid/Questions/Q11/RigidSpace.lean",
+        "LocalPerfectoid/Questions/Q11/RigidGluing.lean",
+        "LocalPerfectoid/Questions/Q11/RigidAtlas.lean",
+        "LocalPerfectoid/Questions/Q11/RigidOpen.lean",
+        "LocalPerfectoid/Questions/Q11/RigidDiagram.lean",
+        "LocalPerfectoid/Questions/Q11/RigidSeparated.lean",
+        "LocalPerfectoid/Questions/Q11/RigidAcross.lean",
+        "LocalPerfectoid/Questions/Q11/RigidNorm.lean",
+        "LocalPerfectoid/Questions/Q11/RigidFunctor.lean",
+        "LocalPerfectoid/Questions/Q11/RigidLaurent.lean",
+        "LocalPerfectoid/Questions/Q11/RigidLocal.lean",
+        "LocalPerfectoid/Questions/Q11/RigidUnit.lean",
+        "LocalPerfectoid/Questions/Q11/RigidExtension.lean",
+        "LocalPerfectoid/Questions/Q11/RigidAffineBase.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question11.solution"
@@ -1194,7 +1211,7 @@
       "number": 18,
       "title": "The trace test on a completed tower",
       "status": "partial",
-      "scope": "Lean constructs the frame tower and proves the trace test for continuous integral p-adic monodromy over connected Spec A. For complete stably uniform Tate bases it also uses the automorphism group of the fibre functor on global finite \u00e9tale affinoid covers with all adic morphisms. The comparison with arbitrary analytic local systems remains.",
+      "scope": "Lean constructs the frame tower and proves the trace test for continuous integral p-adic monodromy over connected Spec A. It treats global finite étale affinoid covers with all adic morphisms and proves binary gluing of finite étale Huber pairs over complete stably uniform Tate rings. The comparison with arbitrary analytic local systems remains.",
       "challenge": "LocalPerfectoid/Questions/Q18/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q18/Solution.lean",
       "proof_modules": [
@@ -1208,6 +1225,19 @@
         "LocalPerfectoid/Questions/Q18/Huber.lean",
         "LocalPerfectoid/Questions/Q18/Plus.lean",
         "LocalPerfectoid/Questions/Q18/Adic.lean",
+        "LocalPerfectoid/Questions/Q18/Small.lean",
+        "LocalPerfectoid/Questions/Q18/Correct.lean",
+        "LocalPerfectoid/Questions/Q18/Patching.lean",
+        "LocalPerfectoid/Questions/Q18/Detect.lean",
+        "LocalPerfectoid/Questions/Q18/Descend.lean",
+        "LocalPerfectoid/Questions/Q18/LaurentPatch.lean",
+        "LocalPerfectoid/Questions/Q18/RationalPushout.lean",
+        "LocalPerfectoid/Questions/Q18/PairChange.lean",
+        "LocalPerfectoid/Questions/Q18/AlgebraGlue.lean",
+        "LocalPerfectoid/Questions/Q18/Recover.lean",
+        "LocalPerfectoid/Questions/Q18/PairGlue.lean",
+        "LocalPerfectoid/Questions/Q18/CoverGlue.lean",
+        "LocalPerfectoid/Questions/Q18/LaurentSquare.lean",
         "LocalPerfectoid/Questions/Q18/Completion.lean"
       ],
       "solution_declarations": [
@@ -1221,7 +1251,7 @@
       "number": 20,
       "title": "Seminormal integral extensions",
       "status": "partial",
-      "scope": "Lean proves uniform completion in characteristic p, for split equations, for equations split by perfectoid finite-group covers and for full Kummer algebras of units with p invertible. It proves integral approximation with p-torsion, perfectoidness of quotients by closures of radicals and descent through collisions. General nonsplit covers remain.",
+      "scope": "Lean proves uniform completion in characteristic p, for split equations and for equations split by perfectoid finite-group covers. With p invertible it also treats full Kummer algebras of units, sums of tame radicals and cyclic actions with enough roots of unity, including involutions at odd primes. The sharp integral approximation allows p-torsion. General nonsplit extensions remain.",
       "challenge": "LocalPerfectoid/Questions/Q20/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q20/Solution.lean",
       "proof_modules": [
@@ -1273,7 +1303,23 @@
         "LocalPerfectoid/Questions/Q20/ReducedTrace.lean",
         "LocalPerfectoid/Questions/Q20/LatticeTrace.lean",
         "LocalPerfectoid/Questions/Q20/ScaledRoot.lean",
-        "LocalPerfectoid/Questions/Q20/KummerPerfect.lean"
+        "LocalPerfectoid/Questions/Q20/KummerPerfect.lean",
+        "LocalPerfectoid/Questions/Q20/DeepSeed.lean",
+        "LocalPerfectoid/Questions/Q20/DeepPhase.lean",
+        "LocalPerfectoid/Questions/Q20/DeepChain.lean",
+        "LocalPerfectoid/Questions/Q20/DeepApprox.lean",
+        "LocalPerfectoid/Questions/Q20/DeepNear.lean",
+        "LocalPerfectoid/Questions/Q20/DeepStage.lean",
+        "LocalPerfectoid/Questions/Q20/DeepLimit.lean",
+        "LocalPerfectoid/Questions/Q20/DeepArrays.lean",
+        "LocalPerfectoid/Questions/Q20/DeepWeighted.lean",
+        "LocalPerfectoid/Questions/Q20/Sharp.lean",
+        "LocalPerfectoid/Questions/Q20/SwanDivision.lean",
+        "LocalPerfectoid/Questions/Q20/TameFraction.lean",
+        "LocalPerfectoid/Questions/Q20/TamePrecision.lean",
+        "LocalPerfectoid/Questions/Q20/TameSum.lean",
+        "LocalPerfectoid/Questions/Q20/TameCyclic.lean",
+        "LocalPerfectoid/Questions/Q20/TameAction.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question20.solution",
@@ -1393,7 +1439,7 @@
       "number": 25,
       "title": "Perfectoid dynamical towers",
       "status": "partial",
-      "scope": "Lean proves a fixed-precision criterion for the canonical completion and globally dense affinoid tilde-limits of finite injective self-maps of reduced strict affinoids. The generic field test is necessary and is also sufficient for distinguished presentations, including singular and reducible cases. The polydisc has a Jacobian test. The general rigid-space question remains.",
+      "scope": "Lean proves a fixed-precision test on the original power-bounded ring for any finite endomorphism of a nonzero strict affinoid over a perfectoid field and globally dense affinoid tilde-limits. The bounded generic-field test is necessary and is sufficient given a distinguished presentation, also after finite Galois extension to a perfectoid field on a reduced iterate image. The general rigid-space question remains.",
       "challenge": "LocalPerfectoid/Questions/Q25/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q25/Solution.lean",
       "proof_modules": [
@@ -1406,7 +1452,20 @@
         "LocalPerfectoid/Questions/Q25/Affinoid.lean",
         "LocalPerfectoid/Questions/Q25/Stationary.lean",
         "LocalPerfectoid/Questions/Q25/Necessary.lean",
-        "LocalPerfectoid/Questions/Q25/Paths.lean"
+        "LocalPerfectoid/Questions/Q25/Paths.lean",
+        "LocalPerfectoid/Questions/Q25/Eventual.lean",
+        "LocalPerfectoid/Questions/Q25/EventualPaths.lean",
+        "LocalPerfectoid/Questions/Q25/Image.lean",
+        "LocalPerfectoid/Questions/Q25/Precision.lean",
+        "LocalPerfectoid/Questions/Q25/StableFibre.lean",
+        "LocalPerfectoid/Questions/Q25/DeepRoots.lean",
+        "LocalPerfectoid/Questions/Q25/IntegralAscent.lean",
+        "LocalPerfectoid/Questions/Q25/Extension.lean",
+        "LocalPerfectoid/Questions/Q25/Orbit.lean",
+        "LocalPerfectoid/Questions/Q25/FiniteDescent.lean",
+        "LocalPerfectoid/Questions/Q25/ScalarAction.lean",
+        "LocalPerfectoid/Questions/Q25/ScalarCriterion.lean",
+        "LocalPerfectoid/Questions/Q25/Criterion.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question25.solution"

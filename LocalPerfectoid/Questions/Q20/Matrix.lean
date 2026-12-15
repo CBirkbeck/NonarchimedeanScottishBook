@@ -12,16 +12,16 @@ open ScottishTwenty.Fourier Polynomial Finset
 
 universe u
 variable {p : ℕ} [hp : Fact p.Prime] {S R : Type u} [CommRing S] [CommRing R] [Algebra S R]
-    {D : Data p S} {N M : Node D R} {Z : Roots p (PadicAlgCl p)}
+    {cut : ℕ} {D : Data p S} {N M : Node D R cut} {Z : Roots p (PadicAlgCl p)}
     {B : Type*} [CommRing B] [Algebra S B] {n : ℕ}
     {ρ : R →+* B} {φ : PadicAlgCl p →+* B} {U : B} {α : ℚ_[p] →+* R}
     (hφ : ∀ r, φ (algebraMap ℚ_[p] (PadicAlgCl p) r) = ρ (α r))
 local notation "η" => algebraMap S B
 
-lemma Weight.product_bound {x y : B} (hx : Weight D n x) (hy : Weight D n y) :
-    IsIntegral S (η (D.t 3)*(x*y)) := by
-  have he : η (D.t 3)*(x*y) = η (D.t 4)^(p-2) * (η (D.t 4)*x) * (η (D.t 4)*y) := by
-    have ht : η (D.t 3) = η (D.t 4)^(p-2) * η (D.t 4) * η (D.t 4) := by
+lemma Weight.product_bound {x y : B} (hx : Weight D cut n x) (hy : Weight D cut n y) :
+    IsIntegral S (η (D.t cut)*(x*y)) := by
+  have he : η (D.t cut)*(x*y) = η (D.t (cut+1))^(p-2) * (η (D.t (cut+1))*x) * (η (D.t (cut+1))*y) := by
+    have ht : η (D.t cut) = η (D.t (cut+1))^(p-2) * η (D.t (cut+1)) * η (D.t (cut+1)) := by
       rw [← pow_succ,← pow_succ,show p-2+1+1 = p by have := hp.out.two_le;omega,
         ← map_pow,D.roots]
     rw [ht]
@@ -31,7 +31,7 @@ lemma Weight.product_bound {x y : B} (hx : Weight D n x) (hy : Weight D n y) :
 
 lemma Split.expandMonomial (h : Split Z (N.grow n) (n+1) False ρ φ U) :
     ∃ (δ : Type) (_ : Fintype δ) (k : δ → ℕ) (w : δ → B),
-      (∀ i, Weight D (n+1) (w i)) ∧ (∑ i, w i) = 1 ∧
+      (∀ i, Weight D cut (n+1) (w i)) ∧ (∑ i, w i) = 1 ∧
       ∀ y ∈ H (PadicAlgCl p) p (n+1),
         ρ (N.monomialTable Z y) = ∑ i, w i*(φ (y^(k i))*U^(Z.code (n+1) y)) := by
   obtain ⟨δ,_,f,k,w,_,_,hx,hw,hs,hP⟩ := h
@@ -44,7 +44,7 @@ lemma Split.expandMonomial (h : Split Z (N.grow n) (n+1) False ρ φ U) :
 include hφ in
 lemma Split.expandScalar (h : Split Z (M.grow n) (n+1) True ρ φ 1) :
     ∃ (δ : Type) (_ : Fintype δ) (σ : δ → PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) (w : δ → B),
-      (∀ i, Weight D (n+1) (w i)) ∧ (∑ i, w i) = 1 ∧
+      (∀ i, Weight D cut (n+1) (w i)) ∧ (∑ i, w i) = 1 ∧
       ∀ z ∈ Subfield.closure (H (PadicAlgCl p) p (n+1) : Set _),
         ρ (M.scalarTable Z α z) = ∑ i, w i*φ (σ i z) := by
   obtain ⟨δ,_,f,k,w,hf,hk,hx,hw,hs,hP⟩ := h

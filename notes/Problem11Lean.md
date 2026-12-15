@@ -63,7 +63,7 @@ If the extended inclusion were an open immersion, its admissible open image woul
 
 [ElevenAtlas](../LocalPerfectoid/Questions/Q11/ElevenAtlas.lean) describes the union glued along full intersections by local analytic lifts on finite affinoid covers. Lifts are unique on each piece and agree on overlaps. The theorem identifying open immersion with the affinoid test allows an arbitrary admissible open image, with no restriction on the cardinality or type of its witnessing cover.
 
-[ElevenMain](../LocalPerfectoid/Questions/Q11/ElevenMain.lean) checks the closed diagonals, the mapping property of scalar extension on the bidisc, charts and overlaps, and compatibility with restrictions, as well as the positive and negative tests. The formal language is that of separated Laurent atlases and their functors on strict affinoids. The identification of this presentation with the usual glued classical rigid spaces uses the standard gluing description explained above. No comparison functor to a separately implemented general category of classical rigid spaces is claimed.
+[ElevenMain](../LocalPerfectoid/Questions/Q11/ElevenMain.lean) checks the closed diagonals, the mapping property of scalar extension on the bidisc, charts and overlaps, and compatibility with restrictions, as well as the positive and negative tests. The formal language is that of separated Laurent atlases and their functors on strict affinoids. Sections 11 and 12 identify the glued spaces and their scalar extensions in the category of sheaves with representable open atlases.
 
 ## 5. Comparison with the strong classical site
 
@@ -277,9 +277,96 @@ checking all other arrows by separatedness proves
 of §8 with the original coordinate rings on every affinoid subdomain,
 naturally under restriction.
 
-This completes the sheaf comparison needed for the pasted spaces in
-Problem 11. The verified scalar-extension statement concerns the
-polydisc, the Laurent charts, their overlaps and the compatible maps
-between them. A general category of classical rigid spaces with a
-scalar-extension functor, together with an identification of its values
-on these diagrams, remains outside this formalisation.
+## 11. Rigid spaces on the big affinoid site
+
+We use the sheaf definition of classical rigid spaces. The test objects
+are all strict affinoids over the ground field. The arrows are opposite
+to algebra homomorphisms and the basic covers are finite affinoid
+subdomain covers. By §10, a compatible family of homomorphisms into
+the rings of a cover glues uniquely. Glue each value and check the
+ring operations and scalar action by uniqueness. This proves
+`Rigid.points_isSheaf`, including for nonreduced affinoids.
+
+A morphism is an open immersion if its pullback along every affinoid
+test is the inclusion of an admissible open. We use Tau Ceti's strong
+G-topology for these opens. Explicitly, the morphism is injective on
+tests, and after any such pullback the test maps in its image are
+exactly those with pointwise image in the indicated open.
+`Rigid.Space` is the full category of sheaves admitting a covering by
+representable open subspaces. To be a covering, every affinoid test
+must locally factor through the charts on a finite affinoid cover.
+
+The functor of §4 gives a sheaf by subcanonicity and locality of the
+lifting condition. The Laurent charts give representable open
+subspaces. On each test, pull back a finite initial segment covering
+its image. The combined Laurent inequalities represent the actual
+pairwise pullbacks. The product calculations of §4 then prove closedness
+of the diagonal. More generally `Rigid.Atlas.coequalizer` proves the
+gluing property against arbitrary rigid targets. On a test, glue the
+given maps after local factorisation through charts. The overlap
+condition gives independence of the factorisation. Pulling back these
+finite covers proves naturality and uniqueness.
+
+`Rigid.open_iff_analytic` identifies the open immersion condition on
+these morphisms with open embedding of the pasted strong G-space
+equipped with its analytic sheaf. On each chart, overlap and covered
+Laurent subdomain, `Analytic.chartSections` identifies the full ring of
+analytic sections with its Laurent algebra. These identifications
+commute with restriction. With the affinoid topology the resulting
+maps on sections satisfy the Banach universal property of scalar
+extension (`Analytic.sectionExtension_isBaseChange`).
+
+## 12. The scalar extension functor on these spaces
+
+Let $Q$ be extension of affinoid algebras from $K$ to $L$. In
+`Rigid.affinoid_extension` a Tate presentation gives $Q(A)$ by extending
+the defining ideal. It represents continuous semilinear homomorphisms
+from $A$ to affinoid $L$-algebras. The universal property gives a functor
+on all strict affinoids. For a rigid $L$-space $Z$, write $Q^*Z$ for the
+presheaf $A\mapsto Z(Q(A))$. Scalar extension of $X$ is characterized by
+the bijections
+$$
+  \operatorname{Hom}_L(X_L,Z) \simeq \operatorname{Nat}(X,Q^*Z).
+$$
+Indeed a transformation on the right is equivalently an assignment of
+a point in $Z(B)$ to each $x\in X(A)$ and continuous semilinear map
+$A\to B$, natural under precomposition and postcomposition. Factor
+through $Q(A)$ in one direction and use the universal map in the other
+(`Rigid.AffineBase.comparison`).
+
+Here is the key check for the pasted atlas. A finite Laurent cover of
+$A$ remains a cover after any such map $A\to B$. If a point missed
+the cover, choose one violated inequality for each member. Fix
+$0<|c|<1$ in $K$. For a violation $|f|>1$, choose $m$ with
+$|cf^m|\ge 1$ at the point. For $|g|<1$ choose $m$ with
+$|c^{-1}g^m|\le 1$. These new closed inequalities give a nonempty
+Laurent domain over $B$. Its algebra receives the corresponding
+Laurent fraction algebra over $A$ by termwise coefficient extension
+and passage to the quotient. Hence the latter algebra is nonzero,
+giving a classical point of the original affinoid outside every member of the cover,
+a contradiction. This is `Rigid.Across.cover`. No restriction of a
+maximal ideal of $B$ to a maximal ideal of $A$ is needed.
+
+Thus the extended polydisc map carries the original sheaf into the
+enlarged atlas. For a test $A\to B$, pull back to $A$ a finite
+initial segment of charts covering that test. The same Laurent
+inequalities cover $B$, and the maps between the corresponding
+Laurent algebras commute with the structure maps. This proves
+`Rigid.test_cover`. Relative transformations out of the source are
+therefore determined on its charts by separatedness of the target
+sheaf. The affine universal property and compatibility on overlaps
+supply the desired maps on the enlarged charts, which glue uniquely.
+This proves `Rigid.family_universal`.
+
+`Rigid.Extended.scalarExtension` acts on all morphisms between spaces
+equipped with representing extensions. Forgetting this choice is full
+and faithful, and different choices are canonically isomorphic.
+`Rigid.AffineBase.universal` and `Rigid.AffineBase.naturality` give the
+displayed characterization and its compatibility with morphisms for
+any choice of $Q$. The polydisc and pasted space have these extensions
+unconditionally, and `Rigid.scalarExtension_inclusion` computes the
+functor on the morphism. Thus `ScottishEleven.problem11_rigid` gives
+a separated rigid open immersion whose scalar extension fails to be
+open. The proof needs no global existence theorem for extensions of
+unrelated rigid spaces. It uses the sheaf definition of rigid spaces
+throughout, with the above explicit comparison for these atlases.

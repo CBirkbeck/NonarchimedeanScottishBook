@@ -6,6 +6,7 @@ public import LocalPerfectoid.Questions.Q20.FourierApprox
 public import LocalPerfectoid.Questions.Q20.Applications
 public import LocalPerfectoid.Questions.Q20.Mono
 public import LocalPerfectoid.Questions.Q20.KummerPerfect
+public import LocalPerfectoid.Questions.Q20.TameAction
 public import LocalPerfectoid.Questions.Q20.TwentyDescentCover
 public import LocalPerfectoid.Questions.Q20.TwentyImproved
 public import LocalPerfectoid.Questions.Q20.TwentyImprovedQuotients

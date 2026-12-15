@@ -1,6 +1,8 @@
 # Problem 25 — Perfectoid dynamical towers
 
-Lean proves a fixed-precision criterion for the canonical completion and globally dense affinoid tilde-limits of finite injective self-maps of reduced strict affinoids. The generic field test is necessary and is also sufficient for distinguished presentations, including singular and reducible cases. The polydisc has a Jacobian test. The general rigid-space question remains.
+Lean proves a fixed-precision test on the original power-bounded ring for any finite endomorphism of a nonzero strict affinoid over a perfectoid field and globally dense affinoid tilde-limits. The bounded generic-field test is necessary and is sufficient given a distinguished presentation, also after finite Galois extension to a perfectoid field on a reduced iterate image. The general rigid-space question remains.
+
+[Precision.lean](Precision.lean) works on the original power-bounded ring. [Criterion.lean](Criterion.lean) proves the generic-field test using an iterate image after finite Galois base change. See [the affinoid proof](../../../notes/Problem25Affinoid.md).
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 

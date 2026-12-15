@@ -11,7 +11,7 @@ open scoped Classical
 
 universe u
 variable {p : ℕ} [hp : Fact p.Prime] {S R : Type u} [CommRing S] [CommRing R] [Algebra S R]
-    {D : Data p S} (N : Node D R) (Z : Roots p (PadicAlgCl p))
+    {cut : ℕ} {D : Data p S} (N : Node D R cut) (Z : Roots p (PadicAlgCl p))
 
 def projectMonomial (n : ℕ) (y : PadicAlgCl p) : R :=
   (N.grow n).proj ((N.grow n).x^(Z.code (n+1) y))

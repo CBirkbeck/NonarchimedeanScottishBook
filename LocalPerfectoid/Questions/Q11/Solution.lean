@@ -8,6 +8,9 @@ public import LocalPerfectoid.Questions.Q11.AffinoidSections
 public import LocalPerfectoid.Questions.Q11.Clopen
 public import LocalPerfectoid.Questions.Q11.Approx
 public import LocalPerfectoid.Questions.Q11.Refinement
+public import LocalPerfectoid.Questions.Q11.RigidScalar
+public import LocalPerfectoid.Questions.Q11.RigidExtension
+public import LocalPerfectoid.Questions.Q11.RigidAffineBase
 
 @[expose] public section
 noncomputable section

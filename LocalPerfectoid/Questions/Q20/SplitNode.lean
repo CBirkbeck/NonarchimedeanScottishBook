@@ -12,21 +12,21 @@ open Algebra (trace)
 
 universe u
 variable {p : ℕ} [hp : Fact p.Prime] {S R : Type u} [CommRing S] [CommRing R] [Algebra S R]
-    {D : Data p S} {N : Node D R} {B : Type*} [CommRing B] [Algebra S B]
+    {cut : ℕ} {D : Data p S} {N : Node D R cut} {B : Type*} [CommRing B] [Algebra S B]
     {ρ : R →+* B} (hρ : ∀ a, ρ (algebraMap S R a) = algebraMap S B a)
     {φ : PadicAlgCl p →+* B} {Z : Roots p (PadicAlgCl p)} {W : B} {n : ℕ} {prim : Prop}
 
 local notation "η" => algebraMap S B
 
-def Weight (D : Data p S) (n : ℕ) (x : B) : Prop :=
-  ∃ a : B, IsIntegral S a ∧ η (D.t 4)*x = η (D.t (n+4))*a
+def Weight (D : Data p S) (cut : ℕ) (n : ℕ) (x : B) : Prop :=
+  ∃ a : B, IsIntegral S a ∧ η (D.t (cut+1))*x = η (D.t (cut+1+n))*a
 
-def Split (Z : Roots p (PadicAlgCl p)) (N : Node D R) (n : ℕ) (prim : Prop)
+def Split (Z : Roots p (PadicAlgCl p)) (N : Node D R cut) (n : ℕ) (prim : Prop)
     (ρ : R →+* B) (φ : PadicAlgCl p →+* B) (W : B) : Prop :=
   ∃ (δ : Type) (_ : Fintype δ) (f : δ → N.A →+* B) (k : δ → ℕ) (w : δ → B),
   (∀ i r, f i (N.g r) = ρ r) ∧ (∀ i, prim → 0 < n ∧ ¬p ∣ k i) ∧
   (∀ i, f i N.x = φ (Z.root n)^(k i)*W) ∧
-  (∀ i, Weight D n (w i)) ∧ (∑ i, w i) = 1 ∧
+  (∀ i, Weight D cut n (w i)) ∧ (∑ i, w i) = 1 ∧
   ∀ a, ρ (N.proj a) = ∑ i, w i * f i a
 
 omit hp in
@@ -42,18 +42,18 @@ lemma integral_value (f : N.A →+* B) (hf : ∀ r, f (N.g r) = ρ r) (a : N.L) 
 
 include hρ in
 lemma integral_weight (f : N.Y →+* B) (hf : ∀ r, f (N.base (N.g r)) = ρ r) (n : ℕ) :
-    IsIntegral S (η (D.t (n+5)) * f (N.weight n)) := by
+    IsIntegral S (η (D.t (cut+1+n+1)) * f (N.weight n)) := by
   have h := integral_value (N := N.next n) hρ f hf ⟨_,N.weight_mem n⟩
-  change IsIntegral S (f (N.lift (N.i (D.t (n+5))) * N.weight n)) at h
+  change IsIntegral S (f (N.lift (N.i (D.t (cut+1+n+1))) * N.weight n)) at h
   rw [map_mul,RingHom.comp_apply,N.square,hf,hρ] at h
   exact h
 
-lemma Weight.step {x y : B} (hx : Weight D n x) (hy : IsIntegral S (η (D.t (n+5)) * y)) :
-    Weight D (n+1) (x*y) := by
+lemma Weight.step {x y : B} (hx : Weight D cut n x) (hy : IsIntegral S (η (D.t (cut+1+n+1)) * y)) :
+    Weight D cut (n+1) (x*y) := by
   obtain ⟨a,ha,he⟩ := hx
-  let t := η (D.t (n+5))
+  let t := η (D.t (cut+1+n+1))
   have ht : IsIntegral S t := isIntegral_algebraMap
-  have hf : η (D.t (n+4)) = t^(p-2)*t*t := by
+  have hf : η (D.t (cut+1+n)) = t^(p-2)*t*t := by
     rw [← pow_succ,← pow_succ,show p-2+1+1 = p by have := hp.out.two_le;omega,
       show t = _ from rfl,← map_pow,D.roots]
   refine ⟨t^(p-2)*a*(t*y),((ht.pow _).mul ha).mul hy,?_⟩
@@ -62,7 +62,7 @@ lemma Weight.step {x y : B} (hx : Weight D n x) (hy : IsIntegral S (η (D.t (n+5
   ring
 
 omit hp in
-lemma Weight.bound {x : B} (hx : Weight D n x) : IsIntegral S (η (D.t 4)*x) := by
+lemma Weight.bound {x : B} (hx : Weight D cut n x) : IsIntegral S (η (D.t (cut+1))*x) := by
   obtain ⟨a,ha,he⟩ := hx
   rw [he]
   exact isIntegral_algebraMap.mul ha

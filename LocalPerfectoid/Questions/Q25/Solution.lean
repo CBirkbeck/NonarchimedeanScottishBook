@@ -3,6 +3,7 @@ module
 public import LocalPerfectoid.Questions.Q25.Challenge
 public import LocalPerfectoid.Questions.Q25.Permutation
 public import LocalPerfectoid.Questions.Q25.Paths
+public import LocalPerfectoid.Questions.Q25.Criterion
 public import LocalPerfectoid.Questions.Q25.TwentyFivePoint
 public import LocalPerfectoid.Questions.Q25.TwentyFiveComponents
 public import LocalPerfectoid.Questions.Q25.TwentyFiveConductor

@@ -27,16 +27,16 @@ theorem invert_degree (p : ℕ) [Fact p.Prime] (S : Type u) [CommRing S] [IsInte
 /-- Retractions at every positive level, obtained by independently
 projecting the Kummer monomial and the cyclotomic coefficient. The
 resulting matrix is fixed once and for all, before choosing the level. -/
-theorem trace_formula (D : Data p S) (R : Type u) [CommRing R] [Nontrivial R] [Algebra S R]
+theorem trace_formula_at (cut : ℕ) (D : Data p S) (R : Type u) [CommRing R] [Nontrivial R] [Algebra S R]
     [IsLocalization.Away (p:S) R] (Z : Roots p (PadicAlgCl p)) (x : Sˣ) :
-    ∃ T : PadicAlgCl p → PadicAlgCl p → R, TraceFormula D Z x.val T := by
+    ∃ T : PadicAlgCl p → PadicAlgCl p → R, TraceFormulaAt cut D Z x.val T := by
   have hR : IsUnit (p:R) := by
     rw [← map_natCast (algebraMap S R)]
     exact IsLocalization.Away.algebraMap_isUnit _
   obtain ⟨α,hα⟩ := rational_constants (S := S) hR
   obtain ⟨κ,hκ⟩ := invert_degree p S
-  let N := basic D hR x
-  let M := cyclo D hR κ
+  let N := basic D hR x cut
+  let M := cyclo D hR κ cut
   refine ⟨fun y z ↦ N.monomialTable Z y * M.scalarTable Z α z,?_⟩
   rintro (_|n) hn
   · omega
@@ -44,8 +44,8 @@ theorem trace_formula (D : Data p S) (R : Type u) [CommRing R] [Nontrivial R] [A
   let := ρ.toAlgebra
   let := (ρ.comp (algebraMap S R)).toAlgebra
   have hbase : ∀ a, ρ (algebraMap S R a) = algebraMap S B a := fun _ ↦ rfl
-  have h₁ := split_basic (D := D) hR ρ hbase φ Z x n U hU
-  have h₂ := split_scalar (D := D) hR κ hκ ρ hbase φ Z n
+  have h₁ := split_basic (cut := cut) (D := D) hR ρ hbase φ Z x n U hU
+  have h₂ := split_scalar (cut := cut) (D := D) hR κ hκ ρ hbase φ Z n
   obtain ⟨δ,_,k,w,hw,hs,hF⟩ := h₁.expandMonomial
   obtain ⟨ε,_,σ,v,hv,ht,hG⟩ := h₂.expandScalar hφ
   refine ⟨B,inferInstance,inferInstance,inferInstance,IsScalarTower.of_algebraMap_eq
@@ -66,6 +66,11 @@ theorem trace_formula (D : Data p S) (R : Type u) [CommRing R] [Nontrivial R] [A
     intro j _
     rw [map_mul]
     ring
+
+theorem trace_formula (D : Data p S) (R : Type u) [CommRing R] [Nontrivial R] [Algebra S R]
+    [IsLocalization.Away (p:S) R] (Z : Roots p (PadicAlgCl p)) (x : Sˣ) :
+    ∃ T : PadicAlgCl p → PadicAlgCl p → R, TraceFormula D Z x.val T := by
+  exact trace_formula_at 3 D R Z x
 
 /-- The approximation constants are independent of S, x and z. This
 includes mixed characteristic, characteristic p, and p-torsion. -/

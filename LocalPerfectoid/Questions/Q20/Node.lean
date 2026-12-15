@@ -14,7 +14,7 @@ universe u
 /-- A single ring in the Kummer tower with its integral subring and the
 base map. The lattice map need not be injective at level zero. -/
 structure Node {p : ℕ} {S : Type u} [CommRing S] (D : Data p S)
-    (R : Type u) [CommRing R] [Algebra S R] where
+    (R : Type u) [CommRing R] [Algebra S R] (cut : ℕ) where
   A : Type u
   L : Type u
   [ringA : CommRing A]
@@ -35,10 +35,10 @@ namespace Node
 attribute [instance] ringA ringL nontriv
 
 variable {p : ℕ} [hp : Fact p.Prime] {S R : Type u} [CommRing S] [CommRing R] [Algebra S R]
-    {D : Data p S} (N : Node D R)
+    {cut : ℕ} {D : Data p S} (N : Node D R cut)
 
 omit hp in
-def start [Nontrivial R] (D : Data p S) (hu : IsUnit (p:R)) (x : Sˣ) : Node D R where
+def start [Nontrivial R] (D : Data p S) (hu : IsUnit (p:R)) (x : Sˣ) (cut : ℕ) : Node D R cut where
   A := R
   L := S
   punit := hu
@@ -75,7 +75,7 @@ lemma root_unit : IsUnit (⟨N.y,N.data.mem_root hp.out N.lift N.z N.y N.unit_p�
   obtain ⟨w,hw,he⟩ := N.data.inverse_mem hp.out N.lift N.z N.y N.unit_p N.y_pow
   exact IsUnit.of_mul_eq_one ⟨w,hw⟩ (Subtype.ext he)
 
-def extend (P : N.Y → N.A) : Node D R where
+def extend (P : N.Y → N.A) : Node D R cut where
   A := N.Y
   L := N.newL
   nontriv := N.injective.nontrivial
@@ -99,15 +99,15 @@ theorem trace_exists (m : ℕ) (hm : 0 < m) :
   rw [Algebra.smul_def] at h
   exact ⟨v,hv,h⟩
 
-def weight (n : ℕ) := (N.trace_exists (n+5) (by omega)).choose
+def weight (n : ℕ) := (N.trace_exists (cut+1+n+1) (by omega)).choose
 def weighted (n : ℕ) (x : N.Y) := trace N.A N.Y (N.weight n * x)
 def next (n : ℕ) := N.extend (N.weighted n)
 
 lemma trace_weight (n : ℕ) : trace N.A N.Y (N.weight n) = 1 :=
-  (N.trace_exists (n+5) (by omega)).choose_spec.1
+  (N.trace_exists (cut+1+n+1) (by omega)).choose_spec.1
 
-lemma weight_mem (n : ℕ) : N.lift (N.i (D.t (n+5))) * N.weight n ∈ N.newL :=
-  (N.trace_exists (n+5) (by omega)).choose_spec.2
+lemma weight_mem (n : ℕ) : N.lift (N.i (D.t (cut+1+n+1))) * N.weight n ∈ N.newL :=
+  (N.trace_exists (cut+1+n+1) (by omega)).choose_spec.2
 
 lemma next_base (n : ℕ) (a : N.A) :
     (N.next n).proj (N.base a) = N.proj a := by

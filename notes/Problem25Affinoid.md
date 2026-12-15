@@ -1,5 +1,7 @@
 # Problem 25. Testing a stationary affinoid tower
 
+The first two sections establish the result for injective dynamics on a reduced affinoid. The last two sections remove those restrictions and treat Galois scalar extension.
+
 Let $A$ be a nonzero reduced strict affinoid over a perfectoid field $K$ of residue characteristic $p$. Let $f:A\to A$ be a finite injective $K$-algebra homomorphism. Flatness is unnecessary for the results here. Use $A^\circ$ as plus ring. Write $B$ for the separated completion of the stationary colimit with the topology given by the union of the power-bounded subrings.
 
 ## A fixed precision for all reduced strict affinoids
@@ -38,6 +40,22 @@ The proof uses Tau Ceti's finite generation and Nagata theorems for the canonica
 
 [Necessary.lean](../LocalPerfectoid/Questions/Q25/Necessary.lean) reduces the fixed-precision condition modulo topologically nilpotent elements. For the converse, [Affinoid.lean](../LocalPerfectoid/Questions/Q25/Affinoid.lean) uses a distinguished quotient. Lifting the finitely many coordinate roots gives finitely many errors of spectral seminorm strictly less than one. A common scalar $w$ can be chosen with $|w|^p$ at least all these seminorms. The quotient on power-bounded elements transfers generation modulo $w^p$ from the integral Tate algebra. Scalar Frobenius surjectivity at that precision completes the proof.
 
-## Scope
+## Arbitrary finite endomorphisms
 
-The [original boundary argument](https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/64e11e0b3169ff7e26139a4111f6385aff1c42cc/notes/Problem25Boundary.md) proposes a geometric criterion after finite scalar extension. The statements above use the original field. Sufficiency of the bounded test without the specified quotient, comparison after scalar extension, reduction to the eventual image for arbitrary endomorphisms and passage from only local density on a general rigid-space limit remain separate issues.
+Let $A$ be a strict affinoid over a perfectoid field $K$, with the full plus ring, and let $f$ be any finite $K$-algebra endomorphism. The fixed-precision test works verbatim on the original $A^\circ$, including nilpotents and components lost under iteration. For $w$ as above, `Eventual.affinoid_iff_precision` proves
+$$
+  \operatorname{AffinoidLimit}(f,p)\quad\Longleftrightarrow\quad
+  \forall x\in A^\circ\ \exists m\ge0,\ y\in A^\circ,\quad f^m(x)-y^p\in w^p A^\circ .
+$$
+
+For every $n$ put $J_n=(f^n)^{-1}(\sqrt{0})$ and $Q_n=A/J_n$. These ideals stabilise by noetherianity. The induced map on each $Q_n$ is finite, and injective once $J_n=J_{n+1}$. The iterate $f^n$ factors from $Q_n$ to $A_{\mathrm{red}}$. Contraction of sup seminorms shows that every representative of an integral class becomes integral after $n$ steps. Each valuation in a compatible path has support containing $J_n$. The extra plus-ring inequalities on the quotient hold by moving $n$ steps along the path. This gives a homeomorphism on all paths, including higher-rank valuations. Every map to a perfectoid limit kills $J_n$ by reducedness and compatibility. Both the plus condition and global density pass to the quotient, proving `Eventual.image_iff`. To lift divisibility by $w^p$ from the quotient, divide in $A$ first and use the same integrality observation. This gives the displayed test on $A^\circ$.
+
+## A test intrinsic to the original special fibre
+
+On $D=A^\circ/A^{\circ\circ}$ stabilise the kernels of the iterates of $\sigma$. Apply the bounded generic-field test above to $D/\ker(\sigma^m)$ at any stabilising $m$. This gives `Eventual.Condition`. The analytic quotient and canonical reduction need not commute for this argument. The test is necessary for every nonzero strict affinoid. It is sufficient if $A$ has a distinguished presentation, or if some reduced iterate image admits such a presentation after finite Galois scalar extension to a perfectoid field. The latter statement is `Eventual.criterion_galois`.
+
+Here is the key ascent observation. If $D\to E$ is integral and equivariant, $E$ reduced Nagata of characteristic $p$, and Frobenius is onto on the stationary colimit of $D$, it is onto on the stationary colimit of $E$. Choose a monic equation of degree $d$ for $x\in E$. After a common iterate the coefficients have $p^{d+r}$-th roots for any specified $r$. In a generic field $L$ of $E$ the image of this iterate of $x$ has minimal polynomial over $L^{p^{d+r}}$ of the form $T^{p^s}-a$ with $p^s\le d$. Hence it has a $p^r$-th root in $L$. Choose $r$ one larger than the common height bound in the simultaneous normalization. The tuple of generic roots then gives a regular $p$-th root by raising to $p^{r-1}$. This proves `Eventual.integral_ascent` without assuming that either transition is injective.
+
+For descent take the actual algebraic tensor product with the Galois field. A trace-one scalar shows that the invariants equal the original algebra in every characteristic. Work at a sufficiently late finite stage. Write $p^k$ for the $p$-part of the group order, $N=p^{k+1}$ and choose $t=w^p$ with $t^N\mid p$. Iterated approximation upstairs gives $y^N\equiv f^m(x)\bmod t^N$ for an invariant $x$. Every conjugate of $y$ agrees with $y$ modulo $t$, by integral closedness of the power-bounded subring in the ambient ring. The orbit-polynomial argument from Problem 3 gives an invariant $z\equiv y^{p^k}\bmod t$. Thus $z^p\equiv f^m(x)\bmod t$, and cancellation descends divisibility. This proof of scalar descent does not need compatibility of completed tensor products with the tower.
+
+The bounded criterion still takes a distinguished presentation as input in Lean. Existence after finite extension and the passage from local to global density for a general rigid-space tilde-limit remain separate. The fixed-precision criterion has no presentation hypothesis.

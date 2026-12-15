@@ -5,6 +5,7 @@ public import LocalPerfectoid.Questions.Q18.Affinoid
 public import LocalPerfectoid.Questions.Q18.Huber
 public import LocalPerfectoid.Questions.Q18.Plus
 public import LocalPerfectoid.Questions.Q18.Adic
+public import LocalPerfectoid.Questions.Q18.LaurentSquare
 public import LocalPerfectoid.Questions.Q18.EighteenTower
 public import LocalPerfectoid.Questions.Q18.EighteenMain
 public import LocalPerfectoid.Questions.Q18.EighteenEtale

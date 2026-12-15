@@ -56,7 +56,7 @@ The splitting field can be enlarged after the projection has been
 computed, so the cyclotomic embeddings may be taken on the entire
 algebraic closure. Only values of the matrix coefficients on finite
 cyclotomic subfields are prescribed. -/
-def TraceFormula (D : Kummer.Data p S) (Z : Roots p (PadicAlgCl p)) (u : S)
+def TraceFormulaAt (cut : ℕ) (D : Kummer.Data p S) (Z : Roots p (PadicAlgCl p)) (u : S)
     (T : PadicAlgCl p → PadicAlgCl p → R) : Prop :=
   ∀ s : ℕ, 1 ≤ s → ∃ (B : Type (max u v)) (_ : CommRing B) (_ : Algebra R B) (_ : Algebra S B)
     (_ : IsScalarTower S R B), Function.Injective (algebraMap R B) ∧
@@ -67,9 +67,12 @@ def TraceFormula (D : Kummer.Data p S) (Z : Roots p (PadicAlgCl p)) (u : S)
       (∀ r, φ (algebraMap ℚ_[p] (PadicAlgCl p) (PadicInt.Coe.ringHom r)) =
         algebraMap S B (ψ r)) ∧
       (∑ l, w l) = 1 ∧
-      (∀ l, IsIntegral S (algebraMap S B (D.t 3)*w l)) ∧
+      (∀ l, IsIntegral S (algebraMap S B (D.t cut)*w l)) ∧
       (∀ y ∈ H (PadicAlgCl p) p s, ∀ z ∈ Subfield.closure (H (PadicAlgCl p) p s : Set _),
         algebraMap R B (T y z) = ∑ l, w l*(φ (y^(t l)*σ l z)*U^(Z.code s y)))
+
+abbrev TraceFormula (D : Kummer.Data p S) (Z : Roots p (PadicAlgCl p)) (u : S)
+    (T : PadicAlgCl p → PadicAlgCl p → R) := TraceFormulaAt 3 D Z u T
 
 variable [IsLocalization.Away (p:S) R]
 local notation "μ" => algebraMap S R
