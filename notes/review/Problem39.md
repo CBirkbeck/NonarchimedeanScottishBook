@@ -1,6 +1,6 @@
 # Problem 39. A criterion using powers of finitely generated ideals
 
-See also the [finite-module version](Problem39Modules.md), which makes the choice of a refinement uniform over cohomology classes.
+A different [intrinsic criterion using simultaneous unit tests](../Problem39Intrinsic.md) is proved in Lean for Tate affinoids, including nonreduced ones. See also the [finite-module version](Problem39Modules.md), which makes the choice of a refinement uniform over cohomology classes.
 
 **Proposed answer.** The condition can be expressed in the abstract ring $A$, without choosing a norm, a coefficient field, a ring of definition, a plus-ring or a pseudo-uniformizer. The test below uses roots of units, products and powers of finitely generated ideals, and solvability of finite systems of linear equations with ideal-membership conditions. It is a uniform criterion quantified over finite lists of arbitrary length. It does not purport to give a finite algorithm or identify a familiar class of singularities. The proof works in both characteristics and detects all degrees through any prescribed $j$. This is a mathematical proof for independent review, without Lean verification.
 

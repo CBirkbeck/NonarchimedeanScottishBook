@@ -104,7 +104,7 @@ The [challenge](LocalPerfectoid/Questions/Q30/Challenge.lean) now states both th
 
 [Strong.lean](LocalPerfectoid/Questions/Q30/Strong.lean) proves noetherianity of all the completed restricted power series rings in Tau Ceti's definition. [Analytic.lean](LocalPerfectoid/Questions/Q30/Analytic.lean) gives a nonnoetherian stalk in the analytic affinoid adic space for every ring of integral elements. [Dimension.lean](LocalPerfectoid/Questions/Q30/Dimension.lean) proves that every quotient of the domain by a nonzero ideal is Artinian. The finer description of the stalk in the [mathematical note](notes/Problem30Stalk.md) and the uniform variant remain outside the Lean theorem.
 
-## Additional results on 16, 18, 20, 21, 25 and 39
+## Additional results on 16, 18, 20, 21 and 25
 
 The [proof guide](notes/SevenQuestions.md) distinguishes the earlier targets below from the extensions, including the conditional categorical quotient criteria, the canonical completed tower, fixed-ring descent, the Gauss path and the integral homotopy for product refinements.
 
@@ -128,7 +128,9 @@ The spectral version uses the original complete normed Tate rings with power-mul
 
 [Permutation.lean](LocalPerfectoid/Questions/Q25/Permutation.lean) proves an equivalence assuming a uniform analytic presentation, the reduction data, a faithful map of the reduction to a product of fields generating each field by fractions, the normalization hypotheses and an injective compatible endomorphism of that product. If there are $c$ fields of $p$-rank at most $d$, the test is that the $cd$-th iterate takes every element of the product to a $p$-th power in the product. This includes nontrivial permutations. Constructing all the data from a general rigid dynamical system remains open in Lean.
 
-## 39. Simultaneous equations for integral adic cohomology
+## 39. An intrinsic criterion and simultaneous equations for integral adic cohomology
+
+[Solution.lean](LocalPerfectoid/Questions/Q39/Solution.lean) proves `ScottishBook.Question39.intrinsic`. For a Tate affinoid $A$ over a complete nontrivially valued nonarchimedean field, with any plus-ring, each $H^i(\operatorname{Spa}(A,A^+),\mathcal O^+)$ for $1\le i\le j$ is killed by a topologically nilpotent unit if and only if [an explicit condition](notes/Problem39Intrinsic.md) on the commutative ring $A$ holds. The test uses units in the nonfield minimal prime quotients to recover the relevant subring, then tests cycles by product refinements. The theorem `criterion_congr` allows all abstract ring isomorphisms. No reducedness assumption is needed. The result is a quantified criterion, with no bound on the lengths of the lists.
 
 [Affinoid.lean](LocalPerfectoid/Questions/Q39/Affinoid.lean) starts with any Tate presentation of a complete ultrametric normed affinoid algebra over a complete nontrivially valued nonarchimedean field. It constructs the image $R$ of the integral Tate algebra and proves that $\operatorname{Spa}(B,R)=\operatorname{Spa}(B,B^\circ)$. [AffinoidCriterion.lean](LocalPerfectoid/Questions/Q39/AffinoidCriterion.lean) gives the equivalence with the simultaneous denominator-one equations over $R$, including for nonreduced algebras. For a finite range $1,\ldots,j$, one $N$ must work for every admissible list $f$, with one admissible auxiliary list $h$ for every cycle and every degree for that $f$. [PlusCriterion.lean](LocalPerfectoid/Questions/Q39/PlusCriterion.lean) extends this to every plus-ring and gives versions without a chosen pseudouniformizer. [PlusStep.lean](LocalPerfectoid/Questions/Q39/PlusStep.lean) bounds the change in exponent by one. For the canonical plus-ring there is no change. [AdicCriterion.lean](LocalPerfectoid/Questions/Q39/AdicCriterion.lean) gives a general version for coherent open presentation subrings of complete Hausdorff Tate rings with sheafy rational sections.
 

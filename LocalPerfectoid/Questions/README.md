@@ -2,9 +2,9 @@
 
 Every question has a directory. **Thirty-one questions have implemented results.** Thirty use the main Lean project and Question 7 retains its separately pinned upstream project. The other nine directories contain only a status README. Partial results are identified explicitly; a directory is not a claim that the full problem has been solved.
 
-The new or scoped-result catalogue covers **1, 2, 5, 7, 9, 11, 22, 23, 26, 28, 30, 32, 34, 35, 36, 37 and 40**, with the scope and attribution recorded in each folder and [STATEMENTS.md](../../STATEMENTS.md). Question 7 is the existing Birkbeck–Torzewski solution. This classification distinguishes the repository's result catalogue from prior known answers and partial formalizations; it is not an independent priority claim.
+The new or scoped-result catalogue covers **1, 2, 5, 7, 9, 11, 22, 23, 26, 28, 30, 32, 34, 35, 36, 37, 39 and 40**, with the scope and attribution recorded in each folder and [STATEMENTS.md](../../STATEMENTS.md). Question 7 is the existing Birkbeck–Torzewski solution. This classification distinguishes the repository's result catalogue from prior known answers and partial formalizations; it is not an independent priority claim.
 
-See [the six partial results and the solution to Question 30](../../notes/SevenQuestions.md) for exact scope, proofs and outstanding comparisons.
+See [the five partial results and the solutions to Questions 30 and 39](../../notes/SevenQuestions.md) for exact scope, proofs and outstanding comparisons.
 
 ## How to read a question
 
@@ -54,7 +54,7 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [36](Q36/README.md) | When an endomorphism is an automorphism | New/scoped result | [Challenge](Q36/Challenge.lean) · [Solution](Q36/Solution.lean) |
 | [37](Q37/README.md) | Excellence of a one-variable Tate algebra | New/scoped result | [Challenge](Q37/Challenge.lean) · [Solution](Q37/Solution.lean) |
 | [38](Q38/README.md) | Problem 38 | Not formalized here | [Status](Q38/README.md) |
-| [39](Q39/README.md) | Bounded integral cohomology | Partial result | [Challenge](Q39/Challenge.lean) · [Solution](Q39/Solution.lean) |
+| [39](Q39/README.md) | Bounded integral cohomology | New criterion | [Challenge](Q39/Challenge.lean) · [Solution](Q39/Solution.lean) |
 | [40](Q40/README.md) | Fibrewise perfectoid tilde-limits | New/scoped result | [Challenge](Q40/Challenge.lean) · [Solution](Q40/Solution.lean) |
 
 ## Verification

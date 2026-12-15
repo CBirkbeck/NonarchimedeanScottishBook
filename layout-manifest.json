@@ -1538,8 +1538,8 @@
     "39": {
       "number": 39,
       "title": "Bounded integral cohomology",
-      "status": "partial",
-      "scope": "Lean proves the simultaneous denominator-one criterion for integral adic cohomology of a Tate affinoid for every plus-ring. For all complete Hausdorff strongly noetherian Tate pairs the bound is independent of the plus-ring and has an array test on any open subring of power-bounded elements. The criterion on the abstract generic ring alone remains open in Lean.",
+      "status": "new ring-theoretic criterion",
+      "scope": "Lean characterizes bounded integral adic cohomology of a Tate affinoid by an explicit test on its abstract commutative ring. The answer is invariant under all ring isomorphisms and independent of the plus-ring. A Tate presentation gives a simultaneous denominator-one test. Both results include nonreduced algebras.",
       "challenge": "LocalPerfectoid/Questions/Q39/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q39/Solution.lean",
       "proof_modules": [
@@ -1630,13 +1630,24 @@
         "LocalPerfectoid/Questions/Q39/Stable.lean",
         "LocalPerfectoid/Questions/Q39/Change.lean",
         "LocalPerfectoid/Questions/Q39/PlusCriterion.lean",
-        "LocalPerfectoid/Questions/Q39/PlusStep.lean"
+        "LocalPerfectoid/Questions/Q39/PlusStep.lean",
+        "LocalPerfectoid/Questions/Q39/Interpolation.lean",
+        "LocalPerfectoid/Questions/Q39/Coordinate.lean",
+        "LocalPerfectoid/Questions/Q39/UnitBound.lean",
+        "LocalPerfectoid/Questions/Q39/Supports.lean",
+        "LocalPerfectoid/Questions/Q39/Isolated.lean",
+        "LocalPerfectoid/Questions/Q39/Projected.lean",
+        "LocalPerfectoid/Questions/Q39/Intrinsic.lean",
+        "LocalPerfectoid/Questions/Q39/ModelIso.lean",
+        "LocalPerfectoid/Questions/Q39/UnitTestIso.lean"
       ],
       "solution_declarations": [
-        "ScottishBook.Question39.solution"
+        "ScottishBook.Question39.solution",
+        "ScottishBook.Question39.intrinsic"
       ],
       "targets": [
-        "Statement"
+        "Statement",
+        "IntrinsicStatement"
       ]
     },
     "40": {

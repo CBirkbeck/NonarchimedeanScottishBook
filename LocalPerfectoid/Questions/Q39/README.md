@@ -1,10 +1,14 @@
 # Problem 39 — Bounded integral cohomology
 
-Lean proves the simultaneous denominator-one criterion for integral adic cohomology of a Tate affinoid for every plus-ring. For all complete Hausdorff strongly noetherian Tate pairs the bound is independent of the plus-ring and has an array test on any open subring of power-bounded elements. The criterion on the abstract generic ring alone remains open in Lean.
+Lean characterizes bounded integral adic cohomology of a Tate affinoid by an explicit test on its abstract commutative ring. The answer is invariant under all ring isomorphisms and independent of the plus-ring. A Tate presentation gives a simultaneous denominator-one test. Both results include nonreduced algebras.
 
-See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
+See the [intrinsic test and proof](../../../notes/Problem39Intrinsic.md) and [proof guide](../../../notes/SevenQuestions.md).
 
-[Challenge.lean](Challenge.lean) states the comparison proved in [Solution.lean](Solution.lean) by `ScottishBook.Question39.solution`.
+## Intrinsic criterion
+
+[Challenge.lean](Challenge.lean) states the cohomological question independently as `IntrinsicStatement`. It specifies multiplication on every open of the adic spectrum, then uses ordinary sheaf cohomology. [Solution.lean](Solution.lean) proves `ScottishBook.Question39.intrinsic` via the explicit `ring_criterion` and invariance theorem `criterion_congr`. The original finite-module comparison `solution` is also retained.
+
+[UnitBound.lean](UnitBound.lean) characterizes power-bounded elements in a nonfield affinoid domain by testing units on a finite list of multipliers and all positive powers. [Interpolation.lean](Interpolation.lean) and [Coordinate.lean](Coordinate.lean) prove the polynomial and Gauss norm bounds. [Projected.lean](Projected.lean) recovers a subring from the nonfield minimal prime quotients. It allows every scalar on the other components. [Supports.lean](Supports.lean) and [Isolated.lean](Isolated.lean) explain why this leaves the bound unchanged, even with nilpotents. [Intrinsic.lean](Intrinsic.lean) proves the cohomological equivalence, and [ModelIso.lean](ModelIso.lean) and [UnitTestIso.lean](UnitTestIso.lean) prove invariance under arbitrary ring isomorphisms.
 
 ## Denominator one for integral adic cohomology
 

@@ -1,6 +1,6 @@
 # Problem 39. A test with finite modules over a ring of definition
 
-See the [companion note](Problem39.md) for the initial criterion using only the abstract ring.
+See the [Lean-checked intrinsic unit test](../Problem39Intrinsic.md) for strict affinoids, including nonreduced rings. The [companion note](Problem39.md) gives an earlier approach.
 
 ## Statement
 
@@ -559,6 +559,8 @@ Condition (1) supplies a single $h$ over $R$ for $f'$. Given any $m$ put $r=\max
 $\pi^a(I'S)^b\subset (I')^b$ for every $b\ge0$ and $I'=(f_i')R$. Apply the test there, extend the solution to $S$, and undo the list scaling in source and target. This proves (7) with $w=\pi^{N+a}$, uniformly over $f$.
 
 ## 7. Recovering the ring of power-bounded elements
+
+An independent [proof by interpolation](../Problem39Intrinsic.md) is now formalised. It tests units against a finite list of multipliers simultaneously, works on the nonfield minimal prime quotients and allows all scalars on isolated zero-dimensional components. The arguments below describe other formulas.
 
 Here are two ways to make (7) independent of a choice of valued base. The first is a short intrinsic formula. The second is an independent argument specific to strictly affinoid algebras.
 

@@ -1240,6 +1240,7 @@ Mathlib.RingTheory.Nilpotent.Lemmas
 Mathlib.RingTheory.NoetherNormalization
 Mathlib.RingTheory.Noetherian.Basic
 Mathlib.RingTheory.Noetherian.Defs
+Mathlib.RingTheory.Noetherian.Nilpotent
 Mathlib.RingTheory.Noetherian.UniqueFactorizationDomain
 Mathlib.RingTheory.Norm.Defs
 Mathlib.RingTheory.Norm.Transitivity
