@@ -973,6 +973,7 @@ Mathlib.Logic.Function.DependsOn
 Mathlib.Logic.Function.Iterate
 Mathlib.Logic.Pairwise
 Mathlib.Logic.Small.Basic
+Mathlib.NumberTheory.Cyclotomic.Basic
 Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
 Mathlib.NumberTheory.Multiplicity
 Mathlib.NumberTheory.Padics.Complex
@@ -1249,6 +1250,7 @@ Mathlib.RingTheory.OrderOfVanishing.Basic
 Mathlib.RingTheory.Perfection
 Mathlib.RingTheory.PicardGroup
 Mathlib.RingTheory.Polynomial.Basic
+Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 Mathlib.RingTheory.Polynomial.DegreeLT
 Mathlib.RingTheory.Polynomial.Eisenstein.Basic
 Mathlib.RingTheory.Polynomial.Eisenstein.Distinguished

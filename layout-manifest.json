@@ -1139,12 +1139,17 @@
       "number": 16,
       "title": "Compact supports and quotient criteria",
       "status": "partial",
-      "scope": "The topological obstruction is unconditional. The two universal properties are proved for effective gluings with a locally compact equalizer test and the specified models. Instantiation for diamonds remains.",
+      "scope": "Lean constructs the twisted involution on a quasi-compact, non-quasi-separated analytic adic space covered by two affinoid perfectoids and proves its categorical quotient for arbitrary adic targets. The topological equalizer obstruction and abstract quotient criteria are verified. The diamond interpretation remains open in Lean.",
       "challenge": "LocalPerfectoid/Questions/Q16/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q16/Solution.lean",
       "proof_modules": [
         "LocalPerfectoid/Questions/Q16/SixteenMain.lean",
         "LocalPerfectoid/Questions/Q16/Quotient.lean",
+        "LocalPerfectoid/Questions/Q16/ProfiniteChart.lean",
+        "LocalPerfectoid/Questions/Q16/OpenGlue.lean",
+        "LocalPerfectoid/Questions/Q16/Twisted.lean",
+        "LocalPerfectoid/Questions/Q16/Probes.lean",
+        "LocalPerfectoid/Questions/Q16/AdicQuotient.lean",
         "LocalPerfectoid/Questions/Q16/SixteenAdvance.lean",
         "LocalPerfectoid/Questions/Q16/SixteenNextDescent.lean"
       ],
@@ -1200,7 +1205,7 @@
       "number": 20,
       "title": "Seminormal integral extensions",
       "status": "partial",
-      "scope": "The result holds in characteristic p and for absolutely integrally closed perfectoid Tate bases. The one-equation approximation descends through finite group actions under Frobenius surjectivity modulo p. The general nonsplit case remains.",
+      "scope": "The result holds in characteristic p and for absolutely integrally closed perfectoid Tate bases. Lean proves descent of the one-equation approximation through finite group actions, a quantitative cyclotomic Fourier approximation for every prime and integral trace bounds for Kummer extensions. General mixed-characteristic approximation and nonsplit descent remain.",
       "challenge": "LocalPerfectoid/Questions/Q20/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q20/Solution.lean",
       "proof_modules": [
@@ -1208,7 +1213,16 @@
         "LocalPerfectoid/Questions/Q20/TwentyCollision.lean",
         "LocalPerfectoid/Questions/Q20/TwentyImproved.lean",
         "LocalPerfectoid/Questions/Q20/TwentyDescentCover.lean",
-        "LocalPerfectoid/Questions/Q20/FixedApproximation.lean"
+        "LocalPerfectoid/Questions/Q20/FixedApproximation.lean",
+        "LocalPerfectoid/Questions/Q20/Kummer.lean",
+        "LocalPerfectoid/Questions/Q20/KummerTrace.lean",
+        "LocalPerfectoid/Questions/Q20/FourierRoots.lean",
+        "LocalPerfectoid/Questions/Q20/FourierFactors.lean",
+        "LocalPerfectoid/Questions/Q20/FourierSeed.lean",
+        "LocalPerfectoid/Questions/Q20/FourierPhase.lean",
+        "LocalPerfectoid/Questions/Q20/FourierChain.lean",
+        "LocalPerfectoid/Questions/Q20/FourierProduct.lean",
+        "LocalPerfectoid/Questions/Q20/FourierApprox.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question20.solution"

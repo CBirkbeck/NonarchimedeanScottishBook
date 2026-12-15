@@ -1,6 +1,7 @@
 module
 
 public import LocalPerfectoid.Questions.Q16.Quotient
+public import LocalPerfectoid.Questions.Q16.AdicQuotient
 public import LocalPerfectoid.Questions.Q16.SixteenAdvance
 public import LocalPerfectoid.Questions.Q16.SixteenNextDescent
 public import LocalPerfectoid.Questions.Q16.Challenge

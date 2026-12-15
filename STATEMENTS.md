@@ -108,11 +108,15 @@ The [challenge](LocalPerfectoid/Questions/Q30/Challenge.lean) now states both th
 
 The [proof guide](notes/SevenQuestions.md) distinguishes the earlier targets below from the extensions, including the conditional categorical quotient criteria, the canonical completed tower, fixed-ring descent, the Gauss path and the integral homotopy for product refinements.
 
-## 16. The topological obstruction
+## 16. The adic quotient and the topological obstruction
+
+[AdicQuotient.lean](LocalPerfectoid/Questions/Q16/AdicQuotient.lean) proves that for each proper support ideal containing all finite sets the twisted involution on the two-chart gluing admits the perfectoid Stone chart as its categorical quotient in adic spaces. The field can be any characteristic-$p$ perfectoid field. The source is analytic, quasi-compact and non-quasi-separated. [Probes.lean](LocalPerfectoid/Questions/Q16/Probes.lean) checks the extension from affinoid to arbitrary adic targets. This result does not imply either diamond criterion.
 
 [SixteenMain.lean](LocalPerfectoid/Questions/Q16/SixteenMain.lean) proves an obstruction to a simultaneous family of continuous comparisons. It applies to a locally compact topology on a kernel relation pulled back along **any** compact cover, with continuity of the diagonal and the row maps. The spaces, gluing, failure of quasi-separatedness, action and test relations are constructed in the imported files. This is the topological step in Section 5 of the [proposed solution](notes/review/Problem16.md). No assertion about a category of diamonds is encoded in these declarations. The argument using strictly totally disconnected atlases, pro-étale equivalence relations and descent requires separate verification.
 
-## 20. Integral seminormal extensions in positive characteristic
+## 20. Integral seminormal extensions
+
+[FourierApprox.lean](LocalPerfectoid/Questions/Q20/FourierApprox.lean) proves `ScottishTwenty.Fourier.approximation_exists` for every prime $p$. It gives margin $1/p+1/p^2$ and uniform decay for products of $p^3+1$ independent character twists of Galois conjugates. [KummerTrace.lean](LocalPerfectoid/Questions/Q20/KummerTrace.lean) proves `ScottishTwenty.Kummer.Data.adjoin_retract`. For a unit $u$ of the base lattice $S$ and a nonzero $S$-algebra $A$ with $p$ invertible, the full algebra $A[X]/(X^p-u)$ has an $A$-linear retraction sending integral elements over $S$ back to elements integral over $S$ after multiplication by the prescribed $p^m$-th root of a unit multiple of $p$. The compatible roots and Frobenius hypotheses on $S$ hold for every integral perfectoid ring.
 
 The [statement](LocalPerfectoid/Questions/Q20/TwentyQuestion.lean) allows **any** integral extension of the finite algebra satisfying Swan's square-cube condition. Every Swan seminormalization has these properties. Reducedness is deduced from that condition, and finiteness is only used to pass to the more general theorem on integral algebras. No injection of the finite algebra or reducedness of that algebra is assumed. The [theorem](LocalPerfectoid/Questions/Q20/TwentyMain.lean) holds at every prime for a complete Hausdorff perfectoid Tate base of characteristic $p$.
 

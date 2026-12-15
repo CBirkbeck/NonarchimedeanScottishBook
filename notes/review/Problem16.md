@@ -1,6 +1,6 @@
 # Problem 16. Finite quotients of diamonds
 
-A proposed mathematical solution for review. The topological obstruction in §5 has been checked in Lean. The diamond-theoretic arguments remain mathematical proofs. No priority claim is intended.
+A proposed mathematical solution for review. The topological obstruction in §5 has been checked in Lean. The [two-sheet gluing and its quotient for arbitrary adic targets](../../LocalPerfectoid/Questions/Q16/AdicQuotient.lean) are also checked. The diamond-theoretic arguments remain mathematical proofs. No priority claim is intended.
 
 [Hansen's question](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book#Problem_16) asks for criteria for the sheaf quotient and for a categorical quotient in diamonds. Take a diamond $X$ with an action of a finite group $G$. Write $P$ for the quotient in pro-étale sheaves on $\mathrm{Perf}$ and $Q$ for the quotient in v-sheaves. The categorical target category here is all diamonds and all their morphisms.
 
