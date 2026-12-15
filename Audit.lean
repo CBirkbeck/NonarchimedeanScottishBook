@@ -523,6 +523,16 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishThirtyNine.Charts.point_iff_one
 #print axioms ScottishThirtyNine.Charts.point_iff_equations
 #print axioms ScottishThirtyNine.Charts.bounded_iff
+#print axioms ScottishThirtyNine.Charts.Center.continuous_point
+#print axioms ScottishThirtyNine.Charts.Center.realize_prime
+#print axioms ScottishThirtyNine.Charts.Center.range_point
+#print axioms ScottishThirtyNine.Charts.Center.cover
+#print axioms ScottishThirtyNine.Charts.Center.rational_eq_domain
+#print axioms ScottishThirtyNine.Charts.Center.domain_tuple
+#print axioms ScottishThirtyNine.Charts.Center.domain_product
+#print axioms ScottishThirtyNine.Charts.Center.chart_range
+#print axioms ScottishThirtyNine.Charts.Center.comap_face_point
+#print axioms ScottishThirtyNine.Charts.Center.comap_project_point
 #print axioms LocalPerfectoid.ScottishBook.problem32_graded
 #print axioms ScottishThirtyTwo.Weighted.Series.split
 #print axioms LocalPerfectoid.ScottishBook.problem36_zero_limit

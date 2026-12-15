@@ -107,6 +107,27 @@ For a refinement $f\leadsto fh$, the chart for $f_i h_a$ maps to that for $f_i$,
 
 ## 4. Exact comparison in every degree
 
+**Center maps in Lean.** [Center.lean](../../LocalPerfectoid/Questions/Q39/Center.lean)
+works with an open subring $R$ of a topological ring $B$ containing a
+pseudouniformizer $\pi$ of $B$. On the locus where $d\in I$ has maximal
+nonzero value, the valuation extends to $R[1/d]$ and is at most one on
+$R[I/d]$. Its center is the ideal of elements of value less than one.
+For $a/d^n$ the inverse image of the basic open is the additional
+inequality $|d|^n\le |a|$. These maps are continuous and commute with
+face maps and product projections. Tuple domains are exactly the finite
+intersections. All rational domains with open numerator ideal arise
+from admissible lists.
+
+For surjectivity onto the special fibre, $\pi$ stays regular under
+localization and passage to the chart subring. Given a prime over $\pi$,
+choose a minimal prime below it and a valuation with that support and
+the prescribed center. Then $0<|\pi|<1$. Extend from $R$ to $B=R[1/\pi]$
+and take the continuous horizontal specialization. The comparison with
+the power of $\pi$ in $I$ keeps $d$ away from zero, so strict inequalities
+against $d^n$ are preserved. This recovers the specified center, including
+for higher-rank valuations. The scheme and sheaf cohomology comparisons
+below require further work in Lean.
+
 Let $R^+$ be the integral closure of $R$ in $B$. This is a plus-ring, since a monic integral equation over a bounded subring bounds all powers. Write $X_R=\operatorname{Spa}(B,R^+)$. We prove
 $$
    \boxed{\quad

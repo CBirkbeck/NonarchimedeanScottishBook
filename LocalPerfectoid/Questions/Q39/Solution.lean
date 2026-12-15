@@ -1,6 +1,7 @@
 module
 
 public import LocalPerfectoid.Questions.Q39.Equations
+public import LocalPerfectoid.Questions.Q39.Center
 public import LocalPerfectoid.Questions.Q39.Challenge
 public import LocalPerfectoid.Questions.Q39.ProductRefinement
 
