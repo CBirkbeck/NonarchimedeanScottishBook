@@ -56,6 +56,8 @@ The theorem `Rational.Bounds.nonnoetherian_stalk` takes estimates on a dense coe
 
 ## 39. Full products with denominator one
 
+[AffinoidCriterion.lean](../LocalPerfectoid/Questions/Q39/AffinoidCriterion.lean) proves the simultaneous denominator-one criterion for the actual integral cohomology of the canonical spectrum of a Tate affinoid. [Affinoid.lean](../LocalPerfectoid/Questions/Q39/Affinoid.lean) constructs the presentation ring and identifies its integral closure. [ComparisonTest.lean](../LocalPerfectoid/Questions/Q39/ComparisonTest.lean) compares annihilators by reducing modulo a single power. This avoids a hypothesis of integral cohomological comparison. The version intrinsic to the abstract generic ring in [the companion note](review/Problem39.md) remains a proof for review.
+
 [The finite-module argument](../LocalPerfectoid/Questions/Q39/ThirtyNine.lean) reduces annihilation on a directed colimit to uniform annihilation on a refinement of each finite stage. Its diagonal list lowers the denominator, but projects only onto selected pairs of generators.
 
 [Prism.lean](../LocalPerfectoid/Questions/Q39/Prism.lean) compares one changed index on alternating tuples by inserting the two source labels and wedging with the coordinate at the changed index. [IntegralPrism.lean](../LocalPerfectoid/Questions/Q39/IntegralPrism.lean) controls the powers throughout. If the source and intermediate ideals are $I,J$, and $IH\subseteq J$, the correction in arity $k+1$ has entries in

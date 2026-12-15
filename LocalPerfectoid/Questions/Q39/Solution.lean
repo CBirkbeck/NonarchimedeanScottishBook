@@ -19,6 +19,7 @@ public import LocalPerfectoid.Questions.Q39.ArrayTest
 public import LocalPerfectoid.Questions.Q39.Divide
 public import LocalPerfectoid.Questions.Q39.ZeroCoh
 public import LocalPerfectoid.Questions.Q39.ZeroExtend
+public import LocalPerfectoid.Questions.Q39.AffinoidCriterion
 public import LocalPerfectoid.Questions.Q39.GermMap
 public import LocalPerfectoid.Questions.Q39.Challenge
 public import LocalPerfectoid.Questions.Q39.ProductRefinement

@@ -6,7 +6,7 @@ See the [companion note](Problem39.md) for the initial criterion using only the 
 
 Let $K$ be a complete nontrivially valued nonarchimedean field and $A$ a $K$-affinoid algebra, in the usual Tate sense, a quotient of a finite-variable Tate algebra. Write $j$ for the upper degree in [Kedlaya's question](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book#Problem_39). The cohomology is on the adic space with its ordinary topology. Section 8 treats arbitrary affinoid radii.
 
-Here is a proposed answer in both characteristics. It has a uniform quantifier over finitely generated ideals. **For each ideal one auxiliary ideal works simultaneously for all the classes and all the requested degrees.** With a finite-type presentation of the affinoid, the test for a proposed pair of ideals involves only finitely presented modules and finite systems of linear equations. There is also a presentation-free version using only the underlying abstract ring. The criterion is not a decision algorithm, and it does not assume resolution of singularities, smoothness, normality, seminormality, or an assertion about the cohomology of normal affinoids. The geometric comparisons are mathematical arguments for review. [Section 5A](#5a-a-test-at-denominator-one) gives a denominator-one variant with a Lean proof of the algebraic part.
+Here is a proposed answer in both characteristics. It has a uniform quantifier over finitely generated ideals. **For each ideal one auxiliary ideal works simultaneously for all the classes and all the requested degrees.** With a finite-type presentation of the affinoid, the test for a proposed pair of ideals involves only finitely presented modules and finite systems of linear equations. There is also a presentation-free version using only the underlying abstract ring. The criterion is not a decision algorithm, and it does not assume resolution of singularities, smoothness, normality, seminormality, or an assertion about the cohomology of normal affinoids. [Section 5A](#5a-a-test-at-denominator-one) gives a denominator-one variant. Its equivalence to the cohomological bound on the canonical spectrum of a Tate affinoid is proved in Lean via a single thickening. The stronger integral comparison is a mathematical argument for review.
 
 Pass to $B=A_{\mathrm{red}}$. Choose any surjection
 $$
@@ -326,8 +326,7 @@ lifts from the source by surjectivity in degree $q-1$. Injectivity of the
 modulo $\pi$ comparison then gives vanishing.
 [Pullback.lean](../../LocalPerfectoid/Questions/Q39/Pullback.lean) checks
 compatibility with the connecting maps for a change of site. These
-results require (6) only for $n=1$ and $0\le q\le j$. The remaining formalization includes the comparison of the
-special-fibre calculation with the integral chart complexes.
+results require (6) only for $n=1$ and $0\le q\le j$. For the annihilator criterion the following direct proof bypasses the integral comparison.
 
 **Testing a given exponent directly.** For a complete separated
 Tate ring with sheafy rational sections as above,
@@ -407,8 +406,64 @@ its inverse times $\pi^m$ tends to zero and $R$ is open. Take a common
 exponent in the finite range. Increasing an exponent of zero to one
 gives a topologically nilpotent unit too. Hence the existence of the
 annihilators in the question is equivalent to success for some $N$.
-This result uses the given plus-ring. The stronger tests in Sections
-5A and 7 require separate comparisons.
+This version uses the given plus-ring. There is a second test for an open presentation subring as in the special-fibre comparison, without assuming integral closedness.
+
+### Direct comparison of annihilators in Lean
+
+Let $C_f$ be the unaugmented alternating complex on the chart rings.
+Write $D_f=C_f/\pi^{N+1}C_f$. For $0\le q\le j$ consider the assertion
+that every class of $H^q(D_f)$, multiplied by $\pi^N$, lifts to an
+integral cocycle after some product refinement. Here the entire list
+$f$ is retained as the first factor.
+
+[LiftChart.lean](../../LocalPerfectoid/Questions/Q39/LiftChart.lean) and
+[Divide.lean](../../LocalPerfectoid/Questions/Q39/Divide.lean) show this
+is equivalent to eventual vanishing of the $\pi^N$-multiples of
+the integral chart classes in degrees $1,\ldots,j+1$.
+Indeed $\pi$ is regular in the chart rings. For a representative $a$
+of a reduced cocycle, write $da=\pi^{N+1}z$. If the integral test
+holds, after refinement $\pi^Nz=db$ and $a-\pi b$ is closed.
+This gives the stronger lift $\pi^N(a-\pi b)$. Conversely, if
+$\pi^{N+1}[z]=0$, choose such an $a$. Lifting the multiple of its
+reduction gives $\pi^N a=u+dv+\pi^{N+1}b$ with $du=0$ after refinement.
+Differentiation and regularity give $\pi^Nz=db$. Every positive
+degree integral chart class is killed by some power of $\pi$.
+Induct on that exponent, applying the induction hypothesis to
+$\pi[z]$ first. [Successive.lean](../../LocalPerfectoid/Questions/Q39/Successive.lean)
+reassociates products and compares pullbacks, including signs and
+repeated entries.
+
+[AnalyticArray.lean](../../LocalPerfectoid/Questions/Q39/AnalyticArray.lean)
+maps $H^q(D_f)$ into $H^q(X_R,\mathcal O^+/\pi^{N+1})$ compatibly
+with scalars and product refinements. These maps represent every
+class and detect zero after refinement. By
+[ZeroCoh.lean](../../LocalPerfectoid/Questions/Q39/ZeroCoh.lean)
+they commute with integral reduction in degree zero.
+[ZeroExtend.lean](../../LocalPerfectoid/Questions/Q39/ZeroExtend.lean)
+represents a given integral global section above any prescribed list.
+
+Now suppose the adic bound holds. In positive degrees through $j$,
+the scaled analytic reductions vanish, so the lift can be zero after
+refinement. In degree zero take an integral analytic lift, represent
+it on a product with the original list and detect the vanishing of
+the difference on a further refinement. Conversely the stronger lift
+from the integral chart test supplies the required analytic lift in
+degree zero. In a positive degree its integral class is itself a
+$\pi^N$-multiple, so it vanishes after further refinement. This proves
+the required vanishing on the analytic reductions.
+[ComparisonTest.lean](../../LocalPerfectoid/Questions/Q39/ComparisonTest.lean)
+proves the equivalence for the same $N$, and
+[AdicCriterion.lean](../../LocalPerfectoid/Questions/Q39/AdicCriterion.lean)
+combines it with §5A. This proof does not assert the stronger integral
+cohomology isomorphism (3).
+
+[Affinoid.lean](../../LocalPerfectoid/Questions/Q39/Affinoid.lean) proves
+that the image of the integral Tate algebra in the given affinoid is
+open, bounded and coherent. Its integral closure is the power-bounded
+subring. [AffinoidCriterion.lean](../../LocalPerfectoid/Questions/Q39/AffinoidCriterion.lean)
+therefore applies the simultaneous equations to the canonical spectrum
+directly, without first passing to the reduction. The presentation-free
+version in §7 is a separate argument.
 
 ## 5. Proof of the finite-module criterion
 

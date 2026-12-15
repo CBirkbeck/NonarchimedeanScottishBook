@@ -1,10 +1,18 @@
 # Problem 39 — Bounded integral cohomology
 
-Lean gives a necessary and sufficient algebraic test for bounded integral adic cohomology on any complete Hausdorff strongly noetherian Tate pair. It uses alternating arrays on affine blowup charts of the abstract plus-ring and one modulus for the entire degree range. The presentation-free criterion remains open in Lean.
+Lean proves the denominator-one criterion for actual integral adic cohomology of a Tate affinoid with its Gauss presentation and canonical adic spectrum. A single auxiliary list works for all cycles and all requested degrees. An array test also works for any complete Hausdorff strongly noetherian Tate pair. Recovering the test from the abstract generic ring alone remains open in Lean.
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 
 [Challenge.lean](Challenge.lean) states the comparison proved in [Solution.lean](Solution.lean) by `ScottishBook.Question39.solution`.
+
+## Denominator one for integral adic cohomology
+
+[AffinoidCriterion.lean](AffinoidCriterion.lean) proves `ScottishThirtyNine.Charts.Affinoid.bounded_iff_equations` for any surjection from a finite-variable Tate algebra onto a complete ultrametric normed algebra over a complete nontrivially valued nonarchimedean field. Take the image $R$ of the integral Tate algebra and a scalar $0<|\pi|<1$. For each finite nonempty list $f$ generating an ideal containing a power of $\pi$, one admissible list $h$ must work for every cycle in arities $2,\ldots,j+1$. The equations in [Equations.lean](Equations.lean) use the entire product list $fh$. The exponent on each denominator is one. The common annihilator $\pi^N$ is independent of $f$. The companion theorem `power_iff_equations` checks the equivalence for each proposed $N$.
+
+[Affinoid.lean](Affinoid.lean) constructs $R$, proves coherence, supplies the topology and sheaf condition, and identifies its integral closure with the power-bounded subring. The space $X_R$ is the canonical adic spectrum. [AdicCriterion.lean](AdicCriterion.lean) works more generally for an open coherent subring of power-bounded elements containing the chosen ring of definition and a pseudouniformizer, when the rational sections form a sheaf.
+
+[AnalyticArray.lean](AnalyticArray.lean) proves representation and detection on reductions modulo powers. [ComparisonTest.lean](ComparisonTest.lean) passes directly from these maps to the integral annihilator criterion. It does not need the hypothesis `ComparisonData` in the earlier integral approach.
 
 ## A test on the plus-ring
 

@@ -1539,7 +1539,7 @@
       "number": 39,
       "title": "Bounded integral cohomology",
       "status": "partial",
-      "scope": "Lean gives a necessary and sufficient algebraic test for bounded integral adic cohomology on any complete Hausdorff strongly noetherian Tate pair. It uses alternating arrays on affine blowup charts of the abstract plus-ring and one modulus for the entire degree range. The presentation-free criterion remains open in Lean.",
+      "scope": "Lean proves the denominator-one criterion for actual integral adic cohomology of a Tate affinoid with its Gauss presentation and canonical adic spectrum. A single auxiliary list works for all cycles and all requested degrees. An array test also works for any complete Hausdorff strongly noetherian Tate pair. Recovering the test from the abstract generic ring alone remains open in Lean.",
       "challenge": "LocalPerfectoid/Questions/Q39/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q39/Solution.lean",
       "proof_modules": [
@@ -1620,7 +1620,12 @@
         "LocalPerfectoid/Questions/Q39/Divide.lean",
         "LocalPerfectoid/Questions/Q39/ZeroEvaluation.lean",
         "LocalPerfectoid/Questions/Q39/ZeroCoh.lean",
-        "LocalPerfectoid/Questions/Q39/ZeroExtend.lean"
+        "LocalPerfectoid/Questions/Q39/ZeroExtend.lean",
+        "LocalPerfectoid/Questions/Q39/AnalyticArray.lean",
+        "LocalPerfectoid/Questions/Q39/ComparisonTest.lean",
+        "LocalPerfectoid/Questions/Q39/AdicCriterion.lean",
+        "LocalPerfectoid/Questions/Q39/Affinoid.lean",
+        "LocalPerfectoid/Questions/Q39/AffinoidCriterion.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question39.solution"
