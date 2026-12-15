@@ -6,7 +6,13 @@ The general Huber-pair question has a negative answer. The Lean example is non-T
 
 ## Cutting branches
 
-Let $A$ be a uniform Tate ring and $b$ a root of an integral polynomial $P$ with one coefficient equal to one and $P'(b)$ a unit. [BranchQuotient.lean](BranchQuotient.lean) proves that the algebraic quotient of the restricted series ring by $T-b$ is uniform. On complete Hausdorff rings multiplication by $T-b$ is a closed embedding. [BranchUniform.lean](BranchUniform.lean) proves uniformity directly for the completed rational chart. [BranchFamily.lean](BranchFamily.lean) handles simultaneous roots and adjoining a fraction to an existing chart. These results allow arbitrary leading coefficients and ramification at other roots. The [integral argument](RootBound.lean) works directly with power-bounded elements. The remaining issue is to pass from suitable local equations to all rational data on a finite étale extension.
+Let $A$ be a uniform Tate ring and $b$ a root of an integral polynomial $P$ with one coefficient equal to one and $P'(b)$ a unit. [BranchQuotient.lean](BranchQuotient.lean) proves that the algebraic quotient of the restricted series ring by $T-b$ is uniform. On complete Hausdorff rings multiplication by $T-b$ is a closed embedding. [BranchUniform.lean](BranchUniform.lean) proves uniformity directly for the completed rational chart. [BranchFamily.lean](BranchFamily.lean) handles simultaneous roots and adjoining a fraction to an existing chart. These results allow arbitrary leading coefficients and ramification at other roots. The [integral argument](RootBound.lean) works directly with power-bounded elements.
+
+## Rational neighbourhoods and binary descent
+
+[Neighbourhood.lean](Neighbourhood.lean) proves `ScottishNine.Branch.etale_neighbourhood`. Let $R/A$ be finite étale with continuous structure map, where $A$ is complete Hausdorff Tate and $R$ is Tate. Fix $g,f_i$ in $R$ and a unit $q$ of $A$. Each base point has a rational neighbourhood on which the successive equations $gX=q$ and $gT_i=f_i$ give closed embeddings and uniform algebraic quotients in every complete Hausdorff uniform Tate algebra realizing the neighbourhood bounds. The proof constructs all perturbations, relations and bounds.
+
+[DescendSteps.lean](DescendSteps.lean) descends those assertions through any strict binary cut of complete Tate rings. General ascent still requires the global covering argument and identification with the requested completed rational rings.
 
 ## Challenge and solution
 
@@ -31,6 +37,15 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 - [BranchQuotient.lean](BranchQuotient.lean)
 - [BranchUniform.lean](BranchUniform.lean)
 - [BranchFamily.lean](BranchFamily.lean)
+- [Coordinates.lean](Coordinates.lean)
+- [Normalization.lean](Normalization.lean)
+- [Perturb.lean](Perturb.lean)
+- [FibreRelation.lean](FibreRelation.lean)
+- [LaurentDescent.lean](LaurentDescent.lean)
+- [Steps.lean](Steps.lean)
+- [LocalSteps.lean](LocalSteps.lean)
+- [DescendSteps.lean](DescendSteps.lean)
+- [Neighbourhood.lean](Neighbourhood.lean)
 
 This folder contains 13 relocated question-specific proof modules. Reused dependencies remain in [Shared](../../Shared/README.md); they are not duplicated. The [layout manifest](../../../layout-manifest.json) records every old and new source path. Existing theorem names are unchanged.
 

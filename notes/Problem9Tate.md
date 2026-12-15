@@ -8,7 +8,7 @@ noetherianity, completeness or a perfectoid ground field is needed.
 We first work with complete Hausdorff rings. Section 5 removes that
 assumption for the completed rational rings in the question.
 
-The [Lean descent proof](../LocalPerfectoid/Questions/Q09/Descent.lean) covers Tate rings without a completeness or separation assumption. It splits the inclusion as a continuous linear map by applying faithful flatness to the ideal of evaluations of linear forms at one. The branch lemma in §1 is verified. The passage to arbitrary rational data and general analytic ascent remains to be formalised.
+The [Lean descent proof](../LocalPerfectoid/Questions/Q09/Descent.lean) covers Tate rings without a completeness or separation assumption. It splits the inclusion as a continuous linear map by applying faithful flatness to the ideal of evaluations of linear forms at one. The branch lemma in §1, the construction of the local graph equations in §2 and binary descent are verified for Tate rings. The global passage to arbitrary completed rational localizations still requires formalisation.
 
 **Ascent with a splitting cover.** [SplitAscent.lean](../LocalPerfectoid/Questions/Q09/SplitAscent.lean) proves stable uniformity of a Tate ring $B$ from finitely many continuous homomorphisms $e_i:B\to D_i$ to stably uniform Tate rings with continuous $B$-linear maps $r_i:D_i\to B$ and $\sum_i r_i(1)=1$. On every rational localization the image of the power-bounded set under multiplication by $r_i(1)$ is bounded. Indeed the localization of $r_i$ applied to the image of a power-bounded element gives precisely this multiple. A fixed power of a pseudouniformizer clears the bound, and summing over $i$ gives uniformity.
 
@@ -150,6 +150,44 @@ roots by Cayley–Hamilton. Thus §1 applies inductively, even on all
 intersections of the refined charts. Adjoining the unused variables
 preserves strict exactness by bounded lifting of null sequences.
 
+### Local regularity in Lean
+
+[The neighbourhood theorem](../LocalPerfectoid/Questions/Q09/Neighbourhood.lean)
+uses a direct variant of the preceding construction. No decomposition of
+the base into constant-rank pieces is necessary. Here the base is complete
+Hausdorff Tate. Write $\mathfrak p$ for the support of the point and
+$K=\kappa(\mathfrak p)$. All choices of $\delta$ and the **common**
+translation $u$ are made in $B$, by
+[avoiding finitely many coincidences](../LocalPerfectoid/Questions/Q09/Perturb.lean)
+of values at geometric points of the finite étale fibre.
+
+To [spread out](../LocalPerfectoid/Questions/Q09/FibreRelation.lean)
+invertibility of $g'$, the module $B/g'B$ has zero fibre. Nakayama gives
+$w\notin\mathfrak p$ and $z\in B$ with $g'z=w$. Each of $qz$ and
+$f_i z+wu$ generates the fibre. For any such $b$ put $n=\dim_K B_K$.
+The quotient by the span of $1,b,\ldots,b^{n-1}$ again has zero fibre.
+Thus some multiple of $b^n$ by a scalar outside $\mathfrak p$ is in that
+span. This gives $F\in A[T]$ with $F(b)=0$ and leading coefficient
+outside $\mathfrak p$. In the fibre $F$ is a nonzero scalar times the
+separable characteristic polynomial. Applying the same cokernel argument
+to $F'(b)$ produces $y\in B$ with $F'(b)y=c\notin\mathfrak p$ for a
+base scalar $c$. This also handles a zero fibre, with empty spanning family.
+
+Replace $F$ by $F(wT)$ and select a coefficient of maximal value at the
+given point. [One rational neighbourhood](../LocalPerfectoid/Questions/Q09/Normalization.lean)
+inverts $w$, all the scalars $c$ and all selected coefficients, and
+bounds the ratios for all polynomials. Its denominator is their product.
+For each polynomial multiply all its coefficients by the complementary
+product to form the numerators, and add a high power of the pseudouniformizer
+to ensure admissibility. Continuity of the valuation is enough for this
+last choice, including in higher rank.
+
+The [disc automorphisms](../LocalPerfectoid/Questions/Q09/Coordinates.lean)
+and [successive quotients](../LocalPerfectoid/Questions/Q09/LocalSteps.lean)
+now give closed embeddings and uniform quotients in every complete
+Hausdorff uniform Tate realization of these bounds. In particular the
+equations in the conclusion use the original $g$ and $f_i$.
+
 Write $F_i=gT_i-f_i$, $F_0=gX-q$. The enlarged Koszul complex resolves
 its complete uniform quotient by the preceding injectivity assertions.
 The old complex on $F_1,\ldots,F_m$ is a retract. Include the old generators
@@ -215,6 +253,24 @@ are power-bounded, and substitution gives the inverse to the canonical
 map to the completed rational localisation. The power-bounded elements
 are bounded by the topological embedding into a finite product of uniform
 Tate rings. This proves ascent.
+
+### Binary version for Tate rings
+
+For a Tate base one can choose $q$ globally and retain the extra
+equation throughout descent. [Binary descent](../LocalPerfectoid/Questions/Q09/DescendSteps.lean)
+works for any strict exact sequence of complete Tate rings
+$0\to R\to R_1\oplus R_2\to R_{12}\to0$, with difference as the last map.
+The [proof](../LocalPerfectoid/Questions/Q09/LaurentDescent.lean) first
+lifts the sequence to restricted series by lifting null families. If a
+relation is strict on both sides and on the overlap, it is strict in the
+middle of the gluing problem as well. For a compatible pair of classes,
+lift representatives on both sides. Divide their difference on the
+overlap by the relation, lift the quotient through the difference map
+and subtract multiples of the relation to glue the representatives.
+Openness of the difference map and strictness of division allow small
+representatives to be corrected by small elements. This proves strict
+exactness after taking the algebraic quotients, so uniformity descends
+and the argument repeats for the next equation.
 
 ## 4. Faithfully flat descent
 
