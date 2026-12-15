@@ -1,4 +1,5 @@
 import LocalPerfectoid.Questions.Q21.TwentyOneMain
+import LocalPerfectoid.Questions.Q21.AdicLimit
 import LocalPerfectoid.Questions.Q21.TwentyOneReduction
 import LocalPerfectoid.Questions.Q21.Challenge
 import LocalPerfectoid.Questions.Q21.ResidueCriterion
@@ -16,6 +17,8 @@ theorem counterexample : Counterexample.{u} := by
 
 theorem rootCriterion : RootCriterion := by
   exact @LocalPerfectoid.ScottishBook.problem21_ring
+
+theorem tower : TowerStatement := sheafy_tower_all
 
 end ScottishBook.Question21
 end

@@ -2,9 +2,9 @@
 
 Every question has a directory. **Thirty-one questions have implemented results.** Thirty use the main Lean project and Question 7 retains its separately pinned upstream project. The other nine directories contain only a status README. Partial results are identified explicitly; a directory is not a claim that the full problem has been solved.
 
-The new or scoped-result catalogue covers **1, 2, 5, 7, 9, 11, 22, 23, 26, 28, 30, 32, 34, 35, 36, 37, 39 and 40**, with the scope and attribution recorded in each folder and [STATEMENTS.md](../../STATEMENTS.md). Question 7 is the existing Birkbeck–Torzewski solution. This classification distinguishes the repository's result catalogue from prior known answers and partial formalizations; it is not an independent priority claim.
+The new or scoped-result catalogue covers **1, 2, 5, 7, 9, 11, 21, 22, 23, 26, 28, 30, 32, 34, 35, 36, 37, 39 and 40**, with the scope and attribution recorded in each folder and [STATEMENTS.md](../../STATEMENTS.md). Question 7 is the existing Birkbeck–Torzewski solution. This classification distinguishes the repository's result catalogue from prior known answers and partial formalizations; it is not an independent priority claim.
 
-See [the five partial results and the solutions to Questions 30 and 39](../../notes/SevenQuestions.md) for exact scope, proofs and outstanding comparisons.
+See [the four partial results and the solutions to Questions 21, 30 and 39](../../notes/SevenQuestions.md) for exact scope, proofs and outstanding comparisons.
 
 ## How to read a question
 
@@ -36,7 +36,7 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [18](Q18/README.md) | The trace test on a completed tower | Partial result | [Challenge](Q18/Challenge.lean) · [Solution](Q18/Solution.lean) |
 | [19](Q19/README.md) | Problem 19 | Not formalized here | [Status](Q19/README.md) |
 | [20](Q20/README.md) | Seminormal integral extensions | Partial result | [Challenge](Q20/Challenge.lean) · [Solution](Q20/Solution.lean) |
-| [21](Q21/README.md) | Residue fields in a finite étale tower | Partial result | [Challenge](Q21/Challenge.lean) · [Solution](Q21/Solution.lean) |
+| [21](Q21/README.md) | Residue fields in a finite étale tower | New counterexample | [Challenge](Q21/Challenge.lean) · [Solution](Q21/Solution.lean) |
 | [22](Q22/README.md) | Finiteness under tilting | New/scoped result | [Challenge](Q22/Challenge.lean) · [Solution](Q22/Solution.lean) |
 | [23](Q23/README.md) | An automorphism escaping the completed tame field | New/scoped result | [Challenge](Q23/Challenge.lean) · [Solution](Q23/Solution.lean) |
 | [24](Q24/README.md) | Nonflat perfectoid rational localization | Known answer or strengthened example | [Challenge](Q24/Challenge.lean) · [Solution](Q24/Solution.lean) |

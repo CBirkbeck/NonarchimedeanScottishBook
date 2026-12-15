@@ -1234,25 +1234,53 @@
     "21": {
       "number": 21,
       "title": "Residue fields in a finite \u00e9tale tower",
-      "status": "partial",
-      "scope": "The ring implication fails for finite \u00e9tale towers at every prime. No perfectoid open atlas exists on the presentation. Sheafiness of the particular completed tower remains to be proved. At one point, the associated sheaf of rings has no perfectoid ring of sections on any open neighbourhood, at any prime.",
+      "status": "new finite étale tower counterexample",
+      "scope": "At every prime a finite \u00e9tale tower has a stably uniform sheafy completed limit with perfectoid completed residue fields everywhere. Neither the limit ring nor the adic space is perfectoid at any prime. Lean proves the inverse-limit homeomorphism and density of pullbacks on every rational open.",
       "challenge": "LocalPerfectoid/Questions/Q21/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q21/Solution.lean",
       "proof_modules": [
         "LocalPerfectoid/Questions/Q21/ResidueCriterion.lean",
         "LocalPerfectoid/Shared/FibreStableResults.lean",
         "LocalPerfectoid/Questions/Q21/TwentyOneMain.lean",
+        "LocalPerfectoid/Questions/Q21/Clopen.lean",
+        "LocalPerfectoid/Questions/Q21/DualClopen.lean",
+        "LocalPerfectoid/Questions/Q21/RootStrict.lean",
+        "LocalPerfectoid/Questions/Q21/BranchDivisor.lean",
+        "LocalPerfectoid/Questions/Q21/DivisorBound.lean",
+        "LocalPerfectoid/Questions/Q21/DivisorLift.lean",
+        "LocalPerfectoid/Questions/Q21/DivisorEval.lean",
+        "LocalPerfectoid/Questions/Q21/DivisorMove.lean",
+        "LocalPerfectoid/Questions/Q21/DivisorComplete.lean",
+        "LocalPerfectoid/Questions/Q21/DivisorDense.lean",
+        "LocalPerfectoid/Questions/Q21/Propagate.lean",
+        "LocalPerfectoid/Questions/Q21/TameRoot.lean",
+        "LocalPerfectoid/Questions/Q21/Branch.lean",
+        "LocalPerfectoid/Questions/Q21/ProjectiveCut.lean",
+        "LocalPerfectoid/Questions/Q21/EtaleRoot.lean",
+        "LocalPerfectoid/Questions/Q21/EtaleSteps.lean",
+        "LocalPerfectoid/Questions/Q21/StrictCut.lean",
+        "LocalPerfectoid/Questions/Q21/StableRoot.lean",
+        "LocalPerfectoid/Questions/Q21/SheafyTower.lean",
+        "LocalPerfectoid/Questions/Q21/AdicAtlas.lean",
+        "LocalPerfectoid/Questions/Q21/Tilde.lean",
+        "LocalPerfectoid/Questions/Q21/GaussLimit.lean",
+        "LocalPerfectoid/Questions/Q21/Geometric.lean",
+        "LocalPerfectoid/Questions/Q21/Sections.lean",
+        "LocalPerfectoid/Questions/Q21/PointLift.lean",
+        "LocalPerfectoid/Questions/Q21/AdicLimit.lean",
         "LocalPerfectoid/Questions/Q21/TwentyOneAtlas.lean",
         "LocalPerfectoid/Questions/Q21/Stalk.lean",
         "LocalPerfectoid/Questions/Q21/Sheafification.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question21.counterexample",
-        "ScottishBook.Question21.rootCriterion"
+        "ScottishBook.Question21.rootCriterion",
+        "ScottishBook.Question21.tower"
       ],
       "targets": [
         "Counterexample",
-        "RootCriterion"
+        "RootCriterion",
+        "TowerStatement"
       ]
     },
     "22": {
