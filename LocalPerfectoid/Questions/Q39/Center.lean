@@ -20,14 +20,6 @@ preserves comparison against any divisor of a power of the pseudouniformizer.
 The chart domains recover all rational opens, and their centers commute with
 the Čech face maps and product refinements. -/
 
-/-!
-# Centers on the affine blowup charts
-
-The rational domains in the actual adic spectrum cover it, and their
-tuple intersections map continuously onto the corresponding special
-fibres. Centers commute with face maps and product projections.
--/
-
 @[expose] public section
 noncomputable section
 namespace ScottishThirtyNine.Charts

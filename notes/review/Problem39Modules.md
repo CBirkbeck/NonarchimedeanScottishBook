@@ -125,8 +125,18 @@ the prescribed center. Then $0<|\pi|<1$. Extend from $R$ to $B=R[1/\pi]$
 and take the continuous horizontal specialization. The comparison with
 the power of $\pi$ in $I$ keeps $d$ away from zero, so strict inequalities
 against $d^n$ are preserved. This recovers the specified center, including
-for higher-rank valuations. The scheme and sheaf cohomology comparisons
-below require further work in Lean.
+for higher-rank valuations. [Limit.lean](../../LocalPerfectoid/Questions/Q39/Limit.lean)
+proves (4) in affine coordinates. A point specifies one prime over $\pi$
+on each chart that contains it, with change-of-chart and product
+compatibility. On a fixed ideal, the overlap is the principal localization
+for the ratio of denominators. The preimages of prescribed centers are
+closed for the constructible topology. Product charts and surjectivity give
+the finite intersection property. Compactness then supplies a point giving
+all prescribed centers. The change-of-chart condition rules out extra
+centers. Rational opens give uniqueness and continuity of the inverse.
+Moreover finitely many quasi-compact opens descend simultaneously to a
+single stage. Every open cover admits a refinement by a full product
+with a prescribed admissible list.
 
 Let $R^+$ be the integral closure of $R$ in $B$. This is a plus-ring, since a monic integral equation over a bounded subring bounds all powers. Write $X_R=\operatorname{Spa}(B,R^+)$. We prove
 $$
@@ -156,6 +166,13 @@ $$
 $$
 Here quotients are sheaf quotients. We check (5) on stalks.
 
+[Stalk.lean](../../LocalPerfectoid/Questions/Q39/Stalk.lean) proves the
+two elementwise assertions below for the actual stalk of the integral
+presheaf, using the localizations at the chart centers. In particular,
+a list of length three suffices to represent a class, and a single product
+with a list of length three detects a zero class. These are local statements.
+Assembling them into a comparison on cohomology requires additional work.
+
 An element of $L$ at a given point $x$ has the form $a/b$ with $a,b\in R$ and $b$ dividing a power of $\pi$ in $L$. Indeed one can put the numerator and denominator of a chart local fraction over the same power of $f_i$, and the chart denominator fraction is a local unit. In particular $b$ is regular in $L$ and nonzero at $x$. If the analytic germ vanishes modulo $\pi^n$, then $|a(x)|\le|\pi^n b(x)|$. Refine by the list
 $(\pi^n b,a,\pi^l)$ with $l$ large enough that $|\pi^l(x)|\le|\pi^n b(x)|$. The center lies in the first chart, so $a/(\pi^n b)\in L$. This proves injectivity.
 
@@ -169,11 +186,51 @@ $$
 
 ### Passing to integral sections without an inverse-limit assumption
 
+**Degree zero in Lean.** [GlobalFunctions.lean](../../LocalPerfectoid/Questions/Q39/GlobalFunctions.lean)
+starts from closed arrays in arity one without dividing out the constants.
+Write a common representative as $x_i/f_i^m$. After increasing $m$ the
+cocycle condition holds on numerators. Choose $\pi^N=\sum c_i f_i^m$.
+Then $b=\pi^{-N}\sum c_i x_i$ satisfies $x_i=f_i^m b$ for all $i$.
+Raising denominators and comparing the numerators proves uniqueness in
+both directions even with zero divisors. The center inequalities imply
+integrality of $b$ by the valuative criterion.
+
+Conversely choose a finite generating family for the $R$-module $R[b]$
+and include $1$. Multiply every generator by the same $\pi^N$ so it lies
+in $R$. The resulting list $f$ generates an admissible ideal stable under
+multiplication by $b$. Thus $x_i=f_i b$ belongs to that ideal and gives
+a degree-zero cocycle already at exponent one.
+[GlobalSections.lean](../../LocalPerfectoid/Questions/Q39/GlobalSections.lean)
+uses the global-section isomorphism and the stalk valuations to prove
+that the injective maps from the chart groups to the global sections
+of the integral presheaf are compatible and jointly surjective for
+complete separated $B$.
+
 In degree zero (3) is injective by schematic density of $D(\pi)=\operatorname{Spec}B$ and Tate's theorem on global functions. Indeed the pullback of a regular section equals its generic function in $B$, as can be checked as an equality of fractions on each chart. For surjectivity let $a/\pi^m\in B$, with $a\in R$, be integral on $X_R$. In the blowup of $(a,\pi^m)$ the $\pi^m$-chart contains every special point by surjectivity of the center map and the integral bound. It also contains the generic open. Thus this chart is the whole blowup, and $a/\pi^m$ is a regular section.
 
 In every positive degree both sides of (3) are elementwise $\pi$-power torsion. On the left localize the finite affine Čech complex at $\pi$, yielding cohomology of the affine generic open. On the right $\mathcal O^+[1/\pi]=\mathcal O$, and cohomology on the spectral space commutes with filtered colimits by [Stacks Project, Lemma 20.19.1](https://stacks.math.columbia.edu/tag/01FE). Apply Tate acyclicity.
 
 Write $M^q,N^q$ for the two sides of (3). Multiplication by $\pi^n$ is injective on both kinds of sheaves. Its long exact sequences, filtered on the algebraic side, put the degree $q$ groups in (6) between $M^q/\pi^n$ and $M^{q+1}[\pi^n]$, and respectively between $N^q/\pi^n$ and $N^{q+1}[\pi^n]$, in natural short exact sequences. Starting from $M^0\simeq N^0$, (6) identifies the $\pi^n$-torsion in the next degree for all $n$. Since these subgroups exhaust that degree, induction proves (3). In particular no passage of cohomology through a $\pi$-adic inverse limit has been assumed.
+
+**One reduction suffices.** [Transfer.lean](../../LocalPerfectoid/Questions/Q39/Transfer.lean)
+gives a shorter integral argument. Insertion at $i$ contracts multiplication
+by $f_i^m$ at level $m$. If $\pi^n\in I$, the same exponent
+$n\max(m,(m-1)\# f+1)$ annihilates every positive degree at this level.
+For integral surjectivity in degree $q>0$, induct on the exponent killing
+a given target class $y$. Lift $\pi y$ to $x$. Since its reduction is
+zero on the target, injectivity of (6) for $n=1$ gives $x=\pi z$.
+The difference between $y$ and the image of $z$ is killed by $\pi$.
+Lift it via the preceding connecting map using surjectivity of (6) in
+degree $q-1$. For injectivity, induction on the order of a kernel element
+reduces to a class killed by $\pi$. Write it as a connecting image. The
+corresponding element modulo $\pi$ on the target lifts integrally, hence
+lifts from the source by surjectivity in degree $q-1$. Injectivity of the
+modulo $\pi$ comparison then gives vanishing.
+[Pullback.lean](../../LocalPerfectoid/Questions/Q39/Pullback.lean) checks
+compatibility with the connecting maps for a change of site. These
+results require (6) only for $n=1$ and $0\le q\le j$. The remaining
+formalization includes that cohomological comparison and its relation
+to the chart complex.
 
 ## 5. Proof of the finite-module criterion
 

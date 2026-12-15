@@ -1,6 +1,6 @@
 # Problem 39 — Bounded integral cohomology
 
-Lean identifies the denominator colimit with alternating Čech cohomology of the affine blowup chart rings and proves a denominator-one test over coherent rings equivalent to annihilating each chart class after some refinement. Continuous center maps from adic domains onto the chart special fibres commute with faces and product refinements. The comparison with adic sheaf cohomology remains.
+Lean identifies the denominator colimit with alternating Čech cohomology of the affine blowup chart rings and proves a denominator-one test over coherent rings equivalent to annihilating each chart class after some refinement. Lean identifies the adic spectrum with compatible special-fibre centers, compares integral stalks modulo powers and proves the degree-zero comparison. The positive-degree comparison still requires a cohomological argument.
 
 See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
 
@@ -26,6 +26,13 @@ See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and t
 - [Equations.lean](Equations.lean) states the test using only arrays over the ring. The application to other groups in `bounded_iff` assumes both representability and detection of zero.
 
 [Center.lean](Center.lean) constructs the center of an adic point on each affine chart. The maps are onto the special fibres, including on all tuple intersections. Every rational domain occurs in such a cover. The maps on prime spectra are compatible with the restrictions and product refinements in the chart complex.
+
+## Geometric comparison
+
+- [Limit.lean](Limit.lean) recovers the topological space from compatible primes in the special fibres. Every open cover admits a refinement by the full product of any prescribed admissible list with a new list.
+- [Stalk.lean](Stalk.lean) maps local rings at centers to the integral presheaf stalk. Modulo $\pi^n$ every class comes from a three-generator chart, and the kernel is detected by a product refinement.
+- [GlobalFunctions.lean](GlobalFunctions.lean) and [GlobalSections.lean](GlobalSections.lean) map the unaugmented degree-zero chart groups to global sections of the actual plus presheaf on a complete separated ring. These maps are injective, compatible with refinements and jointly surjective even at denominator one.
+- [Transfer.lean](Transfer.lean) proves explicit torsion bounds for the algebraic levels. The transfer theorem uses comparison modulo $\pi$ up to the requested degree, surjectivity in degree zero and elementwise torsion in positive degrees. [Pullback.lean](Pullback.lean) proves naturality for the pullback on sheaf cohomology. The comparison of positive-degree cohomology groups remains open in Lean.
 
 Build with `lake build LocalPerfectoid.Questions.Q39.Solution` from the repository root.
 

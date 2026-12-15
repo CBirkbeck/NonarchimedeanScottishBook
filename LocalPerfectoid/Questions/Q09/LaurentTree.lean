@@ -16,8 +16,6 @@ element at a time gives a finite tree whose branches are formal refinements
 of the original presentation. The current winner divides the denominator,
 so each comparison is a Laurent cut on the completed parent. -/
 
-/-! # Refining an open cover of a rational domain by binary Laurent cuts -/
-
 @[expose] public section
 noncomputable section
 
