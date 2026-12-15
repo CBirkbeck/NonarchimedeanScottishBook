@@ -1329,8 +1329,8 @@
     "30": {
       "number": 30,
       "title": "A derivation obstruction on the analytic stalk",
-      "status": "conditional",
-      "scope": "Lean constructs the complete constrained graph domain and proves the stalk obstruction from ordinary coefficient estimates, without assuming graph density. Instantiating those ordinary annulus estimates and proving strong noetherianity remain.",
+      "status": "partial",
+      "scope": "For every prime Lean constructs a complete nonuniform Tate domain with an injective Gauss evaluation and a nonnoetherian stalk. It proves interval gluing, closed multiplication and the uniform correction estimates. Strong noetherianity remains open in Lean.",
       "challenge": "LocalPerfectoid/Questions/Q30/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q30/Solution.lean",
       "proof_modules": [
@@ -1343,7 +1343,21 @@
         "LocalPerfectoid/Questions/Q30/Graph.lean",
         "LocalPerfectoid/Questions/Q30/GraphRing.lean",
         "LocalPerfectoid/Questions/Q30/GraphStalk.lean",
-        "LocalPerfectoid/Questions/Q30/Ordinary.lean"
+        "LocalPerfectoid/Questions/Q30/Ordinary.lean",
+        "LocalPerfectoid/Questions/Q30/Radii.lean",
+        "LocalPerfectoid/Questions/Q30/Annulus.lean",
+        "LocalPerfectoid/Questions/Q30/Restriction.lean",
+        "LocalPerfectoid/Questions/Q30/GaussField.lean",
+        "LocalPerfectoid/Questions/Q30/Derivative.lean",
+        "LocalPerfectoid/Questions/Q30/Correction.lean",
+        "LocalPerfectoid/Questions/Q30/Symbols.lean",
+        "LocalPerfectoid/Questions/Q30/Principal.lean",
+        "LocalPerfectoid/Questions/Q30/Example.lean",
+        "LocalPerfectoid/Questions/Q30/Point.lean",
+        "LocalPerfectoid/Questions/Q30/Cut.lean",
+        "LocalPerfectoid/Questions/Q30/Glue.lean",
+        "LocalPerfectoid/Questions/Q30/Expansion.lean",
+        "LocalPerfectoid/Questions/Q30/Local.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question30.solution"

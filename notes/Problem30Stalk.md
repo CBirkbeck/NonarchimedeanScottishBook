@@ -1,6 +1,6 @@
 # Problem 30. A one-dimensional domain with a nonnoetherian analytic stalk
 
-**Negative answer, in every positive characteristic.** For every prime $p$
+**Proposed negative answer, in every positive characteristic.** For every prime $p$
 there is a complete strongly noetherian Tate **domain** $A$ of Krull dimension
 one and a rank-one point $x$ of $\operatorname{Spa}(A,A^\circ)$ with support
 zero such that, for $S=\mathcal O_{X,x}$ and its maximal ideal $\mathfrak m$,
@@ -16,7 +16,7 @@ This proof develops the [ordinary exponent construction](review/Problem30Ordinar
 and the [patching method](review/Problem30.md). We identify actual completed
 rational neighbourhoods and compute the stalk directly. Section 7 also
 supplies every witness for the existing [Lean criterion](../LocalPerfectoid/Questions/Q30/ThirtyDual.lean).
-[The graph construction](../LocalPerfectoid/Questions/Q30/Ordinary.lean) now proves this obstruction in Lean from ordinary coefficient data. It requires the norm bounds at the inner tests on a dense subring of the ordinary ring. It does not assume density of graph lifts. Implementing these data for the specific annulus and establishing strong noetherianity are still outstanding.
+[The concrete Lean construction](../LocalPerfectoid/Questions/Q30/Example.lean) now proves the nonnoetherian stalk assertion for this complete nonuniform Tate domain, independently of strong noetherianity. [Section 8](#8-verification-and-patching-details) records the exact scope of the verification.
 
 ## 1. The radii and the derivations
 
@@ -343,3 +343,78 @@ without assuming existence of unspecified maps.
 Finally the graph lifts of $u_{i,n}$ have $p$th powers of norm one and
 norm at least $e^{(b-s_i)n-1}$. Thus $A^\circ$ is unbounded. This explains
 why the topology cannot be replaced by the supremum norm in this example.
+
+## 8. Verification and patching details
+
+The Lean modules below are in [Q30](../LocalPerfectoid/Questions/Q30/).
+All use the same two integral exponents $(d,m)$ for $\pi^dT^m$.
+
+* `Radii` proves irrationality, summability and the simultaneous choice of shifts.
+  `Annulus`, `Restriction`, `GaussField` and `Cut` construct the ordinary ring
+  as a completion over the trivially valued residue field. Expanding each
+  Laurent coefficient in $\pi$ gives precisely this completion. For each
+  fixed $m$ the nonzero $d$ are bounded below, and above any positive norm
+  threshold only finitely many pairs survive. Conversely, the same finiteness
+  follows by first discarding small $T$-coefficients, then truncating each
+  remaining $\pi$-series. A maximizing coefficient of an approximant within
+  $\|x\|$ of $x\ne0$ persists in all closer approximants. This proves
+  injectivity of every restriction, even to a single radius.
+* `Correction` uses finite words, so two orderings of one monomial can give
+  separate auxiliary letters. It also allows redundant zero shifts. The
+  estimate uses only strictly positive denominators. Each derivative is a
+  finite list of terms carrying the bound at its threshold, with no
+  cancellation required. `Expansion` proves the grouped expansion and the
+  mixed product rule. The logarithmic cost is paid once per index, even
+  for a word of arbitrarily high degree. `uniform_term` bounds the error on
+  the overlap and every mixed component at each endpoint of the chosen side.
+* `Rational`, `Symbols` and `Derivative` differentiate the residue field
+  first. A nonzero residue-field denominator maps to a unit whose inverse
+  has norm one, even for a target which is only a commutative ring.
+  In `Example`, choose $H,N$ with $s_iN+1<H<bN$. With $U_i=\pi^{-H}T^{-N}$
+  rescale $u_{i,nN}$ by $\pi^{(H-1)n-\lceil s_i nN\rceil}$. The exponent
+  is nonnegative and the derivative is exactly $(\pi U_i)^{-n}$.
+  This yields `Graph.Inputs` directly and avoids a change of transcendence
+  basis in `Ordinary`. No approximation by full graph lifts is assumed.
+  `Point` proves zero support and the associated-sheaf assertion.
+* `Principal` proves the Frobenius identity by using the projection onto
+  terms containing a fixed index as a derivation of the convolution algebra.
+  It proves multiplicativity of the singleton norm, the closed embedding
+  for multiplication and the finite decomposition over the graph with free
+  variables omitted. `Glue` and `Local` prove isometric gluing for the
+  constrained rings without extra Tate variables. A face may be tested at
+  the left endpoint. On the contractive part the two sides of the equation
+  belong to an ordinary annulus, and equality at one radius detects equality
+  throughout. In particular `global_piece` identifies this construction with
+  the graph used for the stalk.
+
+Three points in the noetherianity argument merit care.
+
+1. A free coefficient of a newly modified scalar term must vanish at every
+   nonempty free subset. This follows from exact derivative cancellation on
+   the left and from setting these derivative components to zero on the
+   right. Thus one may first prove the scalar estimate and then use
+   `Patching.difference_of_scalar_terms`. It approximates the finitely many
+   free basis elements from both sides once, with error smaller than the
+   desired contraction factor divided by the scalar lifting bound.
+2. In §4 the kernel of the map on null sequences modulo $g$ requires
+   **bounded division** by $g$. Coordinatewise divisibility alone would not
+   suffice. The lower bound for multiplication supplies this estimate.
+   Flatness is needed only from a noetherian side quotient. Alternatively
+   `Patching.noetherian_modulo_cut` avoids this flatness step entirely.
+   Include the principal generator in every tuple. The generated ideal is
+   then finitely generated by noetherianity modulo that generator. Shift a
+   small overlap error into a small side error by a power of the endpoint
+   monomial, lift in that ideal, then shift the coefficients back on the
+   overlap. This gives density of relations. Bounded difference lifting and
+   iteration split them. The Banach scalar field here is the smaller $F$.
+3. For §5 fix one nonzero term and take its minimum weight on the whole
+   interval. Only finitely many terms have maximum weight at least half this
+   positive number. At an irrational point retain **all** terms with the
+   winning pair $(d,m)$, including ties among the $Y$-monomials. Shrinking
+   for the remaining finite set gives a uniform gap, also at the one-sided
+   endpoint $b$. This is the role of `Radii.dominant_packet`. After the
+   variable change, degree zero is the unit case.
+
+The analytic gluing theorem does not by itself give surjectivity of the
+difference. The restricted-variable comparison, the quotient induction
+and the finer dimension and stalk computations still require Lean proofs.

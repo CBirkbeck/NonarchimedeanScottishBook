@@ -245,6 +245,7 @@ Mathlib.Algebra.MonoidAlgebra.Grading
 Mathlib.Algebra.MonoidAlgebra.MapDomain
 Mathlib.Algebra.MonoidAlgebra.Module
 Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
+Mathlib.Algebra.MonoidAlgebra.Support
 Mathlib.Algebra.MvPolynomial.Basic
 Mathlib.Algebra.MvPolynomial.Coeff
 Mathlib.Algebra.MvPolynomial.Degrees
@@ -972,6 +973,7 @@ Mathlib.NumberTheory.Multiplicity
 Mathlib.NumberTheory.Padics.Complex
 Mathlib.NumberTheory.Padics.PadicNumbers
 Mathlib.NumberTheory.Padics.RingHoms
+Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleNumber
 Mathlib.Order.Bounds.Defs
 Mathlib.Order.Bounds.OrderIso
 Mathlib.Order.Cofinal
@@ -1485,6 +1487,7 @@ Mathlib.Topology.Maps.Strict.Basic
 Mathlib.Topology.Maps.Strict.Group
 Mathlib.Topology.Maps.Strict.Module
 Mathlib.Topology.MetricSpace.Algebra
+Mathlib.Topology.MetricSpace.Antilipschitz
 Mathlib.Topology.MetricSpace.Bounded
 Mathlib.Topology.MetricSpace.Completion
 Mathlib.Topology.MetricSpace.HausdorffDistance
@@ -1521,6 +1524,7 @@ Mathlib.Topology.Sheaves.Sheaf
 Mathlib.Topology.Sheaves.SheafCondition.PairwiseIntersections
 Mathlib.Topology.Sheaves.SheafCondition.Sites
 Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
+Mathlib.Topology.Sheaves.Sheafify
 Mathlib.Topology.Sheaves.Skyscraper
 Mathlib.Topology.Spectral.Basic
 Mathlib.Topology.Spectral.ConstructibleTopology

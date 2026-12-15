@@ -1,10 +1,8 @@
-# Problem 30 — A derivation obstruction on the analytic stalk
+# Problem 30 — A nonnoetherian stalk on a complete Tate domain
 
-[Ordinary.lean](Ordinary.lean) constructs the complete Tate domain from hypotheses on the ordinary coefficient ring and its inner evaluations. The zeroth coefficient gives an injective evaluation. Lean proves the associated stalk is nonnoetherian and the global ring is nonuniform in positive characteristic. Verifying the ordinary annulus input data and strong noetherianity of the constructed ring remains.
+[`ScottishThirty.Annulus.example_at_prime`](Example.lean) constructs the graph over the two-endpoint Laurent completion for every prime, including two. It proves completeness, the Tate property, the domain property, characteristic $p$, nonuniformity and the failure of noetherianity of the rational-section stalk. [Point.lean](Point.lean) proves support zero and transfers the obstruction to the ordinary associated sheaf. The explicit evaluation uses the irrational outer Gauss field.
 
-See the [proof guide](../../../notes/SevenQuestions.md) for the hypotheses and the remaining steps.
-
-The [proposed example](../../../notes/Problem30Stalk.md) includes a separate mathematical computation of the stalk.
+The [proposed solution](../../../notes/Problem30Stalk.md) requires strong noetherianity of this same ring. Lean proves the [uniform correction estimates](Correction.lean), [closed multiplication](Principal.lean) and [isometric gluing](Local.lean). Surjectivity of the constrained difference map and the induction over restricted power series remain. The [proof guide](../../../notes/SevenQuestions.md) distinguishes these steps.
 
 ## Challenge and solution
 
@@ -24,6 +22,20 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 - [GraphRing.lean](GraphRing.lean)
 - [GraphStalk.lean](GraphStalk.lean)
 - [Ordinary.lean](Ordinary.lean)
+- [Radii.lean](Radii.lean)
+- [Annulus.lean](Annulus.lean)
+- [Restriction.lean](Restriction.lean)
+- [GaussField.lean](GaussField.lean)
+- [Derivative.lean](Derivative.lean)
+- [Correction.lean](Correction.lean)
+- [Symbols.lean](Symbols.lean)
+- [Principal.lean](Principal.lean)
+- [Example.lean](Example.lean)
+- [Point.lean](Point.lean)
+- [Cut.lean](Cut.lean)
+- [Glue.lean](Glue.lean)
+- [Expansion.lean](Expansion.lean)
+- [Local.lean](Local.lean)
 - [ThirtyNextChart.lean](ThirtyNextChart.lean)
 - [ThirtyNextDifference.lean](ThirtyNextDifference.lean)
 - [ThirtyDual.lean](ThirtyDual.lean)

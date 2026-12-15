@@ -1,6 +1,9 @@
 module
 
 public import LocalPerfectoid.Questions.Q30.Ordinary
+public import LocalPerfectoid.Questions.Q30.Point
+public import LocalPerfectoid.Questions.Q30.Local
+public import LocalPerfectoid.Questions.Q30.Expansion
 
 public import LocalPerfectoid.Questions.Q30.ThirtyConstruction
 public import LocalPerfectoid.Questions.Q30.Dense

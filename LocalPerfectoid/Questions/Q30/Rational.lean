@@ -17,7 +17,7 @@ noncomputable section
 namespace ScottishThirty.Rational
 open TrivSqZeroExt MvPolynomial
 open scoped nonZeroDivisors
-variable {σ F K : Type} [Field F] [Field K]
+variable {σ F K : Type} [Field F] [CommRing K]
 
 abbrev RatField (σ F : Type) [Field F] := FractionRing (MvPolynomial σ F)
 
@@ -45,16 +45,19 @@ lemma fst_poly (x : MvPolynomial σ F) : (poly r w x).fst = scalar r x := by
   exact DFunLike.congr_fun h x
 
 theorem unit (x : (MvPolynomial σ F)⁰) : IsUnit (poly r w x.val) := by
-  rw [isUnit_iff_isUnit_fst, fst_poly, isUnit_iff_ne_zero]
-  exact ((r.injective.comp (IsFractionRing.injective (MvPolynomial σ F) (RatField σ F))).ne
-    (mem_nonZeroDivisors_iff_ne_zero.mp x.property)).trans_eq (by simp)
+  rw [isUnit_iff_isUnit_fst, fst_poly]
+  have h : algebraMap _ (RatField σ F) x.val ≠ 0 :=
+    (map_ne_zero_iff _ (IsFractionRing.injective _ _)).mpr
+      (mem_nonZeroDivisors_iff_ne_zero.mp x.property)
+  exact (isUnit_iff_ne_zero.mpr h).map r
 
 def lift : RatField σ F →+* TrivSqZeroExt K K :=
   IsLocalization.lift (unit r w)
 
 lemma fst_lift (x : RatField σ F) : (lift r w x).fst = r x := by
   have h : (fstHom K K K).toRingHom.comp (lift r w) = r := by
-    apply IsFractionRing.ringHom_ext (A := MvPolynomial σ F)
+    apply IsLocalization.ringHom_ext (MvPolynomial σ F)⁰
+    apply RingHom.ext
     intro a
     change (lift r w (algebraMap _ _ a)).fst = _
     rw [lift, IsLocalization.lift_eq, fst_poly]

@@ -45,7 +45,7 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [27](Q27/README.md) | Problem 27 | Not formalized here | [Status](Q27/README.md) |
 | [28](Q28/README.md) | A strict multiplier vanishing on a rational open | New/scoped result | [Challenge](Q28/Challenge.lean) · [Solution](Q28/Solution.lean) |
 | [29](Q29/README.md) | Problem 29 | Not formalized here | [Status](Q29/README.md) |
-| [30](Q30/README.md) | A derivation obstruction on the analytic stalk | Conditional in Lean | [Challenge](Q30/Challenge.lean) · [Solution](Q30/Solution.lean) |
+| [30](Q30/README.md) | A nonnoetherian stalk on a complete Tate domain | Partial | [Challenge](Q30/Challenge.lean) · [Solution](Q30/Solution.lean) |
 | [31](Q31/README.md) | Problem 31 | Not formalized here | [Status](Q31/README.md) |
 | [32](Q32/README.md) | Sheafiness after perfectoid scalar extension | New/scoped result | [Challenge](Q32/Challenge.lean) · [Solution](Q32/Solution.lean) |
 | [33](Q33/README.md) | Problem 33 | Not formalized here | [Status](Q33/README.md) |
