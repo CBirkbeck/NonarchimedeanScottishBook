@@ -124,7 +124,7 @@ The spectral version uses the original complete normed Tate rings with power-mul
 
 [Example.lean](LocalPerfectoid/Questions/Q30/Example.lean) instantiates the [derivation criterion](LocalPerfectoid/Questions/Q30/ThirtyDual.lean) for the explicit graph annulus in every prime characteristic. The same complete Tate domain is nonuniform, has closed multiplication by every nonzero element, and has a point of support zero where the stalk of Tau Ceti's rational-section presheaf is nonnoetherian for every pair of definition. [Point.lean](LocalPerfectoid/Questions/Q30/Point.lean) transports the obstruction to the ordinary associated sheaf of rings.
 
-The original question requires strong noetherianity. The [mathematical argument](notes/Problem30Stalk.md) for that property, the dimension and the detailed structure of the stalk still goes beyond the Lean theorems. Ordinary sheafification does not prove sheafiness of the presheaf.
+[Difference.lean](LocalPerfectoid/Questions/Q30/Difference.lean) proves strict exactness on this graph at each interior rational cut with no extra Tate variables. The original question requires strong noetherianity. The [mathematical argument](notes/Problem30Stalk.md) for that property, the dimension and the detailed structure of the stalk still goes beyond the Lean theorems. Ordinary sheafification does not prove sheafiness of the presheaf.
 
 ## 39. Finite levels and chart cohomology
 

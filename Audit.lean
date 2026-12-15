@@ -429,6 +429,14 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishThirty.Annulus.example_at_prime
 #print axioms ScottishThirty.Annulus.support
 #print axioms ScottishThirty.Annulus.associated_stalk
+#print axioms ScottishThirty.Annulus.corrected_bounds
+#print axioms ScottishThirty.Annulus.scalar_dense
+#print axioms ScottishThirty.Annulus.rational_endpoints
+#print axioms ScottishThirty.Annulus.noetherian_piece
+#print axioms ScottishThirty.Graph.Interval.difference_of_step
+#print axioms ScottishThirty.Annulus.one_step
+#print axioms ScottishThirty.Annulus.difference
+#print axioms ScottishThirty.Annulus.rational_cut
 #print axioms ScottishThirtyNine.Charts.reesEquiv
 #print axioms ScottishThirtyNine.Charts.alternating_iff
 #print axioms ScottishThirtyNine.Charts.denominatorEquiv

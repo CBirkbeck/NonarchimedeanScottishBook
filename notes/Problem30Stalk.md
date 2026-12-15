@@ -415,6 +415,16 @@ Three points in the noetherianity argument merit care.
    endpoint $b$. This is the role of `Radii.dominant_packet`. After the
    variable change, degree zero is the unit case.
 
-The analytic gluing theorem does not by itself give surjectivity of the
-difference. The restricted-variable comparison, the quotient induction
+The additional argument in `Lifts`, `Scalar`, `Density`, `Overlap` and
+`Difference` proves `Annulus.rational_cut` with no extra Tate variables.
+For density of the empty components, take the correction at $a$ with
+Laurent exponent zero. The auxiliary corrections disappear, so grouped
+coefficients lift exactly. On the overlap the finitely many free coordinates
+can then be approximated independently. The two endpoint monomials have
+opposite exponents. Each has norm one on its side and tends to zero away
+from the cut under iteration. For the difference map, lift a term with
+nonnegative Laurent exponent on the left and the negative of a term with
+negative Laurent exponent on the right. `corrected_free` and
+`corrected_bounds` verify the cancellation and norm bounds used in point 1.
+The restricted-variable comparison, the quotient induction
 and the finer dimension and stalk computations still require Lean proofs.
