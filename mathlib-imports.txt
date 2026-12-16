@@ -797,6 +797,7 @@ Mathlib.FieldTheory.AlgebraicClosure
 Mathlib.FieldTheory.Finite.Basic
 Mathlib.FieldTheory.Finite.Polynomial
 Mathlib.FieldTheory.Galois.Basic
+Mathlib.FieldTheory.Galois.Infinite
 Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
@@ -857,6 +858,7 @@ Mathlib.GroupTheory.Perm.List
 Mathlib.GroupTheory.Perm.ViaEmbedding
 Mathlib.GroupTheory.QuotientGroup.Basic
 Mathlib.GroupTheory.QuotientGroup.Defs
+Mathlib.GroupTheory.Solvable
 Mathlib.GroupTheory.SpecificGroups.Cyclic
 Mathlib.GroupTheory.Subgroup.Center
 Mathlib.GroupTheory.Torsion

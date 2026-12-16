@@ -387,3 +387,64 @@ $$
  p\mid (a^r b-v^p)^{p^N}.
 $$
 Indeed raise the coordinate congruences to exponent $p^N\ge N$ modulo $p$, sum using Frobenius, then reflect divisibility from $R$. Now cancel powers and rescale in $T$ using integral closedness in $B$. This avoids any integral closedness assumption on $L$. The change of precision gives Frobenius surjectivity modulo $p$ in $T$, so Section 11 applies.
+
+## 14. Seminormalizations of tame radical equations
+
+For $p$ invertible and $m>0$ prime to $p$, the seminormalization $B$ of $A[X]/(X^m-a)$ has perfectoid uniform completion, for arbitrary $a\in A$. Its element $t$ coming from $X$ need not generate $B$. To prove [radical_sum](../../LocalPerfectoid/Questions/Q20/CharacterSplit.lean), take the auxiliary ring $R$ and the character lattice of Section 13 with $B$ in place of $T$. The universal property gives a family $F_i:B\to R$ with $F_i(t)=z^it$ by sending $X$ to $wt$ in the lattice. The coordinate sum gives
+$$
+ b_k=\sum_{i=0}^{m-1} (z^i)^k F_i(x)\in B,\qquad
+ \sum_{k=0}^{m-1} b_k=m x.
+$$
+The identity at $i=0$ follows from uniqueness on the original radical algebra. If $x$ is integral over $A^\circ$, so is every $b_k$.
+
+To see $b_k^m\in A$, evaluate at any two points of $R$ in a common algebraically closed field agreeing on $A$. Write $\alpha,\beta$ for the images of $t$ and $z_1,z_2$ for the two primitive roots. There is $u$ with $u^m=1$ and $\alpha=u\beta$, taking $u=1$ when both vanish. Match indices by $z_2^j=z_1^iu$. Under this permutation the two evaluations of $F_i(x)$ and $F_j(x)$ agree by uniqueness on the original algebra, and the weighted sums differ by a factor $u^k$. Their $m$-th powers agree. By [geometric descent](../../LocalPerfectoid/Questions/Q20/Geometric.lean) this implies the claim. Indeed a common geometric value over a prime is fixed by the Galois group of the residue field and hence rational because that field is perfect. On the reduced fibre it equals that scalar. Localize and clear denominators to obtain the scalar-fibre condition for integral descent.
+
+Apply this decomposition to $x=b/m$ for integral $b$. The $m$-th powers of the summands lie in $A^\circ$ by integral closedness, so the tame precision bound of Section 9 applies. By Section 12 the same conclusion holds after imposing arbitrary further relations on the radical equation and then seminormalizing. [TameFibres.lean](../../LocalPerfectoid/Questions/Q20/TameFibres.lean) combines this with the wild case to cover every prime exponent.
+
+## 15. Arbitrary finite solvable group actions
+
+Let A be a complete Hausdorff perfectoid Tate ring of residue characteristic
+p with p invertible in A. Let A → B be injective, with B Swan-seminormal
+and a finite solvable group G acting by A-algebra automorphisms such that
+B^G = A. Integrality follows from orbit polynomials. The theorem
+[Solvable.perfectoid](../../LocalPerfectoid/Questions/Q20/Solvable.lean) proves uniformity for the topology
+defined by the integral closure of A° in B, and perfectoidness of the
+separated completion. It allows nontrivial stabilizers and infinite
+integral algebras.
+
+The core step, `Solvable.extension`, works for any finite group with a
+normal subgroup H. Assume the assertion universally for H and G/H. The
+fixed ring C = B^H is Swan by uniqueness of simultaneous square and cube
+roots in reduced rings. The quotient action gives a perfectoid completion
+K of C. Write D for the separated completion of B. The integral lattices
+pull back exactly from B to C, so K embeds as a closed subring of D.
+The completed group action has D^G = A and D^H = K. Indeed the sum over
+each subgroup on the dense image lands in the original invariant ring,
+and the closed image contains all such sums. Every positive integer is
+a unit in A, so the sum on fixed points recovers the fixed elements after
+division by the group order. In particular D is integral over A, and K°
+is integral over A° by the same orbit-polynomial argument in D°.
+Uniformity follows from integral closedness of the lattice, so D is reduced.
+
+To apply the H assertion over K we need a Swan algebra. Embed D
+equivariantly in the integral closure R of A in the product, indexed
+by G, of the products of the residue fields of D. This ring is reduced
+and Swan. Inside R form the usual fibrewise envelope of D over K. Its
+H-fixed elements come from K. To see this, at each prime of K average
+a representative from D over H on the reduced fibre. The resulting
+scalar-fibre condition descends by Swan seminormality of K. The full
+group G may move K. Intersect all G-translates of this envelope to get E.
+Uniqueness of simultaneous square and cube roots in R shows E is still
+Swan. It contains D, has E^H = K, and hence E^G = A.
+
+The H assertion now gives a perfectoid completion P of E over K. The
+integral closure of K° in E equals that of A° by integrality of K° over
+A°. The precompletion Frobenius criterion modulo p therefore transfers
+the result to the A topology. The completed G action on P has fixed
+ring A. Each orbit polynomial of B splits in P by the composite B → D →
+E → P. The scaled splitting theorem recovers the assertion for B. The
+argument uses only the map from D to the Swan enlargement E.
+
+Finally, induct on group order, using the extension step whenever a
+proper nontrivial normal subgroup exists. A nontrivial simple solvable
+group has prime order, exactly the case of `Tame.perfectoid_prime`.

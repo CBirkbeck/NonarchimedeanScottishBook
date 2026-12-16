@@ -120,7 +120,7 @@ For this family [the pro-étale sheaf calculation](notes/review/Problem16.md#the
 
 ## 20. Integral seminormal extensions
 
-For $p$ invertible the uniform completion theorem holds for integral Swan extensions with a cyclic action of prime period or of any positive period coprime to $p$, with the base as fixed ring. No roots of unity are assumed. It also holds for the seminormalization of any quotient of $A[X]/(X^p-a)$, including with arbitrary kernel. See the [theorem](LocalPerfectoid/Questions/Q20/TameGeneral.lean) and [proof](notes/review/Problem20.md#12-seminormalization-and-arbitrary-support).
+For $p$ invertible the uniform completion theorem holds for integral Swan extensions carrying an action of any finite solvable group with the base as fixed ring. No roots of unity are assumed. It also holds for the seminormalization of any quotient of $A[X]/(X^m-a)$ for $m$ prime or $m>0$ coprime to $p$. See the [theorem](LocalPerfectoid/Questions/Q20/Solvable.lean) and [proof](notes/review/Problem20.md#15-arbitrary-finite-solvable-group-actions).
 
 For $p$ invertible, any integral Swan-seminormal quotient of $A[X]/(X^p-a)$ has perfectoid uniform completion. The radicand $a\in A$ is arbitrary. No primitive roots of unity are required. See the [theorem](LocalPerfectoid/Questions/Q20/Radical.lean) and [proof](notes/review/Problem20.md#11-frobenius-before-completion-and-an-arbitrary-radical).
 
@@ -164,7 +164,7 @@ The [global presentation theorem](notes/Problem18Patching.md) constructs a singl
 
 ## 25. A bound for permuted components
 
-For a strict affinoid domain over a perfectoid field of characteristic $p$ and a finite injective endomorphism, the bounded generic-field test on the canonical reduction is equivalent to existence of a globally dense perfectoid affinoid tilde-limit. See the [theorem](LocalPerfectoid/Questions/Q25/PowerDomain.lean) and [proof](notes/Problem25Affinoid.md#equal-characteristic-via-power-coordinates).
+For every nonzero strict affinoid over a perfectoid field of characteristic $p$ and every finite endomorphism, the bounded generic-field test on the canonical reduction is equivalent to existence of a globally dense perfectoid affinoid tilde-limit. See the [theorem](LocalPerfectoid/Questions/Q25/EqualChar.lean) and [proof](notes/Problem25Affinoid.md#equal-characteristic-via-power-coordinates).
 
 An invariant presentation with initial ideal $J$ computes the generic-field test on the polynomial quotient by $\sqrt J$. A positive power preserves the test as well as existence of a globally dense perfectoid affinoid tilde-limit. See the [theorem](LocalPerfectoid/Questions/Q25/FormalFinal.lean) and [proof](notes/Problem25Affinoid.md#computing-the-field-test-on-the-polynomial-model).
 

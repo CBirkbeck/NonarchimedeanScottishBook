@@ -1374,7 +1374,7 @@
       "number": 20,
       "title": "Seminormal integral extensions",
       "status": "partial",
-      "scope": "Lean proves Swan seminormality of complete Hausdorff perfectoid Tate rings, transfer through subintegral images, a precompletion criterion, and perfectoid uniform completion in characteristic p or with perfectoid splitting covers. For p invertible it treats cyclic actions of all prime or tame periods, ordinary order-p splitting algebras and seminormalizations of arbitrary quotients of radical equations of degree p. General nonsplit extensions remain.",
+      "scope": "Lean proves Swan seminormality of complete Hausdorff perfectoid Tate rings, transfer through subintegral images, a precompletion criterion, and perfectoid uniform completion in characteristic p or with perfectoid splitting covers. For p invertible it treats all finite solvable group actions with the base as fixed ring, ordinary order-p splitting algebras and seminormalizations of arbitrary quotients of prime or tame radical equations. General nonsplit extensions remain.",
       "challenge": "LocalPerfectoid/Questions/Q20/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q20/Solution.lean",
       "proof_modules": [
@@ -1517,7 +1517,22 @@
         "LocalPerfectoid/Questions/Q20/TameTrace.lean",
         "LocalPerfectoid/Questions/Q20/TameOrbit.lean",
         "LocalPerfectoid/Questions/Q20/TracePrecision.lean",
-        "LocalPerfectoid/Questions/Q20/TameGeneral.lean"
+        "LocalPerfectoid/Questions/Q20/TameGeneral.lean",
+        "LocalPerfectoid/Questions/Q20/Geometric.lean",
+        "LocalPerfectoid/Questions/Q20/CharacterField.lean",
+        "LocalPerfectoid/Questions/Q20/CharacterLift.lean",
+        "LocalPerfectoid/Questions/Q20/CharacterMoment.lean",
+        "LocalPerfectoid/Questions/Q20/CharacterSplit.lean",
+        "LocalPerfectoid/Questions/Q20/TameFibres.lean",
+        "LocalPerfectoid/Questions/Q20/FiniteCompletion.lean",
+        "LocalPerfectoid/Questions/Q20/FiniteEnvelope.lean",
+        "LocalPerfectoid/Questions/Q20/Inertia.lean",
+        "LocalPerfectoid/Questions/Q20/IntegralTower.lean",
+        "LocalPerfectoid/Questions/Q20/CompletedCover.lean",
+        "LocalPerfectoid/Questions/Q20/FixedBase.lean",
+        "LocalPerfectoid/Questions/Q20/Subgroup.lean",
+        "LocalPerfectoid/Questions/Q20/Extension.lean",
+        "LocalPerfectoid/Questions/Q20/Solvable.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question20.solution",
@@ -1637,7 +1652,7 @@
       "number": 25,
       "title": "Perfectoid dynamical towers",
       "status": "partial",
-      "scope": "Lean proves a finite coordinate test on strict affinoids for globally dense affinoid tilde-limits. Over a perfectoid field of characteristic p the bounded reduction criterion holds for all strict affinoid domains and finite injective endomorphisms. For general affinoids the generic-field test is computable on invariant polynomial models and suffices if some iterate kills nilpotent directions. The general rigid-space comparison remains outside the proof.",
+      "scope": "Lean proves a finite coordinate test on strict affinoids for globally dense affinoid tilde-limits. Over a perfectoid field of characteristic p the bounded reduction criterion holds for every nonzero strict affinoid and every finite endomorphism. In mixed characteristic the generic-field test is computable on invariant polynomial models and suffices if some iterate kills nilpotent directions. The general rigid-space comparison remains outside the proof.",
       "challenge": "LocalPerfectoid/Questions/Q25/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q25/Solution.lean",
       "proof_modules": [
@@ -1728,7 +1743,12 @@
         "LocalPerfectoid/Questions/Q25/PowerGeneric.lean",
         "LocalPerfectoid/Questions/Q25/PowerRelative.lean",
         "LocalPerfectoid/Questions/Q25/PowerCompare.lean",
-        "LocalPerfectoid/Questions/Q25/PowerDomain.lean"
+        "LocalPerfectoid/Questions/Q25/PowerDomain.lean",
+        "LocalPerfectoid/Questions/Q25/ComponentOrbit.lean",
+        "LocalPerfectoid/Questions/Q25/PowerDeep.lean",
+        "LocalPerfectoid/Questions/Q25/ComponentConductor.lean",
+        "LocalPerfectoid/Questions/Q25/ComponentApprox.lean",
+        "LocalPerfectoid/Questions/Q25/EqualChar.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question25.solution"

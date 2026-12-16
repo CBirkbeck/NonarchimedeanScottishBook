@@ -39,7 +39,7 @@ set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 250000
 
 omit [IsPerfectoidTateRing p A] [IsUniformAddGroup A] [CompleteSpace A] [T2Space A] in
-private theorem extend_scalar {R S : Type} [CommRing R] [CommRing S]
+theorem extend_scalar {R S : Type} [CommRing R] [CommRing S]
     [Algebra A R] [Algebra A S] [Algebra R S] [IsScalarTower A R S]
     [Algebra.IsIntegral A S]
     (hj : Subintegral (algebraMap R S)) (hs : SwanSeminormal B)

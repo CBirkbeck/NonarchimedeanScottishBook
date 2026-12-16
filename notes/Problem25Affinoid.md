@@ -162,7 +162,9 @@ In particular `Eventual.Formal.polynomial_only_extension` uses a presentation of
 
 ## Equal characteristic via power coordinates
 
-The theorem [domain_iff](../LocalPerfectoid/Questions/Q25/PowerDomain.lean) gives a proof independent of the distinguished-presentation theorem. Fix a strict affinoid domain $A$ over a complete nontrivially valued perfectoid field $K$ of characteristic $p$, and a finite injective endomorphism $f$. Put $D=A^\circ/A^{\circ\circ}$ and write $s$ for the spectral norm. Assume the bounded condition holds on $D$.
+[Eventual.EqualChar.affinoid_iff](../LocalPerfectoid/Questions/Q25/EqualChar.lean) proves the bounded generic-field criterion for any finite endomorphism of a nonzero strict affinoid algebra over a perfectoid field of characteristic $p$. The test is `Eventual.Condition` on the original canonical reduction. No reducedness, injectivity or distinguished-presentation hypothesis is required.
+
+The argument is independent of the distinguished-presentation theorem. Fix a strict affinoid domain $A$ over a complete nontrivially valued perfectoid field $K$ of characteristic $p$, and a finite injective endomorphism $f$. Put $D=A^\circ/A^{\circ\circ}$ and write $s$ for the spectral norm. Assume the bounded condition holds on $D$.
 
 Choose $q=p^e$ sufficiently high so that every $x\in A$ which is a $q$-th power in its fraction field is already a $p$-th power in $A$. This follows from finiteness of the normalization and stabilization of the ascending $A$-submodules of the normalization consisting of elements whose $p^j$-th power lies in $A$. The argument works for reduced affinoids using the total quotient ring. For any fixed regular denominator $h$, small error in $h^q x - z^q$ guarantees small error in $x-y^p$ for a suitable $y\in A$. Indeed the map
 $$ A\oplus A\longrightarrow A,\quad (a,b)\longmapsto h^q a-b^q $$
@@ -181,3 +183,9 @@ $$ h^q x=a^q+\sum_i y_i^q t_i.$$
 The reductions of $h$ and every $f^m h$ are regular, since the injective map on $D$ permutes the minimal primes.
 
 By the bounded condition, at a common iterate $\psi=f^m$ one has $s(\psi t_i-w_i^q)\leq\eta<1$. If all $s(y_i)^q\leq\delta$, then $s((\psi h)^q\psi x-b^q)\leq\delta\eta$ for $b=\psi a+\sum_i \psi(y_i)w_i$. Write $h^q\psi x=c^q+\sum_i z_i^q t_i$. Multiply the error estimate by $h^q$ and apply orthogonality to the coefficients $(\psi h)c-hb$ and $(\psi h)z_i$. Since $\psi h$ acts isometrically, all $s(z_i)^q\leq\delta\eta$. Iterating gives a uniform estimate $s(h^q\psi^j x-a_j^q)\leq\eta^j$ for all $s(x)\leq1$. Approximate cancellation now gives uniform Frobenius approximation and hence the perfectoid affinoid limit.
+
+For a reduced affinoid and an injective finite map, replace the map by a positive iterate fixing all minimal primes. The bounded condition is invariant under this change and ascends to each component $A_i$ by integrality. Choose $q$ as above for $A$. Apply the domain argument on each component to obtain arbitrarily small errors for $q$-th roots. One can iterate the $p$-th root approximation by additivity of Frobenius. The estimates continue to hold at every later stage, so choose a common iterate.
+
+To return to the original algebra, for each minimal prime choose $s_i$ outside it and inside every other minimal prime. Then $h=\sum_i s_i$ is regular, and $h\prod_i A_i\subset A$ by lifting each coordinate and multiplying by $s_i$. If the componentwise errors $f^m(x)_i-z_i^q$ are bounded by $\epsilon$, take $y\in A$ with components $h_i z_i$. The spectral norm is the maximum of the spectral norms on the components. Hence
+$$s(h^q f^m(x)-y^q)\le s(h^q)\epsilon.$$
+Approximate cancellation once again gives arbitrary precision on $A$. This proves `Eventual.EqualChar.reduced_uniform`, with a single iterate working for the entire power-bounded subring. Finally `Eventual.of_image` passes through a reduced image after the kernels have stabilized, giving the criterion on the original ring. The comparison with local density on a general rigid space remains open here.
