@@ -631,3 +631,127 @@ periodicity nor stable uniformity is assumed.
 The path test is intrinsic to X, F and the indicated paths. The
 boundedness clause still refers to the topology on the chart in the
 cone, and the space statement presupposes a sheafy cone.
+
+## Constructing the global tilde-limit from independent charts
+
+### Independence from the global cone
+
+The chart version only requires a compatible family of morphisms from
+a complete Hausdorff uniform Tate affinoid into X and density of finite
+stage sections in global sections of that affinoid. It requires no global
+cone, and even allows a noninjective path map u for this test. The proof
+uses directedness of the stages over range(u), taking intersections of
+the two pulled-back opens at the sum of the indices. The same inequalities
+in the stalk valuations of X then give the equivalence
+
+    PathTest F (Set.range u) p ↔ IsPerfectoidTateRing p B.
+
+The two sides are related by lone_path_iff. Hence on charts with open
+path embeddings one can replace perfectoidness by uniformity together
+with the intrinsic power test. The formal equivalence of the two local
+cover criteria is uniform_local_paths_iff.
+
+The uniform path chart hypothesis no longer requires even sheafiness.
+For a complete Hausdorff uniform Tate pair the pre-adic presentation
+and its global sections already support the test. The implication to
+perfectoidness gives stable uniformity, hence sheafiness for every
+presentation. No incidence hypothesis involving a single affinoid
+containing every stage image is used.
+
+### The joint graph
+
+Suppose two complete uniform charts C and B carry compatible maps
+to X at all levels, with the image of B contained in the image of C at
+each level. Assume density on C. Form the subring of C × B consisting of
+pairs represented by a single section over an open of X containing the
+two images at some level. To combine two representatives, pull both to
+the later of their levels, then intersect the opens. The first projection
+has dense image. Whenever the first coordinate belongs to C⁺, the second
+belongs to B⁺. Indeed every point of Spa(B,B⁺) shares its projection
+at the chosen level with some point of Spa(C,C⁺). The comparison of
+the germ with 1 is the same at these points.
+
+Approximation modulo the square of a pseudo-uniformizer in C° gives a
+representative whose first coordinate is a topologically nilpotent unit.
+Shrink its representing open to the invertibility locus. This retains
+both images by inclusion and puts the inverse pair in the subring.
+The second coordinate is topologically nilpotent by the same comparison
+of stalk valuations, now with strict inequality at all points.
+This proves joint_parameter.
+
+Pass to the closure of the joint ring. The implication between plus rings
+persists since C⁺ is open and B⁺ closed. Thus the inverse image of C⁺
+under the first projection is bounded by uniformity on both sides. Scaling
+by the joint unit proves that this projection is a topological embedding.
+Completeness closes its image, so density makes it an isomorphism.
+The other projection now defines a continuous ring map respecting the
+plus rings and all the common representatives. This gives weak_lift.
+The stagewise inclusion hypothesis here does not require the same
+matching point to work at all levels.
+
+### Lifting on overlaps without a global affinoid neighbourhood at any finite stage
+
+The target chart of the lift is a perfectoid affinoid with stage maps L and a path map u that is an open embedding. Pullbacks of sections defined near entire stage images of L have dense union. The source chart is another perfectoid affinoid with compatible maps M and a continuous path map v. The maps u and v take values in the path space of the ambient tower. A point of the source whose path is in the target path image has a neighbourhood mapping to the target over every finite level. This is `ScottishTwentyFive.Eventual.Rigid.overlap_general`.
+
+First shrink the source rationally inside the preimage of the open target path image. This enforces image containment at every level at once. The joint ring construction gives a map k preserving pullbacks of all sections defined near entire target stage images. That is `SharesSections`. The induced map on global sections determines an actual map into the target affinoid. Conversely, equality on a dense family of global sections determines maps into any affinoid from any sheafy source. This uses continuity, separatedness of the section ring and Tau Ceti's `presentationLimitAppTop_injective`. In particular `TildeCover.unique` gives uniqueness of a lift into any such tilde-limit from a sheafy source.
+
+To pass from the identity on finite-stage sections to equality of the underlying morphisms, fix one level n and one point x of the source. Choose a matching point y in the target and an ambient affinoid open around its image at n. Refine the target rationally near y so its image at n lies inside this open. The refinement is uniform and retains density by approximating with fractions. Refine the source inside the inverse image of this smaller target path chart. The joint ring construction supplies a new map between refinements. Composing this map into the original target gives k restricted to the smaller source by equality on the original dense sections. On the refinements, the entire images at n now lie inside one affinoid open. Equality on sections from that open proves equality of the two morphisms at n. These comparisons cover the source. This is `maps_levels`, which uses only an affinoid atlas of the ambient space. The level and point may be chosen afresh at each application.
+
+### Gluing adic charts over the path space
+
+The theorem `ScottishTwentyFive.Eventual.Rigid.glue_paths` starts with
+sheafy pre-adic charts carrying compatible maps to every level of the
+tower. Their maps on points must be open embeddings covering the space
+of compatible paths. Given points in different charts on the same path,
+one needs a local map of pre-adic spaces from an open neighbourhood in
+the first chart to the second over every level. Such maps must be unique
+on every open subspace.
+
+The overlap in the first chart is the inverse image of the path image of
+the second. The lifts glue on this entire open by Tau Ceti's theorem on
+gluing morphisms. To check agreement on an intersection, identify its
+open immersion into the first chart with the restriction to its image.
+Equality at every level gives equality of the underlying paths. This
+places the map in the reverse overlap and defines a transition.
+
+On three charts we rotate the pullback describing the triple overlap,
+using the same equality of paths to factor both projections. Three
+rotations in succession preserve every level and hence give the
+identity by uniqueness on the triple overlap. Tau Ceti's gluing theorem
+now constructs a sheafy pre-adic space. The level maps descend through
+the multicoequalizer. Points represent the same path precisely when
+identified by an overlap, and the path map is open by the chartwise open
+embedding hypothesis. This proves the required homeomorphism. The glued
+space is adic if and only if all the charts are adic.
+
+### Local existence and the universal property
+
+Let $F$ be any endomorphism of an analytic adic space $X$. The theorem
+`analytic_tilde_iff` gives an existence test on the space of sequences
+$F(x_{n+1})=x_n$. Each sequence must belong to the open image of an
+affinoid perfectoid chart mapping to $X$ compatibly at every level.
+Its point map to the sequence space must be an embedding, and the union
+of the images of sections on finite-level opens must be dense in its
+affinoid ring. The charts can be chosen independently. No overlaps,
+ambient limit space, periodicity or invariant affine cover are required.
+The test still asks for the individual charts.
+
+For necessity, refine the given dense cover to a basis of perfectoid
+charts. Conversely, on any overlap the dense-target lifting theorem
+provides local maps preserving every level. The density condition makes
+these maps unique on restrictions. The gluing argument yields a single
+perfectoid tilde-limit retaining the given charts (`realize_charts`).
+In particular, existence of one such chart through each path gives a
+basis of such charts. The theorem `affine_charts_iff` identifies the
+covering hypothesis used in this proof with Tau Ceti's analyticity
+predicate on adic spaces.
+
+Theorem `perfect_tilde_universal` proves that every compatible family
+of maps from a perfectoid space $Z$ to the stages factors uniquely
+through this tilde-limit. Cover $Z$ by arbitrary perfectoid affinoid
+opens. Their maps to paths are continuous. This suffices on the source
+side of the lifting theorem, so maps exist locally into dense perfectoid
+target charts. Morphisms to the tilde-limit agree if they agree at
+all levels, by local density. This glues the maps over $Z$ and implies
+uniqueness of the tilde-limit up to unique isomorphism over all levels
+(`perfect_tilde_unique`).
