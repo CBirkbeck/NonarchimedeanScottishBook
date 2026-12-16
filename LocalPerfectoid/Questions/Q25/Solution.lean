@@ -34,6 +34,7 @@ public import LocalPerfectoid.Questions.Q25.PathCover
 public import LocalPerfectoid.Questions.Q25.DenseLift
 public import LocalPerfectoid.Questions.Q25.LocalExistence
 public import LocalPerfectoid.Questions.Q25.SeparateCovers
+public import LocalPerfectoid.Questions.Q25.FieldWindows
 public import LocalPerfectoid.Questions.Q25.TwentyFivePoint
 public import LocalPerfectoid.Questions.Q25.TwentyFiveComponents
 public import LocalPerfectoid.Questions.Q25.TwentyFiveConductor

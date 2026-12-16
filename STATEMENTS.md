@@ -180,7 +180,15 @@ The spectral version uses the original complete normed Tate rings with power-mul
 
 The [global presentation theorem](notes/Problem18Patching.md) constructs a single finite étale Huber pair for any target-locally finite étale adic morphism over a complete Hausdorff stably uniform Tate pair. Laurent descent recovers the prescribed local models with their topologies and plus rings. [The frame theorem](notes/Problem18Adic.md#from-sheaves-on-the-finite-étale-site-to-the-analytic-frame-tower) now starts with sheaves on the finite étale site of the adic base. It recovers continuous monodromy from individual free finite fibres and epimorphic transitions. The full small étale site is treated via finite étale trivializations constructed at each level. Arbitrary étale trivializations refine to rational neighbourhoods with finite étale surjections followed by ordinary open covers. Finite étale descent of representability on finite étale tests is proved. [Ordinary open gluing](notes/Problem18Adic.md#ordinary-gluing-and-local-models-for-arbitrary-finite-local-systems) now yields representing models on these surjections, tested against arbitrary étale objects. Descent on arbitrary small étale tests then gives the global representing pair.
 
-## 25. A bound for permuted components
+## 25. Perfectoid dynamical towers and finite-stage congruences
+
+[The finite-stage criterion](LocalPerfectoid/Questions/Q25/FieldWindows.lean) over a perfectoid field applies if an open cover has affinoid full inverse images under all iterates, starting at zero. For each compatible path one must find a level and an open $V$ about the corresponding point with affinoid inverse images $V_i=F^{-i}V$ satisfying the following test. Write $(A_i,A_i^+)$ for their complete Tate pairs and $\sigma_{ij}$ for pullback. Choose a pseudo-uniformizer $v$ of $A_0$ with $p\in v^p A_0^+$. Every $a\in A_i^+$ must satisfy, for some $j\ge i$ and $b\in A_j^+$,
+
+$$
+\sigma_{ij}(a)-b^p\in\sigma_{0j}(v)^p A_j^+ .
+$$
+
+This characterizes existence of a perfectoid tilde-limit. For quasicompact $X$ the path condition is equivalent to the existence of **one finite cover of $X$** by such $V$. The stage $j$ may depend on $i$ and $a$. The equivalence uses neither a model at infinity nor surjectivity or flatness of $F$. For a finite self-map of a rigid space, [the affinoid inverse image theorem](https://arxiv.org/pdf/2102.02762#page=47) (Theorem B.2.18) supplies the cover by iteration on strongly noetherian affinoids. This last application of the theorem to target-local finiteness is in prose. Lean proves [the implication](LocalPerfectoid/Questions/Q25/TowerCover.lean) from preservation of affinoid opens under inverse image, and the criterion itself under the weaker cover hypothesis.
 
 [Comparison on a prescribed model](LocalPerfectoid/Questions/Q25/SeparateCovers.lean) allows a stably uniform affinoid cover unrelated to the one with dense pullbacks. On such a sheafy tilde-limit of analytic adic dynamics, perfectoidness is equivalent to existence of any perfectoid tilde-limit. The proof gives the universal property for sources admitting a uniform affinoid basis.
 

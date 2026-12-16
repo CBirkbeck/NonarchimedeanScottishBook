@@ -1154,6 +1154,17 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishTwentyFive.Eventual.Rigid.StableOpens.universal
 #print axioms ScottishTwentyFive.Eventual.Rigid.StableOpens.perfect_iff_exists
 #print axioms ScottishTwentyFive.Eventual.Rigid.StableOpens.perfect_iff_local
+#print axioms ScottishTwentyFive.Eventual.Rigid.HasParameters.of_field
+#print axioms ScottishTwentyFive.Eventual.Rigid.towerCover_of_pullback
+#print axioms ScottishTwentyFive.Eventual.Rigid.chart_iff_finite
+#print axioms ScottishTwentyFive.Eventual.Rigid.window_iff
+#print axioms ScottishTwentyFive.Eventual.Rigid.good_everywhere
+#print axioms ScottishTwentyFive.Eventual.Rigid.finite_windows_iff
+#print axioms ScottishTwentyFive.Eventual.Rigid.model_iff_windows
+#print axioms ScottishTwentyFive.Eventual.Rigid.field_windows_iff
+#print axioms ScottishTwentyFive.Eventual.Rigid.field_finite_iff
+#print axioms ScottishTwentyFive.Eventual.Varying.perfectoid_iff_finite
+#print axioms ScottishTwentyFive.Eventual.Varying.adic_chart
 #print axioms ScottishThirty.Rational.Bounds.nonnoetherian_stalk
 #print axioms ScottishThirty.Coordinates.not_uniform_of_isometry
 #print axioms LocalPerfectoid.ScottishBook.problem32_polyradius

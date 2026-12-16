@@ -785,3 +785,144 @@ equivalent to existence of a perfectoid tilde-limit, or to the local
 path chart criterion. The implication from existence transports the
 perfectoid cover along the unique comparison isomorphism. These
 statements require no invariant affinoid cover of the base.
+
+## A criterion on the original space
+
+[The finite-stage criterion](../LocalPerfectoid/Questions/Q25/FieldWindows.lean) over a perfectoid field applies if an open cover has affinoid full inverse images under all iterates, starting at zero. For each compatible path one must find a level and an open $V$ about the corresponding point with affinoid inverse images $V_i=F^{-i}V$ satisfying the following test. Write $(A_i,A_i^+)$ for their complete Tate pairs and $\sigma_{ij}$ for pullback. Choose a pseudo-uniformizer $v$ of $A_0$ with $p\in v^p A_0^+$. Every $a\in A_i^+$ must satisfy, for some $j\ge i$ and $b\in A_j^+$,
+
+$$
+\sigma_{ij}(a)-b^p\in\sigma_{0j}(v)^p A_j^+ .
+$$
+
+This characterizes existence of a perfectoid tilde-limit. For quasicompact $X$ the path condition is equivalent to the existence of **one finite cover of $X$** by such $V$. The stage $j$ may depend on $i$ and $a$. The equivalence uses neither a model at infinity nor surjectivity or flatness of $F$. For a finite self-map of a rigid space, [the affinoid inverse image theorem](https://arxiv.org/pdf/2102.02762#page=47) (Theorem B.2.18) supplies the cover by iteration on strongly noetherian affinoids. This last application of the theorem to target-local finiteness is in prose. Lean proves [the implication](../LocalPerfectoid/Questions/Q25/TowerCover.lean) from preservation of affinoid opens under inverse image, and the criterion itself under the weaker cover hypothesis.
+
+## Towers of full inverse images
+
+Fix an endomorphism F and complete sheafy Tate affinoid open immersions
+jₙ with image Uₙ and Uₙ₊₁ = F⁻¹(Uₙ). No injectivity of the ring maps,
+constancy of the stage rings or surjectivity of F is used.
+
+* VaryingOpens recovers each transition homomorphism by factoring
+  jₙ₊₁ followed by F through the open immersion jₙ, then applying the
+  affinoid morphism theorem. Only Uₙ₊₁ ⊆ F⁻¹(Uₙ) is used for these maps.
+  Nat.leRec extends them to all pairs of indices with the directed
+  system equations, continuity and preservation of the plus rings.
+* VaryingCompletion identifies the adic spectrum of the completed
+  direct limit with the inverse limit of the stage spectra. The proof
+  uses Tau Ceti's direct-limit theorem on the possibly non-Hausdorff
+  algebraic limit, then invariance of the adic spectrum under completion.
+  The comparisons preserve the original plus constraints at every rank.
+* VaryingPaths and VaryingOpen identify the image on point paths
+  with the open cylinder cut out by U₀. The inclusion F⁻¹(Uₙ) ⊆ Uₙ₊₁
+  ensures every path in the cylinder lifts at every stage. The inverse
+  is continuous coordinatewise by the open embeddings.
+* VaryingChart supplies compatible actual pre-adic morphisms out of
+  this affinoid whenever the completed pair is sheafy. Pullbacks of
+  finite-level sections from X are dense in its global sections.
+  The top-section isomorphisms identify the natural maps from
+  the stage rings with pullback and every section on an open immersion
+  comes from the corresponding open of X. In particular perfectoidness
+  of the completed ring supplies sheafiness and an open path chart.
+
+## Cofinality at finite stages
+
+An open W containing all nth path coordinates of the initial cylinder
+already contains the projection of some later finite stage. Otherwise
+for every k take zₖ with Fⁿ⁺ᵏ(zₖ) in U₀ and Fᵏ(zₖ) outside W. This gives
+a compatible prefix up to level n+k with nth coordinate outside W. In
+the product of all constructible topologies the latter condition is
+closed. So are all one-step compatibility conditions, since all maps
+of Tate pairs are spectral and the constructible topologies are
+Hausdorff. The prefixes extend to arbitrary points of the product
+beyond their final level. Compactness yields an infinite compatible
+path missing W at level n, a contradiction. Cofinal proves this
+for spectral maps in general and AffineCofinal applies it to the
+analytic maps recovered above. AffineOpen and AffineTower turn the
+single assumption that affinoid opens have affinoid preimage into the
+iterated tower of such opens.
+
+## Parameters
+
+In a perfectoid Tate ring take compatible roots πₙ with π₀ᵖ dividing p
+in the power-bounded subring, say p = π₀ᵖ c. Then v = π₁ is a
+pseudo-uniformizer and p = vᵖ d for d = c $\pi_0^{p-1}$. Because p ≥ 2,
+d is topologically nilpotent and belongs to every plus ring. Pulling
+back this relation along any affinoid open of a space over this
+perfectoid base gives HasParameters, with no requirement that the
+endomorphism respect the base map. Parameters treats an arbitrary
+complete Hausdorff perfectoid Tate base and specializes to any
+perfectoid field.
+
+## Compact path spaces
+
+For a quasi-compact X with an analytic affinoid cover and affinoid
+pullbacks, choose finitely many complete sheafy affinoid opens covering
+X. The cylinder cut out by each at level zero is homeomorphic to the
+adic spectrum of its completed tower by open_paths, regardless of the
+sheafiness of that completion. Thus the path space is a finite union
+of quasi-compact subspaces. No quasi-separatedness or surjectivity is
+needed. See PathsCompact.
+
+TowerCover sharpens this argument. It suffices that X has some
+open cover on which every iterated inverse image, including the zeroth,
+is affinoid. Quasi-compactness selects finitely many members and their
+compact path cylinders cover the path space.
+
+### Rational cylinders and density on inverse-image towers
+
+A neighbourhood of a path in the product topology contains a cylinder
+imposing a single open condition at one sufficiently late level. Indeed,
+pull the finitely many open conditions back to that level by iterates
+of the dynamics. The depth can be increased at will.
+
+Suppose the perfectoid tilde-limit exists and the point at level zero
+belongs to $V$. Choose a dense perfectoid chart above $V$ whose image on
+paths lies inside the given neighbourhood. At every sufficiently late
+level $n$, whenever $F^{-n}V$ is affinoid, choose a rational open in
+$F^{-n}V$ about the projected point and inside the cylinder condition.
+All paths through this rational open already lie in the chosen chart.
+Its preimage in the chart is rational, since the entire chart at level
+$n$ factors through the affinoid $F^{-n}V$. The rational localization is
+perfectoid and the finite-level pullbacks remain dense by approximation
+of fractions. The new chart therefore has image precisely the smaller
+rational cylinder. This proves `window_eventually`, without requiring
+the affinoid presentation to be chosen in advance.
+
+For a chart with image exactly the paths above an open $V$ at level
+zero, suppose every full inverse image $V_i=F^{-i}V$ is affinoid. All
+level maps of the chart factor uniquely through the corresponding $V_i$.
+If an ambient stage section is defined on an open about the entire
+projection at level $i$, spectral cofinality puts the image of some
+$V_{i+k}$ under $F^k$ inside this open. Hence the pullback of that
+section comes from a global section of $V_{i+k}$. The union of images
+of the affinoid rings is dense, including when transition maps on points
+are not surjective. The theorem `PerfectPathChart.window_pairs` gives
+the compatible maps of Huber pairs and identifies their maps on points.
+
+The rational cylinder condition also defines an actual affinoid open
+of the base. In `AffineOpen.restrict_rational` the completed rational
+localization is identified with the restriction of the ambient
+affinoid, so its sheaf condition follows from that of the latter. This
+step needs no uniformity hypothesis on the base.
+
+A cover by opens with affinoid full inverse images is enough. Suppose
+$F^{-n}V$ contains the rational subdomain $W$. For every $m$, the map
+$F^m$ on $F^{-(n+m)}V$ factors through the affinoid $F^{-n}V$. The
+preimage of $W$ is therefore rational there, and is the entire open
+$F^{-m}W$. Thus each chosen rational window begins another affinoid
+tower (`rational_preimages`). This places no condition on inverse images
+of unrelated affinoids.
+
+### Finite equations and comparison of charts
+
+Use the directed colimit of the rings $A_i$ and the union $D$ of the images of $A_i^+$. A monic relation can be moved to a common level, including the equality of its two sides. Thus $D$ is integrally closed in the colimit, even when some transition maps have kernels. Inverting $v$ recovers the colimit. The neighbourhoods $v^nD$ make $D$ open and bounded. If $x$ is power-bounded then $(vx)^m\in D$ for some positive $m$, so $vx\in D$. This proves uniformity directly. The direct limit topology, its separated completion and the induced maps of pairs are constructed before any sheaf condition is invoked on the resulting spectrum.
+
+The displayed condition is exactly surjectivity of Frobenius modulo $v^p$ on $D$. Choose representatives of the element, root and error coefficient and move their equality to a common level. The forward perfectoidness argument uses the completion theorem for this lattice. Conversely, reflection of Frobenius from a perfectoid completion back to the integrally closed lattice gives the displayed equation. See [perfectoid_iff_finite](../LocalPerfectoid/Questions/Q25/FiniteRoots.lean).
+
+A perfectoid chart with precisely this cylinder as its path image and dense finite-level sections has the same topology on the joint images of the levels as the canonical completion. The two maps have the same tests for membership in the plus rings, since their points project to the same set of paths. Multiplication by successive powers of the common parameter therefore tests smallness simultaneously. The closure of the joint image gives a topological ring isomorphism by density and completeness. Together with shifting the initial level of a path, this proves [chart_iff_finite](../LocalPerfectoid/Questions/Q25/WindowRoots.lean). The rational cylinders above give necessity. In the reverse direction a good cylinder supplies an actual perfectoid chart. The gluing theorem then gives a perfectoid tilde-limit.
+
+### Quasicompactness and points that have no infinite history
+
+Let $W$ be the union of the good opens. If $V$ is good, $F^{-1}V$ has the remaining affinoid tower and cuts out the same cylinder one level later. The chart criterion shows it is good. Thus $F^{-1}W\subseteq W$. The path test covers the path space by the increasing opens $z_n\in W$. By quasicompactness one level suffices. The shift is a homeomorphism, so all zeroth projections belong to $W$.
+
+Take a finite initial cover by opens $U$ having affinoid inverse images. For each such $U$, cofinality gives $k_U$ with $F^{k_U}(F^{-k_U}U)\subseteq W$. Increase all these integers to their maximum $N$. Given any $x$, apply the conclusion to a member containing $F^N(x)$ to get $F^N(x)\in W$. Backward stability gives $x\in W$. Quasicompactness of $X$ now extracts a finite good cover. This is [good_everywhere and finite_windows_iff](../LocalPerfectoid/Questions/Q25/FiniteWindows.lean).
