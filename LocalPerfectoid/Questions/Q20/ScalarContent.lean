@@ -103,22 +103,19 @@ theorem vertical (hs : SwanSeminormal T)
   apply vertical_at (ofData E) hs q _ l d hd v hv
   exact hq.mem_of_pow_mem (p^0) (q.mem_of_dvd (E.dvd_t 0) hpq)
 
-variable [CommRing B] [Algebra T B] [IsIntegrallyClosedIn T B]
-    (D : Scale p S) (hB : IsUnit (algebraMap T B (algebraMap S T (D.t 0)))) (hs : SwanSeminormal T)
-
-include hB hs in
-/-- The conclusion is local on the base and applies to every scalar
-functional, without assuming that the module is finite. -/
-theorem principal_at (q : Ideal S) [hq : q.IsPrime] (hpq : D.t 0 ∈ q)
+/-- Compatibility with the version stated using an ambient algebra. -/
+theorem principal_at [CommRing B] [Algebra T B] [IsIntegrallyClosedIn T B]
+    (D : Scale p S) (_hB : IsUnit (algebraMap T B (algebraMap S T (D.t 0))))
+    (hs : SwanSeminormal T) (q : Ideal S) [hq : q.IsPrime] (hpq : D.t 0 ∈ q)
     (l : T →ₗ[S] S) (d : S) (hd : d ∈ q) (v : T)
     (hv : v ∈ (Ideal.span {j d}).radical) : l v ∈ q :=
   vertical_at D hs q hpq l d hd v hv
 
-theorem principal (hu : IsUnit (p:B)) (hs : SwanSeminormal T)
+theorem principal [CommRing B] [Algebra T B] [IsIntegrallyClosedIn T B]
+    (_hu : IsUnit (p:B)) (hs : SwanSeminormal T)
     (q : Ideal S) [hq : q.IsPrime] (hpq : (p:S) ∈ q) (l : T →ₗ[S] S)
-    (d : S) (hd : d ∈ q) (v : T) (hv : v ∈ (Ideal.span {j d}).radical) : l v ∈ q := by
-  have _ := hu
-  exact vertical hs q hpq l d hd v hv
+    (d : S) (hd : d ∈ q) (v : T) (hv : v ∈ (Ideal.span {j d}).radical) : l v ∈ q :=
+  vertical hs q hpq l d hd v hv
 
 end ScottishTwenty.Content
 end

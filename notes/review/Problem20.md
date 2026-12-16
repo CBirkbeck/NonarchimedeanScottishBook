@@ -1024,8 +1024,8 @@ image of S and hence in its fraction field. Otherwise the scalar map
 from the p-adic integers extends to the p-adic numbers in the residue
 field, which therefore has characteristic zero. Thus
 `ScottishTwenty.Content.etale_projective` applies to the integral lattice,
-without inverting p on S. In an application to a finite algebra over a
-Tate ring it is the integral lattice that must be finite projective.
+without inverting p on S. This application of the integral theorem uses a finite projective
+lattice. Section 26 treats projectivity over the Tate base directly.
 
 The converse also holds. For every étale algebra, the fibre over q is
 reduced. Hence any element in the radical of qT has zero image in that
@@ -1044,3 +1044,99 @@ unramified maps gives surjectivity. Thus the uniform completion of
 $B$ is perfectoid by [perfectoid_projective](../../LocalPerfectoid/Questions/Q20/ProjectiveSwan.lean).
 This includes all monic integral presentations $T=S[X]/(F)$ and
 removes the restriction on the derivative in Section 23.
+
+## 26. Principal radical descent over the Tate ring
+
+Let $A$ be a complete Hausdorff perfectoid Tate ring, $S=A^\circ$ and
+$B$ any Swan-seminormal $A$-algebra. For every $A$-linear map $l:B\to A$,
+$$
+  l(\sqrt{dB})\subseteq\sqrt{dA}\qquad(d\in A).
+$$
+This is [full_tate](../../LocalPerfectoid/Questions/Q20/TateDescent.lean).
+There is no topology on $B$. The issue in applying Section 24 is that a
+scalar functional need not carry the integral closure into $S$.
+
+Fix $d\mid v^n$ in $B$ with $n>0$ and a prime $\mathfrak q$ containing $d$.
+At a prime over $p$ the argument of Section 23 runs in $A$.
+For the approximation of $d$ choose a unit $u$ with $du^{p^r}\in S$.
+Apply integral radical approximation to this product and divide the
+approximant by $u$. This gives $h\in\sqrt{dA}$ with
+$h^{p^r}\equiv d\bmod\sqrt{pA}$. If $l(v)$ were outside the prime,
+the bounded exponent argument would force $sd\in\sqrt{pA}$ for some
+$s\notin\mathfrak q$. A positive power of $sv$ would be divisible by $p$,
+so Swan division by a sufficiently deep root of a unit multiple of $p$
+would put $sl(v)$ in the prime. See
+[vertical_tate](../../LocalPerfectoid/Questions/Q20/TateVertical.lean).
+
+Now take $p\notin\mathfrak q$ and multiply $d$ by a unit so that $d\in S$.
+Put $t+3=p^s\ge 3n$ and $r=t+2$. We will find **one unit** $u$ in $A$
+such that $z=ul(v)\in S$ satisfies the following divisibility for all
+$M>0$ and $x,y\in S$,
+$$
+ \operatorname{OrderCut}_d(rM,(r+1)M,x),\quad x^r\mid y^{r+1}
+ \quad\Longrightarrow\quad d\mid yz\quad\text{in }S.
+$$
+Here $\operatorname{OrderCut}_d(a,b,x)$ means that
+$d^{am+1}\mid x^{bm}$ for some $m>0$. Absorb $M$ into the witness
+and apply the order estimate of Section 24. It suffices to treat all
+$y\in S$ satisfying $\operatorname{OrderCut}_d(t+1,t+3,y)$.
+
+### Closed divisibility estimates for null families
+
+Write \(S=A^\circ\) for a complete Hausdorff perfectoid Tate ring \(A\).
+If \(D z_j\to x\) for a net of \(z_j\in S\), then
+\(D^n\mid x^{n+1}\) in \(A\) for every \(n\).
+Indeed the difference of two terms \(D z_j^{n+1}\) is the difference
+\(D z_j-D z_k\) multiplied by an element of \(S\). Uniformity makes
+this a Cauchy net. Multiplying its limit by \(D^n\) gives the assertion.
+
+For \(d\in S\), suppose each \(y_i\in S\) has strict order greater
+than \((a+1)/b\) relative to \(d\), with \(b>0\). Given a null
+family \((c_i)\) in \(A\), clear denominators by a common unit
+\(e\in A^\times\). Each finite partial sum \(s\) of \(e c_i y_i\)
+has the same strict order. Swan division in \(S\) yields
+\(d^{a+1}\mid s^b\). Indeed a witness
+\(d^{(a+1)k+1}\mid s^{bk}\) raised to the power \(a+1\) supplies
+the extra full power of \(d^{a+1}\) needed for division. Apply the net
+estimate with \(D=d^{a+1}\) and \(n=a+1\), then remove the common
+unit. This gives
+\[
+ d^{a(a+2)+1}\mid \left(\sum_i c_i y_i\right)^{b(a+2)}
+\]
+in \(A\). The exponent depends only on \(a,b\). Neither regularity
+of \(d\) nor closedness of its principal ideal is assumed.
+
+### A uniform denominator via the open mapping theorem
+
+Index those $y$ by a discrete set $I$. For any null family $c\in c_0(I,A)$
+the sum $x=\sum_i c_i y_i$ has $\operatorname{OrderCut}_d(t,t+3,x)$ in $A$
+by [order_series](../../LocalPerfectoid/Questions/Q20/OrderSeries.lean).
+For a witness $m$ set $k=(t+3)m$. Then
+$$
+ d^{kn+1}\mid d^{(tm+1)n+k}\mid (xv)^{kn}
+$$
+since $3n\le t+3$. Swan division gives $d\mid xv$ in $B$ and consequently
+$d\mid xl(v)$ in $A$. Consider the closed submodule
+$$
+ E=\{(c,b)\in c_0(I,A)\times A: db=l(v)\sum_i c_i y_i\}.
+$$
+Projection to $c_0(I,A)$ is surjective by the calculation above. By open
+mapping the image of the open set $b\in S$ in $E$ contains every
+$w^N e_i$ for one $N$, where $w$ is a pseudo-uniformizer. Hence
+$d b_i=w^N l(v)y_i$ with $b_i\in S$. Further scaling by a common power
+of $w$ makes $w^N l(v)$ integral as well. This proves the assertion about
+$z$ in [tate_bound](../../LocalPerfectoid/Questions/Q20/TateBound.lean).
+The projection need not be injective.
+
+Finally $da=db$ implies $(a-b)v=0$ by reducedness and $d\mid v^n$,
+so $za=zb$. This cancellation and the uniform divisibility are exactly
+the two inputs of [approximate](../../LocalPerfectoid/Questions/Q20/ContentApprox.lean).
+As in Section 24 we get $d\mid ((p z^2)^{2(r+1)})^2$ in $S$. Returning
+to $A$ gives $l(v)\in\mathfrak q$, since $p$ and $u$ are outside the prime.
+
+All algebraic residue fields of $A$ are perfect. Section 25 now proves
+[swan_etale_tate](../../LocalPerfectoid/Questions/Q20/TateDescent.lean)
+when $B$ is finite projective over $A$. This proves étaleness directly
+over $A$. The perfectoid uniform completion result of Section 25 still
+uses the hypothesis on the integral closure. The general finite
+seminormalization problem of Section 22 remains open.

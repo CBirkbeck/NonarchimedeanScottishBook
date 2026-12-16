@@ -790,6 +790,17 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishTwenty.Content.lattice_roots
 #print axioms ScottishTwenty.Content.lattice_etale
 #print axioms ScottishTwenty.Content.perfectoid_projective
+#print axioms ScottishTwenty.Content.DividesAt.image
+#print axioms ScottishTwenty.Content.approximate
+#print axioms ScottishTwenty.Content.bound
+#print axioms ScottishTwenty.Content.lose_one
+#print axioms ScottishTwenty.Content.order_series
+#print axioms ScottishTwenty.Content.tate_deep
+#print axioms ScottishTwenty.Content.vertical_tate
+#print axioms ScottishTwenty.Content.divide_sum
+#print axioms ScottishTwenty.Content.tate_bound
+#print axioms ScottishTwenty.Content.full_tate
+#print axioms ScottishTwenty.Content.swan_etale_tate
 #print axioms ScottishTwenty.Separation.fibreTest_iff_prime_powers
 #print axioms ScottishTwenty.Separation.fibreTest_of_representatives
 #print axioms ScottishTwenty.Separation.groupCase_iff_prime_powers
