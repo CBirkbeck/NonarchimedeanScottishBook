@@ -2172,7 +2172,7 @@ This proves \(P^G=A\) and finishes the induction.
 
 ### What has been checked
 
-[DecayCorrection](../../LocalPerfectoid/Questions/Q20/DecayCorrection.lean) proves convergence and exact correction for the adjacent difference map. [ShellSplitting](../../LocalPerfectoid/Questions/Q20/ShellSplitting.lean) derives the estimate from a one-cut splitting and the weight bounds. [ShellRoots](../../LocalPerfectoid/Questions/Q20/ShellRoots.lean) produces the compatible approximate roots, including their prescribed image modulo null sequences. Here one can take the splitting constant $c^{-3}$, inverse weight bound $c^{-1}$, leakage bound $c^M$, initial root precision $s=c^6$ and final precision $r=c$. The identification of the actual rings and the application of almost purity are still mathematical arguments in this section.
+[DecayCorrection](../../LocalPerfectoid/Questions/Q20/DecayCorrection.lean) proves convergence and exact correction for the adjacent difference map. [ShellSplitting](../../LocalPerfectoid/Questions/Q20/ShellSplitting.lean) derives the estimate from a one-cut splitting and the weight bounds. [ShellRoots](../../LocalPerfectoid/Questions/Q20/ShellRoots.lean) produces the compatible approximate roots, including their prescribed image modulo null sequences. Here one can take the splitting constant $c^{-3}$, inverse weight bound $c^{-1}$, leakage bound $c^M$, initial root precision $s=c^6$ and final precision $r=c$. Section 40 proves the global construction from local estimates in Lean. The identification of the local rings and the application of almost purity are still mathematical arguments in this section.
 
 ## 39. Trace minors and the remaining comparison
 
@@ -2248,3 +2248,73 @@ these open and closed properties.
 For every trace cut, [reduced_quotient](../../LocalPerfectoid/Questions/Q20/RadicalQuotient.lean) constructs the reduced closed fibre, with kernel exactly $\sqrt{IB}$. The theorem uses the Swan property of the closed base and the perfectness of its residue fields. The [open comparison](../../LocalPerfectoid/Questions/Q20/OpenFixed.lean) applies over any $A$-algebra in which the group order is invertible. In both comparisons the maps respect the action, so the trace identities survive on the images of the same generating family.
 
 [remove_minor](../../LocalPerfectoid/Questions/Q20/KillMinor.lean) applies the proposed gluing implication exactly once. The induction hypothesis is used on the quotient by the closure of the radical of the new cut. [all_ranks](../../LocalPerfectoid/Questions/Q20/GramTest.lean) assembles the two finite inductions, and [finite_iff_step](../../LocalPerfectoid/Questions/Q20/GramTest.lean) gives the equivalence. [Step](../../LocalPerfectoid/Questions/Q20/ShellStep.lean) writes the open condition as étaleness after every scalar extension making $d$ a unit. This follows from étaleness over $A[1/d]$ by base change, and includes that localization as a special case. It uses no presentation of a perfectoid object on an infinite or punctured open.
+
+## 40. The perfectoid target and the boundary quotient
+
+### Which map has to be constructed?
+
+Fix a perfectoid Tate ring $A$ and an integral $A$-algebra $B$ with an action of a finite group $G$ and $A=B^G$. Theorem [statement_iff_target](../../LocalPerfectoid/Questions/Q20/TargetReduction.lean) identifies perfectoidness of the uniform completion of $B^{\rm sn}$ with the following existence assertion. There is a complete Hausdorff perfectoid Tate ring $P$ with continuous $G$-action, a topological embedding $A\to P$ identifying $A$ with the invariant ring, and an $A$-algebra map $B\to P$. The last map need neither be injective nor commute with $G$.
+
+For sufficiency, extend the map to the Swan object $D$ by its universal property. The lifted action on $D$ has fixed ring $A$. For each $y\in D$ its orbit polynomial has coefficients in $A$ and splits in $P$, since the images of the elements $gy$ are roots with the required multiplicities. This is the input to the splitting theorem. For necessity take the uniform completion of $D$ itself.
+
+This canonical target has a stronger property. Every map from $B$ to a complete Hausdorff perfectoid Tate ring continuous on $A$ extends uniquely to a continuous map out of $P$. Indeed a map on $D$ preserves the integral lattice, since its image is integral over a subring of the power-bounded elements. Powers of the image of the base pseudo-uniformizer then give continuity. Separated completion gives the extension and density gives uniqueness there. See [extend_swan](../../LocalPerfectoid/Questions/Q20/ContinuousSwan.lean) and [statement_iff_universal](../../LocalPerfectoid/Questions/Q20/SwanBoundary.lean).
+
+Take $I=\overline{\sqrt{dA}}$. Applying this to $B/\sqrt{IB}$ yields a perfectoid $P_0$ with fixed ring $A/I$ under the induction hypothesis. For every perfectoid target, maps out of $B$ killing $d$ and continuous on the base kill $\sqrt{IB}$ by reducedness and closedness of the scalar kernel. They therefore extend uniquely to $P_0$. This is [closed_target](../../LocalPerfectoid/Questions/Q20/ClosedTarget.lean), also for an arbitrary presentation of the reduced fibre. Theorem [finite_iff_lift](../../LocalPerfectoid/Questions/Q20/LiftTarget.lean) now requires only construction of a target over $A$ given this universal target over $A/I$ and étaleness off $d$.
+
+### Constructing the map to the boundary
+
+Use the notation of Section 38. The product of bounded sections in [BoundaryProduct](../../LocalPerfectoid/Questions/Q20/BoundaryProduct.lean) uses the supremum norm, allowing zero rings as factors. A scaled unit and a power-multiplicative norm give the integral Frobenius test, both for this product and for the quotient by null sequences. The quotient test uses the eventual bound at every real number strictly above the quotient norm. This avoids assuming that an integral representative exists at exactly the quotient norm. [Corona.of_perfectoid](../../LocalPerfectoid/Questions/Q20/GluedPerfectoid.lean) applies this to perfectoid factors at a common scale $c$ with $\|p\|\le c^{2p}$.
+
+The coefficients of one monic equation bound the images of each element uniformly over all shells by [BoxBound](../../LocalPerfectoid/Questions/Q20/BoxBound.lean). In the boundary quotient $d$ goes to zero since its norms tend to zero. The extension property gives $\theta:P_0\to E_*$. Two maps to the corresponding quotient for intersections agree by uniqueness after checking them on $B$. The same argument, applying the action on the source or on the target, proves equivariance. This is [to_boundary](../../LocalPerfectoid/Questions/Q20/ToBoundary.lean).
+
+[glued.perfectoid](../../LocalPerfectoid/Questions/Q20/GluedPerfectoid.lean) proves the Frobenius test for the closed subring of the product cut out by the overlap and boundary equations. It uses the correction from Section 38. [GluedAction](../../LocalPerfectoid/Questions/Q20/GluedAction.lean) gives its continuous action.
+
+### Surjectivity onto the fixed ring in the Laurent shell argument
+
+Write \(E_i\) for the base shell rings, \(F_i\) for their intersections
+and \(Z\) for the closed base. The two sides of the Laurent cut at
+index \(i\) have rings \(U_i,V_i\). In `ShellPrefix`, `PrefixMaps.step`
+glues the union through index \(i\) to the next shell. The finite
+prefix lemma iterates this operation without estimates. The remaining
+data in `BaseCuts` express contractive restrictions, ordinary gluing
+on the pair \(U_i,V_i\), and the single analytic estimate that a
+discrepancy \(w\in F_i\) splits with both norms at most \(M\|w\|\),
+where \(M\) is independent of the cut.
+
+For a matching family \(x_i\to0\) in norm, extend the prefix through
+\(i\) to \(u\in U_i\). Its discrepancy from zero on the inner side
+has norm at most \(\|x_i\|\). Split this discrepancy as the difference
+of \(r\in U_i\) and \(s\in V_i\). Then \(u-r\) and \(-s\) glue to
+\(b_i\in A\). On every early shell the error is bounded by
+\(M\|x_i\|\), and on every later shell and on the closed base the
+norm of \(b_i\) itself is bounded by this same quantity. Ultrametricity
+therefore gives simultaneous approximation to arbitrary accuracy.
+
+The assumption `DetectsNorm` says that the norm on the base is the
+supremum over all shells and the closed base. Approximations of
+accuracies tending to zero are then Cauchy in the complete base, and
+the limit has the prescribed values. This is `BaseCuts.glue_zero`
+in `ShellGlobal`. It includes uniqueness and allows zero rings among
+the pieces.
+
+In `ShellFixed`, project a fixed section of the target to the closed
+fibre, lift the corresponding fixed scalar to \(A\), and subtract it.
+The remaining shell values come from base sections. They agree on
+overlaps because the maps on overlaps are injective. Their norms
+tend to zero by the boundary condition and preservation of shell norms.
+Apply the preceding result and add back the closed-fibre lift.
+The proof of `Projection.invariant` uses no averaging.
+
+`GluedProjection` and `GluedFixed` apply this argument to the actual ring
+of pairs from `BoundaryPullback`. The maximum norm on this ring is
+detected by the coordinates. When the boundary component vanishes,
+the shell family has zero class modulo null sequences by construction.
+The theorem `glued.fixed` gives the global isometry and the invariant
+property. The analytic single-cut data and isometries of the base
+pieces still have to be supplied by the intended geometric construction.
+
+### Combined theorem
+
+The theorem [target_of_cuts](../../LocalPerfectoid/Questions/Q20/TargetCuts.lean) combines the construction, action, topology, Frobenius argument and assertion about the fixed ring. It assumes a family of local rings and maps, finite Laurent gluing on the base, detection of the base norm, isometric scalar embeddings, contractive equivariant restrictions, perfectoidness of the shell, overlap and boundary extensions, a common scale, the vanishing of $d$ in the limit of the shell norms, the boundary extension property, and the indicated bounds on $p$, the one-cut splitting and the weights. It constructs the global perfectoid target. In particular it does not take a map $\theta$ or a splitting for an infinite family of discrepancies as input.
+
+What remains for Section 38 is to supply these local hypotheses for the rational domains there. In particular, the use of finite étale almost purity in forming the extension rings on the open stratum remains external to the Lean proof.

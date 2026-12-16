@@ -37,6 +37,8 @@ public import LocalPerfectoid.Questions.Q20.SeparableDerivative
 public import LocalPerfectoid.Questions.Q20.ShellRoots
 public import LocalPerfectoid.Questions.Q20.OpenFixed
 public import LocalPerfectoid.Questions.Q20.GramTest
+public import LocalPerfectoid.Questions.Q20.LiftTarget
+public import LocalPerfectoid.Questions.Q20.TargetCuts
 public import LocalPerfectoid.Questions.Q20.PassSwan
 public import LocalPerfectoid.Questions.Q20.FiniteQuestion
 public import LocalPerfectoid.Questions.Q20.SpecialCriterion
