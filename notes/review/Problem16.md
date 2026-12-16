@@ -273,3 +273,99 @@ These results classify the twisted involutions for all support ideals. The propo
 * The free-action observation on the question page is also a consequence of [S, 11.8]. The conditions here allow varying stabilizers.
 
 The search for these notes did not locate a published proof of the entire criterion or the negative example. The text is a proposed proof for independent checking.
+
+## Arbitrary actions on the two affinoid perfectoid sites
+
+There is a direct sheaf test which avoids choosing a splitting atlas. It
+asks for local representatives on a variable family of affinoid charts.
+It works separately for the pro-étale and v-topologies, for a group
+of any cardinality in the site universe.
+
+Let \(X\) be a sheaf, \(G\) a group acting on it, and \(J\) the topology.
+For \(x,y\in X(U)\) write \(x\sim y\) if the sieve of maps \(f:V\to U\)
+such that \(g f^*x=f^*y\) for some \(g\in G\) is covering.
+The sheafification of the presheaf of orbits is the sheaf quotient, by
+the universal property of sheafification. Its projection is an epimorphism,
+and two sections have equal image exactly when \(x\sim y\), by local
+injectivity of the sheafification map and separatedness of the quotient.
+These are `Orbit.desc`, `Orbit.invariant`, and `Orbit.eq_iff`.
+
+On each candidate chart \(U_i\) choose a covering sieve \(S_i\). For every
+\(f:V\to U_i\) in it give \(x_{i,f}\in X(V)\) with
+\(x_{i,fk}\sim k^*x_{i,f}\) whenever \(k:W\to V\). Require the following.
+
+* For every \(x\in X(U)\), maps \(u:V\to U\) for which there exist
+  \(i\) and \(f:V\to U_i\) in \(S_i\) with \(u^*x\sim x_{i,f}\)
+  generate a covering sieve.
+* For every \(i,j\), form the relation on \(a:Z\to U_i\), \(b:Z\to U_j\)
+  which holds if \(x_{i,ak}\sim x_{j,bk}\) for every \(k:W\to Z\) with
+  \(ak\in S_i\) and \(bk\in S_j\). It must be represented by a perfectoid
+  space pro-étale over both factors, with the universal property on all
+  affinoid perfectoid tests.
+
+Existence of such data is equivalent to the sheaf quotient being a diamond
+(`Perf.Etale.orbit_iff` and `Perf.orbit_iff`). Indeed, the representatives glue to
+sections of the quotient by compatibility. Conversely every quotient section
+has this form by local surjectivity. The first test means that their maps
+cover the quotient, and the second computes their pairwise relations by
+separatedness on the intersection of the two pulled-back covering sieves.
+The proof uses associated representables and does not require a
+subcanonicity theorem. On a fixed atlas of \(X\), one may always take
+the whole sieves and the evident restrictions. The first condition is then
+automatic and the second is the sheaf union of translated relations
+(`Orbit.single_match`, `Perf.Etale.fixed_atlas`, `Perf.fixed_atlas`).
+
+These results do not assert the necessity of the fixed-atlas test, an
+equivalence between the two sites for arbitrary actions, or the reduction
+to ordinary opens in §§1–3.
+
+## An exact categorical test by coherent values
+
+For either topology there is also a test for the categorical quotient
+using all invariant maps into diamonds. It does not ask whether any
+specified arrow has a universal property. It can be more expensive than
+the least-relation test of §4. It avoids the geometric image theorem
+used in that argument.
+
+Fix a diamond \(X\) with a group action. For an affinoid perfectoid test
+\(U\), a *coherent choice* consists of one section \(z_f\in Y(U)\)
+for every invariant \(f:X\to Y\) into a diamond, with
+\(z_{hf}=h(z_f)\) for all maps to further diamonds. Restrict choices
+componentwise on the test site.
+
+Choose a small family of affinoid perfectoids \(U_i\) and coherent
+choices \(z_i\) on them. Require every coherent choice on every test
+to be locally the restriction of one of the \(z_i\). For each pair
+\(i,j\), require that the relation
+\[
+ a^*z_{i,f}=b^*z_{j,f}\quad\text{for every invariant }f
+\]
+on \(a:Z\to U_i\), \(b:Z\to U_j\) be represented by a perfectoid space
+pro-étale over both factors, with the universal property on all
+affinoid perfectoid tests. The test is existence of this family
+(`Perf.ResponseTest`).
+
+Necessity follows by evaluation at the quotient map. Indeed a section of
+a categorical quotient determines a coherent choice by applying the unique
+descended maps, and coherence forces any choice to be recovered from its
+quotient section this way.
+
+For sufficiency, although the collection of targets may live in a larger
+universe, the choices on each test form a small set. Record the entire
+set of quadruples \((V,u,i,t)\) with \(u:V\to U\), \(t:V\to U_i\)
+and \(u^*z=t^*z_i\). This is an injective code by local coverage and
+separatedness of the targets. Thus coherent choices form a small sheaf
+\(Q\), with gluing checked componentwise. The required family exhibits
+\(Q\) as a diamond. The map \(q:X\to Q\) sending a section \(x\)
+to \((f(x))_f\) is invariant, and its kernel is the intersection of
+all invariant kernels. The projections \(e_f:Q\to Y\) satisfy \(e_fq=f\).
+Coherence gives \(e_fe_q=e_f\), so joint injectivity yields
+\(e_q=1\). For any other extension \(h\) of \(f\), coherence again
+gives \(h=he_q=e_f\), proving uniqueness.
+
+The formal statements `Perf.Etale.colimit_iff` and `Perf.colimit_iff`
+use Mathlib's `HasColimit` on the single-object category of the group,
+in the full subcategory of diamonds for the indicated topology.
+`Orbit.sheaf_colimit` establishes the corresponding universal property in
+ambient sheaves. The arguments do not assert that a categorical quotient
+map is always an epimorphism in ambient sheaves.

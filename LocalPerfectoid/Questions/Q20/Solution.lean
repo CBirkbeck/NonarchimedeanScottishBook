@@ -15,6 +15,7 @@ public import LocalPerfectoid.Questions.Q20.PrimeSplit
 public import LocalPerfectoid.Questions.Q20.Radical
 public import LocalPerfectoid.Questions.Q20.RadicalFibres
 public import LocalPerfectoid.Questions.Q20.TameGeneral
+public import LocalPerfectoid.Questions.Q20.TameAny
 public import LocalPerfectoid.Questions.Q20.TameFibres
 public import LocalPerfectoid.Questions.Q20.Solvable
 public import LocalPerfectoid.Questions.Q20.SolvableCover

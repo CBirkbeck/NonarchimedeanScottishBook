@@ -1244,3 +1244,71 @@ The theorem uses the perfectoid Tate ring hypothesis of Definition 3.1
 and requires no perfectoid field of scalars. The appeal to almost purity
 in this last paragraph is external to the Lean proof. The general question
 also allows seminormalizations which need not be finite projective.
+
+## 28. Removing the scalar without cancelling p
+
+Let $S$ be any integral perfectoid ring. Choose compatible roots $t_i$
+with $t_0$ associated to $p$ and $t_{i+1}^p=t_i$. For every $f\in S$
+and every $q=p^k$, including $k=0$, there exists $h\in S$ with
+\[
+             f\mid h^{q+1},\qquad h^q\equiv f\pmod {t_1}.
+\]
+This is `Fourier.Deep.unscaled`. The modulus is important. We give up
+precision from $p$ to $t_1$ to remove the scalar on $f$.
+
+First take $k>0$ and put $e=k+3$. The scaled approximation
+`Fourier.Deep.sharp` gives $H$ with $f\mid H^{q+1}$ and
+$H^q\equiv t_e f\bmod p$. Choose $a$ with $a^q\equiv f\bmod p$.
+The iterated Frobenius criterion in an integral perfectoid ring gives
+$t_i\mid z$ exactly when $p\mid z^{p^i}$. Hence
+$t_k\mid H-t_{e+k}a$. Since $t_{e+k}t_{k+1}\mid t_k$ we can write
+$H=t_{e+k}x$ with $x\equiv a\bmod t_{k+1}$. Raising to the power $q$
+modulo $t_1$ gives $x^q\equiv f\bmod t_1$.
+
+Set $v=t_e^2$. Since $t_{e+k}^{q+1}=t_e t_{e+k}$ divides $v$,
+write $v x^{q+1}=fu$. Then
+\[
+             x^q(u-vx)=(x^q-f)u.
+\]
+Thus $t_1\mid (x(u-vx))^q$. Taking the $p$-th power and using the
+same Frobenius criterion gives $t_{k+1}\mid x(u-vx)$. As $p^2\ge4$,
+$v^2\mid t_{k+1}$. Write $x(u-vx)=v^2 b$. The error
+\[
+              E=x^{q+2}-f(x^2+vb)
+\]
+satisfies $vE=0$ by the two exact equalities. It also belongs to $(v)$
+since $v\mid t_1\mid x^q-f$. Thus $E^2=0$ and reducedness gives $E=0$.
+This is the algebraic step `remove_loss`. Finally apply this construction
+at depth $k+1$ and take $h=x^p$. The inequality $pq+2\le p(q+1)$
+gives the required divisibility, also when $p=2$.
+
+### Tame cyclic actions
+
+For $m>0$ prime to $p$, let $j:S\to T$ be any map to a Swan-seminormal
+ring and $b^m=j(f)$. The tame division calculation `fraction_at`
+works modulo any element, so we can use $j(t_1)$ and the approximation
+above with scalar one. Raising the resulting error to the $p$-th power
+gives $p\mid(b-y^p)^N$ for an exponent $N$ depending only on $m,p$.
+The proof of `radical_precision` chooses that exponent before $j,b,f$.
+
+Now let $A$ be a complete Hausdorff perfectoid Tate ring, and $B$ an
+integral Swan-seminormal extension with cyclic action of period dividing
+$m$ and invariants $A$. Put $T$ equal to the integral closure of
+$A^\circ$ in $B$. Take a compatible tower of pseudo-uniformizers $\pi_i$
+in $A^\circ$ with $\pi_0^p\mid p$. Write $d$ for the image of $\pi_0$.
+Use the same orbit coordinates and trace as in the tame calculation,
+over the integral perfectoid ring $A^\circ[X]/(X^m-1)$. In the character
+extension, divisibility of the image of $z\in T$ by $p$ implies
+$d\mid z$ in $T$. Indeed $z/d$ exists in $B$ and becomes integral
+in the product of algebraic closures of the residue fields of $B$.
+This product contains $B$ injectively by reducedness. This is
+`characters_at`. The trace congruence now gives, uniformly in $b\in T$,
+\[
+                    d\mid (b-c^p)^{p^N}
+\]
+for some $c\in T$. Since $\pi_N$ is a unit in $B$ with
+$\pi_N^{p^N}=\pi_0$, integral closedness gives $\pi_N\mid b-c^p$ in $T$.
+Changing precision gives Frobenius surjectivity modulo $\pi_0$, enough
+for perfectoid uniform completion. The theorem `Tame.perfectoid_tame_any`
+has no assumption on the image of $p$ in $A$. The argument still uses
+the cyclic action and the prime-to-$p$ hypothesis on its period.

@@ -44,17 +44,17 @@ variable {T : Type} [CommRing T] [IsReduced T]
 
 /-- Root extraction with a prescribed denominator. The factor b raised to
 kp in the congruence is absorbed by a fixed power of the error. -/
-lemma fraction [hp : Fact p.Prime] (hs : SwanSeminormal T) (hk : 0 < k) (he : m*r = 1+k*p)
+lemma fraction_at (d : T) [hp : Fact p.Prime] (hs : SwanSeminormal T) (hk : 0 < k) (he : m*r = 1+k*p)
     (ht : k*(q+1+1) ≤ m*t) (hq : t*p = q*r)
-    (b h w : T) (hd : b^m ∣ h^(q+1)) (ha : (p:T) ∣ h^q-w*b^m) :
-    ∃ y : T, (p:T) ∣ (w^r*b-y^p)^((q+1)*(k*p)+1) := by
+    (b h w : T) (hd : b^m ∣ h^(q+1)) (ha : d ∣ h^q-w*b^m) :
+    ∃ y : T, d ∣ (w^r*b-y^p)^((q+1)*(k*p)+1) := by
   have hd' : (b^k)^(q+1+1) ∣ (h^t)^(q+1) := by
     rw [← pow_mul,← pow_mul,mul_comm t,pow_mul h]
     exact (pow_dvd_pow _ ht).trans (by rw [pow_mul];exact pow_dvd_pow_of_dvd hd t)
   obtain ⟨c,hc⟩ := hd'
   obtain ⟨y,hy,hy'⟩ := hs.divide (Nat.succ_pos q) hc
   let E := w^r*b-y^p
-  have h₀ : (p:T) ∣ b^(k*p)*E := by
+  have h₀ : d ∣ b^(k*p)*E := by
     have hu := ha.trans (sub_dvd_pow_sub_pow _ _ r)
     rw [← pow_mul,← hq,pow_mul h t,← hy,mul_pow,mul_pow,← pow_mul b k,
       ← pow_mul b m,he,pow_add,pow_one] at hu
@@ -72,9 +72,15 @@ lemma fraction [hp : Fact p.Prime] (hs : SwanSeminormal T) (hk : 0 < k) (he : m*
       exact dvd_mul_of_dvd_right (hyb.trans (dvd_pow_self _ hp.out.ne_zero)) _
     simpa using dvd_add (hE.trans (sub_dvd_pow_sub_pow _ _ (q+1))) h₂
   refine ⟨y,?_⟩
-  change (p:T) ∣ E^_
+  change d ∣ E^_
   rw [pow_succ,pow_mul]
   exact h₀.trans (mul_dvd_mul (pow_dvd_pow_of_dvd h₁ _) (dvd_refl _))
+
+lemma fraction [hp : Fact p.Prime] (hs : SwanSeminormal T) (hk : 0 < k) (he : m*r = 1+k*p)
+    (ht : k*(q+1+1) ≤ m*t) (hq : t*p = q*r)
+    (b h w : T) (hd : b^m ∣ h^(q+1)) (ha : (p:T) ∣ h^q-w*b^m) :
+    ∃ y : T, (p:T) ∣ (w^r*b-y^p)^((q+1)*(k*p)+1) := by
+  exact fraction_at (p:T) hs hk he ht hq b h w hd ha
 
 end ScottishTwenty.Tame
 end

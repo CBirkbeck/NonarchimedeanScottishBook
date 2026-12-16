@@ -2,7 +2,7 @@ module
 public import LocalPerfectoid.Questions.Q20.PrimeSplit
 public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 
-/-! # A reduced extension with all characters and exact reflection of p -/
+/-! # A reduced extension with all characters and divisibility at a regular parameter -/
 
 @[expose] public section
 noncomputable section
@@ -12,11 +12,11 @@ open SwanAscent Function TauCeti.Perfectoid Finset
 variable {T B : Type} [CommRing T] [CommRing B] [Algebra T B]
     [IsIntegrallyClosedIn T B] [IsReduced B] {p m : ℕ}
 
-theorem characters (hB : IsUnit (p:B)) (hm : 0 < m) (hu : IsUnit (m:T)) :
+theorem characters_at (d : T) (hd : d ∣ (p:T)) (hB : IsUnit (algebraMap T B d)) (hm : 0 < m) (hu : IsUnit (m:T)) :
     ∃ (R : Type) (_ : CommRing R) (_ : Algebra T R)
       (_ : Algebra.IsIntegral T R) (_ : IsReduced R) (z : R),
       Injective (algebraMap T R) ∧ SwanSeminormal R ∧
-      (∀ x : T, (p:R) ∣ algebraMap T R x → (p:T) ∣ x) ∧
+      (∀ x : T, (p:R) ∣ algebraMap T R x → d ∣ x) ∧
       z^m=1 ∧ ∀ i : ℕ, (∑ k ∈ range m, (z^i)^k) = if m ∣ i then (m:R) else 0 := by
   let L (q : PrimeSpectrum B) := AlgebraicClosure q.asIdeal.ResidueField
   let V := ∀ q, L q
@@ -63,18 +63,21 @@ theorem characters (hB : IsUnit (p:B)) (hm : 0 < m) (hu : IsUnit (m:T)) :
   let r : R := ⟨z,hz'⟩
   refine ⟨R,inferInstance,inferInstance,inferInstance,hr,r,fun _ _ h ↦ hi' (congrArg Subtype.val h),
     hs,?_,Subtype.ext hzm,?_⟩
-  · rintro x ⟨a,ha⟩
+  · intro x hx
+    have hd' := map_dvd (algebraMap T R) hd
+    rw [map_natCast] at hd'
+    obtain ⟨a,ha⟩ := hd'.trans hx
     obtain ⟨b,hb⟩ := hB.dvd (a := algebraMap T B x)
     have he : algebraMap B V b = a.val := by
       apply (hB.map (algebraMap B V)).mul_left_cancel
-      rw [← map_mul,← hb,← IsScalarTower.algebraMap_apply T B,map_natCast]
+      rw [← map_mul,← hb,← IsScalarTower.algebraMap_apply T B]
       have h := congrArg R.val ha
-      rw [map_mul,map_natCast] at h
+      rw [map_mul] at h
       exact h
     have hb' : IsIntegral T b := IsIntegral.tower_bot hi (by rw [he];exact a.property)
     obtain ⟨c,hc⟩ := IsIntegrallyClosedIn.algebraMap_eq_of_integral hb'
     refine ⟨c,(isIntegrallyClosedIn_iff.mp (inferInstance : IsIntegrallyClosedIn T B)).1 ?_⟩
-    rw [map_mul,map_natCast,hc,hb]
+    rw [map_mul,hc,hb]
   · intro i
     split_ifs with h
     · obtain ⟨k,rfl⟩ := h
@@ -90,6 +93,15 @@ theorem characters (hB : IsUnit (p:B)) (hm : 0 < m) (hu : IsUnit (m:T)) :
     refine (mul_eq_zero.mp (show (∑ k ∈ range m, (z q^i)^k) * (z q^i - 1) = 0 from ?_)).resolve_right
       (sub_ne_zero.mpr fun he ↦ h ((hz q).dvd_of_pow_eq_one _ he))
     rw [geom_sum_mul,pow_right_comm,(hz q).pow_eq_one,one_pow,sub_self]
+
+theorem characters (hB : IsUnit (p:B)) (hm : 0 < m) (hu : IsUnit (m:T)) :
+    ∃ (R : Type) (_ : CommRing R) (_ : Algebra T R)
+      (_ : Algebra.IsIntegral T R) (_ : IsReduced R) (z : R),
+      Injective (algebraMap T R) ∧ SwanSeminormal R ∧
+      (∀ x : T, (p:R) ∣ algebraMap T R x → (p:T) ∣ x) ∧
+      z^m=1 ∧ ∀ i : ℕ, (∑ k ∈ range m, (z^i)^k) = if m ∣ i then (m:R) else 0 := by
+  apply characters_at (B := B) (p:T) (dvd_refl _) _ hm hu
+  rwa [map_natCast]
 
 end ScottishTwenty.Tame
 end

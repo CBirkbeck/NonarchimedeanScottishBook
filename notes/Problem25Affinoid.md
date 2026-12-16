@@ -374,3 +374,56 @@ The same prescribed uniform affinoid model is perfectoid if and only if its comp
 In fact `Model.dense_levels` proves that the union of finite-stage residue fields has dense image in each completed residue field of the model, at arbitrary rank. For a scalar $b$ and any fixed point $y$, first approximate a scalar restriction by an actual pullback modulo topologically nilpotent elements on a rational neighbourhood. Shrinking further around $y$ gives an approximation by a finite-stage fraction with error of value strictly below one at $y$. Apply this to $b$ divided by large powers of a pseudo-uniformizer from the bottom stage. The valuation subring of the completed residue field is bounded, so multiplying back gives approximations to arbitrary precision. The closure of the finite-stage fraction field now contains the image of $B$, hence also all residue fractions. Those are dense.
 
 If rank-one residues are perfectoid, pass at each point to a rank-one vertical generization. Approximate a deep power root in its completed residue field by a fraction from one finite stage. The resulting strict inequality descends to the original point. This gives the pathwise power test, and the prescribed model theorem applies. The converse uses the perfectoidness of a complete uniform Tate ring containing dense fractions of a perfectoid ring, applied to the completed residue field.
+
+## A prescribed limit need not be assumed affinoid
+
+Fix a nonzero strict affinoid algebra A over a perfectoid field, a finite
+endomorphism f and a sheafy pre-adic space X. Let e identify the underlying
+topological space of X with the compatible paths. Write aᵢ for the given
+pullbacks A → Γ(X, O). On an open chart w from Spa(B,S), the stage maps vᵢ
+must give the components of e ∘ w on points, recover w* aᵢ on sections and
+commute with the tower. The subring S can be any ring of integral elements.
+
+The theorem `perfect_atlas_affinoid` assumes an open cover by perfectoid
+affinoid charts on which pullbacks from arbitrary finite-stage open
+neighbourhoods of the chart image are dense. It proves that X itself is
+isomorphic as a pre-adic space to a perfectoid affinoid and that the aᵢ
+have jointly dense image in Γ(X, O). Thus the conclusion concerns the
+specified space and pullbacks. The bounded test on the stabilized
+canonical reduction holds. More generally `atlas_iff` identifies existence
+of such a cover on X with the bounded test together with a uniform
+sheafy atlas on X admitting local approximations of the scalar sections,
+as in `UniformAtlas`. This allows the uniform charts to be different from
+the perfectoid charts.
+
+To see the comparison, first obtain a dense perfectoid model Spa(C,R)
+by the local criterion on paths. For each uniform chart the closure of
+the joint graph gives a continuous map C → B. It respects plus rings
+by testing on compatible paths. On points the resulting map identifies
+Spa(B,S) with the corresponding open of Spa(C,R). It remains to check
+analytic sections, since identifying the points alone does not suffice.
+
+On a rational V contained in this open the pullback of sections is
+a closed embedding. The valuative proof only needs surjectivity onto V.
+Local approximations of a scalar b of B thus lift to actual sections over
+a rational cover of V. The lifts agree by injectivity on intersections
+and glue on V. If V has denominator s, its preimage has denominator
+the image of s. Fractions with numerator a scalar b of B and a power
+of that denominator are dense. They all lift because s already becomes
+a unit on V. The pullback is consequently a topological isomorphism on
+the rational basis. The basis criterion for sheaves now proves that the
+actual morphism of pre-adic spaces is an open immersion.
+
+On overlaps the morphisms agree by density of the stage images in C
+and agreement on their pullbacks. The chart immersions into X and into
+Spa(C,R) are both jointly surjective. The reverse overlap compatibility
+follows by lifting through one immersion and cancelling its counterpart.
+Gluing produces inverse pre-adic morphisms. The resulting isomorphism
+commutes with the given path homeomorphisms and the global pullbacks.
+The general comparison `comparison_of_atlas` works for any dense stably
+uniform model. It does not require stationarity beyond the notation for
+the stage maps and compatibility.
+
+This proves the global comparison for arbitrary covered limit spaces of
+a stationary affinoid tower. The finite levels here are still affinoid.
+General finite endomorphisms of arbitrary rigid spaces are separate.

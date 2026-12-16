@@ -478,6 +478,10 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishSixteen.Support.Perf.Etale.hasCoequalizer_iff
 #print axioms ScottishSixteen.Support.Perf.Etale.both_sites
 #print axioms ScottishSixteen.Support.Perf.Etale.separation
+#print axioms ScottishSixteen.Support.Perf.Etale.orbit_iff
+#print axioms ScottishSixteen.Support.Perf.orbit_iff
+#print axioms ScottishSixteen.Support.Perf.Etale.colimit_iff
+#print axioms ScottishSixteen.Support.Perf.colimit_iff
 #print axioms ScottishEighteen.Tower.affinoid_perfectoid_iff
 #print axioms ScottishEighteen.Analytic.embedding
 #print axioms ScottishEighteen.Analytic.closed
@@ -555,6 +559,11 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishEighteen.Affinoid.full_frame_tower
 #print axioms ScottishEighteen.Affinoid.Site.frame_iff
 #print axioms ScottishEighteen.Affinoid.Site.hasLocalLifts
+#print axioms ScottishEighteen.perfectoid_iff_traces_any
+#print axioms ScottishEighteen.perfectoid_iff_traceCriterion_any
+#print axioms ScottishEighteen.perfectoid_iff_spectral_any
+#print axioms ScottishEighteen.Affinoid.Successive.comparison
+#print axioms ScottishEighteen.Affinoid.arbitrary_frame_tower
 #print axioms ScottishTwenty.Collision.AlgebraicApproximation.fixed
 #print axioms ScottishTwenty.Kummer.data_of_integral
 #print axioms ScottishTwenty.Kummer.data_of_perfectoid
@@ -830,6 +839,12 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishTwenty.Separation.Coinduce.product
 #print axioms ScottishTwenty.Separation.OperatorCase.of_embedding
 #print axioms ScottishTwenty.SwanObject.finite_iff_regular
+#print axioms ScottishTwenty.Fourier.Deep.remove_loss
+#print axioms ScottishTwenty.Fourier.Deep.unscaled
+#print axioms ScottishTwenty.Tame.radical_precision
+#print axioms ScottishTwenty.Tame.cyclic_bound
+#print axioms ScottishTwenty.Tame.completion_of_bound
+#print axioms ScottishTwenty.Tame.perfectoid_tame_any
 #print axioms ScottishBook.Question20.split
 #print axioms LocalPerfectoid.ScottishBook.problem21_etale_exists
 #print axioms ScottishTwentyOne.Gauss.no_model_after_sheafification
@@ -1026,6 +1041,10 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishTwentyFive.Eventual.Model.residue_power
 #print axioms ScottishTwentyFive.Eventual.Model.rank_iff
 #print axioms ScottishTwentyFive.Eventual.Model.residues_iff
+#print axioms ScottishTwentyFive.Eventual.Model.chart_open_immersion
+#print axioms ScottishTwentyFive.Eventual.Model.comparison_of_atlas
+#print axioms ScottishTwentyFive.Eventual.Model.perfect_atlas_affinoid
+#print axioms ScottishTwentyFive.Eventual.Model.atlas_iff
 #print axioms ScottishThirty.Rational.Bounds.nonnoetherian_stalk
 #print axioms ScottishThirty.Coordinates.not_uniform_of_isometry
 #print axioms LocalPerfectoid.ScottishBook.problem32_polyradius

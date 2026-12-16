@@ -1,6 +1,8 @@
 # Problem 16 — Compact supports and quotient criteria
 
-Lean computes both quotient criteria for the same twisted involutions on the affinoid perfectoid pro-étale and v-sites. It exhibits a nonidentity involution without a coequalizer in diamonds and a different involution with a categorical quotient whose sheaf quotient is not a diamond, in both settings.
+Lean gives necessary and sufficient conditions for the orbit sheaf to be a diamond and for a categorical quotient to exist, for arbitrary group actions on the affinoid perfectoid pro-étale and v-sites. The first uses local orbit representatives and the second uses coherent evaluations. The twisted involutions exhibit failure of existence and distinguish the two tests.
+
+For any group acting on a diamond on the affinoid perfectoid pro-étale or v-site, [the sheaf test](OrbitCriterion.lean) uses local representatives up to translation and their pairwise relations. [The categorical test](OrbitColimit.lean) asks for charts covering coherent choices of values for all invariant maps into diamonds. Both are equivalences. The latter proves existence of the Mathlib colimit in the full subcategory, without assuming that its projection is epic in ambient sheaves. These are site criteria. They do not establish a comparison with a larger site or a test only on ordinary opens.
 
 The sheaf quotient of the twisted involution is a diamond exactly when $I$ has a greatest member modulo finite sets. The categorical quotient in diamonds exists exactly when $I^\perp$ does. Both statements hold for the same action on both sites. See [ProCriterion.lean](ProCriterion.lean) and the [proof](../../../notes/review/Problem16.md#extension-through-the-double-orthogonal-on-the-pro-étale-site).
 

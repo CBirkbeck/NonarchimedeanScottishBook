@@ -17,6 +17,8 @@ public import LocalPerfectoid.Questions.Q18.LiftTest
 public import LocalPerfectoid.Questions.Q18.FrameCross
 public import LocalPerfectoid.Questions.Q18.FullSystem
 public import LocalPerfectoid.Questions.Q18.LocalLifts
+public import LocalPerfectoid.Questions.Q18.Arbitrary
+public import LocalPerfectoid.Questions.Q18.AnyPrime
 public import LocalPerfectoid.Questions.Q18.EighteenTower
 public import LocalPerfectoid.Questions.Q18.EighteenMain
 public import LocalPerfectoid.Questions.Q18.EighteenEtale

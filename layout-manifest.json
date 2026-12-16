@@ -1166,7 +1166,7 @@
       "number": 16,
       "title": "Compact supports and quotient criteria",
       "status": "partial",
-      "scope": "Lean computes both quotient criteria for the same twisted involutions on the affinoid perfectoid pro-étale and v-sites. It exhibits a nonidentity involution without a coequalizer in diamonds and a different involution with a categorical quotient whose sheaf quotient is not a diamond, in both settings.",
+      "scope": "Lean gives necessary and sufficient conditions for the orbit sheaf to be a diamond and for a categorical quotient to exist, for arbitrary group actions on the affinoid perfectoid pro-étale and v-sites. The first uses local orbit representatives and the second uses coherent evaluations. The twisted involutions exhibit failure of existence and distinguish the two tests.",
       "challenge": "LocalPerfectoid/Questions/Q16/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q16/Solution.lean",
       "proof_modules": [
@@ -1236,6 +1236,17 @@
         "LocalPerfectoid/Questions/Q16/Extend.lean",
         "LocalPerfectoid/Questions/Q16/Saturation.lean",
         "LocalPerfectoid/Questions/Q16/ProCriterion.lean",
+        "LocalPerfectoid/Questions/Q16/Orbit.lean",
+        "LocalPerfectoid/Questions/Q16/OrbitCharts.lean",
+        "LocalPerfectoid/Questions/Q16/LocalAtlas.lean",
+        "LocalPerfectoid/Questions/Q16/OrbitAtlas.lean",
+        "LocalPerfectoid/Questions/Q16/OrbitCriterion.lean",
+        "LocalPerfectoid/Questions/Q16/OrbitFixed.lean",
+        "LocalPerfectoid/Questions/Q16/Coherent.lean",
+        "LocalPerfectoid/Questions/Q16/Evaluation.lean",
+        "LocalPerfectoid/Questions/Q16/ResponseAtlas.lean",
+        "LocalPerfectoid/Questions/Q16/ResponseCriterion.lean",
+        "LocalPerfectoid/Questions/Q16/OrbitColimit.lean",
         "LocalPerfectoid/Questions/Q16/SixteenAdvance.lean",
         "LocalPerfectoid/Questions/Q16/SixteenNextDescent.lean"
       ],
@@ -1270,7 +1281,7 @@
       "number": 18,
       "title": "The trace test on a completed tower",
       "status": "partial",
-      "scope": "Lean constructs the analytic frame tower and represents its frame functor on every small analytic étale test, starting from locally constant finite free levels with arbitrary étale trivializations and locally surjective transitions. Finite étale representability holds without connectedness. The frame and trace theorem assumes connected Spec of the base and p invertible or zero.",
+      "scope": "Lean constructs the full finite étale frame tower and proves the trace criterion for locally constant finite free levels of fixed rank with locally surjective transitions on the small analytic étale site of a complete Hausdorff stably uniform Tate pair. It represents frames on all tests and compares the completed union with the inverse limit on spectra and rational opens. The base can be disconnected and p can be a zero divisor.",
       "challenge": "LocalPerfectoid/Questions/Q18/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q18/Solution.lean",
       "proof_modules": [
@@ -1361,6 +1372,17 @@
         "LocalPerfectoid/Questions/Q18/FrameRepresent.lean",
         "LocalPerfectoid/Questions/Q18/FullSystem.lean",
         "LocalPerfectoid/Questions/Q18/LocalLifts.lean",
+        "LocalPerfectoid/Questions/Q18/FiniteSets.lean",
+        "LocalPerfectoid/Questions/Q18/FrameLabels.lean",
+        "LocalPerfectoid/Questions/Q18/TestLifts.lean",
+        "LocalPerfectoid/Questions/Q18/FrameLifts.lean",
+        "LocalPerfectoid/Questions/Q18/FrameSteps.lean",
+        "LocalPerfectoid/Questions/Q18/Successive.lean",
+        "LocalPerfectoid/Questions/Q18/TraceModulus.lean",
+        "LocalPerfectoid/Questions/Q18/TowerModulus.lean",
+        "LocalPerfectoid/Questions/Q18/SuccessiveLimit.lean",
+        "LocalPerfectoid/Questions/Q18/Arbitrary.lean",
+        "LocalPerfectoid/Questions/Q18/AnyPrime.lean",
         "LocalPerfectoid/Questions/Q18/Completion.lean"
       ],
       "solution_declarations": [
@@ -1374,7 +1396,7 @@
       "number": 20,
       "title": "Seminormal integral extensions",
       "status": "partial",
-      "scope": "Over an integral perfectoid ring or a complete Hausdorff perfectoid Tate ring, a finite algebra is étale exactly when it is projective and Swan-seminormal. Every integral perfectoid ring is Swan-seminormal. Lean proves perfectoid uniform completion given a finite projective Swan model over the base lattice. These results allow p-torsion. The general finite question reduces to fixed-point ideals for regular permutations of prime-power order modulo p and a pseudo-uniformizer. Lean also covers characteristic p and separate perfectoid splitting covers. With p invertible it covers solvable actions, mixtures of radicals and quartics. The universal fixed-point ideal condition is open.",
+      "scope": "For a tame cyclic action with invariant ring the base, Lean proves perfectoid uniform completion of an integral Swan extension even when p is a zero divisor. It proves unscaled principal approximation over every integral perfectoid ring. Over an integral perfectoid ring or a complete Hausdorff perfectoid Tate ring, a finite algebra is étale exactly when it is projective and Swan-seminormal. Every integral perfectoid ring is Swan-seminormal. Lean proves perfectoid uniform completion given a finite projective Swan model over the base lattice. These results allow p-torsion. The general finite question reduces to fixed-point ideals for regular permutations of prime-power order modulo p and a pseudo-uniformizer. Lean also covers characteristic p and separate perfectoid splitting covers. With p invertible it covers solvable actions, mixtures of radicals and quartics. The universal fixed-point ideal condition is open.",
       "challenge": "LocalPerfectoid/Questions/Q20/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q20/Solution.lean",
       "proof_modules": [
@@ -1518,6 +1540,10 @@
         "LocalPerfectoid/Questions/Q20/TameOrbit.lean",
         "LocalPerfectoid/Questions/Q20/TracePrecision.lean",
         "LocalPerfectoid/Questions/Q20/TameGeneral.lean",
+        "LocalPerfectoid/Questions/Q20/SharpRemove.lean",
+        "LocalPerfectoid/Questions/Q20/Unscaled.lean",
+        "LocalPerfectoid/Questions/Q20/TameBound.lean",
+        "LocalPerfectoid/Questions/Q20/TameAny.lean",
         "LocalPerfectoid/Questions/Q20/Geometric.lean",
         "LocalPerfectoid/Questions/Q20/CharacterField.lean",
         "LocalPerfectoid/Questions/Q20/CharacterLift.lean",
@@ -1733,7 +1759,7 @@
       "number": 25,
       "title": "Perfectoid dynamical towers",
       "status": "partial",
-      "scope": "Lean proves the bounded generic-field criterion for finite endomorphisms of nonzero strict affinoids over perfectoid fields. It detects existence and perfectoidness on a prescribed locally dense uniform sheafy affinoid model, equivalently perfectoidness of its rank-one completed residue fields. The proof identifies that model with the globally dense perfectoid one when the test holds. On the stabilized reduced image one rank-one completed residue field per component of the canonical reduction suffices. General rigid spaces remain outside this result.",
+      "scope": "For a stationary finite strict affinoid tower the prescribed sheafy limit can be covered by locally dense uniform charts. Lean proves an isomorphism with the globally dense model when the criterion holds, including automatic affinoidness for a perfectoid limit. Lean proves the bounded generic-field criterion for finite endomorphisms of nonzero strict affinoids over perfectoid fields. It detects existence and perfectoidness on a prescribed locally dense uniform sheafy affinoid model, equivalently perfectoidness of its rank-one completed residue fields. The proof identifies that model with the globally dense perfectoid one when the test holds. On the stabilized reduced image one rank-one completed residue field per component of the canonical reduction suffices. General rigid spaces remain outside this result.",
       "challenge": "LocalPerfectoid/Questions/Q25/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q25/Solution.lean",
       "proof_modules": [
@@ -1908,7 +1934,14 @@
         "LocalPerfectoid/Questions/Q25/ModelCriterion.lean",
         "LocalPerfectoid/Questions/Q25/ModelRatios.lean",
         "LocalPerfectoid/Questions/Q25/ModelScalarFraction.lean",
-        "LocalPerfectoid/Questions/Q25/ModelResidue.lean"
+        "LocalPerfectoid/Questions/Q25/ModelResidue.lean",
+        "LocalPerfectoid/Questions/Q25/ChartLifts.lean",
+        "LocalPerfectoid/Questions/Q25/ChartRational.lean",
+        "LocalPerfectoid/Questions/Q25/ChartOpen.lean",
+        "LocalPerfectoid/Questions/Q25/Atlas.lean",
+        "LocalPerfectoid/Questions/Q25/ChartComparison.lean",
+        "LocalPerfectoid/Questions/Q25/AtlasComparison.lean",
+        "LocalPerfectoid/Questions/Q25/AtlasCriterion.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question25.solution"
