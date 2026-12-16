@@ -936,6 +936,14 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishTwenty.SwanObject.finite_iff_doubled
 #print axioms ScottishTwenty.Image.generated_specialized
 #print axioms ScottishTwenty.Image.Specialized.root
+#print axioms ScottishTwenty.Image.deform
+#print axioms ScottishTwenty.Critical.values
+#print axioms ScottishTwenty.Critical.branch
+#print axioms ScottishTwenty.Critical.from_test
+#print axioms ScottishTwenty.Critical.enough
+#print axioms ScottishTwenty.Critical.finite_iff_prime_test
+#print axioms ScottishTwenty.Critical.RegularBranch.finite_etale
+#print axioms ScottishTwenty.Critical.finite_iff_generically_etale
 #print axioms ScottishBook.Question20.split
 #print axioms LocalPerfectoid.ScottishBook.problem21_etale_exists
 #print axioms ScottishTwentyOne.Gauss.no_model_after_sheafification
@@ -1213,6 +1221,9 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishTwentyFive.Eventual.Descent.matrix_split
 #print axioms ScottishTwentyFive.Eventual.Descent.glue_finite
 #print axioms ScottishTwentyFive.Eventual.Descent.laurent
+#print axioms ScottishTwentyFive.Eventual.Descent.Effective.join
+#print axioms ScottishTwentyFive.Eventual.Descent.finite_complete
+#print axioms ScottishTwentyFive.Eventual.Descent.finite_model
 #print axioms ScottishTwentyFive.Eventual.Varying.perfectoid_iff_finite
 #print axioms ScottishTwentyFive.Eventual.Varying.adic_chart
 #print axioms ScottishThirty.Rational.Bounds.nonnoetherian_stalk

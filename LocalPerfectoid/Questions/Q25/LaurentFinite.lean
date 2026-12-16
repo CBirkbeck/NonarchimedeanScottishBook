@@ -21,12 +21,9 @@ variable {A B C D : Type} [CommRing A] [CommRing B] [CommRing C] [CommRing D]
 /-- The two comparison maps recover every finite patching datum
 from the finite module of compatible pairs. -/
 def Effective (l : A →+* B) (r : A →+* C) (p : B →+* D) (q : C →+* D) : Prop :=
-  letI := l.toAlgebra
-  letI := r.toAlgebra
-  letI := p.toAlgebra
-  letI := q.toAlgebra
-  letI := (p.comp l).toAlgebra
-  ∃ (_ : IsScalarTower A B D) (_ : IsScalarTower A C D),
+  ∀ (_ : Algebra A B) (_ : Algebra A C) (_ : Algebra B D) (_ : Algebra C D) (_ : Algebra A D)
+    (_ : IsScalarTower A B D) (_ : IsScalarTower A C D),
+    algebraMap A B = l → algebraMap A C = r → algebraMap B D = p → algebraMap C D = q →
     ∀ Z : PatchingData A B C D, Module.Finite B Z.left → Module.Finite C Z.right →
       Module.Finite A Z.sections ∧ Function.Bijective Z.compareLeft ∧
         Function.Bijective Z.compareRight
@@ -41,16 +38,11 @@ theorem effective [IsNoetherianRing B]
     {l : A →+* B} {r : A →+* C} {p : B →+* D} {q : C →+* D}
     (H : StrictCut l r p q) (hd : DenseRange q) (hp : p.Flat) (hq : q.Flat) :
     Effective l r p q := by
-  let := l.toAlgebra
-  let := r.toAlgebra
-  let := p.toAlgebra
-  let := q.toAlgebra
-  let := (p.comp l).toAlgebra
-  have tl : IsScalarTower A B D := IsScalarTower.of_algebraMap_eq (fun _ ↦ rfl)
-  have tr : IsScalarTower A C D := IsScalarTower.of_algebraMap_eq H.comm
-  have : Module.Flat B D := hp
-  have : Module.Flat C D := hq
-  exact ⟨tl,tr,fun Z _ _ ↦ glue_finite (A := A) (B := B) (C := C) (D := D) H hd Z⟩
+  intro _ _ _ _ _ _ _ hl hr hq' hp'
+  subst l r p q
+  have : Module.Flat B D := RingHom.flat_algebraMap_iff.mp hp
+  have : Module.Flat C D := RingHom.flat_algebraMap_iff.mp hq
+  exact fun Z _ _ ↦ glue_finite H hd Z
 
 end
 

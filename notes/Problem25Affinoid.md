@@ -930,3 +930,92 @@ Take a finite initial cover by opens $U$ having affinoid inverse images. For eac
 ## Finite morphisms and binary Laurent descent
 
 [Finite morphisms](../LocalPerfectoid/Questions/Q25/FiniteCuts.lean) in the target-local definition have full affinoid inverse images on the leaves of suitable finite Laurent refinements. [The module descent theorem](../LocalPerfectoid/Questions/Q25/LaurentFinite.lean) glues arbitrary finite modules across a Laurent cover of a complete Hausdorff strongly noetherian Tate ring and proves bijectivity of both base-change maps. The geometric gluing of affinoid preimages across each cut is a further comparison.
+
+### Finite morphisms and the Laurent descent comparison
+
+Tau Ceti defines a finite morphism target-locally, allowing arbitrary
+complete Hausdorff Huber affinoids in the local presentations. Converting
+this definition to full affine inverse-image towers requires an affinoid
+descent theorem. In particular, the definition by itself gives no reason
+why the full inverse image of the *second* chart should be affinoid.
+
+The following steps are formalized.
+
+* At an analytic target point, `finite_pair` gives a complete sheafy Tate
+  chart with full inverse image a complete sheafy Tate chart. Choose a
+  generator of an ideal of definition having maximal, nonzero value.
+  It is a topologically nilpotent denominator on the associated standard
+  open. Under the given adic map its image is still topologically
+  nilpotent, and the image ideal spans an open ideal. This gives Tate
+  rational localizations on both sides. Pullback of rational subdomains
+  gives the neighbourhood basis in `finite_basis`.
+* Inside any Tate chart of the target, `finite_tree` gives a Laurent
+  refinement with full affinoid preimages on its leaves and overlap
+  leaves. Indeed, choose the previous neighbourhoods inside the chart.
+  A rational subdomain of the chart contained in one such neighbourhood
+  is rational there by pullback. The Laurent refinement theorem from
+  Problem 9 applies. Thus `affinePullback_iff_cuts` reduces affine
+  pullback to gluing over individual binary cuts, which suffices for
+  `TowerCover` by `towerCover_of_cuts`.
+* `Descent.laurent` proves effective descent of **all finite modules**
+  on the two completed Laurent localizations and their completed
+  overlap over a complete Hausdorff strongly noetherian Tate ring.
+  The gluing is the actual module of compatible pairs. This uses
+  Tau Ceti's `PatchingData` and the localization flatness theorems.
+  Density on the inverse side follows because restriction is the
+  completion of an isomorphism of underlying localizations, even
+  though their topologies generally differ.
+
+Here is the proof of the more general `Descent.glue_finite`. Write the
+strict square as \(A\to B,C\to D\), with overlap maps \(p,q\). It suffices
+that \(B\) be noetherian, \(D\) flat over both sides and \(q\) dense.
+No base field, norm, projectivity or uniformity is needed. For a finite
+list of left generators \(x_i\) write \(X_i\) for their overlap images.
+Approximate them by the overlap images \(Y_i\) of right sections, with
+\(Y=(1+E)X\) and every coefficient of \(E\) arbitrarily small. To do this,
+write each tensor as a finite sum of pure tensors, approximate the
+scalars in \(D\) by images from \(C\), and use the generators to express
+the errors.
+
+For small enough \(E\), `matrix_split` solves
+\[
+  1+p(L)=(1+q(R))(1+E)
+\]
+with \(1+L\) invertible. Indeed, take a pseudo-uniformizer with images
+\(u,v,d\) in \(B,C,D\). Openness of the scalar difference lets us split
+every \(E_n\) in a fixed additive neighbourhood of zero as
+\(p(L_n)-q(R_n)\) with \(L_n,R_n,q(R_n)\) bounded and all
+\(u^nL_n\) small enough for the sum to lie in the chosen neighbourhood
+of invertibility. Start with \(E_0=E\) and use
+\(E_{n+1}=d^{-1}q(R_n)E\). Making \(E\) small enough keeps this iteration
+inside the fixed neighbourhood. Summing \(L_n,R_n\) with respective
+weights \(u^n,v^n\) solves the equation. Thus \((1+L)x\) and \((1+R)y\)
+give compatible pairs generating on the left. Exactness of the scalar
+square gives generation on the right as well.
+
+Choose a finite submodule \(N\) of the compatible pairs generating on both
+sides. The kernels of its two comparison maps form another patching
+datum by flatness. Its left piece is finite by noetherianity and its
+global sections vanish. Indeed, by tensor exactness in the middle, such
+a section comes from an element of \(N\), which then maps to zero in both
+original pieces. The comparison surjectivity argument applies to these
+kernels and forces both to vanish. The two isomorphisms then recover
+every compatible pair from \(N\). This proves finiteness and both
+base-change identities simultaneously.
+
+`Descent.Effective.join` applies this to finite algebras with given
+base-change isomorphisms to the common overlap algebra. The object is
+the subalgebra of the product defined by equality on the overlap. Its
+two projections give the comparison isomorphisms, so multiplication
+descends without a separate cocycle argument.
+
+The remaining geometric comparison must identify the inverse images
+as the adic spectra of these finite algebras. In particular, affinity
+of the two inverse images alone does not supply the module base-change
+identities. One needs finiteness and the plus-ring comparison on the
+local charts, their compatibility with shrinking the base, and the
+geometric identification after gluing. Thus these results establish
+the ring-theoretic gluing argument. They leave the general implication
+from Tau Ceti's target-local `IsFinite` to `TowerCover` conditional.
+
+[Finite algebra descent](../LocalPerfectoid/Questions/Q25/AlgebraFinite.lean) constructs the algebra of matching pairs and proves the two base-change isomorphisms. [Finite models](../LocalPerfectoid/Questions/Q25/FiniteModel.lean) equip finite algebras over complete Hausdorff strongly noetherian Tate pairs with their complete module topology and sheafy finite pair structure.
