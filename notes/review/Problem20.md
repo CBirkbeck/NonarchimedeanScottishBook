@@ -2318,3 +2318,69 @@ pieces still have to be supplied by the intended geometric construction.
 The theorem [target_of_cuts](../../LocalPerfectoid/Questions/Q20/TargetCuts.lean) combines the construction, action, topology, Frobenius argument and assertion about the fixed ring. It assumes a family of local rings and maps, finite Laurent gluing on the base, detection of the base norm, isometric scalar embeddings, contractive equivariant restrictions, perfectoidness of the shell, overlap and boundary extensions, a common scale, the vanishing of $d$ in the limit of the shell norms, the boundary extension property, and the indicated bounds on $p$, the one-cut splitting and the weights. It constructs the global perfectoid target. In particular it does not take a map $\theta$ or a splitting for an infinite family of discrepancies as input.
 
 What remains for Section 38 is to supply these local hypotheses for the rational domains there. In particular, the use of finite étale almost purity in forming the extension rings on the open stratum remains external to the Lean proof.
+
+## 41. Uniform Laurent estimates and the actual correction weights
+
+### Normalization
+
+Choose any $0<c<1$. Theorem [finite_iff_normal](../../LocalPerfectoid/Questions/Q20/NormalLift.lean) allows us to use a power-multiplicative ultrametric norm such that $\|\pi x\|=c\|x\|$, $\|p\|\le c^{8p}$ and $d\in A^\circ$. This norm induces the original uniformity. Take the third successive $p$-power root of a parameter with $p$-th power dividing $p$. The inequality $p^3\ge8$ includes the case $p=2$. Multiply the cut by an appropriate power of this new unit. The ideal, the open condition and the universal extension property on the closed quotient are unchanged. Zero rings are allowed. [ShellNorm](../../LocalPerfectoid/Questions/Q20/ShellNorm.lean) uses the spectral construction of Problem 2. [NormTransfer](../../LocalPerfectoid/Questions/Q20/NormTransfer.lean) proves that continuous ring maps preserving the parameter contract norms and topological embeddings preserving it are isometric.
+
+### An arbitrary Laurent cut
+
+Take $f$ in a complete perfectoid Tate ring. On the inside $f$ is power bounded, on the outside $f$ is a unit with power-bounded inverse, and on the intersection both conditions hold. Use completed localizations characterized by the corresponding mapping properties. [universal_cut](../../LocalPerfectoid/Questions/Q20/LaurentExact.lean) identifies the resulting diagram with the standard Laurent cover and gives strict exactness.
+
+Theorem [integral_cut](../../LocalPerfectoid/Questions/Q20/LaurentTransfer.lean) shows that multiplying a power-bounded class on the intersection by the image of any topologically nilpotent scalar makes it a difference of two power-bounded sections. The proof replaces the defining ratio by one with compatible roots preserving the inequalities in the relevant targets. It transfers the integral splitting back by the universal property of the overlap. No compatible roots of $f$ in the base are needed.
+
+With the common scale $c$, [norm_cut](../../LocalPerfectoid/Questions/Q20/LaurentTransfer.lean) gives the bound $c^{-2}\|y\|$ on both lifts of $y$. [baseCuts](../../LocalPerfectoid/Questions/Q20/LaurentBase.lean) uses this bound for the full base cuts. [prefix_split](../../LocalPerfectoid/Questions/Q20/LaurentPrefix.lean) applies it on the union through the next shell and restricts the outside section to the earlier shells. With the inside listed first the input is $-y$, because the desired adjacent difference has the outside first. The theorem weakens the bound to $c^{-3}\|y\|$ to use the constants of Section 38.
+
+### Relative approximation and weights
+
+For any integral perfectoid ring $O$, $d\in O$ and nonnegative $m,n$, [relative](../../LocalPerfectoid/Questions/Q20/RelativeApproximation.lean) produces a single $z\in O$ such that every map $\rho$ from $O$ into the unit ball of a power-multiplicative ultrametric normed ring with $\|p\|<1$ satisfies
+\[
+ \|\rho(d)-\rho(z)^{p^n}\|
+ \le \|p\|\max(\|\rho(d)\|,\|p\|^m).
+\]
+The proof applies the integral perfectoid approximation theorem to a valuation attaining the norm of the difference. This gives the same $z$ on all the shells.
+
+Write $n_i=p^{e_i}$ with $n_{i+1}\ge 6n_i$. On overlap $i$, assume the norm of $d$ is at most $c^{n_i}$ and its inverse has norm at most $c^{-n_i}$. Use $n=e_i$ and $m=n_i+n_{i+1}$ in the approximation theorem. The error on each of overlaps $i$ and $i+1$ is strictly smaller than its corresponding radius. The Neumann series and power multiplicativity give an inverse of the weight on overlap $i$ of norm at most $c^{-1}$. On overlap $i+1$ the weight has norm at most $c^6$. This is [weights](../../LocalPerfectoid/Questions/Q20/ShellWeights.lean).
+
+Thus the product of the splitting bound $c^{-3}$, the inverse weight bound $c^{-1}$ and the leakage bound $c^6$ is $c^2<1$. At root precision $c^6$ the correction costs at most $c^2\le c$. The bound $\|p\|\le c^{8p}<c^{6p}$ supplies the strict inequality in the Frobenius step. The combined [of_radii](../../LocalPerfectoid/Questions/Q20/ShellRadii.lean) concludes the uniform completion theorem for the algebra with these local data.
+
+### Detecting the base lattice
+
+For $n_i$ tending to infinity, [the rational annuli](../../LocalPerfectoid/Questions/Q20/ShellLocus.lean) cover every continuous valuation not killing $d$, including higher ranks. At points killing $d$, the support contains the closed radical of $(d)$ and the valuation passes to the closed quotient. At other points it lifts to a valuation on the corresponding completed rational section ring. Testing $\pi x^m$ for every $m$ proves [detection of power boundedness](../../LocalPerfectoid/Questions/Q20/ShellPB.lean). With common normalized units, [ShellDetect](../../LocalPerfectoid/Questions/Q20/ShellDetect.lean) upgrades this to detection of the norm.
+
+### Scalar extensions over the open stratum
+
+Let \(A\) be a complete Hausdorff perfectoid Tate ring, \(p \mid d\) in
+\(A\), and \(S\) any commutative \(A\)-algebra in which \(d\) is
+invertible. All positive integers are invertible in \(S\). Indeed \(p\)
+is a factor of the unit \(d\). Induct on the positive integer \(n\).
+If \(p\mid n\), factor off \(p\). Otherwise \(n\) is already invertible
+in \(A^\circ\) by the integral perfectoid unit lemma, hence also in
+\(S\). The proof allows \(S=0\) and requires no topology on \(S\).
+
+Suppose \(B\) has an action of a finite group \(G\) by \(A\)-algebra
+automorphisms and \(A\hookrightarrow B\) identifies \(A\) with the
+invariants. The group trace on \(B\) takes values in \(A\). After
+extension to \(S\), division by \(\#G\) gives a retraction of
+\(S\to S\otimes_A B\). Its composite in the opposite order is the
+averaging projector. Thus this map is injective and identifies \(S\)
+with the invariants after base change. In particular this applies
+to every shell and to every overlap, including empty ones. Flatness
+of scalar extension is unnecessary.
+
+Given a map \(S\to T\) of the base charts, the induced map on the
+tensor products acts on the first factor. Consequently it is equivariant
+for any choices of the two actions satisfying
+\(g(s\otimes b)=s\otimes gb\). The restrictions from \(B\) agree on
+both sides of every overlap because both send \(b\) to \(1\otimes b\).
+
+The module `OpenOrder` proves the unit lemma and the individual
+fixed-ring result. The module `OpenChange` gives functoriality and
+equivariance. The modules `OpenPieces` and `OpenCuts` assemble these
+for families and for adjacent cuts, respectively.
+
+[OpenTopology](../../LocalPerfectoid/Questions/Q20/OpenTopology.lean) gives continuity of the actions and tensor restriction maps, and the topological embedding of the base in each finite chart by a continuous linear retraction.
+
+The remaining work includes assembling the actual rational restrictions and their completed tensor diagrams, and proving the finite étale perfectoid theorem needed over the open stratum. The radius theorem does not assume any solution to the global gluing problem.
