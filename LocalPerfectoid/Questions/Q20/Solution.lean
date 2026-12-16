@@ -50,6 +50,7 @@ public import LocalPerfectoid.Questions.Q20.LaurentExact
 public import LocalPerfectoid.Questions.Q20.ShellRadii
 public import LocalPerfectoid.Questions.Q20.EtaleReduction
 public import LocalPerfectoid.Questions.Q20.SwanGeneral
+public import LocalPerfectoid.Questions.Q20.SwanOrdinary
 public import LocalPerfectoid.Questions.Q20.PassSwan
 public import LocalPerfectoid.Questions.Q20.FiniteQuestion
 public import LocalPerfectoid.Questions.Q20.SpecialCriterion

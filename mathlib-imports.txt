@@ -1101,6 +1101,7 @@ Mathlib.RingTheory.Depth.Basic
 Mathlib.RingTheory.Derivation.Basic
 Mathlib.RingTheory.DiscreteValuationRing.Basic
 Mathlib.RingTheory.DiscreteValuationRing.TFAE
+Mathlib.RingTheory.Discriminant
 Mathlib.RingTheory.DualNumber
 Mathlib.RingTheory.EssentialFiniteness
 Mathlib.RingTheory.Etale.Basic
