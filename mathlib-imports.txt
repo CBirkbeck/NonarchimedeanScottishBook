@@ -1289,6 +1289,7 @@ Mathlib.RingTheory.Perfection
 Mathlib.RingTheory.PicardGroup
 Mathlib.RingTheory.Polynomial.Basic
 Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
+Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
 Mathlib.RingTheory.Polynomial.DegreeLT
 Mathlib.RingTheory.Polynomial.Eisenstein.Basic
 Mathlib.RingTheory.Polynomial.Eisenstein.Distinguished

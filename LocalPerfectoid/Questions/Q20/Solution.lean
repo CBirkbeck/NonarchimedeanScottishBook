@@ -25,6 +25,7 @@ public import LocalPerfectoid.Questions.Q20.ManySplittings
 public import LocalPerfectoid.Questions.Q20.Family
 public import LocalPerfectoid.Questions.Q20.SmallDegree
 public import LocalPerfectoid.Questions.Q20.QuadraticPerfect
+public import LocalPerfectoid.Questions.Q20.QuarticAny
 public import LocalPerfectoid.Questions.Q20.FiniteQuestion
 public import LocalPerfectoid.Questions.Q20.SpecialCriterion
 public import LocalPerfectoid.Questions.Q20.DiffAction
