@@ -260,3 +260,24 @@ as topological rings, proving the proposed theorem. $\square$
 The [almost-root estimate and ramified applications](../Problem20Tame.md) prove additional nonsplit cases, including arbitrary quadratic equations at $p=2$ with $2$ invertible in the Tate base. The general splitting construction in this note remains a proposed argument.
 
 The [wild cyclic argument](../Problem20Tame.md#wild-cyclic-actions) constructs corrections at the fixed locus by Swan division in a reduced quotient of sequences. [Cyclotomic descent](../Problem20Tame.md#removing-the-cyclotomic-hypothesis) proves the conclusion whenever $p$ is invertible and the base embeds as the fixed ring of an action of order $p$.
+
+## 10. Constructing a perfectoid cyclic splitting cover in Lean
+
+Assume $A$ is complete Hausdorff perfectoid and $p$ is invertible in $A$. Let $B$ be an integral $A$-algebra with $A\hookrightarrow B$ and an $A$-endomorphism $g$ satisfying $g^p=1$, $B^g=A$. The theorem [Envelope.cover](../../LocalPerfectoid/Questions/Q20/PrimeCover.lean) constructs a perfectoid Tate ring $P$, an $A$-algebra map $B\to P$ and a continuous action of the cyclic group of order $p$ on $P$ with $A=P^G$ topologically. The algebra $B$ need not be reduced, finite, étale, or given a topology. The map $B\to P$ need not be injective.
+
+First send $B$ into the integral closure $R$ of $A$ in
+$$
+ \prod_{i\in\mathbf Z/p}\prod_{\mathfrak r\in\operatorname{Spec}B}
+ \kappa(\mathfrak r)
+$$
+by taking the residues of the $g^i b$. Its kernel is the nilradical, so the map is injective on $A$. Translation of the first index gives the action. The ring $R$ is reduced and Swan-seminormal by coordinatewise square-cube division and integrality of the resulting square root. Write $T$ for the image of $B$. A fixed element in $T$ still comes from $A$ by averaging a lift.
+
+Take the subalgebra $C\subset R$ of elements $x$ such that for every prime $\mathfrak q$ of $A$ there exist $s\in A\setminus\mathfrak q$ and $b\in T$ with
+$$
+ sx-b\in\sqrt{\mathfrak q R}.
+$$
+This contains $T$ and is stable under the action. If $x^2,x^3\in C$, then over each reduced fibre there is an identity $sx+x^3Q(x^2)=0$ for some $s\notin\mathfrak q$, $Q\in A[X]$. Indeed take a monic equation for $x^2$ and discard the powers of $X$ below the first coefficient outside $\mathfrak q$. Multiplying by $x$ permits removing the common power of $x^2$ in the reduced fibre, even along the zero locus of $x$. Clearing the remaining scalar denominators gives $x\in C$. Thus $C$ is Swan-seminormal. If $x$ is fixed, summing the congruence over the orbit gives $psx$ scalar on the reduced fibre. Since $ps\notin\mathfrak q$, [integral descent](../../LocalPerfectoid/Questions/Q20/TwentyDescentSwan.lean) and seminormality of $A$ give $x\in A$.
+
+The [wild cyclic theorem](../../LocalPerfectoid/Questions/Q20/PrimeAction.lean) now applies to $C$. Give $C$ the topology defined by the integral closure of $A^\circ$. Its intersection with $A$ is $A^\circ$, so the embedding of $A$ in the separated completion $P$ is closed. The action extends continuously. The sum of the translates of any element of $P$ belongs to $A$ by density and closedness. Dividing by $p$ for fixed elements gives the claim.
+
+Consequently [Envelope.perfectoid](../../LocalPerfectoid/Questions/Q20/PrimeSplit.lean) proves the uniform completion assertion for integral Swan extensions if each integral element satisfies an equation split by such an ordinary cyclic algebra. The algebra may vary with the element. For a monogenic Swan quotient only the equation of the generator is needed. This proves an additional nonsplit case. Constructing covers for arbitrary equations remains open in this formalisation.

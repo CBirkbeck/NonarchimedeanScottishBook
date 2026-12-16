@@ -1166,7 +1166,7 @@
       "number": 16,
       "title": "Compact supports and quotient criteria",
       "status": "partial",
-      "scope": "Lean constructs the twisted involutions and computes the diamond criterion for their sheaf quotients on both the affinoid perfectoid pro-étale and v-sites. In the full category of diamonds defined by effective pro-étale atlases on the v-site, it exhibits a nonidentity involution without a coequalizer and a different involution with an affinoid perfectoid categorical quotient whose sheaf quotient is not a diamond.",
+      "scope": "Lean computes both quotient criteria for the same twisted involutions on the affinoid perfectoid pro-étale and v-sites. It exhibits a nonidentity involution without a coequalizer in diamonds and a different involution with a categorical quotient whose sheaf quotient is not a diamond, in both settings.",
       "challenge": "LocalPerfectoid/Questions/Q16/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q16/Solution.lean",
       "proof_modules": [
@@ -1228,6 +1228,14 @@
         "LocalPerfectoid/Questions/Q16/Separated.lean",
         "LocalPerfectoid/Questions/Q16/Original.lean",
         "LocalPerfectoid/Questions/Q16/ProSource.lean",
+        "LocalPerfectoid/Questions/Q16/ProComparison.lean",
+        "LocalPerfectoid/Questions/Q16/ProBound.lean",
+        "LocalPerfectoid/Questions/Q16/ProObstruction.lean",
+        "LocalPerfectoid/Questions/Q16/Slice.lean",
+        "LocalPerfectoid/Questions/Q16/Interpolation.lean",
+        "LocalPerfectoid/Questions/Q16/Extend.lean",
+        "LocalPerfectoid/Questions/Q16/Saturation.lean",
+        "LocalPerfectoid/Questions/Q16/ProCriterion.lean",
         "LocalPerfectoid/Questions/Q16/SixteenAdvance.lean",
         "LocalPerfectoid/Questions/Q16/SixteenNextDescent.lean"
       ],
@@ -1262,7 +1270,7 @@
       "number": 18,
       "title": "The trace test on a completed tower",
       "status": "partial",
-      "scope": "Lean constructs frame towers on the finite étale site and for sheaves on the full small étale site split at each level by a finite étale cover. The trace test applies on connected bases with p invertible or zero. For arbitrary étale trivializations it glues finite étale models on ordinary opens and constructs representing pairs locally on finite étale surjections over rational opens. Global representability on the full site remains.",
+      "scope": "Lean proves global finite étale representability of the underlying set sheaf of a finite local system on the full small analytic étale site, starting with arbitrary étale trivializations. It constructs frame towers on the finite étale site and on the full site given finite étale trivializations. The trace test applies on connected bases with p invertible or zero.",
       "challenge": "LocalPerfectoid/Questions/Q18/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q18/Solution.lean",
       "proof_modules": [
@@ -1330,6 +1338,16 @@
         "LocalPerfectoid/Questions/Q18/TreeStep.lean",
         "LocalPerfectoid/Questions/Q18/Ordinary.lean",
         "LocalPerfectoid/Questions/Q18/LocalModel.lean",
+        "LocalPerfectoid/Questions/Q18/TestModel.lean",
+        "LocalPerfectoid/Questions/Q18/RepresentLocal.lean",
+        "LocalPerfectoid/Questions/Q18/LocalAbove.lean",
+        "LocalPerfectoid/Questions/Q18/RefineTest.lean",
+        "LocalPerfectoid/Questions/Q18/Good.lean",
+        "LocalPerfectoid/Questions/Q18/PullFull.lean",
+        "LocalPerfectoid/Questions/Q18/DescendMap.lean",
+        "LocalPerfectoid/Questions/Q18/OnTests.lean",
+        "LocalPerfectoid/Questions/Q18/BaseModel.lean",
+        "LocalPerfectoid/Questions/Q18/LiftTest.lean",
         "LocalPerfectoid/Questions/Q18/Completion.lean"
       ],
       "solution_declarations": [
@@ -1343,7 +1361,7 @@
       "number": 20,
       "title": "Seminormal integral extensions",
       "status": "partial",
-      "scope": "Lean proves Swan seminormality of every complete Hausdorff perfectoid Tate ring, including with p-torsion. It proves uniform completion in characteristic p, for split equations and for equations split by perfectoid finite-group covers. With p invertible it also treats full Kummer algebras of units, sums of tame radicals, tame cyclic actions with enough roots of unity, all integral quadratic equations and arbitrary cyclic actions of order p with the base as fixed ring. General nonsplit extensions remain.",
+      "scope": "Lean proves Swan seminormality of every complete Hausdorff perfectoid Tate ring and uniform completion for integral Swan extensions in characteristic p or with equations split by perfectoid finite-group covers. When p is invertible it constructs such covers from arbitrary cyclic splitting algebras of order p, including nonreduced ones. It also treats tame radicals, integral quadratic equations and full Kummer algebras of units. General nonsplit extensions remain.",
       "challenge": "LocalPerfectoid/Questions/Q20/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q20/Solution.lean",
       "proof_modules": [
@@ -1450,7 +1468,16 @@
         "LocalPerfectoid/Questions/Q20/LaurentCut.lean",
         "LocalPerfectoid/Questions/Q20/SwanGlue.lean",
         "LocalPerfectoid/Questions/Q20/SwanApprox.lean",
-        "LocalPerfectoid/Questions/Q20/SwanLimit.lean"
+        "LocalPerfectoid/Questions/Q20/SwanLimit.lean",
+        "LocalPerfectoid/Questions/Q20/Envelope.lean",
+        "LocalPerfectoid/Questions/Q20/EnvelopeAction.lean",
+        "LocalPerfectoid/Questions/Q20/Ambient.lean",
+        "LocalPerfectoid/Questions/Q20/EnvelopeCyclic.lean",
+        "LocalPerfectoid/Questions/Q20/EnvelopeTopology.lean",
+        "LocalPerfectoid/Questions/Q20/CompleteAction.lean",
+        "LocalPerfectoid/Questions/Q20/CyclicGroup.lean",
+        "LocalPerfectoid/Questions/Q20/PrimeCover.lean",
+        "LocalPerfectoid/Questions/Q20/PrimeSplit.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question20.solution",
@@ -1570,7 +1597,7 @@
       "number": 25,
       "title": "Perfectoid dynamical towers",
       "status": "partial",
-      "scope": "Lean proves a finite coordinate test with depth independent of the finite endomorphism on any strict affinoid presentation over a perfectoid field, for globally dense affinoid tilde-limits. It proves finite scalar invariance and reduces the bounded generic-field criterion to the classical distinguished-presentation theorem over the completed algebraic closure. The classical theorem and the general rigid-space comparison remain outside this proof.",
+      "scope": "Lean proves a finite coordinate test with depth independent of the finite endomorphism for globally dense affinoid tilde-limits on strict affinoids over perfectoid fields. The bounded generic-field test holds for equivariant models where an iterate kills the nilpotent directions of the special fibre, including after finite scalar extension of an iterate image. The classical distinguished-presentation theorem and the general rigid-space comparison remain outside the proof.",
       "challenge": "LocalPerfectoid/Questions/Q25/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q25/Solution.lean",
       "proof_modules": [
@@ -1631,7 +1658,16 @@
         "LocalPerfectoid/Questions/Q25/DigitDivision.lean",
         "LocalPerfectoid/Questions/Q25/DigitCriterion.lean",
         "LocalPerfectoid/Questions/Q25/DigitBound.lean",
-        "LocalPerfectoid/Questions/Q25/DigitTest.lean"
+        "LocalPerfectoid/Questions/Q25/DigitTest.lean",
+        "LocalPerfectoid/Questions/Q25/FormalStep.lean",
+        "LocalPerfectoid/Questions/Q25/FormalHeight.lean",
+        "LocalPerfectoid/Questions/Q25/FormalNil.lean",
+        "LocalPerfectoid/Questions/Q25/FormalTest.lean",
+        "LocalPerfectoid/Questions/Q25/FormalSubst.lean",
+        "LocalPerfectoid/Questions/Q25/FormalPolynomial.lean",
+        "LocalPerfectoid/Questions/Q25/FormalChain.lean",
+        "LocalPerfectoid/Questions/Q25/FormalOrbit.lean",
+        "LocalPerfectoid/Questions/Q25/FormalExtension.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question25.solution"

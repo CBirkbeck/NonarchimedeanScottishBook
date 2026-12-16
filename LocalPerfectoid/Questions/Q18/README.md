@@ -1,6 +1,8 @@
 # Problem 18 — The trace test on a completed tower
 
-Lean constructs frame towers on the finite étale site and for sheaves on the full small étale site split at each level by a finite étale cover. The trace test applies on connected bases with p invertible or zero. For arbitrary étale trivializations it glues finite étale models on ordinary opens and constructs representing pairs locally on finite étale surjections over rational opens. Global representability on the full site remains.
+Lean proves global finite étale representability of the underlying set sheaf of a finite local system on the full small analytic étale site, starting with arbitrary étale trivializations. It constructs frame towers on the finite étale site and on the full site given finite étale trivializations. The trace test applies on connected bases with p invertible or zero.
+
+Over a complete Hausdorff stably uniform Tate pair, the underlying set sheaf of every finite local system of abelian groups with fixed fibre on the full small analytic étale site is represented by a finite étale pair. This holds on disconnected bases. See [LiftTest.lean](LiftTest.lean) and the [proof](../../../notes/Problem18Adic.md#descent-on-arbitrary-small-étale-tests).
 
 [Ordinary.lean](Ordinary.lean) glues finite étale pairs and their universal sections over ordinary opens. [LocalModel.lean](LocalModel.lean) applies this to arbitrary finite local systems on the full small étale site.
 

@@ -1,6 +1,8 @@
 # Problem 25 — Perfectoid dynamical towers
 
-Lean proves a finite coordinate test with depth independent of the finite endomorphism on any strict affinoid presentation over a perfectoid field, for globally dense affinoid tilde-limits. It proves finite scalar invariance and reduces the bounded generic-field criterion to the classical distinguished-presentation theorem over the completed algebraic closure. The classical theorem and the general rigid-space comparison remain outside this proof.
+Lean proves a finite coordinate test with depth independent of the finite endomorphism for globally dense affinoid tilde-limits on strict affinoids over perfectoid fields. The bounded generic-field test holds for equivariant models where an iterate kills the nilpotent directions of the special fibre, including after finite scalar extension of an iterate image. The classical distinguished-presentation theorem and the general rigid-space comparison remain outside the proof.
+
+The bounded test also works with a nonradical initial ideal if some iterate of a lift kills the nilpotent special-fibre directions. The proof gives a stopping rule for this condition. See [FormalExtension.lean](FormalExtension.lean) and the [proof](../../../notes/Problem25Affinoid.md#the-bounded-test-from-a-nonreduced-model).
 
 [DigitTest.lean](DigitTest.lean) tests a single iterate on the coordinate images of any strict presentation by finitely many equations with power-bounded unknowns. The depth can be chosen before the endomorphism. The theorem does not bound the iterate.
 

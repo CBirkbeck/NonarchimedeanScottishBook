@@ -1168,6 +1168,7 @@ Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
 Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 Mathlib.RingTheory.Invariant.Basic
+Mathlib.RingTheory.Invariant.Defs
 Mathlib.RingTheory.IsGaloisGroup.Defs
 Mathlib.RingTheory.IsTensorProduct
 Mathlib.RingTheory.Jacobson.Ideal
@@ -1336,6 +1337,7 @@ Mathlib.RingTheory.Teichmuller
 Mathlib.RingTheory.TensorProduct.Basic
 Mathlib.RingTheory.TensorProduct.Finite
 Mathlib.RingTheory.TensorProduct.Free
+Mathlib.RingTheory.TensorProduct.IncludeLeftSubRight
 Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 Mathlib.RingTheory.TensorProduct.Maps
 Mathlib.RingTheory.TensorProduct.MvPolynomial
