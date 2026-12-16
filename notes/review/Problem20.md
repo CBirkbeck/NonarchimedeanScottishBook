@@ -1863,3 +1863,77 @@ Pass now to \(S/((I\cap S)+v^{p^2} S)\), which may have nilpotents. Here \(H_i\m
 The single correction \(y=u-v^p\sum_i R_i(y_i)\) works on every branch, since all terms with other indices already agree there. Then \(z-y^p=v^p w\) in \(E\), and \(w\) is compatible because \(v\) is a unit in \(A\). Descending \(y,w\) gives integral Frobenius lifts modulo \(v^p\) in \(B\). This proves the completion claim.
 
 This theorem still requires the displayed critical factorization over the full integral lattice and the chosen roots of the negative critical values. Neither follows from generic étaleness alone. Wild critical multiplicity or collision of distinct critical sections in the special fibre needs further work.
+
+## 35. Finite group descent for the monogenic assertion
+
+### Passing to finite invariants before completion
+
+For an integral algebra D over a complete perfectoid Tate base A,
+suppose the uniform completion of D is perfectoid. A finite group G
+acting on D over A need not have fixed ring equal to A. Then
+`ScottishTwenty.Solvable.fixed_completion` shows that the uniform
+completion of the algebraic fixed ring is perfectoid as well.
+
+Write T for the integral closure of A° in D. For fixed x in T write
+\(k=v_p(|G|)\) and \(N=p^{k+1}\). Choose \(t\) from the compatible
+pseudo-uniformizer roots with \(t^N\mid p\). Choose
+\(y^N\equiv x\pmod{t^N}\) by the precompletion Frobenius criterion.
+All conjugates of y agree modulo t, by raising their differences to
+the Nth power and using integral closedness. By the invariant
+approximation from Problem 3, the elementary symmetric polynomial of
+degree \(p^k\) in the conjugates, normalized by a scalar inverse of
+\(\binom{|G|}{p^k}\) modulo p, is an invariant z congruent to
+\(y^{p^k}\) modulo t. Thus \(z^p\equiv x\pmod t\). The congruence
+itself descends to the fixed lattice because t becomes invertible
+in D. No hypothesis on p-torsion, reducedness, or the group order
+is required.
+
+### Scalar extension and the invariants of the seminormalized equation
+
+Let \(A\) be complete Hausdorff perfectoid Tate, and \(A\to R\)
+injective, equipped with a finite group of \(A\)-automorphisms of \(R\)
+with fixed ring \(A\). No topology on \(R\) is required. For monic
+\(F\in A[X]\), the comparison
+\[
+  (A[X]/F)^{\rm sn}\longrightarrow(R[X]/F)^{\rm sn}
+\]
+is injective and identifies its source with the fixed ring. This is
+`ScottishTwenty.SwanObject.root_invariants`.
+
+Before seminormalizing, divisibility by the monic polynomial is detected
+after the scalar extension, by the remainder theorem. The resulting
+injection is fixed by the coefficient action, which leaves the formal
+root fixed. Two field-valued points of the larger ring that agree on the
+smaller agree on the root. Their restrictions to \(R\) are conjugate by
+the orbit polynomial argument, so the points themselves are conjugate.
+
+The general comparison `invariant_change` passes this description through
+both seminormalizations. Lift the map and the action by universality.
+Injectivity follows from the nil kernel of the upper seminormalization
+map and the subintegral lifting criterion for the lower one. Conjugacy
+on field points persists by uniqueness of extensions. An invariant in
+the upper seminormalization is therefore constant on every geometric
+fibre over the lower one. The latter is integral over \(A\) and hence
+has perfect residue fields. Swan geometric descent puts that invariant
+in the image. Uniqueness of the lift proves the reverse inclusion.
+
+### Changing the base before completion
+
+Suppose in addition that $R$ is a complete Hausdorff perfectoid Tate ring, that the structural map embeds $A$ topologically, and that every group element acts continuously. Power-bounded elements of $R$ are integral over $A^\circ$ by their orbit polynomials. Thus the integral closures of $R^\circ$ and $A^\circ$ in the upper Swan object agree. The precompletion Frobenius criterion transfers between coefficient rings even with unrelated parameters. Passing to the fixed algebra and using the comparison just proved gives [base_descent](../../LocalPerfectoid/Questions/Q20/BaseDescent.lean).
+
+The same argument with the generator theorem gives two permanence results. A surjection between integral algebras preserves perfectoid uniform completion, since every generator of the target lifts. A subintegral enlargement preserves it as well, since the images of the original algebra already give scalar values in the fibres. In particular one may first prove perfectoidness of the completion of an equation and then pass to its Swan seminormalization. The converse is not used.
+
+## 36. Removing the chosen roots of the critical values
+
+The conclusion above holds for a monic polynomial \(F\in S[X]\) whenever
+\[
+  F'=c\prod_i (X-a_i)^{n_i},\quad
+  (X-a_i)^{n_i+1}\mid F-F(a_i)
+\]
+over \(S=A^\circ\), with \(c\) and the differences of distinct labels units. Differentiating the divisibility identity, cancelling the monic factor \((X-a_i)^{n_i}\), and evaluating at \(a_i\) gives
+\[
+  (n_i+1) U_i(a_i)=c\prod_{j\ne i}(a_i-a_j)^{n_j}.
+\]
+This yields both required unit conditions. For the remaining roots, apply the affine group construction to each radical equation, collect the resulting solvable perfectoid covers and pass to a complete faithful invariant cover with continuous action. The roots all lie in its power-bounded subring since their positive powers do. The previous theorem applies over that ring. Finite-group descent of the Swan monogenic assertion then proves `Critical.separated`.
+
+The divisibilities follow from the derivative identity if all positive integers up to each \(n_i\) act by non-zero-divisors on \(S\). Indeed, if \(F-F(a)=(X-a)^k U\) with \(1\le k\le n\), differentiating and cancelling \((X-a)^{k-1}\) gives \(kU(a)=0\). Thus the vanishing order increases by one. This is `Critical.separated_of_regular`. In particular, simple critical points require only the displayed factorization of the derivative with pairwise unit differences, as in `Critical.simple`.
