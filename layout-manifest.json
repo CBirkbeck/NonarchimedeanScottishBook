@@ -1793,7 +1793,7 @@
       "number": 25,
       "title": "Perfectoid dynamical towers",
       "status": "partial",
-      "scope": "Given a sheafy path cone with a stably uniform affinoid cover admitting dense sections from finite levels, and a cover of the base by strict affinoids completely invariant under positive iterates, Lean proves that the cone is perfectoid exactly when the bounded reduction tests hold on all return maps. The approximation cover is arbitrary. For a stationary finite strict affinoid tower the prescribed sheafy limit can be covered by locally dense uniform charts. Lean proves an isomorphism with the globally dense model when the criterion holds, including automatic affinoidness for a perfectoid limit. Lean proves the bounded generic-field criterion for finite endomorphisms of nonzero strict affinoids over perfectoid fields. It detects existence and perfectoidness on a prescribed locally dense uniform sheafy affinoid model, equivalently perfectoidness of its rank-one completed residue fields. The proof identifies that model with the globally dense perfectoid one when the test holds. On the stabilized reduced image one rank-one completed residue field per component of the canonical reduction suffices. General rigid spaces remain outside this result.",
+      "scope": "For arbitrary dynamics on a sheafy pre-adic space, a prescribed sheafy cone with the path homeomorphism is a perfectoid tilde-limit exactly when it admits a dense affinoid cover satisfying the pathwise section test and boundedness of the integral finite-level values. There is also a rank-one test. Given a sheafy path cone with a stably uniform affinoid cover admitting dense sections from finite levels, and a cover of the base by strict affinoids completely invariant under positive iterates, Lean proves that the cone is perfectoid exactly when the bounded reduction tests hold on all return maps. The approximation cover is arbitrary. For a stationary finite strict affinoid tower the prescribed sheafy limit can be covered by locally dense uniform charts. Lean proves an isomorphism with the globally dense model when the criterion holds, including automatic affinoidness for a perfectoid limit. Lean proves the bounded generic-field criterion for finite endomorphisms of nonzero strict affinoids over perfectoid fields. It detects existence and perfectoidness on a prescribed locally dense uniform sheafy affinoid model, equivalently perfectoidness of its rank-one completed residue fields. The proof identifies that model with the globally dense perfectoid one when the test holds. On the stabilized reduced image one rank-one completed residue field per component of the canonical reduction suffices. General rigid spaces remain outside this result.",
       "challenge": "LocalPerfectoid/Questions/Q25/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q25/Solution.lean",
       "proof_modules": [
@@ -1990,7 +1990,22 @@
         "LocalPerfectoid/Questions/Q25/SectionUnits.lean",
         "LocalPerfectoid/Questions/Q25/ClosedFractions.lean",
         "LocalPerfectoid/Questions/Q25/StableRefine.lean",
-        "LocalPerfectoid/Questions/Q25/TildeCriterion.lean"
+        "LocalPerfectoid/Questions/Q25/TildeCriterion.lean",
+        "LocalPerfectoid/Questions/Q25/RefineTop.lean",
+        "LocalPerfectoid/Questions/Q25/Nest.lean",
+        "LocalPerfectoid/Questions/Q25/CoverBasis.lean",
+        "LocalPerfectoid/Questions/Q25/PointBound.lean",
+        "LocalPerfectoid/Questions/Q25/DenseSections.lean",
+        "LocalPerfectoid/Questions/Q25/SectionTest.lean",
+        "LocalPerfectoid/Questions/Q25/RankTest.lean",
+        "LocalPerfectoid/Questions/Q25/PowerCover.lean",
+        "LocalPerfectoid/Questions/Q25/GermBound.lean",
+        "LocalPerfectoid/Questions/Q25/AllRanks.lean",
+        "LocalPerfectoid/Questions/Q25/PathBound.lean",
+        "LocalPerfectoid/Questions/Q25/Stage.lean",
+        "LocalPerfectoid/Questions/Q25/SmallImages.lean",
+        "LocalPerfectoid/Questions/Q25/PathTest.lean",
+        "LocalPerfectoid/Questions/Q25/PathCover.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question25.solution"

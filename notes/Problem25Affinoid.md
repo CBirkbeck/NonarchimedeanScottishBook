@@ -536,3 +536,98 @@ entire inverse images of the return domains are perfectoid affinoid,
 and their jointly dense scalar pullbacks come from actual opens of X.
 The results concern a prescribed model. Construction of the model and
 dynamics without such return domains are separate issues.
+
+## Arbitrary dynamics on a prescribed sheafy cone
+
+### Automatic density on a perfectoid basis
+
+Suppose a sheafy adic cone is a tilde-limit in the sense that it has the
+path homeomorphism and some covering by complete sheafy Tate charts with
+density of pullbacks from arbitrary finite-stage opens. The covering
+charts can be nonuniform. Theorem perfect_basis shows that perfectoidness
+of the ambient space automatically gives a basis of perfectoid affinoids
+with the same density. This statement applies to arbitrary self-maps of
+sheafy pre-adic spaces, without assumptions on finite generation,
+periodicity or the existence of completely invariant opens.
+
+Around a point, let Z be an original chart with density and choose
+a perfectoid chart through the same point. Shrink the perfectoid chart
+rationally to D inside Z and inside a prescribed neighbourhood. Shrink Z
+rationally to E inside D. Finally shrink D rationally to V inside E.
+In this diagram V ⊆ E ⊆ D ⊆ Z both D and V are perfectoid. Work in the
+closure of the finite-stage images on V. It contains the restrictions of
+all sections on Z by continuity. It therefore contains the restrictions
+of all sections on E, since E is rational in Z and the closure on V is
+closed under inversion of units. In particular it contains the restrictions
+of sections on D. Apply the same argument to the rational pair V ⊆ D
+to prove density on V. No inversion statement on E or Z is needed.
+
+Theorem perfect_cover_iff compares the bare tilde-limit condition and
+perfectoidness with tilde-limit density on a perfectoid cover.
+Theorem tilde_necessary proves that on any such perfectoid tilde-limit
+every strict finite return chart passes its bounded test and its preimage
+is perfectoid affinoid with joint density. This necessity does not assume
+a covering by return charts. If there is a covering, tilde_space_iff gives
+an exact equivalence with the existence of a stably uniform tilde-limit
+cover and all the bounded return tests.
+
+### Rank-one comparisons on a dense set
+
+Write D for the pullbacks from opens at finite levels in a complete
+sheafy Tate chart B. Assume D is dense. Its elements of rank-one absolute
+value at most one everywhere include D ∩ B°. Boundedness of the former
+set forces uniformity, since B° is open and closed and the latter set
+is dense in B°. Now the rank-one condition characterizes membership in
+B°. One may take a pseudo-uniformizer v in D by approximating a given
+parameter u modulo u²B°. The new parameter differs from u by a unit
+factor in B°. For the prime p require the comparisons
+|p| ≤ |v|ᵖ and, for each rank-one bounded a in D, the existence of a
+rank-one bounded b in D with |a − bᵖ| ≤ |v|ᵖ everywhere at rank one.
+These are divisibilities in B° by vᵖ. Since the ideal vᵖB° is open,
+density gives the same lifting statement on all of B° and permits
+choosing the representatives of the roots from D. See rank_iff and
+tilde_power_iff.
+
+### Pathwise test at finite levels
+
+Let F act on a sheafy pre-adic space X and let M be any set of inverse
+paths. A stage for M consists of an index i and an open U of X containing
+the projection of M at i. One can move k levels forward and shrink inside
+the preimage of U by the k-th iterate, always retaining the corresponding
+projection of M. The section maps are genuine pullback and restriction.
+Every finite family of finite-level values on a limit chart admits one
+common stage. More precisely, a prescribed stage can be refined until any
+additional finite-level value is represented there.
+
+For sections at one stage write C(v,a,b) when, at each projected point of
+M and for every n ≥ 0, we have |v aⁿ| ≤ |bⁿ| in the stalk valuation on X.
+The predicate PathTest(F,M,p) asks for a stage and a section v satisfying
+0 < |v| < 1 and C(v,p,vᵖ). On every refinement and for every section a
+satisfying C(v,a,1), some further refinement must carry a section b with
+C(v,b,1) and C(v,a−bᵖ,vᵖ). Here each letter denotes its pullback to the
+stage on which the comparison is made. All of this uses X alone.
+
+For an open immersion of a complete Hausdorff sheafy Tate affinoid
+Spa(B,B⁺) into an adic cone with the path homeomorphism, let M be the
+set of paths through its image. Assume finite-level values D are dense.
+Then the chart is perfectoid at p if and only if PathTest(F,M,p) holds
+and the values of those finite-stage sections satisfying |a| ≤ 1 on M
+form a bounded subset of B.
+
+Indeed, the indicated subset is precisely D ∩ B⁺. Its boundedness
+implies boundedness of B⁺ by density and openness. A pseudo-uniformizer
+multiplies B° into B⁺, giving uniformity without an initial uniformity
+assumption. Conversely uniformity gives this boundedness at once.
+The pointwise inequalities for v characterize pseudo-uniformizers,
+and C(v,a,b) for invertible b then characterizes a/b ∈ B°. In one
+direction v(a/b)ⁿ lies in B⁺ for all n by topological nilpotence.
+Conversely these inclusions bound all powers by v⁻¹B⁺. The extra
+multiplier matters for higher-rank valuations when B⁺ is smaller than B°.
+Using the finite-level parameter and congruence criterion for the dense
+set D now proves the equivalence. The resulting space statement is
+tilde_path_iff, or space_path_iff for a given tilde-limit. Neither
+periodicity nor stable uniformity is assumed.
+
+The path test is intrinsic to X, F and the indicated paths. The
+boundedness clause still refers to the topology on the chart in the
+cone, and the space statement presupposes a sheafy cone.
