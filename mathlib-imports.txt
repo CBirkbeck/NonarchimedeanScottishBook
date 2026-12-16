@@ -9,6 +9,7 @@ Mathlib.Algebra.Algebra.Pi
 Mathlib.Algebra.Algebra.Shrink
 Mathlib.Algebra.Algebra.Spectrum.Basic
 Mathlib.Algebra.Algebra.Subalgebra.Basic
+Mathlib.Algebra.Algebra.Subalgebra.Directed
 Mathlib.Algebra.Algebra.Subalgebra.Lattice
 Mathlib.Algebra.Algebra.Subalgebra.Matrix
 Mathlib.Algebra.Algebra.Subalgebra.MulOpposite
@@ -752,6 +753,7 @@ Mathlib.Data.Matrix.Diagonal
 Mathlib.Data.Matrix.Mul
 Mathlib.Data.Multiset.Fintype
 Mathlib.Data.Multiset.UnionInter
+Mathlib.Data.NNRat.Defs
 Mathlib.Data.Nat.Basic
 Mathlib.Data.Nat.Cast.Basic
 Mathlib.Data.Nat.Cast.Order.Basic
@@ -1367,6 +1369,7 @@ Mathlib.RingTheory.TensorProduct.Free
 Mathlib.RingTheory.TensorProduct.IncludeLeftSubRight
 Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 Mathlib.RingTheory.TensorProduct.Maps
+Mathlib.RingTheory.TensorProduct.MonoidAlgebra
 Mathlib.RingTheory.TensorProduct.MvPolynomial
 Mathlib.RingTheory.TensorProduct.Nontrivial
 Mathlib.RingTheory.TensorProduct.Pi

@@ -40,12 +40,7 @@ constructions needed to interpret its hypotheses. These files contain no proof
 placeholders or new axioms. Each `Solution.lean` imports the challenge and the
 original proofs, then proves a named comparison in `ScottishBook.QuestionNN`.
 
-The targets retain the source hypotheses and limitations. For example, Question
-16 gives a topological obstruction, Question 18 a spectral-tower trace criterion,
-and Question 20 a characteristic-p theorem. Question 30 now includes both the
-derivation criterion and an unconditional strongly noetherian example. Question 21 retains the distinction
-between a residue-field counterexample and the motivating finite étale tower
-question. Their presence does not claim solutions of the full open problems.
+The original targets keep their source hypotheses. Additional targets record extensions. For instance, Question 20 retains the characteristic-$p$ and split-equation statements alongside the general uniform completion theorem. Question 30 includes both the derivation criterion and an unconditional strongly noetherian example. The [statement review](STATEMENTS.md) explains the precise scope of each comparison.
 
 Twenty-seven main challenges import only Mathlib and Tau Ceti. Question 11
 retains the existing nominal chart type and its selected scalar-extension map;

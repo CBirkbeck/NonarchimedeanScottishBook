@@ -4,7 +4,7 @@ Every question has a directory. **Thirty-one questions have implemented results.
 
 The new or scoped-result catalogue covers **1, 2, 5, 7, 9, 11, 16, 18, 21, 22, 23, 25, 26, 28, 30, 32, 34, 35, 36, 37, 39 and 40**, with the scope and attribution recorded in each folder and [STATEMENTS.md](../../STATEMENTS.md). Question 7 is the existing Birkbeck–Torzewski solution. This classification distinguishes the repository's result catalogue from prior known answers and partial formalizations; it is not an independent priority claim.
 
-See [the scoped criteria for 16 and 18, partial results for 20, and solutions to 21, 25, 30 and 39](../../notes/SevenQuestions.md) for exact scope, proofs and outstanding comparisons.
+See [the scoped criteria for 16 and 18, the uniform completion theorem for 20, and solutions to 21, 25, 30 and 39](../../notes/SevenQuestions.md) for exact scope, proofs and outstanding comparisons.
 
 ## How to read a question
 
@@ -35,7 +35,7 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [17](Q17/README.md) | Maximal ideals under rational localization | Known answer or strengthened example | [Challenge](Q17/Challenge.lean) · [Solution](Q17/Solution.lean) |
 | [18](Q18/README.md) | The trace test on a completed tower | New/scoped criterion | [Challenge](Q18/Challenge.lean) · [Solution](Q18/Solution.lean) |
 | [19](Q19/README.md) | Problem 19 | Not formalized here | [Status](Q19/README.md) |
-| [20](Q20/README.md) | Seminormal integral extensions | Partial result | [Challenge](Q20/Challenge.lean) · [Solution](Q20/Solution.lean) |
+| [20](Q20/README.md) | Seminormal integral extensions | New affirmative answer for uniform completion | [Challenge](Q20/Challenge.lean) · [Solution](Q20/Solution.lean) |
 | [21](Q21/README.md) | Residue fields in a finite étale tower | New counterexample | [Challenge](Q21/Challenge.lean) · [Solution](Q21/Solution.lean) |
 | [22](Q22/README.md) | Finiteness under tilting | New/scoped result | [Challenge](Q22/Challenge.lean) · [Solution](Q22/Solution.lean) |
 | [23](Q23/README.md) | An automorphism escaping the completed tame field | New/scoped result | [Challenge](Q23/Challenge.lean) · [Solution](Q23/Solution.lean) |

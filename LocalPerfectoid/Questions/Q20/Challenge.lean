@@ -6,7 +6,7 @@ public import TauCeti.RingTheory.Perfectoid.PerfectRing
 public import Mathlib.RingTheory.Localization.Integral
 
 /-!
-# Problem 20 in characteristic p: the actual uniform-completion assertion
+# Problem 20 in all characteristics
 
 Let `A` be a complete Hausdorff perfectoid Tate ring of characteristic `p`, let
 `C` be a finite `A`-algebra, and let `B` be any integral `C`-algebra satisfying
@@ -22,7 +22,8 @@ perfectoidness. `PerfectoidCompletion` then states both uniformity of this
 specified topology and perfectoidness of its separated completion.
 
 The second target allows mixed characteristic and requires split equations for
-each element of the specified ring of definition. The splitting may depend on the element.
+each element of the specified ring of definition. The final target drops both
+the characteristic restriction and the splitting hypothesis.
 -/
 
 @[expose] public section
@@ -97,6 +98,17 @@ def SplitStatement : Prop :=
       (∀ x y : B, x ^ 3 = y ^ 2 → ∃ z : B, z ^ 2 = x ∧ z ^ 3 = y) →
       (∀ b : plus A B, ∃ (n : ℕ) (x : Fin n → powerBoundedSubring A),
         (∏ i, (b.val - algebraMap A B (x i : A))) = 0) →
+      ∀ (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)),
+        PerfectoidCompletion B w p hw
+
+/-- In all characteristics, every integral Swan-seminormal algebra has perfectoid uniform completion. -/
+def GeneralStatement : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime],
+    ∀ (A : Type) [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
+        [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A] [T2Space A]
+        [IsPerfectoidTateRing p A]
+        (B : Type) [CommRing B] [Algebra A B] [Algebra.IsIntegral A B],
+      (∀ x y : B, x ^ 3 = y ^ 2 → ∃ z : B, z ^ 2 = x ∧ z ^ 3 = y) →
       ∀ (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)),
         PerfectoidCompletion B w p hw
 

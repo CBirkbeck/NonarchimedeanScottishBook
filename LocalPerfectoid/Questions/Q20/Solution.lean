@@ -49,6 +49,7 @@ public import LocalPerfectoid.Questions.Q20.LaurentBase
 public import LocalPerfectoid.Questions.Q20.LaurentExact
 public import LocalPerfectoid.Questions.Q20.ShellRadii
 public import LocalPerfectoid.Questions.Q20.EtaleReduction
+public import LocalPerfectoid.Questions.Q20.SwanGeneral
 public import LocalPerfectoid.Questions.Q20.PassSwan
 public import LocalPerfectoid.Questions.Q20.FiniteQuestion
 public import LocalPerfectoid.Questions.Q20.SpecialCriterion
@@ -80,6 +81,10 @@ theorem solution : Statement := by
 theorem split : SplitStatement := by
   intro p hp A _ _ _ _ _ _ _ _ B _ _ _ hs h w hw
   exact ScottishTwenty.Split.perfectoid_split p hs h w hw
+
+theorem general : GeneralStatement := by
+  intro p hp A _ _ _ _ _ _ _ _ B _ _ _ hs w hw
+  exact LocalPerfectoid.ScottishBook.problem20 p A B hs w hw
 
 end ScottishBook.Question20
 end
