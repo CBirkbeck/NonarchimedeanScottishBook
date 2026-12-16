@@ -4,7 +4,7 @@ Every question has a directory. **Thirty-one questions have implemented results.
 
 The new or scoped-result catalogue covers **1, 2, 5, 7, 9, 11, 16, 18, 21, 22, 23, 25, 26, 28, 30, 32, 34, 35, 36, 37, 39 and 40**, with the scope and attribution recorded in each folder and [STATEMENTS.md](../../STATEMENTS.md). Question 7 is the existing Birkbeck–Torzewski solution. This classification distinguishes the repository's result catalogue from prior known answers and partial formalizations; it is not an independent priority claim.
 
-See [the scoped criteria for 16, 18 and 25, partial results for 20, and solutions to 21, 30 and 39](../../notes/SevenQuestions.md) for exact scope, proofs and outstanding comparisons.
+See [the scoped criteria for 16 and 18, partial results for 20, and solutions to 21, 25, 30 and 39](../../notes/SevenQuestions.md) for exact scope, proofs and outstanding comparisons.
 
 ## How to read a question
 

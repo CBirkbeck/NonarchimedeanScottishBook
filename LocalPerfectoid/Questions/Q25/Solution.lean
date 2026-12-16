@@ -39,6 +39,8 @@ public import LocalPerfectoid.Questions.Q25.FiniteCuts
 public import LocalPerfectoid.Questions.Q25.LaurentFinite
 public import LocalPerfectoid.Questions.Q25.AlgebraFinite
 public import LocalPerfectoid.Questions.Q25.FiniteModel
+public import LocalPerfectoid.Questions.Q25.NestedFinite
+public import LocalPerfectoid.Questions.Q25.FiniteDynamics
 public import LocalPerfectoid.Questions.Q25.TwentyFivePoint
 public import LocalPerfectoid.Questions.Q25.TwentyFiveComponents
 public import LocalPerfectoid.Questions.Q25.TwentyFiveConductor

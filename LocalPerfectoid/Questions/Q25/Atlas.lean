@@ -13,7 +13,7 @@ variable {X Y : PreAdicSpace.{0}} {I : Type} {V : I → PreAdicSpace.{0}}
     (w : ∀ i, V i ⟶ X) [∀ i, IsOpenImmersion (w i)]
     (g : ∀ i, V i ⟶ Y)
 
-private lemma assemble (hX : isSheafy X) (hw : ∀ x : X, ∃ i, x ∈ Set.range (w i).base)
+theorem assemble_hom (hX : isSheafy X) (hw : ∀ x : X, ∃ i, x ∈ Set.range (w i).base)
     (hc : ∀ (i j) {Z : PreAdicSpace.{0}}, isSheafy Z → ∀ (k : Z ⟶ V i) (l : Z ⟶ V j),
       k ≫ w i = l ≫ w j → k ≫ g i = l ≫ g j) :
     ∃ f : X ⟶ Y, ∀ i, w i ≫ f = g i := by
@@ -54,7 +54,7 @@ theorem atlas_iso [∀ i, IsOpenImmersion (g i)] (hX : isSheafy X) (hY : isSheaf
     obtain ⟨x,rfl⟩ := e.surjective y
     obtain ⟨i,z,rfl⟩ := hw x
     exact ⟨i,z,(he i z).symm⟩
-  obtain ⟨f,hf⟩ := assemble w g hX hw hc
+  obtain ⟨f,hf⟩ := assemble_hom w g hX hw hc
   have hback (i j) {Z : PreAdicSpace.{0}} (hZ : isSheafy Z) (k : Z ⟶ V i) (l : Z ⟶ V j)
       (h : k ≫ g i = l ≫ g j) : k ≫ w i = l ≫ w j := by
     have hs : Set.range (k ≫ w i).base ⊆ Set.range (w j).base := by
@@ -67,7 +67,7 @@ theorem atlas_iso [∀ i, IsOpenImmersion (g i)] (hX : isSheafy X) (hY : isSheaf
     have ht : t ≫ w j = k ≫ w i := IsOpenImmersion.lift_fac _ _ _
     have htl : t = l := (cancel_mono (g j)).mp ((hc j i hZ t k ht).trans h)
     exact ht.symm.trans (by rw [htl])
-  obtain ⟨r,hr⟩ := assemble g w hY hg hback
+  obtain ⟨r,hr⟩ := assemble_hom g w hY hg hback
   have hf₁ : f ≫ r = 𝟙 X := by
     apply hom_ext_of_jointly_surjective hX w hw
     intro i

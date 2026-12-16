@@ -788,13 +788,13 @@ statements require no invariant affinoid cover of the base.
 
 ## A criterion on the original space
 
-[The finite-stage criterion](../LocalPerfectoid/Questions/Q25/FieldWindows.lean) over a perfectoid field applies if an open cover has affinoid full inverse images under all iterates, starting at zero. For each compatible path one must find a level and an open $V$ about the corresponding point with affinoid inverse images $V_i=F^{-i}V$ satisfying the following test. Write $(A_i,A_i^+)$ for their complete Tate pairs and $\sigma_{ij}$ for pullback. Choose a pseudo-uniformizer $v$ of $A_0$ with $p\in v^p A_0^+$. Every $a\in A_i^+$ must satisfy, for some $j\ge i$ and $b\in A_j^+$,
+[The finite-stage criterion](../LocalPerfectoid/Questions/Q25/FiniteDynamics.lean) applies to every finite endomorphism $F$ of a locally noetherian analytic adic space $X$ over a perfectoid field. For each compatible path one must find a level and an open $V$ about the corresponding point with affinoid inverse images $V_i=F^{-i}V$ satisfying the following test. Write $(A_i,A_i^+)$ for their complete Tate pairs and $\sigma_{ij}$ for pullback. Choose a pseudo-uniformizer $v$ of $A_0$ with $p\in v^p A_0^+$. Every $a\in A_i^+$ must satisfy, for some $j\ge i$ and $b\in A_j^+$,
 
 $$
 \sigma_{ij}(a)-b^p\in\sigma_{0j}(v)^p A_j^+ .
 $$
 
-This characterizes existence of a perfectoid tilde-limit. For quasicompact $X$ the path condition is equivalent to the existence of **one finite cover of $X$** by such $V$. The stage $j$ may depend on $i$ and $a$. The equivalence uses neither a model at infinity nor surjectivity or flatness of $F$. For a finite self-map of a rigid space, [the affinoid inverse image theorem](https://arxiv.org/pdf/2102.02762#page=47) (Theorem B.2.18) supplies the cover by iteration on strongly noetherian affinoids. This last application of the theorem to target-local finiteness is in prose. Lean proves [the implication](../LocalPerfectoid/Questions/Q25/TowerCover.lean) from preservation of affinoid opens under inverse image, and the criterion itself under the weaker cover hypothesis.
+This characterizes existence of a perfectoid tilde-limit. For quasicompact $X$ the path condition is equivalent to the existence of **one finite cover of $X$** by such $V$. The stage $j$ may depend on $i$ and $a$. The equivalence uses neither a model at infinity nor surjectivity or flatness of $F$. Lean proves [the affinoid inverse image theorem](../LocalPerfectoid/Questions/Q25/StrongFinite.lean) from Tau Ceti's target-local definition of finiteness, including the finite map on complete Huber pairs. Compare [Zavyalov, Theorem B.2.18](https://arxiv.org/pdf/2102.02762#page=47). The [iteration](../LocalPerfectoid/Questions/Q25/StrongTower.lean) constructs the full towers. The criterion also holds for [more general maps](../LocalPerfectoid/Questions/Q25/FieldWindows.lean) whenever such an affinoid inverse-image cover is available. The perfectoid tilde-limit is universal for perfectoid sources. For a prescribed sheafy tilde-limit admitting a stably uniform affinoid cover, the same criterion detects perfectoidness of that model.
 
 ## Towers of full inverse images
 
@@ -929,7 +929,7 @@ Take a finite initial cover by opens $U$ having affinoid inverse images. For eac
 
 ## Finite morphisms and binary Laurent descent
 
-[Finite morphisms](../LocalPerfectoid/Questions/Q25/FiniteCuts.lean) in the target-local definition have full affinoid inverse images on the leaves of suitable finite Laurent refinements. [The module descent theorem](../LocalPerfectoid/Questions/Q25/LaurentFinite.lean) glues arbitrary finite modules across a Laurent cover of a complete Hausdorff strongly noetherian Tate ring and proves bijectivity of both base-change maps. The geometric gluing of affinoid preimages across each cut is a further comparison.
+[Finite morphisms](../LocalPerfectoid/Questions/Q25/FiniteCuts.lean) in the target-local definition have full affinoid inverse images on the leaves of suitable finite Laurent refinements. [The module descent theorem](../LocalPerfectoid/Questions/Q25/LaurentFinite.lean) glues arbitrary finite modules across a Laurent cover of a complete Hausdorff strongly noetherian Tate ring and proves bijectivity of both base-change maps. [Gluing the inverse images](../LocalPerfectoid/Questions/Q25/BinaryFinite.lean) gives a finite map on the union. [Laurent descent](../LocalPerfectoid/Questions/Q25/FinitenessDescent.lean) propagates finiteness to every strongly noetherian analytic affinoid chart.
 
 ### Finite morphisms and the Laurent descent comparison
 
@@ -1009,13 +1009,127 @@ the subalgebra of the product defined by equality on the overlap. Its
 two projections give the comparison isomorphisms, so multiplication
 descends without a separate cocycle argument.
 
-The remaining geometric comparison must identify the inverse images
-as the adic spectra of these finite algebras. In particular, affinity
-of the two inverse images alone does not supply the module base-change
-identities. One needs finiteness and the plus-ring comparison on the
-local charts, their compatibility with shrinking the base, and the
-geometric identification after gluing. Thus these results establish
-the ring-theoretic gluing argument. They leave the general implication
-from Tau Ceti's target-local `IsFinite` to `TowerCover` conditional.
-
 [Finite algebra descent](../LocalPerfectoid/Questions/Q25/AlgebraFinite.lean) constructs the algebra of matching pairs and proves the two base-change isomorphisms. [Finite models](../LocalPerfectoid/Questions/Q25/FiniteModel.lean) equip finite algebras over complete Hausdorff strongly noetherian Tate pairs with their complete module topology and sheafy finite pair structure.
+
+## Constructing affinoid inverse images from finiteness
+
+### Finiteness on analytic charts
+
+The strengthened chart comparison retains finiteness of Huber pairs.
+Let \(A\to B\) be finite and let \(L,M\) be the completed rational
+localizations on a domain \(T/s\) in the base and its full preimage.
+Suppose only that \(L\) is Tate. Tau Ceti proves that \(L\to M\)
+is topologically of finite type. The image of \(B^+\) in \(M\) is
+integral over the image of \(L^+\), and the newly adjoined fractions
+already belong to this image. Thus a dense subring of \(M^+\) is
+integral over the image of \(L^+\).
+
+In a closed-disc presentation of this topologically finite type map,
+approximate each coordinate \(x\in M^+\) by such an integral element
+\(y\), with \(x-y\) topologically nilpotent. Lift a monic relation
+for \(y\) coefficientwise to \(L^+[X]\), say \(P\). Then
+\(P(x)=(x-y)z\) with \(z\in M^+\), so \(P(x)\) is topologically
+nilpotent. Tau Ceti’s monic-relation criterion gives finiteness of
+\(L\to M\) as a morphism of Huber pairs. This argument avoids a
+closedness assumption on the integral closure. See
+`Descent.finite_dense` and `Descent.localized_finite`.
+
+At any analytic target point in a finite Huber chart choose a generator
+of an ideal of definition with largest nonzero value. Restrict to the
+corresponding rational open and its full preimage. Both denominators
+are topologically nilpotent, so both localizations are Tate. The preceding
+argument gives a finite map on the restricted charts. Restrict again to
+an arbitrary rational neighbourhood in the new base chart. This gives
+`finite_on_basis`, a basis of actual finite Tate charts under Tau Ceti’s
+target-local finiteness hypothesis.
+
+For nested Tate affinoids whose full preimages are affinoid, the square
+of sections is a pushout of complete sheafy Tate pairs. Indeed, a pair
+of compatible maps into any such pair corresponds to compatible maps
+of adic spectra. The inclusion of the smaller preimage is an open
+immersion, and the compatibility ensures that the test morphism lands
+inside its image. When the smaller base ring is strongly noetherian
+and the larger map is finite, the algebraic tensor product with its
+finite-module topology and integral-closure plus ring gives another
+pushout in this category. Uniqueness identifies both pairs, proving
+`AffineOpen.preimage_finite` and `FiniteOn.shrink`. The larger base
+ring does not need to be strongly noetherian.
+
+The basis and shrinking results give the leaf condition for Laurent
+descent. Combining `FiniteOn.of_basis` with `Binary.finite_laurent`
+therefore proves `finite_on_strong`. For an empty target chart, its
+affinoid spectrum maps uniquely to the source by gluing the empty
+cover. This is an open immersion, and the identity map of the original
+empty chart presents the finite pullback. There is no nonemptiness
+assumption, even when the original finite morphism is between two
+different spaces.
+
+### Realising the glued finite algebra
+
+For a square of complete Hausdorff Tate pairs with source \(A\), charts
+\(B,C\) and overlap \(D\), assume the underlying algebraic square satisfies
+`Effective`. This holds for the completed Laurent square. Suppose the
+upstairs pairs \(U,V\) are finite over \(B,C\) and their common sheafy
+restriction \(W\) satisfies the two affinoid pushout properties.
+Only \(A,D\) need to be strongly noetherian in the assembly theorem.
+
+By `Push.base_change`, each of the maps \(D\otimes_B U\to W\) and
+\(D\otimes_C V\to W\) is an isomorphism. Apply `Effective.join` to see
+that \(E=U\times_W V\) is a finite \(A\)-algebra and the two base
+changes by \(B,C\) recover \(U,V\) via the actual projections.
+Give \(E\) its finite module topology and take the integral closure of
+the image of \(A^+\) in \(E\) for its plus ring. The resulting pair is
+complete, strongly noetherian and sheafy. Each projection is continuous and
+preserves plus rings by the finite lifting lemma. To verify the two pushout
+properties, first lift a compatible pair of ring maps by ordinary tensor
+product universality. The lift is a morphism of Huber pairs by the same
+finite lifting lemma applied to the appropriate side. Uniqueness follows
+already on underlying rings. This proves `Descent.assemble`.
+
+### Laurent chart maps
+
+Given an actual strongly noetherian affinoid open with ring \(A\)
+and \(f\in A\), take the three rational localisations with numerators
+\(\{f,1\},\{1\},\{f^2,f,1\}\) and denominators \(1,f,1\cdot f\).
+Their rings remain strongly noetherian. On the associated adic spaces
+the maps induced by the structure morphisms are open immersions onto
+\(|f|\le 1\), \(1\le |f|\) and \(|f|=1\), respectively, for all ranks.
+The third immersion factors through both others. The pullbacks on sections
+are exactly the canonical restriction maps by continuity and their
+agreement on \(A\). The effectiveness theorem for the completed Laurent
+square now applies to these actual pullbacks. This is
+`AffineOpen.laurent_charts`.
+
+### Descent on nested charts and iteration
+
+Use a finite Laurent tree refining a given open cover of a complete
+strongly noetherian chart. At each node demand finiteness on every
+strongly noetherian chart with that image. The denominator of the cut
+is bounded below by a unit at every point of the current image. The
+support criterion for units makes the pulled-back denominator a unit in
+the ring of whichever chart was chosen. Dividing there gives one element
+whose two Laurent halves and overlap realize the two branches and overlap
+of the tree, by comparing valuations at arbitrary rank. This proves
+`AffineOpen.chart_descent`.
+
+At the leaves, take the original rational open inside a finite neighborhood.
+Its full inverse image is affinoid by rational pullback, and
+`FiniteOn.shrink` gives finiteness on the new chart. For an endomorphism
+an empty chart supplies its own full inverse image. Its coordinate ring
+is zero by the support criterion, so the induced map is finite too.
+
+Each next full inverse image is strongly noetherian because its map from
+the preceding coordinate ring is topologically of finite type. Iterating
+gives actual strongly noetherian affinoids, with finite transition maps,
+for all inverse images of the starting chart. The strongly noetherian
+affinoid opens cover every locally noetherian analytic adic space.
+
+### Identifying the glued source
+
+Consider two rational subdomains of a strongly noetherian affinoid which cover it, together with their intersection. Suppose the full inverse images are affinoid, finite over their bases, and the square of base rings is effective. Write $Z$ for the spectrum of the glued finite Huber pair. To see why this is an open in the original source, take the two rational preimages inside $Z$. Each of them represents the pullback on complete sheafy Tate pairs. By the pushout comparisons proved above, this identifies each preimage with the corresponding original open, including its map to the base. This is [open_of_push](../LocalPerfectoid/Questions/Q25/SquareHom.lean).
+
+The two resulting maps to $Z$ agree on the original overlap, by equality of the pair maps out of the glued algebra. The intersection of their images in $Z$ is exactly that overlap by the inverse-image assertions. Hence the maps into the original source glue on $Z$ and give an open immersion. Its image is the union of the original opens and its composite with the given finite morphism agrees on both charts with the map from the glued algebra. This proves [finite_union](../LocalPerfectoid/Questions/Q25/BinaryFinite.lean). Applying it at the cuts gives [finite_laurent](../LocalPerfectoid/Questions/Q25/LaurentJoin.lean). In particular the proof never infers finiteness of a ring map from affinoidness of its source alone.
+
+### The final theorem
+
+For a finite endomorphism $F$ use the constructed towers at every point. [problem25](../LocalPerfectoid/Questions/Q25/FiniteDynamics.lean) then follows from the criterion above. The only use of the map to the perfectoid field spectrum is to supply parameters at the requisite precision. Neither flatness nor compatibility of $F$ with that map is needed. The same file gives the quasicompact form, the universal property for perfectoid sources, and the test for a prescribed stably uniform model.
