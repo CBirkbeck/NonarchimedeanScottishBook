@@ -19,7 +19,7 @@ variable {A B C D : Type} [CommRing A] [UniformSpace A] [IsTopologicalRing A]
 
 set_option maxHeartbeats 1200000
 omit [Algebra.IsIntegral A C] [Algebra.IsIntegral A B] in
-private theorem continuous_plus [UniformSpace C] [IsTopologicalRing C]
+theorem continuous_plus [UniformSpace C] [IsTopologicalRing C]
     [UniformSpace B] [IsTopologicalRing B] (g : C →ₐ[A] B)
     (HC : (𝓝 (0:C)).HasBasis (fun _ : ℕ ↦ True)
       fun n ↦ (awayNhd (parameter C w) C n : Set C))

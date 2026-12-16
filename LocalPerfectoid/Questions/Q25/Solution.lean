@@ -12,6 +12,7 @@ public import LocalPerfectoid.Questions.Q25.FormalExtension
 public import LocalPerfectoid.Questions.Q25.FormalFinal
 public import LocalPerfectoid.Questions.Q25.PowerDomain
 public import LocalPerfectoid.Questions.Q25.EqualChar
+public import LocalPerfectoid.Questions.Q25.GaussRank
 public import LocalPerfectoid.Questions.Q25.TwentyFivePoint
 public import LocalPerfectoid.Questions.Q25.TwentyFiveComponents
 public import LocalPerfectoid.Questions.Q25.TwentyFiveConductor

@@ -245,6 +245,7 @@ Mathlib.Algebra.Module.Torsion.Field
 Mathlib.Algebra.Module.Torsion.Free
 Mathlib.Algebra.Module.Torsion.PrimaryComponent
 Mathlib.Algebra.MonoidAlgebra.Grading
+Mathlib.Algebra.MonoidAlgebra.Lift
 Mathlib.Algebra.MonoidAlgebra.MapDomain
 Mathlib.Algebra.MonoidAlgebra.Module
 Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
@@ -859,6 +860,7 @@ Mathlib.GroupTheory.Perm.ViaEmbedding
 Mathlib.GroupTheory.QuotientGroup.Basic
 Mathlib.GroupTheory.QuotientGroup.Defs
 Mathlib.GroupTheory.Solvable
+Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
 Mathlib.GroupTheory.SpecificGroups.Cyclic
 Mathlib.GroupTheory.Subgroup.Center
 Mathlib.GroupTheory.Torsion
