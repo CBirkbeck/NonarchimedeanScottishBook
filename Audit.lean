@@ -1123,6 +1123,15 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishTwenty.Ordinary.reduced_iff
 #print axioms ScottishTwenty.Ordinary.fibers_iff
 #print axioms ScottishTwenty.Ordinary.swan_completion_iff
+#print axioms ScottishTwenty.Ordinary.swan_localization
+#print axioms ScottishTwenty.Ordinary.finite_at_prime
+#print axioms ScottishTwenty.Ordinary.no_collision
+#print axioms ScottishTwenty.Ordinary.subintegral_surjective
+#print axioms ScottishTwenty.Ordinary.local_surjective
+#print axioms ScottishTwenty.Ordinary.swan_unramified
+#print axioms ScottishTwenty.Ordinary.aic_completion
+#print axioms ScottishTwenty.Ordinary.swan_iff_reduced_unramified
+#print axioms ScottishTwenty.Ordinary.unramified_of_swan
 #print axioms LocalPerfectoid.ScottishBook.problem20
 #print axioms ScottishBook.Question20.general
 #print axioms LocalPerfectoid.ScottishBook.problem21_etale_exists

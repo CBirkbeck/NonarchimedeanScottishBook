@@ -1388,6 +1388,7 @@ Mathlib.RingTheory.Unramified.Field
 Mathlib.RingTheory.Unramified.Finite
 Mathlib.RingTheory.Unramified.LocalRing
 Mathlib.RingTheory.Unramified.LocalStructure
+Mathlib.RingTheory.Unramified.Locus
 Mathlib.RingTheory.Valuation.Basic
 Mathlib.RingTheory.Valuation.ExtendToLocalization
 Mathlib.RingTheory.Valuation.Integers

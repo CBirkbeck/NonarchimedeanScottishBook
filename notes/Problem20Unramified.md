@@ -224,3 +224,136 @@ The [radical quotient theorem](../LocalPerfectoid/Questions/Q20/Applications.lea
 makes $P/\overline{\sqrt I}$ perfectoid. The resulting continuous
 bijection to $\widehat B$ is a homeomorphism by open mapping.
 See [OpenQuotient](../LocalPerfectoid/Questions/Q20/OpenQuotient.lean).
+
+## Absolutely integrally closed bases
+
+Let every monic polynomial over $A$ split into linear factors. The
+[algebraic theorem](../LocalPerfectoid/Questions/Q20/SwanUnramified.lean)
+states that every finite Swan-seminormal $A$-algebra $B$ is unramified.
+This holds for arbitrary commutative rings $A$. If $B$ is local then the
+structure map is surjective. Consequently when $A$ is also a complete
+Hausdorff perfectoid Tate ring, the ordinary separated completion of $B$
+is perfectoid without a Hausdorff assumption on $B$.
+
+First take a local finite Swan algebra $S$ over an absolutely integrally
+closed ring $R$. The valuation argument below shows that two maps to
+any field which agree on $R$ coincide. The conductor argument gives
+surjectivity. We then pass to localizations of an arbitrary finite Swan
+algebra.
+
+### Distinct geometric branches cannot coalesce
+
+Suppose two maps f,g from S to a field K agree on R but differ
+on S. Write h for their common restriction. Choose a valuation on K
+with valuation ring containing f(S) such that the induced map from S
+to that valuation ring is local. For any x in S, a split equation
+shows that g(x)=f(a) for some a from the base. Then x-a is killed by
+g, so is a nonunit. Consequently f(x)-g(x) is in the maximal ideal
+of the valuation ring. This argument only needs S to be local. It
+requires neither R local nor K algebraically closed.
+
+Choose additive valuation notation. For a fixed finite list of module
+generators b_i of S over R, let δ be the minimum valuation of
+f(b_i)-g(b_i). It is finite and strictly positive. For all y in S,
+
+    v(f(y)-g(y)) ≥ δ,
+
+by the triangle inequality. Choose b attaining δ and a split monic
+relation ∏_i (b-a_i)=0, with all a_i in R. Partition its labels into
+U, on which v(h(a_i)-f(b))>δ, and the complement V. Then f(b)
+comes from U, g(b) from V, and for i in U, j in V we have
+v(h(a_i-a_j))≤δ. Let c be the product of all these differences.
+Choose N greater than the number of factors and a in R with a^N=c.
+Consequently h(a) is nonzero of valuation strictly below δ.
+
+In S put u=∏_{i in U}(b-a_i), w=∏_{j in V}(b-a_j). Then uw=0,
+f(u)=0 and g(w)=0. Every prime containing u and w contains at least
+one difference a_i-a_j from the indicated product, hence a. Thus
+a^M=x+y with x a multiple of u, y a multiple of w, M>0. We have
+xy=0, f(y)=h(a)^M and g(y)=0. For d=2M−1 one has
+
+    y^d = a^(M(d-1)) y,       M(d-1) = (M-1)(d+1).
+
+Swan division therefore gives t in S with a^(M-1) t = y. Evaluating
+gives f(t)=h(a), g(t)=0. This contradicts the bound defining δ.
+The argument allows arbitrary-rank valuations, nonreduced initial
+bases and repeated or unused roots of the split relation.
+
+### The subintegral case without localization
+
+Let A be absolutely integrally closed and B a finite Swan-seminormal
+A-algebra. Write j for the structure map. Suppose that maps from B
+to an algebraically closed field which agree on A coincide.
+Then j is surjective, even if j has a kernel.
+
+In fact, given primes P,Q in B with j⁻¹P ⊆ j⁻¹Q, we have P ⊆ Q.
+Embed B/Q into an algebraically closed field K. By integrality its
+restriction to A lifts along A→B/P to a map B/P→K. Thus the map
+through B/Q kills P, as asserted.
+
+Let J be the conductor, the ideal of x in B satisfying xB ⊆ j(A).
+If j is not onto, choose a minimal prime q over j⁻¹J and a prime P
+over q containing J. For b in B, a split monic relation gives a scalar
+c in A with y=b−j(c) in P. Some j(t)yᵐ, t outside q, belongs to J.
+Otherwise there would be a prime Q containing J disjoint from all these
+products. Then j⁻¹Q ⊆ q, with equality by minimality, so P ⊆ Q and
+y belongs to Q, a contradiction.
+
+Putting d=m+1 gives (j(t)y)ᵈ in J, hence equal to j(u) for some u in A.
+Choose a in A with a²ᵈ=u. Then a belongs to q, since j(a)²ᵈ belongs
+to P. The inequality 2d ≥ d+1 and Swan division in B give j(t)y=j(a)z
+for some z in B. Thus each b satisfies
+
+    t b = c' + a z,       t outside q, a in q,
+
+where scalars on the right are mapped by j.
+
+For clarity, the formal proof performs the resulting Nakayama argument
+by eliminating a finite spanning family one generator at a time.
+Suppose rB ⊆ j(A) + A x + N with r outside q. Apply the relation
+above to x, then write rz = u + v x + w with w in N. We get
+
+    (rt − av)x = rc' + au + aw.
+
+Since s=rt−av is outside q, we have srB ⊆ j(A)+N with sr outside q.
+Starting with r=1 and removing all generators gives an element of
+j⁻¹J outside q, a contradiction.
+
+### Local reduction over an absolutely integrally closed ring
+
+Let every monic polynomial over A split into linear factors. If B is
+module-finite over A, q is a prime of B and p its contraction, then B_q
+is finite over A_p. In fact let P be the image of A_p ⊗_A B in B_q.
+Every b outside q satisfies a relation ∏(b−a_i)=0 with a_i in A.
+For a_i in p the corresponding factors are units in B_q. Cancel those
+factors in B_q. The remaining relation is an equality in P, where
+all surviving a_i are units. If b belonged to a maximal ideal of P,
+none of the remaining factors could belong to it, contradicting this
+equality. Thus b is invertible in P, so P=B_q. This proves finiteness
+for empty residual products too, with no injectivity assumption.
+The proof in `ScottishTwenty.Ordinary.finite_at_prime` combines the
+cancellations and maximal ideal argument by induction.
+
+Swan seminormality passes to B_q and absolute integral closedness to
+A_p. A surjectivity theorem for finite Swan-seminormal local algebras
+over absolutely integrally closed local rings therefore gives
+surjectivity of A_p → B_q. As A_p is formally unramified over A,
+so is B_q, for all q. Locality on the source gives formal
+unramifiedness of B over A. This reduction is
+`ScottishTwenty.Ordinary.aic_unramified_of_local`.
+
+The proofs are in [NoCollision](../LocalPerfectoid/Questions/Q20/NoCollision.lean),
+[AICFibre](../LocalPerfectoid/Questions/Q20/AICFibre.lean),
+[AICDescent](../LocalPerfectoid/Questions/Q20/AICDescent.lean),
+[SwanLocalization](../LocalPerfectoid/Questions/Q20/SwanLocalization.lean),
+[AICFinite](../LocalPerfectoid/Questions/Q20/AICFinite.lean) and
+[AICUnramified](../LocalPerfectoid/Questions/Q20/AICUnramified.lean).
+
+For an arbitrary complete Hausdorff perfectoid Tate ring $A$ the
+[Hausdorff criterion](../LocalPerfectoid/Questions/Q20/HausdorffCriterion.lean)
+also gives an algebraic equivalence on finite $A$-algebras $B$ with
+Hausdorff module topology. Such a $B$ is Swan-seminormal if and only if
+it is reduced and unramified over $A$. This follows by combining the
+ordinary completion criterion with the closed conductor theorem.
+For finite Swan algebras over a general perfectoid Tate base with
+non-Hausdorff module topology, automatic unramifiedness remains open.

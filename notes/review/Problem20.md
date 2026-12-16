@@ -2418,3 +2418,7 @@ The [proof of ascent](../Problem20Etale.md) starts with a finite list of monic p
 ## 45. An ordinary completion criterion
 
 The [unramified criterion](../Problem20Unramified.md) covers arbitrary finite algebras over complete Hausdorff perfectoid Tate rings. In the reduced case the ordinary separated completion is perfectoid if and only if every algebraic fibre is reduced. Consequently the remaining issue for finite Swan algebras with non-Hausdorff module topology is algebraic.
+
+## 46. Absolutely integrally closed bases
+
+[Algebraic unramifiedness](../Problem20Unramified.md#absolutely-integrally-closed-bases) holds for finite Swan-seminormal algebras over arbitrary absolutely integrally closed commutative rings. In particular it resolves the ordinary completion question for finite Swan algebras over absolutely integrally closed perfectoid Tate rings even without separatedness.
