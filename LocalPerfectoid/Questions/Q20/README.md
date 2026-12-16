@@ -1,6 +1,8 @@
 # Problem 20 — Seminormal integral extensions
 
-Lean proves uniform completion in characteristic p, for split equations and for equations split by perfectoid finite-group covers. With p invertible it also treats full Kummer algebras of units, sums of tame radicals, tame cyclic actions with enough roots of unity, all integral quadratic equations and arbitrary cyclic actions of order p with the base as fixed ring. General nonsplit extensions remain.
+Lean proves Swan seminormality of every complete Hausdorff perfectoid Tate ring, including with p-torsion. It proves uniform completion in characteristic p, for split equations and for equations split by perfectoid finite-group covers. With p invertible it also treats full Kummer algebras of units, sums of tame radicals, tame cyclic actions with enough roots of unity, all integral quadratic equations and arbitrary cyclic actions of order p with the base as fixed ring. General nonsplit extensions remain.
+
+[SwanLimit.lean](SwanLimit.lean) proves Swan seminormality of the base by estimating the integral difference map on a Laurent cover. The [proof](../../../notes/review/Problem20.md#a-direct-proof-of-seminormality-in-lean) works for all primes.
 
 [Sharp.lean](Sharp.lean) constructs almost roots with exact principal divisibility. [TameAction.lean](TameAction.lean) applies this to cyclic actions and elementwise quadratic equations. See the [ramification argument](../../../notes/Problem20Tame.md).
 

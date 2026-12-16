@@ -113,3 +113,22 @@ If an invariant integral element $x$ has an approximate root $y$ upstairs with $
 The theorem `Eventual.Geometric.closure_test` therefore suffices with a distinguished presentation only of $Y$ over $C$. Establishing such a presentation in Lean for all reduced strict affinoids over algebraically closed complete fields, or otherwise obtaining the uniform error bound from the first equivalence, remains open in this formalization. The Grauert–Remmert finiteness theorem already in Tau Ceti gives finite generation after reduction and alone does not supply integral lifts.
 
 **Mathematical conclusion using a published theorem.** The distinguished-presentation theorem of Bosch–Güntzer–Remmert, §6.4.3, applies to every reduced strict affinoid over an algebraically closed complete field. See the statement and integral lifting argument immediately before and in [Proposition 2.2 of *Non-Archimedean normal families*](https://aif.centre-mersenne.org/item/10.5802/aif.3432.pdf#page=10). The algebra $Y$ satisfies precisely these hypotheses. Choose the resulting surjection with quotient norm equal to the supremum norm on $Y$. Every coset has a least-norm representative, so integral elements lift to integral series. Consequently the bounded test is sufficient for every nonzero strict affinoid and every finite endomorphism in this setting. The Lean theorem `Geometric.criterion_of_algebraically_closed` proves this implication from the classical theorem in its quotient-norm formulation. It does not itself formalize the classical theorem.
+
+## A finite coordinate test for every strict presentation
+
+Fix any surjective presentation $\pi:K\langle X_i:i\in I\rangle\to A$, with $I$ finite, and write $R=A^\circ$. The affinoid can be nonreduced. One can choose $N\ge0$ and a scalar $d$ with $|p|<|d|<1$, before choosing the finite self-map $f$. Define
+$$
+  W_0=R,\qquad W_{r+1}=\{a^p+db:a,b\in W_r\}.
+$$
+Then the tower has a perfectoid affinoid limit exactly when
+$$
+  \exists m\ge0\quad\forall i\in I,\qquad
+  f^m(\pi(X_i))\in W_{N+1}.
+$$
+For any chosen iterate this is a finite system of polynomial equations with integral unknowns. Each successful iterate already gives $f^m(x)\in R^p+dR$ for every $x\in R$. The depth is independent of the map. The theorem does not bound the iterate $m$ and is distinct from the bounded generic-field test on the canonical reduction.
+
+The key point is that dividing by one scalar costs one level. Every $W_r$ contains the integral constants by field perfectoidness. It is a subring by induction since $W_{r+1}$ is the preimage of the Frobenius image of $W_r/dW_r$. Also $d^r R\subseteq W_r$. Suppose $e\mid d$ is a scalar having a $p^{r+1}$-st root in the ground field. If $ex=a^p+db$ lies in $W_{r+1}$ with $a,b\in W_r$, write $e=c^p$. Integral closedness gives $a=ca'$ with $a'\in R$. For $r>0$ the induction hypothesis gives $a'\in W_{r-1}$. Hence $x=(a')^p+(d/e)b\in W_r$, as claimed.
+
+To choose the parameters, fix a norm $\rho$ of a scalar with $|p|<\rho<1$. Open mapping onto the reduced quotient and equivalence of its Banach and spectral norms give $N$ such that elements of spectral norm at most $\rho^N$ in the reduced quotient lift integrally. Choose $d=t^{p^{N+1}}$ of norm $\rho$ using successive approximate scalar roots, which are exact on absolute values above $|p|$. Thus each $d^Nx$ lifts integrally up to a nilpotent error, divisible in $R$ by $d^{N+1}$. Under the coordinate test the image of every integral Tate series lies in $W_{N+1}$ after the chosen iterate, by polynomial approximation modulo $d^{N+1}$. Dividing $N$ times now gives the ordinary precision criterion. Conversely, given that criterion, apply it recursively to the approximate root and the normalized error. Finitely many successful iterates can be replaced by their maximum since the subrings are invariant under the self-map.
+
+The Lean theorems are Eventual.finite_coordinate_test and Eventual.uniform_precision, using Digits.divide_step, Digits.finite_test and Digits.parameters.

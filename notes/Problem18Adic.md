@@ -82,4 +82,10 @@ For the algebraic theorem `ScottishEighteen.Effective.effective`, the universal 
 
 The analytic input `descent_algebras` verifies the sheaf equalizer for the actual finite étale affinoid tests. An injective map of finite étale algebras induces a surjection of adic spaces by integral lying over and the support comparison. Compatibility on finite étale tests suffices for the full sheaf equalizer because their pullbacks are also pullbacks in the category of adic spaces.
 
-The conclusion concerns finite étale tests over $U$. One still needs a representing object over the ordinary open trivializations and compatibility with further rational restrictions to glue over $X$.
+## Ordinary gluing and local models for arbitrary finite local systems
+
+Theorem `ScottishEighteen.Affinoid.Site.local_model` begins with a sheaf of abelian groups on the full small analytic étale site, trivial with finite fibre $M$ on a jointly surjective family of arbitrary étale objects. At each point it produces a rational base neighbourhood and a finite étale surjection over that neighbourhood on which the sheaf is represented by a finite étale pair. Universality is tested on every small étale object mapping to this surjection. No compatibility between the initial trivializations is required.
+
+* `Chart.discrete` constructs the constant finite cover by taking the product algebra. Its sheets are rational by the idempotents. Maps into it are precisely locally constant labels, by gluing on the open fibres of the label.
+* `Site.ordinary` gives finite étale representability for a sheaf trivial on ordinary opens of a stably uniform affinoid étale over the base. It applies the Laurent tree to the property of having a representing model. On the overlap of a binary cut each universal section determines a unique comparison map to the other model, and uniqueness gives inverse comparisons. The pair gluing theorem constructs a finite étale pair over the parent. The two universal sections glue by the sheaf axiom, and the universal property follows locally on arbitrary test objects by gluing adic morphisms on ordinary opens.
+* Apply the geometric refinement `Chart.dominance` to the initial trivializations. The finite étale surjection is stably uniform by Problem 9. The ordinary cover upstairs lies in the scope of `Site.ordinary`.

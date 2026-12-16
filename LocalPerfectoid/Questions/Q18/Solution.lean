@@ -12,6 +12,7 @@ public import LocalPerfectoid.Questions.Q18.Joint
 public import LocalPerfectoid.Questions.Q18.EtaleSystem
 public import LocalPerfectoid.Questions.Q18.Dominance
 public import LocalPerfectoid.Questions.Q18.AffineLocal
+public import LocalPerfectoid.Questions.Q18.LocalModel
 public import LocalPerfectoid.Questions.Q18.EighteenTower
 public import LocalPerfectoid.Questions.Q18.EighteenMain
 public import LocalPerfectoid.Questions.Q18.EighteenEtale

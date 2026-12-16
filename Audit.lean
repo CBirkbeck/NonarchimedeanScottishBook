@@ -466,6 +466,10 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishSixteen.Support.Perf.separate_diamond_quotient
 #print axioms ScottishSixteen.Support.Perf.hasCoequalizer_iff
 #print axioms ScottishSixteen.Support.Perf.involution_no_coequalizer
+#print axioms ScottishSixteen.Support.Perf.pro_quotient
+#print axioms ScottishSixteen.Support.Perf.Etale.source_diamond
+#print axioms ScottishSixteen.Support.Perf.Etale.diamond_iff
+#print axioms ScottishSixteen.Support.Perf.Etale.simultaneous
 #print axioms ScottishEighteen.Tower.affinoid_perfectoid_iff
 #print axioms ScottishEighteen.Analytic.embedding
 #print axioms ScottishEighteen.Analytic.closed
@@ -529,6 +533,9 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishEighteen.Patch.Chart.dominance
 #print axioms ScottishEighteen.Effective.effective
 #print axioms ScottishEighteen.Affinoid.effective_on_open
+#print axioms ScottishEighteen.Patch.Chart.discrete
+#print axioms ScottishEighteen.Affinoid.Site.ordinary
+#print axioms ScottishEighteen.Affinoid.Site.local_model
 #print axioms ScottishTwenty.Collision.AlgebraicApproximation.fixed
 #print axioms ScottishTwenty.Kummer.data_of_integral
 #print axioms ScottishTwenty.Kummer.data_of_perfectoid
@@ -629,6 +636,9 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishTwenty.Cyclo.descend
 #print axioms ScottishTwenty.Cyclo.frobenius
 #print axioms ScottishTwenty.Cyclo.perfectoid
+#print axioms ScottishTwenty.Laurent.exists_cut
+#print axioms ScottishTwenty.Laurent.approximate_ratio
+#print axioms ScottishTwenty.Laurent.perfectoid_swan
 #print axioms ScottishBook.Question20.split
 #print axioms LocalPerfectoid.ScottishBook.problem21_etale_exists
 #print axioms ScottishTwentyOne.Gauss.no_model_after_sheafification
@@ -718,6 +728,8 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishTwentyFive.Eventual.Geometric.closure_reduction
 #print axioms ScottishTwentyFive.Eventual.Geometric.closure_test
 #print axioms ScottishTwentyFive.Eventual.Geometric.criterion_of_algebraically_closed
+#print axioms ScottishTwentyFive.Eventual.finite_coordinate_test
+#print axioms ScottishTwentyFive.Eventual.uniform_precision
 #print axioms ScottishThirty.Rational.Bounds.nonnoetherian_stalk
 #print axioms ScottishThirty.Coordinates.not_uniform_of_isometry
 #print axioms LocalPerfectoid.ScottishBook.problem32_polyradius

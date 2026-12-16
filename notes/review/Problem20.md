@@ -143,7 +143,30 @@ Indeed, the cross terms lie in $p\pi K^\circ\subseteq\pi^p K^+$, and $\pi^p(b-c^
 
 Passing to $K^\circ$ gives the same assertion for rank-one points with the maximal plus ring. A map of the original base to a valued field may be extended to a completed algebraic closure, with an extension of the valuation subring in higher rank. These algebraically closed field pairs suffice to test surjectivity on points.
 
-A consequence used below is that every perfectoid Tate ring is seminormal. Indeed given $b^2=a^3$, scale by powers of $\pi$ so $a,b$ are power-bounded. Apply the construction to $F_0=A^\circ[T]/(T^2-a,T^3-b)$. The perfectoid cover obtained is surjective on adic points since over a field there is a unique solution. It is an affinoid $v$-cover. The two pullbacks of $T$ agree on all valued field points of the fibre product by uniqueness, hence agree as functions. By [Scholze, *Étale cohomology of diamonds*, Def. 8.1 and Thm. 8.7](https://arxiv.org/abs/1709.07343) the structure sheaf satisfies $v$-descent on the site of all perfectoid spaces, including mixed characteristic. Descend $T$ and undo the scaling. Uniqueness follows from reducedness.
+### A direct proof of seminormality in Lean
+
+Theorem [ScottishTwenty.Laurent.perfectoid_swan](../../LocalPerfectoid/Questions/Q20/SwanLimit.lean) proves the square-cube criterion over any complete Hausdorff perfectoid Tate ring $A$, including rings with $p$-torsion. It uses a binary Laurent cover and approximation. This step is independent of the ordered-root construction below.
+
+Write $S=A^\circ$. Suppose $f_i,g_i\in S$ are compatible sequences of $p$-power roots with $f_0$ invertible in $A$. Put $u=g_0/f_0$. For the cut at $|u|=1$ write $B,C$ for the completed sides, with $u$ power-bounded on $B$ and $u^{-1}$ power-bounded on $C$, and $E$ for the completed overlap. For a pseudo-uniformizer $w$ satisfying $w^{2p}\mid p$ in $S$, [LaurentCut.lean](../../LocalPerfectoid/Questions/Q20/LaurentCut.lean) proves
+$$
+ w^3 E^\circ\subseteq \operatorname{im}(B^\circ\oplus C^\circ\xrightarrow{(i,j)\mapsto i-j} E).
+$$
+
+In $A[1/u]$ put $v_n=f_n/g_n$ and take $D$ to be the union of the images of $S[v_n,v_n^{-1}]$. This subring is open in the overlap topology. For $z^p=w^{2p}b$ in $D$, choose a common sufficiently high level $n$ with polynomial representatives $P(v_n)=v_n^kz$ and $Q(v_n)=v_n^l b$. The polynomial
+$$
+ (X^lP)^p-w^{2p}X^{(l+k)p-l}Q
+$$
+vanishes at $v_n$. The relation-clearing lemma gives divisibility by $g_nX-f_n$ after multiplication by $w^p$. Inverse Frobenius from $S/w^{2p}$ to $S/w^2$ and evaluation at the next level give $w\mid v_n^{l+k}z$ in $D$. The unit $v_n$ can be removed here. This is [Laurent.lower](../../LocalPerfectoid/Questions/Q20/LaurentBounds.lean). The bounded-loss lemma applied to this implication puts every power-bounded element of the overlap in $w^{-3}D$. Split each Laurent polynomial according to the sign of the exponent. The appropriate roots on the two sides are power-bounded since their $p^n$-th powers are. The image of the integral difference map is an open subgroup by strictness of the difference map, hence closed. Density and reflection of power-boundedness under completion give the displayed inclusion.
+
+Now let $a^3=b^2$, scaling so that $a\in S$. Fix a pseudo-uniformizer $\pi$ with compatible roots $\pi_i$ and $\pi^p\mid p$. For precision $n$, take $f_i=\pi_i^{2(n+1)}$ and approximate $a$ by $g_0$ with compatible roots using the relative approximation theorem. The estimate in [SwanApprox.lean](../../LocalPerfectoid/Questions/Q20/SwanApprox.lean) makes $a/f_0$ power-bounded on $B$ and $a$ invertible on $C$. On $C$ put $y=b/a$. Then $y^2=a$, $y^3=b$, and $y/\pi^{n+1}$ is power-bounded on $E$. With $w=\pi_2$, we have $w^{2p}\mid p$ and $w^3\mid\pi$ even at $p=2$. Thus $y/\pi^n=i-j$ for integral sections $i,j$. Glue $\pi^n i$ and $y+\pi^n j$ to $z_n$. The diagonal embedding reflects power-boundedness, so $z_n\in S$ and both errors $z_n^2-a,z_n^3-b$ lie in $\pi^n S$.
+
+Finally
+$$
+ (x-y)^3=4(x^3-y^3)-3(x+y)(x^2-y^2)
+$$
+shows that $z_{3n}$ is Cauchy. Its limit solves both equations, and scaling back gives the assertion. No division by $2$ or $3$ occurs.
+
+### Ordered factorizations
 
 Choose monic polynomials $f_\ell\in A^\circ[T]$ of positive degrees $n_\ell$, $1\le \ell\le m$. Write
 $$

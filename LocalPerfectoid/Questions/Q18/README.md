@@ -1,6 +1,8 @@
 # Problem 18 — The trace test on a completed tower
 
-Lean constructs frame towers on the finite étale site and for sheaves on the full small étale site split at each level by a finite étale cover. The trace test applies on connected bases with p invertible or zero. General étale neighbourhoods admit rational and finite étale refinement followed by an ordinary open cover. Finite étale representability descends on finite étale tests. Ordinary open gluing remains.
+Lean constructs frame towers on the finite étale site and for sheaves on the full small étale site split at each level by a finite étale cover. The trace test applies on connected bases with p invertible or zero. For arbitrary étale trivializations it glues finite étale models on ordinary opens and constructs representing pairs locally on finite étale surjections over rational opens. Global representability on the full site remains.
+
+[Ordinary.lean](Ordinary.lean) glues finite étale pairs and their universal sections over ordinary opens. [LocalModel.lean](LocalModel.lean) applies this to arbitrary finite local systems on the full small étale site.
 
 [LaurentSquare.lean](LaurentSquare.lean) verifies the actual Laurent square used by [Square.glue](CoverGlue.lean). See [finite étale descent](../../../notes/Problem18Patching.md) for the proof and the remaining comparison.
 

@@ -1,6 +1,8 @@
 # Problem 25 — Perfectoid dynamical towers
 
-Lean proves the fixed-precision criterion for finite endomorphisms of nonzero strict affinoids over perfectoid fields with globally dense affinoid tilde-limits. It proves finite scalar invariance and reduces the bounded generic-field criterion to the classical distinguished-presentation theorem over the completed algebraic closure. The classical theorem and the general rigid-space comparison remain outside this proof.
+Lean proves a finite coordinate test with depth independent of the finite endomorphism on any strict affinoid presentation over a perfectoid field, for globally dense affinoid tilde-limits. It proves finite scalar invariance and reduces the bounded generic-field criterion to the classical distinguished-presentation theorem over the completed algebraic closure. The classical theorem and the general rigid-space comparison remain outside this proof.
+
+[DigitTest.lean](DigitTest.lean) tests a single iterate on the coordinate images of any strict presentation by finitely many equations with power-bounded unknowns. The depth can be chosen before the endomorphism. The theorem does not bound the iterate.
 
 [Precision.lean](Precision.lean) works on the original power-bounded ring. [Criterion.lean](Criterion.lean) proves the generic-field test using an iterate image after finite Galois base change. See [the affinoid proof](../../../notes/Problem25Affinoid.md).
 

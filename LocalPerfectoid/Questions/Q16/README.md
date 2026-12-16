@@ -1,6 +1,8 @@
 # Problem 16 — Compact supports and quotient criteria
 
-Lean computes both quotient criteria for the twisted involutions in the full category of diamonds defined by effective pro-étale atlases on the affinoid perfectoid v-site. It exhibits a nonidentity involution without a coequalizer and a different involution with an affinoid perfectoid categorical quotient whose v-sheaf quotient is not a diamond. Comparison with the original pro-étale sheaf definition is in the notes.
+Lean constructs the twisted involutions and computes the diamond criterion for their sheaf quotients on both the affinoid perfectoid pro-étale and v-sites. In the full category of diamonds defined by effective pro-étale atlases on the v-site, it exhibits a nonidentity involution without a coequalizer and a different involution with an affinoid perfectoid categorical quotient whose sheaf quotient is not a diamond.
+
+[Original.lean](Original.lean) proves that the pro-étale sheaf quotient is a diamond exactly when the support ideal has a greatest element modulo finite sets. [ProSource.lean](ProSource.lean) constructs a pro-étale atlas of the source.
 
 [Ambient.lean](Ambient.lean) constructs the ambient v-sheaf quotient. [AffFibres.lean](AffFibres.lean) identifies the topology on affinoid perfectoid tests by finite joint surjectivity.
 
