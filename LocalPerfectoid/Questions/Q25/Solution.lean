@@ -15,6 +15,14 @@ public import LocalPerfectoid.Questions.Q25.EqualChar
 public import LocalPerfectoid.Questions.Q25.GaussRank
 public import LocalPerfectoid.Questions.Q25.SolvePoly
 public import LocalPerfectoid.Questions.Q25.MatrixLeft
+public import LocalPerfectoid.Questions.Q25.SylowStep
+public import LocalPerfectoid.Questions.Q25.Coordinates
+public import LocalPerfectoid.Questions.Q25.GaussField
+public import LocalPerfectoid.Questions.Q25.GaussDescent
+public import LocalPerfectoid.Questions.Q25.KummerAttain
+public import LocalPerfectoid.Questions.Q25.KummerSplit
+public import LocalPerfectoid.Questions.Q25.KummerPoly
+public import LocalPerfectoid.Questions.Q25.GaussStability
 public import LocalPerfectoid.Questions.Q25.TwentyFivePoint
 public import LocalPerfectoid.Questions.Q25.TwentyFiveComponents
 public import LocalPerfectoid.Questions.Q25.TwentyFiveConductor

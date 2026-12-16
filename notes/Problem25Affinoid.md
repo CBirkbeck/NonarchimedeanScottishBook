@@ -1,5 +1,11 @@
 # Problem 25. Testing a stationary affinoid tower
 
+[Stable.affinoid_iff](../LocalPerfectoid/Questions/Q25/GaussStability.lean) proves the following result over every perfectoid field $K$. Let $A$ be a nonzero strict affinoid algebra and $f$ a finite $K$-algebra endomorphism. The algebra may have nilpotents and $f$ need not be injective. On the canonical reduction take the quotient by the stable kernel of the iterates. Write $D$ for this quotient and $u$ for the induced endomorphism. For each minimal prime $q$ let $L_q=\operatorname{Frac}(D/q)$ and put
+$$
+ N=\#\operatorname{Min}(D)\cdot\max_q \log_p[L_q:L_q^p].
+$$
+There exists a globally dense perfectoid affinoid tilde-limit if and only if $u^N(a)\bmod q\in L_q^p$ for all $a\in D$ and all $q$. This statement uses the full plus ring at the finite levels. [AffinoidLimit](../LocalPerfectoid/Questions/Q25/TwentyFiveAffinoid.lean) requires compatible continuous ring maps, the plus-ring inclusions, the homeomorphism onto the space of compatible adic points, and density of the union of the global images. The comparison with local density on general rigid spaces remains separate.
+
 The first two sections establish the result for injective dynamics on a reduced affinoid. The later sections remove those restrictions and treat finite extensions and the completed algebraic closure.
 
 Let $A$ be a nonzero reduced strict affinoid over a perfectoid field $K$ of residue characteristic $p$. Let $f:A\to A$ be a finite injective $K$-algebra homomorphism. Flatness is unnecessary for the results here. Use $A^\circ$ as plus ring. Write $B$ for the separated completion of the stationary colimit with the topology given by the union of the power-bounded subrings.
@@ -32,7 +38,7 @@ $$
   \text{For every }q\in\operatorname{Min}(D)\text{ and }a\in D,\quad
   \sigma^N(a)\bmod q\in L_q^p .
 $$
-It is also sufficient when a finite-variable unit Tate algebra maps to $A$ surjectively on power-bounded elements. This is the only distinguished presentation property used here. The test itself refers only to $D$ and $\sigma$. The exponents allow permuted components and include $N=0$.
+It is also sufficient. We first prove this under a distinguished presentation and remove that hypothesis below. This is the only distinguished presentation property used here. The test itself refers only to $D$ and $\sigma$. The exponents allow permuted components and include $N=0$.
 
 The proof uses Tau Ceti's finite generation and Nagata theorems for the canonical reduction. [Generic.lean](../LocalPerfectoid/Questions/Q25/Generic.lean) constructs the faithful map to $\prod L_q$ and proves finiteness of its integral closure. Injectivity of $\sigma$ follows from strictness of $f$. Choose a prime over each minimal prime under $\sigma$, then take a minimal prime inside it. The contraction is still the given minimal prime. Finiteness makes the resulting map a permutation, so the fraction maps together give an injective endomorphism of the product.
 
@@ -52,7 +58,7 @@ For every $n$ put $J_n=(f^n)^{-1}(\sqrt{0})$ and $Q_n=A/J_n$. These ideals stabi
 
 ## A test intrinsic to the original special fibre
 
-On $D=A^\circ/A^{\circ\circ}$ stabilise the kernels of the iterates of $\sigma$. Apply the bounded generic-field test above to $D/\ker(\sigma^m)$ at any stabilising $m$. This gives `Eventual.Condition`. The analytic quotient and canonical reduction need not commute for this argument. The test is necessary for every nonzero strict affinoid. It is sufficient if $A$ has a distinguished presentation, or if some reduced iterate image admits such a presentation after finite Galois scalar extension to a perfectoid field. The latter statement is `Eventual.criterion_galois`.
+On $D=A^\circ/A^{\circ\circ}$ stabilise the kernels of the iterates of $\sigma$. Apply the bounded generic-field test above to $D/\ker(\sigma^m)$ at any stabilising $m$. This gives `Eventual.Condition`. The analytic quotient and canonical reduction need not commute for this argument. The test is necessary and sufficient. The intermediate result `Eventual.criterion_galois` allows a distinguished presentation after finite Galois extension. The final theorem removes the presentation hypothesis.
 
 Here is the key ascent observation. If $D\to E$ is integral and equivariant, $E$ reduced Nagata of characteristic $p$, and Frobenius is onto on the stationary colimit of $D$, it is onto on the stationary colimit of $E$. Choose a monic equation of degree $d$ for $x\in E$. After a common iterate the coefficients have $p^{d+r}$-th roots for any specified $r$. In a generic field $L$ of $E$ the image of this iterate of $x$ has minimal polynomial over $L^{p^{d+r}}$ of the form $T^{p^s}-a$ with $p^s\le d$. Hence it has a $p^r$-th root in $L$. Choose $r$ one larger than the common height bound in the simultaneous normalization. The tuple of generic roots then gives a regular $p$-th root by raising to $p^{r-1}$. This proves `Eventual.integral_ascent` without assuming that either transition is injective.
 
@@ -110,7 +116,7 @@ Descent requires an estimate independent of $[L:K]$. After a finite Galois enlar
 
 If an invariant integral element $x$ has an approximate root $y$ upstairs with $|x-y^p|_{\mathrm{sup}}\le |v|^{2p}$, every conjugate of $y$ agrees with it modulo $v^2$. Thus $\sum_g g(cy)$ differs from $vy$ by a multiple of $v^2$, and division by $v$ gives an invariant integral element agreeing with $y$ modulo $v$. Its $p$-th power approximates $x$ with error at most $|v|^p$. This proves `Eventual.Scalar.reflect_finite` and permits approximation of a single root over $C$ by one at any sufficiently accurate finite stage.
 
-The theorem `Eventual.Geometric.closure_test` therefore suffices with a distinguished presentation only of $Y$ over $C$. Establishing such a presentation in Lean for all reduced strict affinoids over algebraically closed complete fields, or otherwise obtaining the uniform error bound from the first equivalence, remains open in this formalization. The Grauert–Remmert finiteness theorem already in Tau Ceti gives finite generation after reduction and alone does not supply integral lifts.
+The theorem `Eventual.Geometric.closure_test` therefore suffices with a distinguished presentation only of $Y$ over $C$. The proof below supplies integral lifts using Gauss stability in mixed characteristic. In equal characteristic we use power coordinates directly.
 
 **Mathematical conclusion using a published theorem.** The distinguished-presentation theorem of Bosch–Güntzer–Remmert, §6.4.3, applies to every reduced strict affinoid over an algebraically closed complete field. See the statement and integral lifting argument immediately before and in [Proposition 2.2 of *Non-Archimedean normal families*](https://aif.centre-mersenne.org/item/10.5802/aif.3432.pdf#page=10). The algebra $Y$ satisfies precisely these hypotheses. Choose the resulting surjection with quotient norm equal to the supremum norm on $Y$. Every coset has a least-norm representative, so integral elements lift to integral series. Consequently the bounded test is sufficient for every nonzero strict affinoid and every finite endomorphism in this setting. The Lean theorem `Geometric.criterion_of_algebraically_closed` proves this implication from the classical theorem in its quotient-norm formulation. It does not itself formalize the classical theorem.
 
@@ -192,9 +198,9 @@ Approximate cancellation once again gives arbitrary precision on $A$. This prove
 
 ## The bounded test from stability of the Gauss fraction fields
 
-The proof in [Eventual.Stable.criterion_of_gauss](../LocalPerfectoid/Questions/Q25/GaussRank.lean) reduces the mixed-characteristic bounded criterion to the following field statement. Take $C=\widehat{\bar K}$ and let $F$ be the fraction field of any unit polydisc over $C$, with its Gauss norm. Every finite field extension $L/F$ should have an orthonormal $F$-basis for the spectral norm, even when that norm is not multiplicative.
+The proof in [Eventual.Stable.criterion_of_gauss](../LocalPerfectoid/Questions/Q25/GaussRank.lean) reduces the mixed-characteristic bounded criterion to the following field statement. Take $C=\widehat{\bar K}$ and let $F$ be the fraction field of any unit polydisc over $C$, with its Gauss norm. Every finite field extension $L/F$ has an orthonormal $F$-basis for the spectral norm, even when that norm is not multiplicative.
 
-This is the classical stability input of Grauert, Remmert and Gruson (BGR §§3.6 and 5.3.2/1, also applied by [Berkovich](https://www.wisdom.weizmann.ac.il/~vova/Inven_1994_115_formal.pdf#page=14)). In characteristic zero one can pass through the completion of $F$. Separability makes $L\otimes_F\widehat F$ a product of finite field extensions. The maximum of their norms restricts to the spectral norm. Stability gives orthogonal bases on each factor, and the value group is divisible, so these can be made orthonormal. Approximating each basis vector by an element of $L$ with error strictly below one preserves the orthonormal estimates. The field theorem is still an input to Lean. Tau Ceti's weak stability result gives bounds on linear functionals without giving orthonormal bases.
+This is the classical stability input of Grauert, Remmert and Gruson (BGR §§3.6 and 5.3.2/1, also applied by [Berkovich](https://www.wisdom.weizmann.ac.il/~vova/Inven_1994_115_formal.pdf#page=14)). In characteristic zero one can pass through the completion of $F$. Separability makes $L\otimes_F\widehat F$ a product of finite field extensions. The maximum of their norms restricts to the spectral norm. Stability gives orthogonal bases on each factor, and the value group is divisible, so these can be made orthonormal. Approximating each basis vector by an element of $L$ with error strictly below one preserves the orthonormal estimates. [GaussFactors](../LocalPerfectoid/Questions/Q25/GaussFactors.lean) proves the norm comparison. Every conjugate of an element of $L$ is killed by the minimal polynomial of some component, since the product of the component polynomials kills the element in the tensor product. The opposite inequality follows from the root bound for the original minimal polynomial. [GaussDescent](../LocalPerfectoid/Questions/Q25/GaussDescent.lean) proves this descent for any dense isometric extension to a complete ultrametric field and any finite separable extension of the source. The proof of stability over the completion follows below.
 
 Here is the formalized passage to affinoids. Write $T=C\langle X_1,\ldots,X_n\rangle$. For a finite injection $T\to A$ into a strict affinoid domain, the spectral norm on $L=\operatorname{Frac}A$ restricts to the affinoid supremum seminorm on $A$. The minimal polynomial formula gives this equality on both sides. Multiply each orthonormal basis vector by a scalar of norm one in $F$ so that it belongs to $A$. This is possible because $A$ is finite over $T$ and nonzero elements of $T$ have norms in $|C^\times|$. The reductions are linearly independent over $\widetilde T$. This proves the rank inequality used by `Stable.criterion_of_ranks`.
 
@@ -236,4 +242,74 @@ Subtract $u(x)e$ from every remaining vector $x$. The new family is still
 orthonormal since the correction changes only the coefficient of $e$.
 Extend the corrected row of prescribed values by induction and compose
 with the projection $x\mapsto x-u(x)e$ before restoring the first value.
-This works without completeness. These lemmas do not yet prove stability.
+This works without completeness. We now use both lemmas in the degree-$p$ argument.
+
+### Reduction to a single prime degree extension
+
+Let $F$ be a complete ultrametric extension of an algebraically closed scalar field $C$ of characteristic zero with the same norm values and with $|p| < 1$. The theorem [KummerStep.orthonormal](../LocalPerfectoid/Questions/Q25/SylowStep.lean) reduces existence of orthonormal bases in all finite extensions of F to the following assertion. If $E/F$ has an orthonormal basis and $L/E$ has degree $p$, generated by a norm-one element with $p$-th power in $E$, there is a norm-one $w$ in $L$ with $|w-x|\ge1$ for all $x\in E$.
+
+First, the trace is contractive by the next coefficient of the minimal polynomial. All norm values of finite extensions still occur in C, by the constant coefficient formula. If the extension degree is prime to p, append the inverse of a norm-one trace annihilator of a given partial orthonormal family. Multiplication by the annihilator followed by trace recovers the new coordinate up to the degree, a unit. Thus the new family remains orthonormal.
+
+In a degree p extension L/E, if a unit w is separated from E, then w is separated from every element α of degree d < p over E. Indeed its minimal polynomial is unchanged over L by coprimality of d and p. Thus the normalized trace of α from L(α) to L is in E, and the normalized trace is contractive. Factoring any polynomial of degree less than p into linear terms now shows that its value at w dominates every coefficient in norm. This gives the orthonormal power basis, without a separate defect or ramification theorem.
+
+An orthonormal basis descends to subextensions by contracting dual coordinates. Every vector has a norm-attaining contractive functional obtained from an ambient coordinate. Append a normalized vector in the common kernel of previously constructed dual coordinates and correct its norm-attaining functional to annihilate the old vectors. Orthonormal bases compose in towers by products. Thus one can pass to a finite Galois closure. The fixed field of a Sylow p-subgroup has prime-to-p degree. Above it choose successive normal subgroups of index p. Each cyclic extension of degree p is Kummer, and its generator can be normalized using C. This proves the reduction, leaving precisely the separating-unit assertion for these extensions.
+
+The remaining separating-unit input for completed unit-radius Gauss fields follows from Kummer.Gauss.solver and Kummer.witness. The theorem kummerStep_of_solver supplies scalar norms from the algebraically closed constants without adjoining any new field. The matrix-to-functional conversion is Kummer.dual. Each dual row acts by a bounded matrix of multipliers whose entries are sums of pure coefficients times inverse monomials. After projection away from mixed terms, the monomial extraction identities turn the row action into the original matrix product, hence recover each input coordinate. The assembled theorem gauss_stable includes descent to the incomplete fraction field.
+
+## An orthonormal basis for a cyclic extension at a Gauss valuation
+
+Let $C$ be a complete algebraically closed nonarchimedean field with $0<|p|=P<1$ for a prime $p$. Write $G=C(T_1,\ldots,T_n)$ with its Gauss norm, $F=\widehat G$, and $H=C(T_1^p,\ldots,T_n^p)$. The completion of the fraction field of the Tate algebra is also $F$, since polynomials are dense in the Tate algebra. Assume a finite extension $E/F$ has an orthonormal basis $e_i$. We show that every degree-$p$ extension $L=E(z)$ with $z^p\in E$ has an orthonormal basis over $E$. We may scale $z$ to norm one by divisibility of the value group of $C$ and the norm formula for finite extensions.
+
+### Distance
+
+Put $d=\inf_{x\in E}|z-x|$. Completeness gives $d>0$. We claim the minimum is attained. Suppose otherwise, so $d<1$. Choose $x$ with $\alpha=|z-x|$ arbitrarily close to $d$ from above and $\alpha<1$, so $|x|=1$. Put $t=z/x-1$ and $r=(1+t)^p-1\in E$. Then $|t|=\alpha$ and $d$ is still its unattained distance to $E$. The binomial theorem gives
+$$|r-t^p-pt|\le P\alpha^2.$$
+If $d^{p-1}<P$, take $x$ close enough that $\max(\alpha^p/P,\alpha^2)<d$. Then $r/p$ is too close to $t$. Hence $d^{p-1}\ge P$. Take $x$ close enough that $P\alpha^2<d^p$ and fix it. Now $|r|\le\alpha^p$ and $\epsilon=P\alpha^p \le P\alpha^2<d^p$.
+
+We will find $b\in E$ of norm at most $\alpha$ such that for every $a\in E$ with $|a|\le\alpha$,
+$$|a-b|^p\le\max(\epsilon,|r-p b-a^p|).\tag{1}$$
+This is the projected equation in `Kummer.Solver`.
+
+### The pure and mixed terms
+
+Call a monomial pure if all exponents are divisible by $p$. A mixed rational function is a polynomial having no pure terms divided by a nonzero polynomial having only pure terms. Mixed functions form an $H$-vector space $V$. The disjoint supports imply $|x|\le |x+y|$ for $x\in H$, $y\in V$, by clearing denominators. For $\nu,\mu\in\{0,\ldots,p-1\}^n$, $T^{-\nu}T^\mu$ is mixed when $\nu\ne\mu$, as seen by clearing $T^{p\nu}$.
+
+For $f=\sum a_u T^u$ put $\Gamma(f)=\sum a_u^p T^{p u}$. Then
+$$|f^p-\Gamma(f)|\le P|f|^p,\qquad |\Gamma(f)|=|f|^p.$$
+In mixed characteristic $f^p$ need not belong to $H$. The relative error bound is preserved by products and quotients. It follows that each $c\in H$ is within $P|c|$ of the $p$-th power of an element of $G$, by taking roots of scalar coefficients in a pure numerator and denominator. Conversely each $v\in F$ has $v^p$ within $P|v|^p$ of an element of $H$, by density and the same estimate. Moreover every $v\in F$ of norm at most one can be approximated with error $P$ by $\sum_\nu c_\nu T^\nu$, $c_\nu\in H$, $|c_\nu|\le1$. Indeed approximate $v$ by $f/D$ with $|D|=1$, replace this fraction by $fD^{p-1}/\Gamma(D)$, then group monomials by residue classes. These are `Kummer.Pure`, `Kummer.Gauss.root`, `purePow`, and `split`.
+
+### A matrix of multipliers
+
+Identify $E$ with $F^m$ via $e_i$. Approximate the coordinates of $e_k^p$ by vectors $u_k$ of the form $u_{kj}=\sum_\nu A_{k,j\nu}T^\nu$ as above. The columns of $A$ indexed by $k$ are orthonormal over $H$. For $x_k\in H$ choose $a_k\in G$ with $|x_k-a_k^p|\le P|x_k|$. Then
+$$\left\|\sum_k x_k u_k-\left(\sum_k a_k e_k\right)^p\right\|\le P\max_k|x_k|.$$
+This proves orthonormality since $|a_k|^p=|x_k|$. More generally the displayed estimate holds for any choice of approximants $a_k\in F$ satisfying those inequalities.
+
+Integral unit-pivot elimination gives a contractive left inverse $B$ for these columns. Set $M_{ij}=\sum_\nu B_{i,j\nu}T^{-\nu}$. Then $|M_{ij}|\le1$ and, for all $x\in H^m$,
+$$\sum_j M_{ij}\sum_k x_k u_{kj} - x_i\in V.\tag{2}$$
+This follows by separating the equal-exponent terms. The Lean lemmas are `Kummer.sum_coords`, `orthogonal`, `matrix_left`, and `Kummer.dual`.
+
+### A finite system over the constants
+
+Find a common polynomial denominator $D$ of norm one and polynomials $N_{ij}$ and $R_j$ with $|D M_{ij}-N_{ij}|,|D r_j-R_j|\le\epsilon$. Choose $N$ bounding the degrees of all these polynomials. Write $W_j$ for unknown polynomials of degree at most $N$. Impose
+$$[T^\nu](W_i)\,^{\!p}=[T^{p\nu}]Y_i,\qquad
+Y_i=\sum_j D^{p-2}N_{ij}(R_j-pW_j),\qquad |\nu|\le N,$$
+where the left side is the $p$-th power of the coefficient. These equations are affine-linear in the unknowns on the right. More generally the map $w\mapsto(w_i^p-\sum_j M_{ij}'w_j)_i$ is finite, since the monomials with individual exponents less than $p$ span by degree descent. Its components are algebraically independent by dimension, so every fibre over $C$ has a $C$-point. The equations therefore have a solution. Degree $\le pN$ of $Y_i$ ensures $Y_i-\Gamma(W_i)$ has no pure terms. Coefficient norms give $\|W\|^p\le\max(\alpha^p,P\|W\|)$, so $\|W\|\le\alpha$ because $P\le\alpha^{p-1}$.
+
+Put $b_i=W_i/D$, $q=\Gamma(D)\in H$. The choice of approximants and the bound $|q-D^p|\le P$ give
+$$\left|q\sum_j M_{ij}(r_j-pb_j)-Y_i\right|\le\epsilon,\qquad
+|q b_i^p-\Gamma(W_i)|\le\epsilon.$$
+Divide by $q$, of norm one, to find $z_i=(Y_i-\Gamma(W_i))/q\in V$ with
+$$\left|\sum_j M_{ij}(r_j-pb_j)-b_i^p-z_i\right|\le\epsilon.\tag{3}$$
+The Lean lemmas are `solve_poly`, `Kummer.Gauss.solve`, and `Kummer.Gauss.system`.
+
+### Detection
+
+Identify $b$ with $\sum b_i e_i$. Fix $a=\sum a_i e_i$ of norm at most $\alpha$. Choose $x_i,y_i\in H$ with errors at most $P|a_i|^p,P|b_i|^p$ against $a_i^p,b_i^p$ respectively. Put $\delta=\max(\epsilon,|r-p b-a^p|)$. The column estimate gives $\|\sum x_i u_i-a^p\|\le\epsilon$. Subtract (3) from (2) to obtain an element of $x_i-y_i+V$ with norm at most $\delta$. Disjoint supports give $|x_i-y_i|\le\delta$. Thus $|a_i^p-b_i^p|\le\delta$, and the binomial estimate gives $|a_i-b_i|^p\le\delta$. This proves (1), formalised in [Kummer.Gauss.solver](../LocalPerfectoid/Questions/Q25/KummerSolver.lean).
+
+Now $R=|t-b|>d$ by nonattainment. Choose $a\in E$ with $\rho=|t-a|<R$. Then $|a-b|=R$ and $|a|\le\alpha$. Yet
+$$|r-p b-a^p|\le\max(P\alpha^2,PR,\rho^p,P\alpha^p)<R^p,$$
+contradicting (1). The minimum is attained by [Kummer.attain](../LocalPerfectoid/Questions/Q25/KummerAttain.lean).
+
+Subtract the minimizer and normalize by a scalar to obtain a unit $w\in L$ with $|w-x|\ge1$ for all $x\in E$. This remains true for every algebraic $x$ of degree less than $p$ over $E$ by averaging its conjugates, since their number is prime to $p$ and $[L:E]=p$. Factoring polynomials of degree less than $p$ now shows $1,w,\ldots,w^{p-1}$ is an orthonormal basis. These are `Kummer.witness`, `trace_far`, and `unitBasis_of_far`.
+
+[GaussField](../LocalPerfectoid/Questions/Q25/GaussField.lean) verifies the coefficient norms, density with denominators of norm one, and equality of norm values with the scalar field. This completes [gauss_stable](../LocalPerfectoid/Questions/Q25/GaussStability.lean) for algebraically closed nontrivially normed ultrametric fields of characteristic zero with $|p|<1$. The proof of the field theorem itself allows incomplete constants. Applying it over the completed algebraic closure and using the equal-characteristic argument gives the claimed equivalence for strict affinoids.
