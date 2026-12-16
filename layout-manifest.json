@@ -1374,7 +1374,7 @@
       "number": 20,
       "title": "Seminormal integral extensions",
       "status": "partial",
-      "scope": "Lean reduces the finite uniform-completion question to fixed-point ideals for regular permutations of prime-power order modulo p and any pseudo-uniformizer. This includes p-torsion. It proves perfectoid uniform completion in characteristic p, for generators with separate perfectoid splitting covers, and for monogenic integral lattices with split derivative and unit leading coefficient of the derivative. With p invertible it covers solvable actions, mixtures of radicals and quartics, and finite actions satisfying a quantitative separation bound. The universal fixed-point ideal condition is open.",
+      "scope": "Lean proves that every finite projective Swan algebra over an integral perfectoid ring is étale, and proves perfectoid uniform completion for Swan extensions with finite projective integral closure over the base lattice. The proofs allow p-torsion. The general finite question reduces to fixed-point ideals for regular permutations of prime-power order modulo p and a pseudo-uniformizer. Lean also covers characteristic p and separate perfectoid splitting covers. With p invertible it covers solvable actions, mixtures of radicals and quartics. The universal fixed-point ideal condition is open.",
       "challenge": "LocalPerfectoid/Questions/Q20/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q20/Solution.lean",
       "proof_modules": [
@@ -1583,7 +1583,24 @@
         "LocalPerfectoid/Questions/Q20/PrimePermutation.lean",
         "LocalPerfectoid/Questions/Q20/Coinduce.lean",
         "LocalPerfectoid/Questions/Q20/OperatorEmbedding.lean",
-        "LocalPerfectoid/Questions/Q20/RegularPermutation.lean"
+        "LocalPerfectoid/Questions/Q20/RegularPermutation.lean",
+        "LocalPerfectoid/Questions/Q20/PowerClosure.lean",
+        "LocalPerfectoid/Questions/Q20/IdealPowerClosure.lean",
+        "LocalPerfectoid/Questions/Q20/ContentCancel.lean",
+        "LocalPerfectoid/Questions/Q20/ContentOrder.lean",
+        "LocalPerfectoid/Questions/Q20/ContentOrders.lean",
+        "LocalPerfectoid/Questions/Q20/ContentAdvance.lean",
+        "LocalPerfectoid/Questions/Q20/ContentDivide.lean",
+        "LocalPerfectoid/Questions/Q20/ContentExpansion.lean",
+        "LocalPerfectoid/Questions/Q20/ContentApprox.lean",
+        "LocalPerfectoid/Questions/Q20/FullContent.lean",
+        "LocalPerfectoid/Questions/Q20/ContentFiber.lean",
+        "LocalPerfectoid/Questions/Q20/ContentResidue.lean",
+        "LocalPerfectoid/Questions/Q20/ContentEtale.lean",
+        "LocalPerfectoid/Questions/Q20/ContentDetect.lean",
+        "LocalPerfectoid/Questions/Q20/PrincipalDescent.lean",
+        "LocalPerfectoid/Questions/Q20/ProjectiveRoots.lean",
+        "LocalPerfectoid/Questions/Q20/ProjectiveSwan.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question20.solution",
@@ -1703,7 +1720,7 @@
       "number": 25,
       "title": "Perfectoid dynamical towers",
       "status": "partial",
-      "scope": "Lean proves the bounded generic-field criterion on the stabilized canonical reduction for every finite endomorphism of a nonzero strict affinoid over a perfectoid field, in all characteristics. It characterizes existence and perfectoidness on a prescribed locally dense uniform sheafy affinoid model. It identifies that model with the globally dense perfectoid one when the test holds. On the stabilized reduced image one rank-one completed residue field per component of the canonical reduction suffices. The general rigid-space comparison remains open here.",
+      "scope": "Lean proves the bounded generic-field criterion for finite endomorphisms of nonzero strict affinoids over perfectoid fields. It detects existence and perfectoidness on a prescribed locally dense uniform sheafy affinoid model, equivalently perfectoidness of its rank-one completed residue fields. The proof identifies that model with the globally dense perfectoid one when the test holds. On the stabilized reduced image one rank-one completed residue field per component of the canonical reduction suffices. General rigid spaces remain outside this result.",
       "challenge": "LocalPerfectoid/Questions/Q25/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q25/Solution.lean",
       "proof_modules": [
@@ -1875,7 +1892,10 @@
         "LocalPerfectoid/Questions/Q25/ModelCone.lean",
         "LocalPerfectoid/Questions/Q25/ModelSubchart.lean",
         "LocalPerfectoid/Questions/Q25/ModelPowers.lean",
-        "LocalPerfectoid/Questions/Q25/ModelCriterion.lean"
+        "LocalPerfectoid/Questions/Q25/ModelCriterion.lean",
+        "LocalPerfectoid/Questions/Q25/ModelRatios.lean",
+        "LocalPerfectoid/Questions/Q25/ModelScalarFraction.lean",
+        "LocalPerfectoid/Questions/Q25/ModelResidue.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question25.solution"

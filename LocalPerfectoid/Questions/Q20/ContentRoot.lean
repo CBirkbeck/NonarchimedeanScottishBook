@@ -41,13 +41,10 @@ lemma simple_unramified (hd : IsUnit (q (AdjoinRoot.mk F F.derivative))) :
 
 variable {p : ℕ} [Fact p.Prime]
 
-include hq in
-theorem simple_roots [CharP R p] (hF : F.Monic)
-    (hs : ∀ a : S, ∃ b : S, (p:S) ∣ a-b^p) (hd : IsUnit (q (AdjoinRoot.mk F F.derivative))) :
+/-- Frobenius surjectivity ascends along finite unramified algebras. -/
+theorem unramified_roots [CharP R p] [Module.Finite S R] [Algebra.FormallyUnramified S R]
+    (hs : ∀ a : S, ∃ b : S, (p:S) ∣ a-b^p) :
     ∀ x : R, ∃ y : R, y^p=x := by
-  have : Algebra.FormallyUnramified S R := simple_unramified q hq hd
-  have : Module.Finite S (AdjoinRoot F) := hF.finite_adjoinRoot
-  have : Module.Finite S R := Module.Finite.of_surjective q.toLinearMap hq
   let A : Subalgebra S R :=
     { (frobenius R p).range with
       algebraMap_mem' := by
@@ -61,6 +58,15 @@ theorem simple_roots [CharP R p] (hF : F.Monic)
   intro x
   obtain ⟨s,hs⟩ := ScottishNine.epi_pow (A := A) (B := R) p (fun x ↦ ⟨⟨x^p,x,rfl⟩,rfl⟩) x
   exact hs ▸ (show ∃ y : R, y^p = algebraMap A R s from s.property)
+
+include hq in
+theorem simple_roots [CharP R p] (hF : F.Monic)
+    (hs : ∀ a : S, ∃ b : S, (p:S) ∣ a-b^p) (hd : IsUnit (q (AdjoinRoot.mk F F.derivative))) :
+    ∀ x : R, ∃ y : R, y^p=x := by
+  have : Algebra.FormallyUnramified S R := simple_unramified q hq hd
+  have : Module.Finite S (AdjoinRoot F) := hF.finite_adjoinRoot
+  have : Module.Finite S R := Module.Finite.of_surjective q.toLinearMap hq
+  exact unramified_roots hs
 
 end ScottishTwenty.Content
 end

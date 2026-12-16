@@ -1333,6 +1333,7 @@ Mathlib.RingTheory.SimpleModule.Basic
 Mathlib.RingTheory.SimpleModule.InjectiveProjective
 Mathlib.RingTheory.SimpleRing.Basic
 Mathlib.RingTheory.Smooth.Basic
+Mathlib.RingTheory.Smooth.Fiber
 Mathlib.RingTheory.Smooth.Field
 Mathlib.RingTheory.Smooth.Flat
 Mathlib.RingTheory.Smooth.Local

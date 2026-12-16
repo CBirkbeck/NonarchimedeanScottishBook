@@ -33,33 +33,25 @@ lemma deep (d : S) (n : ℕ) :
     exact ⟨u,Ideal.mem_radical_of_pow_mem ((Ideal.span {d}).radical.mem_of_dvd hu hh),
       by rw [pow_succ',pow_mul,hu',← map_pow,← hx',h₁]⟩
 
-variable [CommRing B] [Algebra T B] [IsIntegrallyClosedIn T B]
-    (D : Scale p S) (hB : IsUnit (algebraMap T B (algebraMap S T (D.t 0)))) (hs : SwanSeminormal T)
 
 omit [IsIntegralPerfectoid p S] in
-include hB in
-private lemma root_closed (x : T) {n : ℕ} (_hn : 0<n) (hx : (p:T) ∣ x^n) :
-    ∃ w : S, ∃ a : T, j w * a = x ∧ w ∈ (Ideal.span {D.t 0}).radical := by
-  have hr : IsUnit (algebraMap T B (j (D.t n))) :=
-    isUnit_of_dvd_unit (map_dvd _ (divides_zero D n)) hB
-  have hx' : j (D.t n) ∣ x := by
-    apply (IsIntegrallyClosedIn.pow_dvd_pow_iff (pow_ne_zero n hp.out.ne_zero) hr).mp
-    have h := D.shift 0 n
-    rw [Nat.zero_add] at h
-    have he := map_dvd j (h.symm ▸ D.dvd : D.t n^(p^n) ∣ (p:S))
-    rw [map_pow,map_natCast] at he
-    exact he.trans (hx.trans (pow_dvd_pow _ (Nat.lt_pow_self hp.out.one_lt).le))
-  obtain ⟨y,hy⟩ := hx'
-  refine ⟨_,y,hy.symm,p^n,?_⟩
-  have he := D.shift 0 n
+private lemma divide_scale (D : Scale p S) (hs : SwanSeminormal T)
+    {x : T} {n : ℕ} (hn : 0 < n) (hx : (p:T) ∣ x^n) :
+    ∃ y : T, j (D.t (n+1)) * y = x := by
+  have : IsReduced T := reduced_of_swan hs
+  have he := D.shift 0 (n+1)
   rw [Nat.zero_add] at he
-  rw [he]
-  exact Ideal.mem_span_singleton_self _
+  have hu := map_dvd j (he.symm ▸ D.dvd : D.t (n+1)^(p^(n+1)) ∣ (p:S))
+  rw [map_pow,map_natCast] at hu
+  have hw : j (D.t (n+1))^(n+1) ∣ x^n :=
+    (pow_dvd_pow _ (Nat.lt_pow_self hp.out.one_lt).le).trans (hu.trans hx)
+  obtain ⟨c,hc⟩ := hw
+  obtain ⟨y,hy,_⟩ := hs.divide hn hc
+  exact ⟨y,hy⟩
 
-include hB hs in
-/-- The conclusion is local on the base and applies to every scalar
-functional, without assuming that the module is finite. -/
-theorem principal_at (q : Ideal S) [hq : q.IsPrime] (hpq : D.t 0 ∈ q)
+/-- The compatible roots in the scale and Swan division suffice even when the
+parameter is a zero divisor. -/
+theorem vertical_at (D : Scale p S) (hs : SwanSeminormal T) (q : Ideal S) [hq : q.IsPrime] (hpq : D.t 0 ∈ q)
     (l : T →ₗ[S] S) (d : S) (hd : d ∈ q) (v : T)
     (hv : v ∈ (Ideal.span {j d}).radical) : l v ∈ q := by
   by_contra hl
@@ -93,19 +85,40 @@ theorem principal_at (q : Ideal S) [hq : q.IsPrime] (hpq : D.t 0 ∈ q)
   have hpow : (p:T) ∣ (j u*v)^(n*k+1) := by
     rw [pow_succ,pow_mul]
     exact dvd_mul_of_dvd_left (hp'.trans (pow_dvd_pow_of_dvd hv' k)) _
-  obtain ⟨w,y,hy,hw⟩ := root_closed D hB _ (Nat.succ_pos _) hpow
+  obtain ⟨y,hy⟩ := divide_scale D hs (Nat.succ_pos _) hpow
   have hwl := congrArg l hy
   rw [← Algebra.smul_def,← Algebra.smul_def,map_smul,map_smul,smul_eq_mul,smul_eq_mul] at hwl
-  have hwq : w ∈ q := hq.isRadical.radical_le_iff.mpr (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hpq)) hw
+  have he := D.shift 0 (n*k+1+1)
+  rw [Nat.zero_add] at he
+  have hwq : D.t (n*k+1+1) ∈ q := hq.mem_of_pow_mem (p^(n*k+1+1)) (by rwa [he])
   have huq : u*l v ∈ q := hwl ▸ q.mul_mem_right (l y) hwq
   exact (hq.mem_or_mem huq).elim hu hl
+
+/-- At a prime over `p` every linear functional sends the radical of a principal
+extended ideal into the given prime. -/
+theorem vertical (hs : SwanSeminormal T)
+    (q : Ideal S) [hq : q.IsPrime] (hpq : (p:S) ∈ q) (l : T →ₗ[S] S)
+    (d : S) (hd : d ∈ q) (v : T) (hv : v ∈ (Ideal.span {j d}).radical) : l v ∈ q := by
+  obtain ⟨E⟩ := data_of_integral p S
+  apply vertical_at (ofData E) hs q _ l d hd v hv
+  exact hq.mem_of_pow_mem (p^0) (q.mem_of_dvd (E.dvd_t 0) hpq)
+
+variable [CommRing B] [Algebra T B] [IsIntegrallyClosedIn T B]
+    (D : Scale p S) (hB : IsUnit (algebraMap T B (algebraMap S T (D.t 0)))) (hs : SwanSeminormal T)
+
+include hB hs in
+/-- The conclusion is local on the base and applies to every scalar
+functional, without assuming that the module is finite. -/
+theorem principal_at (q : Ideal S) [hq : q.IsPrime] (hpq : D.t 0 ∈ q)
+    (l : T →ₗ[S] S) (d : S) (hd : d ∈ q) (v : T)
+    (hv : v ∈ (Ideal.span {j d}).radical) : l v ∈ q :=
+  vertical_at D hs q hpq l d hd v hv
 
 theorem principal (hu : IsUnit (p:B)) (hs : SwanSeminormal T)
     (q : Ideal S) [hq : q.IsPrime] (hpq : (p:S) ∈ q) (l : T →ₗ[S] S)
     (d : S) (hd : d ∈ q) (v : T) (hv : v ∈ (Ideal.span {j d}).radical) : l v ∈ q := by
-  obtain ⟨E⟩ := data_of_integral p S
-  apply principal_at (ofData E) (Tame.regular E j hu 0) hs q _ l d hd v hv
-  exact hq.mem_of_pow_mem (p^0) (q.mem_of_dvd (E.dvd_t 0) hpq)
+  have _ := hu
+  exact vertical hs q hpq l d hd v hv
 
 end ScottishTwenty.Content
 end

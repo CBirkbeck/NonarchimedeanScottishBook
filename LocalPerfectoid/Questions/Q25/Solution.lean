@@ -25,6 +25,7 @@ public import LocalPerfectoid.Questions.Q25.KummerPoly
 public import LocalPerfectoid.Questions.Q25.GaussStability
 public import LocalPerfectoid.Questions.Q25.FiniteResidues
 public import LocalPerfectoid.Questions.Q25.ModelCriterion
+public import LocalPerfectoid.Questions.Q25.ModelResidue
 public import LocalPerfectoid.Questions.Q25.TwentyFivePoint
 public import LocalPerfectoid.Questions.Q25.TwentyFiveComponents
 public import LocalPerfectoid.Questions.Q25.TwentyFiveConductor

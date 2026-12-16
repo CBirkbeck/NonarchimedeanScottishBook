@@ -908,3 +908,139 @@ $p$-torsion. The [theorem](../../LocalPerfectoid/Questions/Q20/ContentCompletion
 requires the power basis on the integral closure. A monogenic
 presentation of the generic algebra alone would not supply the required
 integral coefficient functional.
+
+## 24. Principal radical descent at every prime
+
+Let $S$ be integral perfectoid at $p$ and let $T$ be **any** Swan-seminormal
+$S$-algebra. For every $S$-linear functional $l:T\to S$ and $d\in S$,
+$$
+ l(\sqrt{dT})\subseteq\sqrt{dS}.
+$$
+There is no assumption on $p$-torsion, flatness, finiteness or integral closedness.
+This is [Content.full](../../LocalPerfectoid/Questions/Q20/PrincipalDescent.lean).
+
+At primes over $p$ use Section 23 with $t_0$ associated to $p$. One can drop
+the ambient algebra in that argument. If $p\mid u^n$ for $n>0$, then
+$t_{n+1}^{n+1}\mid u^n$, so Swan division itself gives $t_{n+1}\mid u$.
+See [vertical](../../LocalPerfectoid/Questions/Q20/ScalarContent.lean).
+
+Here is the remaining argument. Write $v^n\in dT$ with $n>0$ and $z=l(v)$.
+Choose $L=p^s\ge 2n$ and write $r=L-1$. For $x\in S$ use the notation
+$$
+ x\in C(a,b)\quad\Longleftrightarrow\quad
+ \exists j>0,\quad d^{aj+1}\mid x^{bj}.
+$$
+For $b>0$ this is an ideal. To see closure under addition, first enlarge
+two witnesses to a common $j$. In an expansion to exponent $bjt$, every
+term admits at least $t-1$ full blocks of length $bj$ from the two factors.
+For $t=aj+2$ they give at least $ajt+1$ powers of $d$. This proves
+[OrderCut.add](../../LocalPerfectoid/Questions/Q20/ContentOrder.lean).
+
+Two estimates suffice. If $x\in C(a+1,b)$, $q\ge a$, $q>0$ and
+$x^q\mid y^{q+1}$, then $y\in C(a,b)$ by raising the witness to the
+$q$-th power. If $x\in C(rM,LM)$ with $M>0$ and $x^r\mid y^L$, then
+$d\mid yz$. Indeed $d^{(rMj+1)r}\mid y^{L^2 Mj}$ for a witness $j$.
+Thus $(yv)^{L^2 Mjn}$ is divisible by
+$d^{(rMj+1)rn+L^2 Mj}$, whose exponent exceeds $L^2 Mjn$ since
+$L\ge 2n$. Swan division and application of $l$ give the claim.
+See [coefficient_divide](../../LocalPerfectoid/Questions/Q20/ContentDivide.lean).
+
+Fix the desired precision $m$. Put $i=Lm$, $M=i+1$, $\tau=t_i$ and
+$\alpha=t_s$, so $\alpha^L$ is associated to $p$. Choose $q$ a positive
+power of $p$ divisible by $L$ with $q\ge LM$. For $0\le j\le i$ maintain
+$$
+ \tau^j d z=dY_j+R_j z,\qquad
+ Y_j\in C(1,2L),\qquad R_j\in C(LM-1-j,LM),\qquad
+ (\alpha^j)^L\mid R_j.
+$$
+Start with $Y_0=0$ and $R_0=d$. Write $R_j=(\alpha^j)^L f$.
+The sharp approximation supplies $h$ with $f\mid h^{q+1}$ and
+$h^q\equiv\tau f\bmod p$. Set $H=\alpha^j h^{q/L}$,
+$R_{j+1}=\tau R_j-H^L$. The required divisibility by $(\alpha^{j+1})^L$
+follows. Since $R_j^q\mid(H^L)^{q+1}$, the first estimate gives the
+new order for $H^L$ and then also for $R_{j+1}$. In particular
+$H^L\in C(rM,LM)$. The second estimate with $y=H^r$ gives
+$H^r z=dc$. Now take $Y_{j+1}=\tau Y_j+Hc$ and use $H\in C(1,2L)$.
+This proves the [expansion](../../LocalPerfectoid/Questions/Q20/ContentExpansion.lean).
+
+At the last step $R_i=(p^m)^L u$ and the second estimate with
+$y=(p^m)^r u$ gives $R_i z=d p^m b$ for some $b$. Hence
+$d(\tau^i z-Y_i-p^m b)=0$. Every annihilator of $d$ kills $v$ by
+reducedness of $T$, hence also kills $z$. As $\tau^i\mid p$, write
+$p=c\tau^i$ and get
+$$
+ p z^2\equiv c zY_i\pmod {p^m}.
+$$
+Moreover $d\mid Y_i^{2L}z$ by Swan division applied in $T$ to the witness
+for $Y_i$, followed by $l$. Thus $(p z^2)^{2L}$ lies in the $p$-adic
+closure of $dS$. Its square is in $dS$, which suffices at every prime
+outside $p$. See [coefficient_approx](../../LocalPerfectoid/Questions/Q20/ContentApprox.lean).
+
+Let $S$ be complete and separated for the $I$-adic topology. The square of the closure of any finitely generated ideal $J$ is contained in $J$, so both ideals have the same radical. For a principal ideal $(d)$ the proof of the elementwise assertion is especially short. If $d y_n$ approaches $x$ modulo $I^n$, the sequence $d y_n^2$ is Cauchy by factoring the difference of two squares. Its limit $z$ satisfies $d z=x^2$.
+
+For the product statement, write $J$ as the image of a linear functional $l:M\to S$ on a finite free module. If $l(a_n)$ and $l(b_n)$ approximate $x$ and $y$ modulo $I^n$, put $u_n=b_{n+1}-b_n$. Then
+$$
+  (x-l(a_n))u_n+l(u_n)a_n\in I^n M
+$$
+maps to $x(l(b_{n+1})-l(b_n))$. Adding the convergent series of these terms to $x b_0$ gives a lift of $xy$. The same proof works for any precomplete $M$.
+
+## 25. Principal radical descent detects étaleness
+
+Let S be a ring with perfect residue fields and T a finite projective
+commutative S-algebra. Suppose that for every prime q of S, d in q and
+v in the radical of dT, every S-linear functional on T takes v into q.
+Then S → T is finite étale. There is no rank-constancy or Noetherian
+hypothesis. The Lean statement is `ScottishTwenty.Content.Full.etale`.
+
+First suppose q is minimal over (d). The fibre T ⊗ κ(q) is reduced.
+Indeed, a nilpotent in this fibre becomes the class of some v in T after
+multiplication by an element outside q. If the class of vⁿ is zero, then
+every S-linear functional takes vⁿ into q, by base change. Projectivity
+expresses vⁿ as a finite sum of elements of T with such coefficients.
+In S localized at q, every coefficient lies in the radical of (d), since
+q is minimal over (d). Clearing denominators in this finite sum gives
+s outside q with s vⁿ in the radical of dT. It follows that s v belongs
+to the same radical. Principal descent puts all the coordinates of s v
+in q. Thus all the coordinates of v lie in q, so v has zero image in
+the fibre. Here coordinates refer to a splitting of T as a summand of a
+free module. Only finitely many terms are needed for each element, and
+this argument even works for projective algebras without finiteness.
+
+For a finite free algebra, a nonunit trace discriminant D would have a
+prime minimal over it. At that prime the fibre is reduced and finite over
+a perfect field, hence étale. Its discriminant therefore cannot vanish.
+For a finite projective algebra and an arbitrary prime q, choose a basis
+after localizing S at q. Write the discriminant of this local basis as d/s
+with s outside q. If it vanishes at q, choose r contained in q and minimal
+over (d). Since κ(r) is an algebra over the localization at q, base change
+of that same basis computes the discriminant of the fibre at r. It
+vanishes there as well, contradicting the preceding reduced-fibre argument.
+All fibres are therefore étale. Finite presentation and flatness give
+étaleness over S.
+
+For integral perfectoid S every algebraic residue field is perfect.
+Where p vanishes, Frobenius surjectivity modulo p gives roots in the
+image of S and hence in its fraction field. Otherwise the scalar map
+from the p-adic integers extends to the p-adic numbers in the residue
+field, which therefore has characteristic zero. Thus
+`ScottishTwenty.Content.etale_projective` applies to the integral lattice,
+without inverting p on S. In an application to a finite algebra over a
+Tate ring it is the integral lattice that must be finite projective.
+
+The converse also holds. For every étale algebra, the fibre over q is
+reduced. Hence any element in the radical of qT has zero image in that
+fibre. Applying the scalar functionals after base change gives the
+required containment in q, even for the radical of qT itself.
+`ScottishTwenty.Content.full_iff_etale` gives the equivalence over any
+base with perfect residue fields for finite projective algebras.
+
+Consequently [Content.swan_etale](../../LocalPerfectoid/Questions/Q20/PrincipalDescent.lean)
+proves that every finite projective Swan algebra over an integral
+perfectoid ring is étale. For $S=A^\circ$, $T=B^+$, the Swan condition
+on $B$ passes to $T$ by integrality. If $T$ is finite projective over
+$S$, apply this theorem. The Frobenius image in $T/pT$ contains the
+image of $S$. The tensor-square argument of Section 23 for finite
+unramified maps gives surjectivity. Thus the uniform completion of
+$B$ is perfectoid by [perfectoid_projective](../../LocalPerfectoid/Questions/Q20/ProjectiveSwan.lean).
+This includes all monic integral presentations $T=S[X]/(F)$ and
+removes the restriction on the derivative in Section 23.
