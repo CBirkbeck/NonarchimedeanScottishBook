@@ -926,3 +926,7 @@ A perfectoid chart with precisely this cylinder as its path image and dense fini
 Let $W$ be the union of the good opens. If $V$ is good, $F^{-1}V$ has the remaining affinoid tower and cuts out the same cylinder one level later. The chart criterion shows it is good. Thus $F^{-1}W\subseteq W$. The path test covers the path space by the increasing opens $z_n\in W$. By quasicompactness one level suffices. The shift is a homeomorphism, so all zeroth projections belong to $W$.
 
 Take a finite initial cover by opens $U$ having affinoid inverse images. For each such $U$, cofinality gives $k_U$ with $F^{k_U}(F^{-k_U}U)\subseteq W$. Increase all these integers to their maximum $N$. Given any $x$, apply the conclusion to a member containing $F^N(x)$ to get $F^N(x)\in W$. Backward stability gives $x\in W$. Quasicompactness of $X$ now extracts a finite good cover. This is [good_everywhere and finite_windows_iff](../LocalPerfectoid/Questions/Q25/FiniteWindows.lean).
+
+## Finite morphisms and binary Laurent descent
+
+[Finite morphisms](../LocalPerfectoid/Questions/Q25/FiniteCuts.lean) in the target-local definition have full affinoid inverse images on the leaves of suitable finite Laurent refinements. [The module descent theorem](../LocalPerfectoid/Questions/Q25/LaurentFinite.lean) glues arbitrary finite modules across a Laurent cover of a complete Hausdorff strongly noetherian Tate ring and proves bijectivity of both base-change maps. The geometric gluing of affinoid preimages across each cut is a further comparison.

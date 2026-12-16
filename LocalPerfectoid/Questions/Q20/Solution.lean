@@ -26,6 +26,10 @@ public import LocalPerfectoid.Questions.Q20.Family
 public import LocalPerfectoid.Questions.Q20.SmallDegree
 public import LocalPerfectoid.Questions.Q20.QuadraticPerfect
 public import LocalPerfectoid.Questions.Q20.QuarticAny
+public import LocalPerfectoid.Questions.Q20.TowerFamily
+public import LocalPerfectoid.Questions.Q20.TraceOrbit
+public import LocalPerfectoid.Questions.Q20.Doubled
+public import LocalPerfectoid.Questions.Q20.Specialized
 public import LocalPerfectoid.Questions.Q20.FiniteQuestion
 public import LocalPerfectoid.Questions.Q20.SpecialCriterion
 public import LocalPerfectoid.Questions.Q20.DiffAction

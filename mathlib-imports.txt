@@ -873,6 +873,7 @@ Mathlib.GroupTheory.Perm.List
 Mathlib.GroupTheory.Perm.ViaEmbedding
 Mathlib.GroupTheory.QuotientGroup.Basic
 Mathlib.GroupTheory.QuotientGroup.Defs
+Mathlib.GroupTheory.RegularWreathProduct
 Mathlib.GroupTheory.Solvable
 Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
 Mathlib.GroupTheory.SpecificGroups.Cyclic
