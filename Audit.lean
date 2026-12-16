@@ -944,6 +944,12 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishTwenty.Critical.finite_iff_prime_test
 #print axioms ScottishTwenty.Critical.RegularBranch.finite_etale
 #print axioms ScottishTwenty.Critical.finite_iff_generically_etale
+#print axioms ScottishTwenty.Critical.Data.finite
+#print axioms ScottishTwenty.Critical.Data.etale
+#print axioms ScottishTwenty.Critical.Data.root
+#print axioms ScottishTwenty.Critical.Data.integral_root
+#print axioms ScottishTwenty.Critical.Data.perfectoid
+#print axioms ScottishTwenty.Critical.Data.statement
 #print axioms ScottishBook.Question20.split
 #print axioms LocalPerfectoid.ScottishBook.problem21_etale_exists
 #print axioms ScottishTwentyOne.Gauss.no_model_after_sheafification

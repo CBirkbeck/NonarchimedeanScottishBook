@@ -1823,3 +1823,43 @@ Use the preceding extension $A\to R$ and its retraction $e$. The polynomial $Q=P
 Now apply the restricted assertion over **$R$**, before localizing. As $e(t)=0$, the original element $x$ satisfies the specialization of $Q$, even though $d$ need not specialize to a regular element. For a Swan target the resulting map of root algebras extends across the Swan seminormalization. Thus [Specialized.root](../../LocalPerfectoid/Questions/Q20/Specialized.lean) applies. Every element in an arbitrary integral Swan extension is obtained this way. The theorem on generation by specialized images gives perfectoid uniform completion. Over the zero ring the assertion is immediate. Conversely every root algebra of a monic polynomial is finite.
 
 This reduction allows arbitrarily singular specializations. It would be incorrect to apply a theorem only about the perfectoidness of the localized extension, since the specialization can lie entirely over the omitted closed subset.
+
+## 34. Separated tame critical points
+
+Write \(S=A^\circ\) for a complete Hausdorff perfectoid Tate ring \(A\) at \(p\). Let \(F\in S[X]\) be monic. Suppose there is a finite family \(a_i,t_i\in S\), \(m_i\ge1\), \(U_i\in S[X]\), satisfying
+\[
+ F(X)=(X-a_i)^{m_i}U_i(X)-t_i^{m_i},\qquad
+ F'(X)=c\prod_i (X-a_i)^{m_i-1}.
+\]
+Assume \(c,m_i,U_i(a_i)\) and \(a_i-a_j\) for \(i\ne j\) are units in \(S\).
+Then the uniform completion of the Swan seminormalization of \(A[X]/F\) is perfectoid. The same holds for every integral Swan seminormal \(A\)-algebra \(B\) subintegral over \(A[X]/F\). This is exactly `ScottishTwenty.Critical.Data.statement` and `.perfectoid`. The critical values may vanish on arbitrary closed loci, even everywhere. There is no solvability hypothesis on a splitting group.
+
+### A finite étale auxiliary algebra
+
+Over \(S\) impose the equations
+\[
+ F(x)=0,\qquad (x-a_i)y_i=t_i,\qquad y_i^{m_i}=U_i(x)
+\]
+to obtain \(E\). All generators are integral. To prove étaleness, lift an arbitrary solution across a square-zero ideal. Starting with any lifts, put \(b_i=x-a_i\), \(c_i=m_i y_i^{m_i-1}\), \(e_i=b_i y_i-t_i\), \(h_i=y_i^{m_i}-U_i(x)\), and \(\delta_i=m_iU_i(x)+b_i U_i'(x)\). The correction \(u\) to \(x\) must satisfy
+\[
+ F'(x)u=-F(x),\qquad \delta_i u=b_i h_i-c_i e_i .
+\]
+
+These equations are compatible. Multiplying the \(i\)-th equation by \(b_i^{m_i-1}\) recovers the first by the square-zero condition, and the \(b_i\) are pairwise comaximal. Thus any two of the last equations have compatible right sides. The coefficients generate the unit ideal by the derivative factorization and the unit values at \(a_i\). A Bézout combination gives a unique \(u\). For each \(i\), the equations for the correction to \(y_i\) have comaximal coefficients \(b_i,c_i\), with compatibility exactly the displayed equation for \(\delta_i u\). This proves unique lifting. The algebra is finitely presented, giving `Data.etale` and `Data.finite`.
+
+### Repairing a root simultaneously
+
+In \(A\otimes_S E\), two geometric points over the same \(A\)-point agreeing on \(x\) can differ only when \(x=a_i\). At such a point \(t_i=0\), all other \(y_j\) are uniquely determined, and \(y_i\) ranges over the roots of the monic separable polynomial \(H_i(Y)=Y^{m_i}-U_i(a_i)\). Every such root occurs. Call an element constant on each such geometric fibre compatible. The image of \(B\) is precisely the compatible elements of \(A\otimes_S E\). Indeed, subintegrality gives a unique map from \(B\) to this Swan seminormal algebra, and lifting geometric points proves injectivity. For the reverse inclusion use geometric descent since \(B\) is Swan, the larger ring is reduced and integral over \(B\), and all residue fields of \(B\) are perfect. Smooth base change of relative integral closure shows every integral element of the larger ring comes from \(E\).
+
+Choose a pseudo-uniformizer \(v\in S\) with \(v^{p^2}\mid p\) as in `Critical.adjustment`. The principal approximation theorem and the close-roots estimate give the following consequence for any radical ideal \(I\) of \(A\).
+\[
+ c\in S,\quad c^p\in (I\cap S)+v^{p^2} S
+ \implies c\in (I\cap S)+v^p S.
+\]
+For compatible \(z\in E\), étale Frobenius lifting gives \(z=u^p-v^{p^2}r\) in \(E\). At branch \(i\) write \(u,r\) as polynomials \(P,Q\) in \(y_i\) over \(S\), with \(\deg P<m_i\). This uses the unit differences of the critical points. Let \(I=\sqrt{t_i A}\). The remainder of \(P^p-v^{p^2}Q\) modulo \(H_i\) is constant modulo \(I\cap S\) by constancy on all geometric fibres over \(A/I\).
+
+Pass now to \(S/((I\cap S)+v^{p^2} S)\), which may have nilpotents. Here \(H_i\mid P^p-d\) for a scalar \(d\). The derivative of the dividend vanishes. Repeated differentiation, cancellation of monic factors and coprimality of \(H_i\) with its derivative give \(H_i^p\mid P^p-d\). By degree, \(P^p=d\). Thus each nonconstant coefficient of \(P\) has \(p\)-th power zero in this quotient. The preceding estimate produces \(R_i\in S[Y]\) with \(P-v^pR_i\) constant modulo \(I\cap S\).
+
+The single correction \(y=u-v^p\sum_i R_i(y_i)\) works on every branch, since all terms with other indices already agree there. Then \(z-y^p=v^p w\) in \(E\), and \(w\) is compatible because \(v\) is a unit in \(A\). Descending \(y,w\) gives integral Frobenius lifts modulo \(v^p\) in \(B\). This proves the completion claim.
+
+This theorem still requires the displayed critical factorization over the full integral lattice and the chosen roots of the negative critical values. Neither follows from generic étaleness alone. Wild critical multiplicity or collision of distinct critical sections in the special fibre needs further work.
