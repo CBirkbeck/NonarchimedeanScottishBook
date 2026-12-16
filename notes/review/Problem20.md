@@ -2173,3 +2173,78 @@ This proves \(P^G=A\) and finishes the induction.
 ### What has been checked
 
 [DecayCorrection](../../LocalPerfectoid/Questions/Q20/DecayCorrection.lean) proves convergence and exact correction for the adjacent difference map. [ShellSplitting](../../LocalPerfectoid/Questions/Q20/ShellSplitting.lean) derives the estimate from a one-cut splitting and the weight bounds. [ShellRoots](../../LocalPerfectoid/Questions/Q20/ShellRoots.lean) produces the compatible approximate roots, including their prescribed image modulo null sequences. Here one can take the splitting constant $c^{-3}$, inverse weight bound $c^{-1}$, leakage bound $c^M$, initial root precision $s=c^6$ and final precision $r=c$. The identification of the actual rings and the application of almost purity are still mathematical arguments in this section.
+
+## 39. Trace minors and the remaining comparison
+
+[The trace-minor theorem](../../LocalPerfectoid/Questions/Q20/GramTest.lean) gives an equivalent form of the general uniform completion question at each $p$, with the perfectoid base $A$ allowed to vary. Take a finite reduced algebra $B$ with an action of a finite group $G$ and $A=B^G$. Take $d\in pA$ such that $B[1/d]$ is étale over $A[1/d]$. Put $I=\overline{\sqrt{dA}}$. The remaining assertion is that perfectoid uniform completion after Swan seminormalization for $B/\sqrt{IB}$ over $A/I$ implies the same for $B$ over $A$. Lean proves the equivalence, including preservation of invariants on the closed quotient and the finite étale locus produced by the trace minors. The analytic gluing implication itself remains to be proved in Lean.
+
+### Choosing the finite étale locus by orbit trace minors
+
+Fix a finite group G acting on a reduced finite algebra B with
+\(A=B^G\) a complete perfectoid Tate ring. Write
+\(t(x)=\sum_{g\in G}g(x)\), regarded as an A-linear map to A.
+Choose a finite family \((b_i)_{i\in I}\) generating B as an A-module.
+For two ordered r-tuples u and v from I, use the cut
+\[
+ d_{u,v}=p|G|\det\big(t(b_{u(i)}b_{v(j)})\big)_{1\le i,j\le r}.
+\]
+Tuples may repeat indices. These expressions commute with equivariant
+quotients carrying A to the new fixed ring. All cuts of size greater
+than the size of I vanish by repetition of rows.
+
+Assume all cuts of size r+1 vanish and set \(d=d_{u,v}\) for one cut
+of size r. Then \(B[1/d]\) is finite étale over \(A[1/d]\).
+This also works for r=0, with empty determinant one. Here is a proof
+that supplies the needed freeness without imposing any flatness
+assumption.
+
+* On this localization the group order is a unit and B remains reduced.
+  The radical of the orbit trace pairing is zero. Indeed, if
+  \(t(yx)=0\) for all y, apply a field point f of B and collect
+  the distinct characters \(\varphi=f\circ g\) with multiplicities
+  \(m_\varphi\). All translates s(x) satisfy the same equations.
+  Independence of distinct multiplicative characters gives
+  \(m_\varphi\varphi(s(x))=0\) for each character and each s.
+  Taking \(s=g^{-1}\) and summing over the distinct characters gives
+  \(|G|f(x)=0\). Thus x vanishes modulo every prime and is zero.
+* Put \(M=(t(b_{u(i)}b_{v(j)}))_{i,j}\). Its determinant is a unit.
+  For any generator \(b_k\), let
+  \(w=M^{-1}(t(b_{u(i)}b_k))_i\). Border M by the column for k
+  and the row for an arbitrary generator \(b_l\).
+  Its determinant is zero by the next-size hypothesis. The Schur
+  complement therefore gives
+  \(t(b_l(b_k-\sum_j w_j b_{v(j)}))=0\).
+  The radical calculation and generation imply
+  \(b_k=\sum_j w_j b_{v(j)}\). These columns are independent by
+  invertibility of M, hence form a basis. Transposing gives the same
+  assertion for the rows.
+* In any geometric fibre the orbit sum is still scalar valued by
+  base change, and M remains invertible. A nilpotent x in the fibre
+  pairs to zero against every y, since the orbit sum of xy is
+  nilpotent and comes from the ground field. The bases just found
+  force x=0. The fibres are thus reduced over algebraically closed
+  fields. The usual discriminant criterion for finite free algebras
+  yields étaleness. This avoids identifying t with the algebra trace.
+
+Consequently every A-algebra S on which d becomes a unit has
+\(S\otimes_A B\) finite étale over S. The Lean theorem
+`ScottishTwenty.Shell.etale_of_minor` proves this étaleness statement,
+using `group_radical`, `minor_basis` and `reduced_of_minor`.
+
+Over \(A_0=A/\overline{\sqrt{dA}}\), replace B by the reduction of
+its base change. This still has fixed ring \(A_0\), and the images
+of the generators still span. The cut d vanishes and all earlier
+vanishings persist. Eliminating the finitely many cuts of each size
+in turn leads to the empty determinant case \(p|G|=0\). Here p
+vanishes, since the factors of the group order coprime to p are
+units and A is reduced. The characteristic p theorem applies. Thus
+it suffices to prove the analytic gluing step for a single d with
+these open and closed properties.
+
+### Precise reduction
+
+[finite_iff_reduced](../../LocalPerfectoid/Questions/Q20/OrbitTest.lean) first reduces the question at a fixed base to genuine finite reduced algebras with a finite group action. In an integral Swan extension with invariant ring $A$, each element lies in the algebra generated by its finite orbit. This is a finite module by integrality and it inherits reducedness and the invariant ring. Extend the inclusion to its Swan object and then apply the theorem on generation by images.
+
+For every trace cut, [reduced_quotient](../../LocalPerfectoid/Questions/Q20/RadicalQuotient.lean) constructs the reduced closed fibre, with kernel exactly $\sqrt{IB}$. The theorem uses the Swan property of the closed base and the perfectness of its residue fields. The [open comparison](../../LocalPerfectoid/Questions/Q20/OpenFixed.lean) applies over any $A$-algebra in which the group order is invertible. In both comparisons the maps respect the action, so the trace identities survive on the images of the same generating family.
+
+[remove_minor](../../LocalPerfectoid/Questions/Q20/KillMinor.lean) applies the proposed gluing implication exactly once. The induction hypothesis is used on the quotient by the closure of the radical of the new cut. [all_ranks](../../LocalPerfectoid/Questions/Q20/GramTest.lean) assembles the two finite inductions, and [finite_iff_step](../../LocalPerfectoid/Questions/Q20/GramTest.lean) gives the equivalence. [Step](../../LocalPerfectoid/Questions/Q20/ShellStep.lean) writes the open condition as étaleness after every scalar extension making $d$ a unit. This follows from étaleness over $A[1/d]$ by base change, and includes that localization as a special case. It uses no presentation of a perfectoid object on an infinite or punctured open.

@@ -126,6 +126,8 @@ For this family [the pro-étale sheaf calculation](notes/review/Problem16.md#the
 
 ## 20. Integral seminormal extensions
 
+[The trace-minor theorem](LocalPerfectoid/Questions/Q20/GramTest.lean) gives an equivalent form of the general uniform completion question at each $p$, with the perfectoid base $A$ allowed to vary. Take a finite reduced algebra $B$ with an action of a finite group $G$ and $A=B^G$. Take $d\in pA$ such that $B[1/d]$ is étale over $A[1/d]$. Put $I=\overline{\sqrt{dA}}$. The remaining assertion is that perfectoid uniform completion after Swan seminormalization for $B/\sqrt{IB}$ over $A/I$ implies the same for $B$ over $A$. Lean proves the equivalence, including preservation of invariants on the closed quotient and the finite étale locus produced by the trace minors. The analytic gluing implication itself remains to be proved in Lean.
+
 [The nonsplit derivative criterion](LocalPerfectoid/Questions/Q20/NonsplitCritical.lean) applies to a monic polynomial $F$ over $S=A^\circ$ when $F'=cH^n$, $c$ is a unit in $S$, $H$ is monic and separable over $S$, and $0\le n<p$. Here separable means that $H,H'$ generate the unit ideal in $S[X]$. In particular [a separable derivative with unit leading coefficient](LocalPerfectoid/Questions/Q20/SeparableDerivative.lean) suffices. The critical values may vanish or coincide. These hypotheses concern only finite equations over the original base.
 
 [Correction on a sequence of annuli](LocalPerfectoid/Questions/Q20/ShellRoots.lean) gives compatible approximate Frobenius lifts with a prescribed value modulo null sequences under explicit Laurent splitting and decay estimates. The proposed general argument using these estimates and finite étale almost purity remains a mathematical proof for review.
