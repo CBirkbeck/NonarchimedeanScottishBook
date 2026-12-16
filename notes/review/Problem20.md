@@ -1375,3 +1375,109 @@ The unit condition holds for $d<p$ because all prime-to-$p$ integers
 are units already in $A^\circ$. No flatness or reducedness of $D$ is
 needed. General nonsolvable groups and the remaining wild case for
 bases with noninvertible $p$ are outside this argument.
+
+## 30. Quadratic algebras at every prime
+
+### Wild involutions at two, including arbitrary 2-torsion
+
+Let S be integral perfectoid at 2 and T a Swan-seminormal S-algebra.
+Assume an involution g fixes S and every fixed element of T comes from S.
+There is one integer N such that for every x in T some y in T satisfies
+
+\[
+                          2\mid (x-y^2)^{2^N}.
+\]
+
+We do not require 2 to be regular or T to be integrally closed in any
+larger ring.
+
+**Vertical lifting.** Write \(w=t_2\), so \(w^2=t_1\) and \(w^4\) is
+associated to 2. If \(x^2+4c\) belongs to a radical ideal \(J\) in S,
+then \(x\in 2S+J\). Indeed write \(x\equiv w^n b\bmod J\) for
+\(0\le n<4\), starting with \(b=x\), and \(2=w^{n+1}z\). Set
+\(f=b^2+w^2 z^2c\), so \(w^{2n}f\in J\). The unscaled approximation
+provides \(h\) with \(f\mid h^3\) and \(h^2\equiv f\bmod w^2\).
+Consequently \(w^n h\in J\) and \(w^2\mid b^2-h^2\). This last condition
+implies \(w\mid b-h\) by fourth power detection modulo 2. Replace b by
+a quotient of \(b-h\) by w. Four steps suffice.
+
+Apply this with \(t=x+gx,\ c=-xgx,\ f=t^2+4c=(x-gx)^2\), lifting t,c
+to S, and \(J=\sqrt{fS}\). Take \(b\in S\) with \(t-2b\in J\).
+Then \(4u\in J\) for \(u=b^2+c\). Apply unscaled approximation once
+more to take \(h\) with \(u\mid h^3,\ w^2\mid h^2-u\). Thus \(2h\in J\).
+For \(a=b+h\), we have \(t-2a\in J\), and both \(4(a^2+c)\in J\) and
+\(w^2\mid a^2+c\). Hence \((a^2+c)^5\in J\) and \(a^2+c\in J\).
+The identity \((x-a)^2=(t-2a)x+a^2+c\) now yields
+\(f\mid(x-a)^m\) in T for some positive m. In fact this m can be
+chosen uniformly in all quadratic equations over S, by applying the
+same argument to countable products of S and T. The product of copies
+of S remains integral perfectoid.
+
+**Improving differences.** Fix \(q=2^k>2\) with \(q\ge 2m\). Choose H
+in S by unscaled approximation with \(f\mid H^{q+1}\) and
+\(w^2\mid H^q-f\). Put \(n=m(q+1)\). The two exact divisibilities give
+
+\[
+            f^{n+1}\mid ((x-a)H^{q-1})^n
+\]
+
+since \(q+1+(q-1)m\ge n+1\). Swan division in T gives a y satisfying
+\(fy=(x-a)H^{q-1}\) and \(f\mid y^n\). In **any** reduced characteristic
+two image, put \(d=x-gx,\ e=y-gy\). Then \(H^q=d^2\) and
+\(d^2 e=dH^{q-1}\), so \(e^q=d^{q-2}\). In cancelling powers of d one
+uses \(f\mid y^n\) and \(f\mid(gy)^n\) to see that both sides annihilate
+the annihilator of d. No domain or nonzerodivisor assumption enters.
+
+Iterate q times, obtaining \(z\in T\) with
+\((z-gz)^Q=d^r\) in the reduced image, where \(Q=q^q\) and
+\(r=(q-2)^q\). We have \(2r\le Q\) by the binomial inequality.
+Here d is the image of the scalar \(t\), so choose a scalar b with
+\(b^Q=d\) in this image. Then \(u=b^{Q-2r}\) satisfies
+\(u(z-gz)^2=d\) by injectivity of Frobenius. It follows that
+\(x-uz^2\) and its conjugate have equal images. Such an element has
+scalar image, since its square is the image of its norm and the image
+of S is perfect. Taking scalar square roots now exhibits the image of
+x as a square in the image of T.
+
+**Uniformity.** Apply the entire argument to countable products, using
+the reduction of the product modulo the radical of (2). A sequence
+of counterexamples to every N would have a square root there, giving
+a common exponent for all its entries. This proves the stated bound.
+For a complete Hausdorff perfectoid Tate base A take \(S=A^\circ\)
+and T its integral closure in an integral Swan extension B with
+involution and fixed ring A. The compatible pseudo-uniformizer tower
+and change of precision convert the uniform bound into perfectoid
+uniform completion by Tame.completion_of_bound. The formal theorem
+is ScottishTwenty.Involution.perfectoid_two.
+
+### The single-root algebra
+
+Let \(F=X^2+tX+c\) be monic over the complete Hausdorff perfectoid
+Tate ring A. Put \(R=A[X]/F\), let r denote its tautological root and
+let \(P=R^{\mathrm{sn}}\) be the Swan object. The reflection \(r\mapsto
+-t-r\) induces an involution of R. It extends uniquely to P by the
+universal property, and that same uniqueness shows its square is the
+identity. We do not need an averaging operator on the completion.
+
+The map from A to P is injective because A embeds into R by monicity,
+the kernel of the map from R to P is nil, and A is reduced. The fixed
+ring in P equals A. Indeed, any two maps from R into a field above the
+same map from A differ at most by the reflection. Subtracting the two
+quadratic relations gives the product of the difference of the roots
+and their sum plus t. The same alternative persists on P by uniqueness
+into reduced targets. Thus every fixed element has the same image at
+all geometric points in each fibre. The geometric descent theorem
+applies since A is Swan seminormal and its algebraic residue fields
+are perfect. This is Quadratic.action, including repeated roots and
+primes containing 2.
+
+At the prime 2 apply Involution.perfectoid_two to P. At every other
+prime use tame cyclic descent. For any root of F in a Swan target B
+the map from R to B extends to P, so the chosen root lies in the
+image of an integral algebra with perfectoid uniform completion.
+This is Image.from_quadratic. The image theorem of Section 17
+applies independently to each generator, allowing any further
+relations. Finally, Cayley–Hamilton for the multiplication operators
+on an algebra generated by two elements as an A-module supplies the
+required monic equations, even without projectivity. See
+SwanObject.two_generators.

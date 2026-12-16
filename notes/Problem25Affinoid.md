@@ -755,3 +755,33 @@ target charts. Morphisms to the tilde-limit agree if they agree at
 all levels, by local density. This glues the maps over $Z$ and implies
 uniqueness of the tilde-limit up to unique isomorphism over all levels
 (`perfect_tilde_unique`).
+
+### Detection on a prescribed model
+
+For an analytic adic base the sheafy tilde-limit is unique up to unique
+isomorphism among models possessing a basis of uniform affinoids on
+which the finite-level pullbacks are dense. More generally,
+`UniformBasis.universal` represents compatible maps from any sheafy
+test space with a basis of uniform affinoids. Choose any continuous
+point lift, forced by the path homeomorphism. Into a target chart,
+first lift finite-stage sections on a small source chart. To check all
+the level maps, shrink the target into the inverse image of one affine
+open at the chosen level. Then shrink the source to match the smaller
+path range. The old and new maps agree on their common target by
+density. The new map pulls back all sections of the affine open
+correctly, proving the required equality of morphisms.
+
+The stably uniform cover of a model need not be the one on which
+density was assumed. Inside the given dense chart take a rational open
+$E$ small enough to lie in a stably uniform chart $D$. Take a rational
+open $V$ of $D$ contained in $E$. Its sections admit dense fractions
+from $E$ since they admit dense fractions even from $D$. Apply
+`nested_dense` with the identity of $E$ as the middle inclusion.
+This constructs a basis of uniform charts with density
+(`StableOpens.basis`).
+
+Consequently perfectoidness on any such prescribed sheafy model is
+equivalent to existence of a perfectoid tilde-limit, or to the local
+path chart criterion. The implication from existence transports the
+perfectoid cover along the unique comparison isomorphism. These
+statements require no invariant affinoid cover of the base.
