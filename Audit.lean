@@ -963,6 +963,17 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishTwenty.Critical.separated
 #print axioms ScottishTwenty.Critical.separated_of_regular
 #print axioms ScottishTwenty.Critical.simple
+#print axioms ScottishTwenty.Ordered.generated_orbit
+#print axioms ScottishTwenty.SwanObject.Statement.from_roots
+#print axioms ScottishTwenty.SwanObject.Statement.splitting
+#print axioms ScottishTwenty.SwanObject.of_separable
+#print axioms ScottishTwenty.Critical.disjoint_roots
+#print axioms ScottishTwenty.Critical.split_integral
+#print axioms ScottishTwenty.Critical.of_power
+#print axioms ScottishTwenty.Critical.of_separable_derivative
+#print axioms ScottishTwenty.Shell.correct
+#print axioms ScottishTwenty.Shell.weighted
+#print axioms ScottishTwenty.Shell.roots
 #print axioms ScottishBook.Question20.split
 #print axioms LocalPerfectoid.ScottishBook.problem21_etale_exists
 #print axioms ScottishTwentyOne.Gauss.no_model_after_sheafification

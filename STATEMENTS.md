@@ -126,6 +126,10 @@ For this family [the pro-étale sheaf calculation](notes/review/Problem16.md#the
 
 ## 20. Integral seminormal extensions
 
+[The nonsplit derivative criterion](LocalPerfectoid/Questions/Q20/NonsplitCritical.lean) applies to a monic polynomial $F$ over $S=A^\circ$ when $F'=cH^n$, $c$ is a unit in $S$, $H$ is monic and separable over $S$, and $0\le n<p$. Here separable means that $H,H'$ generate the unit ideal in $S[X]$. In particular [a separable derivative with unit leading coefficient](LocalPerfectoid/Questions/Q20/SeparableDerivative.lean) suffices. The critical values may vanish or coincide. These hypotheses concern only finite equations over the original base.
+
+[Correction on a sequence of annuli](LocalPerfectoid/Questions/Q20/ShellRoots.lean) gives compatible approximate Frobenius lifts with a prescribed value modulo null sequences under explicit Laurent splitting and decay estimates. The proposed general argument using these estimates and finite étale almost purity remains a mathematical proof for review.
+
 [Separated tame critical sections](LocalPerfectoid/Questions/Q20/CriticalSeparated.lean) give an affirmative result in unbounded degree. Over $S=A^\circ$ suppose the monic polynomial $F$ satisfies $F'=c\prod_i(X-a_i)^{n_i}$ with $c$ and all pairwise differences units. Require $(X-a_i)^{n_i+1}\mid F-F(a_i)$ for each $i$. This last condition is automatic for simple critical points, and more generally when the integers up to each $n_i$ are non-zero-divisors. Then the uniform completion of the Swan seminormalization of $A[X]/F$ is perfectoid. The critical values may vanish and no roots of them need be chosen over $S$.
 
 [Scalar descent](LocalPerfectoid/Questions/Q20/BaseDescent.lean) for the monogenic assertion applies to any embedded perfectoid base that is the fixed ring of a finite group acting continuously on a perfectoid extension. [Fixed subalgebras](LocalPerfectoid/Questions/Q20/FixedCompletion.lean) of arbitrary integral algebras with perfectoid uniform completion have perfectoid uniform completion, including wild actions. [Subintegral enlargement](LocalPerfectoid/Questions/Q20/PassSwan.lean) also preserves this property.
