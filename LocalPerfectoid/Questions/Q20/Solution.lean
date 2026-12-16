@@ -30,6 +30,7 @@ public import LocalPerfectoid.Questions.Q20.ContentCompletion
 public import LocalPerfectoid.Questions.Q20.RegularPermutation
 public import LocalPerfectoid.Questions.Q20.ProjectiveSwan
 public import LocalPerfectoid.Questions.Q20.TateDescent
+public import LocalPerfectoid.Questions.Q20.SwanCriterion
 public import LocalPerfectoid.Questions.Q20.IdealPowerClosure
 public import LocalPerfectoid.Questions.Q20.TwentyDescentCover
 public import LocalPerfectoid.Questions.Q20.TwentyImproved

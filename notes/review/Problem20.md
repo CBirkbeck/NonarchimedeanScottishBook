@@ -1140,3 +1140,107 @@ when $B$ is finite projective over $A$. This proves étaleness directly
 over $A$. The perfectoid uniform completion result of Section 25 still
 uses the hypothesis on the integral closure. The general finite
 seminormalization problem of Section 22 remains open.
+
+## 27. Characterizing finite étale algebras
+
+For $A$ integral perfectoid or a complete Hausdorff perfectoid Tate ring,
+and $B$ a finite commutative $A$-algebra, Lean proves
+$$
+ B\text{ is étale over }A
+ \quad\Longleftrightarrow\quad
+ B\text{ is projective over }A\ \text{and Swan-seminormal}.
+$$
+The [two equivalences](../../LocalPerfectoid/Questions/Q20/SwanCriterion.lean)
+allow $p$-torsion. Sections 24–26 prove the implication from right to left.
+
+### Ascent of the square and cube condition
+
+Let $A$ now be any Swan-seminormal ring and $B$ finite étale over $A$.
+We prove [etale_swan](../../LocalPerfectoid/Questions/Q20/RootDescent.lean)
+without any restriction on the residue fields. Suppose $a^3=b^2$ in $B$.
+
+Take $K=\prod_{\mathfrak q\in\operatorname{Spec}A}\kappa(\mathfrak q)$.
+The map $A\to K$ is injective since $A$ is reduced. Finite projectivity
+of $B$ gives an isomorphism from $K\otimes_A B$ to the product of the
+fibres, by expanding in a finite dual basis. Each fibre is a finite
+product of fields. Coordinatewise take $b/a$ if $a\ne0$ and zero otherwise.
+This gives [a root](../../LocalPerfectoid/Questions/Q20/FibreRoots.lean)
+$z$ with $z^2=1\otimes a$ and $z^3=1\otimes b$.
+
+Put $R$ equal to the integral closure of $A$ in $K$. The square relation
+makes $z$ integral over $B$. Mathlib's
+`TensorProduct.toIntegralClosure_bijective_of_smooth`
+identifies the integral closure of $B$ in $K\otimes_A B$ with
+$R\otimes_A B$. Flatness keeps the two equations valid on
+[lifting](../../LocalPerfectoid/Questions/Q20/IntegralLift.lean) $z$.
+
+For each $A$-linear $l:B\to A$ write $L$ for its extension to $R$.
+For any prime $\mathfrak q$ of $A$ there are $s\notin\mathfrak q$ and
+$Q\in A[X]$ with
+$$
+ sz+1\otimes bQ(a)\in\sqrt{\mathfrak q(R\otimes_A B)}.
+$$
+Indeed, reduce a monic equation for $a$ modulo $\mathfrak q$ and factor
+off the largest power of $X$. Lift the remaining polynomial to $s+XQ(X)$.
+Over each prime above $\mathfrak q$, either $a$ vanishes and so does $z$,
+or $s+aQ(a)$ vanishes. This is the calculation in
+[recover](../../LocalPerfectoid/Questions/Q20/SwanFibre.lean).
+
+For every prime $P$ of $R$ containing $\mathfrak qR$, the fibre of
+$R\otimes_A B$ over $P$ is reduced. Applying $L$ after passing to that
+fibre gives $sL(z)+l(bQ(a))\in P$. Thus this scalar belongs to
+$\sqrt{\mathfrak qR}$. The [integral descent theorem](../../LocalPerfectoid/Questions/Q20/TwentyDescentSwan.lean)
+applied to the inclusion $A\subseteq R$ shows $L(z)\in A$. A dual basis
+now expresses $z$ as the image of some $y\in B$. The injection
+$B\to R\otimes_A B$ gives $y^2=a$ and $y^3=b$.
+
+### The integral base with torsion
+
+For an integral perfectoid $A$ choose $\pi$ with $\pi^p$ associated to
+$p$. If $p$ is regular, $A[1/\pi]$ is a complete Hausdorff perfectoid
+Tate ring. Its [Swan property](../../LocalPerfectoid/Questions/Q20/SwanLimit.lean)
+gives the root $z$. Since $z^2,z^3\in A$, all powers of exponent at least
+two lie in $A$. In particular $z^p\in A$ and $p$-root closedness in the
+localization gives $z\in A$. See [swan_generic](../../LocalPerfectoid/Questions/Q20/SwanGeneric.lean).
+
+For general $A$ put $A_0=A/A[\pi^\infty]$. Tau Ceti's torsion decomposition
+identifies $A$ with
+$$
+ A_0\times_{(A_0/\pi)_{\mathrm{red}}}(A/\pi)_{\mathrm{red}}.
+$$
+Here $A_0$ is integral perfectoid with $p$ regular. The other factor is
+perfect of characteristic $p$ when nonzero. The two roots agree on the
+reduced overlap by the identity
+$(x-y)^3=4(x^3-y^3)-3(x+y)(x^2-y^2)$, which works also for $p=2,3$.
+This proves [swan_glue](../../LocalPerfectoid/Questions/Q20/SwanGlueIntegral.lean).
+Finite étale ascent of the Swan condition now gives the other direction
+of both equivalences.
+
+### Consequences for uniform completion
+
+Let $A$ be a complete Hausdorff perfectoid Tate ring, $S=A^\circ$ and
+$B$ an integral $A$-algebra. It suffices to give a finite projective
+Swan $S$-algebra $C$ and an $S$-algebra isomorphism
+$C\otimes_S A\simeq B$. Indeed $C$ is étale. Since $S$ is integrally
+closed in $A$, smooth base change of integral closure shows that every
+element of $B$ integral over $S$ comes from $C$. Surjectivity of
+Frobenius modulo $p$ on $C$ passes to that image. This proves
+[perfectoid_of_swan_model](../../LocalPerfectoid/Questions/Q20/SwanCriterion.lean)
+without requiring a separate calculation of the integral closure.
+
+If $B$ is finite projective and Swan-seminormal only over $A$, the
+equivalence above gives finite étaleness. Give $B$ its natural module
+topology. For finite étale algebras it is complete, Hausdorff and uniform.
+The integral closure of $S$ is a ring of integral elements for this
+topology. The [comparison](../../LocalPerfectoid/Questions/Q20/EtaleBridge.lean)
+proves that perfectoidness for this topology and perfectoidness of
+the uniform completion are equivalent.
+
+This settles the **finite projective Swan case mathematically**.
+Apply [Scholze, *Étale cohomology of diamonds*, Theorem 6.1(i)](https://arxiv.org/pdf/1709.07343#page=26)
+to the finite étale $A$-algebra $B$. It gives perfectoidness in the
+module topology, so the comparison gives perfectoid uniform completion.
+The theorem uses the perfectoid Tate ring hypothesis of Definition 3.1
+and requires no perfectoid field of scalars. The appeal to almost purity
+in this last paragraph is external to the Lean proof. The general question
+also allows seminormalizations which need not be finite projective.

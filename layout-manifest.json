@@ -1374,7 +1374,7 @@
       "number": 20,
       "title": "Seminormal integral extensions",
       "status": "partial",
-      "scope": "Lean proves that every finite projective Swan algebra over an integral perfectoid ring or a complete Hausdorff perfectoid Tate ring is étale, and proves perfectoid uniform completion for Swan extensions with finite projective integral closure over the base lattice. The proofs allow p-torsion. The general finite question reduces to fixed-point ideals for regular permutations of prime-power order modulo p and a pseudo-uniformizer. Lean also covers characteristic p and separate perfectoid splitting covers. With p invertible it covers solvable actions, mixtures of radicals and quartics. The universal fixed-point ideal condition is open.",
+      "scope": "Over an integral perfectoid ring or a complete Hausdorff perfectoid Tate ring, a finite algebra is étale exactly when it is projective and Swan-seminormal. Every integral perfectoid ring is Swan-seminormal. Lean proves perfectoid uniform completion given a finite projective Swan model over the base lattice. These results allow p-torsion. The general finite question reduces to fixed-point ideals for regular permutations of prime-power order modulo p and a pseudo-uniformizer. Lean also covers characteristic p and separate perfectoid splitting covers. With p invertible it covers solvable actions, mixtures of radicals and quartics. The universal fixed-point ideal condition is open.",
       "challenge": "LocalPerfectoid/Questions/Q20/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q20/Solution.lean",
       "proof_modules": [
@@ -1605,7 +1605,15 @@
         "LocalPerfectoid/Questions/Q20/OrderSeries.lean",
         "LocalPerfectoid/Questions/Q20/TateVertical.lean",
         "LocalPerfectoid/Questions/Q20/TateBound.lean",
-        "LocalPerfectoid/Questions/Q20/TateDescent.lean"
+        "LocalPerfectoid/Questions/Q20/TateDescent.lean",
+        "LocalPerfectoid/Questions/Q20/FibreRoots.lean",
+        "LocalPerfectoid/Questions/Q20/IntegralLift.lean",
+        "LocalPerfectoid/Questions/Q20/RootDescent.lean",
+        "LocalPerfectoid/Questions/Q20/EtaleBridge.lean",
+        "LocalPerfectoid/Questions/Q20/EtaleModel.lean",
+        "LocalPerfectoid/Questions/Q20/SwanGeneric.lean",
+        "LocalPerfectoid/Questions/Q20/SwanGlueIntegral.lean",
+        "LocalPerfectoid/Questions/Q20/SwanCriterion.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question20.solution",

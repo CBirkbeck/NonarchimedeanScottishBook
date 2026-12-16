@@ -12,6 +12,39 @@ namespace ScottishTwenty
 open TauCeti TauCeti.Huber TauCeti.Perfectoid Topology
 open scoped nonZeroDivisors
 
+namespace Content
+
+variable {A B : Type} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsTateRing A]
+    [CommRing B] [Algebra A B] [Module.Finite A B] [TopologicalSpace B] [IsTopologicalRing B]
+    [IsTateRing B] [IsModuleTopology A B]
+
+local notation "S" => powerBoundedSubring A
+local notation "T" => plus A B
+
+/-- The ring used to define the uniform completion is the integral subring of the
+canonical finite Huber pair, also when it differs from the power-bounded subring. -/
+theorem plus_integral : IsRingOfIntegralElements (T).toSubring := by
+  let P : Pair A := ⟨S,isRingOfIntegralElements_powerBoundedSubring A⟩
+  let Q := P.finiteAlgebra B
+  have he : (T).toSubring = Q.plus := by
+    unfold Q
+    rw [Pair.finiteAlgebra_plus]
+    apply le_antisymm
+    · have : IsIntegrallyClosedIn (integralClosure (P.plus.map (algebraMap A B)) B).toSubring B :=
+        inferInstance
+      apply Subring.integralClosure_le_iff.mpr
+      intro x
+      change algebraMap A B x.val ∈
+        (integralClosure ((S).map (algebraMap A B)) B).toSubring
+      exact isIntegral_algebraMap (A := B)
+        (x := (⟨_,x.val,x.property,rfl⟩ : (S).map (algebraMap A B)))
+    · apply Subring.integralClosure_subring_le_iff.mpr
+      rintro _ ⟨x,hx,rfl⟩
+      exact isIntegral_algebraMap (A := B) (x := (⟨x,hx⟩ : S))
+  exact he.symm ▸ Q.isRingOfIntegralElements
+
+end Content
+
 variable {A B : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A] [T2Space A]
     [CommRing B] [Algebra A B] [Module.Finite A B] [Module.Projective A B]
@@ -33,22 +66,7 @@ theorem lattice_perfectoid (h : ∀ x : T, ∃ y : T, (p:T) ∣ x-y^p) :
   have : IsUniform B := IsUniform.of_isModuleTopology_of_etale (A := A)
   obtain ⟨hc,ht⟩ := (isNaturallyComplete_iff (A := A) (M := B)).mp
     IsNaturallyComplete.of_projective
-  let P : Pair A := ⟨S,isRingOfIntegralElements_powerBoundedSubring A⟩
-  let Q := P.finiteAlgebra B
-  have he : (T).toSubring = Q.plus := by
-    unfold Q
-    rw [Pair.finiteAlgebra_plus]
-    apply le_antisymm
-    · have : IsIntegrallyClosedIn (integralClosure (P.plus.map (algebraMap A B)) B).toSubring B := inferInstance
-      apply Subring.integralClosure_le_iff.mpr
-      intro x
-      change algebraMap A B x.val ∈
-        (integralClosure ((S).map (algebraMap A B)) B).toSubring
-      exact isIntegral_algebraMap (A := B) (x := (⟨_,x.val,x.property,rfl⟩ : (S).map (algebraMap A B)))
-    · apply Subring.integralClosure_subring_le_iff.mpr
-      rintro _ ⟨x,hx,rfl⟩
-      exact isIntegral_algebraMap (A := B) (x := (⟨x,hx⟩ : S))
-  have hl : IsRingOfIntegralElements (T).toSubring := he.symm ▸ Q.isRingOfIntegralElements
+  have hl := Content.plus_integral (A := A) (B := B)
   obtain ⟨v,hv,hd,_⟩ := IsPerfectoidTateRing.exists_pseudoUniformizer (p := p) (R := A)
   have hu : IsPseudoUniformizer ((j v).val) := hv.map (continuous_algebraMap A B)
   have : IsAdicComplete (Ideal.span {j v}) (T) := hl.isAdicComplete_span_singleton (j v) hu

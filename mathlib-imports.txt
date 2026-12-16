@@ -1336,6 +1336,7 @@ Mathlib.RingTheory.Smooth.Basic
 Mathlib.RingTheory.Smooth.Fiber
 Mathlib.RingTheory.Smooth.Field
 Mathlib.RingTheory.Smooth.Flat
+Mathlib.RingTheory.Smooth.IntegralClosure
 Mathlib.RingTheory.Smooth.Local
 Mathlib.RingTheory.Smooth.Locus
 Mathlib.RingTheory.Smooth.StandardSmooth
