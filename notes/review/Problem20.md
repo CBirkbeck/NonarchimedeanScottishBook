@@ -281,3 +281,25 @@ This contains $T$ and is stable under the action. If $x^2,x^3\in C$, then over e
 The [wild cyclic theorem](../../LocalPerfectoid/Questions/Q20/PrimeAction.lean) now applies to $C$. Give $C$ the topology defined by the integral closure of $A^\circ$. Its intersection with $A$ is $A^\circ$, so the embedding of $A$ in the separated completion $P$ is closed. The action extends continuously. The sum of the translates of any element of $P$ belongs to $A$ by density and closedness. Dividing by $p$ for fixed elements gives the claim.
 
 Consequently [Envelope.perfectoid](../../LocalPerfectoid/Questions/Q20/PrimeSplit.lean) proves the uniform completion assertion for integral Swan extensions if each integral element satisfies an equation split by such an ordinary cyclic algebra. The algebra may vary with the element. For a monogenic Swan quotient only the equation of the generator is needed. This proves an additional nonsplit case. Constructing covers for arbitrary equations remains open in this formalisation.
+
+## 11. Frobenius before completion and an arbitrary radical
+
+Let $A$ be a Tate ring and $B$ an integral $A$-algebra. Write $T$ for the integral closure of $A^\circ$ in $B$, giving $B$ its usual topology with integral lattice $T$. For a pseudo-uniformizer $v$ with $v^p\mid p$ in $A^\circ$, [completion_iff_roots](../../LocalPerfectoid/Questions/Q20/CompletionCriterion.lean) proves that uniformity of $B$ and perfectoidness of its separated completion together are equivalent to
+$$
+ \forall x\in T\quad\exists y\in T\quad x-y^p\in v^pT.
+$$
+For a complete Hausdorff perfectoid base with $p$ invertible we can use $pT$ itself in this test.
+
+The reverse implication from the completion to a root in $T$ works for any Huber pair with perfectoid completion and any $t\in T$ dividing $p$ that is a unit in $B$. Write $\widehat T$ for the closure of the image of $T$ in $\widehat B$. Its inverse image in $B$ is exactly $T$ since the map to the completion induces the original topology and $T$ is an open subgroup. The ring $\widehat T$ is integral perfectoid. Thus the two open conditions
+$$
+ y\in\widehat T,\qquad (x-y^p)/t\in\widehat T
+$$
+have a simultaneous solution. By density the solution can be chosen in the image of $B$, and both conditions pull back to $T$. This proves [reflect_frobenius](../../LocalPerfectoid/Questions/Q20/Reverse.lean), including with $p$-torsion.
+
+Now assume $A$ complete Hausdorff perfectoid and $p$ invertible. Let $B=A[b]$ be Swan-seminormal with $b^p=a\in A$, allowing any relations in addition to this one. Theorem [perfectoid_radical](../../LocalPerfectoid/Questions/Q20/Radical.lean) proves the uniform completion assertion even when $a$ is a zero divisor.
+
+* If $\zeta^p=1$ and $\zeta-1$ is a unit in $A$, the full algebra $R=A[T]/(T^p-a)$ gives a cyclic splitting algebra as in Section 10. The substitution $T\mapsto\zeta T$ has fixed ring $A$ by comparing coefficients of degree less than $p$. The same symmetry forces the middle coefficients of $\prod_{i=0}^{p-1}(X-\zeta^iT)$ to vanish. Evaluation at $T$ determines the constant coefficient without division by $T$. Apply [monogenic descent](../../LocalPerfectoid/Questions/Q20/KummerDescent.lean).
+* In general take $E=A[Z]/\Phi_p(Z)$ and $D=B[Z]/\Phi_p(Z)$. With its module topology $E$ is perfectoid. The power-bounded subring of $E$ is integral over $A^\circ$ by the action of the cyclotomic conjugates. Hence the integral closures of $A^\circ$ and $E^\circ$ in $D$ agree. The trace duality argument gives Swan seminormality of $D$, and the image of $b$ still generates it over $E$.
+* Apply the first step over $E$. The preceding reflection result gives surjective Frobenius modulo $p$ on the common integral closure in $D$. [Cyclotomic descent](../../LocalPerfectoid/Questions/Q20/CycloDescent.lean) gives the same result for $T$. The precompletion criterion concludes.
+
+Here the Swan condition is imposed on the monogenic quotient itself. An arbitrary seminormalization of such a quotient may have further generators.

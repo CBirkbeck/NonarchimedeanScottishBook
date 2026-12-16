@@ -1326,6 +1326,7 @@ Mathlib.RingTheory.Smooth.StandardSmoothOfFree
 Mathlib.RingTheory.Spectrum.Maximal.Defs
 Mathlib.RingTheory.Spectrum.Maximal.Topology
 Mathlib.RingTheory.Spectrum.Prime.Basic
+Mathlib.RingTheory.Spectrum.Prime.Chevalley
 Mathlib.RingTheory.Spectrum.Prime.Defs
 Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 Mathlib.RingTheory.Spectrum.Prime.Jacobson

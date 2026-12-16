@@ -14,6 +14,7 @@ public import LocalPerfectoid.Questions.Q18.Dominance
 public import LocalPerfectoid.Questions.Q18.AffineLocal
 public import LocalPerfectoid.Questions.Q18.LocalModel
 public import LocalPerfectoid.Questions.Q18.LiftTest
+public import LocalPerfectoid.Questions.Q18.FrameCross
 public import LocalPerfectoid.Questions.Q18.EighteenTower
 public import LocalPerfectoid.Questions.Q18.EighteenMain
 public import LocalPerfectoid.Questions.Q18.EighteenEtale

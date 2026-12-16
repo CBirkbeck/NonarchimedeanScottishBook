@@ -1,6 +1,8 @@
 # Problem 20 — Seminormal integral extensions
 
-Lean proves Swan seminormality of every complete Hausdorff perfectoid Tate ring and uniform completion for integral Swan extensions in characteristic p or with equations split by perfectoid finite-group covers. When p is invertible it constructs such covers from arbitrary cyclic splitting algebras of order p, including nonreduced ones. It also treats tame radicals, integral quadratic equations and full Kummer algebras of units. General nonsplit extensions remain.
+Lean proves Swan seminormality of complete Hausdorff perfectoid Tate rings, an exact Frobenius criterion before completion, and uniform completion for integral Swan extensions in characteristic p or with equations split by perfectoid finite-group covers. With p invertible it treats arbitrary cyclic splitting algebras of order p, tame radicals, quadratic equations and Swan quotients of a single radical equation of degree p with arbitrary radicand. General nonsplit extensions remain.
+
+For $p$ invertible, any integral Swan-seminormal quotient of $A[X]/(X^p-a)$ has perfectoid uniform completion. The radicand $a\in A$ is arbitrary. No primitive roots of unity are required. See [Radical.lean](Radical.lean) and the [proof](../../../notes/review/Problem20.md#11-frobenius-before-completion-and-an-arbitrary-radical).
 
 With $p$ invertible, Lean constructs perfectoid covers from ordinary cyclic splitting algebras of order $p$ with fixed ring the base. These algebras may vary with the element and may be ramified or nonreduced. See [PrimeSplit.lean](PrimeSplit.lean) and the [proof](../../../notes/review/Problem20.md#10-constructing-a-perfectoid-cyclic-splitting-cover-in-lean).
 

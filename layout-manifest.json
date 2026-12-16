@@ -1270,7 +1270,7 @@
       "number": 18,
       "title": "The trace test on a completed tower",
       "status": "partial",
-      "scope": "Lean proves global finite étale representability of the underlying set sheaf of a finite local system on the full small analytic étale site, starting with arbitrary étale trivializations. It constructs frame towers on the finite étale site and on the full site given finite étale trivializations. The trace test applies on connected bases with p invertible or zero.",
+      "scope": "Lean constructs the analytic frame tower from locally constant finite free levels on the full small analytic étale site, with arbitrary étale trivializations and locally surjective transitions. Finite étale representability holds without connectedness. The frame and trace theorem assumes connected Spec of the base and p invertible or zero.",
       "challenge": "LocalPerfectoid/Questions/Q18/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q18/Solution.lean",
       "proof_modules": [
@@ -1348,6 +1348,15 @@
         "LocalPerfectoid/Questions/Q18/OnTests.lean",
         "LocalPerfectoid/Questions/Q18/BaseModel.lean",
         "LocalPerfectoid/Questions/Q18/LiftTest.lean",
+        "LocalPerfectoid/Questions/Q18/ConnectedSplit.lean",
+        "LocalPerfectoid/Questions/Q18/SheetsPull.lean",
+        "LocalPerfectoid/Questions/Q18/Labels.lean",
+        "LocalPerfectoid/Questions/Q18/AdditiveLabels.lean",
+        "LocalPerfectoid/Questions/Q18/Splits.lean",
+        "LocalPerfectoid/Questions/Q18/LocalSystem.lean",
+        "LocalPerfectoid/Questions/Q18/FullFrame.lean",
+        "LocalPerfectoid/Questions/Q18/FramePoint.lean",
+        "LocalPerfectoid/Questions/Q18/FrameCross.lean",
         "LocalPerfectoid/Questions/Q18/Completion.lean"
       ],
       "solution_declarations": [
@@ -1361,7 +1370,7 @@
       "number": 20,
       "title": "Seminormal integral extensions",
       "status": "partial",
-      "scope": "Lean proves Swan seminormality of every complete Hausdorff perfectoid Tate ring and uniform completion for integral Swan extensions in characteristic p or with equations split by perfectoid finite-group covers. When p is invertible it constructs such covers from arbitrary cyclic splitting algebras of order p, including nonreduced ones. It also treats tame radicals, integral quadratic equations and full Kummer algebras of units. General nonsplit extensions remain.",
+      "scope": "Lean proves Swan seminormality of complete Hausdorff perfectoid Tate rings, an exact Frobenius criterion before completion, and uniform completion for integral Swan extensions in characteristic p or with equations split by perfectoid finite-group covers. With p invertible it treats arbitrary cyclic splitting algebras of order p, tame radicals, quadratic equations and Swan quotients of a single radical equation of degree p with arbitrary radicand. General nonsplit extensions remain.",
       "challenge": "LocalPerfectoid/Questions/Q20/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q20/Solution.lean",
       "proof_modules": [
@@ -1477,7 +1486,17 @@
         "LocalPerfectoid/Questions/Q20/CompleteAction.lean",
         "LocalPerfectoid/Questions/Q20/CyclicGroup.lean",
         "LocalPerfectoid/Questions/Q20/PrimeCover.lean",
-        "LocalPerfectoid/Questions/Q20/PrimeSplit.lean"
+        "LocalPerfectoid/Questions/Q20/PrimeSplit.lean",
+        "LocalPerfectoid/Questions/Q20/Reverse.lean",
+        "LocalPerfectoid/Questions/Q20/CompletionCriterion.lean",
+        "LocalPerfectoid/Questions/Q20/CyclicRadical.lean",
+        "LocalPerfectoid/Questions/Q20/KummerDescent.lean",
+        "LocalPerfectoid/Questions/Q20/CycloAction.lean",
+        "LocalPerfectoid/Questions/Q20/CycloTopology.lean",
+        "LocalPerfectoid/Questions/Q20/CycloPlus.lean",
+        "LocalPerfectoid/Questions/Q20/CycloGenerator.lean",
+        "LocalPerfectoid/Questions/Q20/RadicalDescent.lean",
+        "LocalPerfectoid/Questions/Q20/Radical.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question20.solution",
@@ -1597,7 +1616,7 @@
       "number": 25,
       "title": "Perfectoid dynamical towers",
       "status": "partial",
-      "scope": "Lean proves a finite coordinate test with depth independent of the finite endomorphism for globally dense affinoid tilde-limits on strict affinoids over perfectoid fields. The bounded generic-field test holds for equivariant models where an iterate kills the nilpotent directions of the special fibre, including after finite scalar extension of an iterate image. The classical distinguished-presentation theorem and the general rigid-space comparison remain outside the proof.",
+      "scope": "Lean proves a finite coordinate test on strict affinoids for globally dense affinoid tilde-limits. The bounded generic-field condition can be computed on any invariant polynomial presentation. It suffices if some iterate kills the nilpotent directions of the model, including after finite scalar extension of an iterate image. The distinguished-presentation theorem over the completed algebraic closure and the general rigid-space comparison remain outside the proof.",
       "challenge": "LocalPerfectoid/Questions/Q25/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q25/Solution.lean",
       "proof_modules": [
@@ -1667,7 +1686,12 @@
         "LocalPerfectoid/Questions/Q25/FormalPolynomial.lean",
         "LocalPerfectoid/Questions/Q25/FormalChain.lean",
         "LocalPerfectoid/Questions/Q25/FormalOrbit.lean",
-        "LocalPerfectoid/Questions/Q25/FormalExtension.lean"
+        "LocalPerfectoid/Questions/Q25/FormalExtension.lean",
+        "LocalPerfectoid/Questions/Q25/FormalImage.lean",
+        "LocalPerfectoid/Questions/Q25/FormalFinite.lean",
+        "LocalPerfectoid/Questions/Q25/FormalGeneric.lean",
+        "LocalPerfectoid/Questions/Q25/FormalIterate.lean",
+        "LocalPerfectoid/Questions/Q25/FormalFinal.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question25.solution"
