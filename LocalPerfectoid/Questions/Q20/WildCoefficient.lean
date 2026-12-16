@@ -65,15 +65,16 @@ lemma fixed_power (K : Ideal T) (hK : (p:T) ∈ K) (z : T)
       hu.val_inv_mul,map_one,map_one,one_mul]
 
 variable [CommRing B] [Algebra T B] [IsIntegrallyClosedIn T B]
-    (hB : IsUnit (p:B)) (D : Data p S)
+    (D : Scale p S) (hB : IsUnit (algebraMap T B (algebraMap S T (D.t 0))))
 
 include hc hm hB in
-theorem fixed_root (e n : ℕ) (z : T) (hz : ∀ s : G, s • z - z ∈ stage D T e (n+a)) :
+theorem fixed_root_at (e n : ℕ) (z : T) (hz : ∀ s : G, s • z - z ∈ stage D T e (n+a)) :
     Good (p^n) (j (D.t (e+a))) z := by
   obtain ⟨b,hb⟩ := fixed_power (S := S) hc hm _ (p_mem D e (n+a)) z hz
   obtain ⟨y,hy⟩ := hb 1
   rw [mul_one] at hy
-  obtain ⟨x,c,hx⟩ := Fourier.Deep.approx_pow D b (n+a)
+  obtain ⟨D₀⟩ := data_of_integral p S
+  obtain ⟨x,c,hx⟩ := Fourier.Deep.approx_pow D₀ b (n+a)
   have hx' : j (D.t e) ∣ j b - (j x)^(p^(n+a)) := by
     rw [← hx,map_add,map_pow,map_mul,map_natCast,add_sub_cancel_left]
     exact dvd_mul_of_dvd_left (divides D e) _
@@ -84,8 +85,8 @@ theorem fixed_root (e n : ℕ) (z : T) (hz : ∀ s : G, s • z - z ∈ stage D 
     exact dvd_sub (dvd_add hy hx') (dvd_mul_of_dvd_left (divides D e) _)
   refine ⟨y+j x,?_⟩
   apply (IsIntegrallyClosedIn.pow_dvd_pow_iff (pow_ne_zero a hp.out.ne_zero)
-    (Tame.regular D j hB (e+a))).mp
-  rw [← map_pow,Fourier.Deep.shift_pow]
+    (isUnit_of_dvd_unit (_root_.map_dvd (algebraMap T B) (divides_zero D (e+a))) hB)).mp
+  rw [← map_pow,Scale.shift]
   let I := Ideal.span {j (D.t e)}
   let r := Ideal.Quotient.mk I
   apply Ideal.mem_span_singleton.mp
@@ -100,6 +101,12 @@ theorem fixed_root (e n : ℕ) (z : T) (hz : ∀ s : G, s • z - z ∈ stage D 
     change r _ = 0
     rw [map_pow,map_sub,sub_pow_char_pow,← map_pow,← map_pow,sub_eq_zero]
     exact Ideal.Quotient.eq.mpr (Ideal.mem_span_singleton.mpr hh)
+
+include hc hm in
+theorem fixed_root (hu : IsUnit (p:B)) (E : Data p S) (e n : ℕ) (z : T)
+    (hz : ∀ s : G, s • z - z ∈ stage (ofData E) T e (n+a)) :
+    Good (p^n) (j (E.t (e+a))) z :=
+  fixed_root_at hc hm (ofData E) (Tame.regular E j hu 0) e n z hz
 
 end ScottishTwenty.Separation.Wild
 end

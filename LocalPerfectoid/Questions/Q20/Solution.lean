@@ -26,6 +26,8 @@ public import LocalPerfectoid.Questions.Q20.FiniteQuestion
 public import LocalPerfectoid.Questions.Q20.SpecialCriterion
 public import LocalPerfectoid.Questions.Q20.DiffAction
 public import LocalPerfectoid.Questions.Q20.WildCriterion
+public import LocalPerfectoid.Questions.Q20.ContentCompletion
+public import LocalPerfectoid.Questions.Q20.RegularPermutation
 public import LocalPerfectoid.Questions.Q20.TwentyDescentCover
 public import LocalPerfectoid.Questions.Q20.TwentyImproved
 public import LocalPerfectoid.Questions.Q20.TwentyImprovedQuotients

@@ -2,7 +2,7 @@ module
 public import LocalPerfectoid.Questions.Q20.WildCoefficient
 public import LocalPerfectoid.Questions.Q20.WildCosets
 
-/-! # Uniform mixed-characteristic Frobenius from the fixed-point ideals -/
+/-! # Uniform Frobenius from the fixed-point ideals -/
 
 @[expose] public section
 noncomputable section
@@ -14,7 +14,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {T S G B : Type} [CommRing T] [CommRing S
 local notation "I" => differences T
 local notation "j" => algebraMap S T
 
-private lemma weaken (D : Data p S) (e n a : ℕ) :
+private lemma weaken (D : Scale p S) (e n a : ℕ) :
     stage D T e (n+a) ≤ stage D T (e+a) n := by
   apply le_trans _ (stage_le D n (Nat.le_add_right e a))
   intro d hd x
@@ -23,7 +23,7 @@ private lemma weaken (D : Data p S) (e n a : ℕ) :
   exact ⟨_,hy⟩
 
 private lemma outside [DecidableEq G] (y : G → T) (U : Finset G)
-    (s : G) (hs : s ∉ U) (D : Data p S) (e n a : ℕ)
+    (s : G) (hs : s ∉ U) (D : Scale p S) (e n a : ℕ)
     (he : cutoff y Uᶜ 1 * (y s - s • y s) ∈ stage D T e (n+a)) :
     ((cutoff y Uᶜ 1)^(p^n))^2 ∈ stage D T (e+a) n := by
   have hd : y s - s • y s ∣ cutoff y Uᶜ 1 := by
@@ -38,7 +38,7 @@ private lemma outside [DecidableEq G] (y : G → T) (U : Finset G)
 variable [Algebra.IsInvariant S T G] [SMulCommClass G S T]
     [IsIntegralPerfectoid p S] {a m : ℕ} (hc : Fintype.card G = p^a*m) (hm : ¬p ∣ m)
     [CommRing B] [Algebra T B] [IsIntegrallyClosedIn T B]
-    (hB : IsUnit (p:B)) (D : Data p S)
+    (D : Scale p S) (hB : IsUnit (algebraMap T B (algebraMap S T (D.t 0))))
 
 include hc hm hB in
 private lemma cutoff_stage [DecidableEq G] (y : G → T) (U : Finset G) (ho : 1 ∈ U)
@@ -54,7 +54,7 @@ private lemma cutoff_stage [DecidableEq G] (y : G → T) (U : Finset G) (ho : 1 
         inv_mem' := fun hs ↦ hi _ hs }
       exact coset_power (stage D T e (n+a)) (fun s x hx ↦ stage_smul D _ _ s hx)
         U H (fun _ ↦ Iff.rfl) y hd n hn (j (D.t (e+a))) (divides D _)
-        (fixed_root hc hm hB D e n)
+        (fixed_root_at hc hm D hB e n)
     push Not at hi
     obtain ⟨s,hs,hs'⟩ := hi
     apply outside y U _ hs' D e n a
@@ -70,7 +70,7 @@ include hc hm hB in
 set_option maxHeartbeats 750000 in
 /-- The loss of precision is at most one p-part of the group order per
 inductive step, independently of the requested depth of Frobenius. -/
-theorem bound (h : Saturated p G T) (n : ℕ) (hn : 0 < n) (x : T) :
+theorem bound_at (h : SaturatedAt p G (j (D.t 0))) (n : ℕ) (hn : 0 < n) (x : T) :
     Good (p^n) (j (D.t (Fintype.card G * a))) x := by
   classical
   have hU (U : Finset G) (ho : 1 ∈ U) (n : ℕ) (hn : 0 < n) :
@@ -83,9 +83,9 @@ theorem bound (h : Saturated p G T) (n : ℕ) (hn : 0 < n) (x : T) :
         unfold e
         rw [← Nat.succ_mul,show (U.card-1).succ=U.card by omega]
       rw [he]
-      apply prod_iter h _ n _ (p_mem D _ _)
+      apply prod_iter_at h (divides D 0) _ n _ (zero_mem_stage D _ _)
       intro y
-      apply cutoff_stage hc hm hB D y U ho e n hn
+      apply cutoff_stage hc hm D hB y U ho e n hn
       intro s hs z
       by_cases hs' : s = 1
       · rw [hs',one_smul,sub_self,mul_zero]
@@ -99,8 +99,31 @@ theorem bound (h : Saturated p G T) (n : ℕ) (hn : 0 < n) (x : T) :
     hU univ (mem_univ _) n hn (by simp)
   simpa only [card_univ,one_mul] using ht x
 
-include hB D in
-theorem roots (h : Saturated p G T) : ∀ x : T, Good p (p:T) x := by
+include hB in
+theorem roots_at (h : SaturatedAt p G (j (D.t 0))) :
+    ∀ x : T, Good p (j (D.t 0)) x := by
+  obtain ⟨a,m,hm,hc⟩ := Nat.exists_eq_pow_mul_and_not_dvd
+    (Fintype.card_pos (α := G)).ne' p hp.out.ne_one
+  let e := Fintype.card G * a
+  apply Split.change_precision (u := j (D.t (e+1))) (divides D 0) _ (p^e)
+  · have h := D.shift 0 e
+    rw [Nat.zero_add] at h
+    rw [← map_pow,D.roots,← map_pow,h]
+  rw [← map_pow,D.roots]
+  intro x
+  simpa only [Good,e,pow_one] using bound_at hc hm D hB h 1 (by decide) x
+
+include hc hm in
+theorem bound (hu : IsUnit (p:B)) (E : Data p S) (h : Saturated p G T)
+    (n : ℕ) (hn : 0 < n) (x : T) : Good (p^n) (j (E.t (Fintype.card G * a))) x := by
+  refine bound_at (G := G) hc hm (ofData E) (Tame.regular E j hu 0) ?_ n hn x
+  intro s
+  refine (h s).trans (Ideal.span_le.mpr ?_)
+  rintro _ (rfl|hx)
+  · exact Ideal.mem_of_dvd _ (divides (ofData E) 0) (Ideal.subset_span (Set.mem_insert _ _))
+  exact Ideal.subset_span (Set.mem_insert_of_mem _ hx)
+
+theorem roots (hB : IsUnit (p:B)) (D : Data p S) (h : Saturated p G T) : ∀ x : T, Good p (p:T) x := by
   obtain ⟨a,m,hm,hc⟩ := Nat.exists_eq_pow_mul_and_not_dvd
     (Fintype.card_pos (α := G)).ne' p hp.out.ne_one
   let e := Fintype.card G * a

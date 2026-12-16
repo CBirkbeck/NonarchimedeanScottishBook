@@ -40,6 +40,7 @@ def pull : Sections P V →+* LocalSections S Q U :=
     S.isRingOfIntegralElements.isPowerBounded_of_mem (hs.isSheaf Q hQ) V ≫
     presentationLimitMap h).hom.val
 
+omit [CompleteSpace A] [IsUniformAddGroup B] [CompleteSpace B] [T2Space B] in
 theorem pull_cont : Continuous (pull S hs Q hQ P φ hc hp h) :=
   (presentationLimitComap (P := P) (P' := Q) φ hc hp
     S.isRingOfIntegralElements.isPowerBounded_of_mem (hs.isSheaf Q hQ) V ≫

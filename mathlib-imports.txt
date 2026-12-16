@@ -204,6 +204,7 @@ Mathlib.Algebra.Homology.ShortComplex.PreservesHomology
 Mathlib.Algebra.Homology.ShortComplex.ShortExact
 Mathlib.Algebra.Homology.Single
 Mathlib.Algebra.Homology.SingleHomology
+Mathlib.Algebra.IsPrimePow
 Mathlib.Algebra.Module.BigOperators
 Mathlib.Algebra.Module.Defs
 Mathlib.Algebra.Module.Equiv.Basic
@@ -762,6 +763,7 @@ Mathlib.Data.Nat.Factorial.BigOperators
 Mathlib.Data.Nat.Factorial.NatCast
 Mathlib.Data.Nat.Factorization.Basic
 Mathlib.Data.Nat.Factorization.Defs
+Mathlib.Data.Nat.Factorization.Induction
 Mathlib.Data.Nat.Find
 Mathlib.Data.Nat.GCD.Basic
 Mathlib.Data.Nat.ModEq
@@ -858,6 +860,8 @@ Mathlib.GroupTheory.PGroup
 Mathlib.GroupTheory.Perm.Basic
 Mathlib.GroupTheory.Perm.Closure
 Mathlib.GroupTheory.Perm.Cycle.Basic
+Mathlib.GroupTheory.Perm.Cycle.PossibleTypes
+Mathlib.GroupTheory.Perm.Cycle.Type
 Mathlib.GroupTheory.Perm.DomMulAct
 Mathlib.GroupTheory.Perm.Fin
 Mathlib.GroupTheory.Perm.List

@@ -16,10 +16,14 @@ of differences. -/
 def Saturated (p : ℕ) (G T : Type) [Group G] [CommRing T] [MulSemiringAction G T] : Prop :=
   ∀ s : G, differences T s ≤ Ideal.span (insert (p:T) (Set.range (fun x : T ↦ (x - s • x)^p)))
 
-variable [hp : Fact p.Prime]
+/-- Fixed-point ideal generation at one precision in the lattice. -/
+def SaturatedAt (p : ℕ) (G : Type) [Group G] [MulSemiringAction G T] (v : T) : Prop :=
+  ∀ s : G, differences T s ≤ Ideal.span (insert v (Set.range (fun x : T ↦ (x - s • x)^p)))
+
+variable [hp : Fact p.Prime] {v : T}
 
 omit hp in
-private lemma saturated_le (h : Saturated p G T) {K : Ideal T} (hK : (p:T) ∈ K)
+private lemma saturated_le (h : SaturatedAt p G v) {K : Ideal T} (hK : v ∈ K)
     (s : G) (hs : ∀ x : T, (x - s • x)^p ∈ K) : differences T s ≤ K := by
   apply (h s).trans
   apply Ideal.span_le.mpr
@@ -43,29 +47,33 @@ private lemma sub_power (x y : T) : (p:T) ∣ (x-y)^p - (x^p-y^p) := by
   rw [show (x-y)^p-(x^p-y^p) = -(p:T)*((x-y)*y*a) by rw [ha];ring]
   exact dvd_mul_of_dvd_left (dvd_neg.mpr (dvd_refl _)) _
 
-lemma saturated_of_roots (h : ∀ x : T, Good p (p:T) x) : Saturated p G T := by
+lemma saturatedAt_of_roots (hv : v ∣ (p:T)) (hf : ∀ s : G, s • v = v)
+    (h : ∀ x : T, Good p v x) : SaturatedAt p G v := by
   intro s
   apply Ideal.span_le.mpr
   rintro _ ⟨x,rfl⟩
   obtain ⟨y,hy⟩ := h x
   have hy' := map_dvd (MulSemiringAction.toRingHom G T s) hy
-  rw [map_natCast,map_sub,map_pow] at hy'
-  change (p:T) ∣ s • x - (s • y)^p at hy'
-  have hd : (p:T) ∣ (x-s • x)-(y-s • y)^p := by
-    convert dvd_sub (dvd_sub hy hy') (sub_power (p := p) y (s • y)) using 1
+  rw [map_sub,map_pow,show (MulSemiringAction.toRingHom G T s) v = v from hf s] at hy'
+  change v ∣ s • x - (s • y)^p at hy'
+  have hd : v ∣ (x-s • x)-(y-s • y)^p := by
+    convert dvd_sub (dvd_sub hy hy') (hv.trans (sub_power (p := p) y (s • y))) using 1
     ring
-  have hk : (p:T) ∈ Ideal.span (insert (p:T) (Set.range (fun z : T ↦ (z-s • z)^p))) :=
+  have hk : v ∈ Ideal.span (insert v (Set.range (fun z : T ↦ (z-s • z)^p))) :=
     Ideal.subset_span (Set.mem_insert _ _)
   change x - s • x ∈ _
-  let J := Ideal.span (insert (p:T) (Set.range (fun z : T ↦ (z-s • z)^p)))
+  let J := Ideal.span (insert v (Set.range (fun z : T ↦ (z-s • z)^p)))
   have he : (y-s • y)^p ∈ J := Ideal.subset_span (Set.mem_insert_of_mem _ ⟨y,rfl⟩)
   change x - s • x ∈ J
   simpa only [sub_add_cancel] using J.add_mem (J.mem_of_dvd hd hk) he
 
-private lemma strengthen (h : Saturated p G T) {K : Ideal T} (hK : (p:T) ∈ K)
+lemma saturated_of_roots (h : ∀ x : T, Good p (p:T) x) : Saturated p G T :=
+  saturatedAt_of_roots (G := G) (dvd_refl _) (fun s ↦ map_natCast (MulSemiringAction.toRingHom G T s) p) h
+
+private lemma strengthen (h : SaturatedAt p G v) (hv : v ∣ (p:T)) {K : Ideal T} (hK : v ∈ K)
     (s : G) (hs : ∀ x : T, ((x - s • x) ^ p)^2 ∈ K) : differences T s ≤ K := by
   let r := Ideal.Quotient.mk K
-  have hz : (p:T ⧸ K) = 0 := by rw [← map_natCast r];exact Ideal.Quotient.eq_zero_iff_mem.mpr hK
+  have hz : (p:T ⧸ K) = 0 := by rw [← map_natCast r];exact Ideal.Quotient.eq_zero_iff_mem.mpr (K.mem_of_dvd hv hK)
   cases subsingleton_or_nontrivial (T ⧸ K) with
   | inl hc =>
     intro x _
@@ -74,7 +82,7 @@ private lemma strengthen (h : Saturated p G T) {K : Ideal T} (hK : (p:T) ∈ K)
     have : CharP (T ⧸ K) p := (CharP.charP_iff_prime_eq_zero hp.out).mpr hz
     have hle : differences T s ≤ RingHom.ker ((frobenius (T ⧸ K) p).comp r) := by
       apply saturated_le h
-      · rw [RingHom.mem_ker,RingHom.comp_apply,map_natCast,hz,map_zero]
+      · rw [RingHom.mem_ker,RingHom.comp_apply,Ideal.Quotient.eq_zero_iff_mem.mpr hK,map_zero]
       intro x
       rw [RingHom.mem_ker,RingHom.comp_apply,frobenius_def,← map_pow]
       exact Ideal.Quotient.eq_zero_iff_mem.mpr (K.mem_of_dvd (pow_dvd_pow _ hp.out.two_le) (hs x))
@@ -84,7 +92,7 @@ private lemma strengthen (h : Saturated p G T) {K : Ideal T} (hK : (p:T) ∈ K)
     rw [RingHom.mem_ker,RingHom.comp_apply,frobenius_def,← map_pow] at hx
     exact Ideal.Quotient.eq_zero_iff_mem.mp hx
 
-lemma prod_le (h : Saturated p G T) {K : Ideal T} (hK : (p:T) ∈ K) (U : Finset G)
+lemma prod_le_at (h : SaturatedAt p G v) (hv : v ∣ (p:T)) {K : Ideal T} (hK : v ∈ K) (U : Finset G)
     (hU : ∀ y : G → T, ((∏ g ∈ U, (y g - g • y g))^p)^2 ∈ K) :
     (∏ g ∈ U, differences T g) ≤ K := by
   classical
@@ -99,7 +107,7 @@ lemma prod_le (h : Saturated p G T) {K : Ideal T} (hK : (p:T) ∈ K) (U : Finset
     apply Ideal.mul_le.mpr
     intro a ha b hb
     apply Ideal.mem_colon_span_singleton.mp
-    apply strengthen h (K := K.colon (Ideal.span {b})) (Ideal.mem_colon_span_singleton.mpr
+    apply strengthen h hv (K := K.colon (Ideal.span {b})) (Ideal.mem_colon_span_singleton.mpr
       (K.mul_mem_right _ hK)) g _ ha
     intro x
     rw [Ideal.mem_colon_span_singleton,mul_comm]
@@ -115,6 +123,11 @@ lemma prod_le (h : Saturated p G T) {K : Ideal T} (hK : (p:T) ∈ K) (U : Finset
       intro i hi
       rw [Function.update_of_ne (show i ≠ g from fun e ↦ hg (e ▸ hi))]
     rwa [he] at hh
+
+lemma prod_le (h : Saturated p G T) {K : Ideal T} (hK : (p:T) ∈ K) (U : Finset G)
+    (hU : ∀ y : G → T, ((∏ g ∈ U, (y g - g • y g))^p)^2 ∈ K) :
+    (∏ g ∈ U, differences T g) ≤ K :=
+  prod_le_at h (dvd_refl _) hK U hU
 
 end ScottishTwenty.Separation
 end
