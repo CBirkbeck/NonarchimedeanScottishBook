@@ -120,6 +120,8 @@ For this family [the pro-étale sheaf calculation](notes/review/Problem16.md#the
 
 ## 20. Integral seminormal extensions
 
+For $p$ invertible the uniform completion theorem holds for integral Swan extensions with a cyclic action of prime period or of any positive period coprime to $p$, with the base as fixed ring. No roots of unity are assumed. It also holds for the seminormalization of any quotient of $A[X]/(X^p-a)$, including with arbitrary kernel. See the [theorem](LocalPerfectoid/Questions/Q20/TameGeneral.lean) and [proof](notes/review/Problem20.md#12-seminormalization-and-arbitrary-support).
+
 For $p$ invertible, any integral Swan-seminormal quotient of $A[X]/(X^p-a)$ has perfectoid uniform completion. The radicand $a\in A$ is arbitrary. No primitive roots of unity are required. See the [theorem](LocalPerfectoid/Questions/Q20/Radical.lean) and [proof](notes/review/Problem20.md#11-frobenius-before-completion-and-an-arbitrary-radical).
 
 With $p$ invertible, Lean constructs perfectoid covers from ordinary cyclic splitting algebras of order $p$ with fixed ring the base. These algebras may vary with the element and may be ramified or nonreduced. See the [theorem](LocalPerfectoid/Questions/Q20/PrimeSplit.lean) and [proof](notes/review/Problem20.md#10-constructing-a-perfectoid-cyclic-splitting-cover-in-lean).
@@ -148,6 +150,8 @@ The [sharp principal-ideal estimate](notes/Problem20Tame.md) gives $h^q\equiv t_
 
 ## 18. Traces in a tower
 
+Under the connected-base hypotheses the natural frame equivalences hold on every small étale test object, including disconnected tests. The transition maps on frames are coefficient reduction. See the [theorem](LocalPerfectoid/Questions/Q18/FullSystem.lean) and [proof](notes/Problem18Adic.md#frame-functor-on-the-entire-small-étale-site).
+
 For a complete Hausdorff stably uniform Tate pair with connected $\operatorname{Spec} A$ and $p$ invertible or zero, the frame tower and trace criterion now start with arbitrary étale trivializations of each finite free level and locally surjective transitions. See the [theorem](LocalPerfectoid/Questions/Q18/LocalSystem.lean) and [proof](notes/Problem18Adic.md#splitting-and-the-frame-tower).
 
 Over a complete Hausdorff stably uniform Tate pair, the underlying set sheaf of every finite local system of abelian groups with fixed fibre on the full small analytic étale site is represented by a finite étale pair. This holds on disconnected bases. See the [theorem](LocalPerfectoid/Questions/Q18/LiftTest.lean) and [proof](notes/Problem18Adic.md#descent-on-arbitrary-small-étale-tests).
@@ -159,6 +163,8 @@ The spectral version uses the original complete normed Tate rings with power-mul
 The [global presentation theorem](notes/Problem18Patching.md) constructs a single finite étale Huber pair for any target-locally finite étale adic morphism over a complete Hausdorff stably uniform Tate pair. Laurent descent recovers the prescribed local models with their topologies and plus rings. [The frame theorem](notes/Problem18Adic.md#from-sheaves-on-the-finite-étale-site-to-the-analytic-frame-tower) now starts with sheaves on the finite étale site of the adic base. It recovers continuous monodromy from individual free finite fibres and epimorphic transitions. The full small étale site is treated via finite étale trivializations constructed at each level. Arbitrary étale trivializations refine to rational neighbourhoods with finite étale surjections followed by ordinary open covers. Finite étale descent of representability on finite étale tests is proved. [Ordinary open gluing](notes/Problem18Adic.md#ordinary-gluing-and-local-models-for-arbitrary-finite-local-systems) now yields representing models on these surjections, tested against arbitrary étale objects. Descent on arbitrary small étale tests then gives the global representing pair.
 
 ## 25. A bound for permuted components
+
+For a strict affinoid domain over a perfectoid field of characteristic $p$ and a finite injective endomorphism, the bounded generic-field test on the canonical reduction is equivalent to existence of a globally dense perfectoid affinoid tilde-limit. See the [theorem](LocalPerfectoid/Questions/Q25/PowerDomain.lean) and [proof](notes/Problem25Affinoid.md#equal-characteristic-via-power-coordinates).
 
 An invariant presentation with initial ideal $J$ computes the generic-field test on the polynomial quotient by $\sqrt J$. A positive power preserves the test as well as existence of a globally dense perfectoid affinoid tilde-limit. See the [theorem](LocalPerfectoid/Questions/Q25/FormalFinal.lean) and [proof](notes/Problem25Affinoid.md#computing-the-field-test-on-the-polynomial-model).
 

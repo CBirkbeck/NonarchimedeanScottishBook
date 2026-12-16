@@ -1,6 +1,8 @@
 # Problem 25 — Perfectoid dynamical towers
 
-Lean proves a finite coordinate test on strict affinoids for globally dense affinoid tilde-limits. The bounded generic-field condition can be computed on any invariant polynomial presentation. It suffices if some iterate kills the nilpotent directions of the model, including after finite scalar extension of an iterate image. The distinguished-presentation theorem over the completed algebraic closure and the general rigid-space comparison remain outside the proof.
+Lean proves a finite coordinate test on strict affinoids for globally dense affinoid tilde-limits. Over a perfectoid field of characteristic p the bounded reduction criterion holds for all strict affinoid domains and finite injective endomorphisms. For general affinoids the generic-field test is computable on invariant polynomial models and suffices if some iterate kills nilpotent directions. The general rigid-space comparison remains outside the proof.
+
+For a strict affinoid domain over a perfectoid field of characteristic $p$ and a finite injective endomorphism, the bounded generic-field test on the canonical reduction is equivalent to existence of a globally dense perfectoid affinoid tilde-limit. See [PowerDomain.lean](PowerDomain.lean) and the [proof](../../../notes/Problem25Affinoid.md#equal-characteristic-via-power-coordinates).
 
 An invariant presentation with initial ideal $J$ computes the generic-field test on the polynomial quotient by $\sqrt J$. A positive power preserves the test as well as existence of a globally dense perfectoid affinoid tilde-limit. See [FormalFinal.lean](FormalFinal.lean) and the [proof](../../../notes/Problem25Affinoid.md#computing-the-field-test-on-the-polynomial-model).
 

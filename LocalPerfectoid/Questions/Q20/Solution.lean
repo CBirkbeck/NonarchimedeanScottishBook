@@ -13,6 +13,8 @@ public import LocalPerfectoid.Questions.Q20.PrimeAction
 public import LocalPerfectoid.Questions.Q20.SwanLimit
 public import LocalPerfectoid.Questions.Q20.PrimeSplit
 public import LocalPerfectoid.Questions.Q20.Radical
+public import LocalPerfectoid.Questions.Q20.RadicalFibres
+public import LocalPerfectoid.Questions.Q20.TameGeneral
 public import LocalPerfectoid.Questions.Q20.TwentyDescentCover
 public import LocalPerfectoid.Questions.Q20.TwentyImproved
 public import LocalPerfectoid.Questions.Q20.TwentyImprovedQuotients

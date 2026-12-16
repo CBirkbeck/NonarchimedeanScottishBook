@@ -303,3 +303,87 @@ Now assume $A$ complete Hausdorff perfectoid and $p$ invertible. Let $B=A[b]$ be
 * Apply the first step over $E$. The preceding reflection result gives surjective Frobenius modulo $p$ on the common integral closure in $D$. [Cyclotomic descent](../../LocalPerfectoid/Questions/Q20/CycloDescent.lean) gives the same result for $T$. The precompletion criterion concludes.
 
 Here the Swan condition is imposed on the monogenic quotient itself. An arbitrary seminormalization of such a quotient may have further generators.
+
+## 12. Seminormalization and arbitrary support
+
+### The full radical algebra and its seminormalization
+
+Let \(C\to B\) be integral with nil kernel such that each element of \(B\)
+has a single rational value on the entire reduced fibre at every prime of
+\(C\). These conditions are `Subintegral`. For each Swan-seminormal ring
+\(P\), every map \(C\to P\) extends uniquely to \(B\). Indeed, first
+extend to the product of algebraic closures of the residue fields of \(P\),
+then take the integral closure of \(P\) in that product. The reduced-fibre
+condition transports by contraction of primes, and `integral_descent`
+returns the extended values to \(P\). Uniqueness holds for any reduced
+target by passing to residue fields. A concrete object `SwanObject.ring C`
+is obtained by imposing the reduced-fibre condition on the integral closure
+of \(C\) in the product of its residue fields. It satisfies Swan's condition,
+and `SwanObject.universal` proves the mapping property.
+
+A cyclic action on \(C\) thus extends to the seminormalization, preserving the
+period. To control its fixed elements we embed the seminormalization into
+the equivariant Swan enlargement of `Envelope.cyclic`. The map is injective
+because the original map kills precisely nilpotents and every geometric
+point extends uniquely. Equivariance follows from uniqueness. In particular
+the larger fixed ring has no new elements. Cyclotomic base change preserves
+the required lifting and uniqueness properties, by the two compatible
+root-adjunction universal properties (`Cyclo.base_swanMap`).
+
+For a complete Hausdorff perfectoid Tate ring \(A\) with \(p\) invertible
+and any \(a\in A\), `SwanObject.perfectoid_radical` proves perfectoid
+uniform completion for the seminormalization of \(A[X]/(X^p-a)\), even
+if the original algebra has nilpotents. The more general
+`perfectoid_subintegral_radical` accepts any Swan-seminormal target of a
+subintegral map from this algebra. The nil-kernel hypothesis here refers
+to the full radical algebra.
+
+### Removing full support
+
+The full-support assumption can be dropped. Suppose \(b\in B\) satisfies
+\(b^p=a\) with \(a\in A\), and every element of \(B\) has a single
+rational value on each reduced fibre over \(A[b]\). The map from the
+full radical algebra to \(B\) can now have arbitrary kernel.
+
+The key analytic observation is `Image.dense`. A uniform complete
+Hausdorff Tate ring receiving a continuous dense map from a perfectoid
+ring is perfectoid. Approximate a power-bounded target element by a
+source element, whose bound need only hold in the target. Relative sharp
+approximation gives an equally close element carrying compatible roots
+after multiplication by an integral unit. Correct that unit using
+Frobenius in the source. This produces the required root modulo the
+image of the chosen pseudo-uniformizer. Applied to the closed image,
+this shows the closed image is itself Swan-seminormal.
+
+In general let \(C\to B\) be any homomorphism of integral \(A\)-algebras
+with perfectoid uniform completion of \(C\). If its image contains a
+subring \(D\) over which \(B\) is subintegral, the closed image of
+\(\widehat C\) in \(\widehat B\) contains the image of \(D\).
+The latter map thus extends to \(B\) by the Swan lifting property.
+Uniqueness in the reduced ring \(\widehat B\) identifies this extension
+with the completion map. Hence \(\widehat C\to\widehat B\) is dense,
+and the same analytic argument proves perfectoidness of \(\widehat B\).
+This is `perfectoid_of_subintegral_image`.
+
+Taking \(C\) to be the seminormalization of the full radical equation,
+the map to a Swan-seminormal \(B\) exists by universal lifting.
+Taking \(D=A[b]\) now proves `perfectoid_radical_fibres`. No finiteness
+of \(B\) or nonvanishing of the radicand is required.
+
+## 13. Tame cyclic actions without roots of unity
+
+Let $A$ be complete Hausdorff perfectoid with $p$ invertible, $B$ an integral Swan-seminormal algebra containing $A$, and $g$ an $A$-endomorphism of $B$ with $g^m=1$ and fixed ring $A$. For $m>0$ prime to $p$, [perfectoid_tame](../../LocalPerfectoid/Questions/Q20/TameGeneral.lean) proves perfectoid uniform completion. Together with the wild theorem this covers every prime period. No freeness of the action on points is required.
+
+Put $S=A^\circ$ and $T$ equal to its integral closure in $B$. The action restricts to $T$ with invariants $S$. In the product of algebraic closures of the residue fields of $B$, let $R$ be the integral closure of $T$. This is a reduced Swan-seminormal ring. The map $T\to R$ is injective and reflects divisibility by $p$. Indeed if $x/p$ belongs to $R$ for $x\in T$, then $x/p\in B$ is integral over $T$. Choose a primitive $m$-th root in each factor, giving $z\in R$. Write $w=(z^i)_{0\le i<m}$. Enlarge $T[w]\subset R^m$ to the [Swan lattice](../../LocalPerfectoid/Questions/Q20/TameTrace.lean) $L$ by the fibre condition of Section 10 over $T$. The sum of coordinates maps $L$ to $T$. For polynomials in $w$ this is the character sum formula. In general sum the defining congruence at each prime of $T$ and apply integral descent to the sum in $R$.
+
+For $b\in T$, put $c=b/m$ and $P_c(X)=\sum_{k<m}g^k(c)X^k$. Then $x=P_c(w)$ has sum $b$. The identity $wP_{g(c)}(w)=P_c(w)$ shows that
+$$
+ x^m=w^{\sum_{i<m}i}\prod_{i<m} P_{g^i(c)}(w).
+$$
+The product polynomial is fixed under $g$. Thus $x^m$ comes from $W=S[X]/(X^m-1)$. This [finite free algebra is integral perfectoid](../../LocalPerfectoid/Questions/Q20/RootPerfect.lean). On the power basis the substitution $X\mapsto X^q$ with $pq\equiv1\pmod m$ supplies exact roots, so one can use coefficientwise approximation over $S$.
+
+Apply the sharp approximation and fraction arguments of Section 9 over $W$ and $L$. For the same scalar $a$ from the compatible roots in $S$ and the same fixed exponent $N$ as in the tame precision bound, obtain $p\mid (a^r x-y^p)^N$ in $L$. For the sum $v\in T$ of the coordinates of $y$, [trace_error](../../LocalPerfectoid/Questions/Q20/TracePrecision.lean) gives
+$$
+ p\mid (a^r b-v^p)^{p^N}.
+$$
+Indeed raise the coordinate congruences to exponent $p^N\ge N$ modulo $p$, sum using Frobenius, then reflect divisibility from $R$. Now cancel powers and rescale in $T$ using integral closedness in $B$. This avoids any integral closedness assumption on $L$. The change of precision gives Frobenius surjectivity modulo $p$ in $T$, so Section 11 applies.

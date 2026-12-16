@@ -640,6 +640,7 @@ Mathlib.CategoryTheory.Sites.JointlySurjective
 Mathlib.CategoryTheory.Sites.LeftExact
 Mathlib.CategoryTheory.Sites.Limits
 Mathlib.CategoryTheory.Sites.LocallyBijective
+Mathlib.CategoryTheory.Sites.LocallySurjective
 Mathlib.CategoryTheory.Sites.Point.Category
 Mathlib.CategoryTheory.Sites.Point.Skyscraper
 Mathlib.CategoryTheory.Sites.PrecoverageToGrothendieck
@@ -1311,6 +1312,7 @@ Mathlib.RingTheory.RingHom.FaithfullyFlat
 Mathlib.RingTheory.RingHom.Finite
 Mathlib.RingTheory.RingHom.FinitePresentation
 Mathlib.RingTheory.RingHom.Flat
+Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 Mathlib.RingTheory.RootsOfUnity.Basic
 Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 Mathlib.RingTheory.SimpleModule.Basic

@@ -24,6 +24,8 @@ variable [Nontrivial A] [Nontrivial B] [UniformSpace (Ext p A)] [IsUniformAddGro
     [IsTopologicalRing (Ext p A)] [IsTateRing (Ext p A)] [CompleteSpace (Ext p A)]
     [T2Space (Ext p A)] [IsPerfectoidTateRing p (Ext p A)]
 
+omit [Nontrivial A] [IsUniformAddGroup (Ext p A)] [CompleteSpace (Ext p A)]
+  [T2Space (Ext p A)] [IsPerfectoidTateRing p (Ext p A)] in
 include hu in
 theorem from_extension (he : (plus A (D)).toSubring = (plus (E) (D)).toSubring)
     [Algebra.IsIntegral (E) (D)] {e : powerBoundedSubring (E)} {he' : IsPseudoUniformizer (e:E)}
