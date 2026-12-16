@@ -638,6 +638,7 @@ Mathlib.CategoryTheory.Sites.CoverPreserving
 Mathlib.CategoryTheory.Sites.Coverage
 Mathlib.CategoryTheory.Sites.DenseSubsite.Basic
 Mathlib.CategoryTheory.Sites.DenseSubsite.InducedTopology
+Mathlib.CategoryTheory.Sites.DenseSubsite.SheafEquiv
 Mathlib.CategoryTheory.Sites.EpiMono
 Mathlib.CategoryTheory.Sites.Equivalence
 Mathlib.CategoryTheory.Sites.GlobalSections
@@ -833,6 +834,7 @@ Mathlib.FieldTheory.Relrank
 Mathlib.FieldTheory.Separable
 Mathlib.FieldTheory.SeparableClosure
 Mathlib.FieldTheory.Tower
+Mathlib.Geometry.RingedSpace.Basic
 Mathlib.Geometry.RingedSpace.OpenImmersion
 Mathlib.Geometry.RingedSpace.PresheafedSpace
 Mathlib.Geometry.RingedSpace.PresheafedSpace.Gluing

@@ -3,6 +3,8 @@ module
 public import LocalPerfectoid.Questions.Q36.Challenge
 public import LocalPerfectoid.Shared.TameStatements
 public import LocalPerfectoid.Questions.Q36.Density
+public import LocalPerfectoid.Questions.Q36.Proper
+public import LocalPerfectoid.Questions.Q36.Distance
 
 @[expose] public section
 noncomputable section

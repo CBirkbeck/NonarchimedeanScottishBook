@@ -1,6 +1,8 @@
 # Problem 18 — The trace test on a completed tower
 
-Lean constructs the full finite étale frame tower and proves the trace criterion for locally constant finite free levels of fixed rank with successive sheaf quotients by powers of p on the small analytic étale site of a complete Hausdorff stably uniform Tate pair. It represents frames on all tests and compares the completed union with the inverse limit on spectra and rational opens. This agrees with local reduction of coefficients and with epimorphic transitions. The base can be disconnected and p can be a zero divisor.
+Starting with sheaf quotients by powers of p and locally finite free trivializations at cofinally many levels through each point, Lean constructs the full finite étale frame tower and proves the trace criterion for the completed union. This holds on the small analytic étale site of complete Hausdorff stably uniform Tate pairs with locally varying ranks and arbitrary p-torsion. The spectrum comparison includes rational opens.
+
+[The varying-rank frame theorem](CofinalQuotient.lean) constructs the finite étale frame tower, its natural equivalences on all tests and the trace test on the completed union. It starts with the sheaf cokernel conditions and finite free local trivializations at arbitrarily high levels through each point. Neither the ranks nor the chosen levels have to be constant. The total space convention here is the tower of full frames.
 
 [The sheaf quotient theorem](QuotientReduction.lean) starts with locally constant finite free levels of fixed rank and the actual cokernel of $p^{n+1}$ on level $n+1$ as level $n$. [The transition theorem](TransitionTest.lean) proves equivalence with epimorphic transitions and with simultaneous local trivializations in which the maps are coefficient reduction.
 

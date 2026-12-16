@@ -28,6 +28,8 @@ public import LocalPerfectoid.Questions.Q25.ModelCriterion
 public import LocalPerfectoid.Questions.Q25.ModelResidue
 public import LocalPerfectoid.Questions.Q25.AtlasCriterion
 public import LocalPerfectoid.Questions.Q25.PeriodicAtlas
+public import LocalPerfectoid.Questions.Q25.PerfectPeriodic
+public import LocalPerfectoid.Questions.Q25.TildeCriterion
 public import LocalPerfectoid.Questions.Q25.TwentyFivePoint
 public import LocalPerfectoid.Questions.Q25.TwentyFiveComponents
 public import LocalPerfectoid.Questions.Q25.TwentyFiveConductor

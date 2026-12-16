@@ -462,3 +462,77 @@ in the sense of Question 26 when the charts cover X. The statement applies
 to a prescribed cone, without assuming a global presentation of Y or a
 global affine model of X. It does not construct the cone for arbitrary
 endomorphisms of rigid spaces.
+
+### Perfectoidness of the actual space
+
+RationalEvaluation, PerfectOpen and PerfectPeriodic strengthen the test to
+an equivalence for perfectoidness of the space itself. There is no need to
+assume density on perfectoid charts, or even that uniform approximable
+charts are perfectoid.
+
+The key observation is that any point on a complete sheafy Tate affinoid
+open in a perfectoid space has perfectoid completed residue field. To see
+this, take such an open Spa(B,B⁺), and choose a perfectoid chart containing
+the point. Shrink the perfectoid chart rationally around the point inside
+Spa(B,B⁺), getting Spa(D,D⁺), then shrink Spa(B,B⁺) rationally inside
+Spa(D,D⁺), getting Spa(E,E⁺). The first shrink preserves perfectoidness.
+The second admits a continuous evaluation E → H into the completed
+residue field H computed in B, including for points of higher rank.
+The actual analytic maps B → D → E → H compose to the given evaluation.
+Fractions of B have dense image in H, so fractions of D also have dense
+image. This implies that H is perfectoid by the dense-fractions lemma.
+In particular the proof requires no assertion that B itself is perfectoid,
+which would be problematic in view of Problem 2.
+
+Applying the local scalar approximation theorem in the uniform charts
+gives pathwise power approximation whenever the space is perfectoid.
+Thus space_iff treats an arbitrary sheafy uniform atlas for a finite
+strict-affinoid dynamical tower. Theorem periodic_perfectoid_iff treats
+an arbitrary sheafy cone with periodic completely invariant affinoid
+cover and local scalar approximation over the corresponding preimages.
+The two statements use the actual Question 26 predicate IsPerfectoidSpace.
+When this holds the preimages are all perfectoid affinoid with jointly
+dense level maps, by ReturnChart.global_of_perfectoid.
+
+### Density on the original ambient adic tower
+
+The remaining chart-density hypotheses can be stated entirely in terms
+of the given cone of morphisms into X. For a morphism g : Z → X let
+imageSections g be the set of sections on Z pulled back from some open
+V of X containing g(Z). For a chart w of the proposed limit Y, take the
+union over n of these sets for g = w followed by level n. PerfectCover
+and StableCover ask for a covering by complete sheafy affinoid open
+immersions, perfectoid or stably uniform respectively, with these unions
+dense in global analytic sections. The opens on X need not be affinoid.
+No compatibility of those charts with a return cover on X is required.
+
+Density propagates to sufficiently small charts. The union is closed under
+multiplication, by going to a common level and intersecting opens. A member
+which is a unit on the receiving chart has its inverse in the union as
+well. Indeed the stalk maps are local, so the image of the chart lies
+in the unit locus of the presenting section. Restrict to this locus and
+take the inverse there. This is where sheafiness on X enters. In a complete
+uniform Tate ring the closure of such a set retains both properties.
+For inversion, approximate a unit a by b from the set so that e = 1-b/a
+is small and topologically nilpotent. Then b is invertible and its inverse
+is a⁻¹ times the geometric sum of powers of e. The sum is power bounded.
+Uniformity makes the error a⁻¹ e times this sum uniformly small.
+
+On a rational subchart, fractions of scalars of the larger chart are
+dense. The previous argument thus transports density through rational
+refinement of a stably uniform chart. Refinement can place each chart
+inside the inverse image of any specified return domain. At that point,
+every finite-stage pullback also comes from a sampled stage, by passing
+to any multiple of the return time at least as large as the given index
+and pulling the presenting section along the intervening iterates.
+This proves the earlier local approximation hypothesis directly.
+
+Theorem stable_tilde_iff now detects perfectoidness of the prescribed
+sheafy cone with StableCover, by the bounded tests for a covering family
+of periodic completely invariant return domains of X. Theorem
+tilde_cover_iff gives the exact equivalence between PerfectCover and
+StableCover together with those tests. In the converse direction the
+entire inverse images of the return domains are perfectoid affinoid,
+and their jointly dense scalar pullbacks come from actual opens of X.
+The results concern a prescribed model. Construction of the model and
+dynamics without such return domains are separate issues.

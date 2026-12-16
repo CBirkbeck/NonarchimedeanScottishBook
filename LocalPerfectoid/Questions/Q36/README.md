@@ -2,9 +2,11 @@
 
 **Status:** new answers to the proposed tests.
 
+For proper isometric field endomorphisms the distance from the parameter to the image has supremum equal to the parameter norm. Lean constructs a proper isometric endomorphism with a quantitative lower bound on the distance to the image. Density of proper parameters is unconditional. Continuous and abstract criteria, additive tests and finite minima are also proved.
+
 Tame algebraicity is sufficient but unnecessary for continuous maps. Without continuity it is insufficient even for a map fixing the parameter; no parameter-image-only characterization can work.
 
-The [continuous criterion](../../Shared/TameMain.lean) tests Taylor coefficients. The [abstract criterion](../../Shared/TameStatements.lean) tests algebraic generation. The [additive-polynomial criterion](Additive.lean) detects every strict positive upper bound on the distance from the parameter to the image. Lean [clears denominators](FiniteTests.lean), proves the [finite minimum limit](Minima.lean), and constructs [all continuous parameters](Substitution.lean). The [density theorems](Density.lean) include the dense Gδ assertion and meagreness on every parameter sphere. Density of proper parameters takes one proper embedding as input, as in the [proof note](../../../notes/Problem36Parameters.md).
+The [continuous criterion](../../Shared/TameMain.lean) tests Taylor coefficients. The [abstract criterion](../../Shared/TameStatements.lean) tests algebraic generation. The [additive-polynomial criterion](Additive.lean) detects every strict positive upper bound on the distance from the parameter to the image. Lean [clears denominators](FiniteTests.lean), proves the [finite minimum limit](Minima.lean), and constructs [all continuous parameters](Substitution.lean). The [density theorems](Density.lean) include the dense Gδ assertion and meagreness on every parameter sphere. [Proper.lean](Proper.lean) constructs the necessary embedding and proves density of proper parameters without external hypotheses. [Distance.lean](Distance.lean) gives the sharp supremum, as in the [proof note](../../../notes/Problem36Parameters.md).
 
 ## Challenge and solution
 

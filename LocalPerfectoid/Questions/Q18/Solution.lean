@@ -19,6 +19,8 @@ public import LocalPerfectoid.Questions.Q18.FullSystem
 public import LocalPerfectoid.Questions.Q18.LocalLifts
 public import LocalPerfectoid.Questions.Q18.Arbitrary
 public import LocalPerfectoid.Questions.Q18.QuotientReduction
+public import LocalPerfectoid.Questions.Q18.Varying
+public import LocalPerfectoid.Questions.Q18.CofinalQuotient
 public import LocalPerfectoid.Questions.Q18.AnyPrime
 public import LocalPerfectoid.Questions.Q18.EighteenTower
 public import LocalPerfectoid.Questions.Q18.EighteenMain
