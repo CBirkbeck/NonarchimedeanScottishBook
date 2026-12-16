@@ -1,6 +1,8 @@
 # Problem 16 — Compact supports and quotient criteria
 
-Lean gives necessary and sufficient conditions for the orbit sheaf to be a diamond and for a categorical quotient to exist, for arbitrary group actions on the affinoid perfectoid pro-étale and v-sites. The first uses local orbit representatives and the second uses coherent evaluations. The twisted involutions exhibit failure of existence and distinguish the two tests.
+Lean gives necessary and sufficient conditions for the orbit sheaf to be a diamond and for a categorical quotient to exist, for arbitrary group actions on the affinoid perfectoid pro-étale and v-sites. The first uses local orbit representatives and the second uses coherent evaluations. Both tests use Mathlib colimits. A separate criterion characterizes the least invariant kernel on a fixed atlas. The twisted involutions exhibit failure of existence and distinguish the two tests.
+
+[The joint criteria](GroupCriteria.lean) use the actual sheaf colimit and the existence of a colimit in the full subcategory of diamonds. [The least kernel test](LeastFixed.lean) works on any fixed atlas and gives an additional characterization for quotients epic in ambient sheaves.
 
 For any group acting on a diamond on the affinoid perfectoid pro-étale or v-site, [the sheaf test](OrbitCriterion.lean) uses local representatives up to translation and their pairwise relations. [The categorical test](OrbitColimit.lean) asks for charts covering coherent choices of values for all invariant maps into diamonds. Both are equivalences. The latter proves existence of the Mathlib colimit in the full subcategory, without assuming that its projection is epic in ambient sheaves. These are site criteria. They do not establish a comparison with a larger site or a test only on ordinary opens.
 

@@ -71,9 +71,9 @@ end Topology
 
 variable {p : ℕ} [hp : Fact p.Prime] [IsPerfectoidTateRing p A] [Algebra.IsIntegral A B]
 
-theorem cover (G : Type) [Group G] [Fintype G] [MulSemiringAction G B]
+theorem cover_order (G : Type) [Group G] [Fintype G] [MulSemiringAction G B]
     [SMulCommClass G A B] [Algebra.IsInvariant A B G]
-    (hu : IsUnit (p:A)) (hi : Injective (algebraMap A B))
+    (hu : IsUnit (Nat.card G:A)) (hi : Injective (algebraMap A B))
     (hw : IsPseudoUniformizer (w:A)) (hP : PerfectoidCompletion B w p hw) :
     ∃ (P : Type) (_ : CommRing P) (_ : UniformSpace P) (_ : IsUniformAddGroup P)
       (_ : IsTopologicalRing P) (_ : IsTateRing P) (_ : CompleteSpace P) (_ : T2Space P)
@@ -88,12 +88,36 @@ theorem cover (G : Type) [Group G] [Fintype G] [MulSemiringAction G B]
   have hb := hasBasis_nhds_zero_awayTopology (π := parameter B w) (A := B)
   let : IsTateRing B := isTateRing_of_hasBasis hb
   have ht : IsPerfectoidTateRing p (Completion B) := hP.2
-  obtain ⟨a,act,hc,hcomm,hInv,he,hej,_⟩ := completed hw hb hi
-    (unit_nat hu (Fintype.card_pos (α := G)))
+  obtain ⟨a,act,hc,hcomm,hInv,he,hej,_⟩ := completed (G := G) hw hb hi
+    (by rwa [← Nat.card_eq_fintype_card])
   let j : B →ₐ[A] Completion B :=
     { Completion.coeRingHom with commutes' := fun a ↦ (hej a).symm }
   exact ⟨Completion B,_,_,inferInstance,inferInstance,inferInstance,inferInstance,
     inferInstance,ht,a,act,hc,hcomm,hInv,he,⟨j⟩⟩
+
+omit [Fintype G] in
+theorem unit_subgroup {R : Type} [CommRing R] (H : Subgroup G) (hu : IsUnit (Nat.card G:R)) :
+    IsUnit (Nat.card H:R) := by
+  rw [← H.index_mul_card,Nat.cast_mul] at hu
+  exact isUnit_of_mul_isUnit_right hu
+
+omit [Fintype G] in
+theorem unit_quotient {R : Type} [CommRing R] (H : Subgroup G) [H.Normal]
+    (hu : IsUnit (Nat.card G:R)) : IsUnit (Nat.card (G ⧸ H):R) := by
+  rw [← H.index_mul_card,Nat.cast_mul] at hu
+  rw [← H.index_eq_card]
+  exact isUnit_of_mul_isUnit_left hu
+
+theorem cover (G : Type) [Group G] [Fintype G] [MulSemiringAction G B]
+    [SMulCommClass G A B] [Algebra.IsInvariant A B G]
+    (hu : IsUnit (p:A)) (hi : Injective (algebraMap A B))
+    (hw : IsPseudoUniformizer (w:A)) (hP : PerfectoidCompletion B w p hw) :
+    ∃ (P : Type) (_ : CommRing P) (_ : UniformSpace P) (_ : IsUniformAddGroup P)
+      (_ : IsTopologicalRing P) (_ : IsTateRing P) (_ : CompleteSpace P) (_ : T2Space P)
+      (_ : IsPerfectoidTateRing p P) (_ : Algebra A P) (_ : MulSemiringAction G P)
+      (_ : ContinuousConstSMul G P) (_ : SMulCommClass G A P) (_ : Algebra.IsInvariant A P G),
+      IsEmbedding (algebraMap A P) ∧ Nonempty (B →ₐ[A] P) :=
+  cover_order G (unit_nat hu Nat.card_pos) hi hw hP
 
 end ScottishTwenty.Solvable
 end

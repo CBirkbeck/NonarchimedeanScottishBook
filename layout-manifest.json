@@ -1166,7 +1166,7 @@
       "number": 16,
       "title": "Compact supports and quotient criteria",
       "status": "partial",
-      "scope": "Lean gives necessary and sufficient conditions for the orbit sheaf to be a diamond and for a categorical quotient to exist, for arbitrary group actions on the affinoid perfectoid pro-étale and v-sites. The first uses local orbit representatives and the second uses coherent evaluations. The twisted involutions exhibit failure of existence and distinguish the two tests.",
+      "scope": "Lean gives necessary and sufficient conditions for the orbit sheaf to be a diamond and for a categorical quotient to exist, for arbitrary group actions on the affinoid perfectoid pro-étale and v-sites. The first uses local orbit representatives and the second uses coherent evaluations. Both tests use Mathlib colimits. A separate criterion characterizes the least invariant kernel on a fixed atlas. The twisted involutions exhibit failure of existence and distinguish the two tests.",
       "challenge": "LocalPerfectoid/Questions/Q16/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q16/Solution.lean",
       "proof_modules": [
@@ -1247,6 +1247,10 @@
         "LocalPerfectoid/Questions/Q16/ResponseAtlas.lean",
         "LocalPerfectoid/Questions/Q16/ResponseCriterion.lean",
         "LocalPerfectoid/Questions/Q16/OrbitColimit.lean",
+        "LocalPerfectoid/Questions/Q16/Least.lean",
+        "LocalPerfectoid/Questions/Q16/LeastAtlas.lean",
+        "LocalPerfectoid/Questions/Q16/LeastFixed.lean",
+        "LocalPerfectoid/Questions/Q16/GroupCriteria.lean",
         "LocalPerfectoid/Questions/Q16/SixteenAdvance.lean",
         "LocalPerfectoid/Questions/Q16/SixteenNextDescent.lean"
       ],
@@ -1281,7 +1285,7 @@
       "number": 18,
       "title": "The trace test on a completed tower",
       "status": "partial",
-      "scope": "Lean constructs the full finite étale frame tower and proves the trace criterion for locally constant finite free levels of fixed rank with locally surjective transitions on the small analytic étale site of a complete Hausdorff stably uniform Tate pair. It represents frames on all tests and compares the completed union with the inverse limit on spectra and rational opens. The base can be disconnected and p can be a zero divisor.",
+      "scope": "Lean constructs the full finite étale frame tower and proves the trace criterion for locally constant finite free levels of fixed rank with successive sheaf quotients by powers of p on the small analytic étale site of a complete Hausdorff stably uniform Tate pair. It represents frames on all tests and compares the completed union with the inverse limit on spectra and rational opens. This agrees with local reduction of coefficients and with epimorphic transitions. The base can be disconnected and p can be a zero divisor.",
       "challenge": "LocalPerfectoid/Questions/Q18/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q18/Solution.lean",
       "proof_modules": [
@@ -1382,6 +1386,13 @@
         "LocalPerfectoid/Questions/Q18/TowerModulus.lean",
         "LocalPerfectoid/Questions/Q18/SuccessiveLimit.lean",
         "LocalPerfectoid/Questions/Q18/Arbitrary.lean",
+        "LocalPerfectoid/Questions/Q18/Reduction.lean",
+        "LocalPerfectoid/Questions/Q18/BigQuotient.lean",
+        "LocalPerfectoid/Questions/Q18/Normalizer.lean",
+        "LocalPerfectoid/Questions/Q18/SmallQuotient.lean",
+        "LocalPerfectoid/Questions/Q18/TransitionTest.lean",
+        "LocalPerfectoid/Questions/Q18/LocalKernel.lean",
+        "LocalPerfectoid/Questions/Q18/QuotientReduction.lean",
         "LocalPerfectoid/Questions/Q18/AnyPrime.lean",
         "LocalPerfectoid/Questions/Q18/Completion.lean"
       ],
@@ -1396,7 +1407,7 @@
       "number": 20,
       "title": "Seminormal integral extensions",
       "status": "partial",
-      "scope": "For a tame cyclic action with invariant ring the base, Lean proves perfectoid uniform completion of an integral Swan extension even when p is a zero divisor. It proves unscaled principal approximation over every integral perfectoid ring. Over an integral perfectoid ring or a complete Hausdorff perfectoid Tate ring, a finite algebra is étale exactly when it is projective and Swan-seminormal. Every integral perfectoid ring is Swan-seminormal. Lean proves perfectoid uniform completion given a finite projective Swan model over the base lattice. These results allow p-torsion. The general finite question reduces to fixed-point ideals for regular permutations of prime-power order modulo p and a pseudo-uniformizer. Lean also covers characteristic p and separate perfectoid splitting covers. With p invertible it covers solvable actions, mixtures of radicals and quartics. The universal fixed-point ideal condition is open.",
+      "scope": "Lean proves perfectoid uniform completion for solvable actions of invertible order, for the seminormalization of algebras generated by tame radicals and for finite algebras with at most four module generators and invertible factorial of the minimum generator count. It proves unscaled principal approximation over every integral perfectoid ring. Over an integral perfectoid ring or a complete Hausdorff perfectoid Tate ring, a finite algebra is étale exactly when it is projective and Swan-seminormal. Every integral perfectoid ring is Swan-seminormal. Lean proves perfectoid uniform completion given a finite projective Swan model over the base lattice. These results allow p-torsion. The general finite question reduces to fixed-point ideals for regular permutations of prime-power order modulo p and a pseudo-uniformizer. Lean also covers characteristic p and separate perfectoid splitting covers. With p invertible it covers solvable actions, mixtures of radicals and quartics. The universal fixed-point ideal condition is open.",
       "challenge": "LocalPerfectoid/Questions/Q20/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q20/Solution.lean",
       "proof_modules": [
@@ -1582,6 +1593,9 @@
         "LocalPerfectoid/Questions/Q20/RadicalSplit.lean",
         "LocalPerfectoid/Questions/Q20/RadicalAll.lean",
         "LocalPerfectoid/Questions/Q20/Family.lean",
+        "LocalPerfectoid/Questions/Q20/SumAny.lean",
+        "LocalPerfectoid/Questions/Q20/TameGenerators.lean",
+        "LocalPerfectoid/Questions/Q20/SmallDegree.lean",
         "LocalPerfectoid/Questions/Q20/FiniteQuestion.lean",
         "LocalPerfectoid/Questions/Q20/ResidualSwan.lean",
         "LocalPerfectoid/Questions/Q20/TailSwan.lean",
@@ -1759,7 +1773,7 @@
       "number": 25,
       "title": "Perfectoid dynamical towers",
       "status": "partial",
-      "scope": "For a stationary finite strict affinoid tower the prescribed sheafy limit can be covered by locally dense uniform charts. Lean proves an isomorphism with the globally dense model when the criterion holds, including automatic affinoidness for a perfectoid limit. Lean proves the bounded generic-field criterion for finite endomorphisms of nonzero strict affinoids over perfectoid fields. It detects existence and perfectoidness on a prescribed locally dense uniform sheafy affinoid model, equivalently perfectoidness of its rank-one completed residue fields. The proof identifies that model with the globally dense perfectoid one when the test holds. On the stabilized reduced image one rank-one completed residue field per component of the canonical reduction suffices. General rigid spaces remain outside this result.",
+      "scope": "For nonaffinoid dynamics with a cover by strict affinoid opens completely invariant under positive iterates, Lean proves a return-map criterion on prescribed cones and constructs a perfectoid space structure under the local tests. For a stationary finite strict affinoid tower the prescribed sheafy limit can be covered by locally dense uniform charts. Lean proves an isomorphism with the globally dense model when the criterion holds, including automatic affinoidness for a perfectoid limit. Lean proves the bounded generic-field criterion for finite endomorphisms of nonzero strict affinoids over perfectoid fields. It detects existence and perfectoidness on a prescribed locally dense uniform sheafy affinoid model, equivalently perfectoidness of its rank-one completed residue fields. The proof identifies that model with the globally dense perfectoid one when the test holds. On the stabilized reduced image one rank-one completed residue field per component of the canonical reduction suffices. General rigid spaces remain outside this result.",
       "challenge": "LocalPerfectoid/Questions/Q25/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q25/Solution.lean",
       "proof_modules": [
@@ -1941,7 +1955,12 @@
         "LocalPerfectoid/Questions/Q25/Atlas.lean",
         "LocalPerfectoid/Questions/Q25/ChartComparison.lean",
         "LocalPerfectoid/Questions/Q25/AtlasComparison.lean",
-        "LocalPerfectoid/Questions/Q25/AtlasCriterion.lean"
+        "LocalPerfectoid/Questions/Q25/AtlasCriterion.lean",
+        "LocalPerfectoid/Questions/Q25/InvariantPaths.lean",
+        "LocalPerfectoid/Questions/Q25/PathCone.lean",
+        "LocalPerfectoid/Questions/Q25/ReturnMaps.lean",
+        "LocalPerfectoid/Questions/Q25/ReturnCriterion.lean",
+        "LocalPerfectoid/Questions/Q25/PeriodicAtlas.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question25.solution"

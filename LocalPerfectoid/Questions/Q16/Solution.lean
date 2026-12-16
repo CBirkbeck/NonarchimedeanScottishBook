@@ -9,6 +9,7 @@ public import LocalPerfectoid.Questions.Q16.Coequalizer
 public import LocalPerfectoid.Questions.Q16.ProSource
 public import LocalPerfectoid.Questions.Q16.ProCriterion
 public import LocalPerfectoid.Questions.Q16.OrbitColimit
+public import LocalPerfectoid.Questions.Q16.GroupCriteria
 public import LocalPerfectoid.Questions.Q16.SixteenAdvance
 public import LocalPerfectoid.Questions.Q16.SixteenNextDescent
 public import LocalPerfectoid.Questions.Q16.Challenge

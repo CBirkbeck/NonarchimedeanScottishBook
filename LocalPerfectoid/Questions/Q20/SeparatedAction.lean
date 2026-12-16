@@ -79,7 +79,7 @@ theorem solvable_kernel (H : Subgroup G) [H.Normal] [Group.IsSolvable H]
   have hfix : PerfectoidCompletion (FixedPoints.subalgebra A B H) w p hw :=
     Separation.perfectoid hu (fun _ _ e ↦ hi (congrArg Subtype.val e)) h w hw
   exact reduce_completed H (D := Completion B) (G := G) (A := A) (B := B)
-    (p := p) hu hi hs hw hb f (Completion.isUniformInducing_coe _)
+    (p := p) (unit_nat hu Nat.card_pos) hi hs hw hb f (Completion.isUniformInducing_coe _)
     Completion.denseRange_coe he heq hfix (solved p H)
 
 end ScottishTwenty.Separation

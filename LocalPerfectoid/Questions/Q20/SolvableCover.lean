@@ -28,7 +28,7 @@ set_option maxHeartbeats 800000 in
 omit [Algebra.IsIntegral A B] in
 private theorem of_reduced (G : Type) [Group G] [Fintype G] [Group.IsSolvable G]
     [MulSemiringAction G D] [SMulCommClass G A D] [Algebra.IsInvariant A D G] [IsReduced D]
-    (hu : IsUnit (p:A)) (hi : Injective (algebraMap A D)) (j : B →ₐ[A] D) :
+    (hu : IsUnit (Nat.card G:A)) (hi : Injective (algebraMap A D)) (j : B →ₐ[A] D) :
     HasTarget p G A B := by
   classical
   let H : Subgroup G := ⊤
@@ -36,7 +36,7 @@ private theorem of_reduced (G : Type) [Group G] [Fintype G] [Group.IsSolvable G]
     (A := A) (G := G) x (fun g ↦ hx ⟨g,Subgroup.mem_top _⟩)⟩
   have := Algebra.IsInvariant.isIntegral A D G
   obtain ⟨E,_,_,_,hc,hInv,i,hj,hE,he⟩ := enlarge (A := A) H
-    (Laurent.perfectoid_swan (p := p)) hi (unit_nat hu Fintype.card_pos)
+    (Laurent.perfectoid_swan (p := p)) hi (by rw [← Nat.card_eq_fintype_card];exact unit_subgroup H hu)
   have : SMulCommClass G A E := comm_of_fix (fun g a ↦ by
     rw [← i.commutes]
     exact (he g _).trans (congrArg i (smul_algebraMap g a)))
@@ -46,16 +46,16 @@ private theorem of_reduced (G : Type) [Group G] [Fintype G] [Group.IsSolvable G]
     fun a b h ↦ hi (hj (by rw [i.commutes,i.commutes,h]))
   obtain ⟨w,hw⟩ := exists_parameter A
   obtain ⟨P,_,_,_,_,_,_,_,ht,_,act,hc,hcomm,hInv,he,⟨ρ⟩⟩ :=
-    cover G hu hi' hw (perfectoid G hu hi' hE w hw)
+    cover_order G hu hi' hw (perfectoid_order (p := p) G hu hi' hE w hw)
   exact ⟨P,_,_,inferInstance,inferInstance,inferInstance,inferInstance,
     inferInstance,ht,_,act,hc,hcomm,hInv,he,⟨ρ.comp (i.comp j)⟩⟩
 
 set_option maxHeartbeats 900000 in
 /-- No Swan condition on the source. The target receives an algebra map,
 with injectivity required only on the base. -/
-theorem target (G : Type) [Group G] [Fintype G] [Group.IsSolvable G]
+theorem target_order (G : Type) [Group G] [Fintype G] [Group.IsSolvable G]
     [MulSemiringAction G B] [SMulCommClass G A B] [Algebra.IsInvariant A B G]
-    (hu : IsUnit (p:A)) (hi : Injective (algebraMap A B)) :
+    (hu : IsUnit (Nat.card G:A)) (hi : Injective (algebraMap A B)) :
     HasTarget p G A B := by
   obtain ⟨w,hw⟩ := exists_parameter A
   have : IsUniform A := IsPerfectoidTateRing.isUniform p
@@ -67,11 +67,17 @@ theorem target (G : Type) [Group G] [Fintype G] [Group.IsSolvable G]
   let : IsTateRing B := isTateRing_of_hasBasis hb
   have : IsUniform B := uniform hb
   have : IsReduced (Completion B) := IsUniform.isReduced
-  obtain ⟨a,act,hc,hcomm,hInv,he,hej,_⟩ := completed hw hb hi
-    (unit_nat hu (Fintype.card_pos (α := G)))
+  obtain ⟨a,act,hc,hcomm,hInv,he,hej,_⟩ := completed (G := G) hw hb hi
+    (by rwa [← Nat.card_eq_fintype_card])
   let f : B →ₐ[A] Completion B :=
     { Completion.coeRingHom with commutes' := fun a ↦ (hej a).symm }
   exact of_reduced G hu he.injective f
+
+theorem target (G : Type) [Group G] [Fintype G] [Group.IsSolvable G]
+    [MulSemiringAction G B] [SMulCommClass G A B] [Algebra.IsInvariant A B G]
+    (hu : IsUnit (p:A)) (hi : Injective (algebraMap A B)) :
+    HasTarget p G A B := by
+  exact target_order G (unit_nat hu Nat.card_pos) hi
 
 /-- An individual equation splits over a finite solvable invariant algebra.
 All auxiliary objects may depend on the element. -/

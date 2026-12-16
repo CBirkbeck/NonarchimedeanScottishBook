@@ -20,7 +20,7 @@ variable {A B : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
 omit [Algebra.IsIntegral A B] [IsUniformAddGroup A] [CompleteSpace A] [T2Space A]
     [IsPerfectoidTateRing p A] in
 include hs in
-private lemma auxiliary {R S : Type} [CommRing R] [CommRing S]
+lemma from_subintegral {R S : Type} [CommRing R] [CommRing S]
     [Algebra A R] [Algebra A S] [Algebra R S] [IsScalarTower A R S]
     [Algebra.IsIntegral A S]
     (hj : Subintegral (algebraMap R S))
@@ -48,7 +48,7 @@ theorem from_equation {F : A[X]} (hF : F.Monic) (b : B) (hb : aeval b F = 0)
   have : Module.Finite A R := hF.finite_adjoinRoot
   have : Algebra.IsIntegral A S := Algebra.IsIntegral.trans R
   let e : R →ₐ[A] B := AdjoinRoot.liftAlgHom F (Algebra.ofId A B) b hb
-  apply auxiliary w hw hs (R := R) (S := ↥S) (SwanObject.subintegral R) b e (AdjoinRoot.root F)
+  apply from_subintegral w hw hs (R := R) (S := ↥S) (SwanObject.subintegral R) b e (AdjoinRoot.root F)
     (AdjoinRoot.liftAlgHom_root _ _ _ _)
   exact Ordered.perfectoid_quotient (B := ↥S) (S := ↥S) G he (SwanObject.swan R)
     (u := IsScalarTower.toAlgHom A R S) (SwanObject.subintegral R).swanMap (AlgHom.id A S)

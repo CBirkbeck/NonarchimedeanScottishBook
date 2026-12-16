@@ -427,3 +427,38 @@ the stage maps and compatibility.
 This proves the global comparison for arbitrary covered limit spaces of
 a stationary affinoid tower. The finite levels here are still affinoid.
 General finite endomorphisms of arbitrary rigid spaces are separate.
+
+## Periodic affinoid covers
+
+The files InvariantPaths, PathCone, ReturnMaps, ReturnCriterion and PeriodicAtlas
+extend the model comparison to genuine nonaffinoid dynamics admitting a
+cover by completely invariant affinoid opens for positive iterates.
+No single period or common exponent is required. For instance the two
+standard closed discs on the projective line are each preserved in both
+directions under a positive power map, so a common invariant affinoid
+domain for the whole space need not be available.
+
+Fix an adic endomorphism F of X and a sheafy adic cone T with level maps
+Y → X and the homeomorphism to compatible paths. On a chart j with
+positive return time m and finite strict affinoid return map σ, complete
+invariance means that F^{-m}(j) = j, with compatibility as morphisms in
+the forward direction. Sampling at multiples of m is a homeomorphism of
+path spaces. From a sampled path, its entry at i is determined by applying
+F^{m n - i} to entry n of the sampled path for any m n ≥ i. Therefore the
+inverse image of j at level zero has exactly the path space of σ.
+The sampled level morphisms lift uniquely through the open immersion j.
+This proves the actual restricted cone comparison, including compatibility
+on section rings via the fully faithful functor on sheafy affinoids.
+
+For each such preimage we impose local approximation on uniform charts.
+The pullbacks used here are induced by the actual level morphisms and
+the approximants may be sections on arbitrary opens of the finite stages.
+Theorem ReturnChart.criterion says that the preimage admits tilde-limit
+density on a perfectoid chart cover precisely when it has local uniform
+chart approximation and the bounded reduction test for σ succeeds.
+In this case the entire preimage is perfectoid affinoid, with joint density
+on global sections. Theorem periodic gives an actual perfectoid adic space
+in the sense of Question 26 when the charts cover X. The statement applies
+to a prescribed cone, without assuming a global presentation of Y or a
+global affine model of X. It does not construct the cone for arbitrary
+endomorphisms of rigid spaces.

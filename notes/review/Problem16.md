@@ -369,3 +369,56 @@ in the full subcategory of diamonds for the indicated topology.
 `Orbit.sheaf_colimit` establishes the corresponding universal property in
 ambient sheaves. The arguments do not assert that a categorical quotient
 map is always an epimorphism in ambient sheaves.
+
+## A least relation and comparison with the two colimits
+
+[GroupCriteria.lean](../../LocalPerfectoid/Questions/Q16/GroupCriteria.lean)
+states both tests together as `Perf.Etale.quotient_tests` for pro-étale
+sheaves and `Perf.quotient_tests` for v-sheaves. The group may be
+arbitrary in the chosen universe. The first test concerns Mathlib's
+ambient sheaf colimit. The second concerns existence of the colimit in
+the full subcategory of diamonds. The first test implies the second.
+
+Here is a refinement of the categorical criterion. For each pair
+of sections \(x,y\in X(U)\) put \(x\equiv y\) if \(f(x)=f(y)\)
+for every invariant map \(f\) to a diamond. This defines a small
+equivalence relation, even when all targets together form a larger
+collection. Let \(L\) be the sheafification of the sectionwise quotient
+by this relation. The projection to \(L\) is epic and identifies
+exactly the given pairs. Indeed all invariant maps to diamonds factor
+through it. If \(L\) is a diamond, it supplies the categorical quotient.
+
+On **any fixed atlas** of \(X\), compare the pulled-back kernels
+of all invariant maps to diamonds by inclusion. An invariant map \(q\)
+realizes the least kernel precisely when its kernel on all sections is
+\(\equiv\), by simultaneous local lifting of pairs and separatedness.
+The latter condition says that the canonical factor \(L\to Y_q\)
+is a monomorphism, as can be checked on local representatives. In
+particular a least member exists if and only if \(L\) embeds into some
+diamond. Every categorical quotient realizes the least kernel. If
+\(q\) is epic in ambient sheaves, realizing the least kernel is both
+necessary and sufficient, since then \(L\to Y_q\) is an isomorphism.
+These facts are proved in [Least.lean](../../LocalPerfectoid/Questions/Q16/Least.lean)
+and [LeastAtlas.lean](../../LocalPerfectoid/Questions/Q16/LeastAtlas.lean).
+
+Two useful applications follow.
+
+* If the intersection of all kernels on the given atlas is represented
+  on every pair of charts by a perfectoid space pro-étale over both
+  factors, the atlas composed with \(X\to L\) presents \(L\)
+  as a diamond. This applies on both sites by
+  [LeastFixed.lean](../../LocalPerfectoid/Questions/Q16/LeastFixed.lean).
+* For any target class closed under subobjects, embeddability already
+  suffices. The resulting equivalence is
+  `Orbit.Least.quotient_iff_least`. For the usual category of diamonds
+  in v-sheaves, closure is precisely
+  [Scholze, Proposition 11.10](https://www.math.uni-bonn.de/people/scholze/EtCohDiamonds.pdf#page=57).
+  This last geometric input is used here in prose, outside Lean.
+
+The final equivalence of each `quotient_tests` makes the scope exact
+without any subobject hypothesis. The space \(L\) is a diamond precisely
+when a categorical quotient exists **and** every coherent choice as
+above is locally given by a section of \(X\). For any categorical
+quotient \(q\), evaluation at \(q\) identifies the latter condition
+with \(q\) being epic in ambient sheaves. Neither of the two original
+tests requires this extra condition.

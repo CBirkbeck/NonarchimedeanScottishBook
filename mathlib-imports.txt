@@ -144,6 +144,7 @@ Mathlib.Algebra.Group.Pointwise.Set.BigOperators
 Mathlib.Algebra.Group.Pointwise.Set.Scalar
 Mathlib.Algebra.Group.Prod
 Mathlib.Algebra.Group.Semiconj.Defs
+Mathlib.Algebra.Group.Shrink
 Mathlib.Algebra.Group.Subgroup.Actions
 Mathlib.Algebra.Group.Subgroup.Basic
 Mathlib.Algebra.Group.Subgroup.Defs
@@ -630,6 +631,7 @@ Mathlib.CategoryTheory.SingleObj
 Mathlib.CategoryTheory.Sites.Abelian
 Mathlib.CategoryTheory.Sites.Adjunction
 Mathlib.CategoryTheory.Sites.CartesianMonoidal
+Mathlib.CategoryTheory.Sites.ConcreteSheafification
 Mathlib.CategoryTheory.Sites.ConstantSheaf
 Mathlib.CategoryTheory.Sites.Continuous
 Mathlib.CategoryTheory.Sites.CoverPreserving
@@ -771,6 +773,7 @@ Mathlib.Data.Nat.Pairing
 Mathlib.Data.Nat.Periodic
 Mathlib.Data.Nat.Prime.Basic
 Mathlib.Data.Nat.Prime.Defs
+Mathlib.Data.Nat.Prime.Factorial
 Mathlib.Data.Nat.Prime.Infinite
 Mathlib.Data.Nat.Prime.Int
 Mathlib.Data.Nat.Totient

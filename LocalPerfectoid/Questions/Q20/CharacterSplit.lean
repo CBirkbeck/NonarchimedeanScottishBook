@@ -41,7 +41,7 @@ variable [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRin
 local notation "S" => powerBoundedSubring A
 local notation "T" => plus A B
 
-theorem radical_sum (hu : IsUnit (p:A)) (hs : SwanSeminormal B)
+theorem radical_sum_any (hs : SwanSeminormal B)
     (hi : Injective ι) (hm : 0 < m) (hc : m.Coprime p) (hj : SwanMap j.toRingHom)
     (b : T) :
     ∃ x : Fin m → T, (∑ i, x i) = b ∧ ∀ i, ∃ f, x i ^ m = algebraMap (S) (T) f := by
@@ -49,12 +49,11 @@ theorem radical_sum (hu : IsUnit (p:A)) (hs : SwanSeminormal B)
   have : IsReduced B := reduced_of_swan hs
   have : IsIntegrallyClosedIn B B :=
     isIntegrallyClosedIn_iff.mpr ⟨fun _ _ h ↦ h,fun {_} _ ↦ ⟨_,rfl⟩⟩
-  have huB : IsUnit (p:B) := by rw [← map_natCast ι];exact hu.map _
   have huT : IsUnit (m:T) := by
     rw [← map_natCast (algebraMap (S) (T))]
     exact (unit_order («S» := (S)) hm hc).map _
   have hmB : IsUnit (m:B) := by rw [← map_natCast (T).val];exact huT.map _
-  obtain ⟨R,_,_,_,_,z,hBR,hR,_,hw,hz⟩ := characters huB hm hmB
+  obtain ⟨R,_,_,_,_,z,hBR,hR,_,hw,hz⟩ := characters (B := B) (p := 1) (by simp) hm hmB
   obtain ⟨F,hF,ht,hl⟩ := lifts hj hs hBR hR z hw hz
   obtain ⟨v,hv⟩ := huT.dvd (a := b)
   choose y hy using hl v.val
@@ -74,6 +73,12 @@ theorem radical_sum (hu : IsUnit (p:A)) (hs : SwanSeminormal B)
     (by rw [← hc];exact (hy' _ _ (hy i.val)).pow _)
   obtain ⟨d,hd⟩ := IsIntegrallyClosedIn.algebraMap_eq_of_integral hci
   exact ⟨d,Subtype.ext (hc.trans (congrArg (ι) hd.symm))⟩
+
+theorem radical_sum (_hu : IsUnit (p:A)) (hs : SwanSeminormal B)
+    (hi : Injective ι) (hm : 0 < m) (hc : m.Coprime p) (hj : SwanMap j.toRingHom)
+    (b : T) :
+    ∃ x : Fin m → T, (∑ i, x i) = b ∧ ∀ i, ∃ f, x i ^ m = algebraMap (S) (T) f := by
+  exact radical_sum_any (p := p) hs hi hm hc hj b
 
 end ScottishTwenty.Tame
 end

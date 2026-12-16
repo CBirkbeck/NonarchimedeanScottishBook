@@ -1312,3 +1312,66 @@ Changing precision gives Frobenius surjectivity modulo $\pi_0$, enough
 for perfectoid uniform completion. The theorem `Tame.perfectoid_tame_any`
 has no assumption on the image of $p$ in $A$. The argument still uses
 the cyclic action and the prime-to-$p$ hypothesis on its period.
+
+## 29. Solvable groups of invertible order and small finite algebras
+
+Let $A$ be a complete Hausdorff perfectoid Tate ring. A finite solvable
+group $G$ acts on an integral Swan-seminormal extension $B$ with $B^G=A$.
+If $|G|$ is invertible in $A$, the uniform completion of $B$ is perfectoid.
+The Lean theorem is `Solvable.perfectoid_order`.
+
+In the induction of Section 15 one needs inverses in three places.
+
+* In passing to invariants on completions and forming equivariant
+  envelopes one divides by the order of the acting group. For a normal
+  subgroup $H$, the orders of $H$ and $G/H$ divide $|G|$.
+  Their images remain units in the intermediate Tate algebras.
+* For the change of base from $A$ to the completed intermediate ring
+  $K$, the two integral closures in the final algebra coincide by
+  transitivity of integrality. Choose $r$ in $A^\circ$ with $r^p\mid p$
+  from a compatible tower of pseudo-uniformizers. Its image in $K$ is
+  again a pseudo-uniformizer. Test Frobenius modulo $r^p$ for both
+  lattices. They give the same divisibility statement in the underlying
+  algebra by the scalar tower identity. This proves `Solvable.tower_any`
+  without dividing by $p$.
+* In the prime cyclic case of order $\ell$, if $\ell=p$ then $p$ is
+  invertible by hypothesis and the earlier wild argument applies. If
+  $\ell\ne p$, use Section 28. The trivial group uses period one.
+
+The proof permits arbitrary stabilizers and does not require
+separatedness upstairs. The same change gives `Solvable.target_order`
+for ordinary splitting algebras, including nonreduced ones.
+
+### Generators satisfying different equations
+
+Suppose $D$ is generated as an $A$-algebra by elements satisfying
+equations of one of the following two kinds, independently for each
+generator.
+
+* An equation $X^m-a=0$ with $m>0$ prime to $p$.
+* A monic equation of degree $n\le4$ with $n!$ a unit of $A$.
+
+Then the uniform completion of its Swan seminormalization is perfectoid.
+Arbitrary further relations are allowed. For the first case apply
+the moment decomposition of Section 14. It only needs the characters,
+so the auxiliary character extension can be taken with parameter one.
+The unscaled estimate of Section 28 applies to the individual moments
+and the common exponent permits summation modulo $p$. Reflection
+to the integral closure and change of precision use the regular
+pseudo-uniformizer there. In the second case split the equation in the
+ordered-root cover. Its symmetric group is solvable of order $n!$, so
+the preceding construction furnishes a perfectoid splitting cover.
+In both cases lift from the seminormalization of the separate monic
+equation to the Swan target and apply the image theorem of Section 17.
+See `SwanObject.tame_family` and `perfectoid_small_family`.
+
+In particular, let $D$ be any finite $A$-algebra requiring $d\le4$
+generators as an $A$-module and assume $d!$ is a unit in $A$. For each
+$x\in D$ apply Cayley–Hamilton for finite modules to multiplication by
+$x$. The resulting monic polynomial of degree $d$ annihilates $x$,
+as is seen by evaluating the endomorphism at $1$. Apply the family
+theorem with all elements as generators. This is `SwanObject.four_generators`.
+The unit condition holds for $d<p$ because all prime-to-$p$ integers
+are units already in $A^\circ$. No flatness or reducedness of $D$ is
+needed. General nonsolvable groups and the remaining wild case for
+bases with noninvertible $p$ are outside this argument.

@@ -23,7 +23,7 @@ local notation "C" => FixedPoints.subalgebra A B H
 set_option maxHeartbeats 1400000 in
 set_option synthInstance.maxHeartbeats 180000 in
 theorem reduce_completed [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B]
-    [Algebra.IsInvariant A B G] (hu : IsUnit (p:A))
+    [Algebra.IsInvariant A B G] (hu : IsUnit (Nat.card G:A))
     (hi : Injective (algebraMap A B)) (hs : SwanSeminormal B)
     (hw : IsPseudoUniformizer (w:A))
     (hb : (𝓝 (0:B)).HasBasis (fun _ : ℕ ↦ True)
@@ -49,10 +49,11 @@ theorem reduce_completed [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRi
   have : SMulCommClass H K D := comm_of_fix hfix
   have hcf (s : H) : Continuous (MulSemiringAction.toRingHom H D s) :=
     continuous_const_smul s.val
-  have hu' : IsUnit (p:K) := by rw [← map_natCast (algebraMap A K)];exact hu.map _
+  have hu' : IsUnit (Nat.card H:K) := by
+    rw [← map_natCast (algebraMap A K)];exact (unit_subgroup H hu).map _
   have : Algebra.IsInvariant K D H :=
     invariant_of_closed f.toRingHom hd hcf (fun g ↦ heq g.val)
-      (unit_nat hu' Fintype.card_pos) hke.isClosed_range
+      (by rwa [← Nat.card_eq_fintype_card]) hke.isClosed_range
       (fun x hx ↦ ⟨i ⟨x,hx⟩, he' _⟩)
   exact reduce_to_subgroup H hu hs hk (integral_intermediate G he (K := K) hke.isEmbedding)
     hke.injective f hH w hw
@@ -72,12 +73,12 @@ theorem extension [H.Normal] (hH : Solved p H) (hQ : Solved p (G ⧸ H)) : Solve
   let : IsTateRing B := isTateRing_of_hasBasis hb
   have : IsUniform B := uniform hb
   have : IsReduced (Completion B) := IsUniform.isReduced
-  obtain ⟨a,act,hc,hcomm,hInv,he,hej,heq⟩ := completed hw hb hi
-    (unit_nat hu (Fintype.card_pos (α := G)))
+  obtain ⟨a,act,hc,hcomm,hInv,he,hej,heq⟩ := completed (G := G) hw hb hi
+    (by rwa [← Nat.card_eq_fintype_card])
   let f : B →ₐ[A] Completion B :=
     { Completion.coeRingHom with commutes' := fun a ↦ (hej a).symm }
   have hfix : PerfectoidCompletion (FixedPoints.subalgebra A B H) w p hw :=
-    hQ hu (fun _ _ h ↦ hi (congrArg Subtype.val h)) (swan_fixed A B H hs) w hw
+    hQ (unit_quotient H hu) (fun _ _ h ↦ hi (congrArg Subtype.val h)) (swan_fixed A B H hs) w hw
   exact reduce_completed H (D := Completion B) (G := G) (A := A) (B := B)
     (p := p) hu hi hs hw hb f (Completion.isUniformInducing_coe _)
     Completion.denseRange_coe he heq hfix hH

@@ -81,25 +81,46 @@ theorem plus_eq (h : Continuous (algebraMap A K))
       (ht y)⟩
   exact ⟨fun hx ↦ hx.tower_top, fun hx ↦ isIntegral_trans x hx⟩
 
-theorem tower [Algebra.IsIntegral A E] [Algebra.IsIntegral K E]
-    (hu : IsUnit (p:A)) (h : Continuous (algebraMap A K))
+omit [IsUniformAddGroup K] [CompleteSpace K] [T2Space K] [IsPerfectoidTateRing p K] in
+theorem tower_any [Algebra.IsIntegral A E] [Algebra.IsIntegral K E]
+    (h : Continuous (algebraMap A K))
     (ht : ∀ x : T, IsIntegral (S) x.val)
     (v : T) (hv : IsPseudoUniformizer (v:K))
     (hc : PerfectoidCompletion E v p hv)
     (w : S) (hw : IsPseudoUniformizer (w:A)) :
     PerfectoidCompletion E w p hw := by
-  have hu' : IsUnit (p:K) := by rw [← map_natCast (algebraMap A K)]; exact hu.map _
-  rw [completion_iff_mod_p v hv hu'] at hc
-  rw [completion_iff_mod_p w hw hu]
+  obtain ⟨π⟩ := PseudoUniformizerRoots.nonempty (p := p) (R := A)
+  let s := ((algebraMap A K).comp (S).subtype).codRestrict (T) (fun a ↦
+    mem_powerBoundedSubring.mpr <| IsPowerBounded.map_of_isPseudoUniformizer
+      hw h.continuousAt (mem_powerBoundedSubring.mp a.property))
+  let r := π.rootPB 0
+  have hr : IsPseudoUniformizer (r:A) := by
+    unfold r;rw [π.coe_rootPB];exact π.isPseudoUniformizer_root _
+  have hd : (s r)^p ∣ (p:T) := by
+    rw [← map_pow,← map_natCast s]
+    exact map_dvd _ (π.rootPB_pow_dvd 0)
+  apply completion_of_surjective E w hw r hr (π.rootPB_pow_dvd 0)
+  rw [completion_iff_roots v hv (s r) (hr.map h) hd] at hc
   intro x
   obtain ⟨y,z,hz⟩ := hc ⟨x.val, (plus_eq h ht x.val).mp x.property⟩
   refine ⟨⟨y.val, (plus_eq h ht y.val).mpr y.property⟩,
     ⟨z.val, (plus_eq h ht z.val).mpr z.property⟩, Subtype.ext ?_⟩
   have he := congrArg (plus K E).val hz
-  rw [map_sub,map_pow,map_mul,map_natCast] at he
-  rw [Subalgebra.coe_sub, Subalgebra.coe_pow, Subalgebra.coe_mul,
-    show ((p:plus A E):E) = (p:E) from map_natCast (plus A E).val p]
+  rw [map_sub,map_pow,map_mul,map_pow] at he
+  rw [Subalgebra.coe_sub,Subalgebra.coe_pow,Subalgebra.coe_mul,Subalgebra.coe_pow]
+  change x.val-y.val^p = algebraMap A E r.val ^ p * z.val
+  rw [IsScalarTower.algebraMap_apply A K E]
   exact he
+
+omit [IsUniformAddGroup K] [CompleteSpace K] [T2Space K] [IsPerfectoidTateRing p K] in
+theorem tower [Algebra.IsIntegral A E] [Algebra.IsIntegral K E]
+    (_hu : IsUnit (p:A)) (h : Continuous (algebraMap A K))
+    (ht : ∀ x : T, IsIntegral (S) x.val)
+    (v : T) (hv : IsPseudoUniformizer (v:K))
+    (hc : PerfectoidCompletion E v p hv)
+    (w : S) (hw : IsPseudoUniformizer (w:A)) :
+    PerfectoidCompletion E w p hw :=
+  tower_any h ht v hv hc w hw
 
 end ScottishTwenty.Solvable
 end
