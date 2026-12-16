@@ -1374,7 +1374,7 @@
       "number": 20,
       "title": "Seminormal integral extensions",
       "status": "partial",
-      "scope": "Lean reduces the finite uniform-completion question to monic equations or symmetric group actions. It proves perfectoid uniform completion in characteristic p and for generators with separate perfectoid splitting covers. With p invertible it covers solvable actions, mixtures of radicals and quartics, and finite actions satisfying a quantitative separation bound. For groups of order prime to p it gives an exact test using fixed-point ideals modulo p. It also gives a sufficient Swan condition on reduced special fibres.",
+      "scope": "Lean reduces the finite uniform-completion question to monic equations or symmetric group actions. It proves perfectoid uniform completion in characteristic p and for generators with separate perfectoid splitting covers. With p invertible it covers solvable actions, mixtures of radicals and quartics, and finite actions satisfying a quantitative separation bound. For arbitrary finite group actions with p invertible it gives an exact test using fixed-point ideals modulo p. It also gives a sufficient Swan condition on reduced special fibres.",
       "challenge": "LocalPerfectoid/Questions/Q20/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q20/Solution.lean",
       "proof_modules": [
@@ -1566,7 +1566,12 @@
         "LocalPerfectoid/Questions/Q20/DiffSpan.lean",
         "LocalPerfectoid/Questions/Q20/DiffTrace.lean",
         "LocalPerfectoid/Questions/Q20/DiffInduction.lean",
-        "LocalPerfectoid/Questions/Q20/DiffAction.lean"
+        "LocalPerfectoid/Questions/Q20/DiffAction.lean",
+        "LocalPerfectoid/Questions/Q20/WildStage.lean",
+        "LocalPerfectoid/Questions/Q20/WildCoefficient.lean",
+        "LocalPerfectoid/Questions/Q20/WildCosets.lean",
+        "LocalPerfectoid/Questions/Q20/WildInduction.lean",
+        "LocalPerfectoid/Questions/Q20/WildCriterion.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question20.solution",
@@ -1686,7 +1691,7 @@
       "number": 25,
       "title": "Perfectoid dynamical towers",
       "status": "partial",
-      "scope": "Lean proves the bounded generic-field criterion on the stabilized canonical reduction for every finite endomorphism of a nonzero strict affinoid over a perfectoid field, in all characteristics. It characterizes globally dense perfectoid affinoid tilde-limits, including for nonreduced algebras and noninjective maps. The proof includes mixed-characteristic Gauss field stability. The general rigid-space comparison remains open here.",
+      "scope": "Lean proves the bounded generic-field criterion on the stabilized canonical reduction for every finite endomorphism of a nonzero strict affinoid over a perfectoid field, in all characteristics. It characterizes locally dense perfectoid charts through every path and the existence of a globally dense perfectoid affinoid tilde-limit. On the stabilized reduced image one rank-one completed residue field per component of the canonical reduction suffices. The proof includes mixed-characteristic Gauss field stability. The general rigid-space comparison remains open here.",
       "challenge": "LocalPerfectoid/Questions/Q25/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q25/Solution.lean",
       "proof_modules": [
@@ -1828,7 +1833,28 @@
         "LocalPerfectoid/Questions/Q25/SolverStep.lean",
         "LocalPerfectoid/Questions/Q25/GaussKummer.lean",
         "LocalPerfectoid/Questions/Q25/GaussCases.lean",
-        "LocalPerfectoid/Questions/Q25/GaussStability.lean"
+        "LocalPerfectoid/Questions/Q25/GaussStability.lean",
+        "LocalPerfectoid/Questions/Q25/GenericPaths.lean",
+        "LocalPerfectoid/Questions/Q25/PathPowers.lean",
+        "LocalPerfectoid/Questions/Q25/PathImage.lean",
+        "LocalPerfectoid/Questions/Q25/LocalDensity.lean",
+        "LocalPerfectoid/Questions/Q25/LocalCharts.lean",
+        "LocalPerfectoid/Questions/Q25/GenericPath.lean",
+        "LocalPerfectoid/Questions/Q25/LocalRank.lean",
+        "LocalPerfectoid/Questions/Q25/LocalDeep.lean",
+        "LocalPerfectoid/Questions/Q25/LocalFraction.lean",
+        "LocalPerfectoid/Questions/Q25/LocalNecessity.lean",
+        "LocalPerfectoid/Questions/Q25/LocalOpen.lean",
+        "LocalPerfectoid/Questions/Q25/LocalPull.lean",
+        "LocalPerfectoid/Questions/Q25/LocalPower.lean",
+        "LocalPerfectoid/Questions/Q25/LocalCriterion.lean",
+        "LocalPerfectoid/Questions/Q25/DenseFractions.lean",
+        "LocalPerfectoid/Questions/Q25/ResiduePath.lean",
+        "LocalPerfectoid/Questions/Q25/PerfectResidue.lean",
+        "LocalPerfectoid/Questions/Q25/RankOne.lean",
+        "LocalPerfectoid/Questions/Q25/LiftRank.lean",
+        "LocalPerfectoid/Questions/Q25/ResidueCriterion.lean",
+        "LocalPerfectoid/Questions/Q25/FiniteResidues.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question25.solution"

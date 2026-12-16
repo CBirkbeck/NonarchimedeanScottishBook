@@ -309,6 +309,7 @@ Mathlib.Algebra.Polynomial.Basic
 Mathlib.Algebra.Polynomial.Basis
 Mathlib.Algebra.Polynomial.BigOperators
 Mathlib.Algebra.Polynomial.Bivariate
+Mathlib.Algebra.Polynomial.Coeff
 Mathlib.Algebra.Polynomial.Degree.Defs
 Mathlib.Algebra.Polynomial.Degree.Domain
 Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
