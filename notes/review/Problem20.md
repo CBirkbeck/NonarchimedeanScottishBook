@@ -2414,3 +2414,7 @@ The [proof of ascent](../Problem20Etale.md) starts with a finite list of monic p
 ## 44. The ordinary module topology
 
 [The conductor argument](../Problem20Ordinary.md) proves the equivalence of perfectoidness and Swan seminormality for every finite algebra with Hausdorff module topology over a complete Hausdorff perfectoid Tate ring. This strengthens the forward construction of Section 43 in that setting. The same note gives a separate ordinary completion result when $p$ vanishes in the target, allowing a non-Hausdorff module topology.
+
+## 45. An ordinary completion criterion
+
+The [unramified criterion](../Problem20Unramified.md) covers arbitrary finite algebras over complete Hausdorff perfectoid Tate rings. In the reduced case the ordinary separated completion is perfectoid if and only if every algebraic fibre is reduced. Consequently the remaining issue for finite Swan algebras with non-Hausdorff module topology is algebraic.

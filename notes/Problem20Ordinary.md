@@ -235,4 +235,4 @@ persist on the separated completion by density, which makes that
 completion perfect and hence perfectoid. This is
 `Ordinary.perfectoid_completion_charP`.
 
-See [OrdinaryCharacteristic](../LocalPerfectoid/Questions/Q20/OrdinaryCharacteristic.lean). These results leave open the ordinary completion in general when the module topology is non-Hausdorff and $p$ does not vanish in $B$.
+See [OrdinaryCharacteristic](../LocalPerfectoid/Questions/Q20/OrdinaryCharacteristic.lean). For finite algebras the [ordinary completion criterion](Problem20Unramified.md) now reduces the remaining Swan case to unramifiedness without a Hausdorff hypothesis.

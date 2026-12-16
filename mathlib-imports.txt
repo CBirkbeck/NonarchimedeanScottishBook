@@ -1112,6 +1112,7 @@ Mathlib.RingTheory.Etale.Locus
 Mathlib.RingTheory.Etale.Pi
 Mathlib.RingTheory.Etale.StandardEtale
 Mathlib.RingTheory.Extension.Basic
+Mathlib.RingTheory.Extension.Cotangent.Basic
 Mathlib.RingTheory.Filtration
 Mathlib.RingTheory.FiniteLength
 Mathlib.RingTheory.FinitePresentation
