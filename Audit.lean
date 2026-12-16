@@ -741,6 +741,11 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishTwenty.SwanObject.family
 #print axioms ScottishTwenty.SwanObject.finite_iff_monic
 #print axioms ScottishTwenty.SwanObject.finite_iff_symmetric
+#print axioms ScottishTwenty.Tail.completion_iff_swan
+#print axioms ScottishTwenty.Tail.symmetric_iff_swan
+#print axioms ScottishTwenty.Tail.special_product_iff
+#print axioms ScottishTwenty.Tail.specialCase_iff
+#print axioms ScottishTwenty.Tail.reduction
 #print axioms ScottishBook.Question20.split
 #print axioms LocalPerfectoid.ScottishBook.problem21_etale_exists
 #print axioms ScottishTwentyOne.Gauss.no_model_after_sheafification
@@ -869,6 +874,11 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishTwentyFive.Eventual.Stable.spectral_eq
 #print axioms ScottishTwentyFive.Eventual.Stable.ranks
 #print axioms ScottishTwentyFive.Eventual.Stable.criterion_of_gauss
+#print axioms ScottishTwentyFive.Eventual.Stable.power_finite
+#print axioms ScottishTwentyFive.Eventual.Stable.solve
+#print axioms ScottishTwentyFive.Eventual.Stable.solve_poly
+#print axioms ScottishTwentyFive.Eventual.Stable.extend_row
+#print axioms ScottishTwentyFive.Eventual.Stable.matrix_left
 #print axioms ScottishThirty.Rational.Bounds.nonnoetherian_stalk
 #print axioms ScottishThirty.Coordinates.not_uniform_of_isometry
 #print axioms LocalPerfectoid.ScottishBook.problem32_polyradius

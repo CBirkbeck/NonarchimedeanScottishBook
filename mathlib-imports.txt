@@ -252,6 +252,7 @@ Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
 Mathlib.Algebra.MonoidAlgebra.Support
 Mathlib.Algebra.MvPolynomial.Basic
 Mathlib.Algebra.MvPolynomial.Coeff
+Mathlib.Algebra.MvPolynomial.CommRing
 Mathlib.Algebra.MvPolynomial.Degrees
 Mathlib.Algebra.MvPolynomial.Division
 Mathlib.Algebra.MvPolynomial.Equiv

@@ -203,3 +203,37 @@ Conversely, the rank inequality suffices for the integral calculation. Suppose a
 The submodule of $T^m$ consisting of $a$ with $\sum_i a_i v_i\in bA$ therefore maps to $A$ by dividing by $b$, and maps its Gauss unit ball onto $A^\circ$. The strict generating theorem for submodules of finite free Tate modules now gives finitely many generators of $A^\circ$ over $T^\circ$.
 
 For a nonzero reduced algebra, choose any surjection from a Tate algebra $U$. On each minimal-prime quotient, Noether normalization can be chosen to factor through $U$ by a contractive map $T\to U$. Thus the integral algebra on each component has finitely many generators over $U^\circ$. On the product of the component rings, use the combined family and take the inverse image of the original algebra in the corresponding free $U$-module. The spectral norm is the maximum of the norms on the components, so the inverse image again has the required surjectivity on unit balls. Strict generators applied a second time prove integral finiteness on the original algebra. Adjoining a Tate variable for each of these generators gives a presentation lifting the entire spectral unit ball integrally. The previous geometric comparison then applies.
+
+### The coefficient equations for a Gauss field
+
+Two ingredients of the mixed-characteristic argument hold quite generally.
+Let $K$ be algebraically closed, $p\ge 2$ an integer and $D,R_j,M_{ij}$
+polynomials in a finite list of variables. There exist polynomials $W_i$
+such that for every multi-index $\nu$ one has
+$$
+([T^\nu]W_i)^p=[T^{p\nu}]\sum_j D^{p-2}M_{ij}(R_j-pW_j).
+$$
+To see this, take a common total degree bound $N$ for the data and
+restrict $W_i$ to total degree at most $N$. The right side before
+coefficient extraction has degree at most $pN$. Hence only the coefficients
+up to degree $N$ give equations. They take the form
+$w_i^p=b_i+\sum_j a_{ij}w_j$ after indexing by pairs.
+
+The polynomials $Z_i=X_i^p-\sum_j a_{ij}X_j$ define a finite map.
+The monomials with individual exponents below $p$ span $K[X]$ over $K[Z]$,
+since replacing $X_i^p$ by $Z_i+\sum_j a_{ij}X_j$ decreases the total
+degree in the $X$ variables. Transcendence degree gives algebraic
+independence of the $Z_i$. Evaluation at $b$ on $K[Z]$ extends across
+the integral inclusion to $K[X]$ because $K$ is algebraically closed.
+See [Solve](../LocalPerfectoid/Questions/Q25/Solve.lean) and
+[SolvePoly](../LocalPerfectoid/Questions/Q25/SolvePoly.lean).
+
+[MatrixLeft](../LocalPerfectoid/Questions/Q25/MatrixLeft.lean) proves
+that a linear isometry of finite sup-norm spaces over an ultrametric field
+has a left inverse of norm at most one. Choose a unit entry of the first
+unit vector $e$, obtaining a contractive functional $u$ with $u(e)=1$.
+Subtract $u(x)e$ from every remaining vector $x$. The new family is still
+orthonormal since the correction changes only the coefficient of $e$.
+Extend the corrected row of prescribed values by induction and compose
+with the projection $x\mapsto x-u(x)e$ before restoring the first value.
+This works without completeness. These lemmas do not yet prove stability.

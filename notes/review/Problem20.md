@@ -588,3 +588,49 @@ For a Swan-seminormal $B$, a monic equation for $b$ split in a perfectoid group 
 ### Equivalent finite tests
 
 The original [uniform-completion question](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book#Problem_20) concerns the seminormalization of a finite algebra. At each fixed base and parameter this assertion is equivalent to testing just the concrete seminormalizations of $A[X]/(F)$ for monic $F$. The forward implication uses finiteness. Conversely for any integral Swan algebra $B$ take all elements as generators. Each has a monic equation and hence a map from its seminormalization. The preceding theorem yields the result for $B$ and in particular for the seminormalization of any finite algebra. Combining with Section 16 gives [finite_iff_symmetric](../../LocalPerfectoid/Questions/Q20/FiniteQuestion.lean). This equivalence also works with $p$-torsion.
+
+## 18. Reducing uniform estimates to a Swan condition modulo the radical of p
+
+Assume $p$ invertible in $A$. Here is a characteristic-$p$ version of
+the remaining finite group problem. Let $S$ be integral perfectoid, let
+$T$ be a Swan-seminormal commutative ring with an action of a fixed finite
+group $G$ over $S$, and assume $S\hookrightarrow T$ identifies $S$ with
+the invariants. Assume that $T$ embeds as an integrally closed subring
+of a ring in which $p$ is a unit. Consider the assertion that
+$$
+                       T/\sqrt{pT}\quad\text{is Swan-seminormal.}
+$$
+For fixed $p,G$, proving this for all such $S,T$ is equivalent to proving
+surjectivity of Frobenius on $T/pT$ for all of them
+([Tail.specialCase_iff](../../LocalPerfectoid/Questions/Q20/SpecialCriterion.lean)). In particular it would suffice to establish
+this Swan assertion for the symmetric groups, by `Tail.reduction`.
+The assertion itself is still needed.
+
+To see the equivalence, in any reduced characteristic-$p$ quotient, the
+image of $S$ is perfect, and the quotient is integral over this image.
+By the characteristic-$p$ integral theorem it is perfect if Swan.
+Conversely perfectness gives Swan directly. Choose $a,b\geq 0$ with
+$2a+3b=p$. When $x^3=y^2$, the $p$-th root of $x^a y^b$ has square
+$x$ and cube $y$. Thus on one ring the reduced test gives, for each $x$,
+some $y,m$ with $(x-y^p)^m\in pT$. The exponent could depend on $x$.
+
+Now apply the same test with the diagonal $G$-action on the countable
+products $S^{\mathbf N},T^{\mathbf N}$. The base remains integral
+perfectoid by Tau Ceti's product theorem. Integrality of the products
+follows from the finite action and the fixed-ring assertion, and the
+remaining hypotheses pass coordinatewise. A single element of
+$T^{\mathbf N}$ now gives a common exponent for the whole sequence.
+In particular, choosing a sequence of counterexamples to every positive
+precision would be impossible. Formally, the resulting power relation
+makes Frobenius surjective on the quotient of $T^{\mathbf N}$ by the
+radical of the ideal of sequences eventually in $pT$. The existing
+`Tail.uniform` translates this into a fixed positive precision and
+improves it to precision $p$ by scaled corrections.
+
+For the original Tate problem take $S=A^\circ$ and $T$ its integral
+closure in the extension. For a fixed injective extension with finite
+group and base as fixed ring, [Tail.completion_iff_swan](../../LocalPerfectoid/Questions/Q20/TailSwan.lean) identifies
+uniformity and perfectoid completion exactly with the Swan condition
+on the latter reduced sequence quotient. The theorem
+`Tail.symmetric_iff_swan` gives the corresponding equivalence for the
+full question over the fixed $A$.

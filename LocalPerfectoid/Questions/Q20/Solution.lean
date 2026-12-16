@@ -23,6 +23,7 @@ public import LocalPerfectoid.Questions.Q20.Quartic
 public import LocalPerfectoid.Questions.Q20.ManySplittings
 public import LocalPerfectoid.Questions.Q20.Family
 public import LocalPerfectoid.Questions.Q20.FiniteQuestion
+public import LocalPerfectoid.Questions.Q20.SpecialCriterion
 public import LocalPerfectoid.Questions.Q20.TwentyDescentCover
 public import LocalPerfectoid.Questions.Q20.TwentyImproved
 public import LocalPerfectoid.Questions.Q20.TwentyImprovedQuotients
