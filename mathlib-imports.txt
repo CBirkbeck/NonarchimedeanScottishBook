@@ -1403,6 +1403,7 @@ Mathlib.RingTheory.Valuation.ValuativeRel.Basic
 Mathlib.RingTheory.WittVector.Compare
 Mathlib.RingTheory.WittVector.Complete
 Mathlib.RingTheory.WittVector.DiscreteValuationRing
+Mathlib.RingTheory.WittVector.Domain
 Mathlib.RingTheory.WittVector.Frobenius
 Mathlib.RingTheory.WittVector.Teichmuller
 Mathlib.RingTheory.ZMod.UnitsCyclic

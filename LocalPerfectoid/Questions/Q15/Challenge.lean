@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.RingTheory.WittVector.Complete
+public import Mathlib.RingTheory.Valuation.ValuationRing
 public import Mathlib.RingTheory.Localization.FractionRing
 public import TauCeti.RingTheory.Coherent.Basic
 public import TauCeti.Topology.MetricSpace.SphericallyComplete
@@ -9,8 +10,8 @@ public import TauCeti.Topology.Algebra.Valued.Integer
 
 /-! # Problem 15. Coherence for a possibly incomplete valuation field
 
-The norm takes all positive real values. Spherical completeness
-is required only of the metric completion of the fraction field.
+The first target is the positive direction. The second tests all
+nonfield perfect valuation domains, including higher rank.
 -/
 
 @[expose] public section
@@ -23,5 +24,14 @@ def Statement : Prop :=
     [Algebra V K] [IsFractionRing V K] [SphericallyCompleteSpace (Completion K)],
     (∀ x : K, ‖x‖ ≤ 1 ↔ ∃ v : V, algebraMap V K v = x) →
     (∀ r : ℝ, 0 < r → ∃ x : K, ‖x‖ = r) → IsCoherentRing (WittVector p V)
+
+def Classification : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime] (V : Type) [CommRing V] [IsDomain V]
+    [ValuationRing V] [CharP V p] [PerfectRing V p], ¬IsField V →
+    (IsCoherentRing (WittVector p V) ↔
+      ∃ (K : Type) (_ : NontriviallyNormedField K) (_ : IsUltrametricDist K)
+        (_ : Algebra V K) (_ : IsFractionRing V K),
+        (∀ x : K, ‖x‖ ≤ 1 ↔ ∃ v : V, algebraMap V K v = x) ∧
+        (∀ r : ℝ, 0 < r → ∃ x : K, ‖x‖ = r) ∧ SphericallyCompleteSpace (Completion K))
 
 end ScottishBook.Question15

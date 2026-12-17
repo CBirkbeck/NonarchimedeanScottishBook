@@ -30,7 +30,7 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [12](Q12/README.md) | Finite-group quotients of valuation spectra | Known answer or strengthened example | [Challenge](Q12/Challenge.lean) · [Solution](Q12/Solution.lean) |
 | [13](Q13/README.md) | Problem 13 | Not formalized here | [Status](Q13/README.md) |
 | [14](Q14/README.md) | Problem 14 | Not formalized here | [Status](Q14/README.md) |
-| [15](Q15/README.md) | Coherence of Witt vectors | Positive direction including incomplete fields | [Challenge](Q15/Challenge.lean) · [Solution](Q15/Solution.lean) |
+| [15](Q15/README.md) | Coherence of Witt vectors | Classification for all perfect nonfield valuation domains | [Challenge](Q15/Challenge.lean) · [Solution](Q15/Solution.lean) |
 | [16](Q16/README.md) | Compact supports and quotient criteria | New/scoped criterion | [Challenge](Q16/Challenge.lean) · [Solution](Q16/Solution.lean) |
 | [17](Q17/README.md) | Maximal ideals under rational localization | Known answer or strengthened example | [Challenge](Q17/Challenge.lean) · [Solution](Q17/Solution.lean) |
 | [18](Q18/README.md) | The trace test on a completed tower | New/scoped criterion | [Challenge](Q18/Challenge.lean) · [Solution](Q18/Solution.lean) |

@@ -1,14 +1,16 @@
 # Problem 15 — Coherence of Witt vectors
 
-The Witt ring of a perfect valuation domain of characteristic p with full real value group is coherent if the metric completion of the fraction field is spherically complete. The field itself need not be complete. The lifting theorem applies to any commutative ring complete and separated along a regular element with such a valuation quotient.
+For any perfect nonfield valuation domain of characteristic p the Witt ring is coherent exactly when the valuation is given by a real norm with all positive real values and the metric completion of the fraction field is spherically complete. This includes incomplete valuation fields. Higher rank and every proper real value subgroup give noncoherence.
 
-[Challenge.lean](Challenge.lean) states the positive direction independently.
-[Solution.lean](Solution.lean) proves it as `ScottishBook.Question15.solution`
-using `LocalPerfectoid.ScottishBook.problem15`. The [proof and sources](../../../notes/Problem15.md)
-explain the necessity results from the literature.
+[Challenge.lean](Challenge.lean) states the positive direction and the
+general classification independently. [Solution.lean](Solution.lean)
+proves `ScottishBook.Question15.classification` using
+`LocalPerfectoid.ScottishBook.problem15_classification`.
+[The proof and sources](../../../notes/Problem15.md) give both directions.
 
 ## Proof code
 
+- [Classification.lean](Classification.lean)
 - [Positive.lean](Positive.lean)
 - [Chains.lean](Chains.lean)
 - [BoundedIdeals.lean](BoundedIdeals.lean)
@@ -23,6 +25,28 @@ explain the necessity results from the literature.
 - [Kernel.lean](Kernel.lean)
 - [Coherent.lean](Coherent.lean)
 - [Witt.lean](Witt.lean)
+- [Obstruction.lean](Obstruction.lean)
+- [Regular.lean](Regular.lean)
+- [Adic.lean](Adic.lean)
+- [Digits.lean](Digits.lean)
+- [Product.lean](Product.lean)
+- [Residue.lean](Residue.lean)
+- [Colon.lean](Colon.lean)
+- [ContradictionDigit.lean](ContradictionDigit.lean)
+- [Impossible.lean](Impossible.lean)
+- [Series.lean](Series.lean)
+- [Negative.lean](Negative.lean)
+- [EmptyBalls.lean](EmptyBalls.lean)
+- [LimitProducts.lean](LimitProducts.lean)
+- [ResidueBalls.lean](ResidueBalls.lean)
+- [GeometricObstruction.lean](GeometricObstruction.lean)
+- [RealCriterion.lean](RealCriterion.lean)
+- [Tail.lean](Tail.lean)
+- [Higher.lean](Higher.lean)
+- [RealField.lean](RealField.lean)
+- [Gauss.lean](Gauss.lean)
+- [CommonMultiples.lean](CommonMultiples.lean)
+- [FullValue.lean](FullValue.lean)
 
 Build with `lake build LocalPerfectoid.Questions.Q15.Solution`.
 

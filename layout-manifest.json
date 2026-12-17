@@ -1187,11 +1187,12 @@
     "15": {
       "number": 15,
       "title": "Coherence of Witt vectors",
-      "status": "positive direction",
-      "scope": "The Witt ring of a perfect valuation domain of characteristic p with full real value group is coherent if the metric completion of the fraction field is spherically complete. The field itself need not be complete. The lifting theorem applies to any commutative ring complete and separated along a regular element with such a valuation quotient.",
+      "status": "classification",
+      "scope": "For any perfect nonfield valuation domain of characteristic p the Witt ring is coherent exactly when the valuation is given by a real norm with all positive real values and the metric completion of the fraction field is spherically complete. This includes incomplete valuation fields. Higher rank and every proper real value subgroup give noncoherence.",
       "challenge": "LocalPerfectoid/Questions/Q15/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q15/Solution.lean",
       "proof_modules": [
+        "LocalPerfectoid/Questions/Q15/Classification.lean",
         "LocalPerfectoid/Questions/Q15/Positive.lean",
         "LocalPerfectoid/Questions/Q15/Chains.lean",
         "LocalPerfectoid/Questions/Q15/BoundedIdeals.lean",
@@ -1205,13 +1206,37 @@
         "LocalPerfectoid/Questions/Q15/Closed.lean",
         "LocalPerfectoid/Questions/Q15/Kernel.lean",
         "LocalPerfectoid/Questions/Q15/Coherent.lean",
-        "LocalPerfectoid/Questions/Q15/Witt.lean"
+        "LocalPerfectoid/Questions/Q15/Witt.lean",
+        "LocalPerfectoid/Questions/Q15/Obstruction.lean",
+        "LocalPerfectoid/Questions/Q15/Regular.lean",
+        "LocalPerfectoid/Questions/Q15/Adic.lean",
+        "LocalPerfectoid/Questions/Q15/Digits.lean",
+        "LocalPerfectoid/Questions/Q15/Product.lean",
+        "LocalPerfectoid/Questions/Q15/Residue.lean",
+        "LocalPerfectoid/Questions/Q15/Colon.lean",
+        "LocalPerfectoid/Questions/Q15/ContradictionDigit.lean",
+        "LocalPerfectoid/Questions/Q15/Impossible.lean",
+        "LocalPerfectoid/Questions/Q15/Series.lean",
+        "LocalPerfectoid/Questions/Q15/Negative.lean",
+        "LocalPerfectoid/Questions/Q15/EmptyBalls.lean",
+        "LocalPerfectoid/Questions/Q15/LimitProducts.lean",
+        "LocalPerfectoid/Questions/Q15/ResidueBalls.lean",
+        "LocalPerfectoid/Questions/Q15/GeometricObstruction.lean",
+        "LocalPerfectoid/Questions/Q15/RealCriterion.lean",
+        "LocalPerfectoid/Questions/Q15/Tail.lean",
+        "LocalPerfectoid/Questions/Q15/Higher.lean",
+        "LocalPerfectoid/Questions/Q15/RealField.lean",
+        "LocalPerfectoid/Questions/Q15/Gauss.lean",
+        "LocalPerfectoid/Questions/Q15/CommonMultiples.lean",
+        "LocalPerfectoid/Questions/Q15/FullValue.lean"
       ],
       "solution_declarations": [
-        "ScottishBook.Question15.solution"
+        "ScottishBook.Question15.solution",
+        "ScottishBook.Question15.classification"
       ],
       "targets": [
-        "Statement"
+        "Statement",
+        "Classification"
       ]
     },
     "16": {

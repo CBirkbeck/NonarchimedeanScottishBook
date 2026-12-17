@@ -108,7 +108,7 @@ The [challenge](LocalPerfectoid/Questions/Q30/Challenge.lean) now states both th
 
 ## 15. Coherence of Witt vectors
 
-The Witt ring of a perfect valuation domain of characteristic p with full real value group is coherent if the metric completion of the fraction field is spherically complete. The field itself need not be complete. The lifting theorem applies to any commutative ring complete and separated along a regular element with such a valuation quotient. [The proof](notes/Problem15.md) combines the bounded ideal calculation and the one-row lifting theorem. [The challenge](LocalPerfectoid/Questions/Q15/Challenge.lean) states only the positive direction. The negative direction in the criterion uses the literature.
+For any perfect nonfield valuation domain of characteristic p the Witt ring is coherent exactly when the valuation is given by a real norm with all positive real values and the metric completion of the fraction field is spherically complete. This includes incomplete valuation fields. Higher rank and every proper real value subgroup give noncoherence. [The proof](notes/Problem15.md) covers both directions of [the classification](LocalPerfectoid/Questions/Q15/Classification.lean). The independent [challenge](LocalPerfectoid/Questions/Q15/Challenge.lean) also retains the earlier positive statement.
 
 ## Additional results on 16, 18, 20 and 25
 
