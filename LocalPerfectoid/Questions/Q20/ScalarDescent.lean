@@ -10,7 +10,6 @@ namespace ScottishTwenty.Purity
 open TauCeti TauCeti.Huber TauCeti.Perfectoid Function TensorProduct Shell.OpenTensor Topology
 open scoped nonZeroDivisors
 
-
 variable {p : ℕ} [hp : Fact p.Prime]
     {A B S : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A] [T2Space A] [IsPerfectoidTateRing p A]
@@ -32,10 +31,10 @@ theorem descend_perfectoid (hB : Continuous (algebraMap A B)) (hi : IsEmbedding 
     {C : Type} [CommRing C] [Algebra R C] [Algebra C S]
     (hS : ∀ r : R, algebraMap C S (algebraMap R C r) = algebraMap A S r)
     (hs : IsOpen ((algebraMap C S).range : Set S))
-    (π t : R) (hπ : IsPseudoUniformizer (π:A)) (ht : IsPseudoUniformizer (t:A))
-    (ht' : t^p = π) (hd : π^p ∣ (p:R))
+    (π t : R) (hπ : IsPseudoUniformizer (π : A)) (ht : IsPseudoUniformizer (t : A))
+    (ht' : t ^ p = π) (hd : π ^ p ∣ (p : R))
     [IsLocalization.Away (algebraMap R C π) S] (hrC : algebraMap R C π ∈ C⁰)
-    (hf : FlatAt π C) (hC : algebraMap R C π ^ p ∣ (p:C))
+    (hf : FlatAt π C) (hC : algebraMap R C π ^ p ∣ (p : C))
     (hφ : Bijective (frobeniusModPow p hC)) :
     IsPerfectoidTateRing p B := by
   have : IsUniform A := IsPerfectoidTateRing.isUniform p
@@ -44,7 +43,7 @@ theorem descend_perfectoid (hB : Continuous (algebraMap A B)) (hi : IsEmbedding 
   let g := (pbMap hi.continuous).comp f
   let := g.toAlgebra
   have hT (r : R) : algebraMap T E (algebraMap R T r) = ι (algebraMap A B r) := rfl
-  have hπ' : IsPseudoUniformizer ((algebraMap R T π):E) :=
+  have hπ' : IsPseudoUniformizer ((algebraMap R T π) : E) :=
     (hπ.map hB).map hi.continuous
   have hrT : algebraMap R T π ∈ (T)⁰ :=
     mem_nonZeroDivisors_of_injective (T).subtype_injective hπ'.isUnit.mem_nonZeroDivisors
@@ -59,18 +58,18 @@ theorem descend_perfectoid (hB : Continuous (algebraMap A B)) (hi : IsEmbedding 
     hπ.isTopologicallyNilpotent hπ.isUnit
   have := (T).isLocalizationAway_of_isOpen (isOpen_powerBoundedSubring E)
     (algebraMap R T π) hπ'.isTopologicallyNilpotent hπ'.isUnit
-  have hft : (f t ^ p) ^ p ∣ (p:powerBoundedSubring B) := by
-    rw [←map_pow,ht']
-    simpa only [map_pow,map_natCast] using map_dvd f hd
+  have hft : (f t ^ p) ^ p ∣ (p : powerBoundedSubring B) := by
+    rw [← map_pow, ht']
+    simpa only [map_pow, map_natCast] using map_dvd f hd
   apply perfectoid_of_lifts hi (f t) (ht.map hB) hft
   intro x y z hy
-  have hm : ι ((f t:B)^p) = algebraMap T E (algebraMap R T π) := by
-    rw [hT,←ht',Subring.coe_pow,map_pow (algebraMap A B)]
+  have hm : ι ((f t : B) ^ p) = algebraMap T E (algebraMap R T π) := by
+    rw [hT, ← ht', Subring.coe_pow, map_pow (algebraMap A B)]
     rfl
   rw [hm] at hy
-  obtain ⟨a,w,hw⟩ :=
+  obtain ⟨a, w, hw⟩ :=
     compare_lattices hT hS ho hs hb hrT hrC hf hd hC hφ t ht' y z x hy
-  exact ⟨a,w,hw⟩
+  exact ⟨a, w, hw⟩
 
 end ScottishTwenty.Purity
 end

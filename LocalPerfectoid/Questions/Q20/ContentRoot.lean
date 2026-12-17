@@ -20,22 +20,23 @@ lemma simple_unramified (hd : IsUnit (q (AdjoinRoot.mk F F.derivative))) :
   intro B _ _ I hI f g h
   suffices he : f.comp q = g.comp q by
     ext x
-    obtain ⟨v,rfl⟩ := hq x
+    obtain ⟨v, rfl⟩ := hq x
     exact DFunLike.congr_fun he v
   apply AdjoinRoot.algHom_ext
   let z := q (AdjoinRoot.root F)
   have hz : aeval z F = 0 := by
-    rw [aeval_algHom_apply,AdjoinRoot.aeval_eq,AdjoinRoot.mk_self,map_zero]
+    rw [aeval_algHom_apply, AdjoinRoot.aeval_eq, AdjoinRoot.mk_self, map_zero]
   have hh : f z - g z ∈ I := Ideal.Quotient.eq.mp (DFunLike.congr_fun h z)
-  have he : (f z - g z)^2 = 0 := by
+  have he : (f z - g z) ^ 2 = 0 := by
     have he := Ideal.mul_mem_mul hh hh
-    rw [← sq,hI,← sq] at he
+    rw [← sq, hI, ← sq] at he
     exact he
   have hfg := aeval_add_of_sq_eq_zero F (g z) _ he
-  rw [add_sub_cancel,aeval_algHom_apply f,aeval_algHom_apply g _ F,aeval_algHom_apply g _ F.derivative,hz,map_zero,
-    map_zero,zero_add] at hfg
+  rw [add_sub_cancel, aeval_algHom_apply f, aeval_algHom_apply g _ F,
+    aeval_algHom_apply g _ F.derivative, hz, map_zero,
+    map_zero, zero_add] at hfg
   have hu : IsUnit (g (aeval z F.derivative)) := by
-    rw [aeval_algHom_apply,AdjoinRoot.aeval_eq]
+    rw [aeval_algHom_apply, AdjoinRoot.aeval_eq]
     exact hd.map g
   exact sub_eq_zero.mp ((hu.mul_right_inj).mp (hfg.symm.trans (mul_zero _).symm))
 
@@ -43,26 +44,26 @@ variable {p : ℕ} [Fact p.Prime]
 
 /-- Frobenius surjectivity ascends along finite unramified algebras. -/
 theorem unramified_roots [CharP R p] [Module.Finite S R] [Algebra.FormallyUnramified S R]
-    (hs : ∀ a : S, ∃ b : S, (p:S) ∣ a-b^p) :
-    ∀ x : R, ∃ y : R, y^p=x := by
+    (hs : ∀ a : S, ∃ b : S, (p : S) ∣ a - b ^ p) :
+    ∀ x : R, ∃ y : R, y ^ p = x := by
   let A : Subalgebra S R :=
     { (frobenius R p).range with
       algebraMap_mem' := by
         intro a
-        obtain ⟨b,hb⟩ := hs a
+        obtain ⟨b, hb⟩ := hs a
         have he := map_dvd (algebraMap S R) hb
-        rw [map_sub,map_pow,map_natCast,CharP.cast_eq_zero R p,zero_dvd_iff,sub_eq_zero] at he
-        exact ⟨_,he.symm⟩ }
+        rw [map_sub, map_pow, map_natCast, CharP.cast_eq_zero R p, zero_dvd_iff, sub_eq_zero] at he
+        exact ⟨_, he.symm⟩ }
   have : Algebra.FormallyUnramified A R := Algebra.FormallyUnramified.of_restrictScalars S A R
   have : Module.Finite A R := Module.Finite.of_restrictScalars_finite S A R
   intro x
-  obtain ⟨s,hs⟩ := ScottishNine.epi_pow (A := A) (B := R) p (fun x ↦ ⟨⟨x^p,x,rfl⟩,rfl⟩) x
-  exact hs ▸ (show ∃ y : R, y^p = algebraMap A R s from s.property)
+  obtain ⟨s, hs⟩ := ScottishNine.epi_pow (A := A) (B := R) p (fun x ↦ ⟨⟨x ^ p, x, rfl⟩, rfl⟩) x
+  exact hs ▸ (show ∃ y : R, y ^ p = algebraMap A R s from s.property)
 
 include hq in
 theorem simple_roots [CharP R p] (hF : F.Monic)
-    (hs : ∀ a : S, ∃ b : S, (p:S) ∣ a-b^p) (hd : IsUnit (q (AdjoinRoot.mk F F.derivative))) :
-    ∀ x : R, ∃ y : R, y^p=x := by
+    (hs : ∀ a : S, ∃ b : S, (p : S) ∣ a - b ^ p) (hd : IsUnit (q (AdjoinRoot.mk F F.derivative))) :
+    ∀ x : R, ∃ y : R, y ^ p = x := by
   have : Algebra.FormallyUnramified S R := simple_unramified q hq hd
   have : Module.Finite S (AdjoinRoot F) := hF.finite_adjoinRoot
   have : Module.Finite S R := Module.Finite.of_surjective q.toLinearMap hq

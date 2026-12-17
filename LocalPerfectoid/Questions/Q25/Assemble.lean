@@ -24,23 +24,24 @@ theorem assemble_charts {I : Type} (c : I → PerfectPathChart F p)
       (∀ i, IsOpenImmersion (w i)) ∧ (∀ i n, w i ≫ T.level n = (c i).L n) ∧
       (∀ i x, T.points ((w i).base x) = (c i).u x) ∧
       (∀ y : Y, ∃ i, y ∈ Set.range (w i).base) := by
-  obtain ⟨Y,hY,T,w,hw,he,hc⟩ := glue_paths F (fun i ↦ (c i).A) (fun i ↦ (c i).sheafy)
+  obtain ⟨Y, hY, T, w, hw, he, hc⟩ := glue_paths F (fun i ↦ (c i).A) (fun i ↦ (c i).sheafy)
     (fun i ↦ (c i).L) (fun i ↦ (c i).hc) (fun i ↦ (c i).u)
     (fun i ↦ (c i).hu) (fun i ↦ (c i).hl) h
-    (fun i j x y e ↦ hl i j x ⟨y,e.symm⟩) (fun i j ↦ (c i).unique (c j))
+    (fun i j x y e ↦ hl i j x ⟨y, e.symm⟩) (fun i j ↦ (c i).unique (c j))
   have hp : PerfectCover T p := by
     intro y
-    obtain ⟨i,x,hx⟩ := hc y
-    refine ⟨(c i).B,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
-      inferInstance,inferInstance,inferInstance,(c i).S,(c i).hS,(c i).Q,(c i).hQ,w i,hw i,⟨x,hx⟩,?_⟩
+    obtain ⟨i, x, hx⟩ := hc y
+    refine ⟨(c i).B, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+      inferInstance, inferInstance, inferInstance, (c i).S, (c i).hS, (c i).Q, (c i).hQ, w i, hw i,
+      ⟨x, hx⟩, ?_⟩
     unfold PathCone.images
     simp_rw [he]
     exact (c i).hd
-  refine ⟨Y,T,w,PerfectCover.tilde T p hp,PerfectCover.space T p hY hp,hw,he,?_,hc⟩
+  refine ⟨Y, T, w, PerfectCover.tilde T p hp, PerfectCover.space T p hY hp, hw, he, ?_, hc⟩
   intro i x
   apply Subtype.ext
   funext n
-  rw [T.at_level,(c i).hl]
+  rw [T.at_level, (c i).hl]
   exact congrArg (fun a ↦ a.base x) (he i n)
 
 end ScottishTwentyFive.Eventual.Rigid

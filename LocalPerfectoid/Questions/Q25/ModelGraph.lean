@@ -30,22 +30,22 @@ theorem closed_of_bounded {E D L : Type} [CommRing E] [UniformSpace E]
   apply IsInducing.isEmbedding
   rw [IsTopologicalAddGroup.isInducing_iff_nhds_zero]
   refine le_antisymm (Filter.map_le_iff_le_comap.mp ?_) ?_
-  · simpa only [Filter.Tendsto,map_zero] using hc.continuousAt (x := 0) |>.tendsto
+  · simpa only [Filter.Tendsto, map_zero] using hc.continuousAt (x := 0) |>.tendsto
   intro U hU
-  rw [hg.nhds_eq_comap,map_zero] at hU
-  obtain ⟨W,hW,hWU⟩ := Filter.mem_comap.mp hU
-  obtain ⟨n,hn⟩ := hk.exists_pow_mul_subset ht hW
-  obtain ⟨t,he⟩ := (hπ.pow n).exists_right_inv
-  refine Filter.mem_comap.mpr ⟨(fun x ↦ f t * x) ⁻¹' V,?_,?_⟩
+  rw [hg.nhds_eq_comap, map_zero] at hU
+  obtain ⟨W, hW, hWU⟩ := Filter.mem_comap.mp hU
+  obtain ⟨n, hn⟩ := hk.exists_pow_mul_subset ht hW
+  obtain ⟨t, he⟩ := (hπ.pow n).exists_right_inv
+  refine Filter.mem_comap.mpr ⟨(fun x ↦ f t * x) ⁻¹' V, ?_, ?_⟩
   · exact (continuous_const.mul continuous_id).continuousAt.preimage_mem_nhds
       (by change V ∈ 𝓝 (f t * 0); simpa only [mul_zero] using hv)
   intro x hx
   apply hWU
-  have h : g (t*x) ∈ K := hi _ (by rw [map_mul]; exact hx)
+  have h : g (t * x) ∈ K := hi _ (by rw [map_mul]; exact hx)
   change g x ∈ W
-  have he' : g π ^ n * g (t*x) = g x := by
-    rw [←map_pow,←map_mul,←mul_assoc,he,one_mul]
-  exact hn ⟨_,Set.mem_singleton _,_,h,he'⟩
+  have he' : g π ^ n * g (t * x) = g x := by
+    rw [← map_pow, ← map_mul, ← mul_assoc, he, one_mul]
+  exact hn ⟨_, Set.mem_singleton _, _, h, he'⟩
 
 variable {B C : Type} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
     [IsTopologicalRing B] [CompleteSpace B] [T2Space B] [IsTateRing B]
@@ -55,19 +55,21 @@ variable {B C : Type} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
 
 variable {A : Type} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
     [IsTateRing A] (f : A →+* A) (u : ℕ → A →+* C) (v : ℕ → A →+* B)
-    (hu : ∀ i x, u (i+1) (f x) = u i x)
-    (hv : ∀ i x, v (i+1) (f x) = v i x)
+    (hu : ∀ i x, u (i + 1) (f x) = u i x)
+    (hv : ∀ i x, v (i + 1) (f x) = v i x)
 
 private def raw : Subring (C × B) := ⨆ i, ((u i).prod (v i)).range
 
 set_option linter.unusedSectionVars false in
+omit [IsUniformAddGroup B] [CompleteSpace B] [T2Space B] [IsTateRing B] [IsUniformAddGroup C]
+  [CompleteSpace C] [T2Space C] [IsTateRing C] [IsTateRing A] in
 include hu hv in
-private theorem raw_mem (x : C × B) : x ∈ raw u v ↔ ∃ n a, (u n a,v n a) = x := by
+private theorem raw_mem (x : C × B) : x ∈ raw u v ↔ ∃ n a, (u n a, v n a) = x := by
   have m : Monotone fun i ↦ ((u i).prod (v i)).range := by
     apply monotone_nat_of_le_succ
-    rintro i _ ⟨a,rfl⟩
-    exact ⟨f a,Prod.ext (hu i a) (hv i a)⟩
-  rw [raw,Subring.mem_iSup_of_directed m.directed_le]
+    rintro i _ ⟨a, rfl⟩
+    exact ⟨f a, Prod.ext (hu i a) (hv i a)⟩
+  rw [raw, Subring.mem_iSup_of_directed m.directed_le]
   rfl
 
 variable [IsUniform C] [IsUniform B]
@@ -93,15 +95,15 @@ theorem extend (huc : Continuous (u 0)) (hvc : Continuous (v 0))
     have hsc : IsClosed (S.plus : Set B) :=
       S.plus.toAddSubgroup.isClosed_of_isOpen S.isRingOfIntegralElements.isOpen
     by_contra h
-    obtain ⟨_,⟨ha,hb⟩,hz⟩ := mem_closure_iff.mp
+    obtain ⟨_, ⟨ha, hb⟩, hz⟩ := mem_closure_iff.mp
       (show x.val ∈ closure (raw u v : Set (C × B)) from x.property) _
       (R.isRingOfIntegralElements.isOpen.prod hsc.isOpen_compl)
-      ⟨hx,h⟩
-    obtain ⟨n,a,rfl⟩ := (raw_mem f u v hu hv _).mp hz
+      ⟨hx, h⟩
+    obtain ⟨n, a, rfl⟩ := (raw_mem f u v hu hv _).mp hz
     exact hb (hplus n a ha)
   let w (i : ℕ) : A →+* G := ((u i).prod (v i)).codRestrict G fun a ↦
-    (raw u v).le_topologicalClosure ((raw_mem f u v hu hv _).mpr ⟨i,a,rfl⟩)
-  obtain ⟨π,hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+    (raw u v).le_topologicalClosure ((raw_mem f u v hu hv _).mpr ⟨i, a, rfl⟩)
+  obtain ⟨π, hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
   have hi : IsClosedEmbedding j := by
     apply closed_of_bounded j hj g IsInducing.subtypeVal (w 0 π) (hπ.isUnit.map _)
       (hπ.map (show Continuous (g.comp (w 0)) from huc.prodMk hvc)).isTopologicallyNilpotent
@@ -114,12 +116,13 @@ theorem extend (huc : Continuous (u 0)) (hvc : Continuous (v 0))
     intro c
     apply closure_minimal _ hi.isClosed_range (hd c)
     intro x hx
-    obtain ⟨i,a,rfl⟩ := Set.mem_iUnion.mp hx
-    exact ⟨w i a,rfl⟩
-  let e := RingEquiv.ofBijective j ⟨hi.injective,hj'⟩
+    obtain ⟨i, a, rfl⟩ := Set.mem_iUnion.mp hx
+    exact ⟨w i a, rfl⟩
+  let e := RingEquiv.ofBijective j ⟨hi.injective, hj'⟩
   have he : Continuous e.symm := hi.isInducing.continuous_iff.mpr
-    (show Continuous (e ∘ e.symm) by simp only [Function.comp_def, RingEquiv.apply_symm_apply]; exact continuous_id)
-  refine ⟨k.comp e.symm.toRingHom,hk.comp he,fun x hx ↦ lo _ ?_,fun i ↦ ?_⟩
+    (show Continuous (e ∘ e.symm) by
+      simp only [Function.comp_def, RingEquiv.apply_symm_apply]; exact continuous_id)
+  refine ⟨k.comp e.symm.toRingHom, hk.comp he, fun x hx ↦ lo _ ?_, fun i ↦ ?_⟩
   · change e (e.symm x) ∈ R.plus
     rwa [e.apply_symm_apply]
   · ext a

@@ -31,7 +31,8 @@ theorem plus_data (P : Pair R) {x : R} (hx : IsTopologicallyNilpotent x) :
   have : PerfectRing R p := IsPerfectoidTateRing.perfectRing
   have := IsPerfectoidTateRing.isUniform p (R := R)
   exact ⟨⟨x, P.isRingOfIntegralElements.mem_of_isTopologicallyNilpotent hx⟩, rfl,
-    inferInstance, P.isRingOfIntegralElements.isAdicComplete_span_singleton_of_isTopologicallyNilpotent hx⟩
+    inferInstance,
+    P.isRingOfIntegralElements.isAdicComplete_span_singleton_of_isTopologicallyNilpotent hx⟩
 
 /-- Algebraic adic completeness, with no domain or choice of ground field. -/
 theorem witt_complete (P : Pair R) {a : P.plus}

@@ -12,12 +12,10 @@ open Function Topology TopologicalSpace CategoryTheory PreAdicSpace UniformSpace
 open ScottishBook.Question26 LocalPerfectoid.Sparse LocalPerfectoid.ScottishBook.Step
 open Huber.PairOfDefinition Model Local
 
-
 variable {B : Type} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
     [IsTopologicalRing B] [IsTateRing B] [CompleteSpace B] [T2Space B]
     (S : Pair B) (hS : IsSheafyForEveryPresentation S.plus)
     (Q : PairOfDefinition B) (hQ : Q.ringOfDefinition ≤ S.plus)
-
 
 open CategoryTheory Opposite
 
@@ -37,20 +35,20 @@ def smallImages : Set B :=
 theorem smallImages_eq : smallImages S Q hQ T w = D ∩ S.plus := by
   ext x
   constructor
-  · rintro ⟨r,a,rfl,ha⟩
-    refine ⟨stage_mem S Q hQ T w r a,?_⟩
+  · rintro ⟨r, a, rfl, ha⟩
+    refine ⟨stage_mem S Q hQ T w r a, ?_⟩
     have := S.isRingOfIntegralElements.isIntegrallyClosedIn
     apply mem_of_forall_vle_one S.isRingOfIntegralElements.isOpen
     intro v hv
-    rw [←valuation_le_iff,←map_one (φ r)]
+    rw [← valuation_le_iff, ← map_one (φ r)]
     exact (path_vle S Q hQ T w r.i r.U (on_stage S Q hQ T w r)
-      a 1 ⟨v,hv⟩).mpr (ha _ ⟨⟨v,hv⟩,rfl⟩ _)
-  rintro ⟨hx,h⟩
-  obtain ⟨r,a,rfl⟩ := stage_repr S Q hQ T w hx
-  refine ⟨r,a,rfl,?_⟩
-  rintro _ ⟨z,rfl⟩ _
+      a 1 ⟨v, hv⟩).mpr (ha _ ⟨⟨v, hv⟩, rfl⟩ _)
+  rintro ⟨hx, h⟩
+  obtain ⟨r, a, rfl⟩ := stage_repr S Q hQ T w hx
+  refine ⟨r, a, rfl, ?_⟩
+  rintro _ ⟨z, rfl⟩ _
   apply (path_vle S Q hQ T w r.i r.U (on_stage S Q hQ T w r) a 1 z).mp
-  rw [map_one,valuation_le_iff]
+  rw [map_one, valuation_le_iff]
   exact ((mem_spa_iff _ _).mp z.property).2 _ h
 
 /-- No uniformity is assumed in the reverse implication. Density suffices
@@ -69,17 +67,17 @@ theorem uniform_iff_small (hd : Dense D) :
     intro x hx
     rw [mem_closure_iff]
     intro U hU hxU
-    obtain ⟨y,hy,hyU,hy'⟩ := hd.exists_mem_open
-      (hU.inter S.isRingOfIntegralElements.isOpen) ⟨x,hxU,hx⟩
-    exact ⟨y,hyU,hy,hy'⟩
-  obtain ⟨v,hv⟩ := IsTateRing.exists_isPseudoUniformizer (A := B)
+    obtain ⟨y, hy, hyU, hy'⟩ := hd.exists_mem_open
+      (hU.inter S.isRingOfIntegralElements.isOpen) ⟨x, hxU, hx⟩
+    exact ⟨y, hyU, hy, hy'⟩
+  obtain ⟨v, hv⟩ := IsTateRing.exists_isPseudoUniformizer (A := B)
   apply isUniform_iff.mpr
   refine ((isBounded_singleton (↑hv.isUnit.unit⁻¹ : B)).mul hs).subset ?_
   intro x hx
-  have ht : IsTopologicallyNilpotent (v*x) := by
+  have ht : IsTopologicallyNilpotent (v * x) := by
     rw [mul_comm]
     exact IsPowerBounded.isTopologicallyNilpotent_mul hx hv.isTopologicallyNilpotent
-  exact ⟨_,rfl,_,S.isRingOfIntegralElements.mem_of_isTopologicallyNilpotent ht,
+  exact ⟨_, rfl, _, S.isRingOfIntegralElements.mem_of_isTopologicallyNilpotent ht,
     hv.isUnit.unit.inv_mul_cancel_left x⟩
 
 end ScottishTwentyFive.Eventual.Rigid

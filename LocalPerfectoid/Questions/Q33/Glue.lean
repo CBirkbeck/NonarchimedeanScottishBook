@@ -34,7 +34,7 @@ theorem CoverRetract.gluing {P : PairOfDefinition A} {Q : PairOfDefinition C}
     (h : Gluing Q hV) : Gluing P hU := by
   constructor
   · intro x hx
-    obtain ⟨b,hb,hu⟩ := h.glue (fun i ↦ (d.piece i).push (x i))
+    obtain ⟨b, hb, hu⟩ := h.glue (fun i ↦ (d.piece i).push (x i))
       (fun i j ↦ d.compat i j _ _ (hx i j))
     refine ⟨d.main.pull b, fun i ↦ ?_, fun a ha ↦ ?_⟩
     · rw [d.pull_res, hb, (d.piece i).split]
@@ -53,7 +53,8 @@ theorem CoverRetract.gluing {P : PairOfDefinition A} {Q : PairOfDefinition C}
 
 /-- Any cover of a sheafy pair has both gluing properties, for an arbitrary
 pair of definition, even one not contained in the chosen plus ring. -/
-theorem gluing_of_sheafy [IsHuberRing A] (P : PairOfDefinition A) (h : IsSheafyForEveryPresentation Ap)
+theorem gluing_of_sheafy [IsHuberRing A] (P : PairOfDefinition A)
+    (h : IsSheafyForEveryPresentation Ap)
     (hU : ⨆ i, U i = W) : Gluing P hU := by
   let F := presentationLimitPresheaf P Ap ⋙ TopCommRingCat.isCompleteSeparated.ι
   have hf : Presheaf.IsSheaf (Opens.grothendieckTopology _) F :=
@@ -63,7 +64,7 @@ theorem gluing_of_sheafy [IsHuberRing A] (P : PairOfDefinition A) (h : IsSheafyF
   let R := Presieve.ofArrows U fun i ↦ homOfLE (k i)
   have hcov : Sieve.generate R ∈ Opens.grothendieckTopology (spa Ap) W := by
     intro x hx
-    obtain ⟨i,hi⟩ := Opens.mem_iSup.mp (show x ∈ ⨆ i, U i from hU.symm ▸ hx)
+    obtain ⟨i, hi⟩ := Opens.mem_iSup.mp (show x ∈ ⨆ i, U i from hU.symm ▸ hx)
     exact ⟨U i, homOfLE (k i), Sieve.ofArrows_mk _ _ i, hi⟩
   constructor
   · have h₀ := (isSheaf_iff_isSheaf_of_type _ _).mp

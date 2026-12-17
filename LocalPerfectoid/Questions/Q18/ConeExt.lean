@@ -11,7 +11,6 @@ namespace ScottishEighteen.Affinoid.Successive
 
 open CategoryTheory TauCeti TauCeti.Huber TauCeti.AdicSpace TauCeti.ValuationSpectrum
 
-
 private theorem dense_ext {A : ℕ → Type} [∀ i, CommRing (A i)] [∀ i, UniformSpace (A i)]
     [∀ i, IsUniformAddGroup (A i)] [∀ i, IsTopologicalRing (A i)] [∀ i, IsHuberRing (A i)]
     [∀ i, CompleteSpace (A i)] [∀ i, T0Space (A i)]
@@ -25,7 +24,7 @@ private theorem dense_ext {A : ℕ → Type} [∀ i, CommRing (A i)] [∀ i, Uni
     {u v : Z ⟶ (ofPair T hT).obj}
     (h : ∀ i, u ≫ (comapOfPair (hD i) hT (j i)).hom =
       v ≫ (comapOfPair (hD i) hT (j i)).hom) : u = v := by
-  obtain ⟨Q,hQ,-⟩ := hT.exists_compatible_isSheaf
+  obtain ⟨Q, hQ, -⟩ := hT.exists_compatible_isSheaf
   let e := PreAdicSpace.isAdic.ι.mapIso (ofPairIsoOfPresentation T hT Q hQ)
   apply (cancel_mono e.hom).mp
   apply presentationLimitAppTop_injective Q T.plus
@@ -35,8 +34,8 @@ private theorem dense_ext {A : ℕ → Type} [∀ i, CommRing (A i)] [∀ i, Uni
   refine closure_minimal ?_ (isClosed_eq (continuous_presentationLimitAppTop _ _ _ _ _)
     (continuous_presentationLimitAppTop _ _ _ _ _)) (hd x)
   intro y hy
-  obtain ⟨i,a,rfl⟩ := Set.mem_iUnion.mp hy
-  obtain ⟨P,hP,-⟩ := (hD i).exists_compatible_isSheaf
+  obtain ⟨i, a, rfl⟩ := Set.mem_iUnion.mp hy
+  obtain ⟨P, hP, -⟩ := (hD i).exists_compatible_isSheaf
   let m := presentationLimitPreAdicSpacePairComap P Q hP hQ (hT.isSheaf Q hQ) (j i)
   have hm : e.hom ≫ m =
       (comapOfPair (hD i) hT (j i)).hom ≫ (ofPairIsoOfPresentation (D i) (hD i) P hP).hom.hom := by
@@ -45,15 +44,15 @@ private theorem dense_ext {A : ℕ → Type} [∀ i, CommRing (A i)] [∀ i, Uni
     exact congrArg (fun g ↦ g.hom)
       (ofPairIsoOfPresentation_hom_comapOfPresentation (hD i) hT P hP Q hQ (j i))
   have he : (u ≫ e.hom) ≫ m = (v ≫ e.hom) ≫ m := by
-    rw [Category.assoc,Category.assoc,hm,← Category.assoc,← Category.assoc,h]
+    rw [Category.assoc, Category.assoc, hm, ← Category.assoc, ← Category.assoc, h]
   have eq := congrArg (presentationLimitAppTop P (D i).plus
     (D i).isRingOfIntegralElements.isPowerBounded_of_mem hP) he
   unfold m at eq
-  erw [presentationLimitAppTop_comp_pairComap,presentationLimitAppTop_comp_pairComap] at eq
+  erw [presentationLimitAppTop_comp_pairComap, presentationLimitAppTop_comp_pairComap] at eq
   exact DFunLike.congr_fun eq a
 
 variable {R : Type} [CommRing R] {B : ℕ → CommAlgCat.FiniteEtale.{0} R}
-    (f : ∀ n, B n ⟶ B (n+1))
+    (f : ∀ n, B n ⟶ B (n + 1))
     [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R] [IsTateRing R]
     [CompleteSpace R] [T2Space R] [IsStablyUniform R] (S : Pair R)
     (hs : ∀ n, Function.Surjective (adicMap S (f n)).left.hom.base)

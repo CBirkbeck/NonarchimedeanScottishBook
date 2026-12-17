@@ -34,7 +34,7 @@ private theorem transport {φ : E →+* F} {ψ : E' →+* F'} {u : E} {v : F}
   constructor
   · apply (injective_iff_map_eq_zero _).mpr
     intro x hx
-    obtain ⟨x,rfl⟩ := Ideal.Quotient.mk_surjective x
+    obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
     rw [Square.reduce_mk, Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton] at hx
     rw [Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton]
     apply reflect_dvd a
@@ -44,10 +44,10 @@ private theorem transport {φ : E →+* F} {ψ : E' →+* F'} {u : E} {v : F}
       comm]
     exact map_dvd b hx
   · intro y
-    obtain ⟨y,rfl⟩ := Ideal.Quotient.mk_surjective y
-    obtain ⟨x,hx⟩ := hb.2 (Ideal.Quotient.mk _ (b y))
-    obtain ⟨x,rfl⟩ := Ideal.Quotient.mk_surjective x
-    obtain ⟨x,rfl⟩ := a.surjective x
+    obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y
+    obtain ⟨x, hx⟩ := hb.2 (Ideal.Quotient.mk _ (b y))
+    obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
+    obtain ⟨x, rfl⟩ := a.surjective x
     rw [Square.reduce_mk, Ideal.Quotient.eq, Ideal.mem_span_singleton, comm, ← map_sub] at hx
     refine ⟨Ideal.Quotient.mk _ x, ?_⟩
     rw [Square.reduce_mk, Ideal.Quotient.eq, Ideal.mem_span_singleton]
@@ -70,9 +70,9 @@ theorem onSeries_comm {φ : R →+* T} (hc : Continuous φ) (x : Restricted R) :
 
 theorem onSeries_bound {φ : R →+* T} (hc : Continuous φ) (hφ : ∀ x, ‖φ x‖ ≤ ‖x‖)
     (x : Series R) : ‖onSeries hc x‖ ≤ ‖x‖ := by
-  obtain ⟨x,rfl⟩ := (gauss R).surjective x
+  obtain ⟨x, rfl⟩ := (gauss R).surjective x
   rw [onSeries_comm]
-  obtain ⟨i,hi⟩ := exists_norm_coeff_eq_norm (gauss T (extend hc x))
+  obtain ⟨i, hi⟩ := exists_norm_coeff_eq_norm (gauss T (extend hc x))
   rw [← hi]
   have hn := norm_coeff_le_norm (gauss R x) i
   rw [gauss, coe_restrictedMvPowerSeriesGaussEquiv] at hn
@@ -94,21 +94,21 @@ theorem comparison {φ : R →+* T} (hc : Continuous φ) (hφ : ∀ x, ‖φ x�
     Function.Bijective (Square.reduce (extend hc) he) := by
   subst u v
   have ha : IsClosed (Ideal.span {gauss R (relation t s)} : Set (Series R)) := by
-    have hh := graph_antilipschitz (fun a => hR a (by decide)) t s h _ (relation_coe t s)
+    have hh := graph_antilipschitz (fun a ↦ hR a (by decide)) t s h _ (relation_coe t s)
     have heq : (Ideal.span {gauss R (relation t s)} : Set (Series R)) =
-        Set.range (fun x => gauss R (relation t s) * x) := by
+        Set.range (fun x ↦ gauss R (relation t s) * x) := by
       ext x
       rw [SetLike.mem_coe, Ideal.mem_span_singleton, Set.mem_range]
-      exact exists_congr (fun y => eq_comm)
+      exact exists_congr (fun y ↦ eq_comm)
     rw [heq]
     exact hh.isClosed_range (uniformContinuous_of_continuousAt_zero (AddMonoidHom.mulLeft _)
       (continuous_const.mul continuous_id).continuousAt)
   have h' : φ t = 1 ∨ φ s = 1 := by rcases h with rfl | rfl <;> simp
   have hv : ∀ y, ‖y‖ ≤ ‖gauss T (relation (φ t) (φ s)) * y‖ :=
-    graph_bound (fun a => hT a (by decide)) _ _ h' _ (relation_coe _ _)
+    graph_bound (fun a ↦ hT a (by decide)) _ _ h' _ (relation_coe _ _)
   have hψ : Continuous (onSeries hc) :=
     continuous_restrictedMvPowerSeriesGaussEquiv.comp
-      ((continuous_weightedMap hc _ _ (fun _ => by simp)).comp
+      ((continuous_weightedMap hc _ _ (fun _ ↦ by simp)).comp
         continuous_restrictedMvPowerSeriesGaussEquiv_symm)
   have hψ' := onSeries_bound hc hφ
   apply transport (gauss R) (gauss T) (onSeries_comm hc)

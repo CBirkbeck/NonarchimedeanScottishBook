@@ -25,7 +25,7 @@ open scoped Pointwise Uniformity
 section Topology
 variable {A B C D : Type*} [CommRing A] [CommRing B] [CommRing C] [CommRing D]
   [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A]
-  [CompleteSpace A] [(𝓝 (0:A)).IsCountablyGenerated]
+  [CompleteSpace A] [(𝓝 (0 : A)).IsCountablyGenerated]
   [TopologicalSpace B] [IsTopologicalRing B] [IsCompletelyMetrizableSpace B]
   [TopologicalSpace C] [IsTopologicalRing C] [IsCompletelyMetrizableSpace C]
   [TopologicalSpace D] [T2Space D]
@@ -35,12 +35,12 @@ variable {A B C D : Type*} [CommRing A] [CommRing B] [CommRing C] [CommRing D]
 itself as the ring of scalars. -/
 theorem Exact.embedding (H : S.Exact) (hl : Continuous S.l) (hr : Continuous S.r)
     (hf : Continuous S.f) (hg : Continuous S.g) :
-    IsEmbedding (fun a => (S.l a, S.r a)) := by
+    IsEmbedding (fun a ↦ (S.l a, S.r a)) := by
   let j := S.l.prod S.r
   have hj : Continuous j := hl.prodMk hr
   let := j.toAlgebra
   let : ContinuousConstSMul A (B × C) :=
-    ⟨fun a => (continuous_const (y := j a)).mul continuous_id⟩
+    ⟨fun a ↦ (continuous_const (y := j a)).mul continuous_id⟩
   let L : A →ₗ[A] B × C := Algebra.linearMap A (B × C)
   have hker : Function.Injective L := by
     apply (injective_iff_map_eq_zero _).mpr
@@ -67,7 +67,7 @@ theorem Exact.uniform (H : S.Exact) (hl : Continuous S.l) (hr : Continuous S.r)
   let j := S.l.prod S.r
   have hj : Continuous j := hl.prodMk hr
   have hi : IsInducing j := (H.embedding hl hr hf hg).isInducing
-  obtain ⟨π,hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+  obtain ⟨π, hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
   refine isUniform_iff.mpr (isBounded_iff.mpr ?_)
   intro U hU
   rw [hi.nhds_eq_comap, map_zero] at hU
@@ -86,7 +86,7 @@ end Topology
 section GraphStep
 
 theorem continuous_reduce {R T : Type*} [CommRing R] [CommRing T]
-    [TopologicalSpace R] [TopologicalSpace T] [IsTopologicalRing R] [IsTopologicalRing T]
+    [TopologicalSpace R] [TopologicalSpace T]
     {φ : R →+* T} (hφ : Continuous φ) {a : R} {b : T} (h : φ a = b) :
     Continuous (reduce φ h) := by
   have hq : IsQuotientMap (Ideal.Quotient.mk (Ideal.span {a})) := isQuotientMap_quot_mk
@@ -145,7 +145,7 @@ theorem Strict.uniform_graph (H : S.Strict)
   have _ : IsUniform (Mod c) := by
     change IsUniform (Mod (extend H.cr (relation t s)))
     rwa [extend_relation]
-  exact (H.exact_graph (fun x => hD x (by decide)) t s h).uniform
+  exact (H.exact_graph (fun x ↦ hD x (by decide)) t s h).uniform
     (continuous_reduce (continuous_extend H.cl) rfl)
     (continuous_reduce (continuous_extend H.cr) rfl)
     (continuous_reduce (continuous_extend H.cf) rfl)

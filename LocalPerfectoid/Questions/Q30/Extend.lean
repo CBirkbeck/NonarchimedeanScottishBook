@@ -19,24 +19,25 @@ theorem extend_of_chart_bound (f : A →+* B) (hi : Function.Injective f) (hd : 
       ∑ i ∈ Finset.range N, u ^ i * a i = x ∧ ∀ i, ‖a i‖ ≤ K * ε)
     (l : A →+* C) (hc : Continuous l) (hu : IsPowerBounded (l u)) :
     ∃ h : B →+* C, Continuous h ∧ h.comp f = l := by
-  let e := RingEquiv.ofBijective f.rangeRestrict ⟨fun _ _ h ↦ hi (congrArg Subtype.val h), f.rangeRestrict_surjective⟩
+  let e := RingEquiv.ofBijective f.rangeRestrict ⟨fun _ _ h ↦ hi (congrArg Subtype.val h),
+    f.rangeRestrict_surjective⟩
   let g := l.comp e.symm.toRingHom
   have hg (x : A) : g (e x) = l x := by simp [g]
   have hcont : ContinuousAt g 0 := by
     rw [ContinuousAt, map_zero]
     intro U hU
-    obtain ⟨V,hV⟩ := NonarchimedeanAddGroup.is_nonarchimedean U hU
-    obtain ⟨W,hW,hw⟩ := Huber.isBounded_iff.mp (isPowerBounded_iff.mp hu) _
+    obtain ⟨V, hV⟩ := NonarchimedeanAddGroup.is_nonarchimedean U hU
+    obtain ⟨W, hW, hw⟩ := Huber.isBounded_iff.mp (isPowerBounded_iff.mp hu) _
       (V.isOpen.mem_nhds V.zero_mem)
-    obtain ⟨δ,hδ,hδ'⟩ := Metric.mem_nhds_iff.mp
+    obtain ⟨δ, hδ, hδ'⟩ := Metric.mem_nhds_iff.mp
       (hc.continuousAt.preimage_mem_nhds (x := 0) (by simpa using hW : W ∈ 𝓝 (l 0)))
-    obtain ⟨ε,hε,hε'⟩ := exists_between (div_pos hδ hK)
+    obtain ⟨ε, hε, hε'⟩ := exists_between (div_pos hδ hK)
     apply Metric.mem_nhds_iff.mpr
-    refine ⟨ε,hε,?_⟩
+    refine ⟨ε, hε, ?_⟩
     intro y hy
-    obtain ⟨x,rfl⟩ := e.surjective y
+    obtain ⟨x, rfl⟩ := e.surjective y
     rw [Metric.mem_ball, dist_zero_right] at hy
-    obtain ⟨N,a,hx,ha⟩ := hb x ε hy
+    obtain ⟨N, a, hx, ha⟩ := hb x ε hy
     change g (e x) ∈ U
     rw [hg, ← hx, map_sum]
     apply hV
@@ -45,7 +46,7 @@ theorem extend_of_chart_bound (f : A →+* B) (hi : Function.Injective f) (hd : 
     rw [map_mul, map_pow, mul_comm]
     apply hw
     refine Set.mul_mem_mul (show l (a i) ∈ W from hδ' ?_) (Set.mem_range_self i)
-    rw [Metric.mem_ball,dist_zero_right]
+    rw [Metric.mem_ball, dist_zero_right]
     exact (ha _).trans_lt ((lt_div_iff₀' hK).mp hε')
   have hgc := uniformContinuous_of_continuousAt_zero g hcont
   have he : IsUniformInducing f.range.subtype := isUniformEmbedding_subtypeVal.isUniformInducing

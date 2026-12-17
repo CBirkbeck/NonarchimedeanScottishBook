@@ -12,7 +12,6 @@ open Function Topology TopologicalSpace CategoryTheory PreAdicSpace UniformSpace
 open ScottishBook.Question26 LocalPerfectoid.Sparse LocalPerfectoid.ScottishBook.Step
 open Huber.PairOfDefinition Model Local
 
-
 variable {B : Type} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
     [IsTopologicalRing B] [IsTateRing B] [CompleteSpace B] [T2Space B]
     (S : Pair B) (hS : IsSheafyForEveryPresentation S.plus)
@@ -34,8 +33,8 @@ theorem refine_top (y : spa S.plus) (O : Opens (spa S.plus)) (hy : y ∈ O) :
       IsOpenImmersion w ∧ y ∈ Set.range w.base ∧ Set.range w.base ⊆ (O : Set (spa S.plus)) ∧
       (∀ (p : ℕ) [Fact p.Prime], IsPerfectoidTateRing p B → IsPerfectoidTateRing p C) ∧
       FractionDense w := by
-  obtain ⟨t,ht,hy',ht'⟩ := exists_presentation_mem_spaBasicOpen_le Q hy
-  let c : RationalChart B := ⟨t.den,t.num,IsTateRing.eq_top_of_isOpen ht⟩
+  obtain ⟨t, ht, hy', ht'⟩ := exists_presentation_mem_spaBasicOpen_le Q hy
+  let c : RationalChart B := ⟨t.den, t.num, IsTateRing.eq_top_of_isOpen ht⟩
   let L := Localization.Away t.den
   let d := t.hasDenominatorPower
   let := Q.locUniformSpace t.num t.den L d
@@ -63,9 +62,9 @@ theorem refine_top (y : spa S.plus) (O : Opens (spa S.plus)) (hy : y ∈ O) :
     exact range_presentationLimitPreAdicSpaceComap_toCompletionLocHom_base Q hQ t.num t.den L d hs
   have hR : IsSheafyForEveryPresentation R.plus :=
     (isSheafyForEveryPresentation_iff_isRingOfIntegralElements_and_isSheaf W).mpr
-      ⟨R.isRingOfIntegralElements,hs⟩
-  refine ⟨Completion L,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
-    inferInstance,inferInstance,R,hR,W,hW,w,?_,hw.symm ▸ hy',hw.symm ▸ ht',?_,?_⟩
+      ⟨R.isRingOfIntegralElements, hs⟩
+  refine ⟨Completion L, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+    inferInstance, inferInstance, R, hR, W, hW, w, ?_, hw.symm ▸ hy', hw.symm ▸ ht', ?_, ?_⟩
   · unfold w
     rw [presentationLimitPreAdicSpacePairComap_def]
     exact isOpenImmersion_presentationLimitPreAdicSpaceComap_toCompletionLocHom
@@ -77,19 +76,19 @@ theorem refine_top (y : spa S.plus) (O : Opens (spa S.plus)) (hy : y ∈ O) :
     let J := presentationLimitPreAdicSpaceTopIso Q S.plus
       S.isRingOfIntegralElements.isPowerBounded_of_mem hQ
     have hI : Surjective I.inv.val :=
-      fun a ↦ ⟨I.hom.val a,presentationLimitPreAdicSpaceTopIso_hom_inv_id_apply _ _ _ _ _⟩
+      fun a ↦ ⟨I.hom.val a, presentationLimitPreAdicSpaceTopIso_hom_inv_id_apply _ _ _ _ _⟩
     have hJ (a : B) : I.inv.val ((algebraMap B L a : L) : Completion L) =
         w.appTop (J.inv.val a) := by
       have e' := RingHom.congr_fun (presentationLimitAppTop_pairComap Q W S R hQ hW hs u) a
-      rw [presentationLimitAppTop_eq_appTop_comp,RingHom.comp_apply,RingHom.comp_apply] at e'
+      rw [presentationLimitAppTop_eq_appTop_comp, RingHom.comp_apply, RingHom.comp_apply] at e'
       unfold u at e'
-      rw [toRingHom_toCompletionLocHom,toCompletionLoc_apply] at e'
+      rw [toRingHom_toCompletionLocHom, toCompletionLoc_apply] at e'
       exact e'.symm
-    obtain ⟨hu,hd⟩ := fractions_completion (s := t.den) (S := L) I.inv.val I.inv.property
+    obtain ⟨hu, hd⟩ := fractions_completion (s := t.den) (S := L) I.inv.val I.inv.property
       hI (w.appTop.comp J.inv.val) hJ
     apply hd.mono
-    rintro x ⟨n,a,hx⟩
-    refine ⟨J.inv.val a,J.inv.val t.den ^ n,?_,?_⟩
+    rintro x ⟨n, a, hx⟩
+    refine ⟨J.inv.val a, J.inv.val t.den ^ n, ?_, ?_⟩
     · rw [map_pow]
       exact hu.pow n
     · rw [map_pow]

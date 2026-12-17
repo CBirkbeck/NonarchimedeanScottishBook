@@ -2,6 +2,8 @@ module
 
 public import LocalPerfectoid.Questions.Q18.Join
 
+/-! # Gluing finite étale models over one Laurent cut -/
+
 @[expose] public section
 noncomputable section
 
@@ -28,16 +30,16 @@ theorem step [IsStablyUniform B.R] [IsStablyUniform C.R] [IsStablyUniform D.R]
   have hr := ht.comp (open_of_represents (f := r) H.right hrW) (Set.subset_union_right.trans h.le)
   obtain ⟨M⟩ := hv C _ hl
   obtain ⟨N⟩ := hw D _ hr
-  obtain ⟨Z,u,v,hu,hv',hMN⟩ := M.common N hl hr hW
-  rw [← Pair.Hom.comp_assoc,Pair.Hom.spaComap_comp] at hu hv'
+  obtain ⟨Z, u, v, hu, hv', hMN⟩ := M.common N hl hr hW
+  rw [← Pair.Hom.comp_assoc, Pair.Hom.spaComap_comp] at hu hv'
   have hu' : Open u ((M.x.comp l).spaComap ⁻¹' (t.spaComap ⁻¹' W)) := hu
   have hv'' : Open v ((N.x.comp r).spaComap ⁻¹' (t.spaComap ⁻¹' V)) := hv'
-  obtain ⟨J,a,b,c,ha,hb,hc,hb',hc',hbc⟩ :=
+  obtain ⟨J, a, b, c, ha, hb, hc, hb', hc', hbc⟩ :=
     join H hrV hrW M.et N.et hu' hv'' (M.compatible N ht hMN.comm)
   have hJ := intersection hc' (show Open u ((b.comp a).spaComap ⁻¹' (t.spaComap ⁻¹' W)) from
     hb ▸ hu') hbc
   have hcov : t.spaComap ⁻¹' V ∪ t.spaComap ⁻¹' W = Set.univ := by
-    rw [← Set.preimage_union,h]
+    rw [← Set.preimage_union, h]
     exact Set.eq_univ_of_forall ht.images
   have hj := covers hb' hc' hcov
   have := M.imm
@@ -45,14 +47,14 @@ theorem step [IsStablyUniform B.R] [IsStablyUniform C.R] [IsStablyUniform D.R]
   have := hu.immersion
   have := hb'.immersion
   have := hc'.immersion
-  obtain ⟨i,hi,hi₁,hi₂,him⟩ := hJ.open_map J.sheafy hY hMN hj
-  refine ⟨⟨J,a,ha,i,hi,?_,?_⟩⟩
-  · rw [him,M.image,N.image,hl.image,hr.image,ht.image,← Set.preimage_union,
-      ← Set.preimage_union,h]
+  obtain ⟨i, hi, hi₁, hi₂, him⟩ := hJ.open_map J.sheafy hY hMN hj
+  refine ⟨⟨J, a, ha, i, hi, ?_, ?_⟩⟩
+  · rw [him, M.image, N.image, hl.image, hr.image, ht.image, ← Set.preimage_union,
+      ← Set.preimage_union, h]
   · apply binary_ext J.sheafy hj
-    · rw [← Category.assoc,hi₁,M.comm,map_comp,← Category.assoc,← map_comp,hb,map_comp,
+    · rw [← Category.assoc, hi₁, M.comm, map_comp, ← Category.assoc, ← map_comp, hb, map_comp,
         Category.assoc]
-    · rw [← Category.assoc,hi₂,N.comm,map_comp,← Category.assoc,← map_comp,hc,map_comp,
+    · rw [← Category.assoc, hi₂, N.comm, map_comp, ← Category.assoc, ← map_comp, hc, map_comp,
         Category.assoc]
 
 end ScottishEighteen.Patch.Chart

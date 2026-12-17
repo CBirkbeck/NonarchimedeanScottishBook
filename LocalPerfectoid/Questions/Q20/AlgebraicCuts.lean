@@ -20,7 +20,7 @@ theorem rootIdeal_rad (i j : Λ) : (rootIdeal t i j).IsRadical :=
 
 theorem rootIdeal_symm (i j : Λ) : rootIdeal t i j = rootIdeal t j i := by
   unfold rootIdeal
-  rw [← neg_sub (t j),Ideal.span_singleton_neg]
+  rw [← neg_sub (t j), Ideal.span_singleton_neg]
 
 variable (hS : ∀ J : Ideal P, J.IsRadical → SwanSeminormal (P ⧸ J))
 
@@ -29,8 +29,8 @@ theorem rootIdeal_triangle (i j k : Λ) :
     rootIdeal t i j ≤ rootIdeal t i k ⊔ rootIdeal t j k := by
   apply le_trans (Ideal.radical_mono _)
   · exact radical_sum hS (rootIdeal_rad _ _ _) (rootIdeal_rad _ _ _)
-  rw [Ideal.span_le,Set.singleton_subset_iff]
-  exact Submodule.mem_sup.mpr ⟨_,Ideal.le_radical (Ideal.mem_span_singleton_self _),_,
+  rw [Ideal.span_le, Set.singleton_subset_iff]
+  exact Submodule.mem_sup.mpr ⟨_, Ideal.le_radical (Ideal.mem_span_singleton_self _), _,
     (rootIdeal t j k).neg_mem (Ideal.le_radical (Ideal.mem_span_singleton_self _)),
     by abel⟩
 
@@ -49,9 +49,9 @@ theorem cut_mem (u : Finset Λ) {b : P} (hb : b ∈ crossing (rootIdeal t) u) :
   intro i j
   have h : b ∈ cross (rootIdeal t) u (Finset.univ \ u) := hb
   have hh (i) (hi : i ∈ u) (j) (hj : j ∉ u) : b ∈ rootIdeal t i j :=
-    (mem_cross _).mp h i hi j (Finset.mem_sdiff.mpr ⟨Finset.mem_univ _,hj⟩)
+    (mem_cross _).mp h i hi j (Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, hj⟩)
   change piece u b i - piece u b j ∈ rootIdeal t i j
-  by_cases hi : i ∈ u <;> by_cases hj : j ∈ u <;> simp [piece,hi,hj]
+  by_cases hi : i ∈ u <;> by_cases hj : j ∈ u <;> simp [piece, hi, hj]
   · exact hh i hi j hj
   · rw [rootIdeal_symm]
     exact hh j hj i hi
@@ -62,7 +62,7 @@ theorem algebraic_cuts (K : Λ → Λ → Ideal P)
     (ht : ∀ i j k, K i j ≤ K i k ⊔ K j k)
     (z : Λ → P) (hz : ∀ i j, z i - z j ∈ K i j)
     (Q : (Λ → P) → Prop) (h0 : Q 0)
-    (hadd : ∀ f g, Q f → Q g → Q (f+g))
+    (hadd : ∀ f g, Q f → Q g → Q (f + g))
     (hcut : ∀ u b, b ∈ crossing K u → Q (piece u b)) : Q z := by
   have hrad (k : Λ) (u v : Finset Λ) : ((cross K u v ⊓ u.inf (K · k)) ⊔
       (cross K u v ⊓ v.inf (K · k))).IsRadical := by
@@ -70,7 +70,7 @@ theorem algebraic_cuts (K : Λ → Λ → Ideal P)
       radical_finset_inf _ _ fun i ↦ radical_finset_inf _ _ (hr i)
     exact radical_sum hS (hr'.inf (radical_finset_inf _ _ (fun i ↦ hr i k)))
       (hr'.inf (radical_finset_inf _ _ (fun i ↦ hr i k)))
-  obtain ⟨w,hw,he⟩ := on_finset K hs ht hrad z hz Finset.univ Q h0 hadd
+  obtain ⟨w, hw, he⟩ := on_finset K hs ht hrad z hz Finset.univ Q h0 hadd
     (fun u _ b hb ↦ hcut u b ((mem_cross K).mpr fun i hi j hj ↦
       hb i hi j (Finset.mem_univ _) (Finset.mem_sdiff.mp hj).2))
   exact (show w = z from funext fun i ↦ he i (Finset.mem_univ _)) ▸ hw

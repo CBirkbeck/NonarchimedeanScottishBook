@@ -10,7 +10,6 @@ namespace ScottishTwentyFive.Eventual.Rigid
 open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum TauCeti.Perfectoid
 open Function Topology TopologicalSpace CategoryTheory PreAdicSpace CompleteAffinoidOpen
 
-
 variable {X Y : PreAdicSpace.{0}}
 
 private def huber_chart (a : AffineOpen Y) : CompleteAffinoidOpen Y where
@@ -28,10 +27,10 @@ theorem FiniteOn.rational {f : X ⟶ Y} {a : AffineOpen Y} (h : FiniteOn f a)
     ∃ u : AffineOpen Y,
       Set.range u.j.base = a.j.base '' (spaBasicOpen a.S.plus T s : Set (spa a.S.plus)) ∧
       FiniteOn f u := by
-  obtain ⟨b,g,hr,hc,hf⟩ := h
+  obtain ⟨b, g, hr, hc, hf⟩ := h
   refine finite_restrict f (huber_chart a) (huber_chart b) (a.pull b g) hf ?_ hr.ge T s ht
-    (.inr ⟨a.tate,b.tate⟩)
-  dsimp only [huber_chart,pairComap,AffineOpen.pull]
+    (.inr ⟨a.tate, b.tate⟩)
+  dsimp only [huber_chart, pairComap, AffineOpen.pull]
   rw [presentationLimitPreAdicSpacePairComap_presentationLimitHomPairHom]
   exact hc
 
@@ -44,7 +43,7 @@ theorem finite_on_analytic {X Y : AdicSpace.{0}} (f : X ⟶ Y) (hf : AdicSpace.I
   obtain ⟨V, hyV, A, _, _, _, _, _, _, _, S, P, hP, B, _, _, _, _, _, _, _, T, Q, hQ, φ, hφ,
     hs, eV, eU, hfac⟩ :=
     (AdicSpace.targetLocally_iff f).mp ((AdicSpace.isFinite_iff f).mp hf) y
-  let y' : Y.obj.restrict V.isOpenEmbedding := ⟨y,hyV⟩
+  let y' : Y.obj.restrict V.isOpenEmbedding := ⟨y, hyV⟩
   have hy' : y' ∈ (Y.obj.restrict V.isOpenEmbedding).analyticPoints := by
     rw [analyticPoints_restrict]
     exact hy
@@ -54,7 +53,7 @@ theorem finite_on_analytic {X Y : AdicSpace.{0}} (f : X ⟶ Y) (hf : AdicSpace.I
     rw [analyticPoints_presentationLimitPreAdicSpace] at h
     exact h
   rw [spaAnalytic_eq_biUnion_rationalSubset P S.plus G hG] at hz
-  obtain ⟨g,hg,hyg⟩ := Set.mem_iUnion₂.mp hz
+  obtain ⟨g, hg, hyg⟩ := Set.mem_iUnion₂.mp hz
   let t : Finset A := G.image (↑)
   have ht : IsOpen (Ideal.span (t : Set A) : Set A) := by
     unfold t
@@ -69,33 +68,33 @@ theorem finite_on_analytic {X Y : AdicSpace.{0}} (f : X ⟶ Y) (hf : AdicSpace.I
   have hc : a.pairComap b φ ≫ a.hom = b.hom ≫ f.hom :=
     ofRestrictIso_pairComap_comp_hom S P hP hS eV T Q hQ hs eU φ hfac
   have hr : f.hom.base ⁻¹' Set.range a.hom.base ⊆ Set.range b.hom.base := by
-    rintro x ⟨z,hz⟩
+    rintro x ⟨z, hz⟩
     have hx : x ∈ (Opens.map f.hom.base).obj V := by
       change f.hom.base x ∈ V
-      rw [←hz]
+      rw [← hz]
       exact (eV.inv.base z).property
-    exact ⟨_,ofRestrictIso_hom_base T Q hQ hs eU hx⟩
-  obtain ⟨u,hu,hf'⟩ := finite_restrict f.hom a b φ hφ hc hr t (g : A) ht (.inl hs')
-  refine ⟨u,?_,hf'⟩
+    exact ⟨_, ofRestrictIso_hom_base T Q hQ hs eU hx⟩
+  obtain ⟨u, hu, hf'⟩ := finite_restrict f.hom a b φ hφ hc hr t (g : A) ht (.inl hs')
+  refine ⟨u, ?_, hf'⟩
   change y ∈ Set.range u.j.base
   rw [hu]
-  exact ⟨eV.hom.base y',mem_spaBasicOpen.mpr hyg,ofRestrictIso_hom_base S P hP hS eV hyV⟩
+  exact ⟨eV.hom.base y', mem_spaBasicOpen.mpr hyg, ofRestrictIso_hom_base S P hP hS eV hyV⟩
 
 /-- The actual target-local finiteness condition in Tau Ceti gives a
 basis on the analytic locus of finite maps of complete sheafy Tate pairs. -/
 theorem finite_on_basis {X Y : AdicSpace.{0}} (f : X ⟶ Y) (hf : AdicSpace.IsFinite f)
     (y : Y.obj) (hy : y ∈ Y.obj.analyticPoints) (V : Opens Y.obj) (hV : y ∈ V) :
     ∃ d : AffineOpen Y.obj, y ∈ d.U ∧ d.U ≤ V ∧ FiniteOn f.hom d := by
-  obtain ⟨b,⟨z,rfl⟩,hb⟩ := finite_on_analytic f hf y hy
-  obtain ⟨p,hp,hz,hle⟩ := exists_presentation_mem_spaBasicOpen_le b.Q
+  obtain ⟨b, ⟨z, rfl⟩, hb⟩ := finite_on_analytic f hf y hy
+  obtain ⟨p, hp, hz, hle⟩ := exists_presentation_mem_spaBasicOpen_le b.Q
     (show z ∈ (Opens.map b.j.base).obj V from hV)
-  obtain ⟨d,hd,hf'⟩ := hb.rational p.num p.den hp
-  refine ⟨d,?_,?_,hf'⟩
+  obtain ⟨d, hd, hf'⟩ := hb.rational p.num p.den hp
+  refine ⟨d, ?_, ?_, hf'⟩
   · change b.j.base z ∈ Set.range d.j.base
     rw [hd]
     exact Set.mem_image_of_mem b.j.base hz
   · intro x hx
-    obtain ⟨u,hu,rfl⟩ := hd ▸ show x ∈ Set.range d.j.base from hx
+    obtain ⟨u, hu, rfl⟩ := hd ▸ show x ∈ Set.range d.j.base from hx
     exact hle hu
 
 end ScottishTwentyFive.Eventual.Rigid

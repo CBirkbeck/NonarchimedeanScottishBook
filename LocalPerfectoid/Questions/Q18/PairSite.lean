@@ -44,27 +44,27 @@ theorem lifts : TransitiveLifts (geometricFibre x) := by
   let E := finiteEtaleCommAlgCatOpEquivFiniteEtaleScheme (.of A)
   let F := fiber x
   intro U V u v
-  obtain ⟨B,r,b,hB,hr⟩ := exists_hom_from_galois_of_fiber F
+  obtain ⟨B, r, b, hB, hr⟩ := exists_hom_from_galois_of_fiber F
     (E.functor.obj U ⨯ E.functor.obj V)
-    ((fiberBinaryProductEquiv F _ _).symm (u,v))
+    ((fiberBinaryProductEquiv F _ _).symm (u, v))
   let T := E.inverse.obj B
   let e : E.functor.obj T ≅ B := E.counitIso.app B
   let t := F.map e.inv b
   have he : F.map e.hom t = b := (ConcreteCategory.congr_hom (F.mapIso e).inv_hom_id b)
   let p := E.functor.preimage (e.hom ≫ r ≫ prod.fst)
   let q := E.functor.preimage (e.hom ≫ r ≫ prod.snd)
-  refine ⟨T,p,q,t,?_,?_,?_⟩
+  refine ⟨T, p, q, t, ?_, ?_, ?_⟩
   · change F.map (E.functor.map p) t = u
-    rw [Functor.map_preimage,F.map_comp,F.map_comp]
+    rw [Functor.map_preimage, F.map_comp, F.map_comp]
     change F.map prod.fst (F.map r (F.map e.hom t)) = _
-    rw [he,hr,fiberBinaryProductEquiv_symm_fst_apply]
+    rw [he, hr, fiberBinaryProductEquiv_symm_fst_apply]
   · change F.map (E.functor.map q) t = v
-    rw [Functor.map_preimage,F.map_comp,F.map_comp]
+    rw [Functor.map_preimage, F.map_comp, F.map_comp]
     change F.map prod.snd (F.map r (F.map e.hom t)) = _
-    rw [he,hr,fiberBinaryProductEquiv_symm_snd_apply]
+    rw [he, hr, fiberBinaryProductEquiv_symm_snd_apply]
   · intro y
-    obtain ⟨g,hg⟩ := MulAction.exists_smul_eq (Aut F) b (F.map e.hom y)
-    refine ⟨monodromy x g,?_⟩
+    obtain ⟨g, hg⟩ := MulAction.exists_smul_eq (Aut F) b (F.map e.hom y)
+    refine ⟨monodromy x g, ?_⟩
     change g.asIso.hom.app (E.functor.obj T) t = y
     apply (ConcreteCategory.bijective_of_isIso (F.map e.hom)).injective
     exact ((ConcreteCategory.congr_hom (g.asIso.hom.naturality e.hom) t).symm).trans
@@ -83,7 +83,7 @@ every choice of the integral subring. -/
 theorem cover_iff {I : Type*} {X : Objects A} {Y : I → Objects A} (f : ∀ i, Y i ⟶ X) :
     Sieve.ofArrows Y f ∈ site x X ↔
       ∀ y, ∃ i, y ∈ Set.range (Affinoid.lift S (f i).unop).spaComap := by
-  rw [Affinoid.joint_support,← Affinoid.joint_scheme]
+  rw [Affinoid.joint_support, ← Affinoid.joint_scheme]
   have hs := iUnion_range_eq_univ_iff x (fun i ↦ (spec (.of A)).map (f i))
   rw [Set.eq_univ_iff_forall] at hs
   simp only [Set.mem_iUnion] at hs
@@ -93,12 +93,12 @@ theorem cover_iff {I : Type*} {X : Objects A} {Y : I → Objects A} (f : ∀ i, 
   rw [FibreSite.covers]
   constructor
   · intro h u
-    obtain ⟨V,g,⟨_,b,_,⟨i⟩,rfl⟩,v,rfl⟩ := h u
-    exact ⟨i,(geometricFibre x).map b v,by
-      rw [Functor.map_comp,FintypeCat.comp_apply]; rfl⟩
+    obtain ⟨V, g, ⟨_, b, _, ⟨i⟩, rfl⟩, v, rfl⟩ := h u
+    exact ⟨i, (geometricFibre x).map b v, by
+      rw [Functor.map_comp, FintypeCat.comp_apply]; rfl⟩
   · intro h u
-    obtain ⟨i,v,hv⟩ := h u
-    exact ⟨_,f i,Sieve.ofArrows_mk _ _ i,v,hv⟩
+    obtain ⟨i, v, hv⟩ := h u
+    exact ⟨_, f i, Sieve.ofArrows_mk _ _ i, v, hv⟩
 
 end Analytic
 
@@ -110,7 +110,7 @@ def classification : Objects A ≌ ContAction FintypeCat.{0} (Aut (geometricFibr
 
 theorem classification_action (Y : Objects A) (g : Aut (geometricFibre x)) :
     (((classification x).functor.obj Y).obj.ρ g).asHom = g.asIso.hom.app Y := by
-  obtain ⟨h,rfl⟩ := (monodromy x).surjective g
+  obtain ⟨h, rfl⟩ := (monodromy x).surjective g
   change (((Frames.equiv x).functor.obj Y).obj.ρ
       ((monodromy x).symm (monodromy x h))).asHom = _
   rw [ContinuousMulEquiv.symm_apply_apply]

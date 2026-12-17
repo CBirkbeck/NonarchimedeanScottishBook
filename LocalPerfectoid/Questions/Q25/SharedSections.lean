@@ -11,7 +11,6 @@ open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum TauCeti.Perfectoid
 open Function Topology TopologicalSpace CategoryTheory PreAdicSpace Opposite
 open ScottishBook.Question26 Model Local ScottishTwentyOne.Tilde
 
-
 variable {X Y Z : PreAdicSpace.{0}}
 
 variable {D E : PreAdicSpace.{0}}
@@ -29,17 +28,17 @@ theorem subset_stage (F : X ⟶ X)
     (hvm : ∀ y n, (v y).val n = (M n).base y)
     (hs : Set.range v ⊆ Set.range u) (n : ℕ) :
     Set.range (M n).base ⊆ Set.range (L n).base := by
-  rintro _ ⟨z,rfl⟩
-  obtain ⟨y,hy⟩ := hs (Set.mem_range_self z)
-  exact ⟨y,by rw [←hul,←hvm,hy]⟩
+  rintro _ ⟨z, rfl⟩
+  obtain ⟨y, hy⟩ := hs (Set.mem_range_self z)
+  exact ⟨y, by rw [← hul, ← hvm, hy]⟩
 
 theorem bound_of_subset {g : Y ⟶ X} {f : Z ⟶ X} {U : Opens X}
     (hs : Set.range f.base ⊆ Set.range g.base)
     (h : ⊤ ≤ (Opens.map g.base).obj U) : ⊤ ≤ (Opens.map f.base).obj U := by
   intro z _
-  obtain ⟨y,hy⟩ := hs (Set.mem_range_self z)
+  obtain ⟨y, hy⟩ := hs (Set.mem_range_self z)
   change f.base z ∈ U
-  rw [←hy]
+  rw [← hy]
   exact h (show y ∈ ⊤ from trivial)
 
 theorem bound_precompose {g : Y ⟶ X} (f : Z ⟶ Y) {U : Opens X}
@@ -57,7 +56,7 @@ theorem SharesSections.stage (hZ : isSheafy Z) (w : aff S Q hQ ⟶ X) [IsOpenImm
     (n : ℕ) (hw : Set.range (L n).base ⊆ Set.range w.base)
     (hs : Set.range (M n).base ⊆ Set.range (L n).base) : f ≫ L n = M n := by
   have hfw : Set.range (f ≫ L n).base ⊆ Set.range w.base := by
-    rintro _ ⟨z,rfl⟩
+    rintro _ ⟨z, rfl⟩
     exact hw (Set.mem_range_self (f.base z))
   refine common_unique S Q hQ hZ w hfw (hs.trans hw) ?_
   intro U hu h₁ h₂
@@ -83,16 +82,16 @@ theorem SharesSections.compatible (hE : isSheafy E)
     refine closure_minimal ?_ (isClosed_eq (k ≫ f).continuous_appTop
       (a ≫ j).continuous_appTop) (hd s)
     intro t ht
-    obtain ⟨n,V,hV,z,rfl⟩ := Set.mem_iUnion.mp ht
+    obtain ⟨n, V, hV, z, rfl⟩ := Set.mem_iUnion.mp ht
     have hM := bound_of_subset (hs n) hV
     change (k ≫ f).appTop (induced (L n) V hV z) = (a ≫ j).appTop (induced (L n) V hV z)
-    rw [PreAdicSpace.Hom.appTop_comp,PreAdicSpace.Hom.appTop_comp,
-      RingHom.comp_apply,RingHom.comp_apply]
+    rw [PreAdicSpace.Hom.appTop_comp, PreAdicSpace.Hom.appTop_comp,
+      RingHom.comp_apply, RingHom.comp_apply]
     erw [hf n V hV hM z,
       appTop_induced k (M n) V hM (bound_precompose k hM) z,
       appTop_induced j (L n) V hV (bound_precompose j hV) z]
     exact (ha n V (bound_precompose j hV) (bound_precompose k hM) z).symm
-  rw [presentationLimitAppTop_eq_appTop_comp,presentationLimitAppTop_eq_appTop_comp,h]
+  rw [presentationLimitAppTop_eq_appTop_comp, presentationLimitAppTop_eq_appTop_comp, h]
 
 end ScottishTwentyFive.Eventual.Rigid
 end

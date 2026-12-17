@@ -5,6 +5,8 @@ public import TauCeti.RingTheory.AdicCompletion.Finite
 public import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.Tactic.Ring
 
+/-! # Integral perfectoid group rings of cyclic groups of order prime to `p` -/
+
 @[expose] public section
 noncomputable section
 namespace ScottishTwenty.Tame

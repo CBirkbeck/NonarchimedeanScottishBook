@@ -50,7 +50,7 @@ theorem sheafy_of_lifts (P : PairOfDefinition A) (Q : PairOfDefinition C)
     IsSheafyForEveryPresentation Ap := by
   apply sheafy_of_gluing P hA
   intro W ι U hW hV hU
-  obtain ⟨Z,V,hZ,⟨d⟩⟩ := hlift hW hV hU
+  obtain ⟨Z, V, hZ, ⟨d⟩⟩ := hlift hW hV hU
   exact d.gluing (gluing_of_sheafy Q hC hZ)
 
 end ScottishThirtyThree

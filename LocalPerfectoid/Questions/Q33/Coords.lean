@@ -40,7 +40,7 @@ theorem coords (ha : IsRingOfIntegralElements Ap) (T : Finset A) (s : A)
   let U := spaBasicOpen Ap T s
   let S := Localization.Away s
   let d := P.hasDenominatorPower_of_isOpen_span T s S hT
-  let p : P.Presentation := ⟨T,s,d⟩
+  let p : P.Presentation := ⟨T, s, d⟩
   let := P.locUniformSpace T s S d
   have := P.isUniformAddGroup_locUniformSpace T s S d
   have := P.isTopologicalRing_locUniformSpace T s S d
@@ -50,20 +50,20 @@ theorem coords (ha : IsRingOfIntegralElements Ap) (T : Finset A) (s : A)
   let f := (TopCommRingCat.isCompleteSeparated.ι.mapIso e) ≪≫ eqToIso l
   let v : (presentationLimit (P := P) Ap U).obj ⟶ TopCommRingCat.of (Completion S) :=
     e.hom.hom ≫ eqToHom l
-  refine ⟨v.val,f.inv.val,v.property,f.inv.property,?_,?_,?_⟩
+  refine ⟨v.val, f.inv.val, v.property, f.inv.property, ?_, ?_, ?_⟩
   · exact fun a ↦ ConcreteCategory.congr_hom f.hom_inv_id a
   · exact fun a ↦ ConcreteCategory.congr_hom f.inv_hom_id a
   have hk : toPresentationLimit (P := P) Ap U ≫ e.hom = p.toCompletionLocObjHom := by
     unfold e
-    rw [presentationLimitRationalIso_hom,toPresentationLimit_comp_πToPresentation]
+    rw [presentationLimitRationalIso_hom, toPresentationLimit_comp_πToPresentation]
   have hv : eqToHom (CompleteSeparatedTopCommRingCat.of_obj A).symm ≫
       (toPresentationLimit (P := P) Ap U).hom ≫ v =
       (⟨P.toCompletionLoc T s S d, P.continuous_toCompletionLoc T s S d⟩ :
         TopCommRingCat.of A ⟶ TopCommRingCat.of (Completion S)) := by
     unfold v
-    rw [←Category.assoc (toPresentationLimit _ _).hom e.hom.hom,
-      ←ObjectProperty.FullSubcategory.comp_hom,hk,Presentation.toCompletionLocObjHom_hom]
-    simp only [Category.assoc,eqToHom_trans_assoc,eqToHom_trans,eqToHom_refl,Category.id_comp,
+    rw [← Category.assoc (toPresentationLimit _ _).hom e.hom.hom,
+      ← ObjectProperty.FullSubcategory.comp_hom, hk, Presentation.toCompletionLocObjHom_hom]
+    simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_trans, eqToHom_refl, Category.id_comp,
       Category.comp_id]
     rfl
   have hf (a : A) : v.val (base P U a) = P.toCompletionLoc T s S d a :=
@@ -82,9 +82,9 @@ theorem dense_fractions (ha : IsRingOfIntegralElements Ap) (T : Finset A) (s : A
   let := P.locUniformSpace T s S d
   have := P.isUniformAddGroup_locUniformSpace T s S d
   have := P.isTopologicalRing_locUniformSpace T s S d
-  obtain ⟨v,w,_,hw,h,_,hv⟩ := coords P ha T s hT
+  obtain ⟨v, w, _, hw, h, _, hv⟩ := coords P ha T s hT
   apply ScottishTwentyOne.Tilde.fractions_completion (S := S) w hw h.surjective
-  exact fun a ↦ by rw [← hv,h]
+  exact fun a ↦ by rw [← hv, h]
 
 end ScottishThirtyThree
 end

@@ -368,7 +368,7 @@ gives \(h=he_q=e_f\), proving uniqueness.
 The formal statements `Perf.Etale.colimit_iff` and `Perf.colimit_iff`
 use Mathlib's `HasColimit` on the single-object category of the group,
 in the full subcategory of diamonds for the indicated topology.
-`Orbit.sheaf_colimit` establishes the corresponding universal property in
+`Orbit.sheafColimit` establishes the corresponding universal property in
 ambient sheaves. The arguments do not assert that a categorical quotient
 map is always an epimorphism in ambient sheaves.
 

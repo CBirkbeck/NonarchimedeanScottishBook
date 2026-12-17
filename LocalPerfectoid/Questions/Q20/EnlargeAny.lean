@@ -37,14 +37,15 @@ theorem swan_inertia (hK : SwanSeminormal K) (hk : Injective (algebraMap K B))
   have hi : Injective (algebraMap K E) := by
     refine inj_of_kernel (D := K) (E := ↥E) (algebraMap K E) ?_
     intro a ha
-    obtain ⟨n,hn⟩ := hj.support (algebraMap K B a) ((j.commutes a).trans ha)
-    exact IsReduced.eq_zero a ⟨n,hk (by rw [map_pow,hn,map_zero])⟩
-  obtain ⟨act,he⟩ := swan_action G j.toRingHom hj.swanMap hs
+    obtain ⟨n, hn⟩ := hj.support (algebraMap K B a) ((j.commutes a).trans ha)
+    exact IsReduced.eq_zero a ⟨n, hk (by rw [map_pow, hn, map_zero])⟩
+  obtain ⟨act, he⟩ := swan_action G j.toRingHom hj.swanMap hs
   have he' (g : G) (b : B) : g • j b = j (g • b) := he g b
   have hcomm : SMulCommClass H K E := comm_of_fix (A := K) (B := ↥E) (G := ↥H) (fun h a ↦ by
     rw [← j.commutes]
     exact (he' h.val _).trans (congrArg j (smul_algebraMap h a)))
-  exact ⟨act,hcomm,swan_fixed_any (B := B) (E := ↥E) (K := K) H hK hf hi j hj.swanMap (fun h ↦ he' h.val),he'⟩
+  exact ⟨act, hcomm, swan_fixed_any (B := B) (E := ↥E) (K := K) H hK hf hi j hj.swanMap
+    (fun h ↦ he' h.val), he'⟩
 
 theorem enlarge_perfect_residue [IsReduced B]
     (hK : SwanSeminormal K) (hk : Injective (algebraMap K B))
@@ -59,15 +60,15 @@ theorem enlarge_perfect_residue [IsReduced B]
   have hj : Injective j := by
     refine inj_of_kernel (D := B) (E := ↥E) j.toRingHom ?_
     exact fun b hb ↦ IsReduced.eq_zero b ((SwanObject.subintegral B).support b hb)
-  obtain ⟨act,hc,hI,he⟩ := swan_inertia H hK hk hf
-  exact ⟨E,inferInstance,inferInstance,act,hc,hI,j,hj,SwanObject.swan B,he⟩
+  obtain ⟨act, hc, hI, he⟩ := swan_inertia H hK hk hf
+  exact ⟨E, inferInstance, inferInstance, act, hc, hI, j, hj, SwanObject.swan B, he⟩
 
 /-- Equivariant enlargement over a perfectoid intermediate base. No
 restriction on the residue characteristics or group order is required. -/
 theorem enlarge_any {p : ℕ} [Fact p.Prime] [UniformSpace K] [IsUniformAddGroup K]
     [IsTopologicalRing K] [IsTateRing K] [CompleteSpace K] [T2Space K] [IsPerfectoidTateRing p K]
-    [Algebra A B] [Algebra A K] [IsScalarTower A K B]
-    [SMulCommClass G A B] [Algebra.IsIntegral A B] [IsReduced B]
+    [Algebra A B] [Algebra A K]
+    [IsReduced B]
     (hK : SwanSeminormal K) (hk : Injective (algebraMap K B)) :
     ∃ (E : Type) (_ : CommRing E) (_ : Algebra K E)
       (_ : MulSemiringAction G E) (_ : SMulCommClass H K E) (_ : Algebra.IsInvariant K E H)

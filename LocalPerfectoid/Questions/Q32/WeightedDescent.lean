@@ -26,7 +26,7 @@ variable {K A L D R : Type}
 /-- No perfectoidness assumption on the upstairs field or algebra. The same
 p-divisible family of monomials gives expansions in the field and algebra. -/
 theorem problem32_weighted (p : ℕ) [Fact p.Prime] [IsPerfectoidField p K]
-    [IsPerfectoidTateRing p A] {I : Type*} (T : I → L) (hT : ∀ i, ∃ t : L, T i = t^p)
+    [IsPerfectoidTateRing p A] {I : Type*} (T : I → L) (hT : ∀ i, ∃ t : L, T i = t ^ p)
     (hL : ∀ x : L, ∃ a : I → K, HasSum (fun i ↦ algebraMap K L (a i) * T i) x ∧
       ∀ i, ‖a i‖ * ‖T i‖ ≤ ‖x‖)
     (f : A →ₐ[K] D) (hc : ∀ a, ‖f a‖ ≤ ‖a‖) (hD : IsPowMul (‖·‖ : D → ℝ))
@@ -42,13 +42,13 @@ theorem problem32_weighted (p : ℕ) [Fact p.Prime] [IsPerfectoidField p K]
     isPerfectoidField_iff_isPerfectoidTateRing.mpr
       (perfectoid_of_expansions (Algebra.ofId K L) T hT
         (by intro x n _; exact norm_pow x n) (fun a ↦ (norm_algebraMap' L a).le) hL)
-  have hpow (i : I) : ∃ t : D, algebraMap L D (T i) = t^p := by
-    obtain ⟨t,ht⟩ := hT i
-    exact ⟨algebraMap L D t,by rw [ht,map_pow]⟩
+  have hpow (i : I) : ∃ t : D, algebraMap L D (T i) = t ^ p := by
+    obtain ⟨t, ht⟩ := hT i
+    exact ⟨algebraMap L D t, by rw [ht, map_pow]⟩
   have : IsPerfectoidTateRing p D := perfectoid_of_expansions f _ hpow hD hc (by
     intro x
-    obtain ⟨a,ha,h⟩ := hex x
-    exact ⟨a,ha,fun i ↦ by rw [norm_algebraMap']; exact h i⟩)
+    obtain ⟨a, ha, h⟩ := hex x
+    exact ⟨a, ha, fun i ↦ by rw [norm_algebraMap']; exact h i⟩)
   exact problem32_split_descent L D (continuous_algebraMap L D) p R hB hs
 
 /-- With ordered p-divisible exponents, contractive coefficient projections
@@ -68,23 +68,23 @@ theorem problem32_graded (p : ℕ) [Fact p.Prime] [IsPerfectoidField p K]
           letI := tensorDiscAdic L B
           ∃ (i : R →+* CompletedTensor L D B) (Z : I → CompletedTensor L D B),
             Series i Z) : IsSheafyRing R := by
-  have hT (i : I) : ∃ t, T i = t^p := by
-    obtain ⟨j,rfl⟩ := hi i
-    exact ⟨T j,E.nsmul p j⟩
-  obtain ⟨_,hL⟩ := E.norm_and_expansion
+  have hT (i : I) : ∃ t, T i = t ^ p := by
+    obtain ⟨j, rfl⟩ := hi i
+    exact ⟨T j, E.nsmul p j⟩
+  obtain ⟨_, hL⟩ := E.norm_and_expansion
     (by intro x n _; exact norm_pow x n) (fun i n _ ↦ norm_pow (T i) n)
-  obtain ⟨hD,hex⟩ := F.norm_and_expansion ha (by
+  obtain ⟨hD, hex⟩ := F.norm_and_expansion ha (by
     intro i n _
-    rw [← map_pow,norm_algebraMap',norm_algebraMap',norm_pow])
+    rw [← map_pow, norm_algebraMap', norm_algebraMap', norm_pow])
   have hc (a : A) : ‖f a‖ ≤ ‖a‖ := by
     have h := F.norm a 0
-    rw [F.zero,mul_one,norm_one,mul_one] at h
+    rw [F.zero, mul_one, norm_one, mul_one] at h
     exact h.le
-  obtain ⟨i,Z,hZ⟩ := hs
-  refine problem32_weighted p T hT hL f hc hD ?_ hB ⟨i,hZ.split⟩
+  obtain ⟨i, Z, hZ⟩ := hs
+  refine problem32_weighted p T hT hL f hc hD ?_ hB ⟨i, hZ.split⟩
   intro x
-  obtain ⟨a,ha',hb⟩ := hex x
-  exact ⟨a,ha',fun i ↦ by simpa only [norm_algebraMap'] using hb i⟩
+  obtain ⟨a, ha', hb⟩ := hex x
+  exact ⟨a, ha', fun i ↦ by simpa only [norm_algebraMap'] using hb i⟩
 
 end LocalPerfectoid.ScottishBook
 end

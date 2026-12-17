@@ -21,7 +21,6 @@ variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteS
     (q : Disc K r →ₐ[K] B) (hc : Continuous q) (hs : Function.Surjective q)
     [IsHuberRing B] (X : Pair B) (P : PairOfDefinition B) (hP : P.ringOfDefinition ≤ X.plus)
 
-
 include hc hs hP in
 theorem radius_sheaf : (Integral.sections P X.plus).IsSheaf := by
   have : IsTateRing B := IsTateRing.of_normedAlgebra K B
@@ -36,12 +35,12 @@ theorem radius_equations {R : Subring B} (ho : IsOpen (R : Set B))
     (hb : Huber.IsBounded (R : Set B)) (j : ℕ) :
     KilledThrough X P hP j ↔ Change.UnitEquations R j := by
   have : IsTateRing B := IsTateRing.of_normedAlgebra K B
-  obtain ⟨I,S,C,hS,hC,hcoh,ho',hb'⟩ := radius_model r q hc hs
+  obtain ⟨I, S, C, hS, hC, hcoh, ho', hb'⟩ := radius_model r q hc hs
   let D := S.comap (c I)
   let := (modelMap I S).toAlgebra
-  obtain ⟨w,hw,L,hL,ha⟩ := finite_pairing K I S C hS hC
-  have hu : IsUnit ((L 1 : D) : B) := by rw [hL];exact hw
-  obtain ⟨π,hπ⟩ := Change.exists_pseudo ho'
+  obtain ⟨w, hw, L, hL, ha⟩ := finite_pairing K I S C hS hC
+  have hu : IsUnit ((L 1 : D) : B) := by rw [hL]; exact hw
+  obtain ⟨π, hπ⟩ := Change.exists_pseudo ho'
   refine (unit_test X P hP (radius_sheaf r q hc hs X P hP)
     (fun _ hx ↦ hb'.isPowerBounded_of_mem hx) ho' j).trans ?_
   exact (Projection.iff_equations ho' hπ L hu ha j).trans

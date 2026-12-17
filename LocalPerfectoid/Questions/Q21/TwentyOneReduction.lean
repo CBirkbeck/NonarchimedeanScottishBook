@@ -35,7 +35,7 @@ variable [hp : Fact p.Prime]
 theorem tangent_vanishes :
     equations k p ≤ RingHom.ker (eval₂Hom (inlHom k k) (tangent k)) := by
   refine Ideal.span_le.mpr ?_
-  rintro _ ⟨n,rfl⟩
+  rintro _ ⟨n, rfl⟩
   rw [SetLike.mem_coe, RingHom.mem_ker, map_sub, map_pow, map_pow, eval₂Hom_X', eval₂Hom_X']
   have hz : tangent k n ^ 2 = 0 := by
     unfold tangent
@@ -75,7 +75,7 @@ theorem not_perfectoid_of_reduction
     (x : powerBoundedSubring B) (hx : red x = coord k p 0) :
     ¬ IsPerfectoidTateRing p B := by
   intro h
-  obtain ⟨y,z,hz⟩ := IsPerfectoidTateRing.exists_natCast_dvd_sub_pow (p := p) x
+  obtain ⟨y, z, hz⟩ := IsPerfectoidTateRing.exists_natCast_dvd_sub_pow (p := p) x
   apply coord_not_pow k p (red y)
   have h' := congrArg red hz
   let f := (Ideal.Quotient.mk (equations k p)).comp (C : k →+* MvPolynomial ℕ k)

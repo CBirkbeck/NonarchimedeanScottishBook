@@ -20,14 +20,15 @@ variable {R : Type} [Field R] {Γ : Type} [LinearOrderedCommGroupWithZero Γ]
 /-- The valuation ring is bounded at any rank. Multiplication by one
 pseudo-uniformizer sends every power-bounded element into it. -/
 theorem uniform_valued_tate : IsUniform R := by
-  obtain ⟨w,hw⟩ := IsTateRing.exists_isPseudoUniformizer (A := R)
+  obtain ⟨w, hw⟩ := IsTateRing.exists_isPseudoUniformizer (A := R)
   refine isUniform_iff.mpr (((isBounded_singleton w⁻¹).mul
     (isBounded_valuationSubring R)).subset ?_)
   intro x hx
   have hn := (show IsPowerBounded x from hx).isTopologicallyNilpotent_mul
     hw.isTopologicallyNilpotent
   have hmem := (isRingOfIntegralElements_valuationSubring R).mem_of_isTopologicallyNilpotent hn
-  exact ⟨_,Set.mem_singleton _,x*w,hmem,by rw [mul_comm x]; exact inv_mul_cancel_left₀ hw.isUnit.ne_zero _⟩
+  exact ⟨_, Set.mem_singleton _, x * w, hmem, by
+    rw [mul_comm x]; exact inv_mul_cancel_left₀ hw.isUnit.ne_zero _⟩
 
 variable {B : Type} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
     [IsTopologicalRing B] [IsTateRing B] [CompleteSpace B] [T2Space B]
@@ -47,8 +48,8 @@ theorem perfectoid_residue (v : spa (powerBoundedSubring B)) :
   have : IsUniform H := uniform_valued_tate
   apply dense_fractions p g hg
   refine dense_iff_inter_open.mpr fun U hU hu ↦ ?_
-  obtain ⟨a,_,b,_,hb,h⟩ := dense_residue_quotients v dense_univ hU hu
-  exact ⟨_,h,a,b,isUnit_iff_ne_zero.mpr hb,div_mul_cancel₀ _ hb⟩
+  obtain ⟨a, _, b, _, hb, h⟩ := dense_residue_quotients v dense_univ hU hu
+  exact ⟨_, h, a, b, isUnit_iff_ne_zero.mpr hb, div_mul_cancel₀ _ hb⟩
 
 end ScottishTwentyFive.Eventual.Local
 end

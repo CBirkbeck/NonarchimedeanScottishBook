@@ -16,7 +16,7 @@ include hI in
 theorem finite_quotient (j : ℕ) :
     Change.UnitFiniteEquations (powerBoundedSubring B) j ↔
       Change.UnitFiniteEquations (powerBoundedSubring (B ⧸ I)) j := by
-  obtain ⟨φ,hs,hφ⟩ := pair_surjective I hI
+  obtain ⟨φ, hs, hφ⟩ := pair_surjective I hI
   have hn := fun a ha ↦ (nil_kernel I hI a ha).1
   have hk := fun a ha ↦ (nil_kernel I hI a ha).2
   have ho := isOpen_powerBoundedSubring B
@@ -27,7 +27,7 @@ include hI in
 theorem simultaneous_of_quotient {j : ℕ}
     (h : Change.UnitEquations (powerBoundedSubring (B ⧸ I)) j) :
     Change.UnitEquations (powerBoundedSubring B) j := by
-  obtain ⟨φ,hs,hφ⟩ := pair_surjective I hI
+  obtain ⟨φ, hs, hφ⟩ := pair_surjective I hI
   exact ascend _ Ideal.Quotient.mk_surjective (fun a ha ↦ (nil_kernel I hI a ha).1)
     φ hφ hs (isOpen_powerBoundedSubring B) (fun a ha ↦ (nil_kernel I hI a ha).2) h
 

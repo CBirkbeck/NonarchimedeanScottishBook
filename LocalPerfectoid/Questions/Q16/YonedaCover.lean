@@ -24,7 +24,7 @@ theorem value_map {P : presheaf p} (e : rep X ⟶ P) (g : Y ⟶ X) :
   change (toSheafify J P).app (op Y) (e.app _ ⟨𝟙 Y ≫ g⟩) =
     value ((sheaf J).map h) at h₁
   dsimp only [h] at h₁
-  rw [Category.id_comp,(sheaf J).map_comp] at h₁
+  rw [Category.id_comp, (sheaf J).map_comp] at h₁
   exact h₁.symm
 
 theorem of_sections {P : presheaf p} {ι : Type} {A : ι → Aff p}
@@ -32,31 +32,32 @@ theorem of_sections {P : presheaf p} {ι : Type} {A : ι → Aff p}
     (hv : ∀ (Z : Aff p) (x : P.obj (op Z)), ∃ i, ∃ g : Z ⟶ A i, (v i).app (op Z) ⟨g⟩ = x) :
     Covers A (fun i ↦ (sheaf (vTopology p)).map (v i)) := by
   intro W a
-  obtain ⟨I,hI,Z,q,hq,hc⟩ := Site.finite_of_mem (underlying p)
-    (Presheaf.imageSieve_mem (vTopology p) (toSheafify (vTopology p) P) (U := op W) (value (X := W) (Y := (sheaf (vTopology p)).obj P) a))
-  refine ⟨I,hI,Z,q,?_,hc⟩
+  obtain ⟨I, hI, Z, q, hq, hc⟩ := Site.finite_of_mem (underlying p)
+    (Presheaf.imageSieve_mem (vTopology p) (toSheafify (vTopology p) P) (U := op W)
+      (value (X := W) (Y := (sheaf (vTopology p)).obj P) a))
+  refine ⟨I, hI, Z, q, ?_, hc⟩
   intro j
-  obtain ⟨x,hx⟩ := hq j
-  obtain ⟨i,g,rfl⟩ := hv (Z j) x
-  refine ⟨i,g,value.injective ?_⟩
-  rw [value_map,value_comp]
+  obtain ⟨x, hx⟩ := hq j
+  obtain ⟨i, g, rfl⟩ := hv (Z j) x
+  refine ⟨i, g, value.injective ?_⟩
+  rw [value_map, value_comp]
   exact hx.symm
 
 theorem represented_self (X : Aff p) :
     Represented (𝟙 (vRep p X)) (𝟙 (vRep p X)) := by
-  refine ⟨X.space,𝟙 _,𝟙 _,?_,fun _ _ ↦ rfl,?_⟩
+  refine ⟨X.space, 𝟙 _, 𝟙 _, ?_, fun _ _ ↦ rfl, ?_⟩
   · intro z
-    exact ⟨X,𝟙 _,inferInstance,z,rfl⟩
+    exact ⟨X, 𝟙 _, inferInstance, z, rfl⟩
   · intro W a b h
-    rw [Category.comp_id,Category.comp_id] at h
+    rw [Category.comp_id, Category.comp_id] at h
     obtain rfl := vMap_injective h
-    refine ⟨(Perf.forget p).map a,⟨Category.comp_id _,Category.comp_id _⟩,?_⟩
+    refine ⟨(Perf.forget p).map a, ⟨Category.comp_id _, Category.comp_id _⟩, ?_⟩
     exact fun g hg ↦ (Category.comp_id g).symm.trans hg.1
 
 theorem hasPresentation_affinoid (X : Aff p) : HasPresentation (vRep p X) := by
-  refine ⟨Unit,fun _ ↦ X,fun _ ↦ 𝟙 _,?_,fun _ _ ↦ represented_self X⟩
+  refine ⟨Unit, fun _ ↦ X, fun _ ↦ 𝟙 _, ?_, fun _ _ ↦ represented_self X⟩
   have h := of_sections (A := fun _ : Unit ↦ X) (fun _ ↦ 𝟙 (rep X))
-    (fun _ x ↦ ⟨(),x.down,rfl⟩)
+    (fun _ x ↦ ⟨(), x.down, rfl⟩)
   simp only [CategoryTheory.Functor.map_id] at h
   exact h
 
@@ -89,9 +90,9 @@ theorem gluing_cover :
   have hv (Z : Aff p) (x : (pushout e e).obj (op Z)) :
       ∃ b, ∃ g : Z ⟶ profinite p F K, (v b).app (op Z) ⟨g⟩ = x := by
     rcases pushout_joint ((IsPushout.of_hasPushout e e).map
-        ((evaluation _ (Type 1)).obj (op Z))) x with ⟨a,ha⟩|⟨b,hb⟩
-    · exact ⟨false,a.down,ha⟩
-    · exact ⟨true,b.down,hb⟩
+        ((evaluation _ (Type 1)).obj (op Z))) x with ⟨a, ha⟩|⟨b, hb⟩
+    · exact ⟨false, a.down, ha⟩
+    · exact ⟨true, b.down, hb⟩
   have h := of_sections (A := fun _ : Bool ↦ profinite p F K) v hv
   have he : (fun b ↦ if b then (vGluing p F I hI).right else (vGluing p F I hI).left) =
       (fun b ↦ (sheaf (vTopology p)).map (v b)) := by funext b; cases b <;> rfl

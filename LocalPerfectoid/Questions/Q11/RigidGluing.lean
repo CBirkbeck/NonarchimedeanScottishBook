@@ -28,7 +28,7 @@ def Extends (x : ∀ i, F.obj (U i)) (y : ∀ i, G.obj (U i))
 
 theorem on_restriction {A : Aff K} {V W : AffinoidSubdomain K A} (h : V ≤ W)
     (a : F.obj A) : F.map (res h) (F.map (toPiece W) a) = F.map (toPiece V) a := by
-  rw [map_comp,show toPiece W ≫ res h = toPiece V from restrict_comp_toSections h]
+  rw [map_comp, show toPiece W ≫ res h = toPiece V from restrict_comp_toSections h]
 
 abbrev pull {A D : Aff K} (W : AffinoidSubdomain K A) (k : A ⟶ D) :
     piece W ⟶ piece (A := D) (W.comap k) := W.comapSections k
@@ -38,7 +38,7 @@ theorem on_preimage {A D : Aff K} (W : AffinoidSubdomain K A) (k : A ⟶ D)
     F.map (toPiece (W.comap (B := D) k)) (F.map k a) =
       F.map (pull W k)
         (F.map (toPiece W) a) := by
-  rw [map_comp,map_comp]
+  rw [map_comp, map_comp]
   have h : k ≫ toPiece (A := D) (W.comap k) =
       toPiece W ≫ pull W k :=
     AlgHom.ext fun z ↦ (W.comapSections_toSections k z).symm
@@ -47,33 +47,33 @@ theorem on_preimage {A D : Aff K} (W : AffinoidSubdomain K A) (k : A ⟶ D)
 theorem Covers.section (hc : Covers x) (hG : AffinoidSheaf G)
     {y : ∀ i, G.obj (U i)} (hy : Compatible x y) (A : Aff K) (a : F.obj A) :
     ∃! b : G.obj A, Extends x y a b := by
-  obtain ⟨J,hJ,W,hW,hs⟩ := hc A a
+  obtain ⟨J, hJ, W, hW, hs⟩ := hc A a
   choose i f hf using hs
   have he (j l : J) (Z : AffinoidSubdomain K A) (hj : Z ≤ W j) (hl : Z ≤ W l) :
       G.map (res hj) (G.map (f j) (y (i j))) = G.map (res hl) (G.map (f l) (y (i l))) := by
-    rw [map_comp,map_comp]
+    rw [map_comp, map_comp]
     apply hy
-    rw [← map_comp,← map_comp,hf,hf,on_restriction,on_restriction]
-  obtain ⟨b,hb,hu⟩ := hG A W hW _ he
-  refine ⟨b,?_,?_⟩
+    rw [← map_comp, ← map_comp, hf, hf, on_restriction, on_restriction]
+  obtain ⟨b, hb, hu⟩ := hG A W hW _ he
+  refine ⟨b, ?_, ?_⟩
   · intro D k l g hg
     refine hG.ext (fun j ↦ (W j).comap (B := D) k) (fun d ↦ by
-      obtain ⟨j,hj⟩ := hW (D.aff.maximalSpectrumComap k d)
-      exact ⟨j,(mem_comap _ _ _).mpr hj⟩) ?_
+      obtain ⟨j, hj⟩ := hW (D.aff.maximalSpectrumComap k d)
+      exact ⟨j, (mem_comap _ _ _).mpr hj⟩) ?_
     intro j
-    rw [on_preimage,hb,map_comp,map_comp]
+    rw [on_preimage, hb, map_comp, map_comp]
     apply hy
-    rw [← map_comp,← map_comp,hf,← on_preimage,hg]
+    rw [← map_comp, ← map_comp, hf, ← on_preimage, hg]
   · exact fun b' hb' ↦ hu b' (fun j ↦ hb' _ _ _ _ (hf j).symm)
 
 theorem Covers.hom_ext (hc : Covers x) (hG : AffinoidSheaf G) {τ σ : F ⟶ G}
     (he : ∀ i, τ.app (U i) (x i) = σ.app (U i) (x i)) : τ = σ := by
   ext A a
   change τ.app A a = σ.app A a
-  obtain ⟨J,hJ,W,hW,hs⟩ := hc A a
+  obtain ⟨J, hJ, W, hW, hs⟩ := hc A a
   refine hG.ext W hW (fun j ↦ ?_)
-  obtain ⟨i,f,hf⟩ := hs j
-  rw [← natural,← natural,← hf,natural,natural,he]
+  obtain ⟨i, f, hf⟩ := hs j
+  rw [← natural, ← natural, ← hf, natural, natural, he]
 
 /-- Gluing along an arbitrary affinoid atlas, not just a separated one. -/
 theorem Covers.glue (hc : Covers x) (hG : AffinoidSheaf G)
@@ -91,9 +91,9 @@ theorem Covers.glue (hc : Covers x) (hG : AffinoidSheaf G)
         exact hb _ _ _ _ _ _ h)).symm }
   have e (i : I) : τ.app (U i) (x i) = y i := by
     have h := hb (U i) (x i) (U i) (𝟙 _) i (𝟙 _) rfl
-    rw [map_id,map_id] at h
+    rw [map_id, map_id] at h
     exact h
-  exact ⟨τ,e,fun σ hσ ↦ hc.hom_ext hG (fun i ↦ (hσ i).trans (e i).symm)⟩
+  exact ⟨τ, e, fun σ hσ ↦ hc.hom_ext hG (fun i ↦ (hσ i).trans (e i).symm)⟩
 
 end ScottishEleven.Rigid
 end

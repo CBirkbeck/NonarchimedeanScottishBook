@@ -35,16 +35,17 @@ theorem local_section {M : (Aff p)ᵒᵖ ⥤ Type 1} (f : M ⟶ (tests p).obj X)
       Presheaf.imageSieve f (U := A) ⟨u⟩ g := by
   let W : Opens A.space.obj := ⟨u.hom.base ⁻¹' Set.range i.hom.base,
     i.hom.isOpenEmbedding.isOpen_range.preimage u.hom.base.hom.continuous⟩
-  refine ⟨W,hx,?_⟩
+  refine ⟨W, hx, ?_⟩
   intro B g hg
   let v := (Perf.forget p).map g ≫ u
   have hv : Set.range v.hom.base ⊆ Set.range i.hom.base := by
-    rintro _ ⟨z,rfl⟩
-    exact hg ⟨z,rfl⟩
+    rintro _ ⟨z, rfl⟩
+    exact hg ⟨z, rfl⟩
   let k : B.space ⟶ U := ObjectProperty.homMk (lift _ _ hv)
   have hk : k ≫ i = v := ObjectProperty.hom_ext _ (lift_fac _ _ hv)
-  refine ⟨h.app (op B) ⟨k⟩,?_⟩
-  have ht := ConcreteCategory.congr_hom (NatTrans.congr_app he (op B)) (show ((tests p).obj U).obj (op B) from ⟨k⟩)
+  refine ⟨h.app (op B) ⟨k⟩, ?_⟩
+  have ht := ConcreteCategory.congr_hom (NatTrans.congr_app he (op B))
+    (show ((tests p).obj U).obj (op B) from ⟨k⟩)
   refine ht.trans ?_
   apply ULift.ext
   exact hk
@@ -66,16 +67,16 @@ theorem open_pushout (sq : IsPullback a b i j)
     apply local_cover
     intro x
     let u := (((tests p).obj X).map g.op t).down
-    rcases hc (u.hom.base x) with hx|hx
+    rcases hc (u.hom.base x) with hx | hx
     · exact local_section p f _ (H.inl_desc _ _ h.w) u x hx
     · exact local_section p f _ (H.inr_desc _ _ h.w) u x hx
   let L := Site.sheaf (vTopology p)
   have : IsIso (L.map f) := ((vTopology p).W_iff f).mp ((vTopology p).W_of_isLocallyBijective f)
   refine (H.map L).of_iso (Iso.refl _) (Iso.refl _) (Iso.refl _) (asIso (L.map f))
     (by simp; rfl) (by simp; rfl) ?_ ?_
-  · rw [asIso_hom,← L.map_comp, Iso.refl_hom,Category.id_comp]
+  · rw [asIso_hom, ← L.map_comp, Iso.refl_hom, Category.id_comp]
     exact congrArg L.map (H.inl_desc _ _ h.w)
-  · rw [asIso_hom,← L.map_comp, Iso.refl_hom,Category.id_comp]
+  · rw [asIso_hom, ← L.map_comp, Iso.refl_hom, Category.id_comp]
     exact congrArg L.map (H.inr_desc _ _ h.w)
 
 theorem space_ext {Y : Sheaf (vTopology p) (Type 1)}
@@ -89,7 +90,7 @@ theorem space_ext {Y : Sheaf (vTopology p) (Type 1)}
   have he := congrArg (adj.homEquiv ((tests p).obj W.unop.space) Y) (h W.unop g)
   change adj.homEquiv _ _ ((presheafToSheaf (vTopology p) (Type 1)).map ((tests p).map g) ≫ u) =
     adj.homEquiv _ _ ((presheafToSheaf (vTopology p) (Type 1)).map ((tests p).map g) ≫ v) at he
-  rw [adj.homEquiv_naturality_left,adj.homEquiv_naturality_left] at he
+  rw [adj.homEquiv_naturality_left, adj.homEquiv_naturality_left] at he
   have e := ConcreteCategory.congr_hom (NatTrans.congr_app he W)
     (show ((tests p).obj W.unop.space).obj W from ⟨𝟙 W.unop.space⟩)
   change (adj.homEquiv _ _ u).app W ⟨𝟙 _ ≫ g⟩ = (adj.homEquiv _ _ v).app W ⟨𝟙 _ ≫ g⟩ at e

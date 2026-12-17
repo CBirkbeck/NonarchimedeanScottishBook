@@ -23,18 +23,18 @@ theorem of_characteristic_zero
     AffinoidLimit f.toRingHom p ↔ Condition hA f p := by
   let C := CompletedAlgClosure K
   have hlt : ‖(p : C)‖ < 1 := by
-    rw [← map_natCast (algebraMap K C),norm_algebraMap']
+    rw [← map_natCast (algebraMap K C), norm_algebraMap']
     exact IsPerfectoidField.norm_natCast_lt_one p K
-  rcases CharP.exists' C with hC | ⟨q,hq,hC⟩
+  rcases CharP.exists' C with hC | ⟨q, hq, hC⟩
   · exact criterion_of_gauss hA f hf p (H hlt)
   · have hz : (p : C) = 0 := by
       by_contra hne
-      have he : (p:C)^q = (p:C) := map_natCast (frobenius C q) p
-      have he' : ‖(p:C)‖^q = ‖(p:C)‖^(1 : ℕ) := by
-        rw [← norm_pow,he,pow_one]
+      have he : (p : C) ^ q = (p : C) := map_natCast (frobenius C q) p
+      have he' : ‖(p : C)‖ ^ q = ‖(p : C)‖ ^ (1 : ℕ) := by
+        rw [← norm_pow, he, pow_one]
       exact hq.out.ne_one ((pow_right_strictAnti₀ (norm_pos_iff.mpr hne) hlt).injective he')
     have : CharP K p := (CharP.charP_iff_prime_eq_zero hp.out).mpr
-      ((algebraMap K C).injective (by rw [map_natCast,hz,map_zero]))
+      ((algebraMap K C).injective (by rw [map_natCast, hz, map_zero]))
     exact EqualChar.affinoid_iff hA f hf p
 
 end ScottishTwentyFive.Eventual.Stable

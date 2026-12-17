@@ -40,18 +40,19 @@ private lemma identity {T M : Type} [CommRing M] [CommRing T] [Algebra S M] [Alg
     (k : B →ₐ[S] T) (j' : M →ₐ[S] T) (hi : Injective k)
     {b y z : B} {b' y' z' : M} {w : S} {p : ℕ}
     (hb : k b = j' b') (hy : k y = j' y') (hz : k z = j' z')
-    (he : b' - y'^p = algebraMap S M w * z') :
-    b - y^p = algebraMap S B w * z := by
+    (he : b' - y' ^ p = algebraMap S M w * z') :
+    b - y ^ p = algebraMap S B w * z := by
   apply hi
-  rw [map_sub,map_mul,map_pow,hb,hy,hz,k.commutes,←map_pow,←map_sub,he,map_mul,j'.commutes]
+  rw [map_sub, map_mul, map_pow, hb, hy, hz, k.commutes, ← map_pow, ← map_sub, he, map_mul,
+    j'.commutes]
 
 lemma integral_preimage {b : B} (hb : IsIntegral S b) :
     ∃ x : D.Model, f b = j x := by
   let τ := Algebra.TensorProduct.comm S A D.Model
   let k : B →ₐ[S] (D.Model ⊗[S] A) := τ.toAlgHom.comp (f.restrictScalars S)
   have hh : IsIntegral S (k b) := push (T := D.Model ⊗[S] A) k hb
-  obtain ⟨x,hx⟩ := Content.integral_from_model hh
-  refine ⟨x,τ.injective ?_⟩
+  obtain ⟨x, hx⟩ := Content.integral_from_model hh
+  refine ⟨x, τ.injective ?_⟩
   exact hx.symm
 
 include he hf in
@@ -61,8 +62,9 @@ lemma integral_descent (hR : SwanSeminormal A) (hs : SwanSeminormal B)
     {u : D.Model} (hu : ∀ i, D.At A i u) :
     ∃ b : B, IsIntegral S b ∧ f b = j u := by
   have : IsReduced (L) := reduced_of_swan (Content.etale_swan (B := (L)) hR)
-  obtain ⟨b,hb⟩ := D.descend (A := A) (M := (L)) (b := e (AdjoinRoot.root _)) (j) f hf (D.tensor_injective he f hf hs) hs hres hu
-  refine ⟨b,?_,hb⟩
+  obtain ⟨b, hb⟩ := D.descend (A := A) (M := (L)) (b := e (AdjoinRoot.root _)) (j) f hf
+    (D.tensor_injective he f hf hs) hs hres hu
+  refine ⟨b, ?_, hb⟩
   exact reflect (T := (L)) (M := D.Model) (f.restrictScalars S) (j)
     (D.tensor_injective he f hf hs) hb
 
@@ -71,26 +73,26 @@ variable {p : ℕ} [hp : Fact p.Prime] [Nontrivial S] [TauCeti.Perfectoid.IsInte
 include he in
 theorem integral_root (hR : SwanSeminormal A) (hs : SwanSeminormal B)
     (hres : ∀ q : Ideal B, [q.IsPrime] → PerfectField q.ResidueField)
-    {v : S} (hv : v^(p*p) ∣ (p:S)) (ha : Adjust p A v) (hvu : IsUnit (algebraMap S A v))
+    {v : S} (hv : v ^ (p * p) ∣ (p : S)) (ha : Adjust p A v) (hvu : IsUnit (algebraMap S A v))
     (b : B) (hb : IsIntegral S b) :
-    ∃ y z : B, IsIntegral S y ∧ IsIntegral S z ∧ b - y^p = algebraMap S B (v^p)*z := by
-  obtain ⟨k,hk⟩ := D.tensor_exists hR he
-  obtain ⟨x,hx⟩ := D.integral_preimage k hb
+    ∃ y z : B, IsIntegral S y ∧ IsIntegral S z ∧ b - y ^ p = algebraMap S B (v ^ p) * z := by
+  obtain ⟨k, hk⟩ := D.tensor_exists hR he
+  obtain ⟨x, hx⟩ := D.integral_preimage k hb
   have hx' := D.constant_at he k hk hx
-  obtain ⟨y,hy,z,hz⟩ := D.root hv ha x hx'
+  obtain ⟨y, hy, z, hz⟩ := D.root hv ha x hx'
   have hz' (i) : D.At A i z := by
     intro K _ _ _ _ _ g l hg hl
-    have hg' : IsUnit (algebraMap S K (v^p)) := by
-      rw [IsScalarTower.algebraMap_apply S A K,map_pow]
+    have hg' : IsUnit (algebraMap S K (v ^ p)) := by
+      rw [IsScalarTower.algebraMap_apply S A K, map_pow]
       exact (hvu.pow p).map _
     apply hg'.mul_right_inj.mp
-    conv_lhs => rw [←g.commutes,←map_mul]
-    conv_rhs => rw [←l.commutes,←map_mul]
-    rw [←hz,map_sub,map_sub,map_pow,map_pow,
-      hx' i K g l hg hl,hy i K g l hg hl]
-  obtain ⟨y',hi,he'⟩ := D.integral_descent he k hk hR hs hres hy
-  obtain ⟨z',hi',he''⟩ := D.integral_descent he k hk hR hs hres hz'
-  exact ⟨y',z',hi,hi',identity (T := (L)) (M := D.Model) (k.restrictScalars S) (j)
+    conv_lhs => rw [← g.commutes, ← map_mul]
+    conv_rhs => rw [← l.commutes, ← map_mul]
+    rw [← hz, map_sub, map_sub, map_pow, map_pow,
+      hx' i K g l hg hl, hy i K g l hg hl]
+  obtain ⟨y', hi, he'⟩ := D.integral_descent he k hk hR hs hres hy
+  obtain ⟨z', hi', he''⟩ := D.integral_descent he k hk hR hs hres hz'
+  exact ⟨y', z', hi, hi', identity (T := (L)) (M := D.Model) (k.restrictScalars S) (j)
     (D.tensor_injective he k hk hs) hx he' he'' hz⟩
 
 end ScottishTwenty.Critical.Data

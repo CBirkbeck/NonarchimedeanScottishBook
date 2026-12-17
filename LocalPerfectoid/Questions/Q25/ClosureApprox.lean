@@ -36,10 +36,10 @@ theorem eq_stage (L : IntermediateField K C) (x : L ⊗[K] A) :
 
 include he in
 theorem error_stage (L : IntermediateField K C) (x y : L ⊗[K] A) (m p : ℕ) :
-    stage q L (((extend L f).toRingHom ^ m) x - y^p) =
-      (g.toRingHom ^ m) (stage q L x) - (stage q L y)^p := by
+    stage q L (((extend L f).toRingHom ^ m) x - y ^ p) =
+      (g.toRingHom ^ m) (stage q L x) - (stage q L y) ^ p := by
   rw [map_sub, alg_pow (stage q L) y p]
-  exact congrArg (· - (stage q L y)^p)
+  exact congrArg (· - (stage q L y) ^ p)
     (eq_iter ((extend L f).restrictScalars K) g (stage q L) (eq_stage f g q he L) m x)
 
 end Algebra
@@ -49,7 +49,7 @@ variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteS
 /-- Eventual Frobenius approximability at a given precision.
 The predicate can encode a strict or non-strict inequality. -/
 def Approx {A : Type} [CommRing A] [Algebra K A] (f : A →ₐ[K] A) (p : ℕ) (P : ℝ → Prop) : Prop :=
-  ∀ x : A, supSeminorm K x ≤ 1 → ∃ m : ℕ, ∃ y : A, P (supSeminorm K ((f.toRingHom ^ m) x - y^p))
+  ∀ x : A, supSeminorm K x ≤ 1 → ∃ m : ℕ, ∃ y : A, P (supSeminorm K ((f.toRingHom ^ m) x - y ^ p))
 
 theorem transport {A C B : Type} [CommRing A] [Algebra K A]
     [NontriviallyNormedField C] [NormedAlgebra K C] [IsUltrametricDist C]
@@ -67,10 +67,10 @@ theorem transport {A C B : Type} [CommRing A] [Algebra K A]
     (H : ∀ L : IntermediateField K C, FiniteDimensional K L →
       Approx ((extend L f).restrictScalars K) p P) : Approx g p P := by
   intro z hz
-  obtain ⟨ε,hε,hε',hPε⟩ := hε
-  obtain ⟨u,hu,hu'⟩ := hd.exists_mem_open (U := {b | ‖z-b‖ < ε})
+  obtain ⟨ε, hε, hε', hPε⟩ := hε
+  obtain ⟨u, hu, hu'⟩ := hd.exists_mem_open (U := {b | ‖z - b‖ < ε})
     (isOpen_lt (by fun_prop) continuous_const) ⟨z, by simp [hε]⟩
-  obtain ⟨L,hL,x,rfl⟩ := (mem_finitePart (C := C) q u).mp hu
+  obtain ⟨L, hL, x, rfl⟩ := (mem_finitePart (C := C) q u).mp hu
   have hx' : supSeminorm C (z - stage q L x) ≤ ε :=
     (hB.supSeminorm_le_norm _).trans (le_of_lt hu')
   have hx : supSeminorm K x ≤ 1 := by
@@ -78,9 +78,9 @@ theorem transport {A C B : Type} [CommRing A] [Algebra K A]
     rw [← sub_sub_cancel z (stage q L x), sub_eq_add_neg z]
     exact (hB.supSeminorm_add_le _ _).trans
       (max_le hz ((supSeminorm_neg _).le.trans (hx'.trans hε')))
-  obtain ⟨m,y,hy⟩ := H L hL x hx
-  refine ⟨m,stage q L y,?_⟩
-  have herr := contract_stage hA hB q hq L (((extend L f).toRingHom ^ m) x - y^p)
+  obtain ⟨m, y, hy⟩ := H L hL x hx
+  refine ⟨m, stage q L y, ?_⟩
+  have herr := contract_stage hA hB q hq L (((extend L f).toRingHom ^ m) x - y ^ p)
   rw [error_stage f g q he L] at herr
   have hm : supSeminorm C ((g.toRingHom ^ m) (z - stage q L x)) ≤ ε := by
     clear herr hy
@@ -92,7 +92,7 @@ theorem transport {A C B : Type} [CommRing A] [Algebra K A]
   rw [← sub_add_sub_cancel _ ((g.toRingHom ^ m) (stage q L x))]
   apply hP _ _ (hB.supSeminorm_add_le _ _)
   rcases le_total (supSeminorm C ((g.toRingHom ^ m) z - (g.toRingHom ^ m) (stage q L x)))
-      (supSeminorm C ((g.toRingHom ^ m) (stage q L x) - (stage q L y)^p)) with h|h
+      (supSeminorm C ((g.toRingHom ^ m) (stage q L x) - (stage q L y) ^ p)) with h|h
   · rw [max_eq_right h]
     exact hP _ _ herr hy
   · rw [max_eq_left h]

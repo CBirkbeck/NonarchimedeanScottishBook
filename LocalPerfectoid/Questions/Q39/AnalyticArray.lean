@@ -60,12 +60,12 @@ theorem analytic_smul (w : R) {q : ℕ} (z : H f π n q) :
 theorem analytic_surjective (q : ℕ) (y : (Integral.quotientSheaf hR hP hs π n).H q) :
     ∃ (α : Type) (_ : Fintype α) (_ : Nonempty α) (f : α → R) (hf : Admissible f π)
       (x : H f π n q), analytic hR hP hs hπ ho hn hf q x = y := by
-  obtain ⟨⟨I,hg,ha⟩,s,rfl⟩ := representatives hR hP hs hπ ho n q y
-  obtain ⟨α,hα,he,f,hf⟩ := Tuple.generators (π := π) ⟨I,hg,ha⟩
+  obtain ⟨⟨I, hg, ha⟩, s, rfl⟩ := representatives hR hP hs hπ ho n q y
+  obtain ⟨α, hα, he, f, hf⟩ := Tuple.generators (π := π) ⟨I, hg, ha⟩
   change ideal f = I at hf
   subst I
   let E := Tuple.equiv (i := model f (π := π) ha) (f := f) rfl hπ ho hn q
-  refine ⟨α,hα,he,f,ha,E.symm s,?_⟩
+  refine ⟨α, hα, he, f, ha, E.symm s, ?_⟩
   exact (analytic_apply hR hP hs hπ ho hn (f := f) ha q (E.symm s)).trans
     (congrArg (whole _ (analyticMap hR hP hs hπ n (model f ha)) q) (E.apply_symm_apply s))
 
@@ -94,7 +94,7 @@ omit [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B] [CompleteSpace
   [T0Space B] [IsTateRing B] [Nonempty α] [Nonempty β] in
 private theorem product_refines :
     model (combine f h) (admissible_product f h hf hh) ≤ model f hf :=
-  ⟨model h hh,Model.ext (span_combine f h)⟩
+  ⟨model h hh, Model.ext (span_combine f h)⟩
 
 theorem analytic_pull {q : ℕ} (z : H f π n q) :
     analytic hR hP hs hπ ho hn (admissible_product f h hf hh) q (pullClasses f h π n q z) =
@@ -108,7 +108,7 @@ theorem analytic_pull {q : ℕ} (z : H f π n q) :
 omit [IsTateRing B] in
 theorem analytic_reduce_zero (z : closed f 1) :
     analytic hR hP hs hπ ho hn hf 0 (reduceClass f π n 0 z) =
-      Sheaf.H.map (Integral.reduce hR hP hs (π^n)) 0 (Integral.toZero hR hP hs hπ f hf z) := by
+      Sheaf.H.map (Integral.reduce hR hP hs (π ^ n)) 0 (Integral.toZero hR hP hs hπ f hf z) := by
   rw [analytic_apply]
   let := Tuple.ordering α
   let hfg : ideal f = (model f hf).I := rfl

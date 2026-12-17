@@ -3,7 +3,6 @@ public import LocalPerfectoid.Questions.Q18.RankKernel
 
 /-! # Coordinates on any sheaf quotient by a power of p -/
 
-
 @[expose] public section
 noncomputable section
 
@@ -18,20 +17,19 @@ variable {R : Type} [CommRing R] [UniformSpace R] [IsTopologicalRing R]
     [IsTateRing R] [IsStablyUniform R] {S : Pair R}
     {U V W X Y Z : Etale S} {P : (Etale S)ᵒᵖ ⥤ Type}
 
-
 open CategoryTheory.Limits
 variable {L K : AbSheaf (S := S)} {p n d : ℕ} [Fact p.Prime] {f : L ⟶ K}
 
 namespace ReducedCoordinates
 
-variable (h : (p^((n+1)+1) • 𝟙 L) = 0) (hq : IsReductionQuotient f p n)
-    (e : Trivialization L U (Vectors p d (n+1)))
+variable (h : (p ^ ((n + 1) + 1) • 𝟙 L) = 0) (hq : IsReductionQuotient f p n)
+    (e : Trivialization L U (Vectors p d (n + 1)))
 
 omit [Fact p.Prime] in
 theorem onto (a : V ⟶ U) : Function.Surjective (red e a) := by
   choose l hl using ZMod.ringHom_surjective (modMap p n)
   intro z
-  refine ⟨(e.coordinates a).symm (LocallyConstant.map (fun v ↦ l ∘ v) z),?_⟩
+  refine ⟨(e.coordinates a).symm (LocallyConstant.map (fun v ↦ l ∘ v) z), ?_⟩
   refine LocallyConstant.ext fun x ↦ funext fun j ↦ ?_
   change modMap p n ((e.coordinates a) ((e.coordinates a).symm _) x j) = _
   rw [AddEquiv.apply_symm_apply]
@@ -54,7 +52,7 @@ theorem sections : Function.Surjective (f.hom.app (op U)) := by
       L.obj.map b.op (fix a w) = fix (b ≫ a) (L.obj.map b.op w) := by
     apply (e.coordinates (b ≫ a)).injective
     refine LocallyConstant.ext fun y ↦ ?_
-    rw [e.natural,he,he]
+    rw [e.natural, he, he]
     change l ∘ (modMap p n ∘ e.coordinates a w (base b y)) =
       l ∘ (modMap p n ∘ e.coordinates (b ≫ a) (L.obj.map b.op w) y)
     rw [e.natural]
@@ -76,20 +74,20 @@ theorem sections : Function.Surjective (f.hom.app (op U)) := by
   have hx : x.Compatible := by
     intro V W Z b c a d ha hd hbd
     change L.obj.map b.op (fix a (w a ha)) = L.obj.map c.op (fix d (w d hd))
-    rw [nat,nat,hbd]
+    rw [nat, nat, hbd]
     have hred : red e (c ≫ d) (L.obj.map b.op (w a ha)) =
         red e (c ≫ d) (L.obj.map c.op (w d hd)) := by
-      rw [← equal_iff h hq, NatTrans.naturality_apply,NatTrans.naturality_apply,hw,hw,
-        ← AddCommGrpCat.comp_apply,← AddCommGrpCat.comp_apply,← Functor.map_comp,
-        ← Functor.map_comp,← op_comp,← op_comp,hbd]
+      rw [← equal_iff h hq, NatTrans.naturality_apply, NatTrans.naturality_apply, hw, hw,
+        ← AddCommGrpCat.comp_apply, ← AddCommGrpCat.comp_apply, ← Functor.map_comp,
+        ← Functor.map_comp, ← op_comp, ← op_comp, hbd]
     unfold fix
     rw [hred]
-  obtain ⟨v,hv⟩ := ((forget_sheaf L) C hc x hx).exists
-  refine ⟨v,((forget_sheaf K) C hc).isSeparatedFor.ext ?_⟩
+  obtain ⟨v, hv⟩ := ((forget_sheaf L) C hc x hx).exists
+  refine ⟨v, ((forget_sheaf K) C hc).isSeparatedFor.ext ?_⟩
   intro V a ha
   change K.obj.map a.op (f.hom.app (op U) v) = K.obj.map a.op z
   have hfix : L.obj.map a.op v = fix a (w a ha) := hv _ _
-  rw [← NatTrans.naturality_apply,hfix,hrep,hw]
+  rw [← NatTrans.naturality_apply, hfix, hrep, hw]
 
 theorem match_surjections {A B C : Type} [AddCommGroup A] [AddCommGroup B] [AddCommGroup C]
     (π : A →+ B) (ρ : A →+ C) (hp : Function.Surjective π) (hr : Function.Surjective ρ)
@@ -101,17 +99,17 @@ theorem match_surjections {A B C : Type} [AddCommGroup A] [AddCommGroup B] [AddC
     map_zero' := by
       have he' : π (l 0) = π 0 := (hl _).trans (map_zero _).symm
       exact ((he _ _).mp he').trans (map_zero _)
-    map_add' b c := by rw [← map_add,← he,hl,map_add,hl,hl] }
+    map_add' b c := by rw [← map_add, ← he, hl, map_add, hl, hl] }
   have h (u : A) : f (π u) = ρ u := (he _ _).mp (hl _)
   have hb : Function.Bijective f := by
     constructor
     · intro x y heq
       have he' := (he (l x) (l y)).mpr heq
-      rwa [hl,hl] at he'
+      rwa [hl, hl] at he'
     · intro z
-      obtain ⟨u,rfl⟩ := hr z
-      exact ⟨π u,h u⟩
-  exact ⟨AddEquiv.ofBijective f hb,h⟩
+      obtain ⟨u, rfl⟩ := hr z
+      exact ⟨π u, h u⟩
+  exact ⟨AddEquiv.ofBijective f hb, h⟩
 
 include h hq e in
 theorem coordinates (a : V ⟶ U) :
@@ -123,10 +121,10 @@ theorem coordinates (a : V ⟶ U) :
 include h hq e in
 theorem reduction : Reduction f p d n U := by
   choose g hg using fun (V : Etale S) (a : V ⟶ U) ↦ coordinates h hq e a
-  refine ⟨e,⟨fun {_} a ↦ g _ a,?_⟩,fun V a w x ↦ congrArg (fun k ↦ k x) (hg V a w)⟩
+  refine ⟨e, ⟨fun {_} a ↦ g _ a, ?_⟩, fun V a w x ↦ congrArg (fun k ↦ k x) (hg V a w)⟩
   intro V W a b v x
-  obtain ⟨w,rfl⟩ := sections h hq (e.pull a) v
-  rw [← NatTrans.naturality_apply,hg,hg]
+  obtain ⟨w, rfl⟩ := sections h hq (e.pull a) v
+  rw [← NatTrans.naturality_apply, hg, hg]
   change modMap p n ∘ e.coordinates (b ≫ a) (L.obj.map b.op w) x =
     modMap p n ∘ e.coordinates a w (base b x)
   rw [e.natural]

@@ -28,7 +28,7 @@ theorem agree_iff (T : Space p) (a : T.adic ⟶ A.space) (b : T.adic ⟶ B.space
           (Y.obj.map (show T ⟶ (affine p).obj A from a).op x) =
         Y.obj.map (show (affine p).obj U ⟶ T from k).op
           (Y.obj.map (show T ⟶ (affine p).obj B from b).op y) := by
-    rw [← ConcreteCategory.comp_apply,← ConcreteCategory.comp_apply,← Functor.map_comp,
+    rw [← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply, ← Functor.map_comp,
       ← Functor.map_comp]
     rfl
   constructor
@@ -54,17 +54,17 @@ def AffPair : Prop :=
 
 theorem pair_iff : AtlasPair Y x y ↔ AffPair Y x y := by
   constructor
-  · rintro ⟨R,s,t,hs,ht,h,H⟩
-    exact ⟨R.adic,s,t,hs,ht,fun Z ↦ h ((affine p).obj Z),fun Z ↦ H ((affine p).obj Z)⟩
-  rintro ⟨R,s,t,hs,ht,h,H⟩
-  let R' : Space p := ⟨R,fun z ↦ by
-    obtain ⟨X,_,u,_,_,hu,hz,_⟩ := hs z
-    exact ⟨X,u,hu,hz⟩⟩
-  refine ⟨R',s,t,hs,ht,?_,?_⟩
+  · rintro ⟨R, s, t, hs, ht, h, H⟩
+    exact ⟨R.adic, s, t, hs, ht, fun Z ↦ h ((affine p).obj Z), fun Z ↦ H ((affine p).obj Z)⟩
+  rintro ⟨R, s, t, hs, ht, h, H⟩
+  let R' : Space p := ⟨R, fun z ↦ by
+    obtain ⟨X, _, u, _, _, hu, hz, _⟩ := hs z
+    exact ⟨X, u, hu, hz⟩⟩
+  refine ⟨R', s, t, hs, ht, ?_, ?_⟩
   · intro Z g
     apply (agree_iff _ _ _ _ _ _).mpr
     intro U k
-    erw [← Category.assoc k g s,← Category.assoc k g t]
+    erw [← Category.assoc k g s, ← Category.assoc k g t]
     exact h U (k ≫ g)
   intro Z a b e
   have H' (U : Aff p) (k : U.space ⟶ Z.adic) :=
@@ -73,22 +73,22 @@ theorem pair_iff : AtlasPair Y x y ↔ AffPair Y x y := by
   choose F hF uniq using H'
   have nat (U V : Aff p) (k : U.space ⟶ Z.adic) (l : V.space ⟶ U.space) :
       l ≫ F U k = F V (l ≫ k) := by
-    refine uniq _ _ _ ⟨?_,?_⟩
-    · erw [Category.assoc,(hF U k).1,Category.assoc]; rfl
-    · erw [Category.assoc,(hF U k).2,Category.assoc]; rfl
-  obtain ⟨f,hf,_⟩ := Z.extend R F nat
-  refine ⟨f,⟨Z.ext_affine ?_,Z.ext_affine ?_⟩,?_⟩
+    refine uniq _ _ _ ⟨?_, ?_⟩
+    · erw [Category.assoc, (hF U k).1, Category.assoc]; rfl
+    · erw [Category.assoc, (hF U k).2, Category.assoc]; rfl
+  obtain ⟨f, hf, _⟩ := Z.extend R F nat
+  refine ⟨f, ⟨Z.ext_affine ?_, Z.ext_affine ?_⟩, ?_⟩
   · intro U k
-    rw [← Category.assoc,hf]
+    rw [← Category.assoc, hf]
     exact (hF U k).1
   · intro U k
-    rw [← Category.assoc,hf]
+    rw [← Category.assoc, hf]
     exact (hF U k).2
   intro g hg
   apply Z.ext_affine
   intro U k
   rw [hf]
-  exact uniq U k _ ⟨by erw [Category.assoc,hg.1]; rfl,by erw [Category.assoc,hg.2]; rfl⟩
+  exact uniq U k _ ⟨by erw [Category.assoc, hg.1]; rfl, by erw [Category.assoc, hg.2]; rfl⟩
 
 end ScottishSixteen.Support.Perf.Space
 end

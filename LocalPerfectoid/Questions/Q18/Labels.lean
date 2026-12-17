@@ -3,6 +3,8 @@ module
 public import LocalPerfectoid.Questions.Q18.LiftTest
 public import LocalPerfectoid.Questions.Q18.SheetsPull
 
+/-! # Trivializations of the underlying sheaf of sets -/
+
 @[expose] public section
 noncomputable section
 
@@ -51,22 +53,23 @@ theorem labels (z : L.obj.obj (op Y)) (h : ∀ Z, Works Z (L.obj ⋙ forget _) (
     · intro b c e
       have he : (f a b).hom = (f a c).hom :=
         (H.universal (space U).property.isSheafy (adic a).hom (d a c)).unique
-          ⟨congrArg (fun j ↦ j.hom) (h₁ a b),DFunLike.congr_fun e⟩
-          ⟨congrArg (fun j ↦ j.hom) (h₁ a c),fun _ ↦ rfl⟩
-      exact ext ((h₂ a b).symm.trans ((congrArg (· ≫ q) (InducedCategory.hom_ext he)).trans (h₂ a c)))
+          ⟨congrArg (fun j ↦ j.hom) (h₁ a b), DFunLike.congr_fun e⟩
+          ⟨congrArg (fun j ↦ j.hom) (h₁ a c), fun _ ↦ rfl⟩
+      exact ext ((h₂ a b).symm.trans ((congrArg (· ≫ q) (InducedCategory.hom_ext he)).trans
+        (h₂ a c)))
     · intro w
-      obtain ⟨j,⟨hj,hj'⟩,-⟩ := H.universal (space U).property.isSheafy (adic a).hom w
+      obtain ⟨j, ⟨hj, hj'⟩, -⟩ := H.universal (space U).property.isSheafy (adic a).hom w
       let k : space U ⟶ D := ObjectProperty.homMk j
       have hk : k ≫ p = adic a := InducedCategory.hom_ext hj
       let b : U ⟶ Y := over (k ≫ q) (by
-        rw [Category.assoc,← sq.w,← Category.assoc,hk]
+        rw [Category.assoc, ← sq.w, ← Category.assoc, hk]
         exact Over.w a.hom)
       have he : f a b = k := sq.hom_ext ((h₁ _ _).trans hk.symm) (h₂ _ _)
-      refine ⟨b,LocallyConstant.ext fun u ↦ ?_⟩
+      refine ⟨b, LocallyConstant.ext fun u ↦ ?_⟩
       change H.label ((f a b).hom.base u) = w u
       rw [he]
       exact hj' u
-  refine ⟨⟨fun {U} a ↦ (v U).symm.trans (Equiv.ofBijective _ (hd a)),?_⟩⟩
+  refine ⟨⟨fun {U} a ↦ (v U).symm.trans (Equiv.ofBijective _ (hd a)), ?_⟩⟩
   intro U V a b w u
   let t := (v U).symm w
   have ht : L.obj.map t.op z = w := (v U).apply_symm_apply w
@@ -74,14 +77,13 @@ theorem labels (z : L.obj.obj (op Y)) (h : ∀ Z, Works Z (L.obj ⋙ forget _) (
     apply (v V).injective
     rw [Equiv.apply_symm_apply]
     change _ = L.obj.map (b ≫ t).op z
-    rw [op_comp,Functor.map_comp,AddCommGrpCat.comp_apply,ht]
+    rw [op_comp, Functor.map_comp, AddCommGrpCat.comp_apply, ht]
   have hf : f (b ≫ a) (b ≫ t) = adic b ≫ f a t := sq.hom_ext
-    (by rw [h₁,Category.assoc,h₁]; rfl) (by rw [h₂,Category.assoc,h₂]; rfl)
+    (by rw [h₁, Category.assoc, h₁]; rfl) (by rw [h₂, Category.assoc, h₂]; rfl)
   change H.label ((f (b ≫ a) ((v V).symm (L.obj.map b.op w))).hom.base u) =
     H.label ((f a t).hom.base (base b u))
-  rw [he,hf]
+  rw [he, hf]
   exact congrArg H.label (PreAdicSpace.comp_base_apply _ _ _)
-
 
 end ScottishEighteen.Affinoid.Site
 end

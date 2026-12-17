@@ -38,13 +38,12 @@ abbrev inclusion : Objects A ⥤ Etale (base S hS) :=
   (etaleObjects _).lift (realize S hS)
     (fun U ↦ IsEtaleLocalDescription.of_isFiniteEtale (finite S hS U))
 
-
 theorem over_square {X Y Z : Objects A} (f : X ⟶ Z) (g : Y ⟶ Z)
     {U : Etale (base S hS)} (a : U ⟶ (inclusion S hS).obj X) (b : U ⟶ (inclusion S hS).obj Y)
     (e : a ≫ (inclusion S hS).map f = b ≫ (inclusion S hS).map g) :
     ∃ (W : Objects A) (p : W ⟶ X) (q : W ⟶ Y) (c : U ⟶ (inclusion S hS).obj W),
       p ≫ f = q ≫ g ∧ c ≫ (inclusion S hS).map p = a ∧ c ≫ (inclusion S hS).map q = b := by
-  obtain ⟨W,p,q,hw,hp⟩ := ambient S hS f g
+  obtain ⟨W, p, q, hw, hp⟩ := ambient S hS f g
   let F := realize S hS
   have h : a.hom.left ≫ (F.map f).left = b.hom.left ≫ (F.map g).left :=
     congrArg (fun k ↦ k.hom.left) e
@@ -52,17 +51,18 @@ theorem over_square {X Y Z : Objects A} (f : X ⟶ Z) (g : Y ⟶ Z)
   have h₁ : l ≫ (F.map p).left = a.hom.left := hp.lift_fst _ _ _
   have h₂ : l ≫ (F.map q).left = b.hom.left := hp.lift_snd _ _ _
   have he : l ≫ (F.obj W).hom = U.obj.hom := by
-    rw [← Over.w (F.map p),← Category.assoc,h₁]
+    rw [← Over.w (F.map p), ← Category.assoc, h₁]
     exact Over.w a.hom
   let c : U ⟶ (inclusion S hS).obj W := ObjectProperty.homMk (Over.homMk l he)
-  exact ⟨W,p,q,c,hw,InducedCategory.hom_ext (Over.OverMorphism.ext h₁),
+  exact ⟨W, p, q, c, hw, InducedCategory.hom_ext (Over.OverMorphism.ext h₁),
     InducedCategory.hom_ext (Over.OverMorphism.ext h₂)⟩
 
 theorem compatible : CompatiblePreserving.{1} (smallSite (base S hS)) (inclusion S hS) := by
   constructor
   intro L Z T z hz Y₁ Y₂ U a b f g hf hg h
-  obtain ⟨W,p,q,c,hw,h₁,h₂⟩ := over_square S hS f g a b h
-  rw [← h₁,← h₂,op_comp,op_comp,Functor.map_comp,Functor.map_comp,types_comp_apply,types_comp_apply]
+  obtain ⟨W, p, q, c, hw, h₁, h₂⟩ := over_square S hS f g a b h
+  rw [← h₁, ← h₂, op_comp, op_comp, Functor.map_comp, Functor.map_comp, types_comp_apply,
+    types_comp_apply]
   exact congrArg (L.obj.map c.op) (hz p q hf hg hw)
 
 variable {Ω : Type} [Field Ω] [IsSepClosed Ω] (x : Spec (.of Ω) ⟶ Spec (.of A))
@@ -70,8 +70,8 @@ variable {Ω : Type} [Field Ω] [IsSepClosed Ω] (x : Spec (.of Ω) ⟶ Spec (.o
 
 theorem covering : CoverPreserving (site x) (smallSite (base S hS)) (inclusion S hS) where
   cover_preserve {X R} h := by
-    obtain ⟨I,Y,f,rfl⟩ := R.exists_eq_ofArrows
-    rw [Sieve.ofArrows,← Sieve.generate_map_eq_functorPushforward,Presieve.map_ofArrows]
+    obtain ⟨I, Y, f, rfl⟩ := R.exists_eq_ofArrows
+    rw [Sieve.ofArrows, ← Sieve.generate_map_eq_functorPushforward, Presieve.map_ofArrows]
     apply Precoverage.generate_mem_toGrothendieck
     rw [Presieve.ofArrows_mem_comap_jointlySurjectivePrecoverage_iff]
     refine (Affinoid.joint_congr (ofPairHomeomorph _ (chartSheaf S hS X.unop)).toEquiv

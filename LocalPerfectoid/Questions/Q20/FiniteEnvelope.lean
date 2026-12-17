@@ -13,11 +13,11 @@ open SwanAscent Descent
 
 variable {A B R : Type} [CommRing A] [CommRing B] [CommRing R] {G : Type} [Group G]
 
-theorem swan_unique [IsReduced R] {x y : R} (h₂ : x^2 = y^2) (h₃ : x^3 = y^3) : x = y := by
+theorem swan_unique [IsReduced R] {x y : R} (h₂ : x ^ 2 = y ^ 2) (h₃ : x ^ 3 = y ^ 3) : x = y := by
   apply sub_eq_zero.mp
   apply IsReduced.eq_zero
   refine ⟨3, ?_⟩
-  rw [show (x-y)^3 = 4*(x^3-y^3)-3*(x+y)*(x^2-y^2) by ring, h₂, h₃]
+  rw [show (x - y) ^ 3 = 4 * (x ^ 3 - y ^ 3) - 3 * (x + y) * (x ^ 2 - y ^ 2) by ring, h₂, h₃]
   simp
 
 variable [Algebra A B] [MulSemiringAction G B]
@@ -27,8 +27,8 @@ theorem swan_fixed (A B G : Type) [CommRing A] [CommRing B] [Group G] [Algebra A
     SwanSeminormal (FixedPoints.subalgebra A B G) := by
   have := reduced_of_swan hs
   intro a b he
-  obtain ⟨x,hx,hy⟩ := hs a.val b.val (congrArg Subtype.val he)
-  refine ⟨⟨x,?_⟩,Subtype.ext hx,Subtype.ext hy⟩
+  obtain ⟨x, hx, hy⟩ := hs a.val b.val (congrArg Subtype.val he)
+  refine ⟨⟨x, ?_⟩, Subtype.ext hx, Subtype.ext hy⟩
   intro g
   change g • x = x
   apply swan_unique
@@ -55,7 +55,7 @@ theorem ambient (A B G : Type) [CommRing A] [CommRing B] [Group G] [Algebra A B]
   let Q := G → P
   let r : B →ₐ[A] Q := AlgHom.pi (fun g : G ↦ e.comp (MulSemiringAction.toAlgHom A B g))
   let s (g : G) : Q →ₐ[A] Q :=
-    AlgHom.pi (fun h : G ↦ Pi.evalAlgHom A (fun _ : G ↦ P) (h*g))
+    AlgHom.pi (fun h : G ↦ Pi.evalAlgHom A (fun _ : G ↦ P) (h * g))
   let R := integralClosure A Q
   let i : B →ₐ[A] R := r.codRestrict R fun x ↦ (Algebra.IsIntegral.isIntegral (R := A) x).map r
   let u (g : G) : R →ₐ[A] R := ((s g).comp R.val).codRestrict R fun x ↦
@@ -71,23 +71,24 @@ theorem ambient (A B G : Type) [CommRing A] [CommRing B] [Group G] [Algebra A B]
   have hcomm : SMulCommClass G A R := comm_of_fix (fun g a ↦ (u g).commutes a)
   have red : IsReduced R := by
     constructor
-    rintro z ⟨m,hm⟩
+    rintro z ⟨m, hm⟩
     apply Subtype.ext
     funext k q
     apply IsReduced.eq_zero
-    exact ⟨m,congrArg (fun w : R ↦ w.val k q) hm⟩
-  refine ⟨R,_,_,inferInstance,red,act,hcomm,i,?_,?_,?_⟩
+    exact ⟨m, congrArg (fun w : R ↦ w.val k q) hm⟩
+  refine ⟨R, _, _, inferInstance, red, act, hcomm, i, ?_, ?_, ?_⟩
   · intro x y h
-    have H : e ((1:G) • x) = e ((1:G) • y) := congrArg (fun z : R ↦ z.val 1) h
-    rw [one_smul,one_smul] at H
+    have H : e ((1 : G) • x) = e ((1 : G) • y) := congrArg (fun z : R ↦ z.val 1) h
+    rw [one_smul, one_smul] at H
     exact faithful H
   · intro a b he
     choose z hz hz' using fun (k : G) (q : Primes B) ↦ field_root
       (a.val k q) (b.val k q) (congrArg (fun w : R ↦ w.val k q) he)
-    have he₁ : (z : Q)^2=a.val := funext fun k ↦ funext (hz k)
-    have he₂ : (z : Q)^3=b.val := funext fun k ↦ funext (hz' k)
-    have hi : IsIntegral A z := IsIntegral.of_pow (by decide : 0<2) (by rw [he₁];exact a.property)
-    exact ⟨⟨z,hi⟩,Subtype.ext he₁,Subtype.ext he₂⟩
+    have he₁ : (z : Q) ^ 2 = a.val := funext fun k ↦ funext (hz k)
+    have he₂ : (z : Q) ^ 3 = b.val := funext fun k ↦ funext (hz' k)
+    have hi : IsIntegral A z := IsIntegral.of_pow (by decide : 0 < 2)
+      (by rw [he₁]; exact a.property)
+    exact ⟨⟨z, hi⟩, Subtype.ext he₁, Subtype.ext he₂⟩
   · intro g x
     apply Subtype.ext
     funext k
@@ -104,23 +105,24 @@ theorem envelope_fixed [Algebra.IsIntegral A R] [IsReduced R] [Algebra.IsInvaria
     ∃ a, algebraMap A R a = x := by
   apply integral_descent hi hs
   intro q hq
-  obtain ⟨s,hs',b,hb⟩ := hx q hq
-  obtain ⟨c,hc⟩ := b.property
-  obtain ⟨a,ha⟩ := Algebra.IsInvariant.isInvariant (A := A) _ (trace_fixed (G := G) c)
+  obtain ⟨s, hs', b, hb⟩ := hx q hq
+  obtain ⟨c, hc⟩ := b.property
+  obtain ⟨a, ha⟩ := Algebra.IsInvariant.isInvariant (A := A) _ (trace_fixed (G := G) c)
   let n := Fintype.card G
-  have hn : (n:A) ∉ q := fun h ↦ hq.ne_top (Ideal.eq_top_of_isUnit_mem q h hu)
-  refine ⟨(n:A)*s,a,fun h ↦ (hq.mem_or_mem h).elim hn hs',?_⟩
+  have hn : (n : A) ∉ q := fun h ↦ hq.ne_top (Ideal.eq_top_of_isUnit_mem q h hu)
+  refine ⟨(n : A) * s, a, fun h ↦ (hq.mem_or_mem h).elim hn hs', ?_⟩
   let I := (q.map (algebraMap A R)).radical
-  have H (g : G) : algebraMap A R s*x-i (g • c) ∈ I := by
+  have H (g : G) : algebraMap A R s * x - i (g • c) ∈ I := by
     let v := MulSemiringAction.toAlgHom A R g
     have h := Envelope.stable_radical v q hb
-    rw [map_sub,map_mul,v.commutes,← hc] at h
+    rw [map_sub, map_mul, v.commutes, ← hc] at h
     change algebraMap A R s * (g • x) - g • i c ∈ I at h
-    rw [hf,he] at h
+    rw [hf, he] at h
     exact h
   have ht := I.sum_mem (fun g (_ : g ∈ univ) ↦ H g)
-  rw [sum_sub_distrib,sum_const,card_univ,nsmul_eq_mul,← map_sum,← ha,i.commutes,← mul_assoc] at ht
-  rw [map_mul,map_natCast]
+  rw [sum_sub_distrib, sum_const, card_univ, nsmul_eq_mul, ← map_sum, ← ha, i.commutes,
+    ← mul_assoc] at ht
+  rw [map_mul, map_natCast]
   exact ht
 
 end ScottishTwenty.Solvable

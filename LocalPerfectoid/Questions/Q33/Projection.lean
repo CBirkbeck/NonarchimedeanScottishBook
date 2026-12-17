@@ -25,22 +25,22 @@ theorem projection :
   have cg : Continuous g := AddMonoidHom.continuous_extension _ _
   have ge : ∀ b : D, g (b : Completion D) = l b :=
     fun b ↦ AddMonoidHom.extension_coe _ _ b
-  have gm (a : A) (y : Completion D) : g ((↑(f a) : Completion D)*y) = a * g y := by
+  have gm (a : A) (y : Completion D) : g ((↑(f a) : Completion D) * y) = a * g y := by
     refine Completion.induction_on y
       (isClosed_eq (cg.comp (continuous_const.mul continuous_id)) (continuous_const.mul cg)) ?_
     intro b
-    rw [← Completion.coe_mul,ge,ge,ll]
+    rw [← Completion.coe_mul, ge, ge, ll]
   have gn (y : Completion D) : ‖g y‖ ≤ ‖y‖ := by
     refine Completion.induction_on y (isClosed_le cg.norm continuous_norm) ?_
     intro b
-    rw [ge,Completion.norm_coe]
+    rw [ge, Completion.norm_coe]
     exact hl b
-  refine ⟨g.comp projectB,?_,?_,fun b ↦ (gn _).trans (norm_projectB b)⟩
+  refine ⟨g.comp projectB, ?_, ?_, fun b ↦ (gn _).trans (norm_projectB b)⟩
   · change g (projectB (1 : B D)) = 1
-    rw [← map_one (c (A := D)),← map_one f]
-    rw [projectB_c,ge,lf]
+    rw [← map_one (c (A := D)), ← map_one f]
+    rw [projectB_c, ge, lf]
   · intro a b
-    rw [AddMonoidHom.comp_apply,projectB_mul,gm]
+    rw [AddMonoidHom.comp_apply, projectB_mul, gm]
     rfl
 
 end ScottishThirtyThree.Laurent

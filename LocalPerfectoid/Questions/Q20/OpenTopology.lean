@@ -7,9 +7,8 @@ public import LocalPerfectoid.Questions.Q20.EtaleLattice
 @[expose] public section
 noncomputable section
 namespace ScottishTwenty.Shell
-open TensorProduct Function TauCeti TauCeti.Huber TauCeti.Perfectoid Topology UniformSpace Polynomial
-
-
+open TensorProduct Function TauCeti TauCeti.Huber TauCeti.Perfectoid Topology UniformSpace
+  Polynomial
 
 variable {S T : Type} [CommRing S] [TopologicalSpace S] [IsTopologicalRing S]
     [CommRing T] [TopologicalSpace T] [IsTopologicalRing T] [Algebra S T]
@@ -24,19 +23,20 @@ omit [IsTopologicalRing T] in
 /-- A topological splitting after averaging, even if the order is
 not a unit on the base before localization. -/
 theorem open_embedding [Fintype G] [Algebra.IsInvariant S T G]
-    (hi : Injective (algebraMap S T)) (hu : IsUnit (Fintype.card G:S)) :
+    (hi : Injective (algebraMap S T)) (hu : IsUnit (Fintype.card G : S)) :
     IsEmbedding (algebraMap S T) := by
-  obtain ⟨t,ht⟩ := trace G hi
+  obtain ⟨t, ht⟩ := trace G hi
   have ht1 : t 1 = Fintype.card G := by
     apply hi
-    simp only [ht,MulSemiringAction.smul_one,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,
-      mul_one,map_natCast]
+    simp only [ht, MulSemiringAction.smul_one, Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
+      mul_one, map_natCast]
   let r : T →ₗ[S] S := (↑hu.unit⁻¹ : S) • t
   have hr : LeftInverse r (algebraMap S T) := by
     intro a
     change (↑hu.unit⁻¹ : S) * t (algebraMap S T a) = a
-    rw [show algebraMap S T a = a • (1:T) by simp [Algebra.smul_def],map_smul,ht1,
-      smul_eq_mul,mul_left_comm,show (↑hu.unit⁻¹ : S) * ↑(Fintype.card G) = 1 from hu.unit.inv_mul,mul_one]
+    rw [show algebraMap S T a = a • (1 : T) by simp [Algebra.smul_def], map_smul, ht1,
+      smul_eq_mul, mul_left_comm, show (↑hu.unit⁻¹ : S) * ↑(Fintype.card G) =
+      1 from hu.unit.inv_mul, mul_one]
   exact hr.isEmbedding (IsModuleTopology.continuous_of_linearMap r) (continuous_algebraMap S T)
 
 namespace OpenTensor

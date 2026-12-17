@@ -25,10 +25,10 @@ local notation "W" => WittVector p S
 
 /-- Evaluate the weighted `p`th powers after truncation. -/
 def partialSum (a : Fin p → W) (N : ℕ) : W :=
-  ∑ i, (p : W)^i.val * (∑ n ≤ N, atom p (a i) n)^p
+  ∑ i, (p : W) ^ i.val * (∑ n ≤ N, atom p (a i) n) ^ p
 
 theorem partialSum_dvd (a : Fin p → W) (N : ℕ) :
-    (p : W) ^ (N+1) ∣ (∑ i, (p : W)^i.val * (a i)^p) - partialSum p a N := by
+    (p : W) ^ (N + 1) ∣ (∑ i, (p : W) ^ i.val * (a i) ^ p) - partialSum p a N := by
   rw [partialSum, ← sum_sub_distrib]
   refine dvd_sum fun i _ ↦ ?_
   rw [← mul_sub]
@@ -56,7 +56,7 @@ theorem prime [Nontrivial S] :
   simpa only [one p x, one_mul, pow_one, Nat.cast_one] using shift p x (1 : W) 1
 
 theorem error (a : Fin p → W) (N : ℕ) {r : ℝ} (hr : 0 ≤ r)
-    (h : ∀ i : Fin p, Real.exp (-(i.val : ℝ)) * norm p x (a i)^p ≤ r) :
+    (h : ∀ i : Fin p, Real.exp (-(i.val : ℝ)) * norm p x (a i) ^ p ≤ r) :
     norm p x (partialSum p a N - slots p a N) ≤ Real.exp (-1) * r := by
   let _ := normed p x
   have _ := ultra p x
@@ -71,25 +71,25 @@ theorem error (a : Fin p → W) (N : ℕ) {r : ℝ} (hr : 0 ≤ r)
     (mul_nonneg (Real.exp_pos _).le (pow_nonneg (nonneg p x _) _)) (Real.exp_pos _).le
 
 private theorem absorb (a : Fin p → W) (i : Fin p) {r : ℝ} (hr : 0 ≤ r)
-    (h : ∀ j : Fin p, Real.exp (-(j.val : ℝ)) * norm p x (a j)^p ≤ r) :
-    Real.exp (-(i.val : ℝ)) * norm p x (a i)^p ≤
-      max (norm p x (∑ j, (p : W)^j.val * (a j)^p)) (Real.exp (-1) * r) := by
-  let M := max (norm p x (∑ j, (p : W)^j.val * (a j)^p)) (Real.exp (-1) * r)
-  let b := ∑ j, (p : W)^j.val * (a j)^p
+    (h : ∀ j : Fin p, Real.exp (-(j.val : ℝ)) * norm p x (a j) ^ p ≤ r) :
+    Real.exp (-(i.val : ℝ)) * norm p x (a i) ^ p ≤
+      max (norm p x (∑ j, (p : W) ^ j.val * (a j) ^ p)) (Real.exp (-1) * r) := by
+  let M := max (norm p x (∑ j, (p : W) ^ j.val * (a j) ^ p)) (Real.exp (-1) * r)
+  let b := ∑ j, (p : W) ^ j.val * (a j) ^ p
   have hs : BddAbove (Set.range (term p x (a i))) := ⟨1, by
     rintro _ ⟨j, rfl⟩; exact term_le_one p x _ _⟩
   refine closure_minimal (s := Set.range (term p x (a i))) ?_
-    (isClosed_le (f := fun t : ℝ ↦ Real.exp (-(i.val : ℝ)) * t^p)
+    (isClosed_le (f := fun t : ℝ ↦ Real.exp (-(i.val : ℝ)) * t ^ p)
       (g := fun _ ↦ M) (by fun_prop) continuous_const)
     (csSup_mem_closure (Set.range_nonempty _) hs)
   rintro _ ⟨n, rfl⟩
-  let N := i.val + n*p
+  let N := i.val + n * p
   have hn : n ≤ N := (Nat.le_mul_of_pos_right n hp.out.pos).trans (Nat.le_add_left _ _)
   change Real.exp (-(i.val : ℝ)) * term p x (a i) n ^ p ≤ M
   rw [← slots_term p x a N i n hn]
   let e := partialSum p a N - slots p a N
-  have he : (p : W) ^ (N+1) ∣ b-e-slots p a N := by
-    rw [show b-e-slots p a N = b-partialSum p a N by dsimp [e]; abel]
+  have he : (p : W) ^ (N + 1) ∣ b - e - slots p a N := by
+    rw [show b - e - slots p a N = b - partialSum p a N by dsimp [e]; abel]
     exact partialSum_dvd p a N
   change term p x (slots p a N) N ≤ M
   rw [term, ← pow_dvd_sub_iff_forall_teichmullerCoeff_eq.mp he N le_rfl]
@@ -101,9 +101,9 @@ private theorem absorb (a : Fin p → W) (i : Fin p) {r : ℝ} (hr : 0 ≤ r)
 
 /-- The `p`th powers separate, with exact lower bounds for every residue class. -/
 theorem slots_le (a : Fin p → W) (i : Fin p) :
-    Real.exp (-(i.val : ℝ)) * norm p x (a i)^p ≤
-      norm p x (∑ j, (p : W)^j.val * (a j)^p) := by
-  let w := fun i : Fin p ↦ Real.exp (-(i.val : ℝ)) * norm p x (a i)^p
+    Real.exp (-(i.val : ℝ)) * norm p x (a i) ^ p ≤
+      norm p x (∑ j, (p : W) ^ j.val * (a j) ^ p) := by
+  let w := fun i : Fin p ↦ Real.exp (-(i.val : ℝ)) * norm p x (a i) ^ p
   obtain ⟨k, _, hk⟩ := exists_max_image univ w ⟨i, mem_univ i⟩
   refine (hk i (mem_univ i)).trans ?_
   have hn : 0 ≤ w k := mul_nonneg (Real.exp_pos _).le (pow_nonneg (nonneg p x _) _)
@@ -115,13 +115,13 @@ theorem slots_le (a : Fin p → W) (i : Fin p) :
 
 theorem sep (a : Fin p → W) (i : Fin p) :
     letI := normed p x
-    ‖(p:W)‖ ^ i.val * ‖a i‖ ^ p ≤ ‖∑ j, (p:W)^j.val * (a j)^p‖ := by
+    ‖(p : W)‖ ^ i.val * ‖a i‖ ^ p ≤ ‖∑ j, (p : W) ^ j.val * (a j) ^ p‖ := by
   refine le_trans ?_ (slots_le p x a i)
   apply mul_le_mul_of_nonneg_right _ (pow_nonneg (nonneg p x _) _)
-  apply (pow_le_pow_left₀ (nonneg p x (p:W)) (norm_p_le p x) i.val).trans
+  apply (pow_le_pow_left₀ (nonneg p x (p : W)) (norm_p_le p x) i.val).trans
   rw [← Real.exp_natCast_mul, mul_neg_one]
 
-theorem prime_pow (a : W) : norm p x (a^p) = norm p x a ^ p := by
+theorem prime_pow (a : W) : norm p x (a ^ p) = norm p x a ^ p := by
   let _ := normed p x
   refine le_antisymm (norm_pow_le' a hp.out.pos) ?_
   let k : Fin p := ⟨0, hp.out.pos⟩

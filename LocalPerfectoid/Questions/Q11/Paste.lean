@@ -30,8 +30,8 @@ omit [OrderTop B] in
 theorem union_parts : ⋃ i, part ι U i = univ := by
   apply eq_univ_of_forall
   intro x
-  obtain ⟨i,hi⟩ := mem_iUnion.mp x.property
-  exact mem_iUnion.mpr ⟨i,hi⟩
+  obtain ⟨i, hi⟩ := mem_iUnion.mp x.property
+  exact mem_iUnion.mpr ⟨i, hi⟩
 
 /-- Forget the two subtype witnesses, membership in the union and in a piece. -/
 def ambient (ι : B ↪o Set X) (U : I → B) (i : I) (x : part ι U i) : X := x.val.val
@@ -42,8 +42,8 @@ theorem inj (i : I) : Function.Injective (ambient ι U i) :=
 
 omit [OrderTop B] in
 theorem range_ambient (i : I) : range (ambient ι U i) = ι (U i) := by
-  refine Subset.antisymm ?_ fun x hx ↦ ⟨⟨⟨x,mem_iUnion.mpr ⟨i,hx⟩⟩,hx⟩,rfl⟩
-  rintro _ ⟨x,rfl⟩
+  refine Subset.antisymm ?_ fun x hx ↦ ⟨⟨⟨x, mem_iUnion.mpr ⟨i, hx⟩⟩, hx⟩, rfl⟩
+  rintro _ ⟨x, rfl⟩
   exact x.property
 
 def emb (ι : B ↪o Set X) (U : I → B) (i : I) : Iic (U i) ↪o Set (part ι U i) :=
@@ -54,7 +54,7 @@ def emb (ι : B ↪o Set X) (U : I → B) (i : I) : Iic (U i) ↪o Set (part ι 
       apply ι.le_iff_le.mp
       intro x hx
       have hi := ι.monotone V.property hx
-      exact h (a := ⟨⟨x,mem_iUnion.mpr ⟨i,hi⟩⟩,hi⟩) hx
+      exact h (a := ⟨⟨x, mem_iUnion.mpr ⟨i, hi⟩⟩, hi⟩) hx
     · exact fun h ↦ preimage_mono (ι.monotone h)
 
 omit [OrderTop B] in
@@ -67,13 +67,13 @@ omit [OrderTop B] in
 theorem range_emb (i : I) {V : Set (part ι U i)} :
     V ∈ range (emb ι U i) ↔ ambient ι U i '' V ∈ range ι := by
   constructor
-  · rintro ⟨W,rfl⟩
-    exact ⟨W.val,(image_emb U i W).symm⟩
-  · rintro ⟨W,hW⟩
+  · rintro ⟨W, rfl⟩
+    exact ⟨W.val, (image_emb U i W).symm⟩
+  · rintro ⟨W, hW⟩
     have hw : W ≤ U i := ι.le_iff_le.mp (by
       rw [hW, ← range_ambient U i]
       exact image_subset_range _ _)
-    exact ⟨⟨W,hw⟩, (image_injective.mpr (inj U i)) ((image_emb U i ⟨W,hw⟩).trans hW)⟩
+    exact ⟨⟨W, hw⟩, (image_injective.mpr (inj U i)) ((image_emb U i ⟨W, hw⟩).trans hW)⟩
 
 /-- Exactly the topology induced from the ambient space on the indicated
 open, with the carrier regarded as a subset of the union. -/
@@ -107,17 +107,17 @@ theorem piece_saturated (i : I) : (pieceTopology G U i).Saturated where
     apply (range_emb U i).mpr
     apply hG.mem_range_of_covers ((piece_covers G U).mp h)
     · exact (image_mono hW).trans (image_emb U i V).subset
-    · rintro _ ⟨Z,hZ,rfl⟩
+    · rintro _ ⟨Z, hZ, rfl⟩
       rw [← image_emb U i Z, ← image_inter (inj U i)]
       exact (range_emb U i).mp (hc Z hZ)
   covers_of_refinement {V S R} hS hR href := by
     rw [piece_covers] at hR ⊢
     apply hG.covers_of_refinement (R := Subtype.val '' R) _ hR
-    · rintro _ ⟨Z,hZ,rfl⟩
-      obtain ⟨W,hW,hw⟩ := href Z hZ
-      exact ⟨W.val,⟨W,hW,rfl⟩,hw⟩
+    · rintro _ ⟨Z, hZ, rfl⟩
+      obtain ⟨W, hW, hw⟩ := href Z hZ
+      exact ⟨W.val, ⟨W, hW, rfl⟩, hw⟩
     · have he := congrArg (fun T ↦ ambient ι U i '' T) hS
-      simpa only [image_sUnion,image_image,image_emb] using he
+      simpa only [image_sUnion, image_image, image_emb] using he
 
 abbrev Opens := PastedOpens (pieceTopology G U)
 
@@ -131,7 +131,7 @@ theorem glued_covers {V : Opens G U} {S : Set (Opens G U)} :
 /-- Inverse image of any ambient open in the glued space. -/
 def traceOpen (V : B) : Opens G U :=
   ⟨Subtype.val ⁻¹' ι V, fun i ↦ by
-    refine ⟨⟨V ⊓ U i,inf_le_right⟩, ?_⟩
+    refine ⟨⟨V ⊓ U i, inf_le_right⟩, ?_⟩
     ext x
     change ambient ι U i x ∈ ι (V ⊓ U i) ↔ ambient ι U i x ∈ ι V
     rw [G.map_inf]
@@ -139,7 +139,7 @@ def traceOpen (V : B) : Opens G U :=
 
 theorem toPiece_trace (i : I) (V : B) :
     (toPiece i (traceOpen G U V)).val = V ⊓ U i := by
-  have he : toPiece i (traceOpen G U V) = ⟨V ⊓ U i,inf_le_right⟩ := by
+  have he : toPiece i (traceOpen G U V) = ⟨V ⊓ U i, inf_le_right⟩ := by
     rw [toPiece_eq_iff]
     ext x
     change ambient ι U i x ∈ ι (V ⊓ U i) ↔ ambient ι U i x ∈ ι V
@@ -162,7 +162,7 @@ def inclusion : (glued G U hG).ContinuousMap G where
     convert hr using 1
     apply image_congr
     intro W hW
-    rw [← inf_assoc,inf_eq_left.mpr (G.subset h W hW)]
+    rw [← inf_assoc, inf_eq_left.mpr (G.subset h W hW)]
 
 /-- The atlas is always admissible in the source. -/
 theorem charts_cover : (glued G U hG).Covers ⊤ (range fun i ↦ traceOpen G U (U i)) := by
@@ -172,8 +172,8 @@ theorem charts_cover : (glued G U hG).Covers ⊤ (range fun i ↦ traceOpen G U 
     (Subtype.val '' (toPiece i '' (range fun j ↦ traceOpen G U (U j))))
   rw [toPiece_top, image_image]
   apply hG.covers_of_superset (G.identity (U i))
-  · exact singleton_subset_iff.mpr ⟨_,⟨i,rfl⟩,(toPiece_trace G U i (U i)).trans (inf_idem _)⟩
-  · rintro _ ⟨W,_,rfl⟩
+  · exact singleton_subset_iff.mpr ⟨_, ⟨i, rfl⟩, (toPiece_trace G U i (U i)).trans (inf_idem _)⟩
+  · rintro _ ⟨W, _, rfl⟩
     exact (toPiece i W).property
 
 end ScottishEleven.Pasting

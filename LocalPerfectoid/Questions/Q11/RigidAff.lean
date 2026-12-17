@@ -40,7 +40,7 @@ instance : Category.{0} (Aff K) where
 namespace Aff
 
 def of {A : Type} [CommRing A] [Algebra K A] (h : IsAffinoidAlgebra K A) : Aff K :=
-  ⟨A,h⟩
+  ⟨A, h⟩
 
 variable {A : Aff K} {V W : AffinoidSubdomain K A}
 
@@ -74,17 +74,17 @@ theorem ring_glue (s : ∀ i, (W i).sections)
     (hs : ∀ i j (Z : AffinoidSubdomain K B) (hi : Z ≤ W i) (hj : Z ≤ W j),
       restrict hi (s i) = restrict hj (s j)) :
     ∃! a : B, ∀ i, (W i).toSections a = s i := by
-  obtain ⟨a,ha,hu⟩ := Analytic.tate_gluing (V := ⊤) W (fun _ ↦ le_top)
+  obtain ⟨a, ha, hu⟩ := Analytic.tate_gluing (V := ⊤) W (fun _ ↦ le_top)
     (fun x _ ↦ hc x) s hs
   have idtop : IsAffinoidSubdomainMap (AlgHom.id K B)
       ((⊤ : AffinoidSubdomain K B) : Set (MaximalSpectrum B)) := by
     rw [coe_top]
     exact IsAffinoidSubdomainMap.id B.aff
   let e := (⊤ : AffinoidSubdomain K B).sectionsAlgEquiv idtop
-  refine ⟨e a,fun i ↦ ?_,fun b hb ↦ ?_⟩
+  refine ⟨e a, fun i ↦ ?_, fun b hb ↦ ?_⟩
   · have h₀ : (⊤ : AffinoidSubdomain K B).toSections (e a) = a :=
       e.injective (sectionsAlgEquiv_toSections _ _ _)
-    rw [← restrict_toSections (show W i ≤ ⊤ from le_top),h₀]
+    rw [← restrict_toSections (show W i ≤ ⊤ from le_top), h₀]
     exact ha i
   · have h₀ := hu ((⊤ : AffinoidSubdomain K B).toSections b)
       (fun i ↦ (restrict_toSections _ _).trans (hb i))
@@ -94,7 +94,7 @@ theorem ring_glue (s : ∀ i, (W i).sections)
 include hc in
 theorem ring_ext {x y : B} (h : ∀ i, (W i).toSections x = (W i).toSections y) : x = y :=
   (ring_glue W hc (fun i ↦ (W i).toSections y) (fun i j Z hi hj ↦ by
-    rw [restrict_toSections,restrict_toSections])).unique h (fun i ↦ rfl)
+    rw [restrict_toSections, restrict_toSections])).unique h (fun i ↦ rfl)
 
 include hc in
 theorem hom_glue (s : ∀ i, A →ₐ[K] (W i).sections)
@@ -106,12 +106,12 @@ theorem hom_glue (s : ∀ i, A →ₐ[K] (W i).sections)
   choose g hg using h
   let a : A →ₐ[K] B := {
     toFun := g
-    map_one' := ring_ext W hc (fun i ↦ by rw [hg,map_one,map_one])
-    map_mul' := fun x y ↦ ring_ext W hc (fun i ↦ by rw [hg,map_mul,map_mul,hg,hg])
-    map_zero' := ring_ext W hc (fun i ↦ by rw [hg,map_zero,map_zero])
-    map_add' := fun x y ↦ ring_ext W hc (fun i ↦ by rw [hg,map_add,map_add,hg,hg])
-    commutes' := fun c ↦ ring_ext W hc (fun i ↦ by rw [hg,AlgHom.commutes,AlgHom.commutes]) }
-  refine ⟨a,fun i ↦ AlgHom.ext fun x ↦ hg x i,fun b hb ↦ AlgHom.ext fun x ↦ ?_⟩
+    map_one' := ring_ext W hc (fun i ↦ by rw [hg, map_one, map_one])
+    map_mul' := fun x y ↦ ring_ext W hc (fun i ↦ by rw [hg, map_mul, map_mul, hg, hg])
+    map_zero' := ring_ext W hc (fun i ↦ by rw [hg, map_zero, map_zero])
+    map_add' := fun x y ↦ ring_ext W hc (fun i ↦ by rw [hg, map_add, map_add, hg, hg])
+    commutes' := fun c ↦ ring_ext W hc (fun i ↦ by rw [hg, AlgHom.commutes, AlgHom.commutes]) }
+  refine ⟨a, fun i ↦ AlgHom.ext fun x ↦ hg x i, fun b hb ↦ AlgHom.ext fun x ↦ ?_⟩
   exact ring_ext W hc (fun i ↦ (AlgHom.congr_fun (hb i) x).trans (hg x i).symm)
 
 theorem points_isSheaf (A : Aff K) : AffinoidSheaf (points A) :=

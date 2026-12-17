@@ -15,8 +15,8 @@ namespace ScottishTwentyFive.Eventual.Stable
 open Function TauCeti TauCeti.Huber TauCeti.MvPowerSeries Polynomial
 open _root_.MvPowerSeries
 
-local notation "𝕋" n:max K:max => IsRestricted.subring (R := K) (fun _ : Fin n ↦ 1)
-local notation "𝔽" n:max K:max => GaussFractionField (Fin n) K (fun _ ↦ 1)
+local notation "𝕋" n : max K : max => IsRestricted.subring (R := K) (fun _ : Fin n ↦ 1)
+local notation "𝔽" n : max K : max => GaussFractionField (Fin n) K (fun _ ↦ 1)
 
 variable {K A L : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
     [CommRing A] [Algebra K A] [IsDomain A] (hA : IsAffinoidAlgebra K A)
@@ -39,13 +39,13 @@ theorem spectral_eq (f : A) :
   let w (i : Fin P.natDegree) :=
     supSeminorm K (P.coeff i) ^ (1 / (P.natDegree - i : ℝ))
   have hw (i : Fin P.natDegree) : spectralValueTerms Q i = w i := by
-    rw [spectralValueTerms,hdeg,ite_eq_left i.isLt]
-    simp only [Q,w,Polynomial.coeff_map,norm_algebraMap_gaussFractionField,
+    rw [spectralValueTerms, hdeg, ite_eq_left i.isLt]
+    simp only [Q, w, Polynomial.coeff_map, norm_algebraMap_gaussFractionField,
       supSeminorm_eq_norm]
   change spectralValue Q = ⨆ i, w i
   refine le_antisymm (ciSup_le fun i ↦ ?_) (Real.iSup_le (fun i ↦ ?_) (spectralValue_nonneg _))
   · by_cases hi : i < P.natDegree
-    · exact (hw ⟨i,hi⟩).trans_le (le_ciSup (Set.finite_range w).bddAbove _)
+    · exact (hw ⟨i, hi⟩).trans_le (le_ciSup (Set.finite_range w).bddAbove _)
     · rw [spectralValueTerms_of_natDegree_le _ (by omega)]
       exact Real.iSup_nonneg (fun i ↦ Real.rpow_nonneg (supSeminorm_nonneg _) _)
   · exact (hw i).symm.trans_le (le_ciSup (spectralValueTerms_bddAbove Q) i.val)

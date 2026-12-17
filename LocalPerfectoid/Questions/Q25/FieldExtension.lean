@@ -25,9 +25,9 @@ coefficients. The scale loss is absorbed by the precision modulo p. -/
 theorem approximate_extension {ι : Type} [Fintype ι]
     (hι : Fintype.card ι = Module.finrank K L)
     (b : ι → L) (hb : ∀ i, ‖b i‖ ≤ 1) (δ : K) (hd : 0 < ‖δ‖) (he : ‖δ‖ < 1)
-    (hδ : ‖(p:L)‖ < ‖δ‖^p * ‖δ‖^p)
+    (hδ : ‖(p : L)‖ < ‖δ‖ ^ p * ‖δ‖ ^ p)
     (hl : ∀ a : ι → K, ∀ i, ‖δ‖ * ‖a i‖ ≤ ‖∑ j, a j • b j‖)
-    (x : L) (hx : ‖x‖ ≤ 1) : ∃ y : L, ‖x - y^p‖ ≤ ‖δ‖^p := by
+    (x : L) (hx : ‖x‖ ≤ 1) : ∃ y : L, ‖x - y ^ p‖ ≤ ‖δ‖ ^ p := by
   have hδ' := hδ.trans_le (mul_le_of_le_one_right (pow_pos hd p).le
     (pow_le_one₀ hd.le he.le))
   have H := power_bound p b hb ‖δ‖ hd hδ' hl
@@ -62,18 +62,18 @@ include K in
 theorem perfectoid_extension : IsPerfectoidField p L := by
   let n := Module.finrank K L
   have hn : 0 < n := Module.finrank_pos
-  have hpK : ‖(p:L)‖ = ‖(p:K)‖ := by
+  have hpK : ‖(p : L)‖ = ‖(p : K)‖ := by
     rw [← map_natCast (algebraMap K L), norm_algebraMap']
   obtain ⟨d, hd, hd', hdp⟩ := NormedField.exists_lt_norm_pow_of_forall_exists_one_lt_norm_lt
     (𝕜 := K) (fun _ ↦ IsPerfectoidField.exists_one_lt_norm_lt p)
-    (IsPerfectoidField.norm_natCast_lt_one p K) (n*(p+p))
+    (IsPerfectoidField.norm_natCast_lt_one p K) (n * (p + p))
   obtain ⟨c, hc, hc'⟩ := IsPerfectoidField.exists_one_lt_norm_lt p
     (K := K) (one_lt_inv₀ hd |>.mpr hd')
   obtain ⟨b, hb, hl⟩ := almost_orthogonal (E := L) c d hc hc' hd hd' n le_rfl
-  let δ := d^n
+  let δ := d ^ n
   have hδ : 0 < ‖δ‖ := by unfold δ; rw [norm_pow]; exact pow_pos hd _
   have he : ‖δ‖ < 1 := by unfold δ; rw [norm_pow]; exact pow_lt_one₀ hd.le hd' hn.ne'
-  have hsmall : ‖(p:L)‖ < ‖δ‖^p * ‖δ‖^p := by
+  have hsmall : ‖(p : L)‖ < ‖δ‖ ^ p * ‖δ‖ ^ p := by
     unfold δ
     rw [hpK, norm_pow, ← pow_add, ← pow_mul]
     exact hdp
@@ -81,8 +81,8 @@ theorem perfectoid_extension : IsPerfectoidField p L := by
   let w : powerBoundedSubring L :=
     ⟨algebraMap K L δ, mem_powerBoundedSubring.mpr
       (isPowerBounded_iff_norm_le_one.mpr (by rw [norm_algebraMap']; exact he.le))⟩
-  have hw : ‖(w:L)‖ = ‖δ‖ := norm_algebraMap' _ _
-  have hu : IsPseudoUniformizer (w:L) :=
+  have hw : ‖(w : L)‖ = ‖δ‖ := norm_algebraMap' _ _
+  have hu : IsPseudoUniformizer (w : L) :=
     isPseudoUniformizer_iff_norm_lt_one.mpr ⟨norm_pos_iff.mp (hw ▸ hδ), hw.trans_lt he⟩
   apply isPerfectoidField_iff_isPerfectoidTateRing.mpr
   refine IsPerfectoidTateRing.of_surjective w hu ?_ ?_
@@ -93,7 +93,7 @@ theorem perfectoid_extension : IsPerfectoidField p L := by
   obtain ⟨y, hy⟩ := approximate_extension p (Fintype.card_fin n) b hb δ hδ he hsmall
     (by unfold δ; rw [norm_pow]; exact hl) x hx
   have hy' : ‖y‖ ≤ 1 := by
-    have h := (norm_add_le_max (x:L) (-((x:L)-y^p))).trans
+    have h := (norm_add_le_max (x : L) (-((x : L) - y ^ p))).trans
       (max_le hx (by rw [norm_neg]; exact hy.trans hle))
     rw [← sub_eq_add_neg, sub_sub_cancel, norm_pow] at h
     exact le_of_not_gt (fun e ↦ (one_lt_pow₀ e hp.out.ne_zero).not_ge h)

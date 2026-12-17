@@ -34,26 +34,26 @@ instance : IsUniformAddGroup (ring P J) :=
 
 omit [IsUniformAddGroup P] in
 theorem isTateRing : IsTateRing (ring P J) := by
-  obtain ⟨π,hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := P)
+  obtain ⟨π, hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := P)
   let u := Units.map (algebraMap P (P × P)).toMonoidHom hπ.isUnit.unit
   apply (ring P J).toSubring.isTateRing_of_isPseudoUniformizer u
-  · exact isPseudoUniformizer_prod_iff.mpr ⟨hπ,hπ⟩
+  · exact isPseudoUniformizer_prod_iff.mpr ⟨hπ, hπ⟩
   · exact (ring P J).algebraMap_mem _
   · exact (ring P J).algebraMap_mem _
 
 omit [IsUniformAddGroup P] in
 theorem powerBounded_iff (x : ring P J) :
     IsPowerBounded x ↔ IsPowerBounded x.val.1 ∧ IsPowerBounded x.val.2 := by
-  obtain ⟨π,hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := P)
+  obtain ⟨π, hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := P)
   have hu : IsPseudoUniformizer (algebraMap P (P × P) π) :=
-    isPseudoUniformizer_prod_iff.mpr ⟨hπ,hπ⟩
+    isPseudoUniformizer_prod_iff.mpr ⟨hπ, hπ⟩
   exact ((ring P J).toSubring.isPowerBounded_coe_iff hu
     ((ring P J).algebraMap_mem _) (x := x)).symm.trans isPowerBounded_prod_iff
 
 omit [IsUniformAddGroup P] [IsTateRing P] in
 theorem completeSpace [CompleteSpace P] (hc : IsClosed (J : Set P)) :
     CompleteSpace (ring P J) := by
-  have he : (ring P J : Set (P × P)) = (fun z : P × P ↦ z.1-z.2) ⁻¹' (J : Set P) :=
+  have he : (ring P J : Set (P × P)) = (fun z : P × P ↦ z.1 - z.2) ⁻¹' (J : Set P) :=
     Set.ext fun _ ↦ mem P J
   have hd : IsClosed (ring P J : Set (P × P)) := by
     rw [he]
@@ -78,14 +78,14 @@ theorem integral_iff (x : ring P J) :
       exact isPowerBounded_of_isIntegral hi
     exact ⟨h ((AlgHom.fst P P P).comp (ring P J).val),
       h ((AlgHom.snd P P P).comp (ring P J).val)⟩
-  · rintro ⟨h₁,h₂⟩
-    let u : powerBoundedSubring P := ⟨x.val.1,mem_powerBoundedSubring.mpr h₁⟩
-    let v : powerBoundedSubring P := ⟨x.val.2,mem_powerBoundedSubring.mpr h₂⟩
-    refine ⟨(X - C u)*(X - C v),(monic_X_sub_C u).mul (monic_X_sub_C v),?_⟩
-    rw [← aeval_def,map_mul,map_sub,map_sub,aeval_X,aeval_C,aeval_C]
+  · rintro ⟨h₁, h₂⟩
+    let u : powerBoundedSubring P := ⟨x.val.1, mem_powerBoundedSubring.mpr h₁⟩
+    let v : powerBoundedSubring P := ⟨x.val.2, mem_powerBoundedSubring.mpr h₂⟩
+    refine ⟨(X - C u) * (X - C v), (monic_X_sub_C u).mul (monic_X_sub_C v), ?_⟩
+    rw [← aeval_def, map_mul, map_sub, map_sub, aeval_X, aeval_C, aeval_C]
     apply Subtype.ext
-    exact Prod.ext (show (x.val.1-x.val.1)*(x.val.1-x.val.2) = 0 by simp)
-      (show (x.val.2-x.val.1)*(x.val.2-x.val.2) = 0 by simp)
+    exact Prod.ext (show (x.val.1 - x.val.1) * (x.val.1 - x.val.2) = 0 by simp)
+      (show (x.val.2 - x.val.1) * (x.val.2 - x.val.2) = 0 by simp)
 
 end ScottishTwenty.Ordinary.Double
 end

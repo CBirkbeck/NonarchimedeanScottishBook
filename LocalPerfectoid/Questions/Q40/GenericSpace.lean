@@ -49,8 +49,8 @@ def modelHom (f : A →+* D) (hc : Continuous f) (hf : ∀ x ∈ U, f x ∈ V) :
     have hi := (modelPair hv).isRingOfIntegralElements
     have := hi.isIntegrallyClosedIn
     apply plusClosure_le (X := f '' (U : Set A)) hi.isOpen
-      (fun _ ⟨z,hz,heq⟩ ↦ heq ▸ subset_plusClosure (V : Set D) (hf z hz))
-    exact map_plusClosure_le hc (U : Set A) ⟨x,hx,rfl⟩
+      (fun _ ⟨z, hz, heq⟩ ↦ heq ▸ subset_plusClosure (V : Set D) (hf z hz))
+    exact map_plusClosure_le hc (U : Set A) ⟨x, hx, rfl⟩
 
 def modelMap (f : A →+* D) (hc : Continuous f) (hf : ∀ x ∈ U, f x ∈ V) :
     modelSpace hv hd ⟶ modelSpace hu ha :=
@@ -63,7 +63,7 @@ theorem modelPoints_map (f : A →+* D) (hc : Continuous f) (hf : ∀ x ∈ U, f
   apply Subtype.ext
   change ((AdicSpace.ofPairHomeomorph _ (modelSheaf hu ha))
     ((AdicSpace.comapOfPair _ _ (modelHom hu hv f hc hf)).hom.base z)).val = _
-  erw [AdicSpace.ofPairHomeomorph_comapOfPair_apply,Pair.Hom.spaComap_val,spaComap_val]
+  erw [AdicSpace.ofPairHomeomorph_comapOfPair_apply, Pair.Hom.spaComap_val, spaComap_val]
   rfl
 
 theorem modelMap_comp (f : A →+* D) (g : D →+* E) (k : A →+* E)
@@ -74,7 +74,8 @@ theorem modelMap_comp (f : A →+* D) (g : D →+* E) (k : A →+* E)
       modelMap hu hw ha he k kc kp := by
   unfold modelMap
   erw [← AdicSpace.comapOfPair_comp]
-  exact congrArg (AdicSpace.comapOfPair _ _) (Pair.Hom.ext (by rw [Pair.Hom.toRingHom_comp]; exact hk))
+  exact congrArg (AdicSpace.comapOfPair _ _)
+    (Pair.Hom.ext (by rw [Pair.Hom.toRingHom_comp]; exact hk))
 
 end ScottishForty.GoodReduction
 end

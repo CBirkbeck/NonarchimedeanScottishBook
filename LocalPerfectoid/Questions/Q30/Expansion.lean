@@ -44,7 +44,7 @@ theorem word_ne_zero (i : ℕ) (f : Word) : f.eval (letterVar F i) ≠ 0 := by
 theorem Grouped.ne_zero {z : Coeff F} (h : Grouped p z) : z ≠ 0 := by
   obtain ⟨c, E, f, hc, rfl⟩ := h
   exact mul_ne_zero (pow_ne_zero _ hc)
-    (Finset.prod_ne_zero_iff.mpr fun i _ => word_ne_zero i (f i))
+    (Finset.prod_ne_zero_iff.mpr fun i _ ↦ word_ne_zero i (f i))
 
 /-- Multiplying by another letter lengthens a word if the index was
 already present. Only a new index enlarges the set of factors. -/
@@ -59,8 +59,8 @@ theorem Grouped.mul_letter {z : Coeff F} (h : Grouped p z) (i : ℕ) (x : Letter
       apply Finset.prod_congr rfl
       intro j hj
       rw [show g j = f j from Function.update_of_ne (Finset.mem_erase.mp hj).1 _ _]
-    rw [← Finset.mul_prod_erase E (fun j => (g j).eval (letterVar F j)) hi,
-      ← Finset.mul_prod_erase E (fun j => (f j).eval (letterVar F j)) hi, he,
+    rw [← Finset.mul_prod_erase E (fun j ↦ (g j).eval (letterVar F j)) hi,
+      ← Finset.mul_prod_erase E (fun j ↦ (f j).eval (letterVar F j)) hi, he,
       show g i = Word.cons x (f i) from Function.update_self ..]
     simp only [Word.eval, Word.letters, List.map_cons, List.prod_cons]
     ring
@@ -70,7 +70,7 @@ theorem Grouped.mul_letter {z : Coeff F} (h : Grouped p z) (i : ℕ) (x : Letter
         ∏ j ∈ E, (f j).eval (letterVar F j) := by
       apply Finset.prod_congr rfl
       intro j hj
-      have hji : j ≠ i := fun e => hi (e ▸ hj)
+      have hji : j ≠ i := fun e ↦ hi (e ▸ hj)
       rw [show g j = f j from Function.update_of_ne hji _ _]
     rw [Finset.prod_insert hi, he, show g i = Word.cons x .one from Function.update_self ..]
     simp only [Word.eval, Word.letters, List.map_cons, List.prod_cons, List.map_nil,
@@ -103,24 +103,24 @@ theorem SumOf.sum {A ι : Type} [AddCommMonoid A] {P : A → Prop}
     SumOf P (∑ i ∈ s, v i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => exact ⟨0, Fin.elim0, fun i => Fin.elim0 i, by simp⟩
+  | empty => exact ⟨0, Fin.elim0, fun i ↦ Fin.elim0 i, by simp⟩
   | insert i s hi ih =>
     rw [Finset.sum_insert hi]
     exact (h i (Finset.mem_insert_self ..)).add
-      (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
+      (ih fun j hj ↦ h j (Finset.mem_insert_of_mem hj))
 
 abbrev Expanded (p : ℕ) (z : Coeff F) := SumOf (Grouped p) z
 
 theorem Expanded.mul_letter {z : Coeff F} (h : Expanded p z) (i : ℕ) (x : Letter) :
     Expanded p (z * letterVar F i x) := by
   obtain ⟨n, u, hu, rfl⟩ := h
-  exact ⟨n, fun j => u j * letterVar F i x, fun j => (hu j).mul_letter i x,
+  exact ⟨n, fun j ↦ u j * letterVar F i x, fun j ↦ (hu j).mul_letter i x,
     (Finset.sum_mul ..).symm⟩
 
 theorem Expanded.div_pow {z y : Coeff F} (h : Expanded p z) (hy : y ≠ 0) :
     Expanded p (z / y ^ p) := by
   obtain ⟨n, u, hu, rfl⟩ := h
-  exact ⟨n, fun j => u j / y ^ p, fun j => (hu j).div_pow hy,
+  exact ⟨n, fun j ↦ u j / y ^ p, fun j ↦ (hu j).div_pow hy,
     by simp only [div_eq_mul_inv, Finset.sum_mul]⟩
 
 variable (p) [NeZero p] [PerfectRing F p]
@@ -132,7 +132,7 @@ theorem expanded_polynomial (x : MvPolynomial (ℕ × Letter) F) :
   | C a =>
     by_cases ha : a = 0
     · subst a
-      exact ⟨0, Fin.elim0, fun i => Fin.elim0 i, by simp⟩
+      exact ⟨0, Fin.elim0, fun i ↦ Fin.elim0 i, by simp⟩
     let c := ι (C ((powMulEquiv F p).symm a))
     have hc : c ^ p = ι (C a) := by
       unfold c
@@ -143,7 +143,7 @@ theorem expanded_polynomial (x : MvPolynomial (ℕ × Letter) F) :
       have he : ι (C a) = ι (C 0) := by rw [map_zero, map_zero]; exact hc.symm
       exact ha ((C_injective (ℕ × Letter) F)
         ((IsFractionRing.injective (MvPolynomial (ℕ × Letter) F) (Coeff F)) he))
-    refine ⟨1, fun _ => c ^ p, fun _ => ⟨c, ∅, fun _ => .one, hn, by simp⟩, ?_⟩
+    refine ⟨1, fun _ ↦ c ^ p, fun _ ↦ ⟨c, ∅, fun _ ↦ .one, hn, by simp⟩, ?_⟩
     simpa using hc
   | add x y hx hy =>
     rw [map_add]
@@ -175,7 +175,7 @@ theorem grouped_expansion (z : Coeff F) :
   obtain ⟨n, v, hv, rfl⟩ := expanded p z
   unfold Grouped at hv
   choose c E f hc he using hv
-  exact ⟨n, c, E, f, hc, Finset.sum_congr rfl fun j _ => he j⟩
+  exact ⟨n, c, E, f, hc, Finset.sum_congr rfl fun j _ ↦ he j⟩
 
 omit [NeZero p] [PerfectRing F p] in
 /-- Clearing a p-th power does not introduce a derivative term. -/
@@ -200,7 +200,7 @@ def mixed (a : A) (E : Finset ℕ) (f : ℕ → A × A) (J : Finset ℕ) : A :=
 /-- A grouped term satisfies every graph equation as soon as its individual
 factors satisfy the identities of `factor_rule` and `factor_off`. -/
 theorem mixed_rule (r : A →+* B) (D : A →+ B)
-    (rule : ∀ x y, D (x*y) = r x * D y + r y * D x)
+    (rule : ∀ x y, D (x * y) = r x * D y + r y * D x)
     {a : A} (ha : D a = 0) (E : Finset ℕ) (f : ℕ → A × A)
     (i : ℕ) (hi : D (f i).1 = r (f i).2)
     (hoff : ∀ j, j ≠ i → D (f j).1 = 0 ∧ D (f j).2 = 0)
@@ -215,13 +215,13 @@ theorem mixed_rule (r : A →+* B) (D : A →+ B)
       rw [Finset.prod_empty]
       exact add_left_cancel (show D 1 + D 1 = D 1 + 0 by rw [← e, add_zero])
     | insert j S hj ih =>
-      have hji : j ≠ i := fun h => hS (h ▸ Finset.mem_insert_self j S)
+      have hji : j ≠ i := fun h ↦ hS (h ▸ Finset.mem_insert_self j S)
       have hgj : D (g J j) = 0 := by
         unfold g
         split
         · exact (hoff j hji).2
         · exact (hoff j hji).1
-      rw [Finset.prod_insert hj, rule, hgj, ih (fun h => hS (Finset.mem_insert_of_mem h)),
+      rw [Finset.prod_insert hj, rule, hgj, ih (fun h ↦ hS (Finset.mem_insert_of_mem h)),
         mul_zero, mul_zero, add_zero]
   unfold mixed
   simp only [Finset.insert_subset_iff]
@@ -238,10 +238,10 @@ theorem mixed_rule (r : A →+* B) (D : A →+ B)
       rw [← Finset.mul_prod_erase E (g J) hE, ← Finset.mul_prod_erase E (g (insert i J)) hE,
         he, rule, hz (E.erase i) (Finset.notMem_erase i E), mul_zero, zero_add, map_mul, mul_comm]
       simp [g, hJ, hi]
-    · rw [ite_eq_right (fun h : i ∈ E ∧ J ⊆ E => hE h.1), map_zero]
+    · rw [ite_eq_right (fun h : i ∈ E ∧ J ⊆ E ↦ hE h.1), map_zero]
       change r a * D (∏ j ∈ E, g J j) = 0
       rw [hz E hE, mul_zero]
-  · rw [ite_eq_right hsub, ite_eq_right (fun h : i ∈ E ∧ J ⊆ E => hsub h.2), map_zero, map_zero]
+  · rw [ite_eq_right hsub, ite_eq_right (fun h : i ∈ E ∧ J ⊆ E ↦ hsub h.2), map_zero, map_zero]
 
 end Mixed
 
@@ -259,7 +259,7 @@ variable (p : ℕ) [NeZero p] [PerfectRing F p]
 
 /-- Expand a Laurent polynomial without increasing the norm of any summand. -/
 theorem polynomial_expansion (x : Poly (Coeff F) l r) {C : ℝ} (hx : ‖x‖ ≤ C) :
-    SumOf (fun z : R (Coeff F) l r => z ∈ scalarTerms p ∧ ‖z‖ ≤ C) x := by
+    SumOf (fun z : R (Coeff F) l r ↦ z ∈ scalarTerms p ∧ ‖z‖ ≤ C) x := by
   let ι := Completion.coeRingHom (α := Poly (Coeff F) l r)
   have he : (∑ i ∈ (cf x).support, mono i (cf x i) : Poly (Coeff F) l r) = x :=
     AddMonoidAlgebra.sum_coeff_single (x : AddMonoidAlgebra (Coeff F) Exp)
@@ -270,7 +270,7 @@ theorem polynomial_expansion (x : Poly (Coeff F) l r) {C : ℝ} (hx : ‖x‖ �
   intro i hi
   have hle : W l r i ≤ C := (term_le x i (Finsupp.mem_support_iff.mp hi)).trans hx
   obtain ⟨n, v, hv, h⟩ := expanded p (cf x i)
-  refine ⟨n, fun j => term i (v j), fun j => ⟨⟨i, v j, hv j, rfl⟩, ?_⟩, ?_⟩
+  refine ⟨n, fun j ↦ term i (v j), fun j ↦ ⟨⟨i, v j, hv j, rfl⟩, ?_⟩, ?_⟩
   · exact (norm_term i (hv j).ne_zero).trans_le hle
   · let φ : Coeff F →+ R (Coeff F) l r := ι.toAddMonoidHom.comp
       (show Coeff F →+ Poly (Coeff F) l r from AddMonoidAlgebra.singleAddHom i)
@@ -284,7 +284,7 @@ theorem annulus_expansion {δ : ℝ} (hδ : 0 < δ) (hδ' : δ ≤ 1) (y : R (Co
       ‖y - ∑ j, v j‖ ≤ δ * ‖y‖ := by
   by_cases hy : y = 0
   · subst y
-    exact ⟨0, Fin.elim0, fun i => Fin.elim0 i, fun i => Fin.elim0 i, by simp⟩
+    exact ⟨0, Fin.elim0, fun i ↦ Fin.elim0 i, fun i ↦ Fin.elim0 i, by simp⟩
   obtain ⟨x, hx⟩ := Completion.denseRange_coe.exists_dist_lt y
     (mul_pos hδ (norm_pos_iff.mpr hy))
   rw [dist_eq_norm] at hx
@@ -293,7 +293,7 @@ theorem annulus_expansion {δ : ℝ} (hδ : 0 < δ) (hδ' : δ ≤ 1) (y : R (Co
     have he := hx.le.trans (mul_le_of_le_one_left (norm_nonneg y) hδ')
     exact (sub_sub_cancel y (x : R (Coeff F) l r)) ▸ norm_diff_le le_rfl he
   obtain ⟨n, v, hv, he⟩ := polynomial_expansion p x hxy
-  exact ⟨n, v, fun j => (hv j).1, fun j => (hv j).2, by rw [he]; exact hx.le⟩
+  exact ⟨n, v, fun j ↦ (hv j).1, fun j ↦ (hv j).2, by rw [he]; exact hx.le⟩
 
 end ScottishThirty.Annulus
 end

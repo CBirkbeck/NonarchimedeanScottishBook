@@ -21,22 +21,22 @@ omit [IsTateRing A] [IsTopologicalRing A] [IsTopologicalRing P] [IsTateRing P] i
 include h in
 lemma pb_reflect {a : A} (ha : IsPowerBounded (algebraMap A P a)) : IsPowerBounded a := by
   let f := algebraMap A P
-  rw [isPowerBounded_iff,isBounded_iff] at ha ⊢
+  rw [isPowerBounded_iff, isBounded_iff] at ha ⊢
   intro U hU
-  rw [h.isInducing.nhds_eq_comap,Filter.mem_comap,map_zero] at hU
-  obtain ⟨W,hW,hWU⟩ := hU
-  obtain ⟨V,hV,hVW⟩ := ha W hW
-  refine ⟨f ⁻¹' V,h.continuous.continuousAt.preimage_mem_nhds (by rwa [map_zero]),?_⟩
-  rintro _ ⟨v,hv,_,⟨n,rfl⟩,rfl⟩
+  rw [h.isInducing.nhds_eq_comap, Filter.mem_comap, map_zero] at hU
+  obtain ⟨W, hW, hWU⟩ := hU
+  obtain ⟨V, hV, hVW⟩ := ha W hW
+  refine ⟨f ⁻¹' V, h.continuous.continuousAt.preimage_mem_nhds (by rwa [map_zero]), ?_⟩
+  rintro _ ⟨v, hv, _, ⟨n, rfl⟩, rfl⟩
   apply hWU
-  rw [Set.mem_preimage,map_mul,map_pow]
-  exact hVW (Set.mul_mem_mul hv ⟨n,rfl⟩)
+  rw [Set.mem_preimage, map_mul, map_pow]
+  exact hVW (Set.mul_mem_mul hv ⟨n, rfl⟩)
 
 include h G in
 lemma pb_cover :
     ∃ s : powerBoundedSubring A →+* powerBoundedSubring P,
-      (∀ a, (s a : P) = algebraMap A P (a:A)) ∧ s.IsIntegral := by
-  obtain ⟨π,hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+      (∀ a, (s a : P) = algebraMap A P (a : A)) ∧ s.IsIntegral := by
+  obtain ⟨π, hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
   let s := ((algebraMap A P).comp (powerBoundedSubring A).subtype).codRestrict
     (powerBoundedSubring P) (fun a ↦ mem_powerBoundedSubring.mpr <|
       IsPowerBounded.map_of_isPseudoUniformizer hπ h.continuous.continuousAt
@@ -45,13 +45,12 @@ lemma pb_cover :
   have : Algebra.IsInvariant (powerBoundedSubring A) (powerBoundedSubring P) G := by
     constructor
     intro b hb
-    obtain ⟨a,ha⟩ := Algebra.IsInvariant.isInvariant (A := A) (G := G) b.val
+    obtain ⟨a, ha⟩ := Algebra.IsInvariant.isInvariant (A := A) (G := G) b.val
       (fun g ↦ congrArg Subtype.val (hb g))
-    have hm := pb_reflect h (a := a) (by rw [ha];exact mem_powerBoundedSubring.mp b.property)
-    exact ⟨⟨a,mem_powerBoundedSubring.mpr hm⟩,Subtype.ext ha⟩
+    have hm := pb_reflect h (a := a) (by rw [ha]; exact mem_powerBoundedSubring.mp b.property)
+    exact ⟨⟨a, mem_powerBoundedSubring.mpr hm⟩, Subtype.ext ha⟩
   have := Algebra.IsInvariant.isIntegral (powerBoundedSubring A) (powerBoundedSubring P) G
-  exact ⟨s,fun _ ↦ rfl,fun _ ↦ Algebra.IsIntegral.isIntegral _⟩
-
+  exact ⟨s, fun _ ↦ rfl, fun _ ↦ Algebra.IsIntegral.isIntegral _⟩
 
 end ScottishTwenty.Descent
 
@@ -76,29 +75,29 @@ theorem presentation_of_evaluation (v : PseudoUniformizerRoots p A) (b : plus A 
     (he : ∀ a : A, e (fun _ ↦ algebraMap A P a) = algebraMap B R (algebraMap A B a))
     (hb : e x = algebraMap B R b.val) : HasPresentation p v b := by
   let : MulAction G (G × ι) := {
-    smul g i := (g * i.1,i.2)
+    smul g i := (g * i.1, i.2)
     mul_smul g g' i := Prod.ext (mul_assoc _ _ _) rfl
     one_smul i := Prod.ext (one_mul _) rfl }
   let y : G × ι → P := fun t ↦ t.1 • x t.2
-  let E := e.comp (RingHom.pi (fun i : ι ↦ Pi.evalRingHom (fun _ ↦ P) ((1:G),i)))
-  obtain ⟨s,hse,hsi⟩ := pb_cover G h
+  let E := e.comp (RingHom.pi (fun i : ι ↦ Pi.evalRingHom (fun _ ↦ P) ((1 : G), i)))
+  obtain ⟨s, hse, hsi⟩ := pb_cover G h
   have hv : IsPseudoUniformizer (v.rootPB 0 : A) := by
     simpa only [v.coe_rootPB] using v.isPseudoUniformizer_root 0
   have hp (g : G) (a : P) (ha : a ∈ powerBoundedSubring P) :
       g • a ∈ powerBoundedSubring P := IsInvariantSubring.smul_mem g ha
   apply presentation_of_family v b hs (integral_perfect_residue p A) s hsi _ _ hp y _ _ hinj E
   · intro a ha
-    obtain ⟨a,rfl⟩ := Algebra.IsInvariant.isInvariant (A := A) a ha
-    exact ⟨algebraMap A B a,(he a).symm⟩
+    obtain ⟨a, rfl⟩ := Algebra.IsInvariant.isInvariant (A := A) a ha
+    exact ⟨algebraMap A B a, (he a).symm⟩
   · intro a
     rw [hse]
     exact he a.val
-  · change e (fun i ↦ (1:G) • x i) = _
+  · change e (fun i ↦ (1 : G) • x i) = _
     simpa only [one_smul] using hb
   · rw [hse]
     exact hv.map h.continuous
   · intro a g
-    rw [hse,smul_algebraMap]
+    rw [hse, smul_algebraMap]
   · exact fun g i ↦ (mul_smul g i.1 (x i.2)).symm
   · exact fun i ↦ hp _ _ (hbd _)
 
@@ -109,7 +108,7 @@ theorem presentation_of_splitting (v : PseudoUniformizerRoots p A) (b : plus A B
     (hx : F.map (algebraMap A P) = ∏ i, (X - C (x i))) : HasPresentation p v b := by
   have := Algebra.IsInvariant.isIntegral A P G
   have := reduced_of_swan hs
-  obtain ⟨R,_,_,_,_,hi,e,he,he'⟩ := evaluation b.val x F hb hx h.injective
+  obtain ⟨R, _, _, _, _, hi, e, he, he'⟩ := evaluation b.val x F hb hx h.injective
   exact presentation_of_evaluation G h v b hs x hbd hi e he he'
 
 end ScottishTwenty.Descent

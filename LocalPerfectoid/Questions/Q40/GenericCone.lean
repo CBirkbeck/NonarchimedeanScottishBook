@@ -31,11 +31,11 @@ theorem limit_bounded : completionPlus (genericPlus p L) ≤ powerBoundedSubring
   rw [completionPlus_def]
   exact topologicalClosure_map_coeRingHom_le_powerBoundedSubring (stage_bounded p L)
 
-variable (hs : ∀ i, IsStablyUniform (TateModel p (B i))) (hu : IsStablyUniform (Completion (TateModel p (DirectLimit B σ))))
+variable (hs : ∀ i, IsStablyUniform (TateModel p (B i)))
+  (hu : IsStablyUniform (Completion (TateModel p (DirectLimit B σ))))
 
 abbrev levelSpace (i : ℕ) := modelSpace (stage_bounded p (B i)) (hs i)
 abbrev topSpace := modelSpace (limit_bounded p σ) hu
-
 
 def pull (i j : ℕ) (h : i ≤ j) : levelSpace p hs j ⟶ levelSpace p hs i :=
   modelMap _ _ _ _ (genericMap p (σ i j h)) (genericMap_continuous p (σ i j h))
@@ -82,7 +82,8 @@ theorem coneHomeomorph_apply (x : (topSpace p σ hu).obj) (i : ℕ) :
   apply (points p hs i).injective
   change (pathComparison p σ hs (coneHomeomorph p σ hs hu x)).val i = _
   unfold coneHomeomorph
-  rw [Homeomorph.trans_apply,Homeomorph.trans_apply,Homeomorph.apply_symm_apply,genericPaths_apply]
+  rw [Homeomorph.trans_apply, Homeomorph.trans_apply, Homeomorph.apply_symm_apply,
+    genericPaths_apply]
   exact (modelPoints_map (stage_bounded p (B i)) (limit_bounded p σ) (hs i) hu
     (genericLevel p σ i) (genericLevel_continuous p σ i) (genericLevel_plus p σ i) x).symm
 

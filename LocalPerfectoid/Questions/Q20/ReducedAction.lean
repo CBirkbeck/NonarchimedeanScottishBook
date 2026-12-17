@@ -21,7 +21,7 @@ private lemma stable (I : Ideal A) (g : G) :
       (I.map (algebraMap A B)).radical.comap (toRingHom G B g) := by
   rw [Ideal.comap_radical]
   apply Ideal.radical_mono
-  rw [←Ideal.map_le_iff_le_comap,Ideal.map_map]
+  rw [← Ideal.map_le_iff_le_comap, Ideal.map_map]
   exact le_of_eq (congrArg (fun f ↦ I.map f) (RingHom.ext fun a ↦ smul_algebraMap g a))
 
 omit [Fintype G] [Algebra.IsInvariant A B G] in
@@ -34,12 +34,12 @@ lemma quotient_action (I : Ideal A) :
   have h (g : G) (x : B) :
       f g (Ideal.Quotient.mk J x) = Ideal.Quotient.mk J (g • x) := rfl
   have h1 (x : B ⧸ J) : f 1 x = x := by
-    obtain ⟨x,rfl⟩ := Ideal.Quotient.mk_surjective x
-    rw [h,one_smul]
-  have hm (g k : G) (x : B ⧸ J) : f (g*k) x = f g (f k x) := by
-    obtain ⟨x,rfl⟩ := Ideal.Quotient.mk_surjective x
-    rw [h,h,h,mul_smul]
-  obtain ⟨act,he⟩ := action G f h1 hm
+    obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
+    rw [h, one_smul]
+  have hm (g k : G) (x : B ⧸ J) : f (g * k) x = f g (f k x) := by
+    obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
+    rw [h, h, h, mul_smul]
+  obtain ⟨act, he⟩ := action G f h1 hm
   exact ⟨act, fun g b ↦ (he g (Ideal.Quotient.mk J b)).symm⟩
 
 variable {R D : Type} [CommRing R] [CommRing D] [Algebra R D] [MulSemiringAction G D]
@@ -52,8 +52,8 @@ omit [Fintype G] [Algebra.IsInvariant A B G] in
 lemma action_comm (hφ : Surjective φ) : SMulCommClass G R D := by
   apply Solvable.comm_of_fix
   intro g r
-  obtain ⟨a,rfl⟩ := hφ r
-  rw [← hc,← he,smul_algebraMap]
+  obtain ⟨a, rfl⟩ := hφ r
+  rw [← hc, ← he, smul_algebraMap]
 
 include hj he hc in
 omit [SMulCommClass G A B] in
@@ -65,13 +65,13 @@ theorem quotient_invariant [IsReduced D] [Algebra.IsIntegral R D]
   intro x hx
   apply Descent.geometric hi hs hf x
   intro K _ _ f k hk
-  obtain ⟨g,hg⟩ := Vertical.conjugate G (A := A) (f.comp j) (k.comp j)
+  obtain ⟨g, hg⟩ := Vertical.conjugate G (A := A) (f.comp j) (k.comp j)
     (RingHom.ext fun a ↦ by
-      simp only [RingHom.comp_apply,hc]
+      simp only [RingHom.comp_apply, hc]
       exact DFunLike.congr_fun hk _)
-  obtain ⟨x,rfl⟩ := hj x
+  obtain ⟨x, rfl⟩ := hj x
   have h := hg x
-  rw [RingHom.comp_apply,RingHom.comp_apply,he,hx] at h
+  rw [RingHom.comp_apply, RingHom.comp_apply, he, hx] at h
   exact h
 
 end ScottishTwenty.Shell

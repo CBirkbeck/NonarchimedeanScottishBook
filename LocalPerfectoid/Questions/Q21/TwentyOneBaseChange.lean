@@ -18,17 +18,18 @@ theorem change_etale {R S : Type*} [CommRing R] [CommRing S]
   let F := change p z w (algebraMap R S) h
   let := F.toAlgebra
   have : IsScalarTower R (Ramified p z) (Ramified p w) :=
-    IsScalarTower.of_algebraMap_eq (R := R) (S := Ramified p z) (A := Ramified p w) (fun a ↦ (change_of p z w _ h a).symm)
+    IsScalarTower.of_algebraMap_eq (R := R) (S := Ramified p z) (A := Ramified p w)
+    (fun a ↦ (change_of p z w _ h a).symm)
   have hpo : Algebra.IsPushout R S (Ramified p z) (Ramified p w) := by
-    let b := AdjoinRoot.basisXPowSubC (p+1) z
-    let d := AdjoinRoot.basisXPowSubC (p+1) w
+    let b := AdjoinRoot.basisXPowSubC (p + 1) z
+    let d := AdjoinRoot.basisXPowSubC (p + 1) w
     refine ⟨IsBaseChange.of_lift_unique _ ?_⟩
     intro Q _ _ _ _ g
-    refine ⟨d.constr S (fun i ↦ g (b i)),?_,?_⟩
+    refine ⟨d.constr S (fun i ↦ g (b i)), ?_, ?_⟩
     · apply b.ext
       intro i
       change d.constr S _ (change p z w _ h (b i)) = _
-      rw [change_basis,d.constr_basis]
+      rw [change_basis, d.constr_basis]
     · intro u hu
       apply d.ext
       intro i
@@ -39,7 +40,7 @@ theorem change_etale {R S : Type*} [CommRing R] [CommRing S]
       exact hi
   have := hpo.symm
   let e := Algebra.IsPushout.equiv R (Ramified p z) S (Ramified p w)
-  exact ⟨Module.Finite.equiv e.toLinearEquiv,Module.Free.of_equiv e.toLinearEquiv,
+  exact ⟨Module.Finite.equiv e.toLinearEquiv, Module.Free.of_equiv e.toLinearEquiv,
     Algebra.Etale.of_equiv e⟩
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] (p : ℕ) (c : K)
@@ -53,7 +54,7 @@ theorem incl_etale (i j : ℕ) (h : i ≤ j)
     Module.Finite (D p c i) (D p c j) ∧ Module.Free (D p c i) (D p c j) ∧
       Algebra.Etale (D p c i) (D p c j) := by
   let := (Subring.inclusion (L_mono p c h)).toAlgebra
-  obtain ⟨_,_,_⟩ := he
+  obtain ⟨_, _, _⟩ := he
   exact change_etale p (first p c i) (first p c j) rfl
 
 end ScottishTwentyOne.Gauss

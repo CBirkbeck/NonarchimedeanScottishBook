@@ -20,9 +20,9 @@ theorem smooth_relative [Algebra.Smooth R B] (v : R)
     (x : B) (hx : algebraMap R B v ^ p ∣ x ^ p) : algebraMap R B v ∣ x := by
   apply dvd_of_away
   intro m hm
-  obtain ⟨f,hf,n,_,_,_⟩ :=
+  obtain ⟨f, hf, n, _, _, _⟩ :=
     Algebra.IsSmoothAt.exists_isStandardEtale_mvPolynomial (R := R) (p := m)
-  refine ⟨f,hf,?_⟩
+  refine ⟨f, hf, ?_⟩
   let L := Localization.Away f
   let P := MvPolynomial (Fin n) R
   have hw : Associated (C v ^ p : P) (p : P) := by

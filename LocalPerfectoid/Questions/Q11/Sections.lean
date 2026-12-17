@@ -65,11 +65,11 @@ theorem bijective_comparison {V : B} (W : I → B) (le : ∀ i, W i ≤ V)
     apply propext
     rw [coverPresieve_apply]
     constructor
-    · rintro ⟨i,rfl⟩
+    · rintro ⟨i, rfl⟩
       rw [Subsingleton.elim f (π i)]
       exact Presieve.ofArrows.mk _
     · rintro ⟨i⟩
-      exact ⟨i,rfl⟩
+      exact ⟨i, rfl⟩
   have h := (G.isSheaf_iff _).mp hp V _ hc
   rw [he, Presieve.isSheafFor_arrows_iff] at h
   have H (x : matching P W) : ∃! t, ∀ i, res P (le i) t = x.val i :=
@@ -80,8 +80,8 @@ theorem bijective_comparison {V : B} (W : I → B) (le : ∀ i, W i ≤ V)
     rw [hxy]
     exact fun i ↦ rfl
   · intro x
-    obtain ⟨t,ht,_⟩ := H x
-    exact ⟨t,Subtype.ext (funext ht)⟩
+    obtain ⟨t, ht, _⟩ := H x
+    exact ⟨t, Subtype.ext (funext ht)⟩
 
 /-- Ring of sections over any open in the pasted space, including opens
 that are not admissible in the ambient space. -/
@@ -128,7 +128,7 @@ theorem pull_natural {V W : B} (h : W ≤ V) (x : P.obj (op V)) :
   apply Subtype.ext
   funext i
   change res P _ (res P _ x) = res P _ (res P h x)
-  rw [res_res,res_res]
+  rw [res_res, res_res]
 
 include hp in
 /-- On an admissible union the comparison is an isomorphism of rings on
@@ -139,7 +139,7 @@ theorem pull_bijective {D V : B} (h : G.Covers D (range U)) (hv : V ≤ D) :
   have hx : (fun i ↦ (toPiece i (traceOpen G U V)).val) = fun i ↦ U i ⊓ V :=
     funext fun i ↦ (toPiece_trace G U i V).trans (inf_comm _ _)
   rw [hx]
-  simpa only [← range_comp,Function.comp_def] using G.restriction h V hv
+  simpa only [← range_comp, Function.comp_def] using G.restriction h V hv
 
 end ScottishEleven.Pasting
 end

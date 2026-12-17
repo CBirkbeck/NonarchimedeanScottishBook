@@ -24,15 +24,15 @@ def plusRing : Subring (Col σ hi hπ) :=
 
 theorem plus_mem (i : ℕ) (a : A i) (ha : a ∈ (S i).plus) :
     level σ hi hπ i a ∈ plusRing σ hi hπ S :=
-  le_iSup (fun j ↦ (S j).plus.map (level σ hi hπ j)) i (Subring.mem_map.mpr ⟨a,ha,rfl⟩)
+  le_iSup (fun j ↦ (S j).plus.map (level σ hi hπ j)) i (Subring.mem_map.mpr ⟨a, ha, rfl⟩)
 
 include hs in
 theorem plus_repr (x : Col σ hi hπ) (hx : x ∈ plusRing σ hi hπ S) :
     ∃ i, ∃ a ∈ (S i).plus, level σ hi hπ i a = x := by
   have h : Monotone fun i ↦ (S i).plus.map (level σ hi hπ i) := by
-    rintro i j hij _ ⟨a,ha,rfl⟩
+    rintro i j hij _ ⟨a, ha, rfl⟩
     exact ⟨σ i j hij a, hs i j hij a ha, compat σ hi hπ i j hij a⟩
-  rw [plusRing,Subring.mem_iSup_of_directed h.directed_le] at hx
+  rw [plusRing, Subring.mem_iSup_of_directed h.directed_le] at hx
   exact hx
 
 theorem continuous_level (i : ℕ) : Continuous (level σ hi hπ i) := by
@@ -45,7 +45,7 @@ theorem nilpotent_level (i : ℕ) {a : A i} (ha : IsTopologicallyNilpotent (leve
     IsTopologicallyNilpotent a := by
   apply SpectralTop.isTopologicallyNilpotent_toSpectralTop_iff.mp
   apply (spectral_embedding σ hi hπ i).tendsto_nhds_iff.mpr
-  simp only [Function.comp_def,map_pow,map_zero,spectralLevel_apply]
+  simp only [Function.comp_def, map_pow, map_zero, spectralLevel_apply]
   exact ha
 
 /-- The union of the plus rings is open even when they are smaller than
@@ -53,17 +53,18 @@ the power-bounded subrings, since it contains π times the full lattice. -/
 theorem plus_open : IsOpen (plusRing σ hi hπ S : Set (Col σ hi hπ)) := by
   apply (plusRing σ hi hπ S).toAddSubgroup.isOpen_of_mem_nhds (g := 0)
   apply (basis σ hi hπ).mem_iff.mpr
-  refine ⟨1,trivial,?_⟩
+  refine ⟨1, trivial, ?_⟩
   intro a ha
-  obtain ⟨b,hb⟩ := mem_awayNhd.mp ha
+  obtain ⟨b, hb⟩ := mem_awayNhd.mp ha
   change (unit σ hi hπ : Col σ hi hπ) ^ 1 * b.val = a at hb
-  obtain ⟨i,c,hc,he⟩ := (lattice_iff σ hi hπ _).mp b.property
-  rw [pow_one,← he] at hb
+  obtain ⟨i, c, hc, he⟩ := (lattice_iff σ hi hπ _).mp b.property
+  rw [pow_one, ← he] at hb
   have hm := hπ.map (hi 0 i (Nat.zero_le _)).continuous
   have hu := (mem_powerBoundedSubring.mp hc).isTopologicallyNilpotent_mul
     hm.isTopologicallyNilpotent
-  have H := plus_mem σ hi hπ S i _ ((S i).isRingOfIntegralElements.mem_of_isTopologicallyNilpotent hu)
-  rw [map_mul,compat,mul_comm] at H
+  have H := plus_mem σ hi hπ S i _
+    ((S i).isRingOfIntegralElements.mem_of_isTopologicallyNilpotent hu)
+  rw [map_mul, compat, mul_comm] at H
   rw [← hb]
   exact H
 
@@ -74,10 +75,10 @@ theorem plus_integral : IsRingOfIntegralElements (plusRing σ hi hπ S) where
     have : ∀ i, IsIntegrallyClosedIn (S i).plus (A i) :=
       fun i ↦ (S i).isRingOfIntegralElements.isIntegrallyClosedIn
     exact TauCeti.DirectLimit.isIntegrallyClosedIn (compat σ hi hπ) (repr σ hi hπ)
-      (fun i _ _ he ↦ ⟨i,le_rfl,congrArg _ (injective σ hi hπ i he)⟩)
+      (fun i _ _ he ↦ ⟨i, le_rfl, congrArg _ (injective σ hi hπ i he)⟩)
       (fun i ↦ (S i).plus) hs (plus_mem σ hi hπ S) (plus_repr σ hi hπ S hs)
   le_powerBoundedSubring x hx := by
-    obtain ⟨i,a,ha,rfl⟩ := plus_repr σ hi hπ S hs x hx
+    obtain ⟨i, a, ha, rfl⟩ := plus_repr σ hi hπ S hs x hx
     exact ScottishTwentyOne.Tilde.plus (continuous_level σ hi hπ i) _
       ((S i).isRingOfIntegralElements.le_powerBoundedSubring ha)
 
@@ -120,13 +121,13 @@ theorem plus_comparison :
   have hc (i : ℕ) : Continuous (φ i) := (continuous_level σ hi hπ i)
   have hk (i : ℕ) (a b : A i) (he : φ i a = φ i b) :
       ∃ j, ∃ h : i ≤ j, σ i j h a = σ i j h b :=
-    ⟨i,le_rfl,congrArg _ (injective σ hi hπ i he)⟩
+    ⟨i, le_rfl, congrArg _ (injective σ hi hπ i he)⟩
   obtain ⟨P⟩ := IsHuberRing.nonempty_pairOfDefinition (A := L)
   have hP : ∀ a ∈ P.idealOfDefinition,
       ∃ i, ∃ y : A i, IsTopologicallyNilpotent y ∧ φ i y = a := by
     intro a ha
-    obtain ⟨i,y,hy⟩ := repr σ hi hπ a
-    refine ⟨i,y,?_,hy⟩
+    obtain ⟨i, y, hy⟩ := repr σ hi hπ a
+    refine ⟨i, y, ?_, hy⟩
     apply nilpotent_level σ hi hπ i
     rw [hy]
     exact P.isTopologicallyNilpotent_of_mem_idealOfDefinition ha
@@ -138,29 +139,30 @@ theorem plus_comparison :
   have H_eq (x) : H x = spaComap f hf _ _ hplus x := by
     apply Subtype.ext
     unfold H
-    rw [Homeomorph.trans_apply,spaCompletionHomeomorph_apply,spaComap_val,spaComap_val]
+    rw [Homeomorph.trans_apply, spaCompletionHomeomorph_apply, spaComap_val, spaComap_val]
     rfl
   have hcomm (i) (x) :
       spaComap (φ i) (hc i) _ _ (plus_mem σ hi hπ S i) (spaComap f hf _ _ hplus x) =
         (stageHom σ hi hπ S hs i).spaComap x := by
     apply Subtype.ext
-    rw [spaComap_val,spaComap_val,ValuationSpectrum.comap_comap,Pair.Hom.spaComap_val]
+    rw [spaComap_val, spaComap_val, ValuationSpectrum.comap_comap, Pair.Hom.spaComap_val]
     rfl
-  refine ⟨⟨H.trans E,fun x i ↦ ?_⟩,?_⟩
-  · rw [Homeomorph.trans_apply,H_eq]
+  refine ⟨⟨H.trans E, fun x i ↦ ?_⟩, ?_⟩
+  · rw [Homeomorph.trans_apply, H_eq]
     unfold E
     rw [spaDirectLimitHomeomorph_apply_coe]
     exact hcomm i x
   intro U hU
-  obtain ⟨W,hW,rfl⟩ := exists_mem_spaRationalFamily_spaComap_preimage_eq_of_denseRange
+  obtain ⟨W, hW, rfl⟩ := exists_mem_spaRationalFamily_spaComap_preimage_eq_of_denseRange
     hf hd _ _ hplus hU
-  obtain ⟨T,s,hT,rfl⟩ := mem_spaRationalFamily_iff.mp hW
-  obtain ⟨i,T',s',hT',he⟩ := exists_spaComap_preimage_rationalSubset
+  obtain ⟨T, s, hT, rfl⟩ := mem_spaRationalFamily_iff.mp hW
+  obtain ⟨i, T', s', hT', he⟩ := exists_spaComap_preimage_rationalSubset
     (compat σ hi hπ) (repr σ hi hπ) hk (fun i ↦ (S i).plus) R hc (plus_mem σ hi hπ S) T s
-  rw [he,← Set.preimage_comp]
+  rw [he, ← Set.preimage_comp]
   have hTop := hT' (IsTateRing.eq_top_of_isOpen hT)
-  exact ⟨i,_,mem_spaRationalFamily_iff.mpr ⟨T',s',
-    (IsTateRing.isOpen_iff_eq_top _).mpr hTop,rfl⟩,congrArg (fun f ↦ f ⁻¹' _) (funext (hcomm i)).symm⟩
+  exact ⟨i, _, mem_spaRationalFamily_iff.mpr ⟨T', s',
+    (IsTateRing.isOpen_iff_eq_top _).mpr hTop, rfl⟩, congrArg (fun f ↦ f ⁻¹' _) (funext
+    (hcomm i)).symm⟩
 
 end ScottishEighteen.Analytic
 
@@ -196,7 +198,7 @@ theorem projection_comp (i j : ℕ) (h : i ≤ j) :
     (projection x ρ hc S hπ j).comp (pairMap x ρ hc S i j h) =
       projection x ρ hc S hπ i := by
   apply Pair.Hom.ext
-  rw [Pair.Hom.toRingHom_comp,pairMap_ring]
+  rw [Pair.Hom.toRingHom_comp, pairMap_ring]
   exact Analytic.compatible (map x ρ hc) (embedding x ρ hc) (baseunit x ρ hc hπ) i j h
 
 /-- The adic spectrum of the completed frame tower and its rational opens,
@@ -209,19 +211,19 @@ theorem comparison :
     (∀ U ∈ spaRationalFamily (totalPair x ρ hc S hπ).plus, ∃ i,
       ∃ V ∈ spaRationalFamily (pair x ρ hc S i).plus,
         (projection x ρ hc S hπ i).spaComap ⁻¹' V = U) := by
-  obtain ⟨⟨e,he⟩,hd⟩ := Analytic.plus_comparison (map x ρ hc) (embedding x ρ hc)
+  obtain ⟨⟨e, he⟩, hd⟩ := Analytic.plus_comparison (map x ρ hc) (embedding x ρ hc)
     (baseunit x ρ hc hπ) (pair x ρ hc S) (transition_plus x ρ hc S)
   have hw (i j : ℕ) (h : i ≤ j) (w : spa (pair x ρ hc S j).plus) :
       (pairMap x ρ hc S i j h).spaComap w =
         spaComap (map x ρ hc i j h) (embedding x ρ hc i j h).continuous _ _
           (transition_plus x ρ hc S i j h) w := by
     apply Subtype.ext
-    rw [Pair.Hom.spaComap_val,pairMap_ring,spaComap_val]
+    rw [Pair.Hom.spaComap_val, pairMap_ring, spaComap_val]
   have eq : Analytic.SpaceLimit (map x ρ hc) (embedding x ρ hc) (pair x ρ hc S)
       (transition_plus x ρ hc S) = {w : ∀ i, spa (pair x ρ hc S i).plus |
         ∀ i j (h : i ≤ j), (pairMap x ρ hc S i j h).spaComap (w j) = w i} := by
-    simp only [Analytic.SpaceLimit,hw]
-  exact ⟨⟨e.trans (Homeomorph.setCongr eq),he⟩,hd⟩
+    simp only [Analytic.SpaceLimit, hw]
+  exact ⟨⟨e.trans (Homeomorph.setCongr eq), he⟩, hd⟩
 
 end ScottishEighteen.Frames
 end

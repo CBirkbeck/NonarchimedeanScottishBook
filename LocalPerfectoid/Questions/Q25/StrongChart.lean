@@ -54,7 +54,7 @@ theorem chart_on_loc [IsStronglyNoetherian a.B] (T : Finset a.B) (s : a.B)
   have hs := hR.isSheaf W hW
   let u := Q.toCompletionLocHom S a.hQ T s L d
   let w := presentationLimitPreAdicSpacePairComap Q W a.hQ hW hs u
-  refine ⟨R,hR,W,hW,w,?_,?_,?_⟩
+  refine ⟨R, hR, W, hW, w, ?_, ?_, ?_⟩
   · unfold w
     rw [presentationLimitPreAdicSpacePairComap_def]
     exact isOpenImmersion_presentationLimitPreAdicSpaceComap_toCompletionLocHom Q a.hQ T s L d ht hs
@@ -68,9 +68,9 @@ theorem chart_on_loc [IsStronglyNoetherian a.B] (T : Finset a.B) (s : a.B)
 theorem nested_pull (b d : AffineOpen X) (l : b.A ⟶ a.A) (v : d.A ⟶ a.A)
     (p : d.A ⟶ b.A) (h : p ≫ l = v) :
     (b.pull d p).toRingHom.comp (a.pull b l).toRingHom = (a.pull d v).toRingHom := by
-  rw [←Pair.Hom.toRingHom_comp]
+  rw [← Pair.Hom.toRingHom_comp]
   unfold pull
-  rw [←presentationLimitHomPairHom_comp,h]
+  rw [← presentationLimitHomPairHom_comp, h]
 
 end AffineOpen
 end ScottishTwentyFive.Eventual.Rigid

@@ -33,11 +33,11 @@ theorem v_quotient :
   let Q := vGluing p F I hI
   have he : vMap p (inc p F ∅) ≫ Q.left = vMap p (inc p F ∅) ≫ Q.right :=
     Q.kernel.ge (hI.fin Set.finite_empty)
-  obtain ⟨u,⟨hu,hv⟩,_⟩ := double_extend p F Q.left Q.right he
+  obtain ⟨u, ⟨hu, hv⟩, _⟩ := double_extend p F Q.left Q.right he
   have h₁ : (space p).map (sheet F p I false) ≫ (space p).map σ =
-      (space p).map (sheet F p I true) := by rw [← (space p).map_comp,hl]
+      (space p).map (sheet F p I true) := by rw [← (space p).map_comp, hl]
   have h₂ : (space p).map (sheet F p I true) ≫ (space p).map σ =
-      (space p).map (sheet F p I false) := by rw [← (space p).map_comp,hr]
+      (space p).map (sheet F p I false) := by rw [← (space p).map_comp, hr]
   exact Q.interchange (action_pushout p F I) h₁ h₂ (vMap p (embed p F left))
     (vMap p (embed p F right)) u hu hv (double_ext p F) (overlap_agreement p F I hI)
 
@@ -47,7 +47,7 @@ theorem categorical_criterion {D : Sheaf (vTopology p) (Type 1) → Prop}
     (∃ (Q : Sheaf (vTopology p) (Type 1)) (_ : D Q)
       (r : (space p).obj (actionSpace F p I) ⟶ Q), UniversalQuotient D ((space p).map σ) r) ↔
       HasTop (orth I) := by
-  obtain ⟨_,hq,_⟩ := v_quotient p F I hI σ hl hr
+  obtain ⟨_, hq, _⟩ := v_quotient p F I hI σ hl hr
   exact (vGluing p F I hI).categorical_iff hI hD hq
 
 end ScottishSixteen.Support.Perf

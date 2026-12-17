@@ -12,8 +12,8 @@ namespace ScottishTwentyFive.Eventual.Stable
 open Function TauCeti TauCeti.Huber TauCeti.MvPowerSeries
 open _root_.MvPowerSeries
 
-local notation "𝕋" n:max K:max => IsRestricted.subring (R := K) (fun _ : Fin n ↦ 1)
-local notation "𝔽" n:max K:max => GaussFractionField (Fin n) K (fun _ ↦ 1)
+local notation "𝕋" n : max K : max => IsRestricted.subring (R := K) (fun _ : Fin n ↦ 1)
+local notation "𝔽" n : max K : max => GaussFractionField (Fin n) K (fun _ ↦ 1)
 
 /-- Orthonormal bases of finite extensions for the spectral norm.
 The spectral norm here can be nonmultiplicative. -/
@@ -44,21 +44,21 @@ local notation "φ" => algebraMap (𝕋 n K) A
 include hA in
 theorem unit_vector (x : L) (hx : spectralNorm F L x = 1) :
     ∃ a : A, supSeminorm K a = 1 ∧ ∃ c : F, ‖c‖ = 1 ∧ ι a = algebraMap F L c * x := by
-  obtain ⟨b,hb,y,hy⟩ := lift_fraction (R := 𝕋 n K) (S := A) x
-  obtain ⟨u,hu,-⟩ := EqualChar.normalise (isAffinoidAlgebra_tate (K := K) (σ := Fin n)) b
-    (by rw [supSeminorm_eq_norm];exact norm_pos_iff.mpr hb)
-  let c := algebraMap T F (u*b)
+  obtain ⟨b, hb, y, hy⟩ := lift_fraction (R := 𝕋 n K) (S := A) x
+  obtain ⟨u, hu, -⟩ := EqualChar.normalise (isAffinoidAlgebra_tate (K := K) (σ := Fin n)) b
+    (by rw [supSeminorm_eq_norm]; exact norm_pos_iff.mpr hb)
+  let c := algebraMap T F (u * b)
   have hc : ‖c‖ = 1 := by
     unfold c
-    rw [norm_algebraMap_gaussFractionField,← supSeminorm_eq_norm]
+    rw [norm_algebraMap_gaussFractionField, ← supSeminorm_eq_norm]
     exact hu
-  have he : ι (φ u*y) = algebraMap F L c * x := by
+  have he : ι (φ u * y) = algebraMap F L c * x := by
     unfold c
-    rw [map_mul,hy,← IsScalarTower.algebraMap_apply T A L,
-      ← IsScalarTower.algebraMap_apply T F L,map_mul,mul_assoc]
-  refine ⟨φ u*y,?_,c,hc,he⟩
-  rw [← spectral_eq (L := L) (n := n) hA,he,← Algebra.smul_def,
-    spectralNorm_smul c (Algebra.IsAlgebraic.isAlgebraic x),hx,mul_one]
+    rw [map_mul, hy, ← IsScalarTower.algebraMap_apply T A L,
+      ← IsScalarTower.algebraMap_apply T F L, map_mul, mul_assoc]
+  refine ⟨φ u * y, ?_, c, hc, he⟩
+  rw [← spectral_eq (L := L) (n := n) hA, he, ← Algebra.smul_def,
+    spectralNorm_smul c (Algebra.IsAlgebraic.isAlgebraic x), hx, mul_one]
   exact hc
 
 end ScottishTwentyFive.Eventual.Stable

@@ -22,8 +22,8 @@ def proTopology : GrothendieckTopology (Aff p) :=
 theorem pro_le_v : proTopology p ≤ vTopology p := by
   apply sInf_le
   intro X ι hi T u _ hc
-  exact (cover_iff _ _).mpr ⟨ι,hi,T,u,fun i ↦ ⟨_,𝟙 _,u i,Presieve.ofArrows.mk i,
-    Category.id_comp _⟩,hc⟩
+  exact (cover_iff _ _).mpr ⟨ι, hi, T, u, fun i ↦ ⟨_, 𝟙 _, u i, Presieve.ofArrows.mk i,
+    Category.id_comp _⟩, hc⟩
 
 abbrev pRep (X : Aff p) := represent (proTopology p) X
 abbrev pMap {X Y : Aff p} (f : X ⟶ Y) := sectionMap (proTopology p) f
@@ -35,10 +35,10 @@ variable {p} {X Y : Aff p}
 theorem AffinoidProEtale.pro {u : X ⟶ Y} (h : AffinoidProEtale u) :
     ProEtale (B := Y) ((Perf.forget p).map u) := by
   intro z
-  exact ⟨X,Y,𝟙 _,𝟙 _,u,
-    inferInstanceAs (PreAdicSpace.IsOpenImmersion (𝟙 X.space.obj)),⟨z,rfl⟩,
+  exact ⟨X, Y, 𝟙 _, 𝟙 _, u,
+    inferInstanceAs (PreAdicSpace.IsOpenImmersion (𝟙 X.space.obj)), ⟨z, rfl⟩,
     inferInstanceAs (PreAdicSpace.IsOpenImmersion (𝟙 Y.space.obj)),
-    (Category.id_comp _).trans (Category.comp_id _).symm,h⟩
+    (Category.id_comp _).trans (Category.comp_id _).symm, h⟩
 
 theorem pro_cover {ι : Type} [Finite ι] {T : ι → Aff p} (u : ∀ i, T i ⟶ X)
     (hu : ∀ i, AffinoidProEtale (u i)) (hc : ∀ x, ∃ i, x ∈ range (ptMap (u i))) :

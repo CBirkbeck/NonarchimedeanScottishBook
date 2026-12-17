@@ -45,7 +45,7 @@ theorem discriminant_ne_zero
     {d : R} (hd : d ≠ 0) {n : ℕ}
     (e : Module.Basis (Fin n) (Localization.Away d) (Localization.Away d ⊗[R] C)) :
     Algebra.discr (Localization.Away d) e ≠ 0 := by
-  obtain ⟨q,hq,hqd⟩ := generic_prime hd
+  obtain ⟨q, hq, hqd⟩ := generic_prime hd
   have : q.IsPrime := hq.1.1
   have : Ring.KrullDimLE 0 (Localization.AtPrime q) := .of_isLocalization _ hq _
   let : Field (Localization.AtPrime q) := Ring.KrullDimLE.isField_of_isReduced.toField
@@ -59,12 +59,12 @@ theorem discriminant_ne_zero
     isReduced_localizationPreserves (Algebra.algebraMapSubmonoid C q.primeCompl) _ inferInstance
   have : IsReduced (K ⊗[R] C) := isReduced_of_injective _
     (Algebra.TensorProduct.comm R K C).injective
-  have hu : IsUnit (algebraMap R K d) := IsLocalization.map_units K (⟨d,hqd⟩ : q.primeCompl)
+  have hu : IsUnit (algebraMap R K d) := IsLocalization.map_units K (⟨d, hqd⟩ : q.primeCompl)
   let A := Localization.Away d
   let : Algebra A K := (IsLocalization.Away.lift (S := A) d hu).toAlgebra
   have : IsScalarTower R A K := IsScalarTower.of_algebraMap_eq
     fun x ↦ (IsLocalization.Away.lift_eq d hu x).symm
-  exact fun h ↦ discriminant (K := K) e (by rw [h,map_zero])
+  exact fun h ↦ discriminant (K := K) e (by rw [h, map_zero])
 
 end ScottishTwenty.Ordinary
 end

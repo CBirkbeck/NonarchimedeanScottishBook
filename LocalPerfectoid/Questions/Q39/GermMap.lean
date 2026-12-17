@@ -45,19 +45,19 @@ theorem exists_section (F : Ab X) (U : Opens X) (p : ∀ x : X, x ∈ U → Stal
     (h : ∀ x ∈ U, ∃ (V : Opens X) (i : V ≤ U) (_ : x ∈ V) (s : F.obj.obj (op V)),
       ∀ y (hy : y ∈ V), germ F V y hy s = p y (i hy)) :
     ∃ s : F.obj.obj (op U), ∀ x (hx : x ∈ U), germ F U x hx s = p x hx := by
-  choose V i hv s hs using fun x : U => h x x.property
+  choose V i hv s hs using fun x : U ↦ h x x.property
   have hc : U ≤ iSup V := by
     intro x hx
-    exact Opens.mem_iSup.mpr ⟨⟨x,hx⟩,hv ⟨x,hx⟩⟩
+    exact Opens.mem_iSup.mpr ⟨⟨x, hx⟩, hv ⟨x, hx⟩⟩
   have he : TopCat.Presheaf.IsCompatible F.obj V s := by
     intro x y
     apply section_ext F
     intro z hz
     rw [germ_res, germ_res, hs, hs]
-  obtain ⟨t,ht,_⟩ := TopCat.Sheaf.existsUnique_gluing' (X := X) F V U
-    (fun x => homOfLE (i x)) hc s he
-  refine ⟨t,fun x hx => ?_⟩
-  let y : U := ⟨x,hx⟩
+  obtain ⟨t, ht, _⟩ := TopCat.Sheaf.existsUnique_gluing' (X := X) F V U
+    (fun x ↦ homOfLE (i x)) hc s he
+  refine ⟨t, fun x hx ↦ ?_⟩
+  let y : U := ⟨x, hx⟩
   refine (germ_res F (homOfLE (i y)) x (hv y) t).symm.trans ?_
   rw [ht]
   exact hs y x (hv y)
@@ -81,7 +81,7 @@ include h in
 theorem exists_image (U : Opens X) (s : F.obj.obj (op U)) :
     ∃ t : G.obj.obj (op ((Opens.map f).obj U)), ∀ y (hy : f y ∈ U),
       germ G ((Opens.map f).obj U) y hy t = e y (germ F U (f y) hy s) :=
-  exists_section G _ (fun y hy => e y (germ F U (f y) hy s)) (h U s)
+  exists_section G _ (fun y hy ↦ e y (germ F U (f y) hy s)) (h U s)
 
 /-- The induced map on sections. -/
 def image (U : Opens X) : F.obj.obj (op U) →+ G.obj.obj (op ((Opens.map f).obj U)) where
@@ -93,8 +93,8 @@ def image (U : Opens X) : F.obj.obj (op U) →+ G.obj.obj (op ((Opens.map f).obj
   map_add' s t := by
     apply section_ext G
     intro y hy
-    rw [(exists_image f e h U (s+t)).choose_spec y hy,map_add,map_add,map_add,
-      (exists_image f e h U s).choose_spec y hy,(exists_image f e h U t).choose_spec y hy]
+    rw [(exists_image f e h U (s + t)).choose_spec y hy, map_add, map_add, map_add,
+      (exists_image f e h U s).choose_spec y hy, (exists_image f e h U t).choose_spec y hy]
 
 theorem germ_image (U : Opens X) (s : F.obj.obj (op U)) (y : Y) (hy : f y ∈ U) :
     germ G ((Opens.map f).obj U) y hy (image f e h U s) = e y (germ F U (f y) hy s) :=
@@ -113,7 +113,7 @@ theorem image_res {U V : Opens X} (i : V ⟶ U) (s : F.obj.obj (op U)) :
 /-- The morphism determined by the locally representable maps of stalks. -/
 def glue : F ⟶ (push f).obj G where
   hom :=
-    { app := fun U => AddCommGrpCat.ofHom (image f e h U.unop)
+    { app := fun U ↦ AddCommGrpCat.ofHom (image f e h U.unop)
       naturality := by
         intro U V i
         apply AddCommGrpCat.ext
@@ -130,7 +130,7 @@ theorem unique {a b : F ⟶ (push f).obj G} (ha : Realizes f e a) (hb : Realizes
   apply AddCommGrpCat.ext
   intro s
   apply section_ext G ((Opens.map f).obj U.unop)
-  exact fun y hy => (ha U.unop s y hy).trans (hb U.unop s y hy).symm
+  exact fun y hy ↦ (ha U.unop s y hy).trans (hb U.unop s y hy).symm
 
 theorem glue_unique (a : F ⟶ (push f).obj G) (ha : Realizes f e a) : a = glue f e h :=
   unique f e ha (germ_glue f e h)
@@ -140,13 +140,13 @@ theorem unique_of_eq {f' : Y ⟶ X} (ef : f = f')
     {a : F ⟶ (push f).obj G} {a' : F ⟶ (push f').obj G}
     (ha : Realizes f e a) (ha' : Realizes f' e' a') : HEq a a' := by
   subst f'
-  have hi : e = e' := funext fun y => eq_of_heq (he y)
+  have hi : e = e' := funext fun y ↦ eq_of_heq (he y)
   subst e'
   exact heq_of_eq (unique f e ha ha')
 
 theorem realizes_id (F : Ab X) :
-    Realizes (𝟙 X) (F := F) (G := F) (fun x => AddMonoidHom.id (Stalk F x)) (𝟙 F) :=
-  fun _ _ _ _ => rfl
+    Realizes (𝟙 X) (F := F) (G := F) (fun x ↦ AddMonoidHom.id (Stalk F x)) (𝟙 F) :=
+  fun _ _ _ _ ↦ rfl
 
 theorem glue_id_of_eq {f : X ⟶ X} {e : ∀ x : X, Stalk F (f x) →+ Stalk F x}
     (h : Local f e) (hf : f = 𝟙 X) (he : ∀ x, HEq (e x) (AddMonoidHom.id (Stalk F x))) :
@@ -157,7 +157,7 @@ variable (g : Z ⟶ Y) (d : ∀ z : Z, Stalk G (g z) →+ Stalk H z)
 
 theorem realizes_comp {a : F ⟶ (push f).obj G} {b : G ⟶ (push g).obj H}
     (ha : Realizes f e a) (hb : Realizes g d b) :
-    Realizes (g ≫ f) (fun z => (d z).comp (e (g z))) (compose f g a b) := by
+    Realizes (g ≫ f) (fun z ↦ (d z).comp (e (g z))) (compose f g a b) := by
   intro U s z hz
   exact (hb ((Opens.map f).obj U) (a.hom.app (op U) s) z hz).trans
     (congrArg (d z) (ha U s (g z) hz))
@@ -187,7 +187,7 @@ theorem realizes_induced (a : F ⟶ (push f).obj G) : Realizes f (induced f a) a
 theorem induced_glue (y : Y) : induced f (glue f e h) y = e y := by
   apply AddMonoidHom.ext
   intro t
-  obtain ⟨U,hy,s,rfl⟩ := TopCat.Presheaf.exists_germ_eq F.obj (x := f y) t
+  obtain ⟨U, hy, s, rfl⟩ := TopCat.Presheaf.exists_germ_eq F.obj (x := f y) t
   exact (realizes_induced f (glue f e h) U s y hy).symm.trans (germ_glue f e h U s y hy)
 
 theorem induced_ext {a b : F ⟶ (push f).obj G} (he : ∀ y, induced f a y = induced f b y) :

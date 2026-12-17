@@ -68,7 +68,7 @@ theorem extend_comp (f : X ⟶ Y) (g : Y ⟶ Z) :
   refine extend_unique _ _ (Relative.ext fun {A B} u x ↦ ?_)
   change (extend g).app B ((extend f).app B (X.unit.app u x)) =
     Z.unit.app u ((hom g).app A ((hom f).app A x))
-  rw [extend_app,extend_app]
+  rw [extend_app, extend_app]
 
 def scalarExtension : Extended K L ⥤ Space L where
   obj X := X.target
@@ -84,12 +84,11 @@ def compare (X Y : Extended K L) (h : X.source = Y.source) :
   let i : Y ⟶ X := show Y.source ⟶ X.source from eqToHom h.symm
   have hi : e ≫ i = 𝟙 X := show eqToHom h ≫ eqToHom h.symm = 𝟙 X.source by simp
   have he : i ≫ e = 𝟙 Y := show eqToHom h.symm ≫ eqToHom h = 𝟙 Y.source by simp
-  exact scalarExtension.mapIso ⟨e,i,hi,he⟩
+  exact scalarExtension.mapIso ⟨e, i, hi, he⟩
 
 end Extended
 end ScottishEleven.Rigid
 end
-
 
 /-! # Scalar extension from affine charts
 
@@ -128,9 +127,9 @@ theorem relative_ext (hD : D.TestCover L) {G : Aff L ⥤ Type} (hG : AffinoidShe
     (e : ∀ i (B : Aff L) (α : Across (D.U i) B), φ.app α (D.x i) = ψ.app α (D.x i)) :
     φ = ψ := by
   refine Relative.ext fun {A B} α x ↦ ?_
-  obtain ⟨J,hJ,W,hW,h⟩ := hD A B α x
+  obtain ⟨J, hJ, W, hW, h⟩ := hD A B α x
   refine hG.ext W hW (fun j ↦ ?_)
-  obtain ⟨E,i,f,g,β,he,hx⟩ := h j
+  obtain ⟨E, i, f, g, β, he, hx⟩ := h j
   exact (φ.post α (E := piece (W j)) (toPiece (W j)) x).symm.trans
     ((congrArg (fun a ↦ φ.app a x) he).trans
     ((φ.pre β (D := A) f x).trans ((congrArg (φ.app β) hx).trans
@@ -150,20 +149,20 @@ theorem universal (hD : D.TestCover L) (η : Relative X.presheaf Y.presheaf)
   let y (i) := φ.app (e i) (D.x i)
   have hy (i j) : Z.presheaf.map (D'.left i j) (y i) =
       Z.presheaf.map (D'.right i j) (y j) := by
-    obtain ⟨δ,hl,hr⟩ := ho i j
+    obtain ⟨δ, hl, hr⟩ := ho i j
     exact (φ.post (e i) (E := D'.O i j) (D'.l i j) _).symm.trans
       ((congrArg (fun a ↦ φ.app a (D.x i)) hl).trans
       ((φ.pre δ (D := D.U i) (D.l i j) _).trans ((congrArg (φ.app δ) (D.agree i j)).trans
       ((φ.pre δ (D := D.U j) (D.r i j) _).symm.trans
       ((congrArg (fun a ↦ φ.app a (D.x j)) hr.symm).trans
       (φ.post (e j) (E := D'.O i j) (D'.r i j) _))))))
-  obtain ⟨τ,hτ,huniq⟩ := D'.glue Z.space.1 y hy
-  refine ⟨τ,D.relative_ext hD Z.space.1 _ _ ?_,fun σ hσ ↦ huniq σ ?_⟩
+  obtain ⟨τ, hτ, huniq⟩ := D'.glue Z.space.1 y hy
+  refine ⟨τ, D.relative_ext hD Z.space.1 _ _ ?_, fun σ hσ ↦ huniq σ ?_⟩
   · intro i B α
-    obtain ⟨g,rfl,_⟩ := h i B α
+    obtain ⟨g, rfl, _⟩ := h i B α
     have eq : (η.after τ).app (e i) (D.x i) = φ.app (e i) (D.x i) := by
       change τ.app _ (η.app _ _) = y i
-      rw [hu,hτ]
+      rw [hu, hτ]
     exact ((η.after τ).post (e i) (E := B) g _).trans
       ((congrArg (Z.presheaf.map (X := D'.U i) (Y := B) g) eq).trans
         (φ.post (e i) (E := B) g _).symm)

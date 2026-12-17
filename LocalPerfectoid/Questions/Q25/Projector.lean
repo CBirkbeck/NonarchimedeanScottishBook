@@ -44,12 +44,12 @@ theorem separated_sum (s : Finset G) (hs : 1 ∉ s) :
         _ = _ := by rw [he]
     · intro a h
       dsimp only
-      rcases Finset.mem_insert.mp h with rfl|h
+      rcases Finset.mem_insert.mp h with rfl | h
       · rw [mul_comm (F a), sub_self, mul_zero]
       · rw [hz a h, zero_mul, mul_zero, sub_self, mul_zero]
     · intro x
       have e : (∑ a : G, c * (F a * (a • u) - (g • u) * F a) * (a • x)) =
-          c * ((∑ a : G, F a * (a • (u*x))) - (g • u) * (∑ a : G, F a * (a • x))) := by
+          c * ((∑ a : G, F a * (a • (u * x))) - (g • u) * (∑ a : G, F a * (a • x))) := by
         rw [Finset.mul_sum, ← Finset.sum_sub_distrib, Finset.mul_sum]
         apply Finset.sum_congr rfl
         intro a _
@@ -75,12 +75,12 @@ end Group
 
 variable (p : ℕ) [Fact p.Prime] (τ : R →+* R)
 
-theorem approximation_subring (d : R) (hd : d ∣ (p:R)) (he : τ d = d) :
+theorem approximation_subring (d : R) (hd : d ∣ (p : R)) (he : τ d = d) :
     ∃ S : Subring R, ∀ x, x ∈ S ↔ ∃ m : ℕ, ∃ y, d ∣ (τ ^ m) x - y ^ p := by
   let J := Ideal.span {d}
-  have hpJ : (p:R) ∈ J := Ideal.mem_span_singleton.mpr hd
+  have hpJ : (p : R) ∈ J := Ideal.mem_span_singleton.mpr hd
   let U (n : ℕ) := (Ideal.Quotient.powMk p hpJ).range.comap ((Ideal.Quotient.mk J).comp (τ ^ n))
-  have hu (n : ℕ) (x : R) : x ∈ U n ↔ ∃ y, d ∣ (τ ^ n) x - y^p := by
+  have hu (n : ℕ) (x : R) : x ∈ U n ↔ ∃ y, d ∣ (τ ^ n) x - y ^ p := by
     simp only [U, Subring.mem_comap, RingHom.mem_range, RingHom.comp_apply,
       Ideal.Quotient.powMk_apply]
     apply exists_congr
@@ -107,33 +107,34 @@ local notation "d" => Fintype.card G
 /-- Invariant elements and scalars are enough to test eventual
 Frobenius surjectivity, at the cost of a smaller modulus. -/
 theorem orbit_ascent (w : R) (hw : τ w = w)
-    (hd : (w^p)^(d+1) ∣ (p:R)) (hr : IsLeftRegular ((w^p)^d))
-    (hc : ∀ z : R, (w^d)^p ∣ z^p → w^d ∣ z)
-    (hs : ∀ g : G, g ≠ 1 → ∃ u c : R, (∃ a, (p:R) ∣ c - a^p) ∧ (∃ b, (p:R) ∣ g • u - b^p) ∧ c * (u - g • u) = w^p)
-    (H : ∀ x : R, (∀ g : G, g • x = x) → ∃ m : ℕ, ∃ y, (w^p)^(d+1) ∣ (τ ^ m) x - y ^ p) :
-    ∀ x : R, ∃ m : ℕ, ∃ y, w^p ∣ (τ ^ m) x - y ^ p := by
+    (hd : (w ^ p) ^ (d + 1) ∣ (p : R)) (hr : IsLeftRegular ((w ^ p) ^ d))
+    (hc : ∀ z : R, (w ^ d) ^ p ∣ z ^ p → w ^ d ∣ z)
+    (hs : ∀ g : G, g ≠ 1 → ∃ u c : R, (∃ a, (p : R) ∣ c - a ^ p) ∧ (∃ b, (p : R) ∣ g • u - b ^ p) ∧
+      c * (u - g • u) = w ^ p)
+    (H : ∀ x : R, (∀ g : G, g • x = x) → ∃ m : ℕ, ∃ y, (w ^ p) ^ (d + 1) ∣ (τ ^ m) x - y ^ p) :
+    ∀ x : R, ∃ m : ℕ, ∃ y, w ^ p ∣ (τ ^ m) x - y ^ p := by
   obtain ⟨S, hS⟩ := approximation_subring p τ _ hd (by rw [map_pow, map_pow, hw])
   have hf : ∀ y, (∀ g : G, g • y = y) → y ∈ S := fun y hy ↦ (hS _).mpr (H y hy)
-  have hmem (x : R) (h : ∃ y, (p:R) ∣ x - y^p) : x ∈ S := by
+  have hmem (x : R) (h : ∃ y, (p : R) ∣ x - y ^ p) : x ∈ S := by
     obtain ⟨y, hy⟩ := h
     exact (hS x).mpr ⟨0, y, hd.trans hy⟩
   have hl : ∀ g : G, g ≠ 1 → ∃ u c : R, c ∈ S ∧ g • u ∈ S ∧
-      c * (u - g • u) = w^p := by
+      c * (u - g • u) = w ^ p := by
     intro g hg
-    obtain ⟨u,c,ha,hb,he⟩ := hs g hg
+    obtain ⟨u, c, ha, hb, he⟩ := hs g hg
     exact ⟨u, c, hmem _ ha, hmem _ hb, he⟩
-  have ht : w^p ∈ S := hmem _ ⟨w, by simp⟩
+  have ht : w ^ p ∈ S := hmem _ ⟨w, by simp⟩
   intro x
-  obtain ⟨m,y,hy⟩ := (hS _).mp (interpolate G S _ hf hl ht x)
+  obtain ⟨m, y, hy⟩ := (hS _).mp (interpolate G S _ hf hl ht x)
   rw [map_mul, map_pow, map_pow, show (τ ^ m) w = w by
     rw [RingHom.coe_pow, iterate_fixed hw], pow_succ] at hy
-  have hz : (w^p)^d ∣ y^p := by
-    simpa only [sub_sub_cancel] using dvd_sub (dvd_mul_right ((w^p)^d) ((τ^m) x))
+  have hz : (w ^ p) ^ d ∣ y ^ p := by
+    simpa only [sub_sub_cancel] using dvd_sub (dvd_mul_right ((w ^ p) ^ d) ((τ ^ m) x))
       ((dvd_mul_right _ _).trans hy)
   rw [← pow_mul, Nat.mul_comm, pow_mul] at hz
-  obtain ⟨z,rfl⟩ := hc y hz
-  obtain ⟨a,ha⟩ := hy
-  refine ⟨m,z,a,hr ?_⟩
+  obtain ⟨z, rfl⟩ := hc y hz
+  obtain ⟨a, ha⟩ := hy
+  refine ⟨m, z, a, hr ?_⟩
   rw [mul_pow, ← pow_mul w d, Nat.mul_comm, pow_mul, mul_assoc] at ha
   simpa only [mul_sub] using ha
 

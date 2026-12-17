@@ -45,11 +45,11 @@ def horizontalHom : Residue F →+* RingOf (inner F h) where
   map_one' := by
     apply scalar_inj
     change c l r ((1 : Residue F) ^ p) = (scalar (inner F h)) 1
-    rw [one_pow,map_one,map_one]
+    rw [one_pow, map_one, map_one]
   map_zero' := by
     apply scalar_inj
     change c l r ((0 : Residue F) ^ p) = (scalar (inner F h)) 0
-    rw [zero_pow (Fact.out : p.Prime).ne_zero,map_zero,map_zero]
+    rw [zero_pow (Fact.out : p.Prime).ne_zero, map_zero, map_zero]
   map_mul' a b := by
     apply scalar_inj
     rw [base_mul]
@@ -63,13 +63,13 @@ def constants : Residue F →+* piece F h hb := (forgetFree h hb).comp (horizont
 
 theorem norm_constants (a : Residue F) (ha : a ≠ 0) : ‖constants h hb p a‖ = 1 := by
   change ‖Graph.pure _ (horizontal h p a)‖ = _
-  rw [pure_norm,const_norm (pow_ne_zero _ ha)]
+  rw [pure_norm, const_norm (pow_ne_zero _ ha)]
 
 theorem piece_char : CharP ↥(piece F h hb) p := by
   have : Nontrivial ↥(piece F h hb) := by
-    refine ⟨constants h hb p 1,0,fun e ↦ ?_⟩
+    refine ⟨constants h hb p 1, 0, fun e ↦ ?_⟩
     have hn := norm_constants (F := F) h hb p 1 one_ne_zero
-    rw [e,norm_zero] at hn
+    rw [e, norm_zero] at hn
     exact zero_ne_one hn
   exact charP_of_injective_ringHom (constants (F := F) h hb p).injective p
 
@@ -87,11 +87,11 @@ theorem frobenius_estimate (x : piece F h hb) (a : Residue F)
   apply Ambient.norm_le (x ^ p - constants h hb p a).val
   intro J
   change ‖Ambient.coeff (x ^ p).val J - Ambient.coeff (constants h hb p a).val J‖ ≤ _
-  rw [Interval.coeff_pow,coefficient_constants]
+  rw [Interval.coeff_pow, coefficient_constants]
   split
-  · rw [map_pow,← sub_pow_char]
+  · rw [map_pow, ← sub_pow_char]
     exact norm_pow_le' _ (Nat.pos_of_ne_zero hp)
-  rw [sub_self,norm_zero]
+  rw [sub_self, norm_zero]
   exact pow_nonneg (norm_nonneg _) _
 
 end ScottishThirty.Annulus

@@ -21,8 +21,7 @@ abbrev L (i : minimalPrimes D) := FractionRing (D ⧸ i.val)
 
 abbrev Total (D : Type*) [CommRing D] := ∀ i : minimalPrimes D, L i
 
-theorem faithful [IsReduced D] : Injective (algebraMap D (Total D)) :=
-  by
+theorem faithful [IsReduced D] : Injective (algebraMap D (Total D)) := by
   intro a b h
   apply Ideal.injective_pi_quotient_mk_minimalPrimes D
   funext i
@@ -30,10 +29,10 @@ theorem faithful [IsReduced D] : Injective (algebraMap D (Total D)) :=
 
 theorem fractions (i : minimalPrimes D) (x : L i) :
     ∃ a b, algebraMap D (Total D) a i / algebraMap D (Total D) b i = x := by
-  obtain ⟨a,b,_,rfl⟩ := IsFractionRing.div_surjective (D ⧸ i.val) x
-  obtain ⟨u,rfl⟩ := Ideal.Quotient.mk_surjective a
-  obtain ⟨v,rfl⟩ := Ideal.Quotient.mk_surjective b
-  exact ⟨u,v,rfl⟩
+  obtain ⟨a, b, _, rfl⟩ := IsFractionRing.div_surjective (D ⧸ i.val) x
+  obtain ⟨u, rfl⟩ := Ideal.Quotient.mk_surjective a
+  obtain ⟨v, rfl⟩ := Ideal.Quotient.mk_surjective b
+  exact ⟨u, v, rfl⟩
 
 theorem ess (i : minimalPrimes D) : Algebra.EssFiniteType D (L i) := by
   have : Algebra.EssFiniteType (D ⧸ i.val) (L i) :=
@@ -54,15 +53,15 @@ include hi
 theorem permutation [Finite (minimalPrimes D)] :
     ∃ τ : minimalPrimes D ≃ minimalPrimes D, ∀ i, (τ i).val = i.val.comap σ := by
   have h (i : minimalPrimes D) : ∃ j : minimalPrimes D, j.val.comap σ = i.val := by
-    obtain ⟨q,hq,hqi⟩ := Ideal.exists_comap_eq_of_mem_minimalPrimes_of_injective hi _ i.property
-    obtain ⟨r,hr,hrq⟩ := Ideal.exists_minimalPrimes_le (bot_le : ⊥ ≤ q)
+    obtain ⟨q, hq, hqi⟩ := Ideal.exists_comap_eq_of_mem_minimalPrimes_of_injective hi _ i.property
+    obtain ⟨r, hr, hrq⟩ := Ideal.exists_minimalPrimes_le (bot_le : ⊥ ≤ q)
     have hle : r.comap σ ≤ i.val := hqi ▸ Ideal.comap_mono hrq
     have : r.IsPrime := hr.1.1
-    exact ⟨⟨r,hr⟩,le_antisymm hle (i.property.2 ⟨inferInstance,bot_le⟩ hle)⟩
+    exact ⟨⟨r, hr⟩, le_antisymm hle (i.property.2 ⟨inferInstance, bot_le⟩ hle)⟩
   choose g hg using h
-  have inj : Injective g := fun i j h ↦ Subtype.ext (by rw [← hg i,← hg j,h])
-  let e := Equiv.ofBijective g ⟨inj,Finite.injective_iff_surjective.mp inj⟩
-  exact ⟨e.symm,fun i ↦ by
+  have inj : Injective g := fun i j h ↦ Subtype.ext (by rw [← hg i, ← hg j, h])
+  let e := Equiv.ofBijective g ⟨inj, Finite.injective_iff_surjective.mp inj⟩
+  exact ⟨e.symm, fun i ↦ by
     have he : g (e.symm i) = i := e.apply_symm_apply i
     exact (hg (e.symm i)).symm.trans (by rw [he])⟩
 
@@ -73,7 +72,7 @@ theorem lift_factor {i j : minimalPrimes D} (he : j.val = i.val.comap σ) :
   have hg : Injective g := by
     rw [injective_iff_map_eq_zero]
     intro a ha
-    obtain ⟨x,rfl⟩ := Ideal.Quotient.mk_surjective a
+    obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective a
     rw [Ideal.Quotient.eq_zero_iff_mem, he]
     change σ x ∈ i.val
     exact Ideal.Quotient.eq_zero_iff_mem.mp (show Ideal.Quotient.mk i.val (σ x) = 0 from ha)
@@ -85,13 +84,13 @@ theorem lift_factor {i j : minimalPrimes D} (he : j.val = i.val.comap σ) :
 theorem action [Finite (minimalPrimes D)] :
     ∃ ρ : Total D →+* Total D, Injective ρ ∧
       ∀ a : D, algebraMap D (Total D) (σ a) = ρ (algebraMap D (Total D) a) := by
-  obtain ⟨τ,hτ⟩ := permutation σ hi
+  obtain ⟨τ, hτ⟩ := permutation σ hi
   choose f hf using fun i ↦ lift_factor σ (hτ i)
   let ρ := RingHom.pi fun i ↦ (f i).comp (Pi.evalRingHom L (τ i))
-  refine ⟨ρ,?_,fun a ↦ funext fun i ↦ (hf i a).symm⟩
+  refine ⟨ρ, ?_, fun a ↦ funext fun i ↦ (hf i a).symm⟩
   intro x y h
   funext j
-  obtain ⟨i,rfl⟩ := τ.surjective j
+  obtain ⟨i, rfl⟩ := τ.surjective j
   exact (f i).injective (congrFun h i)
 
 end ScottishTwentyFive.Generic

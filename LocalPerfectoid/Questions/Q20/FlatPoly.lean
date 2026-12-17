@@ -16,7 +16,7 @@ theorem addMonoidAlgebra : FlatAt π (AddMonoidAlgebra R M) := by
   apply free_injective π
   intro a b h
   have e := congrArg (fun z : AddMonoidAlgebra R M ↦ z.coeff 0) h
-  change (single (0:M) a).coeff 0 = (single (0:M) b).coeff 0 at e
+  change (single (0 : M) a).coeff 0 = (single (0 : M) b).coeff 0 at e
   simpa using e
 
 theorem completePoly :

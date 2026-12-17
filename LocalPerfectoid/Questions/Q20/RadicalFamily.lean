@@ -21,23 +21,23 @@ theorem perfectoid_family_any (hs : SwanSeminormal B)
     (j : D →ₐ[A] B) (hj : Subintegral j.toRingHom)
     (U : Set D) (hgen : Algebra.adjoin A U = ⊤)
     (hX : ∀ b ∈ U, (∃ F : A[X], F.Monic ∧ F.natDegree ≤ 4 ∧ aeval b F = 0) ∨
-      ∃ (m : ℕ) (a : A), 0 < m ∧ b^m = algebraMap A D a)
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+      ∃ (m : ℕ) (a : A), 0 < m ∧ b ^ m = algebraMap A D a)
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     PerfectoidCompletion B w p hw := by
   apply Image.solvable_subintegral_any w hw hs j hj U hgen
   intro b hb
-  rcases hX b hb with ⟨F,hF,hd,hb⟩ | ⟨m,a,hm,hb⟩
+  rcases hX b hb with ⟨F, hF, hd, hb⟩ | ⟨m, a, hm, hb⟩
   · exact (Ordered.split_quartic (p := p) hF hd b hb).map j
   · exact Solvable.split_of_power_any (p := p) hs hm (j b) (a := a)
-      (by rw [← map_pow,hb,j.commutes])
+      (by rw [← map_pow, hb, j.commutes])
 
 namespace SwanObject
 
 /-- The actual seminormalization. Integrality is a consequence of the equations. -/
 theorem family_any (U : Set D) (hgen : Algebra.adjoin A U = ⊤)
     (hX : ∀ b ∈ U, (∃ F : A[X], F.Monic ∧ F.natDegree ≤ 4 ∧ aeval b F = 0) ∨
-      ∃ (m : ℕ) (a : A), 0 < m ∧ b^m = algebraMap A D a)
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+      ∃ (m : ℕ) (a : A), 0 < m ∧ b ^ m = algebraMap A D a)
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     let S := ring D
     let : Algebra A S := ((algebraMap D S).comp (algebraMap A D)).toAlgebra
     let : IsScalarTower A D S := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl

@@ -10,7 +10,6 @@ namespace ScottishTwentyFive.Eventual.Descent
 open TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.Localization
 open Topology UniformSpace
 
-
 variable {A B : Type} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
     [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
 
@@ -62,32 +61,32 @@ theorem localized_finite (P : PairOfDefinition A) (U : Pair A) (hP : P.ringOfDef
   have hv : V.plus ≤ R.comap b.toRingHom := by
     rw [hf.plus_eq]
     apply Subring.integralClosure_subring_le_iff.mpr
-    rintro _ ⟨x,hx,rfl⟩
+    rintro _ ⟨x, hx, rfl⟩
     apply hR
     have he := congrArg Pair.Hom.toRingHom hsquare
-    rw [Pair.Hom.toRingHom_comp,Pair.Hom.toRingHom_comp] at he
-    exact ⟨_,a.map_mem_plus x hx,congrArg (fun m ↦ m x) he⟩
+    rw [Pair.Hom.toRingHom_comp, Pair.Hom.toRingHom_comp] at he
+    exact ⟨_, a.map_mem_plus x hx, congrArg (fun m ↦ m x) he⟩
   have hbase : (Algebra.adjoin V.plus (Set.range fun y : ↥T' ↦
       (divBy (y : B) (φ.toRingHom s) : M))).toSubring ≤ R.comap Completion.coeRingHom := by
     rw [Algebra.adjoin_eq_ring_closure, Subring.closure_le]
-    rintro _ (⟨x,rfl⟩ | ⟨y,rfl⟩)
-    · rw [SetLike.mem_coe,Subring.mem_comap,IsScalarTower.algebraMap_apply V.plus B M,
+    rintro _ (⟨x, rfl⟩ | ⟨y, rfl⟩)
+    · rw [SetLike.mem_coe, Subring.mem_comap, IsScalarTower.algebraMap_apply V.plus B M,
         Algebra.algebraMap_ofSubsemiring_apply]
       have hx := hv x.property
       dsimp only [b] at hx
-      rw [Subring.mem_comap,toRingHom_toCompletionLocHom,toCompletionLoc_apply] at hx
+      rw [Subring.mem_comap, toRingHom_toCompletionLocHom, toCompletionLoc_apply] at hx
       exact hx
-    · rw [SetLike.mem_coe,Subring.mem_comap]
-      obtain ⟨t,ht,he⟩ := hT' _ y.property
+    · rw [SetLike.mem_coe, Subring.mem_comap]
+      obtain ⟨t, ht, he⟩ := hT' _ y.property
       dsimp only
       rw [← he]
       apply hR
-      refine ⟨(divBy t s : L),?_,?_⟩
+      refine ⟨(divBy t s : L), ?_, ?_⟩
       · dsimp only [S]
         rw [rationalLocalizationPair_plus]
         exact P.divBy_mem_completedPlusSubring U.plus T s L d ht
       · dsimp only [ψ]
-        rw [toRingHom_completionLocPairMap,completionLocMap_coe]
+        rw [toRingHom_completionLocPairMap, completionLocMap_coe]
         exact congrArg (fun z : M ↦ (z : Completion M))
           (RingHom.awayMap_divBy (V := L) (W := M) φ.toRingHom s t)
   have hIC : (integralClosure ↥(Algebra.adjoin V.plus (Set.range fun y : ↥T' ↦
@@ -96,9 +95,9 @@ theorem localized_finite (P : PairOfDefinition A) (U : Pair A) (hP : P.ringOfDef
   intro x hx
   change x ∈ S'.plus at hx
   dsimp only [S'] at hx
-  rw [rationalLocalizationPair_plus,mem_completedPlusSubring_iff] at hx
+  rw [rationalLocalizationPair_plus, mem_completedPlusSubring_iff] at hx
   refine closure_mono ?_ hx
-  rintro _ ⟨y,hy,rfl⟩
+  rintro _ ⟨y, hy, rfl⟩
   exact hIC hy
 
 end ScottishTwentyFive.Eventual.Descent

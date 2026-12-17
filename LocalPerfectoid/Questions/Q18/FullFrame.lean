@@ -2,6 +2,8 @@ module
 
 public import LocalPerfectoid.Questions.Q18.LocalSystem
 
+/-! # The sheaf of frames on the small étale site -/
+
 @[expose] public section
 noncomputable section
 
@@ -30,9 +32,9 @@ def FullFrame (L : AbSheaf (S := S)) (p d n : ℕ) (U : Etale S) :=
   {w : Fin d → Sections L U // FrameTest L p d n U w}
 
 def pullFrame (a : V ⟶ U) (w : FullFrame L p d n U) : FullFrame L p d n V := by
-  refine ⟨fun j ↦ L.obj.map a.op (w.val j),fun Z b e m hn h ↦ w.property (b ≫ a) e m hn ?_⟩
+  refine ⟨fun j ↦ L.obj.map a.op (w.val j), fun Z b e m hn h ↦ w.property (b ≫ a) e m hn ?_⟩
   intro j
-  rw [op_comp,Functor.map_comp,AddCommGrpCat.comp_apply]
+  rw [op_comp, Functor.map_comp, AddCommGrpCat.comp_apply]
   exact h j
 
 def frames (L : AbSheaf (S := S)) (p d n : ℕ) : (Etale S)ᵒᵖ ⥤ Type where
@@ -47,16 +49,16 @@ def frames (L : AbSheaf (S := S)) (p d n : ℕ) : (Etale S)ᵒᵖ ⥤ Type where
     ext w : 3
     refine Subtype.ext <| funext fun j ↦ ?_
     change L.obj.map (a ≫ b) (w.val j) = L.obj.map b (L.obj.map a (w.val j))
-    rw [L.obj.map_comp,AddCommGrpCat.comp_apply]
+    rw [L.obj.map_comp, AddCommGrpCat.comp_apply]
 
 theorem covered_basis (e : Trivialization L V (Vectors p d n)) (hn : Nonempty (space V).obj)
     (m : Fin d → Vectors p d n) {D : Sieve V} (hd : D ∈ etaleSite S V)
     (h : ∀ ⦃Z : Etale S⦄ (a : Z ⟶ V), D a → Nonempty (space Z).obj → IsBasis p n m) :
     IsBasis p n m := by
   by_cases hu : ∀ j, m j = Pi.single j 1
-  · exact ⟨AddEquiv.refl _,hu⟩
+  · exact ⟨AddEquiv.refl _, hu⟩
   push Not at hu
-  obtain ⟨j,hj⟩ := hu
+  obtain ⟨j, hj⟩ := hu
   by_contra hb
   apply hj
   apply e.section_inj (𝟙 _)
@@ -84,16 +86,15 @@ theorem frames_sheaf (L : AbSheaf (S := S)) (p d n : ℕ) :
     have h' : D (b ≫ f) := hb
     apply (show FullFrame L p d n Z from x (b ≫ f) h').property (𝟙 _) (e.pull b) m hz
     intro j
-    rw [← h j (b ≫ f) h',op_id,L.obj.map_id,AddCommGrpCat.id_apply,op_comp,L.obj.map_comp,
-      AddCommGrpCat.comp_apply,hm,e.section_natural,Category.comp_id]
+    rw [← h j (b ≫ f) h', op_id, L.obj.map_id, AddCommGrpCat.id_apply, op_comp, L.obj.map_comp,
+      AddCommGrpCat.comp_apply, hm, e.section_natural, Category.comp_id]
     change e.sectionMap b (m j) = e.sectionMap (𝟙 Z ≫ b) (m j)
     rw [Category.id_comp]
-  refine ⟨⟨w,he⟩,fun V f hf ↦ Subtype.ext (funext fun j ↦ h j f hf),?_⟩
+  refine ⟨⟨w, he⟩, fun V f hf ↦ Subtype.ext (funext fun j ↦ h j f hf), ?_⟩
   intro t ht
   refine Subtype.ext <| funext fun j ↦ ((forget_sheaf L) D hd).isSeparatedFor.ext ?_
   intro V f hf
   exact (congrArg (fun w : FullFrame L p d n V ↦ w.val j) (ht f hf)).trans (h j f hf).symm
-
 
 end ScottishEighteen.Affinoid.Site
 end

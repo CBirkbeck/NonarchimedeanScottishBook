@@ -24,7 +24,7 @@ variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
 
 omit [T2Space A] [IsUniformAddGroup A] in
 theorem basis_spectral :
-    (𝓝 (0 : A)).HasBasis (fun ε : ℝ => 0 < ε) fun ε => {x | spectralSeminorm d x < ε} := by
+    (𝓝 (0 : A)).HasBasis (fun ε : ℝ ↦ 0 < ε) fun ε ↦ {x | spectralSeminorm d x < ε} := by
   have hi := (SpectralTop.isHomeomorph_toSpectralTop_iff (A := A)).mpr inferInstance
   rw [hi.isInducing.nhds_eq_comap, map_zero]
   simpa only [Set.preimage_image_eq _ (toSpectralTop A).injective] using
@@ -32,11 +32,11 @@ theorem basis_spectral :
 
 def spectralRingNorm : RingNorm A :=
   { spectralSeminorm d with
-    eq_zero_of_map_eq_zero' := fun x hx => by
+    eq_zero_of_map_eq_zero' := fun x hx ↦ by
       by_contra hn
       have h : {x}ᶜ ∈ 𝓝 (0 : A) :=
         isClosed_singleton.isOpen_compl.mem_nhds (by simpa using Ne.symm hn)
-      obtain ⟨ε,hε,hsub⟩ := (basis_spectral d).mem_iff.mp h
+      obtain ⟨ε, hε, hsub⟩ := (basis_spectral d).mem_iff.mp h
       exact hsub (show spectralSeminorm d x < ε from lt_of_eq_of_lt hx hε) (Set.mem_singleton x) }
 
 theorem uniformity_spectral :
@@ -44,7 +44,7 @@ theorem uniformity_spectral :
   let n := (spectralRingNorm d).toNormedRing
   have hd (x y : A) : @dist A n.toDist x y = spectralSeminorm d (-x + y) := rfl
   refine (basis_spectral d).uniformity_of_nhds_zero.eq_of_same_basis
-    ((@Metric.uniformity_basis_dist A n.toPseudoMetricSpace).congr (fun _ => Iff.rfl) ?_)
+    ((@Metric.uniformity_basis_dist A n.toPseudoMetricSpace).congr (fun _ ↦ Iff.rfl) ?_)
   intro ε _
   ext p
   simp only [Set.mem_ofPred_eq, hd, sub_eq_neg_add]

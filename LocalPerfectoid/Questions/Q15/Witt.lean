@@ -18,6 +18,6 @@ theorem witt [IsCoherentRing V] (h : BoundedChains V) :
     mem_nonZeroDivisors_iff_right.mpr eq_zero_of_p_mul_eq_zero
   apply coherent _ hp constantCoeff (constantCoeff_surjective p) _ h
   intro x
-  rw [← RingHom.mem_ker,ker_constantCoeff,Ideal.mem_span_singleton]
+  rw [← RingHom.mem_ker, ker_constantCoeff, Ideal.mem_span_singleton]
 
 end ScottishFifteen

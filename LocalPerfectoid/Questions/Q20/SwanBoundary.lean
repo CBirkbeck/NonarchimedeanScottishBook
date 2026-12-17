@@ -9,8 +9,6 @@ noncomputable section
 namespace ScottishTwenty.Shell
 open SwanObject Function TauCeti TauCeti.Huber TauCeti.Perfectoid Topology UniformSpace Polynomial
 
-
-
 open Solvable Ordered Descent
 
 /-- Continuous extension out of the boundary ring. The input map need only
@@ -40,13 +38,13 @@ variable (p : ℕ) [hp : Fact p.Prime] {A : Type} [CommRing A] [UniformSpace A]
     {B D : Type} [CommRing B] [Algebra A B] [CommRing D] [Algebra A D] [Algebra.IsIntegral A D]
     (G : Type) [Group G] [Fintype G] [MulSemiringAction G B] [SMulCommClass G A B]
     [Algebra.IsInvariant A B G] (hi : Injective (algebraMap A B))
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A))
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A))
 
 include hi in
 theorem universal_of_completion (j : B →ₐ[A] D) (hj : Subintegral j.toRingHom)
     (hs : SwanSeminormal D) (h : PerfectoidCompletion D w p hw) :
     UniversalTarget p G A B := by
-  obtain ⟨hi',act,hc,hInv,heq⟩ := lift_action (Laurent.perfectoid_swan (p := p))
+  obtain ⟨hi', act, hc, hInv, heq⟩ := lift_action (Laurent.perfectoid_swan (p := p))
     (perfect_residue p) hs (j := j) hj hi (fun s : G ↦ MulSemiringAction.toAlgHom A B s)
     (fun x ↦ one_smul G x) (fun s t x ↦ mul_smul s t x)
     (fun _ _ f g h ↦ Vertical.conjugate G f g h)
@@ -57,11 +55,11 @@ theorem universal_of_completion (j : B →ₐ[A] D) (hj : Subintegral j.toRingHo
   have hb := hasBasis_nhds_zero_awayTopology (π := parameter D w) (A := D)
   let : IsTateRing D := isTateRing_of_hasBasis hb
   have ht : IsPerfectoidTateRing p (Completion D) := h.2
-  obtain ⟨a,act',hc',hcomm,hInv',he,hej,heq'⟩ := completed_any (G := G) (p := p) hw hb hi'
+  obtain ⟨a, act', hc', hcomm, hInv', he, hej, heq'⟩ := completed_any (G := G) (p := p) hw hb hi'
   let i : D →ₐ[A] Completion D :=
     { Completion.coeRingHom with commutes' := fun a ↦ (hej a).symm }
-  refine ⟨Completion D,_,_,inferInstance,inferInstance,inferInstance,inferInstance,
-    inferInstance,ht,a,act',hc',hcomm,hInv',he,i.comp j,?_,?_⟩
+  refine ⟨Completion D, _, _, inferInstance, inferInstance, inferInstance, inferInstance,
+    inferInstance, ht, a, act', hc', hcomm, hInv', he, i.comp j, ?_, ?_⟩
   · intro g y
     exact (congrArg i (heq g y).symm).trans (heq' g (j y)).symm
   · intro E _ _ _ _ _ _ _ _ f hf
@@ -81,8 +79,9 @@ theorem statement_iff_universal [Algebra.IsIntegral A B] :
     have : Algebra.IsIntegral A D := Algebra.IsIntegral.trans B
     exact universal_of_completion p G hi w hw (IsScalarTower.toAlgHom A B D)
       (subintegral B) (swan B) h
-  · rintro ⟨P,r,u,ua,t,tr,c,s,h,a,m,mc,sm,inv,he,b,_⟩
-    exact (statement_iff_target p G hi w hw).mpr ⟨P,r,u,ua,t,tr,c,s,h,a,m,mc,sm,inv,he,⟨b⟩⟩
+  · rintro ⟨P, r, u, ua, t, tr, c, s, h, a, m, mc, sm, inv, he, b, _⟩
+    exact (statement_iff_target p G hi w hw).mpr ⟨P, r, u, ua, t, tr, c, s, h, a, m, mc, sm, inv,
+      he, ⟨b⟩⟩
 
 end ScottishTwenty.Shell
 end

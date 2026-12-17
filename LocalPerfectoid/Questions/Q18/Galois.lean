@@ -31,17 +31,17 @@ theorem faithfully_finite (f : A ⟶ B) [Epi f.op] :
     CommRingCat.ofHom f.hom.hom.toRingHom
   have he : g.hom.left ≫ a.hom.left = b.hom.left ≫ Spec.map u := by
     have h := congrArg Over.Hom.left (spec_map_hom_comp_specObjObjIso_hom R f)
-    rw [Over.comp_left,Over.comp_left] at h
+    rw [Over.comp_left, Over.comp_left] at h
     exact h
   have e : Spec.map u = b.inv.left ≫ g.hom.left ≫ a.hom.left := by
-    rw [he,← Category.assoc,← Over.comp_left,b.inv_hom_id,Over.id_left,Category.id_comp]
+    rw [he, ← Category.assoc, ← Over.comp_left, b.inv_hom_id, Over.id_left, Category.id_comp]
   have fin : IsFinite (Spec.map u) := by rw [e]; infer_instance
   have et : Etale (Spec.map u) := by rw [e]; infer_instance
   have sur : Surjective (Spec.map u) := by rw [e]; infer_instance
   let := f.hom.hom.toRingHom.toAlgebra
   have hu : Algebra.Etale A.obj B.obj := RingHom.etale_algebraMap.mp
     ((HasRingHomProperty.Spec_iff (P := @Etale)).mp et)
-  exact ⟨(IsFinite.SpecMap_iff u).mp fin,hu,
+  exact ⟨(IsFinite.SpecMap_iff u).mp fin, hu,
     Module.FaithfullyFlat.of_comap_surjective (Spec.map u).surjective⟩
 end Algebra
 
@@ -99,7 +99,7 @@ theorem finite_etale (i j : ℕ) (h : i ≤ j) :
 theorem map_id (i : ℕ) : map x ρ hc i i le_rfl = RingHom.id _ := by
   have e : restriction x ρ hc i i le_rfl = 𝟙 _ := by
     unfold restriction
-    rw [transition_id,CategoryTheory.Functor.map_id]
+    rw [transition_id, CategoryTheory.Functor.map_id]
     rfl
   unfold map
   rw [e]
@@ -111,7 +111,7 @@ theorem map_comp {i j k : ℕ} (h : i ≤ j) (h' : j ≤ k) :
   have e : restriction x ρ hc i k (h.trans h') =
       restriction x ρ hc i j h ≫ restriction x ρ hc j k h' := by
     unfold restriction
-    rw [← transition_comp _ _ h h',Functor.map_comp]
+    rw [← transition_comp _ _ h h', Functor.map_comp]
     rfl
   unfold map
   rw [e]

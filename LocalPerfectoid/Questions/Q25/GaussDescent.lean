@@ -30,15 +30,15 @@ theorem descend_product {I : Type} [Fintype I] {E : I → Type}
       exact norm_le_pi_norm _ _
     · rw [TauCeti.norm_eq_spectralNorm K (Algebra.IsAlgebraic.isAlgebraic _)]
       exact component_le e x i
-  obtain ⟨v,hv₁,hv₂⟩ := pi_basis h (finrank F L)
+  obtain ⟨v, hv₁, hv₂⟩ := pi_basis h (finrank F L)
     (e.toLinearEquiv.finrank_eq.symm.trans Module.finrank_baseChange)
-  choose z hz using fun i ↦ dense_tmul e hd (v i) (1/2) (by norm_num)
-  obtain ⟨hu,hl⟩ := perturb hv₁ hv₂ hz
-  refine ⟨z,fun i ↦ (hv _).trans (hu i),fun a i ↦ ?_⟩
+  choose z hz using fun i ↦ dense_tmul e hd (v i) (1 / 2) (by norm_num)
+  obtain ⟨hu, hl⟩ := perturb hv₁ hv₂ hz
+  refine ⟨z, fun i ↦ (hv _).trans (hu i), fun a i ↦ ?_⟩
   have H := hl (fun j ↦ algebraMap F K (a j)) i
   rw [norm_algebraMap'] at H
   rw [hv]
-  simp only [← Algebra.smul_def,TensorProduct.tmul_sum,map_sum,scalar_tmul]
+  simp only [← Algebra.smul_def, TensorProduct.tmul_sum, map_sum, scalar_tmul]
   exact H
 
 include hd h in

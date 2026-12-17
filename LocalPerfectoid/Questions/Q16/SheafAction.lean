@@ -25,10 +25,10 @@ theorem action_pushout :
       ((space p).map (sheet F p I false)) ((space p).map (sheet F p I true)) := by
   refine open_pushout p (OpenGlue.pb _ _) ?_
   intro x
-  obtain ⟨i,y,hy⟩ := OpenGlue.cover (j F p I) (k F p I) x
+  obtain ⟨i, y, hy⟩ := OpenGlue.cover (j F p I) (k F p I) x
   cases i
-  · exact Or.inl ⟨y,hy⟩
-  · exact Or.inr ⟨y,hy⟩
+  · exact Or.inl ⟨y, hy⟩
+  · exact Or.inr ⟨y, hy⟩
 
 theorem overlap_iff (u : (space p).obj (chart F p Double) ⟶ Y) :
     (space p).map (j F p I) ≫ u = (space p).map (k F p I) ≫ u ↔ swaps p F I u := by
@@ -36,15 +36,15 @@ theorem overlap_iff (u : (space p).obj (chart F p Double) ⟶ Y) :
   · intro h X g hg
     let w : X.space ⟶ chart F p Double := g
     have hw : Set.range w.hom.base ⊆ Set.range (j F p I).hom.base := by
-      rw [j,AdicSpace.range_ofRestrict]
-      rintro _ ⟨z,rfl⟩
+      rw [j, AdicSpace.range_ofRestrict]
+      rintro _ ⟨z, rfl⟩
       exact hg z
     let t : X.space ⟶ (chart F p Double).restrict (overlap F p I) :=
       ObjectProperty.homMk (lift _ _ hw)
     have ht : t ≫ j F p I = w := ObjectProperty.hom_ext _ (lift_fac _ _ hw)
     change (space p).map w ≫ u = (space p).map (w ≫ ProfiniteChart.map F p swap) ≫ u
-    rw [← ht,Category.assoc, (space p).map_comp, (space p).map_comp,
-      Category.assoc,Category.assoc,h]
+    rw [← ht, Category.assoc, (space p).map_comp, (space p).map_comp,
+      Category.assoc, Category.assoc, h]
     rfl
   · intro h
     refine space_ext p _ _ ?_
@@ -54,15 +54,15 @@ theorem overlap_iff (u : (space p).obj (chart F p Double) ⟶ Y) :
       change (j F p I).hom.base (t.hom.base z) ∈ overlap F p I
       rw [j, AdicSpace.ofRestrict_base_apply]
       exact (t.hom.base z).property
-    rw [← Category.assoc,← Category.assoc,← (space p).map_comp,← (space p).map_comp,
-      k,← Category.assoc]
+    rw [← Category.assoc, ← Category.assoc, ← (space p).map_comp, ← (space p).map_comp,
+      k, ← Category.assoc]
     exact h X g hg
 
 theorem overlap_agreement (hI : SupportIdeal I) (u : (space p).obj (chart F p Double) ⟶ Y) :
     (space p).map (j F p I) ≫ u = (space p).map (k F p I) ≫ u ↔
       I ⊆ agreement (c (J := vTopology p) p F) (fromLeft p F u) (fromRight p F u) :=
   (overlap_iff p F I u).trans
-    ⟨agreement_of_swaps p F I hI u,swaps_of_agreement p F I hI u⟩
+    ⟨agreement_of_swaps p F I hI u, swaps_of_agreement p F I hI u⟩
 
 end ScottishSixteen.Support.Perf
 end

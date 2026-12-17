@@ -29,7 +29,7 @@ variable {R S : Type*} [CommRing R] [CommRing S] {N k : ℕ}
 
 /-- The square block starting at row j of multiplication by P on degrees below N. -/
 def block (P : R[X]) (N j : ℕ) : Matrix (Fin N) (Fin N) R :=
-  Matrix.of fun i t => if t.val ≤ j + i.val then P.coeff (j + i.val - t.val) else 0
+  Matrix.of fun i t ↦ if t.val ≤ j + i.val then P.coeff (j + i.val - t.val) else 0
 
 theorem block_map (P : R[X]) (φ : R →+* S) (N j : ℕ) :
     φ.mapMatrix (block P N j) = block (P.map φ) N j := by
@@ -49,30 +49,31 @@ theorem det_block (P : R[X]) (N j : ℕ) (hj : ∀ t < j, P.coeff t = 0) :
   simp [block]
 
 theorem weights (P : R[X]) (N : ℕ) (hk : P.coeff k = 1) :
-    ∃ w : Fin (k+1) → R, ∑ j, w j * (block P N j.val).det = 1 := by
+    ∃ w : Fin (k + 1) → R, ∑ j, w j * (block P N j.val).det = 1 := by
   classical
-  let a : Fin (k+1) → R := fun j => (block P N j.val).det
+  let a : Fin (k + 1) → R := fun j ↦ (block P N j.val).det
   apply (Ideal.mem_span_range_iff_exists_fun (v := a)).mp
   by_contra h
   obtain ⟨I, hI, hi⟩ := Ideal.exists_le_maximal (Ideal.span (Set.range a))
-    (fun he => h (he.symm ▸ Submodule.mem_top))
+    (fun he ↦ h (he.symm ▸ Submodule.mem_top))
   let φ := Ideal.Quotient.mk I
   have he : ∃ j, (P.map φ).coeff j ≠ 0 := ⟨k, by simp [hk]⟩
   let j := Nat.find he
   have hj : j ≤ k := Nat.find_min' he (by simp [hk])
-  let t : Fin (k+1) := ⟨j, Nat.lt_succ_of_le hj⟩
+  let t : Fin (k + 1) := ⟨j, Nat.lt_succ_of_le hj⟩
   have ht : φ (a t) = 0 :=
     Ideal.Quotient.eq_zero_iff_mem.mpr (hi (Ideal.subset_span (Set.mem_range_self t)))
   change φ (block P N j).det = 0 at ht
-  rw [RingHom.map_det, block_map, det_block _ _ _ (fun i hi => not_not.mp (Nat.find_min he hi))] at ht
+  rw [RingHom.map_det, block_map, det_block _ _ _
+    (fun i hi ↦ not_not.mp (Nat.find_min he hi))] at ht
   exact pow_ne_zero _ (Nat.find_spec he) ht
 
 /-- The consecutive coefficients of a polynomial product. -/
 theorem slice_mul (P q : R[X]) (j : ℕ) (hq : q.degree < N) :
-    (fun i : Fin N => (P * q).coeff (j + i.val)) =
-      block P N j *ᵥ (fun i => q.coeff i.val) := by
+    (fun i : Fin N ↦ (P * q).coeff (j + i.val)) =
+      block P N j *ᵥ (fun i ↦ q.coeff i.val) := by
   have e : (∑ i : Fin N, C (q.coeff i.val) * X ^ i.val) = q :=
-    (Polynomial.sum_fin (fun i c => C c * X ^ i) (by simp) hq).trans q.sum_C_mul_X_pow_eq
+    (Polynomial.sum_fin (fun i c ↦ C c * X ^ i) (by simp) hq).trans q.sum_C_mul_X_pow_eq
   funext i
   conv_lhs => rw [← e, Finset.mul_sum, finsetSum_coeff]
   apply Finset.sum_congr rfl
@@ -84,10 +85,10 @@ theorem slice_mul (P q : R[X]) (j : ℕ) (hq : q.degree < N) :
 
 /-- Linear combination of the adjugates. The coefficients are computed in R and
 mapped to S, rather than chosen independently on each fibre. -/
-def solve (P : R[X]) (N : ℕ) (w : Fin (k+1) → R) (φ : R →+* S) :
+def solve (P : R[X]) (N : ℕ) (w : Fin (k + 1) → R) (φ : R →+* S) :
     S[X] →ₗ[S] (Fin N → S) where
   toFun h := ∑ j, φ (w j) • (φ.mapMatrix (block P N j.val).adjugate *ᵥ
-    (fun i : Fin N => h.coeff (j.val + i.val)))
+    (fun i : Fin N ↦ h.coeff (j.val + i.val)))
   map_add' h g := by
     simp only [coeff_add, ← Pi.add_def, mulVec_add, smul_add, Finset.sum_add_distrib]
   map_smul' a h := by
@@ -96,10 +97,10 @@ def solve (P : R[X]) (N : ℕ) (w : Fin (k+1) → R) (φ : R →+* S) :
     intro j _
     rw [← Pi.smul_def, mulVec_smul, smul_comm]
 
-theorem solve_mul (P : R[X]) (w : Fin (k+1) → R)
+theorem solve_mul (P : R[X]) (w : Fin (k + 1) → R)
     (hw : ∑ j, w j * (block P N j.val).det = 1)
     (φ : R →+* S) (q : S[X]) (hq : q.degree < N) :
-    solve P N w φ (P.map φ * q) = (fun i => q.coeff i.val) := by
+    solve P N w φ (P.map φ * q) = (fun i ↦ q.coeff i.val) := by
   have he := congrArg φ hw
   simp only [map_sum, map_mul, map_one, RingHom.map_det, block_map] at he
   simp only [solve, LinearMap.coe_mk, AddHom.coe_mk, slice_mul _ q _ hq, RingHom.map_adjugate,
@@ -107,15 +108,15 @@ theorem solve_mul (P : R[X]) (w : Fin (k+1) → R)
   rw [← Finset.sum_smul, he, one_smul]
 
 /-- A universal integral left inverse to multiplication by P on degrees below N. -/
-def inverse (P : R[X]) (N : ℕ) (w : Fin (k+1) → R) (φ : R →+* S) :
+def inverse (P : R[X]) (N : ℕ) (w : Fin (k + 1) → R) (φ : R →+* S) :
     S[X] →ₗ[S] S[X] :=
   (degreeLT S N).subtype.comp ((degreeLTEquiv S N).symm.toLinearMap.comp (solve P N w φ))
 
-theorem inverse_lt (P : R[X]) (N : ℕ) (w : Fin (k+1) → R) (φ : R →+* S) (h : S[X]) :
+theorem inverse_lt (P : R[X]) (N : ℕ) (w : Fin (k + 1) → R) (φ : R →+* S) (h : S[X]) :
     (inverse P N w φ h).degree < N :=
   mem_degreeLT.mp ((degreeLTEquiv S N).symm (solve P N w φ h)).property
 
-theorem inverse_mul (P : R[X]) (w : Fin (k+1) → R)
+theorem inverse_mul (P : R[X]) (w : Fin (k + 1) → R)
     (hw : ∑ j, w j * (block P N j.val).det = 1)
     (φ : R →+* S) (q : S[X]) (hq : q.degree < N) :
     inverse P N w φ (P.map φ * q) = q := by
@@ -123,7 +124,7 @@ theorem inverse_mul (P : R[X]) (w : Fin (k+1) → R)
   rw [solve_mul P w hw φ q hq]
   exact congrArg Subtype.val ((degreeLTEquiv S N).symm_apply_apply ⟨q, mem_degreeLT.mpr hq⟩)
 
-theorem inverse_coeff (P : R[X]) (N : ℕ) (w : Fin (k+1) → R) (φ : R →+* S)
+theorem inverse_coeff (P : R[X]) (N : ℕ) (w : Fin (k + 1) → R) (φ : R →+* S)
     (h : S[X]) (i : Fin N) :
     (inverse P N w φ h).coeff i.val =
       ∑ j, φ (w j) * ∑ t : Fin N,
@@ -135,7 +136,7 @@ theorem inverse_coeff (P : R[X]) (N : ℕ) (w : Fin (k+1) → R) (φ : R →+* S
     smul_eq_mul, mulVec, dotProduct]
   rfl
 
-theorem inverse_map {T : Type*} [CommRing T] (P : R[X]) (N : ℕ) (w : Fin (k+1) → R)
+theorem inverse_map {T : Type*} [CommRing T] (P : R[X]) (N : ℕ) (w : Fin (k + 1) → R)
     (φ : R →+* S) (ψ : S →+* T) (h : S[X]) :
     (inverse P N w φ h).map ψ = inverse P N w (ψ.comp φ) (h.map ψ) := by
   ext i
@@ -150,25 +151,26 @@ theorem inverse_map {T : Type*} [CommRing T] (P : R[X]) (N : ℕ) (w : Fin (k+1)
 
 /-- A projection along the truncated polynomial multiples. Its formula works
 on arbitrary inputs and only uses coefficients below k + N. -/
-def project (P : R[X]) (N : ℕ) (w : Fin (k+1) → R) (φ : R →+* S) : S[X] →ₗ[S] S[X] :=
+def project (P : R[X]) (N : ℕ) (w : Fin (k + 1) → R) (φ : R →+* S) : S[X] →ₗ[S] S[X] :=
   LinearMap.id - (LinearMap.mul S S[X] (P.map φ)).comp (inverse P N w φ)
 
-theorem project_apply (P : R[X]) (N : ℕ) (w : Fin (k+1) → R) (φ : R →+* S) (h : S[X]) :
+theorem project_apply (P : R[X]) (N : ℕ) (w : Fin (k + 1) → R) (φ : R →+* S) (h : S[X]) :
     project P N w φ h = h - P.map φ * inverse P N w φ h := rfl
 
-theorem project_map {T : Type*} [CommRing T] (P : R[X]) (N : ℕ) (w : Fin (k+1) → R)
+theorem project_map {T : Type*} [CommRing T] (P : R[X]) (N : ℕ) (w : Fin (k + 1) → R)
     (φ : R →+* S) (ψ : S →+* T) (h : S[X]) :
     (project P N w φ h).map ψ = project P N w (ψ.comp φ) (h.map ψ) := by
-  rw [project_apply, project_apply, Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_map, inverse_map]
+  rw [project_apply, project_apply, Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_map,
+    inverse_map]
 
-theorem project_sub_mul (P : R[X]) (w : Fin (k+1) → R)
+theorem project_sub_mul (P : R[X]) (w : Fin (k + 1) → R)
     (hw : ∑ j, w j * (block P N j.val).det = 1)
     (φ : R →+* S) (h q : S[X]) (hq : q.degree < N) :
     project P N w φ (h - P.map φ * q) = project P N w φ h := by
   rw [_root_.map_sub, project_apply _ _ _ _ (P.map φ * q), inverse_mul P w hw φ q hq,
     sub_self, sub_zero]
 
-theorem project_idem (P : R[X]) (w : Fin (k+1) → R)
+theorem project_idem (P : R[X]) (w : Fin (k + 1) → R)
     (hw : ∑ j, w j * (block P N j.val).det = 1) (φ : R →+* S) (h : S[X]) :
     project P N w φ (project P N w φ h) = project P N w φ h :=
   project_sub_mul P w hw φ h _ (inverse_lt ..)
@@ -199,7 +201,7 @@ private theorem mul_le {x y : S} {c : ℝ} (hx : v x ≤ 1) (hy : v y ≤ c) :
 
 /-- The integral left inverse is contractive for every nonarchimedean
 ring seminorm bounded by one on the image of R. -/
-theorem inverse_le (P : R[X]) (N : ℕ) (w : Fin (k+1) → R) (φ : R →+* S)
+theorem inverse_le (P : R[X]) (N : ℕ) (w : Fin (k + 1) → R) (φ : R →+* S)
     (hna : IsNonarchimedean v) (hv : ∀ x, v (φ x) ≤ 1) (h : S[X]) :
     (inverse P N w φ h).gaussNorm v 1 ≤ h.gaussNorm v 1 := by
   have hc := h.gaussNorm_nonneg v zero_le_one
@@ -208,7 +210,7 @@ theorem inverse_le (P : R[X]) (N : ℕ) (w : Fin (k+1) → R) (φ : R →+* S)
   by_cases hi : i < N
   · let t : Fin N := ⟨i, hi⟩
     rw [show i = t.val from rfl, inverse_coeff]
-    exact sum_le hna hc fun _ _ => mul_le (hv _) (sum_le hna hc fun _ _ =>
+    exact sum_le hna hc fun _ _ ↦ mul_le (hv _) (sum_le hna hc fun _ _ ↦
       mul_le (hv _) (coeff_le v h _))
   · rw [coeff_eq_zero_of_degree_lt ((inverse_lt ..).trans_le
       (WithBot.coe_le_coe.mpr (not_lt.mp hi))), map_zero]
@@ -237,7 +239,7 @@ theorem product_eq (P : R[X]) (hk : P.coeff k = 1) (φ : R →+* S)
   have h' := inverse_le P (h.natDegree + 1) w φ hna hv (P.map φ * h)
   rwa [inverse_mul P w hw φ h hh] at h'
 
-theorem project_contractive (P : R[X]) (N : ℕ) (w : Fin (k+1) → R) (φ : R →+* S)
+theorem project_contractive (P : R[X]) (N : ℕ) (w : Fin (k + 1) → R) (φ : R →+* S)
     (hna : IsNonarchimedean v) (hv : ∀ x, v (φ x) ≤ 1) (h : S[X]) :
     (project P N w φ h).gaussNorm v 1 ≤ h.gaussNorm v 1 := by
   have hq := (product_le P φ hna hv (inverse P N w φ h)).trans (inverse_le P N w φ hna hv h)
@@ -250,7 +252,7 @@ theorem project_contractive (P : R[X]) (N : ℕ) (w : Fin (k+1) → R) (φ : R �
 
 /-- Best approximation by multiples with quotient of degree below N, simultaneously
 in every fibre and every valued extension thereof. -/
-theorem project_le (P : R[X]) (w : Fin (k+1) → R)
+theorem project_le (P : R[X]) (w : Fin (k + 1) → R)
     (hw : ∑ j, w j * (block P N j.val).det = 1)
     (φ : R →+* S) (hna : IsNonarchimedean v) (hv : ∀ x, v (φ x) ≤ 1)
     (h q : S[X]) (hq : q.degree < N) :

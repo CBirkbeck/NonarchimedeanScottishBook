@@ -24,7 +24,7 @@ local notation "T" => plus A B
 /-- The ring used to define the uniform completion is the integral subring of the
 canonical finite Huber pair, also when it differs from the power-bounded subring. -/
 theorem plus_integral : IsRingOfIntegralElements (T).toSubring := by
-  let P : Pair A := ⟨S,isRingOfIntegralElements_powerBoundedSubring A⟩
+  let P : Pair A := ⟨S, isRingOfIntegralElements_powerBoundedSubring A⟩
   let Q := P.finiteAlgebra B
   have he : (T).toSubring = Q.plus := by
     unfold Q
@@ -37,10 +37,10 @@ theorem plus_integral : IsRingOfIntegralElements (T).toSubring := by
       change algebraMap A B x.val ∈
         (integralClosure ((S).map (algebraMap A B)) B).toSubring
       exact isIntegral_algebraMap (A := B)
-        (x := (⟨_,x.val,x.property,rfl⟩ : (S).map (algebraMap A B)))
+        (x := (⟨_, x.val, x.property, rfl⟩ : (S).map (algebraMap A B)))
     · apply Subring.integralClosure_subring_le_iff.mpr
-      rintro _ ⟨x,hx,rfl⟩
-      exact isIntegral_algebraMap (A := B) (x := (⟨x,hx⟩ : S))
+      rintro _ ⟨x, hx, rfl⟩
+      exact isIntegral_algebraMap (A := B) (x := (⟨x, hx⟩ : S))
   exact he.symm ▸ Q.isRingOfIntegralElements
 
 end Content
@@ -53,7 +53,7 @@ local notation "S" => powerBoundedSubring A
 local notation "T" => plus A B
 local notation "j" => algebraMap (S) (T)
 
-theorem lattice_perfectoid (h : ∀ x : T, ∃ y : T, (p:T) ∣ x-y^p) :
+theorem lattice_perfectoid (h : ∀ x : T, ∃ y : T, (p : T) ∣ x - y ^ p) :
     IsIntegralPerfectoid p (T) := by
   let _ := moduleTopology A B
   let _ := IsModuleTopology.isTopologicalAddGroup A B
@@ -64,16 +64,17 @@ theorem lattice_perfectoid (h : ∀ x : T, ∃ y : T, (p:T) ∣ x-y^p) :
   have : IsTateRing B := IsTateRing.of_isModuleTopology (A := A)
   have := IsPerfectoidTateRing.isUniform p (R := A)
   have : IsUniform B := IsUniform.of_isModuleTopology_of_etale (A := A)
-  obtain ⟨hc,ht⟩ := (isNaturallyComplete_iff (A := A) (M := B)).mp
+  obtain ⟨hc, ht⟩ := (isNaturallyComplete_iff (A := A) (M := B)).mp
     IsNaturallyComplete.of_projective
   have hl := Content.plus_integral (A := A) (B := B)
-  obtain ⟨v,hv,hd,_⟩ := IsPerfectoidTateRing.exists_pseudoUniformizer (p := p) (R := A)
+  obtain ⟨v, hv, hd, _⟩ := IsPerfectoidTateRing.exists_pseudoUniformizer (p := p) (R := A)
   have hu : IsPseudoUniformizer ((j v).val) := hv.map (continuous_algebraMap A B)
   have : IsAdicComplete (Ideal.span {j v}) (T) := hl.isAdicComplete_span_singleton (j v) hu
   have hr : j v ∈ (T)⁰ := mem_nonZeroDivisors_of_injective
-    (show Function.Injective (algebraMap (T) B) from Subtype.val_injective) hu.isUnit.mem_nonZeroDivisors
+    (show Function.Injective
+      (algebraMap (T) B) from Subtype.val_injective) hu.isUnit.mem_nonZeroDivisors
   have hd' := map_dvd j hd
-  rw [map_pow,map_natCast] at hd'
+  rw [map_pow, map_natCast] at hd'
   apply IsIntegralPerfectoid.of_bijective_frobeniusModPow (hdvd := hd') hr
   constructor
   · rw [frobeniusModPow_injective_iff]
@@ -82,8 +83,8 @@ theorem lattice_perfectoid (h : ∀ x : T, ∃ y : T, (p:T) ∣ x-y^p) :
       (show IsUnit (algebraMap (T) B (j v)) from hu.isUnit)).mp hx
   · rw [frobeniusModPow_surjective_iff]
     intro x
-    obtain ⟨y,hy⟩ := h x
-    exact ⟨y,hd'.trans hy⟩
+    obtain ⟨y, hy⟩ := h x
+    exact ⟨y, hd'.trans hy⟩
 
 end ScottishTwenty
 end

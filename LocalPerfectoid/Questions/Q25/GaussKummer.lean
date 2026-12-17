@@ -19,14 +19,15 @@ local notation "G" => GaussFractionField (Fin n) C (fun _ ↦ 1)
 /-- Completion of the unit-radius Gauss field in n variables. -/
 abbrev GaussComplete := Completion G
 
-instance gauss_nontrivial : NontriviallyNormedField (GaussComplete C n) where
+instance instNontriviallyNormedFieldGaussComplete :
+    NontriviallyNormedField (GaussComplete C n) where
   non_trivial := by
-    obtain ⟨c,hc⟩ := NontriviallyNormedField.non_trivial (α := C)
-    exact ⟨(algebraMap C G c : G),by rwa [Completion.norm_coe,norm_algebraMap']⟩
+    obtain ⟨c, hc⟩ := NontriviallyNormedField.non_trivial (α := C)
+    exact ⟨(algebraMap C G c : G), by rwa [Completion.norm_coe, norm_algebraMap']⟩
 
 variable {C} [IsAlgClosed C] [CharZero C] {p : ℕ} [Fact p.Prime]
 
-theorem gauss_of_kummer (hp : ‖(p:C)‖ < 1)
+theorem gauss_of_kummer (hp : ‖(p : C)‖ < 1)
     (H : ∀ n : ℕ, KummerStep (GaussComplete C n) p) : GaussStable C := by
   intro n
   let G₀ := GaussFractionField (Fin n) C (fun _ ↦ 1)

@@ -2,6 +2,8 @@ module
 
 public import LocalPerfectoid.Questions.Q18.Descend
 
+/-! # Gluing finite étale algebras over a patching square -/
+
 @[expose] public section
 noncomputable section
 
@@ -20,19 +22,19 @@ variable {A B C D : Type} [CommRing A] [CommRing B] [CommRing C] [CommRing D]
 def matching (p : X →+* Z) (q : Y →+* Z) : Subring (X × Y) where
   carrier := {z | p z.1 = q z.2}
   mul_mem' := by
-    rintro ⟨x,y⟩ ⟨u,v⟩ (h : p x = q y) (h' : p u = q v)
-    change p (x*u) = q (y*v)
-    rw [map_mul,h,h',map_mul]
-  one_mem' := by change p 1 = q 1; rw [map_one,map_one]
+    rintro ⟨x, y⟩ ⟨u, v⟩ (h : p x = q y) (h' : p u = q v)
+    change p (x * u) = q (y * v)
+    rw [map_mul, h, h', map_mul]
+  one_mem' := by change p 1 = q 1; rw [map_one, map_one]
   add_mem' := by
-    rintro ⟨x,y⟩ ⟨u,v⟩ (h : p x = q y) (h' : p u = q v)
-    change p (x+u) = q (y+v)
-    rw [map_add,h,h',map_add]
-  zero_mem' := by change p 0 = q 0; rw [map_zero,map_zero]
+    rintro ⟨x, y⟩ ⟨u, v⟩ (h : p x = q y) (h' : p u = q v)
+    change p (x + u) = q (y + v)
+    rw [map_add, h, h', map_add]
+  zero_mem' := by change p 0 = q 0; rw [map_zero, map_zero]
   neg_mem' := by
-    rintro ⟨x,y⟩ (h : p x = q y)
+    rintro ⟨x, y⟩ (h : p x = q y)
     change p (-x) = q (-y)
-    rw [map_neg,h,map_neg]
+    rw [map_neg, h, map_neg]
 
 /-- Effective descent of finite étale algebras, with the two comparison maps
 and the equalizer property of their common source. -/
@@ -54,13 +56,13 @@ theorem glue (H : ExactSquare A B C D) (hp : UniversalPatching A B C D)
   let r : R →ₐ[A] Y := { (RingHom.snd X Y).comp R.subtype with commutes' := fun _ ↦ rfl }
   have hcomm (t) : p (l t) = q (r t) := t.property
   have hsep (s t) (hl : l s = l t) (hr : r s = r t) : s = t := Subtype.ext (Prod.ext hl hr)
-  have hglue (x y) (hxy : p x = q y) : ∃ t, l t = x ∧ r t = y := ⟨⟨(x,y),hxy⟩,rfl,rfl⟩
-  obtain ⟨e,he⟩ := ep
-  obtain ⟨f,hf⟩ := eq
-  obtain ⟨hfin,het,hl,hr⟩ := descend H hp hm l r e f
-    (fun t ↦ by rw [he,hf,hcomm]) hsep
-    (fun x y hxy ↦ hglue _ _ (by rwa [he,hf] at hxy))
-  exact ⟨R,inferInstance,inferInstance,l,r,hfin,het,hl,hr,hcomm,hsep,hglue⟩
+  have hglue (x y) (hxy : p x = q y) : ∃ t, l t = x ∧ r t = y := ⟨⟨(x, y), hxy⟩, rfl, rfl⟩
+  obtain ⟨e, he⟩ := ep
+  obtain ⟨f, hf⟩ := eq
+  obtain ⟨hfin, het, hl, hr⟩ := descend H hp hm l r e f
+    (fun t ↦ by rw [he, hf, hcomm]) hsep
+    (fun x y hxy ↦ hglue _ _ (by rwa [he, hf] at hxy))
+  exact ⟨R, inferInstance, inferInstance, l, r, hfin, het, hl, hr, hcomm, hsep, hglue⟩
 
 end ScottishEighteen.Patch
 end

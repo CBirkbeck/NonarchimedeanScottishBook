@@ -32,7 +32,7 @@ variable {e : A →+* D}
 
 omit [IsTateRing A] [IsTateRing D] [IsTopologicalRing A] [IsTopologicalRing D] in
 theorem LinearlySplit.embedding (h : LinearlySplit e) : IsEmbedding e := by
-  obtain ⟨he,r,hr,h1,hl⟩ := h
+  obtain ⟨he, r, hr, h1, hl⟩ := h
   exact IsEmbedding.of_leftInverse (fun a ↦ by simpa [h1] using hl a 1) hr he
 
 omit [IsTateRing D] in
@@ -40,7 +40,7 @@ theorem LinearlySplit.chart (h : LinearlySplit e)
     (c : RationalChart A) (P : PairOfDefinition A) (Q : PairOfDefinition D) :
     ∃ j : c.model P →+* (c.push e).model Q,
       LinearlySplit j ∧ ∀ a, j (c.ι P a) = (c.push e).ι Q (e a) := by
-  obtain ⟨he,r,hr,h1,hl⟩ := h
+  obtain ⟨he, r, hr, h1, hl⟩ := h
   let S := Localization.Away c.den
   let R := Localization.Away (e c.den)
   let T := c.nums
@@ -68,10 +68,10 @@ theorem LinearlySplit.chart (h : LinearlySplit e)
     · have hdc : Continuous (algebraMap D R) := by
         rw [Q.locUniformSpace_toTopologicalSpace]
         exact Q.continuous_algebraMap_locTopology M (e c.den) R hd
-      exact (hdc.comp he).congr (fun a => (hj a).symm)
+      exact (hdc.comp he).congr (fun a ↦ (hj a).symm)
     · intro f hf
       rw [Summand.map_divBy e c.den j hj]
-      exact Q.isPowerBounded_divBy_locUniformSpace M _ R hd (by rw [hM]; exact ⟨f,hf,rfl⟩)
+      exact Q.isPowerBounded_divBy_locUniformSpace M _ R hd (by rw [hM]; exact ⟨f, hf, rfl⟩)
   obtain ⟨l, lc, ll, lh⟩ := SplitNil.continuous_coords e r hl c.den j hj
     he hr P Q T M hM ha hd
   let j₀ := (Completion.coeRingHom : R →+* Completion R).comp j
@@ -86,10 +86,10 @@ theorem LinearlySplit.chart (h : LinearlySplit e)
   have heL (b : R) : L ↑b = ↑(l b) := AddMonoidHom.extension_coe _ _ _
   have heL' (b : D) : L ((c.push e).ι Q b) = c.ι P (r b) := by
     simp only [RationalChart.ι, PairOfDefinition.toCompletionLoc_apply]
-    exact (heL _).trans (congrArg (fun x : S => (x : Completion S)) (lc b))
-  refine ⟨J, ⟨hJ,L,hL,?_,?_⟩,?_⟩
+    exact (heL _).trans (congrArg (fun x : S ↦ (x : Completion S)) (lc b))
+  refine ⟨J, ⟨hJ, L, hL, ?_, ?_⟩, ?_⟩
   · have h := heL' 1
-    rw [map_one,h1,map_one] at h
+    rw [map_one, h1, map_one] at h
     exact h
   · change ∀ x : Completion S, ∀ y : Completion R, L (J x * y) = x * L y
     intro x y
@@ -98,7 +98,7 @@ theorem LinearlySplit.chart (h : LinearlySplit e)
     rw [heJ, ← Completion.coe_mul, heL, ll, Completion.coe_mul, heL]
   · intro a
     simp only [RationalChart.ι, PairOfDefinition.toCompletionLoc_apply]
-    exact (heJ _).trans (congrArg (fun x : R => (x : Completion R)) (hj a))
+    exact (heJ _).trans (congrArg (fun x : R ↦ (x : Completion R)) (hj a))
 
 variable [IsUniformAddGroup A] [CompleteSpace A]
 
@@ -110,8 +110,8 @@ theorem LinearlySplit.closed (h : LinearlySplit e) (hd : AllLaurentClosed D) :
   have hneg := h.chart (neg f) P Q
   rw [pos_push] at hpos
   rw [neg_push] at hneg
-  obtain ⟨j,hj,ej⟩ := hpos
-  obtain ⟨k,hk,ek⟩ := hneg
+  obtain ⟨j, hj, ej⟩ := hpos
+  obtain ⟨k, hk, ek⟩ := hneg
   let a := ((pos f).ι P).prod ((neg f).ι P)
   let b := ((pos (e f)).ι Q).prod ((neg (e f)).ι Q)
   have hb : IsEmbedding b := (hd Q (e f) ((neg (e f)).hden Q)).isEmbedding
@@ -146,15 +146,15 @@ to be defined on the original rings. -/
 theorem sheafy_of_linearlySplit [T2Space A] [IsUniformAddGroup D] [CompleteSpace D] [T2Space D]
     (h : LinearlySplit e) (hd : C D) : IsSheafyRing A := by
   apply sheafy_of_closed (C := SummandOf C)
-  · rintro S _ _ _ _ ⟨R,_,_,_,_,_,_,_,j,hj,hR⟩ P c
+  · rintro S _ _ _ _ ⟨R, _, _, _, _, _, _, _, j, hj, hR⟩ P c
     obtain ⟨Q⟩ := IsHuberRing.nonempty_pairOfDefinition (A := R)
-    obtain ⟨k,hk,_⟩ := hj.chart c P Q
-    exact ⟨_,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
-      inferInstance,inferInstance,k,hk,step hR Q (c.push j)⟩
-  · rintro S _ _ _ _ _ _ _ ⟨R,_,_,_,_,_,_,_,j,hj,hR⟩
+    obtain ⟨k, hk, _⟩ := hj.chart c P Q
+    exact ⟨_, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+      inferInstance, inferInstance, k, hk, step hR Q (c.push j)⟩
+  · rintro S _ _ _ _ _ _ _ ⟨R, _, _, _, _, _, _, _, j, hj, hR⟩
     exact hj.closed (test hR)
-  · exact ⟨D,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
-      inferInstance,inferInstance,e,h,hd⟩
+  · exact ⟨D, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+      inferInstance, inferInstance, e, h, hd⟩
 
 end Descent
 end LocalPerfectoid.ScottishBook

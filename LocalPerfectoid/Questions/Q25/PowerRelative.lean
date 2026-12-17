@@ -30,18 +30,18 @@ include hi hf in
 theorem regular_image {x : C} (hx : x ≠ 0) : ρ x ∈ nonZeroDivisors D := by
   have := tate_domain K n
   have hf' : g.toRingHom.Finite := hf
-  have hg {a : T} (ha : a ≠ 0) {b : A} (h : g a*b=0) : b=0 :=
+  have hg {a : T} (ha : a ≠ 0) {b : A} (h : g a * b = 0) : b = 0 :=
     (mul_eq_zero.mp h).resolve_left ((map_ne_zero_iff g hi).mpr ha)
   have hr (y : D) (hy : ρ x * y = 0) : y = 0 :=
     ((g.reductionMap_mul_eq_zero_iff isAffinoidAlgebra_tate hA
       hf'.to_isIntegral hg x y).mp hy).resolve_left hx
-  exact mem_nonZeroDivisors_iff.mpr ⟨hr,fun y hy ↦ hr y (by rwa [mul_comm])⟩
+  exact mem_nonZeroDivisors_iff.mpr ⟨hr, fun y hy ↦ hr y (by rwa [mul_comm])⟩
 
 theorem finite_component {B E : Type} [CommRing B] [CommRing E] (φ : B →+* E)
     (hφ : φ.Finite) (hr : ∀ {x}, x ≠ 0 → φ x ∈ nonZeroDivisors E) (j : minimalPrimes E) :
     ∃ u : B →+* (E ⧸ j.val), Injective u ∧ u.Finite := by
   let u := (Ideal.Quotient.mk j.val).comp φ
-  refine ⟨u,?_, (RingHom.Finite.of_surjective _
+  refine ⟨u, ?_, (RingHom.Finite.of_surjective _
     (Ideal.Quotient.mk_surjective (I := j.val))).comp hφ⟩
   rw [injective_iff_map_eq_zero]
   intro x hx
@@ -51,21 +51,21 @@ theorem finite_component {B E : Type} [CommRing B] [CommRing E] (φ : B →+* E)
 
 include hA hi hf in
 theorem regular_multiple {a : A} (ha : a ≠ 0) :
-    ∃ h : powerBoundedSubring A, IsLeftRegular (r h) ∧ a ∣ (h:A) := by
-  obtain ⟨b,hb,hdiv⟩ := divides_map g.toRingHom hf a ha
+    ∃ h : powerBoundedSubring A, IsLeftRegular (r h) ∧ a ∣ (h : A) := by
+  obtain ⟨b, hb, hdiv⟩ := divides_map g.toRingHom hf a ha
   have hT : IsAffinoidAlgebra K T := isAffinoidAlgebra_tate
-  obtain ⟨c,hc,_⟩ := normalise hT b
+  obtain ⟨c, hc, _⟩ := normalise hT b
     (by rw [TauCeti.MvPowerSeries.supSeminorm_eq_norm]; exact norm_pos_iff.mpr hb)
-  let v : powerBoundedSubring T := ⟨c*b,mem_powerBoundedSubring.mpr
+  let v : powerBoundedSubring T := ⟨c * b, mem_powerBoundedSubring.mpr
     (hT.isPowerBounded_iff_supSeminorm_le_one.mpr hc.le)⟩
   have hv : Ideal.Quotient.mk (topologicallyNilpotentIdeal T) v ≠ 0 := fun h ↦
     hc.ge.not_gt (hT.mem_topologicallyNilpotentIdeal_iff_supSeminorm_lt_one.mp
       (Ideal.Quotient.eq_zero_iff_mem.mp h))
-  refine ⟨g.powerBoundedMap hT hA v,?_,?_⟩
+  refine ⟨g.powerBoundedMap hT hA v, ?_, ?_⟩
   · rw [← AlgHom.reductionMap_mk]
     exact (isRegular_iff_mem_nonZeroDivisors.mpr (regular_image hA g hi hf hv)).left
   · rw [AlgHom.coe_powerBoundedMap]
-    change a ∣ g (c*b)
+    change a ∣ g (c * b)
     rw [map_mul]
     exact dvd_mul_of_dvd_right hdiv _
 

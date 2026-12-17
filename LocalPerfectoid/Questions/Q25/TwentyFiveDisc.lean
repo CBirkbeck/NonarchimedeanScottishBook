@@ -40,7 +40,8 @@ def poly : MvPolynomial I 𝒪[K] →+* T° :=
   liftIntegral.toRingHom.comp (polynomialToRestricted (fun _ : I ↦ 1)).toRingHom
 
 theorem poly_apply (g : MvPolynomial I 𝒪[K]) :
-    poly g = liftIntegral (K := K) (I := I) (polynomialToRestricted (R := 𝒪[K]) (fun _ : I ↦ 1) g) := by
+    poly g = liftIntegral (K := K) (I := I) (polynomialToRestricted (R := 𝒪[K])
+    (fun _ : I ↦ 1) g) := by
   rfl
 
 theorem lift_val (y : Tint) : (liftIntegral y : T) = (restrictedIntegerEquiv y : T) := by
@@ -77,14 +78,14 @@ def red : T° →+* MvPolynomial I 𝓀[K] :=
 theorem red_surj : Function.Surjective (red (I := I) (K := K)) :=
   restrictedReduction_surjective.comp (RingEquiv.surjective _)
 
-theorem red_zero_iff (a : T°) : red a = 0 ↔ ‖(a:T)‖ < 1 :=
+theorem red_zero_iff (a : T°) : red a = 0 ↔ ‖(a : T)‖ < 1 :=
   restrictedReduction_eq_zero_iff
 
 theorem red_poly (g : MvPolynomial I 𝒪[K]) :
-    red (poly g) = g.map (IsLocalRing.residue 𝒪[K]) :=
-  by
+    red (poly g) = g.map (IsLocalRing.residue 𝒪[K]) := by
     rw [poly_apply, red, RingHom.comp_apply]
-    change restrictedReduction (restrictedIntegerEquiv (K := K) (σ := I) (polynomialToRestricted (R := 𝒪[K]) (fun _ : I ↦ 1) g)) = _
+    change restrictedReduction (restrictedIntegerEquiv (K := K) (σ := I)
+      (polynomialToRestricted (R := 𝒪[K]) (fun _ : I ↦ 1) g)) = _
     rw [polynomialToRestricted_apply]
     exact restrictedReduction_restrictedIntegerEquiv g
 
@@ -95,13 +96,13 @@ theorem red_constant (a : 𝒪[K]) :
 theorem red_coord (i : I) : red (coord i : T°) = MvPolynomial.X i := by
   rw [coord, red_poly, MvPolynomial.map_X]
 
-private theorem divides_of_norm (w : 𝒪[K]) (hw : 0 < ‖(w:K)‖) (x : T°)
-    (h : ‖(x:T)‖ ≤ ‖(w:K)‖) : constant w ∣ x := by
+private theorem divides_of_norm (w : 𝒪[K]) (hw : 0 < ‖(w : K)‖) (x : T°)
+    (h : ‖(x : T)‖ ≤ ‖(w : K)‖) : constant w ∣ x := by
   have hu : IsUnit (constant (I := I) w : T) := by
     rw [constant_coe]
     exact (isUnit_iff_ne_zero.mpr (norm_pos_iff.mp hw)).map _
-  let b := (↑hu.unit⁻¹ : T) * (x:T)
-  have he : (constant (I := I) w : T) * b = (x:T) := by
+  let b := (↑hu.unit⁻¹ : T) * (x : T)
+  have he : (constant (I := I) w : T) * b = (x : T) := by
     unfold b
     rw [← mul_assoc, hu.mul_val_inv, one_mul]
   have h1 : ‖b‖ ≤ 1 := by
@@ -110,7 +111,7 @@ private theorem divides_of_norm (w : 𝒪[K]) (hw : 0 < ‖(w:K)‖) (x : T°)
   exact ⟨⟨b, powerBoundedSubring_eq_unitClosedBall.ge (Subring.mem_unitClosedBall.mpr h1)⟩,
     Subtype.ext he.symm⟩
 
-theorem generate (w : 𝒪[K]) (hw : 0 < ‖(w:K)‖) :
+theorem generate (w : 𝒪[K]) (hw : 0 < ‖(w : K)‖) :
     Subring.closure (Set.range (constant (I := I) (K := K)) ∪ Set.range coord ∪
       {x | constant w ∣ x}) = ⊤ := by
   let U := Subring.closure (Set.range (constant (I := I) (K := K)) ∪ Set.range coord ∪
@@ -139,9 +140,9 @@ variable [CompleteSpace K] [Fintype I]
 variable (p : ℕ) [hp : Fact p.Prime] [IsPerfectoidField p K]
 
 private theorem choose_scalar (e : I → T°) (he : ∀ i, red (e i) = 0) :
-    ∃ a : 𝒪[K], 0 < ‖(a:K)‖ ∧ ‖(a:K)‖ < 1 ∧ ‖(p:K)‖ ≤ ‖(a:K)‖ ^ p ∧
-      ∀ i, ‖(e i:T)‖ ≤ ‖(a:K)‖ ^ p := by
-  let g : Option I → ℝ := fun o ↦ o.elim ‖(p:K)‖ fun i ↦ ‖(e i:T)‖
+    ∃ a : 𝒪[K], 0 < ‖(a : K)‖ ∧ ‖(a : K)‖ < 1 ∧ ‖(p : K)‖ ≤ ‖(a : K)‖ ^ p ∧
+      ∀ i, ‖(e i : T)‖ ≤ ‖(a : K)‖ ^ p := by
+  let g : Option I → ℝ := fun o ↦ o.elim ‖(p : K)‖ fun i ↦ ‖(e i : T)‖
   let m := Finset.univ.sup' Finset.univ_nonempty g
   have hm : m < 1 := by
     refine (Finset.sup'_lt_iff _).mpr ?_
@@ -163,16 +164,18 @@ def reductionMap : MvPolynomial I 𝓀[K] →ₐ[𝓀[K]] MvPolynomial I 𝓀[K]
 
 omit [Fintype I] [CompleteSpace K] in
 include hσ in
-theorem red_compat (x : T°) : red (I := I) (K := K) (σ x) = reductionMap (K := K) (I := I) σ (red x) := by
+theorem red_compat (x : T°) : red (I := I) (K := K) (σ x) = reductionMap (K := K) (I := I) σ
+    (red x) := by
   obtain ⟨a, ha, hb⟩ := NormedField.exists_norm_lt_one K
   let u : 𝒪[K] := ⟨a, Valued.integer.mem_iff_norm_le_one.mpr hb.le⟩
   have hu : red (constant u : T°) = 0 := by
     rw [red_zero_iff, constant_coe, norm_algebraMap_isRestrictedSubring]
     exact hb
-  let E := ((red (K := K) (I := I)).comp σ).eqLocus ((reductionMap (K := K) (I := I) σ).toRingHom.comp red)
+  let E := ((red (K := K) (I := I)).comp σ).eqLocus
+    ((reductionMap (K := K) (I := I) σ).toRingHom.comp red)
   have htop : ⊤ ≤ E := by
     rw [← generate (I := I) u ha, Subring.closure_le]
-    rintro y ((⟨c,rfl⟩|⟨i,rfl⟩)|⟨b,rfl⟩)
+    rintro y ((⟨c, rfl⟩ | ⟨i, rfl⟩) | ⟨b, rfl⟩)
     · change red (σ (constant c)) = reductionMap (K := K) (I := I) σ (red (constant c))
       rw [hσ, red_constant]
       exact (MvPolynomial.aeval_C _ _).symm
@@ -185,10 +188,11 @@ theorem red_compat (x : T°) : red (I := I) (K := K) (σ x) = reductionMap (K :=
 local instance tateRing : IsTateRing T := IsTateRing.of_normedAlgebra K T
 
 include hσ in
-theorem data : ReductionData (A := T) p σ (red (K := K) (I := I)) (reductionMap (K := K) (I := I) σ).toRingHom coord := by
+theorem data : ReductionData (A := T) p σ (red (K := K) (I := I))
+    (reductionMap (K := K) (I := I) σ).toRingHom coord := by
   refine ⟨red_surj, red_compat σ hσ, ?_⟩
   intro e he
-  obtain ⟨a,ha,hb,hc,he'⟩ := choose_scalar p e he
+  obtain ⟨a, ha, hb, hc, he'⟩ := choose_scalar p e he
   have hu : IsPseudoUniformizer (constant (I := I) a : T) := by
     rw [constant_coe]
     exact (isPseudoUniformizer_iff_norm_lt_one.mpr ⟨norm_pos_iff.mp ha, hb⟩).map
@@ -198,7 +202,7 @@ theorem data : ReductionData (A := T) p σ (red (K := K) (I := I)) (reductionMap
     exact hb
   have hpos : 0 < ‖((a ^ p : 𝒪[K]) : K)‖ := by
     rw [Subring.coe_pow, norm_pow]; exact pow_pos ha _
-  have hdiv : (constant a : T°)^p ∣ (p:T°) := by
+  have hdiv : (constant a : T°) ^ p ∣ (p : T°) := by
     rw [← map_pow]
     apply divides_of_norm _ hpos
     rw [Subring.coe_pow, norm_pow, Subring.coe_natCast, ← map_natCast (algebraMap K T),
@@ -213,9 +217,9 @@ theorem data : ReductionData (A := T) p σ (red (K := K) (I := I)) (reductionMap
   · rw [← map_pow]
     exact generate _ hpos
   · rintro _ ⟨c, rfl⟩
-    obtain ⟨y,hy⟩ := IsPerfectoidTateRing.exists_natCast_dvd_sub_pow (p := p)
+    obtain ⟨y, hy⟩ := IsPerfectoidTateRing.exists_natCast_dvd_sub_pow (p := p)
       (powerBoundedSubringEquivInteger.symm c)
-    refine ⟨hσ c,constant (powerBoundedSubringEquivInteger y),hdiv.trans ?_⟩
+    refine ⟨hσ c, constant (powerBoundedSubringEquivInteger y), hdiv.trans ?_⟩
     have h := map_dvd (constant (I := I)) (map_dvd powerBoundedSubringEquivInteger hy)
     simpa only [map_natCast, map_sub, map_pow, RingEquiv.apply_symm_apply] using h
 
@@ -228,7 +232,7 @@ theorem residue_char : CharP 𝓀[K] p := by
 theorem residue_perfect [CharP 𝓀[K] p] : PerfectRing 𝓀[K] p := by
   apply PerfectRing.ofSurjective
   intro x
-  obtain ⟨c,rfl⟩ := IsLocalRing.residue_surjective (R := 𝒪[K]) x
+  obtain ⟨c, rfl⟩ := IsLocalRing.residue_surjective (R := 𝒪[K]) x
   obtain ⟨a, b, hb⟩ := IsPerfectoidTateRing.exists_natCast_dvd_sub_pow (p := p)
     (powerBoundedSubringEquivInteger.symm c)
   let u := (IsLocalRing.residue 𝒪[K]).comp powerBoundedSubringEquivInteger.toRingHom
@@ -250,7 +254,7 @@ theorem reduction_injective : Function.Injective (reductionMap (I := I) (K := K)
   obtain ⟨y, rfl⟩ := red_surj x
   rw [← red_compat σ hσ] at hx
   have h := (red_zero_iff _).mp hx
-  obtain ⟨a,ha,hb,hc⟩ := NormedField.exists_lt_norm_pow_of_forall_exists_one_lt_norm_lt
+  obtain ⟨a, ha, hb, hc⟩ := NormedField.exists_lt_norm_pow_of_forall_exists_one_lt_norm_lt
     (𝕜 := K) (fun _ ↦ IsPerfectoidField.exists_one_lt_norm_lt p) h 1
   rw [pow_one] at hc
   let w : 𝒪[K] := ⟨a, Valued.integer.mem_iff_norm_le_one.mpr hb.le⟩
@@ -259,7 +263,7 @@ theorem reduction_injective : Function.Injective (reductionMap (I := I) (K := K)
     exact (isUnit_iff_ne_zero.mpr (norm_pos_iff.mp ha)).map _
   have hd := map_dvd (P.level 1) (divides_of_norm w ha (σ y) hc.le)
   rw [P.fixed (hσ w), show P.level 1 (σ y) = P.level 0 y from Subtype.ext (P.transition 0 y)] at hd
-  obtain ⟨b,hb'⟩ := P.reflect 0 hu hd
+  obtain ⟨b, hb'⟩ := P.reflect 0 hu hd
   have hz : red (constant w : T°) = 0 := by
     rw [red_zero_iff, constant_coe, norm_algebraMap_isRestrictedSubring]
     exact hb
@@ -291,6 +295,7 @@ theorem perfectoid_of_small_linear [Unique I] (c : 𝒪[K]) (hc : ‖(c : K)‖ 
   rw [Fintype.card_unique, pow_one]
   change MvPolynomial.pderiv i (reductionMap (I := I) (K := K) σ (MvPolynomial.X a)) = 0
   rw [reductionMap, MvPolynomial.aeval_X, ht, map_sub, map_mul, hz, zero_mul, sub_zero,
-    map_pow, MvPolynomial.pderiv_pow, CharP.cast_eq_zero (MvPolynomial I 𝓀[K]) p, zero_mul, zero_mul]
+    map_pow, MvPolynomial.pderiv_pow, CharP.cast_eq_zero (MvPolynomial I 𝓀[K]) p, zero_mul,
+    zero_mul]
 
 end ScottishTwentyFive.Disc

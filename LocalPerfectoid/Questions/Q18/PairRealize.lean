@@ -30,7 +30,8 @@ def SheafyStages : Prop :=
 
 theorem sheafyStages_of_strong [IsStronglyNoetherian A] : SheafyStages S := by
   intro D _ _ _ _ _ _ _ T f hf
-  have := hf.isFinite.isTopologicallyFiniteType.isTopologicallyFiniteType_toRingHom.isStronglyNoetherian
+  have :=
+    hf.isFinite.isTopologicallyFiniteType.isTopologicallyFiniteType_toRingHom.isStronglyNoetherian
   exact isSheafyForEveryPresentation_of_isStronglyNoetherian T.isRingOfIntegralElements
 
 variable (h : SheafyStages S)
@@ -53,7 +54,7 @@ theorem space_hom (B : CommAlgCat.FiniteEtale.{0} A) : (space S h B).hom =
 
 def spaceMap (f : B ⟶ C) : space S h C ⟶ space S h B :=
   Over.homMk (comapOfPair (chartSheaf S h B) (chartSheaf S h C) (lift S f)) (by
-    rw [space_hom,space_hom,← comapOfPair_comp,lift_comp])
+    rw [space_hom, space_hom, ← comapOfPair_comp, lift_comp])
 
 theorem spaceMap_left (f : B ⟶ C) :
     (spaceMap S h f).left = comapOfPair (chartSheaf S h B) (chartSheaf S h C) (lift S f) :=
@@ -66,30 +67,30 @@ def realize : (CommAlgCat.FiniteEtale.{0} A)ᵒᵖ ⥤ Over (ofPair S (baseSheaf
     apply Over.OverMorphism.ext
     have e : lift S (𝟙 X.unop) = Pair.Hom.id (pair S X.unop) := by
       apply Pair.Hom.ext
-      rw [lift,Pair.finiteAlgebra.lift_toRingHom,Pair.Hom.toRingHom_id]
+      rw [lift, Pair.finiteAlgebra.lift_toRingHom, Pair.Hom.toRingHom_id]
       rfl
-    rw [spaceMap_left,Over.id_left]
+    rw [spaceMap_left, Over.id_left]
     change comapOfPair _ _ (lift S (𝟙 X.unop)) = _
-    rw [e,comapOfPair_id]
+    rw [e, comapOfPair_id]
     rfl
   map_comp {X Y Z} f g := by
     apply Over.OverMorphism.ext
     have e : lift S (g.unop ≫ f.unop) = (lift S f.unop).comp (lift S g.unop) := by
       apply Pair.Hom.ext
-      simp only [lift,Pair.Hom.toRingHom_comp,Pair.finiteAlgebra.lift_toRingHom]
+      simp only [lift, Pair.Hom.toRingHom_comp, Pair.finiteAlgebra.lift_toRingHom]
       rfl
-    rw [spaceMap_left,Over.comp_left,spaceMap_left,spaceMap_left,← comapOfPair_comp]
-    rw [unop_comp,e]
+    rw [spaceMap_left, Over.comp_left, spaceMap_left, spaceMap_left, ← comapOfPair_comp]
+    rw [unop_comp, e]
 
 instance : (realize S h).Faithful where
   map_injective {X Y} f g he := by
     have hh : (spaceMap S h f.unop).left = (spaceMap S h g.unop).left :=
       congrArg Over.Hom.left he
-    rw [spaceMap_left,spaceMap_left] at hh
+    rw [spaceMap_left, spaceMap_left] at hh
     have he' := congrArg (ofPairHomEquiv (chartSheaf S h Y.unop) (chartSheaf S h X.unop)) hh
-    rw [ofPairHomEquiv_comapOfPair,ofPairHomEquiv_comapOfPair] at he'
+    rw [ofPairHomEquiv_comapOfPair, ofPairHomEquiv_comapOfPair] at he'
     have hφ := congrArg Pair.Hom.toRingHom he'
-    simp only [lift,Pair.finiteAlgebra.lift_toRingHom] at hφ
+    simp only [lift, Pair.finiteAlgebra.lift_toRingHom] at hφ
     apply Quiver.Hom.unop_inj
     apply InducedCategory.hom_ext
     apply CommAlgCat.hom_ext
@@ -102,23 +103,24 @@ instance : (realize S h).Full where
     have hw : ψ.comp (baseMap S Y.unop) = baseMap S X.unop := by
       let hs := baseSheaf S h
       have e := congrArg (ofPairHomEquiv hs (chartSheaf S h X.unop)) (Over.w f)
-      rw [space_hom,space_hom,ofPairHomEquiv_comp,ofPairHomEquiv_comapOfPair,
+      rw [space_hom, space_hom, ofPairHomEquiv_comp, ofPairHomEquiv_comapOfPair,
         ofPairHomEquiv_comapOfPair] at e
       exact e
     let χ := baseMap S X.unop
     let e := Pair.finiteAlgebra.homEquiv (B := Y.unop.obj) χ
       (Pair.finiteAlgebra.algebraHom_toRingHom _ _)
-    let g : Y.unop ⟶ X.unop := ObjectProperty.homMk (CommAlgCat.ofHom (e ⟨ψ,hw⟩))
+    let g : Y.unop ⟶ X.unop := ObjectProperty.homMk (CommAlgCat.ofHom (e ⟨ψ, hw⟩))
     have hψ : lift S g = ψ := by
-      change Pair.finiteAlgebra.lift χ _ (e ⟨ψ,hw⟩) = ψ
+      change Pair.finiteAlgebra.lift χ _ (e ⟨ψ, hw⟩) = ψ
       rw [← Pair.finiteAlgebra.homEquiv_symm_apply]
-      exact congrArg Subtype.val (e.symm_apply_apply ⟨ψ,hw⟩)
-    refine ⟨g.op,Over.OverMorphism.ext ?_⟩
+      exact congrArg Subtype.val (e.symm_apply_apply ⟨ψ, hw⟩)
+    refine ⟨g.op, Over.OverMorphism.ext ?_⟩
     change (spaceMap S h g).left = f.left
-    rw [spaceMap_left,hψ]
+    rw [spaceMap_left, hψ]
     exact comapOfPair_ofPairHomEquiv _ _ _
 
-theorem in_image_aux (C : CommAlgCat.FiniteEtale A) {D : Type} [CommRing D] [TopologicalSpace D] [IsTopologicalRing D]
+theorem in_image_aux (C : CommAlgCat.FiniteEtale A) {D : Type} [CommRing D] [TopologicalSpace D]
+    [IsTopologicalRing D]
     [IsHuberRing D] {T : Pair D} (hT : IsSheafyForEveryPresentation T.plus)
     (φ : S.Hom T) (hφ : φ.IsFiniteEtale)
     (i : C.obj →+* D) (j : D →+* C.obj)
@@ -127,28 +129,28 @@ theorem in_image_aux (C : CommAlgCat.FiniteEtale A) {D : Type} [CommRing D] [Top
     (hij : i.comp j = RingHom.id D) (hji : j.comp i = RingHom.id C.obj) :
     (realize S h).essImage (Over.mk (comapOfPair
       (baseSheaf S h) hT φ)) := by
-  obtain ⟨u,hu⟩ := (Pair.finiteAlgebra.isFiniteEtale_algebraHom S C.obj).exists_hom φ i hi
-  obtain ⟨v,hv⟩ := hφ.exists_hom (baseMap S C) j hj
+  obtain ⟨u, hu⟩ := (Pair.finiteAlgebra.isFiniteEtale_algebraHom S C.obj).exists_hom φ i hi
+  obtain ⟨v, hv⟩ := hφ.exists_hom (baseMap S C) j hj
   have huv : u.comp v = Pair.Hom.id T := by
     apply Pair.Hom.ext
-    rw [Pair.Hom.toRingHom_comp,hu,hv,Pair.Hom.toRingHom_id]
+    rw [Pair.Hom.toRingHom_comp, hu, hv, Pair.Hom.toRingHom_id]
     exact hij
   have hvu : v.comp u = Pair.Hom.id (pair S C) := by
     apply Pair.Hom.ext
-    rw [Pair.Hom.toRingHom_comp,hu,hv,Pair.Hom.toRingHom_id]
+    rw [Pair.Hom.toRingHom_comp, hu, hv, Pair.Hom.toRingHom_id]
     exact hji
   have hc : v.comp φ = baseMap S C := by
     apply Pair.Hom.ext
-    rw [Pair.Hom.toRingHom_comp,hv,hj]
+    rw [Pair.Hom.toRingHom_comp, hv, hj]
   let e : ofPair (pair S C) (chartSheaf S h C) ≅ ofPair T hT :=
     { hom := comapOfPair hT (chartSheaf S h C) v
       inv := comapOfPair (chartSheaf S h C) hT u
-      hom_inv_id := by rw [← comapOfPair_comp,hvu,comapOfPair_id]
-      inv_hom_id := by rw [← comapOfPair_comp,huv,comapOfPair_id] }
-  refine ⟨op C,⟨Over.isoMk e ?_⟩⟩
+      hom_inv_id := by rw [← comapOfPair_comp, hvu, comapOfPair_id]
+      inv_hom_id := by rw [← comapOfPair_comp, huv, comapOfPair_id] }
+  refine ⟨op C, ⟨Over.isoMk e ?_⟩⟩
   change comapOfPair hT (chartSheaf S h C) v ≫ comapOfPair
     (baseSheaf S h) hT φ = _
-  rw [← comapOfPair_comp,hc]
+  rw [← comapOfPair_comp, hc]
   rfl
 
 /-- This category contains the spectrum of *every* finite étale Huber
@@ -161,11 +163,11 @@ theorem in_image {D : Type} [CommRing D] [TopologicalSpace D] [IsTopologicalRing
   let := φ.toRingHom.toAlgebra
   have hf : Module.Finite A D := hφ.finite
   have he : Algebra.Etale A D := RingHom.etale_algebraMap.mp hφ.etale
-  let C : CommAlgCat.FiniteEtale A := ⟨CommAlgCat.of A D,hf,he⟩
+  let C : CommAlgCat.FiniteEtale A := ⟨CommAlgCat.of A D, hf, he⟩
   apply in_image_aux S h C hT φ hφ (RingHom.id D) (RingHom.id D)
-  · rw [baseMap,Pair.finiteAlgebra.algebraHom_toRingHom]
+  · rw [baseMap, Pair.finiteAlgebra.algebraHom_toRingHom]
     rfl
-  · rw [baseMap,Pair.finiteAlgebra.algebraHom_toRingHom]
+  · rw [baseMap, Pair.finiteAlgebra.algebraHom_toRingHom]
     rfl
   · rfl
   · rfl

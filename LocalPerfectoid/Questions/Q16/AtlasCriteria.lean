@@ -18,7 +18,7 @@ open TauCeti CategoryTheory Site Set ScottishSixteen.Twisted
 
 theorem ideal_away (J : Set ℕ) : SupportIdeal (away J) where
   fin hs := hs.inter_of_left _
-  lower h hs := Set.Finite.subset hs (fun _ hx ↦ ⟨h hx.1,hx.2⟩)
+  lower h hs := Set.Finite.subset hs (fun _ hx ↦ ⟨h hx.1, hx.2⟩)
   union := by
     intro S T hs ht
     change ((S ∪ T) ∩ J).Finite
@@ -32,12 +32,12 @@ theorem atlas_tests : Tests (c (J := vTopology p) p F) (fun Y ↦ Nonempty (Atla
   geometric := by
     rintro Y ⟨M⟩ a b h
     exact Atlas.geometric p M F a b h
-  models J := ⟨vGluing p F _ (ideal_away J),gluing_atlas p F (ideal_away J)
-    ((realized_iff_top (ideal_away J)).mp (realized_iff.mpr ⟨J,rfl⟩))⟩
+  models J := ⟨vGluing p F _ (ideal_away J), gluing_atlas p F (ideal_away J)
+    ((realized_iff_top (ideal_away J)).mp (realized_iff.mpr ⟨J, rfl⟩))⟩
 
 theorem atlas_iff (I : Sys) (hI : SupportIdeal I) :
     Nonempty (Atlas (vGluing p F I hI).Q) ↔ HasTop I := by
-  refine ⟨?_,gluing_atlas p F hI⟩
+  refine ⟨?_, gluing_atlas p F hI⟩
   rintro ⟨M⟩
   by_contra hn
   exact (no_atlas p F hI hn).false M
@@ -60,10 +60,10 @@ theorem strict_separation_action :
       ∃ (Q : Sheaf (vTopology p) (Type 1))
         (q : (space p).obj (actionSpace F p omitted) ⟶ Q),
         UniversalQuotient (fun _ ↦ True) ((space p).map σ) q ∧ ¬ HasPresentation Q := by
-  obtain ⟨σ,hσ,hl,hr⟩ := involution F p omitted
-  obtain ⟨q,hq,_⟩ := v_quotient p F omitted omitted_ideal σ hl hr
-  exact ⟨σ,hσ,action_nontrivial F p omitted (fun h ↦ h Filter.univ_mem) omitted_ideal σ hl,
-    hasPresentation_affinoid _,projection_universal p F σ hl hr,_,q,hq,no_presentation p F⟩
+  obtain ⟨σ, hσ, hl, hr⟩ := involution F p omitted
+  obtain ⟨q, hq, _⟩ := v_quotient p F omitted omitted_ideal σ hl hr
+  exact ⟨σ, hσ, action_nontrivial F p omitted (fun h ↦ h Filter.univ_mem) omitted_ideal σ hl,
+    hasPresentation_affinoid _, projection_universal p F σ hl hr, _, q, hq, no_presentation p F⟩
 
 end ScottishSixteen.Support.Perf
 end

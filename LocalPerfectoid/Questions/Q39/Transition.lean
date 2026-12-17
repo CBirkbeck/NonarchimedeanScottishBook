@@ -20,7 +20,6 @@ universe v
 variable {B : Type v} [CommRing B] {R : Subring B} {π : R}
   {i j k : Model π}
 
-
 /-- Uniqueness on an affine chart when its denominator is regular in the target. -/
 theorem chart_unique {T : Type*} [CommRing T] (ρ : R →+* T) (d : i.I)
     (hr : IsRegular (ρ d.val)) (f g : C d →+* T)
@@ -28,11 +27,11 @@ theorem chart_unique {T : Type*} [CommRing T] (ρ : R →+* T) (d : i.I)
     (hg : ∀ a, g (algebraMap R (C d) a) = ρ a) : f = g := by
   apply RingHom.ext
   intro z
-  obtain ⟨m,a,_,he⟩ := Ideal.exists_pow_mul_eq_algebraMap_affineBlowup d.property z
+  obtain ⟨m, a, _, he⟩ := Ideal.exists_pow_mul_eq_algebraMap_affineBlowup d.property z
   have h := congrArg f he
   have h' := congrArg g he
-  rw [map_mul,map_pow,hf,hf] at h
-  rw [map_mul,map_pow,hg,hg] at h'
+  rw [map_mul, map_pow, hf, hf] at h
+  rw [map_mul, map_pow, hg, hg] at h'
   exact (hr.pow m).left (h.trans h'.symm)
 
 /-- Maps on the actual local ring are determined by R, provided that
@@ -50,9 +49,9 @@ variable {x : Fibre i} {y : Fibre j} (n : ℕ)
 /-- Reduction of an R-compatible map of local rings. -/
 def reduceAt (f : At x →+* At y) (hf : ∀ a, f (x.scalar a) = y.scalar a) :
     Residue n x →+* Residue n y :=
-  Ideal.quotientMap (Ideal.span {y.scalar π^n}) f
-    (I := Ideal.span {x.scalar π^n}) (by
-      rw [Ideal.span_singleton_le_iff_mem,Ideal.mem_comap,map_pow,hf]
+  Ideal.quotientMap (Ideal.span {y.scalar π ^ n}) f
+    (I := Ideal.span {x.scalar π ^ n}) (by
+      rw [Ideal.span_singleton_le_iff_mem, Ideal.mem_comap, map_pow, hf]
       exact Ideal.subset_span (Set.mem_singleton _))
 
 theorem reduceAt_quotient (f : At x →+* At y) (hf : ∀ a, f (x.scalar a) = y.scalar a)
@@ -66,20 +65,20 @@ variable [TopologicalSpace B] [IsTopologicalRing B] (hπ : IsPseudoUniformizer (
 
 /-- On a product chart, contraction of a principal open agrees with
 evaluation under the algebra map. -/
-theorem product_principal (d : i.I) (e : j.I) (y : Fibre (i*j))
+theorem product_principal (d : i.I) (e : j.I) (y : Fibre (i * j))
     (hy : (y.coord (Model.pair d e)).isSome) (z : C d)
     (hz : transition hπ ho (Model.le_left i j) y ∈ principal d z) :
     y ∈ principal (Model.pair d e) (productChartMap d e z) := by
-  obtain ⟨q,hq⟩ := Option.isSome_iff_exists.mp hy
-  let p : Special (i := i*j) (Model.pair d e) := ⟨q,y.special _ _ hq⟩
+  obtain ⟨q, hq⟩ := Option.isSome_iff_exists.mp hy
+  let p : Special (i := i * j) (Model.pair d e) := ⟨q, y.special _ _ hq⟩
   have he : y = includeChart hπ ho (Model.pair d e) p :=
     ext_of_coord hq (coord_includeChart ..)
   rw [he] at hz
   have h' := not_mem hz (transition_product hπ ho d e p)
-  exact ⟨q,hq,h'⟩
+  exact ⟨q, hq, h'⟩
 
 omit [TopologicalSpace B] [IsTopologicalRing B] in
-theorem product_regular (d : i.I) (e : j.I) (y : Fibre (i*j))
+theorem product_regular (d : i.I) (e : j.I) (y : Fibre (i * j))
     (hy : (y.coord (Model.pair d e)).isSome) : IsRegular (y.scalar d.val) := by
   have hr := active_regular hy
   change IsRegular (y.scalar (d.val * e.val)) at hr
@@ -94,37 +93,37 @@ theorem lift_chart (h : j ≤ i) (y : Fibre j) (d : i.I)
       IsRegular (y.scalar d.val) ∧
       ∀ y' : Fibre j, (y'.coord e).isSome → ∀ z : C d,
         transition hπ ho h y' ∈ principal d z → y' ∈ principal e (φ z) := by
-  obtain ⟨k,rfl⟩ := h
-  obtain ⟨x,rfl⟩ := surjective_center hπ ho _ y
+  obtain ⟨k, rfl⟩ := h
+  obtain ⟨x, rfl⟩ := surjective_center hπ ho _ y
   rw [transition_center] at hd
-  obtain ⟨e,he⟩ := (center hπ k x).cover
-  have hy : ((center hπ (i*k) x).coord (Model.pair d e)).isSome := by
+  obtain ⟨e, he⟩ := (center hπ k x).cover
+  have hy : ((center hπ (i * k) x).coord (Model.pair d e)).isSome := by
     apply (active_center ..).mpr
     exact ((i.chart d).U_prod (k.chart e)).ge
-      ⟨(active_center ..).mp hd,(active_center ..).mp he⟩
-  exact ⟨_,hy,productChartMap d e,product_regular d e _ hy,
+      ⟨(active_center ..).mp hd, (active_center ..).mp he⟩
+  exact ⟨_, hy, productChartMap d e, product_regular d e _ hy,
     fun y' hy' z ↦ product_principal hπ ho d e y' hy' z⟩
 
 theorem regular_below (h : j ≤ i) (y : Fibre j) {d : i.I}
     (hd : ((transition hπ ho h y).coord d).isSome) : IsRegular (y.scalar d.val) :=
-  let ⟨_,_,_,hr,_⟩ := lift_chart hπ ho h y d hd
+  let ⟨_, _, _, hr, _⟩ := lift_chart hπ ho h y d hd
   hr
 
 theorem at_exists (h : j ≤ i) (y : Fibre j) :
     ∃ f : At (transition hπ ho h y) →+* At y,
       ∀ a, f ((transition hπ ho h y).scalar a) = y.scalar a := by
   let x := transition hπ ho h y
-  have hd : (x.coord x.pivot).isSome := Option.isSome_iff_exists.mpr ⟨_,x.coord_pivot⟩
-  obtain ⟨e,he,φ,_,hc⟩ := lift_chart hπ ho h y x.pivot hd
+  have hd : (x.coord x.pivot).isSome := Option.isSome_iff_exists.mpr ⟨_, x.coord_pivot⟩
+  obtain ⟨e, he, φ, _, hc⟩ := lift_chart hπ ho h y x.pivot hd
   let g := (eval he).comp φ.toRingHom
   have hg (z : x.prime.asIdeal.primeCompl) : IsUnit (g z) :=
-    unit_eval (hc y he z ⟨_,x.coord_pivot,z.property⟩)
-  refine ⟨IsLocalization.lift hg,fun a ↦ ?_⟩
+    unit_eval (hc y he z ⟨_, x.coord_pivot, z.property⟩)
+  refine ⟨IsLocalization.lift hg, fun a ↦ ?_⟩
   change IsLocalization.lift (S := At x) hg
       (algebraMap (C x.pivot) (At x) (algebraMap R (C x.pivot) a)) = _
   rw [IsLocalization.lift_eq]
   change eval he (φ _) = _
-  rw [φ.commutes,eval_base]
+  rw [φ.commutes, eval_base]
 
 def transitionAt (h : j ≤ i) (y : Fibre j) :
     At (transition hπ ho h y) →+* At y := (at_exists hπ ho h y).choose
@@ -148,9 +147,9 @@ theorem transitionAt_eval (h : j ≤ i) (y : Fibre j) {d : i.I} {e : j.I}
     transitionAt hπ ho h y (eval hd a) = eval he (φ a) := by
   have H : (transitionAt hπ ho h y).comp (eval hd) = (eval he).comp φ.toRingHom := by
     refine chart_unique y.scalar d (regular_below hπ ho h y hd) _ _ (fun b ↦ ?_) (fun b ↦ ?_)
-    · rw [RingHom.comp_apply,eval_base,transitionAt_scalar]
+    · rw [RingHom.comp_apply, eval_base, transitionAt_scalar]
     change eval he (φ _) = _
-    rw [φ.commutes,eval_base]
+    rw [φ.commutes, eval_base]
   exact DFunLike.congr_fun H a
 
 theorem transitionMod_eval (h : j ≤ i) (y : Fibre j) {d : i.I} {e : j.I}
@@ -160,25 +159,25 @@ theorem transitionMod_eval (h : j ≤ i) (y : Fibre j) {d : i.I} {e : j.I}
   congrArg (quotient n y) (transitionAt_eval hπ ho h y hd he φ a)
 
 abbrev pullOpenSet (h : j ≤ i) (U : Opens (Fibre i)) : Opens (Fibre j) :=
-  ⟨transition hπ ho h ⁻¹' (U : Set (Fibre i)),U.isOpen.preimage (transition_continuous hπ ho h)⟩
+  ⟨transition hπ ho h ⁻¹' (U : Set (Fibre i)), U.isOpen.preimage (transition_continuous hπ ho h)⟩
 
 /-- Pullback of a regular section is regular. The proof uses the same
 chart and fraction on an entire neighbourhood of each target point. -/
 theorem regular_transition (h : j ≤ i) (U : Opens (Fibre i)) (s : sections n U) :
     (regular n j).pred fun y : pullOpenSet hπ ho h U ↦
-      transitionMod hπ ho n h y.val (s.val ⟨_,y.property⟩) := by
+      transitionMod hπ ho n h y.val (s.val ⟨_, y.property⟩) := by
   intro y
   let x := transition hπ ho h y.val
-  obtain ⟨d,hd⟩ := x.cover
-  obtain ⟨e,he,φ,_,hp⟩ := lift_chart hπ ho h y.val d hd
-  obtain ⟨V,hx,hVU,a,b,hf⟩ := loc_fraction n s.val s.property x y.property d hd
+  obtain ⟨d, hd⟩ := x.cover
+  obtain ⟨e, he, φ, _, hp⟩ := lift_chart hπ ho h y.val d hd
+  obtain ⟨V, hx, hVU, a, b, hf⟩ := loc_fraction n s.val s.property x y.property d hd
   let W := pullOpenSet hπ ho h V ⊓ chartOpen e 1
   have hw : W ≤ pullOpenSet hπ ho h U := fun _ hw ↦ hVU hw.1
-  refine ⟨W,⟨hx,(mem_principal_one ..).mpr he⟩,homOfLE hw,e,φ a,φ b,fun w ↦ ?_⟩
-  let p : V := ⟨transition hπ ho h w.val,w.property.1⟩
-  obtain ⟨hb,hb'⟩ := hf p
+  refine ⟨W, ⟨hx, (mem_principal_one ..).mpr he⟩, homOfLE hw, e, φ a, φ b, fun w ↦ ?_⟩
+  let p : V := ⟨transition hπ ho h w.val, w.property.1⟩
+  obtain ⟨hb, hb'⟩ := hf p
   have he' : (w.val.coord e).isSome := (mem_principal_one ..).mp w.property.2
-  refine ⟨hp w he' b hb,?_⟩
+  refine ⟨hp w he' b hb, ?_⟩
   have hh := congrArg (transitionMod hπ ho n h w.val) hb'
   rw [map_mul] at hh
   rw [← transitionMod_eval hπ ho n h w.val (active hb) he' φ b,
@@ -187,7 +186,7 @@ theorem regular_transition (h : j ≤ i) (U : Opens (Fibre i)) (s : sections n U
 
 def sectionTransition (h : j ≤ i) (U : Opens (Fibre i)) (s : sections n U) :
     sections n (pullOpenSet hπ ho h U) :=
-  ⟨fun y ↦ transitionMod hπ ho n h y.val (s.val ⟨_,y.property⟩),
+  ⟨fun y ↦ transitionMod hπ ho n h y.val (s.val ⟨_, y.property⟩),
     regular_transition hπ ho n h U s⟩
 
 section Germ
@@ -199,7 +198,7 @@ def identify (x : Fibre i) : ModStalk n x ≃+ Residue n x :=
   (additiveStalkIso n x).addCommGroupIsoToAddEquiv
 
 theorem identify_germ (x : Fibre i) (U : Opens (Fibre i)) (hx : x ∈ U) (s : sections n U) :
-    identify n x (GermMap.germ (additiveSheaf n i) U x hx s) = s.val ⟨x,hx⟩ :=
+    identify n x (GermMap.germ (additiveSheaf n i) U x hx s) = s.val ⟨x, hx⟩ :=
   additiveStalkIso_germ n x U hx s
 
 def liftStalk {x : Fibre i} {y : Fibre j}
@@ -223,9 +222,9 @@ theorem liftStalk_id {x y : Fibre i} (he : x = y)
   apply AddMonoidHom.ext
   intro z
   apply (identify n y).injective
-  rw [identify_liftStalk,AddMonoidHom.id_apply]
-  obtain ⟨w,hw⟩ := quotient_surjective n y (identify n y z)
-  rw [← hw,reduceAt_quotient,RingHom.id_apply]
+  rw [identify_liftStalk, AddMonoidHom.id_apply]
+  obtain ⟨w, hw⟩ := quotient_surjective n y (identify n y z)
+  rw [← hw, reduceAt_quotient, RingHom.id_apply]
 
 theorem liftStalk_comp {x x' : Fibre i} {y : Fibre j} {z : Fibre k}
     (he : x = x') (hr : IsRegular (z.scalar x'.pivot.val))
@@ -236,14 +235,14 @@ theorem liftStalk_comp {x x' : Fibre i} {y : Fibre j} {z : Fibre k}
   subst x
   have hh : g.comp f = r := by
     refine at_unique x' z.scalar hr _ _ (fun a ↦ ?_) hr'
-    rw [RingHom.comp_apply,hf,hg]
+    rw [RingHom.comp_apply, hf, hg]
   apply heq_of_eq
   apply AddMonoidHom.ext
   intro t
   apply (identify n z).injective
-  rw [AddMonoidHom.comp_apply,identify_liftStalk,identify_liftStalk,identify_liftStalk]
-  obtain ⟨w,hw⟩ := quotient_surjective n x' (identify n x' t)
-  rw [← hw,reduceAt_quotient,reduceAt_quotient,reduceAt_quotient]
+  rw [AddMonoidHom.comp_apply, identify_liftStalk, identify_liftStalk, identify_liftStalk]
+  obtain ⟨w, hw⟩ := quotient_surjective n x' (identify n x' t)
+  rw [← hw, reduceAt_quotient, reduceAt_quotient, reduceAt_quotient]
   exact congrArg (quotient n z) (DFunLike.congr_fun hh w)
 
 end Germ
@@ -260,13 +259,13 @@ theorem transitionStalk_apply (h : j ≤ i) (y : Fibre j)
 
 abbrev step (h : j ≤ i) :
     TopCat.of (Fibre j) ⟶ TopCat.of (Fibre i) :=
-  TopCat.ofHom ⟨_,transition_continuous hπ ho h⟩
+  TopCat.ofHom ⟨_, transition_continuous hπ ho h⟩
 
 theorem transition_local (h : j ≤ i) :
     GermMap.Local (F := additiveSheaf n i) (G := additiveSheaf n j) (step hπ ho h)
       (transitionStalk hπ ho n h) := by
   intro U s y hy
-  refine ⟨_,le_refl _,hy,sectionTransition hπ ho n h U s,fun z hz ↦ ?_⟩
+  refine ⟨_, le_refl _, hy, sectionTransition hπ ho n h U s, fun z hz ↦ ?_⟩
   apply (identify n z).injective
   refine (identify_germ n z _ hz (sectionTransition hπ ho n h U s)).trans ?_
   exact ((transitionStalk_apply hπ ho n h z _).trans
@@ -291,7 +290,7 @@ def coefficients : Coefficients (projections hπ ho) where
     intro z
     let t : OrderDual.ofDual k ≤ OrderDual.ofDual i := h.trans g
     let x := transition hπ ho t z
-    have hd : (x.coord x.pivot).isSome := Option.isSome_iff_exists.mpr ⟨_,x.coord_pivot⟩
+    have hd : (x.coord x.pivot).isSome := Option.isSome_iff_exists.mpr ⟨_, x.coord_pivot⟩
     exact liftStalk_comp n (ConcreteCategory.congr_hom ((projections hπ ho).comp h g) z)
       (regular_below hπ ho t z hd) _ (transitionAt_scalar hπ ho h (transition hπ ho g z))
       _ (transitionAt_scalar hπ ho g z) _ (transitionAt_scalar hπ ho t z)

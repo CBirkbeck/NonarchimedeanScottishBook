@@ -38,7 +38,7 @@ def integral : Subring ↥(ring G E) where
     (IsUltrametricDist.norm_add_le_max x.val y.val).trans (max_le hx hy)
   neg_mem' := by
     intro x hx
-    change ‖-x‖ ≤ 1
+    change ‖ - x‖ ≤ 1
     rwa [norm_neg]
   mul_mem' := fun {_ _} hx hy ↦ (norm_mul_le_of_le hx hy).trans (one_mul _).le
 

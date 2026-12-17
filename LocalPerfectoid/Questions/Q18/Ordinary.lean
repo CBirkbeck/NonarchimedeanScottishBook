@@ -2,6 +2,8 @@ module
 
 public import LocalPerfectoid.Questions.Q18.TreeStep
 
+/-! # Local systems trivial on ordinary opens are represented -/
+
 @[expose] public section
 noncomputable section
 
@@ -28,25 +30,25 @@ theorem model_eq {f g : B.XSpace ⟶ overBase S}
 theorem cuts (hp : Presieve.IsSheaf (etaleSite S) P) (Q : PairOfDefinition A.R) :
     Cuts A.pair.plus (fun p : Q.Presentation ↦ Has hf P (domain A.pair.plus p)) := by
   intro p c a b h _ hb hl hr _ B _ t ht
-  obtain ⟨z,hz,hz'⟩ := Chart.pull_branch ht hb a
-  obtain ⟨C,D,E,_,_,l,r,p',q,H⟩ := Chart.laurent B z
-  rw [← hz,← hz'] at H
+  obtain ⟨z, hz, hz'⟩ := Chart.pull_branch ht hb a
+  obtain ⟨C, D, E, _, _, l, r, p', q, H⟩ := Chart.laurent B z
+  rw [← hz, ← hz'] at H
   let V := domain A.pair.plus (branch p c a b)
   let W := domain A.pair.plus (branch p c b a)
   have hV : V ∈ spaRationalFamily A.pair.plus := Chart.rat_domain (admissible_branch h ..)
   have hW : W ∈ spaRationalFamily A.pair.plus := Chart.rat_domain (admissible_branch h ..)
   have h₀ : V ∪ W = domain A.pair.plus p := by
-    obtain ⟨h₁,h₂,-⟩ := domains A.pair.plus hb a
+    obtain ⟨h₁, h₂, -⟩ := domains A.pair.plus hb a
     unfold V W
-    rw [h₁,h₂]
+    rw [h₁, h₂]
     ext x
-    simp only [Set.mem_union,Set.mem_ofPred_eq,← and_or_left,le_total,and_true]
+    simp only [Set.mem_union, Set.mem_ofPred_eq, ← and_or_left, le_total, and_true]
   have h₁ := t.spaComap_preimage_mem_spaRationalFamily_of_isTateRing hV
   have h₂ := t.spaComap_preimage_mem_spaRationalFamily_of_isTateRing hW
   have hu := Chart.open_of_represents (f := l) H.left h₁
   have hv := Chart.open_of_represents (f := r) H.right h₂
   have hcov : t.spaComap ⁻¹' V ∪ t.spaComap ⁻¹' W = Set.univ := by
-    rw [← Set.preimage_union,h₀]
+    rw [← Set.preimage_union, h₀]
     exact Set.eq_univ_of_forall ht.images
   obtain ⟨M⟩ := hl C (l.comp t) (ht.comp hu (Set.subset_union_left.trans h₀.le))
   obtain ⟨N⟩ := hr D (r.comp t) (ht.comp hv (Set.subset_union_right.trans h₀.le))
@@ -72,9 +74,9 @@ theorem empty_section (hp : Presieve.IsSheaf (etaleSite S) P)
     apply Precoverage.generate_mem_toGrothendieck
     rw [Presieve.ofArrows_mem_comap_jointlySurjectivePrecoverage_iff]
     exact fun p ↦ isEmptyElim (show (space T).obj from p)
-  obtain ⟨z,hz,hu⟩ := (Presieve.isSheafFor_arrows_iff _ _).mp (hp.isSheafFor _ hc)
+  obtain ⟨z, hz, hu⟩ := (Presieve.isSheafFor_arrows_iff _ _).mp (hp.isSheafFor _ hc)
     (fun x ↦ x.elim) (fun x ↦ x.elim)
-  exact ⟨z,True.intro,fun y _ ↦ hu y (fun x ↦ x.elim)⟩
+  exact ⟨z, True.intro, fun y _ ↦ hu y (fun x ↦ x.elim)⟩
 
 theorem empty_model (hp : Presieve.IsSheaf (etaleSite S) P) [IsEmpty A.X] :
     Nonempty (Model P hf) := by
@@ -84,8 +86,8 @@ theorem empty_model (hp : Presieve.IsSheaf (etaleSite S) P) [IsEmpty A.X] :
     rw [Chart.map_id]; infer_instance
   let he := restrict hf s hi
   have : IsEmpty (space (object he)).obj := inferInstanceAs (IsEmpty A.X)
-  obtain ⟨x,-,-⟩ := empty_section hp (object he)
-  refine ⟨⟨A,s,Pair.Hom.isFiniteEtale_id _,he,x,?_⟩⟩
+  obtain ⟨x, -, -⟩ := empty_section hp (object he)
+  refine ⟨⟨A, s, Pair.Hom.isFiniteEtale_id _, he, x, ?_⟩⟩
   intro Z t z
   have : IsEmpty (space Z).obj := Function.isEmpty (show (space Z).obj → A.X from base t)
   have e : morphism (S := A) (T := A) s = 𝟙 A.XSpace := InducedCategory.hom_ext (Chart.map_id A)
@@ -93,7 +95,7 @@ theorem empty_model (hp : Presieve.IsSheaf (etaleSite S) P) [IsEmpty A.X] :
     change adic t ≫ morphism (S := A) (T := A) s ≫ f = _
     rw [e]
     exact (congrArg (adic t ≫ ·) (Category.id_comp f)).trans (Over.w t.hom))
-  refine ⟨j,⟨ext ?_,(empty_section hp Z).unique True.intro True.intro⟩,?_⟩
+  refine ⟨j, ⟨ext ?_, (empty_section hp Z).unique True.intro True.intro⟩, ?_⟩
   · change adic t ≫ morphism (S := A) (T := A) s = adic t
     rw [e]; exact Category.comp_id (adic t)
   · intro k hk
@@ -109,8 +111,8 @@ theorem global [IsStablyUniform A.R] (hp : Presieve.IsSheaf (etaleSite S) P)
   · have : IsEmpty A.X := Function.isEmpty A.point
     exact empty_model hf hp
   choose V ho hm hl using hleaf
-  have hc : ⋃ i, V i = Set.univ := Set.eq_univ_of_forall fun x ↦ Set.mem_iUnion.mpr ⟨x,hm x⟩
-  obtain ⟨Q,-⟩ := A.sheaf.exists_compatible_isSheaf
+  have hc : ⋃ i, V i = Set.univ := Set.eq_univ_of_forall fun x ↦ Set.mem_iUnion.mpr ⟨x, hm x⟩
+  obtain ⟨Q, -⟩ := A.sheaf.exists_compatible_isSheaf
   have H := ScottishNine.LaurentTree.global (P := Q) A.pair.plus V ho hc _
     (cuts hf hp Q) (fun q hq i hs ↦ hl i _ (Chart.rat_domain hq) hs)
   change Has hf P (domain A.pair.plus (PairOfDefinition.Presentation.trivial Q)) at H
@@ -118,11 +120,11 @@ theorem global [IsStablyUniform A.R] (hp : Presieve.IsSheaf (etaleSite S) P)
   have hid : Open (A := A) (B := A) (Pair.Hom.id A.pair) Set.univ := by
     constructor
     · rw [Chart.map_id]; infer_instance
-    · rw [Chart.map_id,Chart.id_range,Set.preimage_univ]
+    · rw [Chart.map_id, Chart.id_range, Set.preimage_univ]
   convert H A (Pair.Hom.id A.pair) hid using 1
   exact model_eq (show morphism (S := A) (T := A) (Pair.Hom.id A.pair) ≫ f = f by
     rw [show morphism (S := A) (T := A) (Pair.Hom.id A.pair) = 𝟙 _ from
-      InducedCategory.hom_ext (Chart.map_id A),Category.id_comp]).symm
+      InducedCategory.hom_ext (Chart.map_id A), Category.id_comp]).symm
 
 variable {L : AbSheaf (S := S)} {M : Type} [AddCommGroup M]
 
@@ -141,9 +143,9 @@ theorem ordinary [IsStablyUniform A.R] [Finite M] (h : Ordinary L M (object hf))
     Nonempty (Model (L.obj ⋙ forget _) hf) := by
   apply global hf (forget_sheaf L)
   intro a
-  obtain ⟨Y,i,hi,ha,⟨e⟩⟩ := h (A.point.symm a)
+  obtain ⟨Y, i, hi, ha, ⟨e⟩⟩ := h (A.point.symm a)
   refine ⟨A.point.symm ⁻¹' Set.range (base i),
-    hi.base_open.isOpen_range.preimage A.point.symm.continuous,ha,?_⟩
+    hi.base_open.isOpen_range.preimage A.point.symm.continuous, ha, ?_⟩
   intro W _ hW B _ l hl
   let b := arrow (restrict hf l hl.immersion) hf l rfl
   have hr : Set.range (base b) ⊆ Set.range (base i) := by
@@ -152,7 +154,7 @@ theorem ordinary [IsStablyUniform A.R] [Finite M] (h : Ordinary L M (object hf))
     intro p hp
     have hx : A.point.symm (A.point p) ∈ Set.range (base i) := hW hp
     rwa [Homeomorph.symm_apply_apply] at hx
-  obtain ⟨k,-⟩ := factor b hr
+  obtain ⟨k, -⟩ := factor b hr
   exact trivial _ (e.pull k)
 
 end ScottishEighteen.Affinoid.Site

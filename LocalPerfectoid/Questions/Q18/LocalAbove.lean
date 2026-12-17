@@ -2,6 +2,8 @@ module
 
 public import LocalPerfectoid.Questions.Q18.RepresentLocal
 
+/-! # Local representation above a trivializing chart -/
+
 @[expose] public section
 noncomputable section
 
@@ -28,18 +30,17 @@ theorem local_above (h : FiniteLocal L M) (p : (overBase S).obj) :
       p ∈ Set.range (map l).base ∧ s.IsFiniteEtale ∧ Function.Surjective (map s).base ∧
       t.IsFiniteEtale ∧ ∃ z : L.obj.obj (op (object hg)),
         Above (object he) (L.obj ⋙ forget _) z := by
-  obtain ⟨A,U,l,s,V,he,ha,hl,hV,hp,hs,hq,⟨N⟩⟩ := local_model h p
+  obtain ⟨A, U, l, s, V, he, ha, hl, hV, hp, hs, hq, ⟨N⟩⟩ := local_model h p
   have : PreAdicSpace.IsOpenImmersion (morphism l).hom := hl.immersion
   let r : overBase A.pair ⟶ overBase S := morphism l
   have : PreAdicSpace.IsOpenImmersion r.hom := hl.immersion
-  obtain ⟨B,C,u,x,hb,hx⟩ := normalize_pair r (T := A.pair) hs hq he N
-  obtain ⟨D,z,hz⟩ := above_standard r (P := L.obj ⋙ forget _) (u := u) (x := x)
+  obtain ⟨B, C, u, x, hb, hx⟩ := normalize_pair r (T := A.pair) hs hq he N
+  obtain ⟨D, z, hz⟩ := above_standard r (P := L.obj ⋙ forget _) (u := u) (x := x)
     (forget_sheaf L) hb hx
-  exact ⟨A,chart A.pair B,chart A.pair D,l,baseMap A.pair B,baseMap A.pair D,V,
-    etale ((probe r).obj (op B)),etale ((probe r).obj (op D)),ha,hl,hV,hp,
-    Pair.finiteAlgebra.isFiniteEtale_algebraHom _ _,hb,
-    Pair.finiteAlgebra.isFiniteEtale_algebraHom _ _,z,hz⟩
-
+  exact ⟨A, chart A.pair B, chart A.pair D, l, baseMap A.pair B, baseMap A.pair D, V,
+    etale ((probe r).obj (op B)), etale ((probe r).obj (op D)), ha, hl, hV, hp,
+    Pair.finiteAlgebra.isFiniteEtale_algebraHom _ _, hb,
+    Pair.finiteAlgebra.isFiniteEtale_algebraHom _ _, z, hz⟩
 
 end ScottishEighteen.Affinoid.Site
 end

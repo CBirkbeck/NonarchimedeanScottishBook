@@ -18,14 +18,14 @@ variable {A B : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
 
 /-- All the hypotheses on the larger algebra can be tested on reduced fibres
 of the radical equation. It need not be monogenic or finite. -/
-theorem perfectoid_subintegral_radical (hu : IsUnit (p:A)) (hs : SwanSeminormal B)
-    {a : A} {j : AdjoinRoot (X^p-C a) →ₐ[A] B} (h : Subintegral j.toRingHom)
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+theorem perfectoid_subintegral_radical (hu : IsUnit (p : A)) (hs : SwanSeminormal B)
+    {a : A} {j : AdjoinRoot (X ^ p - C a) →ₐ[A] B} (h : Subintegral j.toRingHom)
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     PerfectoidCompletion B w p hw := by
   cases subsingleton_or_nontrivial B with
   | inl hB =>
     apply (completion_iff_mod_p w hw hu).mpr
-    exact fun _ ↦ ⟨0,0,Subtype.ext (Subsingleton.elim _ _)⟩
+    exact fun _ ↦ ⟨0, 0, Subtype.ext (Subsingleton.elim _ _)⟩
   | inr hB =>
     have : Nontrivial A := (algebraMap A B).domain_nontrivial
     let E := Ext p A
@@ -40,7 +40,7 @@ theorem perfectoid_subintegral_radical (hu : IsUnit (p:A)) (hs : SwanSeminormal 
     have : IsModuleTopology A E := ⟨rfl⟩
     have : IsTopologicalRing E := IsModuleTopology.isTopologicalRing A _
     have : IsTateRing E := IsTateRing.of_isModuleTopology (A := A)
-    obtain ⟨hc,ht⟩ := (isNaturallyComplete_iff (A := A) (M := E)).mp
+    obtain ⟨hc, ht⟩ := (isNaturallyComplete_iff (A := A) (M := E)).mp
       IsNaturallyComplete.of_projective
     have := tate p hu
     let := baseAlgebra (A := A) (B := B) p
@@ -49,18 +49,18 @@ theorem perfectoid_subintegral_radical (hu : IsUnit (p:A)) (hs : SwanSeminormal 
     have : Algebra.IsIntegral A D := Algebra.IsIntegral.trans B
     have : Algebra.IsIntegral E D := Algebra.IsIntegral.tower_top A
     have : Nontrivial E := (Cyclo.injective p A).nontrivial
-    have hu' : IsUnit (p:E) := by rw [← map_natCast (algebraMap A E)];exact hu.map _
-    have hu'' : IsUnit (p:B) := by rw [← map_natCast (algebraMap A B)];exact hu.map _
+    have hu' : IsUnit (p : E) := by rw [← map_natCast (algebraMap A E)]; exact hu.map _
+    have hu'' : IsUnit (p : B) := by rw [← map_natCast (algebraMap A B)]; exact hu.map _
     have hr := isUnit_of_dvd_unit (Cyclo.dvd p A) hu'
     have hsD := swan p hu'' hs
     have hx := base_swanMap p h.swanMap
-    rw [Polynomial.map_sub,Polynomial.map_pow,map_X,map_C] at hx
-    obtain ⟨t,ht⟩ := hx
-    obtain ⟨hint,hi,g,_,_,hg,hf,_⟩ :=
+    rw [Polynomial.map_sub, Polynomial.map_pow, map_X, map_C] at hx
+    obtain ⟨t, ht⟩ := hx
+    obtain ⟨hint, hi, g, _, _, hg, hf, _⟩ :=
       Kummer.cyclic (pow p A) hr (algebraMap A E a)
-    obtain ⟨hi',v,hv,hf',_⟩ := ht.cyclic hsD
+    obtain ⟨hi', v, hv, hf', _⟩ := ht.cyclic hsD
       (Laurent.perfectoid_swan (p := p)) hu' hi g hg hf
-    obtain ⟨e,he⟩ := exists_parameter E
+    obtain ⟨e, he⟩ := exists_parameter E
     exact from_extension hu (plus_eq p hu D)
       (Cyclo.perfectoid hu' hsD hi' v hv hf' e he) w hw
 
@@ -68,10 +68,11 @@ namespace SwanObject
 
 /-- The actual seminormalization of the full radical algebra. The original
 algebra may have nilpotents, including when the radicand vanishes. -/
-theorem perfectoid_radical (hu : IsUnit (p:A)) (a : A)
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
-    let R := AdjoinRoot (X^p-C a)
-    SwanObject.PerfectoidCompletionOver R ((monic_X_pow_sub_C a hp.out.ne_zero).finite_adjoinRoot) w p hw := by
+theorem perfectoid_radical (hu : IsUnit (p : A)) (a : A)
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
+    let R := AdjoinRoot (X ^ p - C a)
+    SwanObject.PerfectoidCompletionOver R
+      ((monic_X_pow_sub_C a hp.out.ne_zero).finite_adjoinRoot) w p hw := by
   intro R
   unfold SwanObject.PerfectoidCompletionOver
   intro S alg tower fin inte

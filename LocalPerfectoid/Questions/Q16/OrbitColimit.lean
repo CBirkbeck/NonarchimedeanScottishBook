@@ -33,7 +33,7 @@ def colim (hf : ∀ g, (ρ g).asHom ≫ f = f)
 
 variable {D : ObjectProperty C}
 
-def restrict (hX : D X) : G →* End (⟨X,hX⟩ : D.FullSubcategory) where
+def restrict (hX : D X) : G →* End (⟨X, hX⟩ : D.FullSubcategory) where
   toFun g := End.of (ObjectProperty.homMk (ρ g).asHom)
   map_one' := by rw [map_one]; rfl
   map_mul' g h := by rw [map_mul]; rfl
@@ -45,7 +45,7 @@ variable {C : Type 1} [Category.{0} C] {J : GrothendieckTopology C}
     {D : ObjectProperty (Sheaf J (Type 1))} (ρ : G →* End X)
 
 /-- The ambient sheaf quotient is a genuine colimit. -/
-def sheaf_colimit : IsColimit (cocone ρ (π ρ) (invariant ρ)) :=
+def sheafColimit : IsColimit (cocone ρ (π ρ) (invariant ρ)) :=
   colim ρ (π ρ) (invariant ρ) (fun _ t ht ↦ desc ρ t ht)
 
 theorem quotient_iff (hX : D X) :
@@ -59,31 +59,31 @@ theorem quotient_iff (hX : D X) :
       mem := Q.pt.property
       map := (Q.ι.app (SingleObj.star G)).hom
       invariant := fun g ↦ congrArg (fun m ↦ m.hom) (cocone_condition R Q g) }
-    refine ⟨q,fun f ↦ ?_⟩
-    let t : (⟨X,hX⟩ : D.FullSubcategory) ⟶ (⟨f.target,f.mem⟩ : D.FullSubcategory) :=
+    refine ⟨q, fun f ↦ ?_⟩
+    let t : (⟨X, hX⟩ : D.FullSubcategory) ⟶ (⟨f.target, f.mem⟩ : D.FullSubcategory) :=
       ObjectProperty.homMk f.map
     let s := cocone R t (fun g ↦ D.hom_ext (f.invariant g))
     let c : IsColimit Q := colimit.isColimit _
-    refine ⟨(c.desc s).hom,congrArg (fun m ↦ m.hom) (c.fac s (SingleObj.star G)),?_⟩
+    refine ⟨(c.desc s).hom, congrArg (fun m ↦ m.hom) (c.fac s (SingleObj.star G)), ?_⟩
     intro g hg
     let g' : Q.pt ⟶ s.pt := ObjectProperty.homMk g
     have he : g' = c.desc s := c.uniq s g' (fun _ ↦ D.hom_ext hg)
     exact congrArg (fun m ↦ m.hom) he
-  · rintro ⟨q,hq⟩
-    let t : (⟨X,hX⟩ : D.FullSubcategory) ⟶ (⟨q.target,q.mem⟩ : D.FullSubcategory) :=
+  · rintro ⟨q, hq⟩
+    let t : (⟨X, hX⟩ : D.FullSubcategory) ⟶ (⟨q.target, q.mem⟩ : D.FullSubcategory) :=
       ObjectProperty.homMk q.map
     have ht : ∀ g, (R g).asHom ≫ t = t := fun g ↦ D.hom_ext (q.invariant g)
-    refine HasColimit.mk ⟨_,colim R t ht ?_⟩
+    refine HasColimit.mk ⟨_, colim R t ht ?_⟩
     intro Z u hu
     let f : Probe D ρ :=
-      ⟨Z.obj,Z.property,u.hom,fun g ↦ congrArg (fun m ↦ m.hom) (hu g)⟩
-    obtain ⟨g,hg,he⟩ := hq f
-    exact ⟨ObjectProperty.homMk g,D.hom_ext hg,fun v hv ↦ D.hom_ext (he v.hom
+      ⟨Z.obj, Z.property, u.hom, fun g ↦ congrArg (fun m ↦ m.hom) (hu g)⟩
+    obtain ⟨g, hg, he⟩ := hq f
+    exact ⟨ObjectProperty.homMk g, D.hom_ext hg, fun v hv ↦ D.hom_ext (he v.hom
       (congrArg (fun m ↦ m.hom) hv))⟩
 
 theorem hasColimit_of_sheaf (hX : D X) (hQ : D (space ρ)) :
     HasColimit (SingleObj.functor (restrict ρ hX)) :=
-  (quotient_iff ρ hX).mpr ⟨⟨space ρ,hQ,π ρ,invariant ρ⟩,fun f ↦ desc ρ f.map f.invariant⟩
+  (quotient_iff ρ hX).mpr ⟨⟨space ρ, hQ, π ρ, invariant ρ⟩, fun f ↦ desc ρ f.map f.invariant⟩
 
 end ScottishSixteen.Support.Orbit
 

@@ -28,7 +28,7 @@ theorem perfectoid (J : Ideal P) (hc : IsClosed (J : Set P)) (hr : J.IsRadical) 
   have : IsUniform P := IsPerfectoidTateRing.isUniform p
   have := isUniform J
   have := integral J
-  obtain ⟨w,hw⟩ := exists_parameter P
+  obtain ⟨w, hw⟩ := exists_parameter P
   have hs := swan P J (Laurent.perfectoid_swan (p := p)) hr
   have h := LocalPerfectoid.ScottishBook.problem20 p P (ring P J) hs w hw
   have hcont : Continuous (algebraMap P (ring P J)) :=

@@ -45,7 +45,7 @@ theorem span_of_independent [Nonempty I] (t : I → L)
 
 /-- Choose independent vectors starting with 1. -/
 theorem choose_independent (i : I) (hd : Fintype.card I ≤ degree φ) :
-    ∃ t : I → L, t i = 1 ∧ ∀ y : I → K, ∑ j, φ (y j)*t j = 0 → ∀ j, y j = 0 := by
+    ∃ t : I → L, t i = 1 ∧ ∀ y : I → K, ∑ j, φ (y j) * t j = 0 → ∀ j, y j = 0 := by
   classical
   let := φ.toAlgebra
   have : Nonempty I := ⟨i⟩
@@ -55,10 +55,10 @@ theorem choose_independent (i : I) (hd : Fintype.card I ≤ degree φ) :
   let v := fun a ↦ b (j a)
   have hli : LinearIndependent K v := b.linearIndependent.comp j j.injective
   have hv : v i ≠ 0 := hli.ne_zero _
-  refine ⟨fun a ↦ v a / v i,div_self hv,fun y hy ↦ ?_⟩
+  refine ⟨fun a ↦ v a / v i, div_self hv, fun y hy ↦ ?_⟩
   apply (Fintype.linearIndependent_iff.mp hli y)
   have h := congrArg (fun z ↦ z * v i) hy
-  simpa only [Algebra.smul_def,RingHom.algebraMap_toAlgebra,Finset.sum_mul,mul_assoc,
+  simpa only [Algebra.smul_def, RingHom.algebraMap_toAlgebra, Finset.sum_mul, mul_assoc,
     div_mul_cancel₀ _ hv, zero_mul] using h
 
 variable {A : Type} [CommRing A] [IsDomain A] (q : ℕ)
@@ -67,36 +67,37 @@ local notation "ι" => algebraMap A (FractionRing A)
 
 /-- Clear denominators of all coefficients of a relation at once. -/
 theorem independent_fraction (t : I → A)
-    (ht : ∀ y : I → A, ∑ i, (y i)^q * t i = 0 → ∀ i, y i = 0) :
-    ∀ y : I → F, ∑ i, (y i)^q * ι (t i) = 0 → ∀ i, y i = 0 := by
+    (ht : ∀ y : I → A, ∑ i, (y i) ^ q * t i = 0 → ∀ i, y i = 0) :
+    ∀ y : I → F, ∑ i, (y i) ^ q * ι (t i) = 0 → ∀ i, y i = 0 := by
   intro y hy
-  obtain ⟨b,hb⟩ := IsLocalization.exist_integer_multiples_of_finite (nonZeroDivisors A) y
+  obtain ⟨b, hb⟩ := IsLocalization.exist_integer_multiples_of_finite (nonZeroDivisors A) y
   choose a ha using hb
   have he (i : I) : ι (a i) = ι b * y i := (ha i).trans (Algebra.smul_def _ _)
-  have hz : ∑ i, (a i)^q * t i = 0 := by
+  have hz : ∑ i, (a i) ^ q * t i = 0 := by
     apply IsFractionRing.injective A F
-    simpa only [map_zero,map_sum,map_mul,map_pow,he,mul_pow,mul_assoc,Finset.mul_sum,mul_zero]
-      using congrArg (fun z ↦ (ι b)^q * z) hy
+    simpa only [map_zero, map_sum, map_mul, map_pow, he, mul_pow, mul_assoc, Finset.mul_sum,
+      mul_zero]
+      using congrArg (fun z ↦ (ι b) ^ q * z) hy
   have hn : ι b ≠ 0 := (IsLocalization.map_units F b).ne_zero
   intro i
   apply mul_left_cancel₀ hn
-  rw [← he, ht _ hz i,map_zero,mul_zero]
+  rw [← he, ht _ hz i, map_zero, mul_zero]
 
 theorem span_fraction (hq : q ≠ 0) (t : I → A)
-    (ht : ∀ x : A, ∃ y : I → A, ∑ i, (y i)^q * t i = x) :
-    ∀ x : F, ∃ y : I → F, ∑ i, (y i)^q * ι (t i) = x := by
+    (ht : ∀ x : A, ∃ y : I → A, ∑ i, (y i) ^ q * t i = x) :
+    ∀ x : F, ∃ y : I → F, ∑ i, (y i) ^ q * ι (t i) = x := by
   intro x
-  obtain ⟨a,b,hb,rfl⟩ := IsFractionRing.div_surjective (A := A) x
-  obtain ⟨y,hy⟩ := ht (a*b^(q-1))
-  have hne : ι b ≠ 0 := (IsLocalization.map_units F ⟨b,hb⟩).ne_zero
-  refine ⟨fun i ↦ ι (y i) / ι b,?_⟩
+  obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := A) x
+  obtain ⟨y, hy⟩ := ht (a * b ^ (q - 1))
+  have hne : ι b ≠ 0 := (IsLocalization.map_units F ⟨b, hb⟩).ne_zero
+  refine ⟨fun i ↦ ι (y i) / ι b, ?_⟩
   apply mul_left_cancel₀ (pow_ne_zero q hne)
   rw [Finset.mul_sum]
-  simp only [div_pow,← mul_assoc,mul_div_cancel₀ _ (pow_ne_zero q hne)]
-  rw [show ∑ i, ι (y i)^q * ι (t i) = ι a * ι b^(q-1) by
-    simpa only [map_sum,map_pow,map_mul] using congrArg (ι) hy]
-  obtain ⟨m,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hq
-  rw [Nat.succ_sub_one,pow_succ,mul_assoc,mul_div_cancel₀ _ hne,mul_comm]
+  simp only [div_pow, ← mul_assoc, mul_div_cancel₀ _ (pow_ne_zero q hne)]
+  rw [show ∑ i, ι (y i) ^ q * ι (t i) = ι a * ι b ^ (q - 1) by
+    simpa only [map_sum, map_pow, map_mul] using congrArg (ι) hy]
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hq
+  rw [Nat.succ_sub_one, pow_succ, mul_assoc, mul_div_cancel₀ _ hne, mul_comm]
 
 end ScottishTwentyFive.Eventual.EqualChar
 end

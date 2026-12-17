@@ -12,7 +12,6 @@ open TauCeti CategoryTheory AlgebraicGeometry Opposite PreGaloisCategory
 open TauCeti.Huber FiniteEtaleScheme Matrix Affinoid
 open scoped FintypeCatDiscrete
 
-
 variable {A Ω : Type} [CommRing A] [Field Ω] [IsSepClosed Ω]
     (x : Spec (.of Ω) ⟶ Spec (.of A))
     [ConnectedSpace (Spec (.of A))]
@@ -32,9 +31,9 @@ theorem fromOrbit_natural (i j : ℕ) (h : i ≤ j) :
   exact congrArg Quiver.Hom.unop e
 
 theorem fromOrbit_step (n : ℕ) :
-    orbitStep x ρ hc n ≫ fromOrbit x ρ hc (n+1) =
+    orbitStep x ρ hc n ≫ fromOrbit x ρ hc (n + 1) =
       fromOrbit x ρ hc n ≫ fullStep x ρ hc n :=
-  fromOrbit_natural x ρ hc n (n+1) (Nat.le_succ n)
+  fromOrbit_natural x ρ hc n (n + 1) (Nat.le_succ n)
 
 theorem fromOrbit_toOrbit (i : ℕ) :
     fromOrbit x ρ hc i ≫ toOrbit x ρ hc i = 𝟙 _ := by

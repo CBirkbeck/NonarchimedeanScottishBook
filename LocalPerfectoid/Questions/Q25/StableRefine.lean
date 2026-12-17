@@ -14,7 +14,6 @@ open Function Topology TopologicalSpace CategoryTheory PreAdicSpace UniformSpace
 open ScottishBook.Question26 LocalPerfectoid.Sparse LocalPerfectoid.ScottishBook.Step
 open Huber.PairOfDefinition Model Local
 
-
 variable {B : Type} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
     [IsTopologicalRing B] [IsTateRing B] [CompleteSpace B] [T2Space B]
     (S : Pair B) (hS : IsSheafyForEveryPresentation S.plus)
@@ -32,7 +31,7 @@ theorem stable_refinement [IsStablyUniform B] (y : spa S.plus) (O : Opens (spa S
       IsOpenImmersion w ∧ y ∈ Set.range w.base ∧ Set.range w.base ⊆ (O : Set (spa S.plus)) ∧
       let v := (presentationLimitHomPairHom Q W S R hQ hW w).toRingHom
       Dense {x : C | ∃ a b : B, IsUnit (v b) ∧ x * v b = v a} := by
-  obtain ⟨t,ht,hy',ht'⟩ := exists_presentation_mem_spaBasicOpen_le Q hy
+  obtain ⟨t, ht, hy', ht'⟩ := exists_presentation_mem_spaBasicOpen_le Q hy
   let L := Localization.Away t.den
   let d := t.hasDenominatorPower
   let := Q.locUniformSpace t.num t.den L d
@@ -52,9 +51,10 @@ theorem stable_refinement [IsStablyUniform B] (y : spa S.plus) (O : Opens (spa S
     unfold w
     rw [presentationLimitPreAdicSpacePairComap_def]
     exact range_presentationLimitPreAdicSpaceComap_toCompletionLocHom_base Q hQ t.num t.den L d hs
-  have hC : IsUniform (Completion L) := IsStablyUniform.isUniform_rationalLocalization Q t.num t.den ht
-  refine ⟨Completion L,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
-    inferInstance,inferInstance,hC,R,hR,W,hW,w,?_,hw.symm ▸ hy',hw.symm ▸ ht',?_⟩
+  have hC : IsUniform (Completion L) :=
+    IsStablyUniform.isUniform_rationalLocalization Q t.num t.den ht
+  refine ⟨Completion L, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+    inferInstance, inferInstance, hC, R, hR, W, hW, w, ?_, hw.symm ▸ hy', hw.symm ▸ ht', ?_⟩
   · unfold w
     rw [presentationLimitPreAdicSpacePairComap_def]
     exact isOpenImmersion_presentationLimitPreAdicSpaceComap_toCompletionLocHom
@@ -62,13 +62,14 @@ theorem stable_refinement [IsStablyUniform B] (y : spa S.plus) (O : Opens (spa S
   · unfold w
     rw [presentationLimitHomPairHom_presentationLimitPreAdicSpacePairComap]
     let v := Q.toCompletionLoc t.num t.den L d
-    obtain ⟨hu,hd⟩ := fractions_completion (s := t.den) (S := L) (RingHom.id _)
-      continuous_id surjective_id v (fun a ↦ by rw [RingHom.id_apply];exact (Q.toCompletionLoc_apply _ _ _ _ _).symm)
+    obtain ⟨hu, hd⟩ := fractions_completion (s := t.den) (S := L) (RingHom.id _)
+      continuous_id surjective_id v
+        (fun a ↦ by rw [RingHom.id_apply]; exact (Q.toCompletionLoc_apply _ _ _ _ _).symm)
     unfold u
     rw [toRingHom_toCompletionLocHom]
     apply hd.mono
-    rintro x ⟨n,a,hx⟩
-    refine ⟨a,t.den ^ n,?_,?_⟩
+    rintro x ⟨n, a, hx⟩
+    refine ⟨a, t.den ^ n, ?_, ?_⟩
     · rw [map_pow]
       exact hu.pow n
     · rw [map_pow]

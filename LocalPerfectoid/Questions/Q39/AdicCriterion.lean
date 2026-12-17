@@ -12,7 +12,6 @@ open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum CategoryTheory TopologicalS
   Center Center.Fibre Center.Fibre.Tuple Inverse
 open scoped Integral nonZeroDivisors
 
-
 variable {B : Type} [CommRing B] {R : Subring B} {π : R}
   [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B]
   [CompleteSpace B] [T0Space B] [IsTateRing B] {P : PairOfDefinition B}
@@ -25,13 +24,13 @@ include hπ ho in
 is equivalent to elementwise vanishing on product refinements. -/
 theorem adic_iff_point (j : ℕ) :
     (∀ k : Fin j, ∃ u : R, IsPseudoUniformizer (u : B) ∧
-      ∀ z : Integral.H hR hP hs (k.val+1), u • z = 0) ↔ ∃ N : ℕ, PointTest π (π^N) j := by
-  rw [common_power hπ ho (fun k : Fin j ↦ Integral.H hR hP hs (k.val+1))]
+      ∀ z : Integral.H hR hP hs (k.val + 1), u • z = 0) ↔ ∃ N : ℕ, PointTest π (π ^ N) j := by
+  rw [common_power hπ ho (fun k : Fin j ↦ Integral.H hR hP hs (k.val + 1))]
   apply exists_congr
   intro N
   cases j with
   | zero =>
-    exact ⟨fun _ _ _ _ _ _ i ↦ Fin.elim0 i,fun _ i ↦ Fin.elim0 i⟩
+    exact ⟨fun _ _ _ _ _ _ i ↦ Fin.elim0 i, fun _ i ↦ Fin.elim0 i⟩
   | succ j => exact Thick.range_iff_point hR hP hs hπ ho N j
 
 include hπ ho in
@@ -39,7 +38,7 @@ include hπ ho in
 This uses only equations over R on the right side. -/
 theorem adic_iff_equations [IsCoherentRing R] (j : ℕ) :
     (∀ k : Fin j, ∃ u : R, IsPseudoUniformizer (u : B) ∧
-      ∀ z : Integral.H hR hP hs (k.val+1), u • z = 0) ↔ ∃ N : ℕ, Equations π (π^N) j := by
+      ∀ z : Integral.H hR hP hs (k.val + 1), u • z = 0) ↔ ∃ N : ℕ, Equations π (π ^ N) j := by
   rw [adic_iff_point hR hP hs hπ ho j]
   exact exists_congr fun N ↦ (point_iff_one ..).trans (equations_iff ..).symm
 
@@ -49,7 +48,7 @@ theorem presentation_iff_equations {O : Type*} [CommRing O] [IsDomain O] [Valuat
     [Algebra O R] {d : ℕ} (p : restrictedMvPowerSeriesCompletion d O →ₐ[O] R)
     (hp : Function.Surjective p) (ht : Submodule.torsionBy O R ϖ = ⊥) (j : ℕ) :
     (∀ k : Fin j, ∃ u : R, IsPseudoUniformizer (u : B) ∧
-      ∀ z : Integral.H hR hP hs (k.val+1), u • z = 0) ↔ ∃ N : ℕ, Equations π (π^N) j := by
+      ∀ z : Integral.H hR hP hs (k.val + 1), u • z = 0) ↔ ∃ N : ℕ, Equations π (π ^ N) j := by
   have ha := isAdmissibleAlgebra_of_torsionBy_eq_bot ϖ p hp ht
   have := IsTopologicallyFinitePresentation.isCoherentRing ϖ ha.isTopologicallyFinitePresentation
   exact adic_iff_equations hR hP hs hπ ho j

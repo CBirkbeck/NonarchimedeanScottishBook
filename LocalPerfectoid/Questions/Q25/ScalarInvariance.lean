@@ -35,14 +35,14 @@ theorem finite_extension_iff :
   let := hB.isUltrametricDist_residueNormedCommRing
   let := hB.completeSpace_residueNormedCommRing
   have := hB.isNoetherianRing
-  have : @ContinuousConstSMul Gal(L/K) B _ (action (K := K) (A := A) L).toSMul :=
+  have : @ContinuousConstSMul Gal(L / K) B _ (action (K := K) (A := A) L).toSMul :=
     ⟨fun s ↦ hB.continuous_algHom (Algebra.TensorProduct.map s.toAlgHom (AlgHom.id K A))⟩
   constructor
   · exact scalar_ascent hA hB f ((extend L f).restrictScalars K) (embed L) p K
       Algebra.TensorProduct.includeLeft (fun s l ↦ smul_pure L s l 1)
       hf (extend_finite L f hf) (finite L).to_isIntegral (injective L)
       (commutes L f) (invariants L)
-  · exact descent hA hB f ((extend L f).restrictScalars K) (embed L) p Gal(L/K)
+  · exact descent hA hB f ((extend L f).restrictScalars K) (embed L) p Gal(L / K)
       hf (extend_finite L f hf) (finite L).to_isIntegral (injective L)
       (commutes L f) (fixed L) (invariants L)
 

@@ -30,11 +30,11 @@ variable {A B C D : Type} [CommRing A] [CommRing B] [CommRing C] [CommRing D]
 theorem StrictCut.compatible_step (H : StrictCut l r p q)
     {a : A} {b : B} {c : C} {d : D}
     (el : l a = b) (er : r a = c) (ep : p b = d) (eq : q c = d)
-    (hB : IsClosedEmbedding (fun x => b * x))
-    (hC : IsClosedEmbedding (fun x => c * x))
-    (hD : IsClosedEmbedding (fun x => d * x))
+    (hB : IsClosedEmbedding (fun x ↦ b * x))
+    (hC : IsClosedEmbedding (fun x ↦ c * x))
+    (hD : IsClosedEmbedding (fun x ↦ d * x))
     (uB : IsUniform (Mod b)) (uC : IsUniform (Mod c)) :
-    IsClosedEmbedding (fun x => a * x) ∧ IsUniform (Mod a) ∧
+    IsClosedEmbedding (fun x ↦ a * x) ∧ IsUniform (Mod a) ∧
       StrictCut (descend l el) (descend r er) (descend p ep) (descend q eq) := by
   subst b c d
   exact H.step a hB hC hD uB uC
@@ -92,13 +92,13 @@ theorem Steps.descend (g : R) (fs : List R) (H : StrictCut l r p q)
   | nil => trivial
   | cons f fs ih =>
     rw [Steps] at hb hc hd ⊢
-    obtain ⟨hB,uB,hb⟩ := hb
-    obtain ⟨hC,uC,hc⟩ := hc
-    obtain ⟨hD,_,hd⟩ := hd
-    obtain ⟨hA,uA,H'⟩ := (H.series 1).compatible_step
+    obtain ⟨hB, uB, hb⟩ := hb
+    obtain ⟨hC, uC, hc⟩ := hc
+    obtain ⟨hD, _, hd⟩ := hd
+    obtain ⟨hA, uA, H'⟩ := (H.series 1).compatible_step
       (res_equation H.cl el g f) (res_equation H.cr er g f)
       (res_equation H.cp ep g f) (res_equation H.cq eq g f) hB hC hD uB uC
-    refine ⟨hA,uA,?_⟩
+    refine ⟨hA, uA, ?_⟩
     let _ : UniformSpace (Mod (equation α g f)) := IsTopologicalAddGroup.rightUniformSpace _
     let _ : UniformSpace (Mod (equation β g f)) := IsTopologicalAddGroup.rightUniformSpace _
     let _ : UniformSpace (Mod (equation γ g f)) := IsTopologicalAddGroup.rightUniformSpace _
@@ -107,10 +107,10 @@ theorem Steps.descend (g : R) (fs : List R) (H : StrictCut l r p q)
     have : IsUniformAddGroup (Mod (equation β g f)) := isUniformAddGroup_of_addCommGroup
     have : IsUniformAddGroup (Mod (equation γ g f)) := isUniformAddGroup_of_addCommGroup
     have : IsUniformAddGroup (Mod (equation δ g f)) := isUniformAddGroup_of_addCommGroup
-    obtain ⟨_,_⟩ := complete_mod hA
-    obtain ⟨_,_⟩ := complete_mod hB
-    obtain ⟨_,_⟩ := complete_mod hC
-    obtain ⟨_,_⟩ := complete_mod hD
+    obtain ⟨_, _⟩ := complete_mod hA
+    obtain ⟨_, _⟩ := complete_mod hB
+    obtain ⟨_, _⟩ := complete_mod hC
+    obtain ⟨_, _⟩ := complete_mod hD
     exact ih H' _ _ _ _
       (descend_nextMap H.cl el g f) (descend_nextMap H.cr er g f)
       (descend_nextMap H.cp ep g f) (descend_nextMap H.cq eq g f) hb hc hd
@@ -120,7 +120,7 @@ theorem Steps.binary (H : StrictCut l r p q) (g : R) (fs : List R) (φ : R →+*
     (hb : Steps g fs (l.comp φ)) (hc : Steps g fs (r.comp φ))
     (hd : Steps g fs (p.comp (l.comp φ))) : Steps g fs φ :=
   Steps.descend g fs H φ _ _ _ rfl rfl rfl
-    (RingHom.ext fun x => (H.comm (φ x)).symm) hb hc hd
+    (RingHom.ext fun x ↦ (H.comm (φ x)).symm) hb hc hd
 
 end Descent
 end ScottishNine.Branch

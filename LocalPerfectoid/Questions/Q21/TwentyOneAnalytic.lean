@@ -20,7 +20,7 @@ theorem relative_finite_type : IsStrictlyTopologicallyFiniteType (algebraMap RL 
   let t : E := parameter p (first p c i)
   have ht : IsPowerBounded t := by
     apply IsPowerBounded.of_pow (Nat.succ_ne_zero p)
-    rw [show t ^ (p+1) = algebraMap RL E (first p c i) from relation p _]
+    rw [show t ^ (p + 1) = algebraMap RL E (first p c i) from relation p _]
     exact (IsPowerBounded.of_norm_le_one (show ‖first p c i‖ ≤ 1 from (norm_Z p c 0).le))
       |>.map_of_isTateRing (continuous_ramified p _).continuousAt
   have hφ : Continuous (algebraMap RL E) := continuous_ramified p _
@@ -31,10 +31,10 @@ theorem relative_finite_type : IsStrictlyTopologicallyFiniteType (algebraMap RL 
   have hs : Function.Surjective ψ := by
     rw [← AlgHom.range_eq_top]
     apply top_unique
-    rw [← AdjoinRoot.adjoinRoot_eq_top (f := X^(p+1) - C (first p c i))]
+    rw [← AdjoinRoot.adjoinRoot_eq_top (f := X ^ (p + 1) - C (first p c i))]
     apply Algebra.adjoin_le
     rintro _ rfl
-    exact ⟨_,restrictedLift_X hφ hb 0⟩
+    exact ⟨_, restrictedLift_X hφ hb 0⟩
   let e := restrictedMvPowerSeriesCompletionGaussAlgEquiv (n := 1) (R := RL)
   have hc' : Continuous (ψ.comp e.toAlgHom) := by
     have hcψ : Continuous ψ := continuous_restrictedLift hφ hb

@@ -24,7 +24,7 @@ theorem finite_complete [IsNoetherianRing A]
   have : (uniformity A).IsCountablyGenerated := by
     rw [uniformity_eq_comap_nhds_zero]
     infer_instance
-  obtain ⟨n,q,hq⟩ := Module.Finite.exists_fin' A M
+  obtain ⟨n, q, hq⟩ := Module.Finite.exists_fin' A M
   exact (isNaturallyComplete_iff_isClosed_ker hq).mpr (isClosed_of_isNoetherian _)
 
 variable [IsStronglyNoetherian A]
@@ -45,7 +45,7 @@ theorem finite_model :
   have : IsTopologicalRing B := IsModuleTopology.isTopologicalRing A B
   let : UniformSpace B := IsTopologicalAddGroup.rightUniformSpace B
   have : IsUniformAddGroup B := isUniformAddGroup_of_addCommGroup
-  obtain ⟨hb,hb'⟩ := (isNaturallyComplete_iff (A := A) (M := B)).mp (finite_complete (A := A) B)
+  obtain ⟨hb, hb'⟩ := (isNaturallyComplete_iff (A := A) (M := B)).mp (finite_complete (A := A) B)
   have : IsTateRing B := IsTateRing.of_isModuleTopology (A := A)
   let T := S.finiteAlgebra B
   let φ := Pair.finiteAlgebra.algebraHom S B
@@ -58,8 +58,8 @@ theorem finite_model :
       rw [he]
       exact (S.mem_finiteAlgebra_plus B).mp hb
   have hs := hf.isTopologicallyFiniteType.isTopologicallyFiniteType_toRingHom.isStronglyNoetherian
-  exact ⟨inferInstance,inferInstance,inferInstance,inferInstance,hb,hb',inferInstance,hs,
-    T,isSheafyForEveryPresentation_of_isStronglyNoetherian T.isRingOfIntegralElements,φ,he,hf⟩
+  exact ⟨inferInstance, inferInstance, inferInstance, inferInstance, hb, hb', inferInstance, hs,
+    T, isSheafyForEveryPresentation_of_isStronglyNoetherian T.isRingOfIntegralElements, φ, he, hf⟩
 
 end ScottishTwentyFive.Eventual.Descent
 end

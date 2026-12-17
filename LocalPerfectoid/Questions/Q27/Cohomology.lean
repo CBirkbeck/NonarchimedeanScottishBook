@@ -25,7 +25,7 @@ local notation "L" => P.le_powerBoundedSubring
 omit [IsStablyUniform A] [CompleteSpace A] [T0Space A] [IsUniformAddGroup A] in
 theorem incl_mem (U : Opens X) (z : Plus pb L U) :
     incl pb L U z ∈ plus P U := by
-  rw [incl,presentationLimitPlusPresheafι_app]
+  rw [incl, presentationLimitPlusPresheafι_app]
   exact ((eqToIso (presentationLimitPlusPresheaf_obj pb L (op U))).hom z).property
 
 /-- The class of an integral section on the intersection in derived cohomology. -/
@@ -47,32 +47,32 @@ theorem obstruction_iff (t : R) (U V : Opens X) (hu : U ⊔ V = ⊤) (z : sec P 
       g.hom.app (op (U ⊓ V)) w =
         (presentationLimitPlusPresheaf pb L).map (homOfLE inf_le_left).op a -
         (presentationLimitPlusPresheaf pb L).map (homOfLE inf_le_right).op b ↔
-      scalar P (U ⊓ V) (t:A) * z =
+      scalar P (U ⊓ V) (t : A) * z =
         res P inf_le_left (incl pb L U a) - res P inf_le_right (incl pb L V b) := by
     refine (incl_inj pb L (U ⊓ V)).eq_iff.symm.trans ?_
     erw [mult_apply pb L (sheaf P) t _ w, incl_intoPlus]
-    exact iff_of_eq (congrArg (fun y : sec P (U ⊓ V) ↦ scalar P (U ⊓ V) (t:A) * z = y)
+    exact iff_of_eq (congrArg (fun y : sec P (U ⊓ V) ↦ scalar P (U ⊓ V) (t : A) * z = y)
       ((map_sub (incl pb L (U ⊓ V)) _ _).trans
         (congrArg₂ (· - ·) (incl_res pb L (homOfLE inf_le_left) a)
           (incl_res pb L (homOfLE inf_le_right) b))))
   constructor
-  · rintro ⟨a,b,h⟩
-    exact ⟨_,incl_mem P U a,_,incl_mem P V b,(eq a b).mp h⟩
-  · rintro ⟨a,ha,b,hb,h⟩
-    refine ⟨intoPlus pb L U a ha,intoPlus pb L V b hb,(eq _ _).mpr ?_⟩
-    rwa [incl_intoPlus,incl_intoPlus]
+  · rintro ⟨a, b, h⟩
+    exact ⟨_, incl_mem P U a, _, incl_mem P V b, (eq a b).mp h⟩
+  · rintro ⟨a, ha, b, hb, h⟩
+    refine ⟨intoPlus pb L U a ha, intoPlus pb L V b hb, (eq _ _).mpr ?_⟩
+    rwa [incl_intoPlus, incl_intoPlus]
 
 theorem split (t : R) (hk : ∀ c : H1 P, t • c = 0)
     (U V : Opens X) (hu : U ⊔ V = ⊤) (z : sec P (U ⊓ V)) (hz : z ∈ plus P (U ⊓ V)) :
     ∃ a ∈ plus P U, ∃ b ∈ plus P V,
-      scalar P (U ⊓ V) (t:A) * z = res P inf_le_left a - res P inf_le_right b :=
+      scalar P (U ⊓ V) (t : A) * z = res P inf_le_left a - res P inf_le_right b :=
   (obstruction_iff P t U V hu z hz).mp (hk _)
 
-theorem split_pow (π : R) (m : ℕ) (hk : ∀ c : H1 P, π^m • c = 0)
+theorem split_pow (π : R) (m : ℕ) (hk : ∀ c : H1 P, π ^ m • c = 0)
     (U V : Opens X) (hu : U ⊔ V = ⊤) (z : sec P (U ⊓ V)) (hz : z ∈ plus P (U ⊓ V)) :
     ∃ a ∈ plus P U, ∃ b ∈ plus P V,
-      scalar P (U ⊓ V) (π:A)^m * z = res P inf_le_left a - res P inf_le_right b := by
-  simpa only [scalar,Subring.coe_pow,map_pow] using split P (π^m) hk U V hu z hz
+      scalar P (U ⊓ V) (π : A) ^ m * z = res P inf_le_left a - res P inf_le_right b := by
+  simpa only [scalar, Subring.coe_pow, map_pow] using split P (π ^ m) hk U V hu z hz
 
 end ScottishTwentySeven
 end

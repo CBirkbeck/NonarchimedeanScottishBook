@@ -15,21 +15,21 @@ variable {C : Type 1} [Category.{0} C] {J : GrothendieckTopology C}
 def rel (Z : Cᵒᵖ) : Setoid (X.obj.obj Z) where
   r x y := ∃ g, (ρ g).asHom.hom.app Z x = y
   iseqv := {
-    refl := fun x ↦ ⟨1,by rw [map_one];rfl⟩
+    refl := fun x ↦ ⟨1, by rw [map_one]; rfl⟩
     symm := by
-      rintro x _ ⟨g,rfl⟩
-      refine ⟨g⁻¹,?_⟩
+      rintro x _ ⟨g, rfl⟩
+      refine ⟨g⁻¹, ?_⟩
       change (ρ g⁻¹ * ρ g).asHom.hom.app Z x = x
-      rw [← map_mul, inv_mul_cancel,map_one]
+      rw [← map_mul, inv_mul_cancel, map_one]
       rfl
     trans := by
-      rintro x _ _ ⟨g,rfl⟩ ⟨h,rfl⟩
-      exact ⟨h*g,by rw [map_mul];rfl⟩ }
+      rintro x _ _ ⟨g, rfl⟩ ⟨h, rfl⟩
+      exact ⟨h * g, by rw [map_mul]; rfl⟩ }
 
 lemma stable {Y Z : Cᵒᵖ} (f : Y ⟶ Z) {x y : X.obj.obj Y}
     (h : (rel ρ Y).r x y) : (rel ρ Z).r (X.obj.map f x) (X.obj.map f y) := by
-  obtain ⟨g,rfl⟩ := h
-  exact ⟨g,(ρ g).asHom.hom.naturality_apply f x⟩
+  obtain ⟨g, rfl⟩ := h
+  exact ⟨g, (ρ g).asHom.hom.naturality_apply f x⟩
 
 /-- The sectionwise orbit presheaf. -/
 def pre : Cᵒᵖ ⥤ Type 1 where
@@ -45,7 +45,8 @@ def pre : Cᵒᵖ ⥤ Type 1 where
     apply ConcreteCategory.hom_ext
     intro x
     induction x using Quotient.inductionOn with
-    | _ x => exact congrArg (Quotient.mk (rel ρ T)) (ConcreteCategory.congr_hom (X.obj.map_comp f g) x)
+    | _ x => exact congrArg (Quotient.mk (rel ρ T))
+               (ConcreteCategory.congr_hom (X.obj.map_comp f g) x)
 
 def proj : X.obj ⟶ pre ρ where
   app Z := TypeCat.ofHom (Quotient.mk (rel ρ Z))
@@ -58,13 +59,14 @@ def π : X ⟶ space ρ := ⟨proj ρ ≫ toSheafify J (pre ρ)⟩
 theorem invariant (g : G) : (ρ g).asHom ≫ π ρ = π ρ := by
   ext Z x
   exact congrArg ((toSheafify J (pre ρ)).app Z)
-    (Quotient.sound (s := rel ρ Z) (show (rel ρ Z).r x ((ρ g).asHom.hom.app Z x) from ⟨g,rfl⟩)).symm
+    (Quotient.sound (s := rel ρ Z) (show (rel ρ Z).r x ((ρ g).asHom.hom.app Z x) from
+      ⟨g, rfl⟩)).symm
 
 variable {Y : Sheaf J (Type 1)} (m : X ⟶ Y) (hm : ∀ g, (ρ g).asHom ≫ m = m)
 
 def down (hm : ∀ g, (ρ g).asHom ≫ m = m) : pre ρ ⟶ Y.obj where
   app Z := TypeCat.ofHom (Quotient.lift (m.hom.app Z) (by
-    rintro x y ⟨g,rfl⟩
+    rintro x y ⟨g, rfl⟩
     exact (ConcreteCategory.congr_hom (NatTrans.congr_app
       (congrArg (fun f : X ⟶ Y ↦ f.hom) (hm g)) Z) x).symm))
   naturality Z T f := by
@@ -88,9 +90,9 @@ theorem desc : ∃! d : space ρ ⟶ Y, π ρ ≫ d = m := by
   have hd : π ρ ≫ d = m := by
     apply (sheafToPresheaf J (Type 1)).map_injective
     change (proj ρ ≫ toSheafify J (pre ρ)) ≫ sheafifyLift J (down ρ m hm) Y.property = m.hom
-    rw [Category.assoc,toSheafify_sheafifyLift]
+    rw [Category.assoc, toSheafify_sheafifyLift]
     rfl
-  exact ⟨d,hd,fun _ h ↦ (cancel_epi (π ρ)).mp (h.trans hd.symm)⟩
+  exact ⟨d, hd, fun _ h ↦ (cancel_epi (π ρ)).mp (h.trans hd.symm)⟩
 
 /-- On an affinoid test this is the sieve of maps on which one actual
 group element translates the first restriction to the second. -/
@@ -98,7 +100,7 @@ def translates {U : C} (x y : X.obj.obj (op U)) : Sieve U where
   arrows V f := (rel ρ (op V)).r (X.obj.map f.op x) (X.obj.map f.op y)
   downward_closed := by
     intro V W f hf g
-    rw [op_comp,X.obj.map_comp,ConcreteCategory.comp_apply,ConcreteCategory.comp_apply]
+    rw [op_comp, X.obj.map_comp, ConcreteCategory.comp_apply, ConcreteCategory.comp_apply]
     exact stable ρ g.op hf
 
 theorem eq_iff {U : C} (x y : X.obj.obj (op U)) :
@@ -112,7 +114,7 @@ theorem eq_iff {U : C} (x y : X.obj.obj (op U)) :
   · intro h
     apply (((space ρ).property.isSheafFor _ h).isSeparatedFor.ext)
     intro V f hf
-    rw [← (π ρ).hom.naturality_apply,← (π ρ).hom.naturality_apply]
+    rw [← (π ρ).hom.naturality_apply, ← (π ρ).hom.naturality_apply]
     exact congrArg ((toSheafify J (pre ρ)).app (op V))
       (Quotient.sound (s := rel ρ (op V)) hf)
 

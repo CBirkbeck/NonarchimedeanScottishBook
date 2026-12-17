@@ -24,11 +24,11 @@ def DifferenceTest (p : ℕ) (G A B : Type) [CommRing A] [UniformSpace A] [IsTop
     [IsTateRing A] [CommRing B] [Algebra A B] [Group G]
     [MulSemiringAction G B] [SMulCommClass G A B] : Prop :=
   ∀ g : G, let u := fun x : plus A B ↦ x - Tame.action (MulSemiringAction.toAlgHom A B g) x
-           Ideal.span (Set.range u) ≤ Ideal.span (insert (p:plus A B) (Set.range fun x ↦ u x ^ p))
+           Ideal.span (Set.range u) ≤ Ideal.span (insert (p : plus A B) (Set.range fun x ↦ u x ^ p))
 
 omit [Algebra.IsIntegral A B] in
 theorem integral_iff (hi : Injective (algebraMap A B)) (hc : (Fintype.card G).Coprime p) :
-    (∀ x : T, ∃ y, (p:T) ∣ x-y^p) ↔ DifferenceTest p G A B := by
+    (∀ x : T, ∃ y, (p : T) ∣ x - y ^ p) ↔ DifferenceTest p G A B := by
   let v (s : G) := Tame.action (MulSemiringAction.toAlgHom A B s)
   have hv (s : G) (x : T) : (v s x).val = s • x.val := rfl
   let act : MulSemiringAction G (T) :=
@@ -42,11 +42,11 @@ theorem integral_iff (hi : Injective (algebraMap A B)) (hc : (Fintype.card G).Co
   have : Algebra.IsInvariant (S) (T) G := by
     constructor
     intro x hx
-    obtain ⟨a,ha⟩ := Algebra.IsInvariant.isInvariant (A := A) (G := G) x.val
+    obtain ⟨a, ha⟩ := Algebra.IsInvariant.isInvariant (A := A) (G := G) x.val
       (fun s ↦ (hv s x).symm.trans (congrArg Subtype.val (hx s)))
-    have ha' : IsIntegral (S) a := IsIntegral.tower_bot hi (by rw [ha];exact x.property)
-    obtain ⟨c,hc⟩ := IsIntegrallyClosedIn.algebraMap_eq_of_integral ha'
-    exact ⟨c,Subtype.ext ((congrArg (algebraMap A B) hc).trans ha)⟩
+    have ha' : IsIntegral (S) a := IsIntegral.tower_bot hi (by rw [ha]; exact x.property)
+    obtain ⟨c, hc⟩ := IsIntegrallyClosedIn.algebraMap_eq_of_integral ha'
+    exact ⟨c, Subtype.ext ((congrArg (algebraMap A B) hc).trans ha)⟩
   obtain ⟨D⟩ := data_of_integral p (S)
   have hn : IsUnit (Fintype.card G : T) := by
     rw [← map_natCast (algebraMap (S) (T))]
@@ -55,16 +55,16 @@ theorem integral_iff (hi : Injective (algebraMap A B)) (hc : (Fintype.card G).Co
 
 theorem perfectoid_of_differences (hi : Injective (algebraMap A B))
     (hc : (Fintype.card G).Coprime p) (h : DifferenceTest p G A B)
-    (w : S) (hw : IsPseudoUniformizer (w:A)) : PerfectoidCompletion B w p hw := by
-  obtain ⟨v,hv,hd,_⟩ := IsPerfectoidTateRing.exists_pseudoUniformizer (p := p) (R := A)
+    (w : S) (hw : IsPseudoUniformizer (w : A)) : PerfectoidCompletion B w p hw := by
+  obtain ⟨v, hv, hd, _⟩ := IsPerfectoidTateRing.exists_pseudoUniformizer (p := p) (R := A)
   apply completion_of_surjective B w hw v hv hd
   intro x
-  obtain ⟨y,hy⟩ := (integral_iff hi hc).mpr h x
-  refine ⟨y,dvd_trans ?_ hy⟩
-  simpa only [parameter,map_pow,map_natCast] using map_dvd (algebraMap (S) (T)) hd
+  obtain ⟨y, hy⟩ := (integral_iff hi hc).mpr h x
+  refine ⟨y, dvd_trans ?_ hy⟩
+  simpa only [parameter, map_pow, map_natCast] using map_dvd (algebraMap (S) (T)) hd
 
-theorem perfectoid_iff_differences (hu : IsUnit (p:A)) (hi : Injective (algebraMap A B))
-    (hc : (Fintype.card G).Coprime p) (w : S) (hw : IsPseudoUniformizer (w:A)) :
+theorem perfectoid_iff_differences (hu : IsUnit (p : A)) (hi : Injective (algebraMap A B))
+    (hc : (Fintype.card G).Coprime p) (w : S) (hw : IsPseudoUniformizer (w : A)) :
     PerfectoidCompletion B w p hw ↔ DifferenceTest p G A B :=
   (completion_iff_mod_p w hw hu).trans (integral_iff hi hc)
 

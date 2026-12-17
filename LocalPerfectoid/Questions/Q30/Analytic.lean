@@ -116,7 +116,8 @@ theorem affinoid_stalk (S : Pair (A F)) (P : PairOfDefinition (A F))
     (hP : P.ringOfDefinition ≤ S.plus) :
     let h := S.isRingOfIntegralElements.isPowerBounded_of_mem
     let y := point h (inputs F).coordinates.ρ (inputs F).coordinates.continuous_scalar
-    let X := AdicSpace.ofPresentation S P hP (topological_sheaf P S.isRingOfIntegralElements.isOpen h)
+    let X := AdicSpace.ofPresentation S P hP
+      (topological_sheaf P S.isRingOfIntegralElements.isOpen h)
     X.IsAnalytic ∧ X.obj.isStronglyNoetherianAffinoid ∧
       Nonempty y.val.valuation.RankOne ∧ y.val.supp = ⊥ ∧
       ¬IsNoetherianRing (X.obj.toRingPresheafedSpace.presheaf.stalk y) := by
@@ -146,10 +147,10 @@ theorem adic_counterexample (p : ℕ) [Fact p.Prime] (S : Pair (A (ZMod p))) :
         ∃ y : spa S.plus, Nonempty y.val.valuation.RankOne ∧ y.val.supp = ⊥ ∧
           ¬IsNoetherianRing (X.obj.toRingPresheafedSpace.presheaf.stalk y) := by
   have := strongly_noetherian (F := ZMod p) p
-  obtain ⟨P,hP⟩ := exists_pairOfDefinition_ringOfDefinition_le S.isRingOfIntegralElements.isOpen
-  obtain ⟨ha,hn,hy⟩ := affinoid_stalk (ZMod p) S P hP
-  exact ⟨P,hP,topological_sheaf P S.isRingOfIntegralElements.isOpen
-    S.isRingOfIntegralElements.isPowerBounded_of_mem,ha,hn,_,hy⟩
+  obtain ⟨P, hP⟩ := exists_pairOfDefinition_ringOfDefinition_le S.isRingOfIntegralElements.isOpen
+  obtain ⟨ha, hn, hy⟩ := affinoid_stalk (ZMod p) S P hP
+  exact ⟨P, hP, topological_sheaf P S.isRingOfIntegralElements.isOpen
+    S.isRingOfIntegralElements.isPowerBounded_of_mem, ha, hn, _, hy⟩
 
 end Annulus
 end ScottishThirty

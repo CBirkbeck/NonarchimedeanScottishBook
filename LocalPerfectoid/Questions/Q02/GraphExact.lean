@@ -77,7 +77,7 @@ def modOut (S : Square A B C D) (a : A) :
 /-- The cokernel step for a single equation, including surjectivity at
 the right and injectivity at the left. -/
 theorem Exact.modOut {S : Square A B C D} (H : S.Exact) (u : A)
-    (h : Function.Injective (fun d => S.f (S.l u) * d)) : (S.modOut u).Exact := by
+    (h : Function.Injective (fun d ↦ S.f (S.l u) * d)) : (S.modOut u).Exact := by
   constructor
   · intro a hl hr
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a

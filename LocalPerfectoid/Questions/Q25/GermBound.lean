@@ -12,12 +12,10 @@ open Function Topology TopologicalSpace CategoryTheory PreAdicSpace UniformSpace
 open ScottishBook.Question26 LocalPerfectoid.Sparse LocalPerfectoid.ScottishBook.Step
 open Huber.PairOfDefinition Model Local
 
-
 variable {B : Type} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
     [IsTopologicalRing B] [IsTateRing B] [CompleteSpace B] [T2Space B]
     (S : Pair B) (hS : IsSheafyForEveryPresentation S.plus)
     (Q : PairOfDefinition B) (hQ : Q.ringOfDefinition ≤ S.plus)
-
 
 open CategoryTheory Opposite
 
@@ -43,9 +41,9 @@ theorem top_vle (a b : SpaceSections (aff S Q hQ)) (z : spa S.plus) :
       S.isRingOfIntegralElements.isPowerBounded_of_mem hQ (𝟙 _) z
     rw [presentationLimitAppTop_id] at h
     exact h
-  rw [valuation_le_iff,he,comap_vle]
-  erw [comap_vle,presentationLimitPreAdicSpaceTopIso_hom_inv_id_apply,
-    presentationLimitPreAdicSpaceTopIso_hom_inv_id_apply,←valuation_le_iff]
+  rw [valuation_le_iff, he, comap_vle]
+  erw [comap_vle, presentationLimitPreAdicSpaceTopIso_hom_inv_id_apply,
+    presentationLimitPreAdicSpaceTopIso_hom_inv_id_apply, ← valuation_le_iff]
   exact Iff.rfl
 
 theorem induced_vle (g : Z ⟶ X) (U : Opens X) (hU : ⊤ ≤ (Opens.map g.base).obj U)
@@ -57,11 +55,11 @@ theorem induced_vle (g : Z ⟶ X) (U : Opens X) (hU : ⊤ ≤ (Opens.map g.base)
         (hU (Opens.mem_top _)) t) =
       Z.toRingPresheafedSpace.presheaf.germ ⊤ z (Opens.mem_top _) (induced g U hU t) := by
     erw [g.stalkMap_germ_apply U z (hU (Opens.mem_top _)) t,
-      ←TopCat.Presheaf.germ_res_apply Z.toRingPresheafedSpace.presheaf (homOfLE hU)
+      ← TopCat.Presheaf.germ_res_apply Z.toRingPresheafedSpace.presheaf (homOfLE hU)
         z (Opens.mem_top _)]
     rfl
   unfold vleAt
-  erw [←he,←he,g.stalkValuation_eq_comap,valuation_le_iff,valuation_le_iff,comap_vle]
+  erw [← he, ← he, g.stalkValuation_eq_comap, valuation_le_iff, valuation_le_iff, comap_vle]
 
 abbrev pullToChart (g : aff S Q hQ ⟶ X) (U : Opens X) (hU : ⊤ ≤ (Opens.map g.base).obj U) :=
   (I).hom.val.comp (induced g U hU)

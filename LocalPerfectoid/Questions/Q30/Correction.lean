@@ -75,7 +75,7 @@ def high (h : ℤ) (L : ℕ) (hs : ¬ s * L < h) : List (Term s) → List (Term 
   | [] => []
   | x :: xs => if hx : L ≤ x.m then x.down h L hs hx :: high h L hs xs else high h L hs xs
 
-def low (L : ℕ) (xs : List (Term s)) := xs.filter fun x => decide (x.m < L)
+def low (L : ℕ) (xs : List (Term s)) := xs.filter fun x ↦ decide (x.m < L)
 
 mutual
   /-- The prescription for differentiating each independent variable. -/
@@ -88,8 +88,8 @@ mutual
   def Word.deriv (s : ℝ) : Word → List (Term s)
     | .one => []
     | .cons x f =>
-      ((x.deriv s).map fun t => { t with coeff := f.letters ++ t.coeff }) ++
-      ((f.deriv s).map fun t => { t with coeff := [x] ++ t.coeff })
+      ((x.deriv s).map fun t ↦ { t with coeff := f.letters ++ t.coeff }) ++
+      ((f.deriv s).map fun t ↦ { t with coeff := [x] ++ t.coeff })
 end
 
 section Algebra
@@ -159,7 +159,7 @@ theorem value_append (xs ys : List (Term s)) :
     value π T X (xs ++ ys) = value π T X xs + value π T X ys := by simp [value]
 
 theorem value_mul (c : List Letter) (xs : List (Term s)) :
-    value π T X (xs.map fun t => { t with coeff := c ++ t.coeff }) =
+    value π T X (xs.map fun t ↦ { t with coeff := c ++ t.coeff }) =
       (c.map X).prod * value π T X xs := by
   induction xs with
   | nil => simp
@@ -170,7 +170,7 @@ theorem value_mul (c : List Letter) (xs : List (Term s)) :
 /-- The list prescription computes the actual derivative on words. The
 target may differ from the source, as for the inner evaluations. -/
 theorem deriv_word {K : Type} [CommRing K] (r : K →+* R) (D : K →+ R)
-    (rule : ∀ a b, D (a*b) = r a * D b + r b * D a)
+    (rule : ∀ a b, D (a * b) = r a * D b + r b * D a)
     (v : Letter → K) (weight : ∀ x, D (v x) = value π T (r ∘ v) (x.deriv s))
     (f : Word) : D (f.eval v) = value π T (r ∘ v) (f.deriv s) := by
   cases f with
@@ -213,7 +213,7 @@ theorem value_bound (hX : ∀ x, ‖X x‖ ≤ 1) (hu : GaussBound π T u)
   | cons x xs ih =>
     rw [value_cons]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_
-      (ih fun y hy => hC y (List.mem_cons_of_mem _ hy)))
+      (ih fun y hy ↦ hC y (List.mem_cons_of_mem _ hy)))
     refine (norm_mul_le_of_le (hu x.d x.m) (coeff_bound hX x.coeff)).trans ?_
     rw [mul_one, Real.exp_le_exp, Int.cast_natCast]
     exact hC x (List.mem_cons_self ..)
@@ -223,7 +223,7 @@ theorem inner_bound (hX : ∀ x, ‖X x‖ ≤ 1) (hu : GaussBound π T u)
     (hus : u ≤ s) (xs : List (Term s)) :
     ‖value π T X xs‖ ≤ 1 := by
   rw [← Real.exp_zero]
-  exact value_bound hX hu xs 0 fun x _ =>
+  exact value_bound hX hu xs 0 fun x _ ↦
     sub_nonpos.mpr ((mul_le_mul_of_nonneg_right hus (Nat.cast_nonneg _)).trans x.bound)
 
 /-- The norm loss of a right correction depends on the index, never
@@ -293,9 +293,9 @@ theorem prod_bound (c : ℕ → ℝ) (hc : ∀ i, 0 ≤ c i) (hs : Summable c)
     (E : Finset ℕ) (y : ℕ → R) (hy : ∀ i ∈ E, ‖y i‖ ≤ Real.exp (c i)) :
     ‖∏ i ∈ E, y i‖ ≤ Real.exp (∑' i, c i) := by
   refine (Finset.norm_prod_le E y).trans ?_
-  have he := Finset.prod_le_prod₀ (fun i _ => norm_nonneg (y i)) hy
+  have he := Finset.prod_le_prod₀ (fun i _ ↦ norm_nonneg (y i)) hy
   rw [← Real.exp_sum] at he
-  exact he.trans (Real.exp_le_exp.mpr (hs.sum_le_tsum E fun i _ => hc i))
+  exact he.trans (Real.exp_le_exp.mpr (hs.sum_le_tsum E fun i _ ↦ hc i))
 
 /-- At the overlap the product error is bounded by the largest individual
 error. In particular there is no multiplicity or cardinality loss. -/
@@ -307,12 +307,12 @@ theorem prod_error (x z : ℕ → R) (E : Finset ℕ) {δ : ℝ} (hd : 0 ≤ δ)
   | @insert i E hi ih =>
     have hi' := Finset.mem_insert_self i E
     have hy := norm_diff_le (hx i hi') ((hz i hi').trans hd')
-    have hu := ih (fun j hj => hx j (Finset.mem_insert_of_mem hj))
-      (fun j hj => hz j (Finset.mem_insert_of_mem hj))
+    have hu := ih (fun j hj ↦ hx j (Finset.mem_insert_of_mem hj))
+      (fun j hj ↦ hz j (Finset.mem_insert_of_mem hj))
     have hv : ‖∏ j ∈ E, x j‖ ≤ 1 := by
       refine (Finset.norm_prod_le E x).trans ?_
-      simpa using Finset.prod_le_prod₀ (fun j _ => norm_nonneg (x j))
-        (fun j hj => hx j (Finset.mem_insert_of_mem hj) : ∀ j ∈ E, ‖x j‖ ≤ 1)
+      simpa using Finset.prod_le_prod₀ (fun j _ ↦ norm_nonneg (x j))
+        (fun j hj ↦ hx j (Finset.mem_insert_of_mem hj) : ∀ j ∈ E, ‖x j‖ ≤ 1)
     rw [Finset.prod_insert hi, Finset.prod_insert hi]
     have he (a b : R) : x i * a - (x i - z i) * b =
         z i * a + (x i - z i) * (a - b) := by ring
@@ -416,7 +416,7 @@ theorem uniform_correction {t : ℝ} (htb : t < b) (ht : ∀ i, t ≠ Radii.s i)
       ∀ {R : Type} [NormedCommRing R] [NormOneClass R] [IsUltrametricDist R]
         (π T : Rˣ) (X : ℕ → Letter → R), (∀ i x, ‖X i x‖ ≤ 1) →
         ∀ (left : Bool) (E : Finset ℕ) (f : ℕ → Word),
-          let y := fun i => factor π T (X i) left (Radii.s i) t (H i) (D i) (f i)
+          let y := fun i ↦ factor π T (X i) left (Radii.s i) t (H i) (D i) (f i)
           (GaussBound π T t → ‖(∏ i ∈ E, (f i).eval (X i)) - ∏ i ∈ E, (y i).1‖ ≤ δ) ∧
           (∀ (u : ℝ), (if left then a ≤ u ∧ u ≤ t else t ≤ u ∧ u ≤ b) →
             GaussBound π T u → ∀ (J : Finset ℕ),
@@ -436,20 +436,20 @@ theorem uniform_correction {t : ℝ} (htb : t < b) (ht : ∀ i, t ≠ Radii.s i)
         (mul_le_mul_of_nonneg_right (s_lt_b i).le (Nat.cast_nonneg _)))
   have hδ := Real.exp_lt_one_iff.mpr (neg_neg_of_pos hγ)
   refine ⟨H, D, Real.exp (∑' i, c i), Real.exp (-γ), Real.exp_pos _, Real.exp_pos _, hδ, hD,
-    fun i hi => (hl i hi).1, fun i hi => (hr i hi).1, ?_⟩
+    fun i hi ↦ (hl i hi).1, fun i hi ↦ (hr i hi).1, ?_⟩
   intro R _ _ _ π T X hX left E f y
   constructor
   · intro hgt
-    exact prod_error (fun i => (f i).eval (X i))
-      (fun i => change π T (X i) left (Radii.s i) t (H i) (D i) (f i))
-      E (Real.exp_pos _).le hδ.le (fun i _ => coeff_bound (hX i) _)
-      (fun i _ => change_bound (hX i) hgt left (H i) (D i) (f i)
-        (fun hi => (hl i hi).2) (fun hi => (hr' i hi).2))
+    exact prod_error (fun i ↦ (f i).eval (X i))
+      (fun i ↦ change π T (X i) left (Radii.s i) t (H i) (D i) (f i))
+      E (Real.exp_pos _).le hδ.le (fun i _ ↦ coeff_bound (hX i) _)
+      (fun i _ ↦ change_bound (hX i) hgt left (H i) (D i) (f i)
+        (fun hi ↦ (hl i hi).2) (fun hi ↦ (hr' i hi).2))
   · intro u hi hgu J
     apply prod_bound c hc hsum
     intro i _
     have he := factor_bound (hX i) hgu (a_lt_s i).le (s_lt_b i).le left hi
-      (H i) (D i) (f i) (fun h => (hl i h).1) (fun h => (hr' i h).1)
+      (H i) (D i) (f i) (fun h ↦ (hl i h).1) (fun h ↦ (hr' i h).1)
     rw [Prod.norm_def, max_le_iff] at he
     split
     · exact he.2
@@ -466,7 +466,7 @@ theorem uniform_term {t : ℝ} (htb : t < b) (ht : ∀ i, t ≠ Radii.s i) :
       ∀ {R : Type} [NormedCommRing R] [NormOneClass R] [IsUltrametricDist R]
         (π T : Rˣ) (X : ℕ → Letter → R), (∀ i x, ‖X i x‖ ≤ 1) →
         ∀ (E : Finset ℕ) (f : ℕ → Word) (d m : ℤ) (z : R), ‖z‖ ≤ 1 →
-          let y := fun i => factor π T (X i) (decide (0 ≤ m)) (Radii.s i) t (H i) (D i) (f i)
+          let y := fun i ↦ factor π T (X i) (decide (0 ≤ m)) (Radii.s i) t (H i) (D i) (f i)
           let A := power π T d m * z
           let w := Real.exp (t * m - d)
           (GaussBound π T t →
@@ -474,10 +474,10 @@ theorem uniform_term {t : ℝ} (htb : t < b) (ht : ∀ i, t ≠ Radii.s i) :
           (∀ u : ℝ, (if 0 ≤ m then a ≤ u ∧ u ≤ t else t ≤ u ∧ u ≤ b) →
             GaussBound π T u → ∀ (J : Finset ℕ),
               ‖A * (∏ i ∈ E, if i ∈ J then (y i).2 else (y i).1)‖ ≤ M * w) := by
-  obtain ⟨H,D,M,δ,hM,hδ,hδ',hD,hl,hr,h⟩ := uniform_correction htb ht
-  refine ⟨H,D,M,δ,hM,hδ,hδ',hD,hl,hr,?_⟩
+  obtain ⟨H, D, M, δ, hM, hδ, hδ', hD, hl, hr, h⟩ := uniform_correction htb ht
+  refine ⟨H, D, M, δ, hM, hδ, hδ', hD, hl, hr, ?_⟩
   intro R _ _ _ π T X hX E f d m z hz y A w
-  obtain ⟨herr,hsize⟩ := h π T X hX (decide (0 ≤ m)) E f
+  obtain ⟨herr, hsize⟩ := h π T X hX (decide (0 ≤ m)) E f
   constructor
   · intro hgt
     rw [← mul_sub, mul_comm δ]
@@ -543,7 +543,7 @@ end Rational
 section Compatibility
 variable {A B : Type} [CommRing A] [CommRing B] (π T : Aˣ) (X : Letter → A)
   (π' T' : Bˣ) (r : A →+* B) (D : A →+ B)
-  (rule : ∀ x y, D (x*y) = r x * D y + r y * D x)
+  (rule : ∀ x y, D (x * y) = r x * D y + r y * D x)
   (hr : ∀ d m, r (power π T d m) = power π' T' d m)
   (hp : ∀ d m, D (power π T d m) = 0)
 

@@ -42,14 +42,14 @@ theorem gauss_comp_X_pow {p : ℕ} (hp : 0 < p) (f : K[X]) :
   obtain ⟨n, hn⟩ := exists_eq_gaussNorm (NormedField.toAbsoluteValue K) 1 f
   have he : gauss f = ‖f.coeff n‖ := by simpa only [one_pow, mul_one] using! hn
   rw [he, ← expand_eq_comp_X_pow]
-  simpa only [coeff_expand_mul hp] using coeff_le_gauss (expand K p f) (n*p)
+  simpa only [coeff_expand_mul hp] using coeff_le_gauss (expand K p f) (n * p)
 
 private theorem diff_pow {a b : K[X]} (ha : gauss a ≤ 1) (hb : gauss b ≤ 1) (n : ℕ) :
     gauss (a ^ n - b ^ n) ≤ gauss (a - b) := by
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [show a ^ (n+1) - b ^ (n+1) = (a^n - b^n) * a + b^n * (a-b) by ring]
+    rw [show a ^ (n + 1) - b ^ (n + 1) = (a ^ n - b ^ n) * a + b ^ n * (a - b) by ring]
     refine (gauss_ultra _ _).trans (max_le ?_ ?_)
     · rw [map_mul]
       exact (mul_le_of_le_one_right (gauss.nonneg _) ha).trans ih
@@ -110,11 +110,13 @@ theorem repr₂ (x y : B₀ p c) : ∃ n g h, x = level p c n g ∧ y = level p 
   DirectLimit.exists_eq_mk₂ (step (endomorphism p c)) x y
 
 omit [IsUltrametricDist K] in
-theorem adjacent (i : ℕ) (g : K[X]) : level p c (i+1) (g.comp (transition p c)) = level p c i g := by
-  have h : step (endomorphism p c) i (i+1) (Nat.le_succ i) = endomorphism p c := by
+theorem adjacent (i : ℕ) (g : K[X]) : level p c (i + 1) (g.comp (transition p c)) =
+    level p c i g := by
+  have h : step (endomorphism p c) i (i + 1) (Nat.le_succ i) = endomorphism p c := by
     simp [step]
-  have he : level p c (i+1) (step (endomorphism p c) i (i+1) (Nat.le_succ i) g) =
-      level p c i g := DirectLimit.Ring.of_f (G := fun _ : ℕ ↦ K[X]) (f := step (endomorphism p c)) (Nat.le_succ i) g
+  have he : level p c (i + 1) (step (endomorphism p c) i (i + 1) (Nat.le_succ i) g) =
+      level p c i g := DirectLimit.Ring.of_f (G := fun _ : ℕ ↦ K[X]) (f := step (endomorphism p c))
+      (Nat.le_succ i) g
   rw [h] at he
   exact he
 
@@ -130,7 +132,7 @@ theorem level_const (i : ℕ) (a : K) :
 def z (i : ℕ) : B₀ p c := level p c i X
 
 omit [IsUltrametricDist K] in
-theorem step_eq (i : ℕ) : z p c (i+1) ^ p - algebraMap K (B₀ p c) c * z p c (i+1) =
+theorem step_eq (i : ℕ) : z p c (i + 1) ^ p - algebraMap K (B₀ p c) c * z p c (i + 1) =
     z p c i := by
   have h := adjacent p c i X
   rw [X_comp, transition, map_sub, map_pow, map_mul, level_const] at h
@@ -163,21 +165,21 @@ theorem size_level (i : ℕ) (g : K[X]) : size p c (level p c i g) = gauss g := 
 def absValue : AbsoluteValue (B₀ p c) ℝ where
   toFun := size p c
   map_mul' x y := by
-    obtain ⟨i,g,h,rfl,rfl⟩ := repr₂ p c x y
+    obtain ⟨i, g, h, rfl, rfl⟩ := repr₂ p c x y
     rw [← map_mul, size_level, size_level, size_level, map_mul]
   nonneg' x := by
-    obtain ⟨i,g,rfl⟩ := repr p c x
+    obtain ⟨i, g, rfl⟩ := repr p c x
     exact gauss.nonneg g
   eq_zero' x := by
     constructor
-    · obtain ⟨i,g,rfl⟩ := repr p c x
+    · obtain ⟨i, g, rfl⟩ := repr p c x
       rw [size_level, AbsoluteValue.eq_zero]
       intro h
-      rw [h,map_zero]
+      rw [h, map_zero]
     · rintro rfl
       rw [← map_zero (level p c 0), size_level, map_zero]
   add_le' x y := by
-    obtain ⟨i,g,h,rfl,rfl⟩ := repr₂ p c x y
+    obtain ⟨i, g, h, rfl, rfl⟩ := repr₂ p c x y
     rw [← map_add, size_level, size_level, size_level]
     exact gauss.add_le g h
 
@@ -191,7 +193,7 @@ instance : NormMulClass (B₀ p c) := ⟨fun x y ↦ map_mul (absValue p c) x y�
 instance : IsUltrametricDist (B₀ p c) := by
   apply IsUltrametricDist.isUltrametricDist_of_isNonarchimedean_norm
   intro x y
-  obtain ⟨i,g,h,rfl,rfl⟩ := repr₂ p c x y
+  obtain ⟨i, g, h, rfl, rfl⟩ := repr₂ p c x y
   rw [← map_add, norm_level, norm_level, norm_level]
   exact gauss_ultra _ _
 
@@ -219,10 +221,11 @@ theorem z_generates :
   | monomial m a =>
     rw [← C_mul_X_pow_eq_monomial, map_mul, map_pow, level_const]
     exact U.mul_mem (Subring.subset_closure (Or.inl (Set.mem_range_self a)))
-      (U.pow_mem (Subring.subset_closure (Or.inr ⟨n,rfl⟩)) m)
+      (U.pow_mem (Subring.subset_closure (Or.inr ⟨n, rfl⟩)) m)
 
 theorem dense_z :
-    Dense (Subring.closure (Set.range (algebraMap K (B₀ p c)) ∪ Set.range (z p c)) : Set (B₀ p c)) := by
+    Dense (Subring.closure (Set.range (algebraMap K (B₀ p c)) ∪ Set.range (z p c)) : Set
+    (B₀ p c)) := by
   rw [z_generates]
   exact dense_univ
 
@@ -249,7 +252,7 @@ omit [IsUltrametricDist K] hc in
   rw [z, augmentation_level, eval_X]
 
 theorem augmentation_norm (a : B₀ p c) : ‖augmentation p c a‖ ≤ ‖a‖ := by
-  obtain ⟨i,g,rfl⟩ := repr p c a
+  obtain ⟨i, g, rfl⟩ := repr p c a
   rw [augmentation_level, norm_level, ← coeff_zero_eq_eval_zero]
   exact coeff_le_gauss _ _
 

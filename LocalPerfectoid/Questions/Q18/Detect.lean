@@ -3,6 +3,8 @@ module
 public import TauCeti.RingTheory.Patching.FiniteProjective
 public import TauCeti.RingTheory.Trace.Projective
 
+/-! # Detecting isomorphisms and étaleness on an exact square -/
+
 @[expose] public section
 noncomputable section
 
@@ -21,8 +23,8 @@ theorem change_tower (f : M →ₗ[A] N) (hb : Function.Bijective (f.baseChange 
     Function.Bijective (f.baseChange D) := by
   have h : Function.Bijective ((f.baseChange B).baseChange D) :=
     ((LinearEquiv.ofBijective _ hb).lTensor D).bijective
-  rw [LinearMap.baseChange_baseChange,LinearMap.coe_comp,LinearMap.coe_comp,
-    LinearEquiv.coe_toLinearMap,LinearEquiv.coe_toLinearMap,EquivLike.comp_bijective,
+  rw [LinearMap.baseChange_baseChange, LinearMap.coe_comp, LinearMap.coe_comp,
+    LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap, EquivLike.comp_bijective,
     EquivLike.bijective_comp] at h
   exact h
 
@@ -31,7 +33,7 @@ theorem change_comm (f : M →ₗ[A] N) (x : B ⊗[A] M) :
       (IsScalarTower.toAlgHom A B D).toLinearMap.rTensor N (f.baseChange B x) := by
   induction x using TensorProduct.inductionOn with
   | tmul b m => simp
-  | add a b ha hb => simp only [map_add,ha,hb]
+  | add a b ha hb => simp only [map_add, ha, hb]
 
 /-- Maps between flat modules are detected by an exact square, even when the two
 legs out of its base need not be flat. -/
@@ -41,20 +43,20 @@ theorem detect (h : ExactSquare A B C D) [Module.Flat A M] [Module.Flat A N]
   constructor
   · intro x y hxy
     apply h.injective_patchingDiagonal M
-    rw [patchingDiagonal_apply,patchingDiagonal_apply]
+    rw [patchingDiagonal_apply, patchingDiagonal_apply]
     exact Prod.ext (hb.1 (by simp [hxy])) (hc.1 (by simp [hxy]))
   · intro y
-    obtain ⟨b,hb'⟩ := hb.2 ((1 : B) ⊗ₜ[A] y)
-    obtain ⟨c,hc'⟩ := hc.2 ((1 : C) ⊗ₜ[A] y)
-    have hy : patchingDifference A B C D M (b,c) = 0 := by
+    obtain ⟨b, hb'⟩ := hb.2 ((1 : B) ⊗ₜ[A] y)
+    obtain ⟨c, hc'⟩ := hc.2 ((1 : C) ⊗ₜ[A] y)
+    have hy : patchingDifference A B C D M (b, c) = 0 := by
       apply (change_tower (D := D) f hb).1
-      rw [patchingDifference_apply,map_sub,map_zero,change_comm,change_comm]
-      simp [hb',hc']
-    obtain ⟨x,hx⟩ := (h.exact_patchingDiagonal_patchingDifference M (b,c)).mp hy
-    refine ⟨x,h.injective_patchingDiagonal N ?_⟩
+      rw [patchingDifference_apply, map_sub, map_zero, change_comm, change_comm]
+      simp [hb', hc']
+    obtain ⟨x, hx⟩ := (h.exact_patchingDiagonal_patchingDifference M (b, c)).mp hy
+    refine ⟨x, h.injective_patchingDiagonal N ?_⟩
     rw [patchingDiagonal_apply] at hx
-    obtain ⟨rfl,rfl⟩ := Prod.mk.inj hx
-    rw [patchingDiagonal_apply,patchingDiagonal_apply]
+    obtain ⟨rfl, rfl⟩ := Prod.mk.inj hx
+    rw [patchingDiagonal_apply, patchingDiagonal_apply]
     exact Prod.ext (by simpa using hb') (by simpa using hc')
 
 section Algebra
@@ -66,9 +68,10 @@ theorem trace_bijective (B : Type) [CommRing B] [Algebra A B] [Algebra.Etale B (
   have he : ⇑(TauCeti.Module.Dual.baseChangeEvaluation (R := A) (M := W) (A := B)) =
       TauCeti.Module.Dual.baseChangeEvaluationEquiv :=
     funext fun z ↦ (TauCeti.Module.Dual.baseChangeEvaluationEquiv_apply z).symm
-  have h := (Algebra.etale_iff_projectiveTraceForm_bijective (R := B) (S := B ⊗[A] W)).mp inferInstance
-  rw [← Algebra.baseChangeEvaluation_comp_projectiveTraceForm_baseChange,LinearMap.coe_comp,
-    he,EquivLike.comp_bijective] at h
+  have h := (Algebra.etale_iff_projectiveTraceForm_bijective (R := B)
+    (S := B ⊗[A] W)).mp inferInstance
+  rw [← Algebra.baseChangeEvaluation_comp_projectiveTraceForm_baseChange, LinearMap.coe_comp,
+    he, EquivLike.comp_bijective] at h
   exact h
 
 /-- Étaleness of a finite projective algebra descends along an exact square by

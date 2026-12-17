@@ -19,15 +19,15 @@ theorem bound_insert [IsUniform A] (U V : Subring A) (ho : IsOpen (U : Set A))
     (hV : V ≤ (Algebra.adjoin (powerBoundedSubring A) ({b} : Set A)).toSubring)
     (F : A[X]) (hF : ∀ i, IsPowerBounded (F.coeff i)) {k : ℕ}
     (hk : F.coeff k = 1) (he : F.eval b = 0) (hd : IsUnit (F.derivative.eval b)) :
-    ∃ u : A, IsUnit u ∧ ∀ x : A, (∃ m : ℕ, 0 < m ∧ x^m ∈ V) → u * x ∈ V := by
-  obtain ⟨π,hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
-  obtain ⟨n,hn⟩ := simple_root_bound hπ F hF hk b he hd
-  obtain ⟨l,hl⟩ := (IsUniform.isBounded_setOf_isPowerBounded (A := A)).exists_pow_mul_subset
+    ∃ u : A, IsUnit u ∧ ∀ x : A, (∃ m : ℕ, 0 < m ∧ x ^ m ∈ V) → u * x ∈ V := by
+  obtain ⟨π, hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+  obtain ⟨n, hn⟩ := simple_root_bound hπ F hF hk b he hd
+  obtain ⟨l, hl⟩ := (IsUniform.isBounded_setOf_isPowerBounded (A := A)).exists_pow_mul_subset
     hπ.isTopologicallyNilpotent (ho.mem_nhds U.zero_mem)
   refine ⟨_, (hπ.isUnit.pow l).mul (hπ.isUnit.pow n), ?_⟩
-  rintro x ⟨m,hm,hx⟩
-  obtain ⟨H,hH⟩ := Algebra.adjoin_mem_exists_aeval (powerBoundedSubring A) b (hV hx)
-  obtain ⟨g,hg,heq⟩ := hn x m hm (H.map (algebraMap (powerBoundedSubring A) A))
+  rintro x ⟨m, hm, hx⟩
+  obtain ⟨H, hH⟩ := Algebra.adjoin_mem_exists_aeval (powerBoundedSubring A) b (hV hx)
+  obtain ⟨g, hg, heq⟩ := hn x m hm (H.map (algebraMap (powerBoundedSubring A) A))
     (fun i ↦ by rw [coeff_map]; exact mem_powerBoundedSubring.mp (H.coeff i).property)
     (by rwa [eval_map, ← aeval_def])
   rw [mul_assoc, ← heq, eval_eq_sum_range, Finset.mul_sum]
@@ -37,10 +37,10 @@ theorem bound_insert [IsUniform A] (U V : Subring A) (ho : IsOpen (U : Set A))
 
 theorem uniform_of_saturation (V : Subring A) (ho : IsOpen (V : Set A))
     (hb : Huber.IsBounded (V : Set A))
-    (h : ∃ u : A, IsUnit u ∧ ∀ x : A, (∃ m : ℕ, 0 < m ∧ x^m ∈ V) → u * x ∈ V) :
+    (h : ∃ u : A, IsUnit u ∧ ∀ x : A, (∃ m : ℕ, 0 < m ∧ x ^ m ∈ V) → u * x ∈ V) :
     IsUniform A := by
-  obtain ⟨u,hu,hh⟩ := h
-  obtain ⟨π,hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+  obtain ⟨u, hu, hh⟩ := h
+  obtain ⟨π, hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
   have hv := hu.mul hπ.isUnit
   refine isUniform_iff.mpr (((isBounded_singleton (↑hv.unit⁻¹ : A)).mul hb).subset ?_)
   intro x hx
@@ -50,7 +50,7 @@ theorem uniform_of_saturation (V : Subring A) (ho : IsOpen (V : Set A))
   have hm : u * (π * x) ∈ V := hh _
     (((eventually_gt_atTop 0).and (ht.eventually (ho.eventually_mem V.zero_mem))).exists)
   rw [← mul_assoc] at hm
-  exact ⟨_,Set.mem_singleton _,_,hm,by simp only [← mul_assoc,hv.val_inv_mul,one_mul]⟩
+  exact ⟨_, Set.mem_singleton _, _, hm, by simp only [← mul_assoc, hv.val_inv_mul, one_mul]⟩
 
 variable (P : PairOfDefinition A) (S : Type*) [CommRing S] [Algebra A S]
 
@@ -74,7 +74,7 @@ theorem uniform_insert_fraction (T : Set A) (s : A) [IsLocalization.Away s S]
   let U := P.locSubring T s S
   let V := P.locSubring (insert b T) s S
   let f : A → S := fun t ↦ divBy t s
-  have hsat : ∃ u : S, IsUnit u ∧ ∀ x : S, (∃ m : ℕ, 0 < m ∧ x^m ∈ V) → u * x ∈ V := by
+  have hsat : ∃ u : S, IsUnit u ∧ ∀ x : S, (∃ m : ℕ, 0 < m ∧ x ^ m ∈ V) → u * x ∈ V := by
     let d := hden
     let _ := P.locUniformSpace T s S d
     have _ := P.isUniformAddGroup_locUniformSpace T s S d
@@ -98,7 +98,8 @@ theorem uniform_insert_fraction (T : Set A) (s : A) [IsLocalization.Away s S]
           rw [P.locUniformSpace_toTopologicalSpace]
           exact P.isPowerBounded_of_mem_locSubring _ _ _ d hx
         exact B.algebraMap_mem ⟨_, mem_powerBoundedSubring.mpr hx'⟩
-      refine (P.locSubring_le_iff _ s S).mpr ⟨fun _ ha ↦ hle (P.algebraMap_mem_locSubring _ _ _ ha), ?_⟩
+      refine (P.locSubring_le_iff _ s S).mpr ⟨fun _ ha ↦ hle (P.algebraMap_mem_locSubring _ _ _ ha),
+        ?_⟩
       rintro t (rfl | ht)
       · exact Algebra.self_mem_adjoin_singleton (powerBoundedSubring S) (f t)
       · exact hle (P.divBy_mem_locSubring _ _ _ ht)
@@ -145,7 +146,7 @@ theorem uniform_family [IsUniform A] (T : Finset A)
     · simp
     · simp
   | @insert b T _ ih =>
-    obtain ⟨F,k,hF,hk,he,hd⟩ := h b (Finset.mem_insert_self _ _)
+    obtain ⟨F, k, hF, hk, he, hd⟩ := h b (Finset.mem_insert_self _ _)
     rw [Finset.coe_insert, Set.insert_comm]
     let L := insert (1 : A) (T : Set A)
     let d := P.hasDenominatorPower_denom_one L S

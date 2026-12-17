@@ -37,7 +37,7 @@ theorem generic {U B : Type} [CommRing U] [IsDomain U] [IsNoetherianRing U]
     exact (add_le_add_left hd _).trans (by norm_num)
   rw [Ring.krullDimLE_iff, Nat.cast_one, ringKrullDim_le_iff_isMaximal_height_le]
   intro P hp
-  obtain ⟨M,hm,hM⟩ := (P.under U).exists_le_maximal (Ideal.IsPrime.ne_top')
+  obtain ⟨M, hm, hM⟩ := (P.under U).exists_le_maximal (Ideal.IsPrime.ne_top')
   have hlt : P.under U < M := hM.lt_of_ne fun he ↦ by
     have ht : π ∈ P.under U := he.symm ▸ Ring.jacobson_le_of_isMaximal M hj
     exact hp.ne_top (P.eq_top_of_isUnit_mem ht (IsLocalization.Away.algebraMap_isUnit π))
@@ -84,15 +84,15 @@ theorem integral_dense {A D : Type} [NormedCommRing A] [CommRing D]
   let S := T.map U.subtype
   let E := Subtype.val '' (J : Set U)
   have he : IsOpen E := ho.isOpenMap_subtypeVal _ hj
-  have h0 : (0 : A) ∈ E := ⟨0,J.zero_mem,rfl⟩
+  have h0 : (0 : A) ∈ E := ⟨0, J.zero_mem, rfl⟩
   constructor
   intro z
-  obtain ⟨x,rfl⟩ := Ideal.Quotient.mk_surjective z
-  have hx := hd S (fun y hy ↦ ⟨y,hy,rfl⟩) x
-  obtain ⟨y,hy,hys⟩ := mem_closure_iff.mp hx ((fun a ↦ x.val - a) ⁻¹' E)
+  obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective z
+  have hx := hd S (fun y hy ↦ ⟨y, hy, rfl⟩) x
+  obtain ⟨y, hy, hys⟩ := mem_closure_iff.mp hx ((fun a ↦ x.val - a) ⁻¹' E)
     (he.preimage (by fun_prop)) (show x.val - x.val ∈ E by rwa [sub_self])
-  obtain ⟨w,hw,rfl⟩ := Subring.mem_map.mp hys
-  obtain ⟨j,hj,hj'⟩ := hy
+  obtain ⟨w, hw, rfl⟩ := Subring.mem_map.mp hys
+  obtain ⟨j, hj, hj'⟩ := hy
   have h' : x - w ∈ J := (show j = x - w from Subtype.ext hj') ▸ hj
   rw [Ideal.Quotient.eq.mpr h']
   exact hw
@@ -118,31 +118,31 @@ section Monomials
 variable {l r : ℝ} {m : ℕ} {t h : ℤ}
 
 theorem shift_bounds (hlr : l ≤ r) (ht : l * m = t) (hh : r * m = h) :
-    t ≤ h ∧ W l r (h,(m : ℤ)) ≤ 1 ∧ W l r (-t,-(m : ℤ)) ≤ 1 := by
+    t ≤ h ∧ W l r (h, (m : ℤ)) ≤ 1 ∧ W l r (-t, -(m : ℤ)) ≤ 1 := by
   have e := mul_le_mul_of_nonneg_right hlr (Nat.cast_nonneg (α := ℝ) m)
-  have he : (t : ℝ) ≤ h := by rwa [ht,hh] at e
+  have he : (t : ℝ) ≤ h := by rwa [ht, hh] at e
   refine ⟨by exact_mod_cast he, ?_, ?_⟩
   · simp only [integral_iff, Int.cast_natCast, ht, hh]
-    exact ⟨he,le_rfl⟩
+    exact ⟨he, le_rfl⟩
   simp only [integral_iff, Int.cast_neg, Int.cast_natCast, mul_neg, ht, hh]
-  exact ⟨le_rfl,neg_le_neg he⟩
+  exact ⟨le_rfl, neg_le_neg he⟩
 
 /-- Every integral monomial raised to the m-th power is a product of
 nonnegative powers of π and one of the two boundary shifts. -/
 theorem split_power (ht : l * m = t) (hh : r * m = h) (z : Exp) (hz : W l r z ≤ 1) :
-    ∃ (e n : ℕ) (w : Exp), (w = (h,(m : ℤ)) ∨ w = (-t,-(m : ℤ))) ∧
-      m • z = e • ((1,0) : Exp) + n • w := by
-  obtain ⟨d,j⟩ := z
-  obtain ⟨hl,hr⟩ := integral_iff.mp hz
+    ∃ (e n : ℕ) (w : Exp), (w = (h, (m : ℤ)) ∨ w = (-t, -(m : ℤ))) ∧
+      m • z = e • ((1, 0) : Exp) + n • w := by
+  obtain ⟨d, j⟩ := z
+  obtain ⟨hl, hr⟩ := integral_iff.mp hz
   change l * j ≤ d at hl
   change r * j ≤ d at hr
-  rcases le_total 0 j with hj|hj
+  rcases le_total 0 j with hj | hj
   · have hc : h * j ≤ (m : ℤ) * d := by
       have h' : (h : ℝ) * j ≤ (m : ℝ) * d := by
         rw [← hh, mul_comm r, mul_assoc]
         exact mul_le_mul_of_nonneg_left hr (Nat.cast_nonneg _)
       exact_mod_cast h'
-    refine ⟨((m : ℤ)*d - h*j).toNat,j.toNat,(h,(m : ℤ)),Or.inl rfl,?_⟩
+    refine ⟨((m : ℤ) * d - h * j).toNat, j.toNat, (h, (m : ℤ)), Or.inl rfl, ?_⟩
     simp only [Prod.smul_mk, Prod.mk_add_mk, Prod.mk.injEq, nsmul_eq_mul,
       Int.toNat_of_nonneg (sub_nonneg.mpr hc), Int.toNat_of_nonneg hj]
     constructor <;> ring
@@ -151,7 +151,7 @@ theorem split_power (ht : l * m = t) (hh : r * m = h) (z : Exp) (hz : W l r z �
       rw [← ht, mul_comm l, mul_assoc]
       exact mul_le_mul_of_nonneg_left hl (Nat.cast_nonneg _)
     exact_mod_cast h'
-  refine ⟨((m : ℤ)*d - t*j).toNat,(-j).toNat,(-t,-(m : ℤ)),Or.inr rfl,?_⟩
+  refine ⟨((m : ℤ) * d - t * j).toNat, (-j).toNat, (-t, -(m : ℤ)), Or.inr rfl, ?_⟩
   simp only [Prod.smul_mk, Prod.mk_add_mk, Prod.mk.injEq, nsmul_eq_mul,
     Int.toNat_of_nonneg (sub_nonneg.mpr hc), Int.toNat_of_nonneg (neg_nonneg.mpr hj)]
   constructor <;> ring
@@ -159,26 +159,26 @@ theorem split_power (ht : l * m = t) (hh : r * m = h) (z : Exp) (hz : W l r z �
 variable {k : Type} [Field k] {U : Subring (R k l r)}
 
 /-- The product of the two shifts is a nonnegative power of π. -/
-theorem shift_product (π u v : U) (hπ : π.val = term (1,0) 1)
-    (hu : u.val = term (h,(m : ℤ)) 1) (hv : v.val = term (-t,-(m : ℤ)) 1)
+theorem shift_product (π u v : U) (hπ : π.val = term (1, 0) 1)
+    (hu : u.val = term (h, (m : ℤ)) 1) (hv : v.val = term (-t, -(m : ℤ)) 1)
     (he : t ≤ h) : u * v = π ^ (h - t).toNat := by
   apply Subtype.ext
   rw [Subring.coe_mul, Subring.coe_pow, hπ, hu, hv, term_mul, term_pow, one_mul]
   simp [Prod.smul_mk, ← sub_eq_add_neg, max_eq_left (sub_nonneg.mpr he)]
 
 theorem integral_term {D Q : Type} [CommRing D] [CommRing Q] [Algebra D Q]
-    (f : U →+* Q) (π u v : U) (hπ : π.val = term (1,0) 1)
-    (hu : u.val = term (h,(m : ℤ)) 1) (hv : v.val = term (-t,-(m : ℤ)) 1)
+    (f : U →+* Q) (π u v : U) (hπ : π.val = term (1, 0) 1)
+    (hu : u.val = term (h, (m : ℤ)) 1) (hv : v.val = term (-t, -(m : ℤ)) 1)
     (hp : f π = 0) (hi : IsIntegral D (f u)) (hj : IsIntegral D (f v))
     (hm : 0 < m) (ht : l * m = t) (hh : r * m = h)
     (z : Exp) (hz : W l r z ≤ 1) (x : U) (hx : x.val = term z 1) :
     IsIntegral D (f x) := by
-  obtain ⟨e,n,w,hw,he⟩ := split_power ht hh z hz
-  obtain ⟨y,hy,hy'⟩ : ∃ y : U, y.val = term w 1 ∧ IsIntegral D (f y) := by
-    rcases hw with rfl|rfl
-    · exact ⟨u,hu,hi⟩
-    exact ⟨v,hv,hj⟩
-  have hpow : x^m = π^e * y^n := by
+  obtain ⟨e, n, w, hw, he⟩ := split_power ht hh z hz
+  obtain ⟨y, hy, hy'⟩ : ∃ y : U, y.val = term w 1 ∧ IsIntegral D (f y) := by
+    rcases hw with rfl | rfl
+    · exact ⟨u, hu, hi⟩
+    exact ⟨v, hv, hj⟩
+  have hpow : x ^ m = π ^ e * y ^ n := by
     apply Subtype.ext
     rw [Subring.coe_mul, Subring.coe_pow, Subring.coe_pow, Subring.coe_pow, hx, hπ, hy,
       term_pow, term_pow, term_pow, term_mul, one_mul, he]
@@ -192,10 +192,10 @@ end Monomials
 on the special fibre. -/
 theorem special (k : Type) [Field k] (l r : ℚ) (hlr : l ≤ r)
     (U : Subring (R k l r)) (ho : IsOpen (U : Set (R k l r)))
-    (hu : ∀ x, x ∈ U ↔ ‖x‖ ≤ 1) (π : U) (hπ : π.val = term (1,0) 1)
+    (hu : ∀ x, x ∈ U ↔ ‖x‖ ≤ 1) (π : U) (hπ : π.val = term (1, 0) 1)
     (hj : IsOpen (Ideal.span {π} : Set U)) : ringKrullDim (↥U ⧸ Ideal.span {π}) ≤ 1 := by
-  obtain ⟨m,t,h,hm,ht,hh⟩ := scales l r
-  obtain ⟨he,hw,hw'⟩ := shift_bounds (Rat.cast_le.mpr hlr) ht hh
+  obtain ⟨m, t, h, hm, ht, hh⟩ := scales l r
+  obtain ⟨he, hw, hw'⟩ := shift_bounds (Rat.cast_le.mpr hlr) ht hh
   let b (z : Exp) (hz : W l r z ≤ 1) : U := ⟨term z 1, (hu _).mpr
     ((norm_term _ one_ne_zero).trans_le hz)⟩
   let u := b _ hw
@@ -219,7 +219,7 @@ theorem special (k : Type) [Field k] (l r : ℚ) (hlr : l ≤ r)
     apply integral_dense U J ho hj
     intro S hS x
     apply dense_ball k l r S _ _ x.val ((hu _).mp x.property)
-    · rintro _ ⟨z,hz,rfl⟩
+    · rintro _ ⟨z, hz, rfl⟩
       have ht' := weight_le hlr hz
       exact hS (b z ht') (integral_term f π u v hπ rfl rfl hp hi hi' hm ht hh z ht' _ rfl)
     intro a
@@ -257,7 +257,7 @@ theorem ordinary_dimension (k : Type) [Field k] (l r : ℚ) (hlr : l ≤ r) :
     rw [show (U : Set (R k l r)) = _ from hπ.coe_powerBoundedSubring_eq_closedBall hpm]
     exact isBounded_closedBall_zero 1
   have ho : IsOpen (U : Set (R k l r)) := isOpen_powerBoundedSubring _
-  let π : U := ⟨term (1,0) 1, (hu _).mpr (pi_small _ _ _).le⟩
+  let π : U := ⟨term (1, 0) 1, (hu _).mpr (pi_small _ _ _).le⟩
   have hi := U.isAdic_span_singleton_of_isOpen_of_isBounded ho hb hπ π.property
   have hj : IsOpen (Ideal.span {π} : Set U) := by
     simpa only [pow_one] using (isAdic_iff.mp hi).1 1

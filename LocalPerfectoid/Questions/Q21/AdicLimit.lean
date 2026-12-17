@@ -24,7 +24,7 @@ variable {R S : Type} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [I
     [CommRing S] [TopologicalSpace S] [IsTopologicalRing S] [IsTateRing S]
 
 abbrev pbPair (R : Type) [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [IsTateRing R] :
-    TauCeti.Huber.Pair R := ⟨powerBoundedSubring R,isRingOfIntegralElements_powerBoundedSubring R⟩
+    TauCeti.Huber.Pair R := ⟨powerBoundedSubring R, isRingOfIntegralElements_powerBoundedSubring R⟩
 
 theorem pb_eq : pbPair R = Pair.powerBounded R := by
   apply Pair.ext
@@ -69,28 +69,28 @@ theorem projection_comp (h : IsSheafyRing (A p c)) (i j : ℕ) (hij : i ≤ j) :
     apply Pair.Hom.ext
     rw [Pair.Hom.toRingHom_comp]
     exact incl_compat p c i j hij
-  rw [projection,stageMap,← comapOfPair_comp,he]
+  rw [projection, stageMap, ← comapOfPair_comp, he]
   rfl
 
 variable [CharP K p] [PerfectRing K p]
 
 omit [CompleteSpace K] [PerfectRing K p] in
-theorem transition_etale (s : K) (hs : IsUnit s) (he : c = s^p) (i : ℕ) :
-    (pbHom (incl p c i (i+1) (Nat.le_succ i))
-      (incl_continuous p c i (i+1) (Nat.le_succ i))).IsFiniteEtale := by
-  have witness : ∃ f : (pbPair (D p c i)).Hom (pbPair (D p c (i+1))),
-      f.toRingHom = incl p c i (i+1) (Nat.le_succ i) ∧ f.IsFiniteEtale := by
-    rw [pb_eq,pb_eq]
+theorem transition_etale (s : K) (hs : IsUnit s) (he : c = s ^ p) (i : ℕ) :
+    (pbHom (incl p c i (i + 1) (Nat.le_succ i))
+      (incl_continuous p c i (i + 1) (Nat.le_succ i))).IsFiniteEtale := by
+  have witness : ∃ f : (pbPair (D p c i)).Hom (pbPair (D p c (i + 1))),
+      f.toRingHom = incl p c i (i + 1) (Nat.le_succ i) ∧ f.IsFiniteEtale := by
+    rw [pb_eq, pb_eq]
     exact full_pairs p c i s hs he
-  obtain ⟨f,hf,h⟩ := witness
-  have ht : f = pbHom (incl p c i (i+1) (Nat.le_succ i))
-      (incl_continuous p c i (i+1) (Nat.le_succ i)) := Pair.Hom.ext hf
+  obtain ⟨f, hf, h⟩ := witness
+  have ht : f = pbHom (incl p c i (i + 1) (Nat.le_succ i))
+      (incl_continuous p c i (i + 1) (Nat.le_succ i)) := Pair.Hom.ext hf
   rwa [ht] at h
 
 /-- The topological comparison uses the maps of the adic cone.
 All projections are surjective. Sections of the finite stages are
 dense on every rational open of the limit. -/
-theorem tilde_limit (s : K) (hs : IsPseudoUniformizer s) (he : c = s^p) :
+theorem tilde_limit (s : K) (hs : IsPseudoUniformizer s) (he : c = s ^ p) :
     let h := (sheafy_limit p c s hs he).1
     (∃ e : (chart (A p c) h).obj ≃ₜ Compatible (incl p c) (incl_continuous p c),
       ∀ x i, (e x).val i =
@@ -101,22 +101,21 @@ theorem tilde_limit (s : K) (hs : IsPseudoUniformizer s) (he : c = s^p) :
      DenseSections (inclA p c) (inclA_embedding p c) ∧
        DensePullbacks (inclA p c) (inclA_embedding p c) (incl p c) (incl_continuous p c)) := by
   intro h
-  obtain ⟨⟨e,he'⟩,hd⟩ := limit_comparison p c
+  obtain ⟨⟨e, he'⟩, hd⟩ := limit_comparison p c
   have hh (x : (chart (A p c) h).obj) (i : ℕ) :
       identify _ (stablySheafy_D p c i).isSheafyRing ((projection p c h i).hom.base x) =
-        pull (inclA p c i) (inclA_continuous p c i) (identify _ h x) :=
-    by
-      rw [projection,identify,ofPairHomeomorph_comapOfPair_apply]
+        pull (inclA p c i) (inclA_continuous p c i) (identify _ h x) := by
+      rw [projection, identify, ofPairHomeomorph_comapOfPair_apply]
       apply Subtype.ext
-      rw [Pair.Hom.spaComap_val,pull,ValuationSpectrum.spaComap_val]
+      rw [Pair.Hom.spaComap_val, pull, ValuationSpectrum.spaComap_val]
       rfl
-  refine ⟨⟨(identify _ h).trans e,fun x i ↦ (he' _ _).trans (hh x i).symm⟩,?_,hd,
+  refine ⟨⟨(identify _ h).trans e, fun x i ↦ (he' _ _).trans (hh x i).symm⟩, ?_, hd,
     dense_limit p c s hs he, dense_pullbacks_limit p c s hs he⟩
   intro i y
   let f := identify _ (stablySheafy_D p c i).isSheafyRing
-  obtain ⟨z,hz⟩ := limit_surjective p c s hs.isUnit he i (f y)
-  obtain ⟨x,rfl⟩ := (identify _ h).surjective z
-  exact ⟨x,f.injective ((hh x i).trans hz)⟩
+  obtain ⟨z, hz⟩ := limit_surjective p c s hs.isUnit he i (f y)
+  obtain ⟨x, rfl⟩ := (identify _ h).surjective z
+  exact ⟨x, f.injective ((hh x i).trans hz)⟩
 
 end ScottishTwentyOne.Gauss
 end

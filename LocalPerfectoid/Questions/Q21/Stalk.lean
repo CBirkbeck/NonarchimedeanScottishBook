@@ -23,20 +23,20 @@ def MissingRoot {X : TopCat.{0}} (F : X.Presheaf CommRingCat.{0}) (x : X) (p : �
 
 theorem MissingRoot.stalk {X : TopCat.{0}} {F : X.Presheaf CommRingCat.{0}} {x : X} {p : ℕ}
     (h : MissingRoot F x p) : ¬ Function.Surjective (fun a : F.stalk x ↦ a ^ p) := by
-  obtain ⟨t,ht⟩ := h
+  obtain ⟨t, ht⟩ := h
   intro hs
-  obtain ⟨b,hb⟩ := hs (F.germ ⊤ x (Opens.mem_top x) t)
+  obtain ⟨b, hb⟩ := hs (F.germ ⊤ x (Opens.mem_top x) t)
   exact ht b hb
 
 theorem MissingRoot.on_open {X : TopCat.{0}} {F : X.Presheaf CommRingCat.{0}} {x : X} {p : ℕ}
     (h : MissingRoot F x p) (U : Opens X) (hx : x ∈ U) :
     ¬ Function.Surjective (fun a : F.obj (op U) ↦ a ^ p) := by
-  obtain ⟨t,ht⟩ := h
+  obtain ⟨t, ht⟩ := h
   intro hs
   let i : U ⟶ ⊤ := homOfLE le_top
-  obtain ⟨b,hb⟩ := hs (F.map i.op t)
+  obtain ⟨b, hb⟩ := hs (F.map i.op t)
   apply ht ((F.germ U x hx).hom b)
-  rw [← map_pow,show b ^ p = _ from hb]
+  rw [← map_pow, show b ^ p = _ from hb]
   exact F.germ_res_apply i x hx t
 
 /-- The nonzero tangent survives on the stalk. This tests the power map
@@ -47,11 +47,11 @@ theorem global_obstruction (p : ℕ) [CharP K p] (P : PairOfDefinition R)
     MissingRoot (presentationLimitPresheafInCommRingCat P Ap) (point hAp ρ hρ) p := by
   let x := point hAp ρ hρ
   let v := dualEval hAp ρ hρ f hc hf
-  obtain ⟨F,hF⟩ := v.exists_stalk P hAp
+  obtain ⟨F, hF⟩ := v.exists_stalk P hAp
   let q := Presentation.trivial P
   have ho : IsOpen (Ideal.span (q.num : Set R) : Set R) := by simp [q]
   have hx : x ∈ spaBasicOpen Ap q.num q.den := mem_spaBasicOpen.mpr (by simp [q])
-  let i : Chart P x := ⟨⟨q,ho,le_top⟩,hx⟩
+  let i : Chart P x := ⟨⟨q, ho, le_top⟩, hx⟩
   let _ := locUniformSpace P q.num q.den _ q.hasDenominatorPower
   have _ := isUniformAddGroup_locUniformSpace P q.num q.den _ q.hasDenominatorPower
   have _ := isTopologicalRing_locUniformSpace P q.num q.den _ q.hasDenominatorPower
@@ -59,16 +59,17 @@ theorem global_obstruction (p : ℕ) [CharP K p] (P : PairOfDefinition R)
     (toCompletionLoc P q.num q.den _ q.hasDenominatorPower t)
   have he : F (germ hAp i a) = f t := by
     rw [hF]
-    change v.onChart q hx (q.completionLocObjCommRingCatIso.hom (q.completionLocObjCommRingCatIso.inv _)) = _
+    change v.onChart q hx (q.completionLocObjCommRingCatIso.hom
+      (q.completionLocObjCommRingCatIso.inv _)) = _
     rw [Iso.inv_hom_id_apply]
     exact DFunLike.congr_fun (v.extend_unique q hx).choose_spec.1.2 t
   let G := presentationLimitPresheafInCommRingCat P Ap
   have hsec (U : Opens ↥(spa Ap)) (hm : x ∈ U) (hu : U = ⊤)
       (s : G.obj (op U)) (hs : F (G.germ U x hm s) = f t) : MissingRoot G x p := by
     subst U
-    refine ⟨s,fun b hb ↦ ht ?_⟩
-    rw [← hs,← hb,map_pow,TrivSqZeroExt.snd_pow,nsmul_eq_mul,CharP.cast_eq_zero K p,zero_mul]
-  rw [germ,presentationLimitRationalGerm_def] at he
+    refine ⟨s, fun b hb ↦ ht ?_⟩
+    rw [← hs, ← hb, map_pow, TrivSqZeroExt.snd_pow, nsmul_eq_mul, CharP.cast_eq_zero K p, zero_mul]
+  rw [germ, presentationLimitRationalGerm_def] at he
   exact hsec _ hx (by simp [q]) ((presentationLimitRationalIsoInCommRingCat hAp q ho).inv a) he
 
 namespace Gauss
@@ -85,17 +86,17 @@ theorem missing_root :
   have he : Continuous e := TrivSqZeroExt.continuous_fst.comp hf
   have hb : ∀ ⦃a⦄, a ∈ powerBoundedSubring (A p c) → IsPowerBounded a :=
     fun _ ha ↦ mem_powerBoundedSubring.mp ha
-  refine ⟨point hb e he,fun P ↦ global_obstruction hb e he p P f hf (fun _ ↦ rfl)
+  refine ⟨point hb e he, fun P ↦ global_obstruction hb e he p P f hf (fun _ ↦ rfl)
     (parameter p (Z p c 0)) ?_⟩
   unfold f
-  rw [branchTangent_parameter,TrivSqZeroExt.snd_inr]
+  rw [branchTangent_parameter, TrivSqZeroExt.snd_inr]
   exact one_ne_zero
 
 theorem imperfect_stalk :
     ∃ x : spa (powerBoundedSubring (A p c)), ∀ P : PairOfDefinition (A p c),
       ¬ Function.Surjective (fun a : Stalk P x ↦ a ^ p) := by
-  obtain ⟨x,hx⟩ := missing_root p c
-  exact ⟨x,fun P ↦ (hx P).stalk⟩
+  obtain ⟨x, hx⟩ := missing_root p c
+  exact ⟨x, fun P ↦ (hx P).stalk⟩
 
 end Gauss
 end ScottishTwentyOne

@@ -26,13 +26,13 @@ local notation "g" => AlgHom.toRingHom (next f n)
 
 omit [IsUltrametricDist K] [CompleteSpace K] [IsUltrametricDist A] [CompleteSpace A] in
 theorem iterated {B : Type} [CommRing B] (j : ℕ → A →+* B)
-    (ht : ∀ i x, j (i+1) (f x) = j i x) (i : ℕ) (x : A) :
-    j (i+n) ((f.toRingHom ^ n) x) = j i x := by
+    (ht : ∀ i x, j (i + 1) (f x) = j i x) (i : ℕ) (x : A) :
+    j (i + n) ((f.toRingHom ^ n) x) = j i x := by
   induction n with
   | zero => rfl
   | succ n ih =>
     rw [pow_succ', ← Nat.add_assoc]
-    exact (ht (i+n) _).trans ih
+    exact (ht (i + n) _).trans ih
 
 include hA in
 theorem image_iff :
@@ -46,7 +46,7 @@ theorem image_iff :
     have := IsPerfectoidTateRing.isReduced p (R := B)
     have hz (i : ℕ) (x : A) (hx : x ∈ J) : j i x = 0 := by
       rw [← iterated f n j ht i x, pow_apply]
-      exact (((mem f n x).mp hx).map (j (i+n))).eq_zero
+      exact (((mem f n x).mp hx).map (j (i + n))).eq_zero
     let k (i : ℕ) := Ideal.Quotient.lift J (j i) (hz i)
     have hk (i : ℕ) (x : A) : k i (α x) = j i x := Ideal.Quotient.lift_mk _ _ _
     refine ⟨B, _, _, _, _, _, _, _, S, k, hB, hS, ?_, ?_, ?_, ?_, E.trans H.symm, ?_⟩

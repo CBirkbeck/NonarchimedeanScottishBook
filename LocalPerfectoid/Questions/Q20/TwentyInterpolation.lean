@@ -22,16 +22,16 @@ def SquareCube (B : Subalgebra A (ι → A)) :=
 
 theorem squareCube_of_swan [IsReduced A] (hs : SwanSeminormal B) : SquareCube B := by
   intro y hs₂ hs₃
-  obtain ⟨z,hz,hz'⟩ := hs ⟨_,hs₂⟩ ⟨_,hs₃⟩
-      (Subtype.ext (by change ((y)^2)^3 = ((y)^3)^2; rw [← pow_mul (y),← pow_mul (y)]))
-  have he₂ : (z.val)^2 = (y)^2 := congrArg Subtype.val hz
-  have he₃ : (z.val)^3 = (y)^3 := congrArg Subtype.val hz'
+  obtain ⟨z, hz, hz'⟩ := hs ⟨_, hs₂⟩ ⟨_, hs₃⟩
+      (Subtype.ext (by change ((y) ^ 2) ^ 3 = ((y) ^ 3) ^ 2; rw [← pow_mul (y), ← pow_mul (y)]))
+  have he₂ : (z.val) ^ 2 = (y) ^ 2 := congrArg Subtype.val hz
+  have he₃ : (z.val) ^ 3 = (y) ^ 3 := congrArg Subtype.val hz'
   have hz₁ : z.val = y := by
       apply sub_eq_zero.mp
       apply IsReduced.eq_zero
-      refine ⟨3,?_⟩
+      refine ⟨3, ?_⟩
       calc
-        _ = 4 * (z.val^3 - (y)^3) - 3 * (z.val + y) * (z.val^2 - (y)^2) := by ring
+        _ = 4 * (z.val ^ 3 - (y) ^ 3) - 3 * (z.val + y) * (z.val ^ 2 - (y) ^ 2) := by ring
         _ = 0 := by rw [he₂, he₃]; ring
   exact hz₁ ▸ z.property
 
@@ -50,18 +50,19 @@ theorem of_large_powers (hs : SquareCube B) (y : ι → A) (n : ℕ)
 private theorem divided (x y : ι → A)
     (hy : ∀ i j, y i - y j ∈ (Ideal.span {x i - x j}).radical)
     (k : ι) (m : ℕ) (h : ∀ i, (x i - x k) ∣ (y i - y k) ^ m) :
-    ∃ q : ι → A, (∀ i, (y i - y k) ^ (m+1) = (x i - x k) * q i) ∧
+    ∃ q : ι → A, (∀ i, (y i - y k) ^ (m + 1) = (x i - x k) * q i) ∧
       ∀ i j, q i - q j ∈ (Ideal.span {x i - x j}).radical := by
   choose a ha using h
   let q := fun i ↦ a i * (y i - y k)
-  have hq (i) : (y i - y k) ^ (m+1) = (x i - x k) * q i := by
-    rw [pow_succ,ha,mul_assoc]
-  refine ⟨q,hq,fun i j ↦ ?_⟩
+  have hq (i) : (y i - y k) ^ (m + 1) = (x i - x k) * q i := by
+    rw [pow_succ, ha, mul_assoc]
+  refine ⟨q, hq, fun i j ↦ ?_⟩
   rw [Ideal.radical_eq_sInf]
   apply Ideal.mem_sInf.mpr
-  rintro P ⟨hP,hpr⟩
+  rintro P ⟨hP, hpr⟩
   have hxy (i j) (he : x i - x j ∈ P) : y i - y j ∈ P :=
-    hpr.isRadical (Ideal.radical_mono (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr he)) (hy i j))
+    hpr.isRadical (Ideal.radical_mono (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr he))
+    (hy i j))
   have hx : x i - x j ∈ P := hP (Ideal.mem_span_singleton_self _)
   by_cases hi : x i - x k ∈ P
   · have hj : x j - x k ∈ P := by simpa only [sub_sub_sub_cancel_left] using P.sub_mem hi hx
@@ -70,11 +71,11 @@ private theorem divided (x y : ι → A)
   apply Ideal.Quotient.eq_zero_iff_mem.mp
   have ex := Ideal.Quotient.eq.mpr hx
   have ey := Ideal.Quotient.eq.mpr (hxy i j hx)
-  rw [mul_sub,sub_eq_add_neg,map_add,map_neg,← hq]
-  simp only [map_pow,map_mul,map_sub,ex,ey]
+  rw [mul_sub, sub_eq_add_neg, map_add, map_neg, ← hq]
+  simp only [map_pow, map_mul, map_sub, ex, ey]
   have he := congrArg (Ideal.Quotient.mk P) (hq j)
-  simp only [map_pow,map_mul,map_sub] at he
-  rw [he,add_neg_cancel]
+  simp only [map_pow, map_mul, map_sub] at he
+  rw [he, add_neg_cancel]
 
 variable [Fintype ι]
 
@@ -93,27 +94,28 @@ theorem interpolate_supported (hs : SquareCube B) (x : ι → A) (hx : x ∈ B)
     have ha : a ∈ B := B.algebraMap_mem _
     have hb : b ∈ B := B.algebraMap_mem _
     suffices h : w * (y - b) ∈ B by
-      simpa only [mul_sub,sub_add_cancel] using B.add_mem h (B.mul_mem hw hb)
-    have hex (i : ι) : ∃ n : ℕ, x i - x k ∣ (y i - y k)^n := by
-      obtain ⟨n,hn⟩ := hy i k
-      exact ⟨n,Ideal.mem_span_singleton.mp hn⟩
+      simpa only [mul_sub, sub_add_cancel] using B.add_mem h (B.mul_mem hw hb)
+    have hex (i : ι) : ∃ n : ℕ, x i - x k ∣ (y i - y k) ^ n := by
+      obtain ⟨n, hn⟩ := hy i k
+      exact ⟨n, Ideal.mem_span_singleton.mp hn⟩
     choose n hn using hex
     apply of_large_powers hs _ (Finset.univ.sup n + 1)
-    rintro (_|m) hm
+    rintro (_ | m) hm
     · omega
-    obtain ⟨q,hq,hq'⟩ := divided x y hy k m fun i ↦ (hn i).trans
-      (pow_dvd_pow _ ((Finset.le_sup (f := n) (Finset.mem_univ i)).trans (Nat.le_of_succ_le_succ hm)))
-    have he : (w * (y - b))^(m+1) = w^(m+1) * (x-a) * q := by
+    obtain ⟨q, hq, hq'⟩ := divided x y hy k m fun i ↦ (hn i).trans
+      (pow_dvd_pow _ ((Finset.le_sup (f := n) (Finset.mem_univ i)).trans
+        (Nat.le_of_succ_le_succ hm)))
+    have he : (w * (y - b)) ^ (m + 1) = w ^ (m + 1) * (x - a) * q := by
       ext i
-      change (w i * (y i - y k))^(m+1) = w i^(m+1) * (x i - x k) * q i
-      rw [mul_pow,hq,mul_assoc]
+      change (w i * (y i - y k)) ^ (m + 1) = w i ^ (m + 1) * (x i - x k) * q i
+      rw [mul_pow, hq, mul_assoc]
     rw [he]
     refine ih _ (B.mul_mem (B.pow_mem hw _) (B.sub_mem hx ha)) ?_ _ hq'
     intro i hi
-    change w i^(m+1) * (x i - x k) = 0
+    change w i ^ (m + 1) * (x i - x k) = 0
     by_cases e : i = k
-    · rw [e,sub_self,mul_zero]
-    rw [hsupp i (by simp [e,hi]),zero_pow (Nat.succ_ne_zero _),zero_mul]
+    · rw [e, sub_self, mul_zero]
+    rw [hsupp i (by simp [e, hi]), zero_pow (Nat.succ_ne_zero _), zero_mul]
 
 /-- Any tuple respecting the algebraic collisions of a single member belongs to
 the same seminormal subalgebra of a finite power of the base. -/

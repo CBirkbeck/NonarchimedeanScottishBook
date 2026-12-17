@@ -47,7 +47,7 @@ theorem modulo_mk (g : A) : Modulo (Ideal.Quotient.mk (Ideal.span {g})) g where
 /-- Exactness passes to the quotient under regularity on the overlap alone. -/
 theorem Cut.modulo
     {l : A →+* B} {r : A →+* C} {p : B →+* D} {q : C →+* D}
-    (H : Cut l r p q) (g : A) (reg : Function.Injective (fun d => p (l g) * d))
+    (H : Cut l r p q) (g : A) (reg : Function.Injective (fun d ↦ p (l g) * d))
     {s : A →+* A'} {t : B →+* B'} {u : C →+* C'} {v : D →+* D'}
     (hs : Modulo s g) (ht : Modulo t (l g)) (hu : Modulo u (r g))
     (hv : Modulo v (p (l g)))
@@ -168,7 +168,8 @@ theorem noetherian_of_retract {A R : Type} [CommRing A] [CommRing R]
     have : IsNoetherianRing (R ⧸ J) := hq' g hg'
     apply Ideal.fg_of_fg_map_of_fg_inf_ker_of_surjective (f := Ideal.Quotient.mk J)
     · exact IsNoetherian.noetherian _
-    · rw [Ideal.mk_ker, inf_eq_right.mpr (show J ≤ I from (Ideal.span_singleton_le_iff_mem _).mpr hg)]
+    · rw [Ideal.mk_ker, inf_eq_right.mpr
+        (show J ≤ I from (Ideal.span_singleton_le_iff_mem _).mpr hg)]
       exact Submodule.fg_span_singleton _
     · exact Ideal.Quotient.mk_surjective
   exact IsNoetherianRing.of_finite R A
@@ -186,31 +187,32 @@ theorem rational_subdivision {a b : ℝ} (hab : a < b) (Q : ℝ → ℝ → Prop
       ∀ l r : ℝ, a ≤ l → r ≤ b → l < r →
       (l = a ∨ ∃ q : ℚ, ↑q = l) → (r = b ∨ ∃ q : ℚ, ↑q = r) →
       Icc l r ⊆ U → Q l r) : Q a b := by
-  choose U hopen hmem hsmall using fun s : Icc a b => loc s s.property
-  have hcover : Icc a b ⊆ ⋃ s, U s := fun x hx => mem_iUnion.mpr ⟨⟨x, hx⟩, hmem _⟩
+  choose U hopen hmem hsmall using fun s : Icc a b ↦ loc s s.property
+  have hcover : Icc a b ⊆ ⋃ s, U s := fun x hx ↦ mem_iUnion.mpr ⟨⟨x, hx⟩, hmem _⟩
   obtain ⟨δ, hδ, h⟩ := lebesgue_number_lemma_of_metric isCompact_Icc hopen hcover
   have part (n : ℕ) (l r : ℝ) (hl : a ≤ l) (hr : r ≤ b) (hlr : l < r)
       (hl' : l = a ∨ ∃ q : ℚ, ↑q = l) (hr' : r = b ∨ ∃ q : ℚ, ↑q = r)
-      (hlen : (r-l) * (2/3 : ℝ)^n < δ) : Q l r := by
+      (hlen : (r - l) * (2 / 3 : ℝ) ^ n < δ) : Q l r := by
     induction n generalizing l r with
     | zero =>
       obtain ⟨s, hs⟩ := h l ⟨hl, hlr.le.trans hr⟩
-      refine hsmall s l r hl hr hlr hl' hr' (fun x hx => hs ?_)
+      refine hsmall s l r hl hr hlr hl' hr' (fun x hx ↦ hs ?_)
       rw [Metric.mem_ball, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hx.1)]
       rw [pow_zero, mul_one] at hlen
       exact (sub_le_sub hx.2 (le_refl l)).trans_lt hlen
     | succ n ih =>
-      obtain ⟨t, ht, ht'⟩ := exists_rat_btwn (show (2*l+r)/3 < (l+2*r)/3 by linarith)
-      have hlt : l < (t:ℝ) := by linarith
-      have htr : (t:ℝ) < r := by linarith
+      obtain ⟨t, ht, ht'⟩ := exists_rat_btwn (show (2 * l + r) / 3 < (l + 2 * r) / 3 by linarith)
+      have hlt : l < (t : ℝ) := by linarith
+      have htr : (t : ℝ) < r := by linarith
       rw [pow_succ', ← mul_assoc] at hlen
-      have hn : 0 ≤ (2/3 : ℝ)^n := pow_nonneg (by norm_num) _
+      have hn : 0 ≤ (2 / 3 : ℝ) ^ n := pow_nonneg (by norm_num) _
       refine glue l r hl hr hl' hr' t hlt htr
         (ih _ _ hl (htr.le.trans hr) hlt hl' (.inr ⟨t, rfl⟩) ?_)
         (ih _ _ (hl.trans hlt.le) hr htr (.inr ⟨t, rfl⟩) hr' ?_)
       · exact (mul_le_mul_of_nonneg_right (by linarith) hn).trans_lt hlen
       · exact (mul_le_mul_of_nonneg_right (by linarith) hn).trans_lt hlen
-  obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (div_pos hδ (sub_pos.mpr hab)) (by norm_num : (2/3:ℝ) < 1)
+  obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (div_pos hδ (sub_pos.mpr hab))
+    (by norm_num : (2 / 3 : ℝ) < 1)
   exact part n _ _ le_rfl le_rfl hab (.inl rfl) (.inl rfl)
     (by rw [mul_comm]; exact (lt_div_iff₀ (sub_pos.mpr hab)).mp hn)
 

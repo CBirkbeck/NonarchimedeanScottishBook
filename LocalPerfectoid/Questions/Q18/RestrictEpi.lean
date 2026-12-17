@@ -2,6 +2,8 @@ module
 
 public import LocalPerfectoid.Questions.Q18.Surjection
 
+/-! # Restriction to the finite étale site preserves surjections of split sheaves -/
+
 @[expose] public section
 noncomputable section
 
@@ -22,7 +24,7 @@ theorem epi_of_onto (f : L ⟶ K) (h : Function.Surjective (ontoMap F f)) : Epi 
   intro D g k he
   have hstalk : (point F).sheafFiber.map f ≫ (point F).sheafFiber.map g =
       (point F).sheafFiber.map f ≫ (point F).sheafFiber.map k := by
-    rw [← Functor.map_comp,← Functor.map_comp,he]
+    rw [← Functor.map_comp, ← Functor.map_comp, he]
   apply InducedCategory.hom_ext
   apply NatTrans.ext
   funext X
@@ -31,8 +33,8 @@ theorem epi_of_onto (f : L ⟶ K) (h : Function.Surjective (ontoMap F f)) : Epi 
   intro z
   apply sections_ext F D
   intro u
-  rw [← map_germ,← map_germ]
-  obtain ⟨v,hv⟩ := h (germ F K.obj X.unop u z)
+  rw [← map_germ, ← map_germ]
+  obtain ⟨v, hv⟩ := h (germ F K.obj X.unop u z)
   rw [← hv]
   exact ConcreteCategory.congr_hom hstalk v
 
@@ -56,7 +58,7 @@ variable {Ω : Type} [Field Ω] [IsSepClosed Ω] (x : Spec (.of Ω) ⟶ Spec (.o
 
 theorem fibre_finite (h : SplitByFinite L M) :
     Nonempty (M ≃+ Fibre (geometricFibre S x) (onFinite x L)) := by
-  obtain ⟨T,ht,⟨e⟩⟩ := h
+  obtain ⟨T, ht, ⟨e⟩⟩ := h
   obtain ⟨t⟩ := (inhabited_iff S x T).mpr ht
   exact ⟨fibreEquiv x e t⟩
 
@@ -64,19 +66,19 @@ theorem fibre_finite (h : SplitByFinite L M) :
 epimorphism on the finite étale site for finite-étale-trivialized sheaves. -/
 theorem epi_restrict (f : L ⟶ K) (hf : HasLocalLifts f) (hL : SplitByFinite L M)
     (hK : SplitByFinite K N) : Epi ((restrictSheaves S x).map f) := by
-  obtain ⟨U,hu,⟨e⟩⟩ := hL
-  obtain ⟨V,hv,⟨d⟩⟩ := hK
+  obtain ⟨U, hu, ⟨e⟩⟩ := hL
+  obtain ⟨V, hv, ⟨d⟩⟩ := hK
   obtain ⟨u⟩ := (inhabited_iff S x U).mpr hu
   obtain ⟨v⟩ := (inhabited_iff S x V).mpr hv
-  obtain ⟨T,a,b,t,-,-,ht⟩ := lifts S x U V u v
+  obtain ⟨T, a, b, t, -, -, ht⟩ := lifts S x U V u v
   have : ConnectedSpace ((inclusion S).obj T).obj.left.obj := transitive_connected S x T t ht
   let e' := e.pull ((inclusion S).map a)
   let d' := d.pull ((inclusion S).map b)
   apply epi_of_onto (geometricFibre S x)
   intro z
-  obtain ⟨m,rfl⟩ := fibre_surj x d' t z
-  obtain ⟨w,hw⟩ := section_onto f hf e' d' (d'.sectionMap (𝟙 _) m)
-  refine ⟨germ (geometricFibre S x) (onFinite x L).obj T t w,?_⟩
+  obtain ⟨m, rfl⟩ := fibre_surj x d' t z
+  obtain ⟨w, hw⟩ := section_onto f hf e' d' (d'.sectionMap (𝟙 _) m)
+  refine ⟨germ (geometricFibre S x) (onFinite x L).obj T t w, ?_⟩
   exact (map_germ (geometricFibre S x) ((restrictSheaves S x).map f) T t w).trans
     (congrArg (fun z ↦ germ (geometricFibre S x) (onFinite x K).obj T t z) hw)
 

@@ -38,13 +38,13 @@ theorem lift (φ : R →+* A) (g f : R) (j : A →+* D) (hj : Continuous j)
   have hc (x : A) : e (c x) = j x := weightedEvalHom_weightedC _ _ _ _
   have ht : e t = y := weightedEvalHom_weightedX _ _ _ 0
   have hz : e (equation φ g f) = 0 := by
-    rw [equation,map_sub,map_mul,hc,hc,ht,hy,sub_self]
+    rw [equation, map_sub, map_mul, hc, hc, ht, hy, sub_self]
   let I := Ideal.span {equation φ g f}
   have hk : ∀ x ∈ I, e x = 0 := by
     intro x hx
-    obtain ⟨z,rfl⟩ := Ideal.mem_span_singleton.mp hx
-    rw [map_mul,hz,zero_mul]
-  refine ⟨Ideal.Quotient.lift I e hk,?_,RingHom.ext hc⟩
+    obtain ⟨z, rfl⟩ := Ideal.mem_span_singleton.mp hx
+    rw [map_mul, hz, zero_mul]
+  refine ⟨Ideal.Quotient.lift I e hk, ?_, RingHom.ext hc⟩
   exact (QuotientRing.isOpenQuotientMap_mk I).isQuotientMap.continuous_iff.mpr
     (show Continuous e from continuous_weightedEvalHom _ _ _)
 
@@ -69,7 +69,7 @@ theorem lift_unique (φ : R →+* A) (g f : R) (j k : Mod (equation φ g f) →+
     exact ht
   apply RingHom.ext
   intro x
-  obtain ⟨z,rfl⟩ := Ideal.Quotient.mk_surjective x
+  obtain ⟨z, rfl⟩ := Ideal.Quotient.mk_surjective x
   exact DFunLike.congr_fun heq z
 
 end Quotient
@@ -113,23 +113,23 @@ theorem compare (g : R) (fs : List R) (φ : R →+* A) (j : A →+* D)
   induction fs generalizing A with
   | nil =>
     have hu : IsUnit (φ g) := hunit.resolve_right (by simp)
-    obtain ⟨ψ,hψ,hψ'⟩ := he (RingHom.id A) continuous_id hu (by simp [Solves])
+    obtain ⟨ψ, hψ, hψ'⟩ := he (RingHom.id A) continuous_id hu (by simp [Solves])
     have heq : j.comp ψ = RingHom.id D := by
       apply hid _ (hj.comp hψ)
-      rw [RingHom.comp_assoc,hψ',RingHom.comp_id]
+      rw [RingHom.comp_assoc, hψ', RingHom.comp_id]
     let e := RingEquiv.ofRingHom j ψ heq hψ'
     have : IsUniform A := hU rfl
     rw [Identifies]
-    exact ⟨⟨e,hj,hψ,rfl⟩,IsUniform.of_ringEquiv e hj hψ⟩
+    exact ⟨⟨e, hj, hψ, rfl⟩, IsUniform.of_ringEquiv e hj hψ⟩
   | cons f fs ih =>
     rw [Steps] at h
-    obtain ⟨hclosed,huniform,hsteps⟩ := h
+    obtain ⟨hclosed, huniform, hsteps⟩ := h
     let B := Mod (equation φ g f)
     let _ : UniformSpace B := IsTopologicalAddGroup.rightUniformSpace _
     have : IsUniformAddGroup B := isUniformAddGroup_of_addCommGroup
-    obtain ⟨hcomplete,hT₂⟩ := complete_mod (g := equation φ g f) hclosed
-    obtain ⟨y,hy,hp⟩ := hsol f List.mem_cons_self
-    obtain ⟨k,hk,hkj⟩ := lift φ g f j hj y hy hp
+    obtain ⟨hcomplete, hT₂⟩ := complete_mod (g := equation φ g f) hclosed
+    obtain ⟨y, hy, hp⟩ := hsol f List.mem_cons_self
+    obtain ⟨k, hk, hkj⟩ := lift φ g f j hj y hy hp
     let i := push φ g f
     have hi := push_cont φ g f
     have hkg : IsUnit (k (nextMap φ g f g)) := by
@@ -145,28 +145,28 @@ theorem compare (g : R) (fs : List R) (φ : R →+* A) (j : A →+* D)
       have hx : Solves g (f :: fs) ((u.comp i).comp φ) := by
         intro a ha
         rcases List.mem_cons.mp ha with rfl | ha
-        · refine ⟨u (Laurent.π _ t),?_,?_⟩
+        · refine ⟨u (Laurent.π _ t), ?_, ?_⟩
           · exact (map_mul u _ _).symm.trans (congrArg u (push_fraction φ g a))
           exact ((isPowerBounded_weightedX_one_weight 0).quotientMk _).map_of_isTateRing
             hu.continuousAt
         exact hus a ha
-      obtain ⟨ψ,hψ,hψ'⟩ := he (u.comp i) (hu.comp hi) hug hx
-      refine ⟨ψ,hψ,lift_unique φ g f _ _ (hψ.comp hk) hu ?_ (hkg.map ψ)⟩
-      rw [RingHom.comp_assoc,hkj,hψ']
+      obtain ⟨ψ, hψ, hψ'⟩ := he (u.comp i) (hu.comp hi) hug hx
+      refine ⟨ψ, hψ, lift_unique φ g f _ _ (hψ.comp hk) hu ?_ (hkg.map ψ)⟩
+      rw [RingHom.comp_assoc, hkj, hψ']
     have hki : ∀ ψ : D →+* D, Continuous ψ → ψ.comp k = k → ψ = RingHom.id D := by
       intro ψ hψ hm
       exact hid ψ hψ (by rw [← hkj, ← RingHom.comp_assoc, hm])
     have hku : IsUnit (nextMap φ g f g) ∨ ∃ q ∈ fs, IsUnit (nextMap φ g f q) := by
-      rcases hunit with hg | ⟨q,hq,hqu⟩
+      rcases hunit with hg | ⟨q, hq, hqu⟩
       · exact Or.inl (hg.map i)
       rcases List.mem_cons.mp hq with rfl | hq
       · exact Or.inl (isUnit_of_mul_isUnit_left
           ((push_fraction φ g q).symm ▸ hqu.map i))
-      exact Or.inr ⟨q,hq,hqu.map i⟩
-    obtain ⟨hmatch,hfinal⟩ := ih (nextMap φ g f) k hsteps hk hkg hks hke hki
+      exact Or.inr ⟨q, hq, hqu.map i⟩
+    obtain ⟨hmatch, hfinal⟩ := ih (nextMap φ g f) k hsteps hk hkg hks hke hki
       (fun _ ↦ huniform) hku
     rw [Identifies]
-    exact ⟨⟨k,hk,hkj,hmatch⟩,hfinal⟩
+    exact ⟨⟨k, hk, hkj, hmatch⟩, hfinal⟩
 
 end Compare
 
@@ -184,19 +184,19 @@ theorem exists_floor (T : Finset R) (hT : IsOpen (Ideal.span (T : Set R) : Set R
     change (1 : R) ∈ Ideal.span (T : Set R)
     rw [IsTateRing.eq_top_of_isOpen hT]
     exact Submodule.mem_top
-  obtain ⟨c,_,hc⟩ := Submodule.mem_span_finset.mp h1
-  have h : ∀ᶠ n : ℕ in Filter.atTop, ∀ a ∈ T, IsPowerBounded (ϖ^n * c a) := by
+  obtain ⟨c, _, hc⟩ := Submodule.mem_span_finset.mp h1
+  have h : ∀ᶠ n : ℕ in Filter.atTop, ∀ a ∈ T, IsPowerBounded (ϖ ^ n * c a) := by
     refine (Finset.eventually_all _).mpr fun a _ ↦ ?_
-    have ht : Filter.Tendsto (fun n : ℕ ↦ ϖ^n) Filter.atTop (𝓝 0) := hϖ.isTopologicallyNilpotent
+    have ht : Filter.Tendsto (fun n : ℕ ↦ ϖ ^ n) Filter.atTop (𝓝 0) := hϖ.isTopologicallyNilpotent
     have hh := ht.mul_const (c a)
     rw [zero_mul] at hh
     exact (hh.eventually (isOpen_powerBoundedSubring R |>.mem_nhds (Subring.zero_mem _))).mono
       fun _ h ↦ mem_powerBoundedSubring.mp h
-  obtain ⟨n,hn⟩ := h.exists
-  refine ⟨n,fun a ↦ ϖ^n * c a,hn,?_⟩
+  obtain ⟨n, hn⟩ := h.exists
+  refine ⟨n, fun a ↦ ϖ ^ n * c a, hn, ?_⟩
   simp only [smul_eq_mul] at hc
   simp_rw [mul_assoc]
-  rw [← Finset.mul_sum,hc,mul_one]
+  rw [← Finset.mul_sum, hc, mul_one]
 
 variable [TopologicalSpace D] [IsTopologicalRing D] [IsTateRing D]
 
@@ -213,11 +213,11 @@ theorem solves_extra {g q : R} (T : Finset R) (fs : List R) (hT : ∀ a, a ∈ T
   · have hx : ∀ a ∈ T, ∃ y : D, j g * y = j a ∧ IsPowerBounded y :=
       fun a ht ↦ hs _ ((hT a).mp ht)
     choose! y hy hyb using hx
-    refine ⟨j c + ∑ a ∈ T, j (b a) * y a,?_,?_⟩
-    · rw [mul_add,Finset.mul_sum,hq,map_add,map_mul,map_sum,mul_comm (j g)]
+    refine ⟨j c + ∑ a ∈ T, j (b a) * y a, ?_, ?_⟩
+    · rw [mul_add, Finset.mul_sum, hq, map_add, map_mul, map_sum, mul_comm (j g)]
       congr 1
       refine Finset.sum_congr rfl fun i hi ↦ ?_
-      rw [mul_left_comm,hy i hi,map_mul]
+      rw [mul_left_comm, hy i hi, map_mul]
     · apply mem_powerBoundedSubring.mp
       exact Subring.add_mem _ (mem_powerBoundedSubring.mpr
         (hc.map_of_isTateRing hj.continuousAt)) (Subring.sum_mem _ fun i hi ↦
@@ -264,13 +264,13 @@ theorem localization (P : PairOfDefinition R) (T : Finset R) (g q : R) (fs : Lis
   have heq : j.comp φ = ρ := RingHom.ext (IsDenseInducing.extendRingHom_eq hi hd hu)
   have hg : IsUnit (j (φ g)) := by
     change IsUnit ((j.comp φ) g)
-    rw [heq,P.toCompletionLoc_apply]
+    rw [heq, P.toCompletionLoc_apply]
     exact (IsLocalization.Away.algebraMap_isUnit (S := S) g).map Completion.coeRingHom
   have hsol : Solves g (q :: fs) (j.comp φ) := by
     rw [heq]
     refine solves_extra T fs hT ρ hρ ?_ c b hc hb he
     intro a ha
-    refine ⟨((divBy a g : S) : Completion S),?_,
+    refine ⟨((divBy a g : S) : Completion S), ?_,
       isPowerBounded_completion_coe_of_isPowerBounded
         (P.isPowerBounded_divBy_locUniformSpace _ _ _ d ((hT a).mpr ha))⟩
     rw [mul_comm]
@@ -280,23 +280,23 @@ theorem localization (P : PairOfDefinition R) (T : Finset R) (g q : R) (fs : Lis
     have hip : Continuous (i.comp φ) := hci.comp hi.uniformContinuous.continuous
     have hg' : IsUnit ((i.comp φ) g) := hgi
     have hpb (a : R) (ha : a ∈ T) : IsPowerBounded (i.comp φ a * ↑hg'.unit⁻¹) := by
-      obtain ⟨y,hy,hp⟩ := hsi a (List.mem_cons_of_mem _ ((hT a).mp ha))
-      rw [← hy,mul_comm _ y,mul_assoc,hg'.mul_val_inv,mul_one]
+      obtain ⟨y, hy, hp⟩ := hsi a (List.mem_cons_of_mem _ ((hT a).mp ha))
+      rw [← hy, mul_comm _ y, mul_assoc, hg'.mul_val_inv, mul_one]
       exact hp
-    obtain ⟨ψ,⟨hψ,hψi⟩,_⟩ := P.existsUnique_continuous_ringHom_completion_locTopology
+    obtain ⟨ψ, ⟨hψ, hψi⟩, _⟩ := P.existsUnique_continuous_ringHom_completion_locTopology
       T g S d hip.continuousAt hg' hpb
-    refine ⟨ψ,hψ,DFunLike.ext' (hd.equalizer (hψ.comp hj) hci ?_)⟩
+    refine ⟨ψ, hψ, DFunLike.ext' (hd.equalizer (hψ.comp hj) hci ?_)⟩
     exact congrArg DFunLike.coe (show (ψ.comp j).comp φ = i.comp φ by
-      rw [RingHom.comp_assoc,heq]
+      rw [RingHom.comp_assoc, heq]
       exact hψi)
   have hid (ψ : Completion S →+* Completion S) (hψ : Continuous ψ) (he' : ψ.comp j = j) :
       ψ = RingHom.id _ := by
     apply P.eq_id_of_comp_toCompletionLoc_eq_self T g S d ψ hψ
     change ψ.comp ρ = ρ
-    rw [← heq,← RingHom.comp_assoc,he']
-  obtain ⟨hm,hu'⟩ := compare g (q :: fs) φ j hs hj hg hsol hext hid (by simp)
-    (Or.inr ⟨q,List.mem_cons_self,hq.map φ⟩)
-  exact ⟨⟨j,hj,heq,hm⟩,hu'⟩
+    rw [← heq, ← RingHom.comp_assoc, he']
+  obtain ⟨hm, hu'⟩ := compare g (q :: fs) φ j hs hj hg hsol hext hid (by simp)
+    (Or.inr ⟨q, List.mem_cons_self, hq.map φ⟩)
+  exact ⟨⟨j, hj, heq, hm⟩, hu'⟩
 
 end Chart
 
@@ -329,7 +329,7 @@ theorem uniform_of_steps (P : PairOfDefinition A) (T : Finset A) (g q : A) (fs :
     letI := P.isTopologicalRing_locUniformSpace T g S d
     IsUniform (Completion S) :=
   (localization P T g q fs S d hT hq 0 b isPowerBounded_zero hb
-    (by rw [zero_mul,zero_add,he]) (RingHom.id A) IsUniformInducing.id denseRange_id hs).2
+    (by rw [zero_mul, zero_add, he]) (RingHom.id A) IsUniformInducing.id denseRange_id hs).2
 
 /-- Stable uniformity can be checked via graph steps on the completion,
 using only data from the original ring. The auxiliary unit may be taken
@@ -337,13 +337,13 @@ to be a power of any fixed pseudouniformizer. -/
 theorem stable_of_steps (φ : R →+* A) (hi : IsUniformInducing φ) (hd : DenseRange φ)
     {ϖ : R} (hϖ : IsPseudoUniformizer ϖ)
     (h : ∀ (T : Finset R) (g : R), IsOpen (Ideal.span (T : Set R) : Set R) →
-      ∀ n : ℕ, Steps g (ϖ^n :: T.toList) φ) :
+      ∀ n : ℕ, Steps g (ϖ ^ n :: T.toList) φ) :
     IsStablyUniform R where
   isUniform_rationalLocalization P T g hT := by
-    obtain ⟨n,b,hb,he⟩ := exists_floor T hT hϖ
-    exact (localization P T g (ϖ^n) T.toList (Localization.Away g)
+    obtain ⟨n, b, hb, he⟩ := exists_floor T hT hϖ
+    exact (localization P T g (ϖ ^ n) T.toList (Localization.Away g)
       (P.hasDenominatorPower_of_isOpen_span T g _ hT) (fun _ ↦ Finset.mem_toList.symm)
-      (hϖ.isUnit.pow n) 0 b isPowerBounded_zero hb (by rw [zero_mul,zero_add,he]) φ hi hd
+      (hϖ.isUnit.pow n) 0 b isPowerBounded_zero hb (by rw [zero_mul, zero_add, he]) φ hi hd
       (h T g hT n)).2
 
 /-- This version accepts a graph construction over a complete ring and
@@ -351,9 +351,9 @@ automatically handles nonseparated presentations inducing it. -/
 theorem stable_of_complete_steps (φ : R →+* A) (hi : IsUniformInducing φ) (hd : DenseRange φ)
     (h : ∀ (g q : A) (fs : List A), IsUnit q → Steps g (q :: fs) (RingHom.id A)) :
     IsStablyUniform R := by
-  obtain ⟨ϖ,hϖ⟩ := IsTateRing.exists_isPseudoUniformizer (A := R)
+  obtain ⟨ϖ, hϖ⟩ := IsTateRing.exists_isPseudoUniformizer (A := R)
   refine stable_of_steps φ hi hd hϖ fun T g _ n ↦ ?_
-  exact (steps_map_iff φ (RingHom.id A) g (ϖ^n :: T.toList)).mp
+  exact (steps_map_iff φ (RingHom.id A) g (ϖ ^ n :: T.toList)).mp
     (h _ _ _ ((hϖ.isUnit.pow n).map φ))
 
 theorem stable (h : ∀ (g q : A) (fs : List A), IsUnit q →

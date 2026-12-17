@@ -28,7 +28,7 @@ theorem map_powerBounded (hσ : Continuous σ) :
 
 /-- The pullback on spectra with the full power-bounded plus rings. -/
 def pull (hσ : Continuous σ) : spa (powerBoundedSubring D) → spa (powerBoundedSubring A) :=
-  fun y ↦ ⟨comap σ y.val,comap_mem_spa hσ (map_powerBounded hσ) y.property⟩
+  fun y ↦ ⟨comap σ y.val, comap_mem_spa hσ (map_powerBounded hσ) y.property⟩
 
 @[simp] theorem pull_val (hσ : Continuous σ) (y : spa (powerBoundedSubring D)) :
     (pull hσ y).val = comap σ y.val := rfl
@@ -49,10 +49,9 @@ open scoped Classical in
 theorem pull_mem_iff (hσ : Continuous σ) (T : Finset A) (s : A)
     (y : spa (powerBoundedSubring D)) :
     (pull hσ y).val ∈ rationalSubset (powerBoundedSubring A) T s ↔
-      y.val ∈ rationalSubset (powerBoundedSubring D) (T.image σ) (σ s) :=
-  by
+      y.val ∈ rationalSubset (powerBoundedSubring D) (T.image σ) (σ s) := by
     rw [← comap_preimage_rationalSubset_inter_spa σ hσ (map_powerBounded hσ) T s]
-    exact ⟨fun h ↦ ⟨h,y.property⟩,fun h ↦ h.1⟩
+    exact ⟨fun h ↦ ⟨h, y.property⟩, fun h ↦ h.1⟩
 
 /-- Inclusion in a rational domain persists under composition. -/
 theorem comap_mem_comp (hτ : Continuous τ) {T : Finset A} {s : A}
@@ -84,16 +83,16 @@ theorem realize (h : ∀ y : spa (powerBoundedSubring D),
     ∃ hs : IsUnit (σ s), ∀ t ∈ T, IsPowerBounded (σ t * (↑hs.unit⁻¹ : D)) := by
   have hD := isRingOfIntegralElements_powerBoundedSubring D
   have hs : IsUnit (σ s) := isUnit_of_forall_comap_mem_rationalSubset T hD
-    (fun y hy ↦ h ⟨y,hy⟩)
+    (fun y hy ↦ h ⟨y, hy⟩)
   refine ⟨hs, fun t ht ↦ hD.isPowerBounded_of_mem ?_⟩
   exact hD.mem_of_forall_vle_one fun y hy ↦
-    vle_one_of_comap_mem_rationalSubset hs (h ⟨y,hy⟩) ht
+    vle_one_of_comap_mem_rationalSubset hs (h ⟨y, hy⟩) ht
 
 theorem realize_iff (hσ : Continuous σ) :
     (∀ y : spa (powerBoundedSubring D),
       comap σ y.val ∈ rationalSubset (powerBoundedSubring A) T s) ↔
     ∃ hs : IsUnit (σ s), ∀ t ∈ T, IsPowerBounded (σ t * (↑hs.unit⁻¹ : D)) :=
-  ⟨realize,fun ⟨hs,hb⟩ ↦ comap_mem_of_bounds hσ hs hb⟩
+  ⟨realize, fun ⟨hs, hb⟩ ↦ comap_mem_of_bounds hσ hs hb⟩
 
 end Bounds
 
@@ -107,9 +106,9 @@ theorem pull_le (hσ : Continuous σ) {a b : A}
     (h : ∃ z : D, IsPowerBounded z ∧ σ a = σ b * z)
     (y : spa (powerBoundedSubring D)) :
     (pull hσ y).val.valuation a ≤ (pull hσ y).val.valuation b := by
-  obtain ⟨z,hz,he⟩ := h
+  obtain ⟨z, hz, he⟩ := h
   apply (valuation_le_iff _ _ _).mpr
-  rw [pull_val,comap_vle,he,mul_comm]
+  rw [pull_val, comap_vle, he, mul_comm]
   have hz' := ((mem_spa_iff _ _).mp y.property).2 z (mem_powerBoundedSubring.mpr hz)
   simpa only [one_mul] using y.val.toValuativeRel.mul_vle_mul_left hz' (σ b)
 

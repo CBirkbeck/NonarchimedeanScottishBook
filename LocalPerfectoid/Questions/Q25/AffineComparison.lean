@@ -11,7 +11,6 @@ open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum TauCeti.Perfectoid
 open Function Topology TopologicalSpace CategoryTheory PreAdicSpace
 open ScottishBook.Question26 Model Local Descent
 
-
 namespace AffineOpen
 
 variable {X Y : PreAdicSpace.{0}}
@@ -37,18 +36,18 @@ theorem preimage_finite (a b : AffineOpen Y) (u v : AffineOpen X)
   let := ((b.pull v g).toRingHom.comp (a.pull b l).toRingHom).toAlgebra
   have h₁ : (b.pull v g).comp (a.pull b l) = (u.pull v r).comp (a.pull u f) := by
     unfold pull
-    rw [←presentationLimitHomPairHom_comp,←presentationLimitHomPairHom_comp,hc]
+    rw [← presentationLimitHomPairHom_comp, ← presentationLimitHomPairHom_comp, hc]
   have ht : IsScalarTower a.B b.B v.B := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   let m : u.B →ₐ[a.B] v.B := {
     (u.pull v r).toRingHom with
     commutes' := by
       have hh := congrArg Pair.Hom.toRingHom h₁
-      rw [Pair.Hom.toRingHom_comp,Pair.Hom.toRingHom_comp] at hh
+      rw [Pair.Hom.toRingHom_comp, Pair.Hom.toRingHom_comp] at hh
       exact fun x ↦ RingHom.congr_fun hh.symm x }
   have : Module.Finite a.B u.B := hf.finite
-  obtain ⟨hi,hg⟩ := Push.base_change v.hS rfl rfl rfl m rfl hf
+  obtain ⟨hi, hg⟩ := Push.base_change v.hS rfl rfl rfl m rfl hf
     (preimage_push a b u v l f g r hc hr)
-  exact ⟨ht,m,rfl,hi,hg⟩
+  exact ⟨ht, m, rfl, hi, hg⟩
 
 end AffineOpen
 

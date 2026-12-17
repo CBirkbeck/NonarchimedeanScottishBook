@@ -12,7 +12,6 @@ open Function Topology TopologicalSpace CategoryTheory PreAdicSpace UniformSpace
 open ScottishBook.Question26 LocalPerfectoid.Sparse LocalPerfectoid.ScottishBook.Step
 open Huber.PairOfDefinition Model Local Opposite Varying
 
-
 variable {X : PreAdicSpace.{0}} {F : X ⟶ X} {p : ℕ}
 
 variable {Z : AdicSpace.{0}} (f : Z ⟶ Z) (p : ℕ) [Fact p.Prime]
@@ -34,7 +33,6 @@ theorem field_finite_iff [CompactSpace Z.obj] (hf : TowerCover f.hom) :
     (∃ (Y : PreAdicSpace.{0}) (T : PathCone f.hom Y), TildeCover T ∧ IsPerfectoidSpace p Y) ↔
       FiniteWindowCover f.hom p :=
   finite_windows_iff f.hom p Z.property.isSheafy (HasParameters.of_field p S Q hQ g) hf
-
 
 end ScottishTwentyFive.Eventual.Rigid
 end

@@ -9,7 +9,6 @@ noncomputable section
 namespace ScottishTwenty.SwanObject
 open Function TauCeti TauCeti.Huber TauCeti.Perfectoid Topology UniformSpace Polynomial
 
-
 variable (p : ℕ) [hp : Fact p.Prime] {A : Type} [CommRing A] [UniformSpace A]
     [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A]
     [CompleteSpace A] [T2Space A] [IsPerfectoidTateRing p A]
@@ -20,8 +19,8 @@ variable {R : Type} [CommRing R] [UniformSpace R] [IsUniformAddGroup R]
     (G : Type) [Group G] [Fintype G] [MulSemiringAction G R] [ContinuousConstSMul G R]
     [SMulCommClass G A R] [Algebra.IsInvariant A R G]
     (he : IsEmbedding (algebraMap A R))
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A))
-    (v : powerBoundedSubring R) (hv : IsPseudoUniformizer (v:R))
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A))
+    (v : powerBoundedSubring R) (hv : IsPseudoUniformizer (v : R))
 
 include G he
 
@@ -49,7 +48,7 @@ theorem base_descent (F : A[X]) (hF : F.Monic) :
   have : Algebra.IsIntegral A B := Algebra.IsIntegral.trans C
   have : Algebra.IsIntegral R E := Algebra.IsIntegral.trans D
   have : Algebra.IsIntegral A E := Algebra.IsIntegral.trans R
-  obtain ⟨i,act,comm,hi,hf,_⟩ := root_invariants p G he.injective F hF
+  obtain ⟨i, act, comm, hi, hf, _⟩ := root_invariants p G he.injective F hF
   exact invariant_descent p G he w hw v hv i hi hf h
 
 end ScottishTwenty.SwanObject

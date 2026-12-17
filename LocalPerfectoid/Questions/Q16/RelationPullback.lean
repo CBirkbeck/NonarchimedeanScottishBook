@@ -38,8 +38,8 @@ theorem DiamondRelation.pullback {v : vRep p A ⟶ Y} {w : vRep p B ⟶ Y}
     ∃ (R : AdicSpace.{0}) (s : R ⟶ A.space) (t : R ⟶ B.space),
       ProEtale (B := A) s ∧ ProEtale (B := B) t ∧
       IsPullback ((space p).map s) ((space p).map t) v w := by
-  obtain ⟨R,s,t,hs,ht,sound,lift⟩ := h
-  refine ⟨R,s,t,hs,ht,?_⟩
+  obtain ⟨R, s, t, hs, ht, sound, lift⟩ := h
+  refine ⟨R, s, t, hs, ht, ?_⟩
   let f : (tests p).obj R ⟶ rep A := (tests p).map s
   let g : (tests p).obj R ⟶ rep B := (tests p).map t
   have hfg (X : Aff p) (u : X.space ⟶ R) :
@@ -51,17 +51,17 @@ theorem DiamondRelation.pullback {v : vRep p A ⟶ Y} {w : vRep p B ⟶ Y}
     refine IsPullback.of_forall_isPullback_app fun Z ↦ ?_
     let X := Z.unop
     rw [Types.isPullback_iff]
-    refine ⟨ConcreteCategory.hom_ext _ _ (fun u ↦ hfg X u.down),?_,?_⟩
-    · rintro ⟨u⟩ ⟨k⟩ ⟨h₁,h₂⟩
+    refine ⟨ConcreteCategory.hom_ext _ _ (fun u ↦ hfg X u.down), ?_, ?_⟩
+    · rintro ⟨u⟩ ⟨k⟩ ⟨h₁, h₂⟩
       let a : X ⟶ A := show X.space ⟶ A.space from k ≫ s
       let b : X ⟶ B := show X.space ⟶ B.space from k ≫ t
       have he : vMap p a ≫ v = vMap p b ≫ w := sound X k
       exact ULift.ext ((lift X a b he).unique
-        ⟨congrArg ULift.down h₁,congrArg ULift.down h₂⟩ ⟨rfl,rfl⟩)
+        ⟨congrArg ULift.down h₁, congrArg ULift.down h₂⟩ ⟨rfl, rfl⟩)
     · rintro ⟨a⟩ ⟨b⟩ e
       have he := (chartMap_app v (X := X) a).symm.trans (e.trans (chartMap_app w (X := X) b))
-      obtain ⟨u,⟨hu,hv⟩,_⟩ := lift X a b (value.injective he)
-      exact ⟨⟨u⟩,ULift.ext hu,ULift.ext hv⟩
+      obtain ⟨u, ⟨hu, hv⟩, _⟩ := lift X a b (value.injective he)
+      exact ⟨⟨u⟩, ULift.ext hu, ULift.ext hv⟩
   let ε := (sheafificationAdjunction (vTopology p) (Type 1)).counit.app Y
   refine (pb.map (sheaf (vTopology p))).of_iso (Iso.refl _) (Iso.refl _) (Iso.refl _)
     (asIso ε) ?_ ?_ ?_ ?_

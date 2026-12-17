@@ -23,31 +23,31 @@ variable {A : Type*} [NormedCommRing A] [IsUltrametricDist A]
 
 omit [CompleteSpace A] [IsTateRing A] [IsUltrametricDist A] in
 theorem span_pair (t s : A) (h : t = 1 ∨ s = 1) :
-    Ideal.span (({t,s} : Finset A) : Set A) = ⊤ := by
+    Ideal.span (({t, s} : Finset A) : Set A) = ⊤ := by
   rw [Ideal.eq_top_iff_one]
   apply Ideal.subset_span
   rcases h with rfl | rfl <;> simp
 
 omit [CompleteSpace A] [IsTateRing A] [IsUltrametricDist A] in
 theorem open_pair (t s : A) (h : t = 1 ∨ s = 1) :
-    IsOpen (Ideal.span (({t,s} : Finset A) : Set A) : Set A) := by
+    IsOpen (Ideal.span (({t, s} : Finset A) : Set A) : Set A) := by
   rw [span_pair t s h]
   exact isOpen_univ
 
 abbrev Laurent (P : PairOfDefinition A) (t s : A) (h : t = 1 ∨ s = 1) :=
-  ratLoc P {t,s} s (P.hasDenominatorPower_of_isOpen_span _ _ _ (open_pair t s h))
+  ratLoc P {t, s} s (P.hasDenominatorPower_of_isOpen_span _ _ _ (open_pair t s h))
 
 theorem laurent_presentation (P : PairOfDefinition A) (hA : IsPowMul (norm : A → ℝ))
     (t s : A) (h : t = 1 ∨ s = 1) :
     ∃ e : Square.Mod (relation t s) ≃+* Laurent P t s h, Continuous e ∧ Continuous e.symm := by
-  let T : Finset A := {t,s}
+  let T : Finset A := {t, s}
   let S := Localization.Away s
-  let v := fun _ : Fin 1 => t
-  have ht : ∀ i, v i ∈ (T : Set A) := by simp [T,v]
+  let v := fun _ : Fin 1 ↦ t
+  have ht : ∀ i, v i ∈ (T : Set A) := by simp [T, v]
   have hsp : ∀ x ∈ (T : Set A), x = s ∨ x ∈ Set.range v := by
     intro x hx
     simp only [T, Finset.mem_coe, Finset.mem_insert, Finset.mem_singleton] at hx
-    exact hx.elim (fun h' => Or.inr ⟨0,h'.symm⟩) Or.inl
+    exact hx.elim (fun h' ↦ Or.inr ⟨0, h'.symm⟩) Or.inl
   have hu : Ideal.span (insert s (T : Set A)) = ⊤ := by
     rw [Set.insert_eq_of_mem (by simp [T])]
     exact span_pair t s h
@@ -55,7 +55,7 @@ theorem laurent_presentation (P : PairOfDefinition A) (hA : IsPowMul (norm : A �
   let _ := P.locUniformSpace T s S hd
   have _ := P.isUniformAddGroup_locUniformSpace T s S hd
   have _ := P.isTopologicalRing_locUniformSpace T s S hd
-  have hc := closed_relation (fun x => hA x (by decide)) t s h
+  have hc := closed_relation (fun x ↦ hA x (by decide)) t s h
   let e := P.rationalQuotientRingEquiv T s S hd v ht hsp hu hc
   have H : ∃ e : (Restricted A ⧸ rationalRelationIdeal v s) ≃+* Laurent P t s h,
       Continuous e ∧ Continuous e.symm :=
@@ -75,7 +75,7 @@ theorem uniform_graph_of_stable [IsStablyUniform A] (hA : IsPowMul (norm : A →
     (t s : A) (h : t = 1 ∨ s = 1) : IsUniform (Square.Mod (relation t s)) := by
   obtain ⟨P⟩ := IsHuberRing.nonempty_pairOfDefinition (A := A)
   exact (uniform_iff_laurent P hA t s h).mpr
-    (IsStablyUniform.isUniform_rationalLocalization P {t,s} s (open_pair t s h))
+    (IsStablyUniform.isUniform_rationalLocalization P {t, s} s (open_pair t s h))
 
 variable {B C D : Type*} [NormedCommRing B] [NormedCommRing C] [NormedCommRing D]
   [IsUltrametricDist B] [IsUltrametricDist C] [IsUltrametricDist D]

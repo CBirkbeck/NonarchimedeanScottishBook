@@ -16,10 +16,10 @@ variable {A B C D : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
 section
 variable [UniformSpace C] [IsUniformAddGroup C] [IsTopologicalRing C]
     [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B]
-    (hw : IsPseudoUniformizer (w:A))
-    (hb : (𝓝 (0:B)).HasBasis (fun _ : ℕ ↦ True)
+    (hw : IsPseudoUniformizer (w : A))
+    (hb : (𝓝 (0 : B)).HasBasis (fun _ : ℕ ↦ True)
       fun n ↦ (awayNhd (parameter B w) B n : Set B))
-    (hc : (𝓝 (0:C)).HasBasis (fun _ : ℕ ↦ True)
+    (hc : (𝓝 (0 : C)).HasBasis (fun _ : ℕ ↦ True)
       fun n ↦ (awayNhd (parameter C w) C n : Set C))
 
 omit [IsUniformAddGroup A] [CompleteSpace A] [T2Space A] in
@@ -33,8 +33,8 @@ theorem inducing (j : C →ₐ[A] B) (hi : Injective j) : IsUniformInducing j :=
   change j x ∈ awayNhd (parameter B w) B n ↔ x ∈ awayNhd (parameter C w) C n
   rw [Envelope.mem_nhd, Envelope.mem_nhd]
   constructor
-  · rintro ⟨b,hb⟩
-    obtain ⟨a,ha⟩ := ((hw.isUnit.map (algebraMap A C)).pow n).dvd (a := x)
+  · rintro ⟨b, hb⟩
+    obtain ⟨a, ha⟩ := ((hw.isUnit.map (algebraMap A C)).pow n).dvd (a := x)
     rw [ha, map_mul, map_pow, j.commutes] at hb
     have he := ((hw.isUnit.map (algebraMap A B)).pow n).mul_right_inj.mp hb
     have hm : IsIntegral (powerBoundedSubring A) a := by
@@ -44,11 +44,11 @@ theorem inducing (j : C →ₐ[A] B) (hi : Injective j) : IsUniformInducing j :=
       rw [ht]
       change IsIntegral (powerBoundedSubring A) (j a)
       rw [← he]; exact b.property
-    exact ⟨⟨a,hm⟩,ha.symm⟩
-  · rintro ⟨a,rfl⟩
-    refine ⟨⟨j a.val,(show IsIntegral (powerBoundedSubring A) a.val from a.property).map
-      (j.restrictScalars (powerBoundedSubring A))⟩,?_⟩
-    rw [map_mul,map_pow,j.commutes]
+    exact ⟨⟨a, hm⟩, ha.symm⟩
+  · rintro ⟨a, rfl⟩
+    refine ⟨⟨j a.val, (show IsIntegral (powerBoundedSubring A) a.val from a.property).map
+      (j.restrictScalars (powerBoundedSubring A))⟩, ?_⟩
+    rw [map_mul, map_pow, j.commutes]
 
 end
 
@@ -56,8 +56,8 @@ variable {p : ℕ} [hp : Fact p.Prime] [IsPerfectoidTateRing p A]
     [UniformSpace D] [IsUniformAddGroup D] [IsTopologicalRing D] [CompleteSpace D] [T2Space D]
 
 theorem extend_base [Algebra.IsIntegral A C] [UniformSpace B] [IsUniformAddGroup B]
-    [IsTopologicalRing B] (hw : IsPseudoUniformizer (w:A))
-    (hb : (𝓝 (0:B)).HasBasis (fun _ : ℕ ↦ True)
+    [IsTopologicalRing B] (hw : IsPseudoUniformizer (w : A))
+    (hb : (𝓝 (0 : B)).HasBasis (fun _ : ℕ ↦ True)
       fun n ↦ (awayNhd (parameter B w) B n : Set B))
     (f : B →ₐ[A] D) (hf : IsUniformInducing f) (j : C →ₐ[A] B) (hj : Injective j)
     (hi : Injective (algebraMap A C)) (hc : PerfectoidCompletion C w p hw) :
@@ -86,8 +86,8 @@ theorem extend_base [Algebra.IsIntegral A C] [UniformSpace B] [IsUniformAddGroup
     commutes' := fun x ↦ (he (algebraMap A C x)).trans (g.commutes x) }
   have hk : IsClosedEmbedding k :=
     (Completion.isUniformInducing_extension hg).isUniformEmbedding.isClosedEmbedding
-  exact ⟨Completion C,_,_,inferInstance,inferInstance,inferInstance,inferInstance,
-    inferInstance,ht,a.toAlgebra,i,k,ha.isEmbedding,Completion.denseRange_coe,hk,he⟩
+  exact ⟨Completion C, _, _, inferInstance, inferInstance, inferInstance, inferInstance,
+    inferInstance, ht, a.toAlgebra, i, k, ha.isEmbedding, Completion.denseRange_coe, hk, he⟩
 
 end ScottishTwenty.Solvable
 end

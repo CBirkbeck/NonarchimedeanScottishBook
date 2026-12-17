@@ -26,11 +26,12 @@ include h h' in
 theorem small_at (U : Etale S) (u : (space U).obj) :
     ∃ (T : Etale S) (a : T ⟶ U) (x : (space T).obj),
       base a x = u ∧ _root_.Small.{0} (group f T) := by
-  obtain ⟨V,a,v,hv,⟨e⟩⟩ := trivial_at h U u
-  obtain ⟨Y,c,y,hy,⟨g⟩⟩ := trivial_at h' V v
-  obtain ⟨T,i,t,ht,hi⟩ := fibreMap_constant f (e.pull c) g y
+  obtain ⟨V, a, v, hv, ⟨e⟩⟩ := trivial_at h U u
+  obtain ⟨Y, c, y, hy, ⟨g⟩⟩ := trivial_at h' V v
+  obtain ⟨T, i, t, ht, hi⟩ := fibreMap_constant f (e.pull c) g y
   obtain ⟨D⟩ := normalize ((e.pull c).pull i) (g.pull i) _ hi
-  exact ⟨T,i ≫ c ≫ a,t,by rw [base_apply,ht,base_apply,hy,hv],small_of_surjective D.surjective⟩
+  exact ⟨T, i ≫ c ≫ a,
+    t, by rw [base_apply, ht, base_apply, hy, hv], small_of_surjective D.surjective⟩
 
 include h h' in
 theorem small_sections (U : Etale S) : _root_.Small.{0} (group f U) := by
@@ -38,7 +39,7 @@ theorem small_sections (U : Etale S) : _root_.Small.{0} (group f U) := by
   have hc : Sieve.ofArrows T a ∈ etaleSite S U := by
     apply Precoverage.generate_mem_toGrothendieck
     rw [Presieve.ofArrows_mem_comap_jointlySurjectivePrecoverage_iff]
-    exact fun u ↦ ⟨u,t u,ha u⟩
+    exact fun u ↦ ⟨u, t u, ha u⟩
   let eval : group f U → ∀ u, group f (T u) := fun z u ↦ (big f).obj.map (a u).op z
   have : ∀ u, _root_.Small.{0} (group f (T u)) := ht
   apply small_of_injective (f := eval)
@@ -54,19 +55,19 @@ theorem descent : (enlarge S).essImage (big f) := by
   have hv (X : (Etale S)ᵒᵖ) : up.essImage ((big f).obj.obj X) := by
     let G := (big f).obj.obj X
     have : _root_.Small.{0} G := small_sections h h' f X.unop
-    refine ⟨AddCommGrpCat.of (Shrink.{0} G),⟨AddEquiv.toAddCommGrpIso ?_⟩⟩
+    refine ⟨AddCommGrpCat.of (Shrink.{0} G), ⟨AddEquiv.toAddCommGrpIso ?_⟩⟩
     exact AddEquiv.ulift.trans Shrink.addEquiv
   let P := Functor.essImage.liftFunctor (big f).obj up hv
   let e : P ⋙ up ≅ (big f).obj := Functor.essImage.liftFunctorCompIso _ _ hv
   have hp : Presheaf.IsSheaf (etaleSite S) P :=
     Presheaf.isSheaf_of_isSheaf_comp _ _ up
       ((Presheaf.isSheaf_of_iso_iff e).mpr (big f).property)
-  exact ⟨⟨P,hp⟩,⟨ObjectProperty.isoMk _ e⟩⟩
+  exact ⟨⟨P, hp⟩, ⟨ObjectProperty.isoMk _ e⟩⟩
 
 include h h' in
 theorem cancel [Epi f] (u v : (enlarge S).obj K ⟶ big f)
     (e : (enlarge S).map f ≫ u = (enlarge S).map f ≫ v) : u = v := by
-  obtain ⟨D,⟨i⟩⟩ := descent h h' f
+  obtain ⟨D, ⟨i⟩⟩ := descent h h' f
   let F := enlarge S
   let a := F.preimage (u ≫ i.inv)
   let b := F.preimage (v ≫ i.inv)
@@ -75,7 +76,7 @@ theorem cancel [Epi f] (u v : (enlarge S).obj K ⟶ big f)
   have hab : a = b := by
     apply (cancel_epi f).mp
     apply (enlarge S).map_injective
-    rw [Functor.map_comp,Functor.map_comp,ha,hb,← Category.assoc,← Category.assoc,e]
+    rw [Functor.map_comp, Functor.map_comp, ha, hb, ← Category.assoc, ← Category.assoc, e]
   exact (cancel_mono i.inv).mp (ha.symm.trans ((congrArg F.map hab).trans hb))
 
 include h h' in

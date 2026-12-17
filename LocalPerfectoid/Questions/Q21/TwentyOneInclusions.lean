@@ -14,7 +14,7 @@ variable {R S : Type*} [CommRing R] [CommRing S] (p : ℕ)
     (z : R) (w : S) (f : R →+* S) (h : f z = w)
 
 def change : Ramified p z →+* Ramified p w :=
-  AdjoinRoot.map f _ _ (by rw [Polynomial.map_sub,Polynomial.map_pow, map_X,map_C,h])
+  AdjoinRoot.map f _ _ (by rw [Polynomial.map_sub, Polynomial.map_pow, map_X, map_C, h])
 
 theorem change_of (r : R) :
     change p z w f h (algebraMap R (Ramified p z) r) =
@@ -23,7 +23,7 @@ theorem change_of (r : R) :
 theorem change_root :
     change p z w f h (parameter p z) = parameter p w := AdjoinRoot.map_root _ _ _ _
 
-theorem continuous_change [UniformSpace R] [UniformSpace S] [IsTopologicalRing R]
+theorem continuous_change [UniformSpace R] [UniformSpace S]
     [IsTopologicalRing S] (hf : Continuous f) : Continuous (change p z w f h) := by
   apply IsModuleTopology.continuous_of_ringHom (R := R)
   rw [show (change p z w f h).comp (algebraMap R _) =
@@ -32,28 +32,28 @@ theorem continuous_change [UniformSpace R] [UniformSpace S] [IsTopologicalRing R
 
 variable [Nontrivial R] [Nontrivial S]
 
-theorem change_basis (i : Fin (p+1)) :
-    change p z w f h (AdjoinRoot.basisXPowSubC (p+1) z i) =
-      AdjoinRoot.basisXPowSubC (p+1) w i := by
+theorem change_basis (i : Fin (p + 1)) :
+    change p z w f h (AdjoinRoot.basisXPowSubC (p + 1) z i) =
+      AdjoinRoot.basisXPowSubC (p + 1) w i := by
   rw [AdjoinRoot.basisXPowSubC_apply, AdjoinRoot.basisXPowSubC_apply, map_pow]
-  exact congrArg (· ^ (i:ℕ)) (change_root p z w f h)
+  exact congrArg (· ^ (i : ℕ)) (change_root p z w f h)
 
-theorem change_coord (a : Ramified p z) (i : Fin (p+1)) :
-    (AdjoinRoot.basisXPowSubC (p+1) w).repr (change p z w f h a) i =
-      f ((AdjoinRoot.basisXPowSubC (p+1) z).repr a i) := by
-  let b := AdjoinRoot.basisXPowSubC (p+1) z
-  let d := AdjoinRoot.basisXPowSubC (p+1) w
+theorem change_coord (a : Ramified p z) (i : Fin (p + 1)) :
+    (AdjoinRoot.basisXPowSubC (p + 1) w).repr (change p z w f h a) i =
+      f ((AdjoinRoot.basisXPowSubC (p + 1) z).repr a i) := by
+  let b := AdjoinRoot.basisXPowSubC (p + 1) z
+  let d := AdjoinRoot.basisXPowSubC (p + 1) w
   have he : change p z w f h a = ∑ j, (f (b.repr a j)) • d j := by
-    conv_lhs => rw [← b.sum_repr a,map_sum]
+    conv_lhs => rw [← b.sum_repr a, map_sum]
     apply Finset.sum_congr rfl
     intro j _
-    rw [Algebra.smul_def,map_mul,change_of,change_basis,Algebra.smul_def]
+    rw [Algebra.smul_def, map_mul, change_of, change_basis, Algebra.smul_def]
   rw [he]
   exact congrFun (d.repr_sum_self (fun j ↦ f (b.repr a j))) i
 
 theorem change_injective (hf : Function.Injective f) : Function.Injective (change p z w f h) := by
   intro a b he
-  apply (AdjoinRoot.basisXPowSubC (p+1) z).repr.injective
+  apply (AdjoinRoot.basisXPowSubC (p + 1) z).repr.injective
   ext i
   apply hf
   rw [← change_coord p z w f h, ← change_coord p z w f h, he]
@@ -91,7 +91,7 @@ theorem incl_compat (i j : ℕ) (h : i ≤ j) :
     rw [RingHom.comp_apply, AdjoinRoot.map_root, AdjoinRoot.map_root, AdjoinRoot.map_root]
 
 theorem inclA_mono : Monotone fun i ↦ (inclA p c i).range := by
-  rintro i j h _ ⟨x,rfl⟩
+  rintro i j h _ ⟨x, rfl⟩
   exact ⟨incl p c i j h x, DFunLike.congr_fun (incl_compat p c i j h) x⟩
 
 theorem dense_inclA : Dense (⋃ i, Set.range (inclA p c i)) := by
@@ -104,14 +104,14 @@ theorem dense_inclA : Dense (⋃ i, Set.range (inclA p c i)) := by
   refine (dense_adjoin p (Z p c 0) (scalar p c) (Z p c) (dense_Z p c)).mono ?_
   change Subring.closure _ ≤ U
   apply Subring.closure_le.mpr
-  rintro _ (rfl | ⟨a,rfl⟩ | ⟨i,rfl⟩)
+  rintro _ (rfl | ⟨a, rfl⟩ | ⟨i, rfl⟩)
   · exact le_iSup (fun i ↦ (inclA p c i).range) 0 ⟨parameter p (first p c 0),
       change_root p _ _ _ _⟩
-  · let x : L p c 0 := ⟨scalar p c a,scalar_mem p c 0 a⟩
+  · let x : L p c 0 := ⟨scalar p c a, scalar_mem p c 0 a⟩
     exact le_iSup (fun i ↦ (inclA p c i).range) 0
-      ⟨algebraMap (L p c 0) _ x,change_of p _ _ _ _ x⟩
-  · let x : L p c i := ⟨Z p c i,Z_mem p c i⟩
+      ⟨algebraMap (L p c 0) _ x, change_of p _ _ _ _ x⟩
+  · let x : L p c i := ⟨Z p c i, Z_mem p c i⟩
     exact le_iSup (fun i ↦ (inclA p c i).range) i
-      ⟨algebraMap (L p c i) _ x,change_of p _ _ _ _ x⟩
+      ⟨algebraMap (L p c i) _ x, change_of p _ _ _ _ x⟩
 
 end ScottishTwentyOne.Gauss

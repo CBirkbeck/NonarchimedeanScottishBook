@@ -22,18 +22,18 @@ theorem subintegral_of_points {A D E : Type} [CommRing A] [CommRing D] [CommRing
   have support (q : Ideal D) [q.IsPrime] {d : D} (hd : j d = 0) : d ∈ q := by
     let K := AlgebraicClosure q.ResidueField
     let i := algebraMap q.ResidueField K
-    obtain ⟨g,hg⟩ := hl K (i.comp (algebraMap D q.ResidueField))
+    obtain ⟨g, hg⟩ := hl K (i.comp (algebraMap D q.ResidueField))
     have h : g (j d) = i (algebraMap D q.ResidueField d) := DFunLike.congr_fun hg d
-    rw [hd,map_zero] at h
+    rw [hd, map_zero] at h
     exact Ideal.algebraMap_residueField_eq_zero.mp (i.injective (h.symm.trans (map_zero i).symm))
-  refine ⟨?_,?_,?_⟩
+  refine ⟨?_, ?_, ?_⟩
   · intro x
     have h : (j.toRingHom.comp (algebraMap A D)).IsIntegralElem x := by
       rw [show j.toRingHom.comp (algebraMap A D) = algebraMap A E from RingHom.ext j.commutes]
       exact Algebra.IsIntegral.isIntegral _
     exact RingHom.IsIntegralElem.of_comp h
   · intro d hd
-    rw [←mem_nilradical,nilradical_eq_sInf]
+    rw [← mem_nilradical, nilradical_eq_sInf]
     exact Ideal.mem_sInf.mpr fun q hq ↦ @support q hq d hd
   intro q hq x
   let C := j.range
@@ -55,13 +55,13 @@ theorem subintegral_of_points {A D E : Type} [CommRing A] [CommRing D] [CommRing
   have hi : Injective (algebraMap C E) := Subtype.val_injective
   have hs := Descent.scalar_of_geometric hi x (fun K _ _ f g h ↦ by
     apply DFunLike.congr_fun (hu K f g ?_)
-    rw [←hc,←RingHom.comp_assoc,←RingHom.comp_assoc,h]) Q
-  obtain ⟨s,a,hs,ha⟩ := hs
-  obtain ⟨s,rfl⟩ := hr s
-  obtain ⟨a,rfl⟩ := hr a
-  refine ⟨s,a,fun ht ↦ hs (Ideal.mem_map_of_mem r ht),?_⟩
+    rw [← hc, ← RingHom.comp_assoc, ← RingHom.comp_assoc, h]) Q
+  obtain ⟨s, a, hs, ha⟩ := hs
+  obtain ⟨s, rfl⟩ := hr s
+  obtain ⟨a, rfl⟩ := hr a
+  refine ⟨s, a, fun ht ↦ hs (Ideal.mem_map_of_mem r ht), ?_⟩
   unfold Q at ha
-  rw [Ideal.map_map,hc] at ha
+  rw [Ideal.map_map, hc] at ha
   exact ha
 
 end ScottishTwenty.Ordinary

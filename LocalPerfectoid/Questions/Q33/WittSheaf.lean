@@ -33,7 +33,7 @@ theorem problem33 (p : ℕ) [Fact p.Prime] {R : Type} [CommRing R] [UniformSpace
       (Ideal.span {(p : WittVector p P.plus), WittVector.teichmuller p a})
       (Submodule.fg_span (by simp))
     IsSheafyRing (WittVector p P.plus) := by
-  obtain ⟨b,hb,hperf,hcomp⟩ := plus_data p P ha
+  obtain ⟨b, hb, hperf, hcomp⟩ := plus_data p P ha
   have : b = a := Subtype.ext hb
   subst b
   exact problem33_general p P.plus a

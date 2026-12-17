@@ -36,10 +36,10 @@ private theorem refined_of_test {C : ℕ → Chart K d} (h : AffinoidTest C) :
   classical
   rw [isAffinoidTestRefined_iff]
   intro B _ _ hB φ hφ
-  obtain ⟨N, hN⟩ := h B hB φ (fun x ↦ Set.mem_iUnion.mp (hφ ⟨x,rfl⟩))
+  obtain ⟨N, hN⟩ := h B hB φ (fun x ↦ Set.mem_iUnion.mp (hφ ⟨x, rfl⟩))
   have hex (n : ℕ) : ∃ W : AffinoidSubdomain K B,
       (W : Set (MaximalSpectrum B)) = hB.maximalSpectrumComap φ ⁻¹' (C n).points := by
-    obtain ⟨D,_,_,ψ,hψ⟩ := (C n).subdomain.exists_preimage isAffinoidAlgebra_tate hB φ
+    obtain ⟨D, _, _, ψ, hψ⟩ := (C n).subdomain.exists_preimage isAffinoidAlgebra_tate hB φ
     exact ⟨AffinoidSubdomain.ofMap hψ, AffinoidSubdomain.coe_ofMap hψ⟩
   choose W hW using hex
   refine ⟨W '' Set.Iic N, (Set.finite_Iic N).image W, Set.eq_univ_of_forall ?_, ?_⟩
@@ -93,7 +93,7 @@ theorem isOpenImmersion_iff_strongCover (C : ℕ → Chart K d) :
     obtain ⟨_, ⟨W, hW, rfl⟩, hx⟩ := Set.mem_sUnion.mp
       (hcov.symm ▸ Set.mem_univ x : x ∈ ⋃₀ ((fun W : AffinoidSubdomain K B ↦
         (W : Set (MaximalSpectrum B))) '' R))
-    exact ⟨n W, hN ⟨W,hW,rfl⟩, hn W hW x hx⟩
+    exact ⟨n W, hN ⟨W, hW, rfl⟩, hn W hW x hx⟩
 
 /-- A strong admissible cover before scalar extension, and no strong open
 admitting the extended charts as a cover afterwards. -/
@@ -104,10 +104,10 @@ theorem problem11_strong :
       SeparatedDisc K 2 ∧ Separated C ∧ StrongCover C ∧ ScalarExtension C L ∧
       SeparatedDisc L 2 ∧ Separated (fun n ↦ (C n).baseChange L) ∧
       ¬ StrongCover (fun n ↦ (C n).baseChange L) := by
-  obtain ⟨K,_,_,_,L,_,_,_,_,C,hK,hC,ho,hb,hL,hs,hn⟩ := problem11
-  exact ⟨K,inferInstance,inferInstance,inferInstance,L,inferInstance,inferInstance,
-    inferInstance,inferInstance,C,hK,hC,(isOpenImmersion_iff_strongCover C).mp ho,
-    hb,hL,hs,fun h ↦ hn ((isOpenImmersion_iff_strongCover _).mpr h)⟩
+  obtain ⟨K, _, _, _, L, _, _, _, _, C, hK, hC, ho, hb, hL, hs, hn⟩ := problem11
+  exact ⟨K, inferInstance, inferInstance, inferInstance, L, inferInstance, inferInstance,
+    inferInstance, inferInstance, C, hK, hC, (isOpenImmersion_iff_strongCover C).mp ho,
+    hb, hL, hs, fun h ↦ hn ((isOpenImmersion_iff_strongCover _).mpr h)⟩
 
 end ScottishEleven
 end

@@ -13,10 +13,9 @@ namespace ScottishEighteen.Affinoid
 open CategoryTheory TauCeti TauCeti.Huber TauCeti.AdicSpace
 open Site Successive
 
-
 variable {R : Type} [CommRing R] [UniformSpace R] [IsUniformAddGroup R]
     [IsTopologicalRing R] [IsTateRing R] [CompleteSpace R] [T2Space R] [IsStablyUniform R]
-    (S : Pair R) {B : ℕ → CommAlgCat.FiniteEtale.{0} R} (t : ∀ n, B n ⟶ B (n+1))
+    (S : Pair R) {B : ℕ → CommAlgCat.FiniteEtale.{0} R} (t : ∀ n, B n ⟶ B (n + 1))
     {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [IsHuberRing A] [CompleteSpace A] [T0Space A]
     (D : Pair A) (hD : IsSheafyForEveryPresentation D.plus)
@@ -31,22 +30,22 @@ attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGro
 finite covers is a compatible family of Huber-pair maps over the base. -/
 def adicFamilies : MorphismFamily S t U ≃ PairFamily S t D a := by
   let liftBack (v : PairFamily S t D a) (i : ℕ) :=
-    (stageEquiv S D hD U e a he (B i)).symm ⟨v.val i,v.property.1 i⟩
+    (stageEquiv S D hD U e a he (B i)).symm ⟨v.val i, v.property.1 i⟩
   have recovers (v : PairFamily S t D a) (i : ℕ) :
       onStage S D hD U e (B i) (liftBack v i) = v.val i :=
     congrArg Subtype.val ((stageEquiv S D hD U e a he (B i)).apply_symm_apply
-      ⟨v.val i,v.property.1 i⟩)
+      ⟨v.val i, v.property.1 i⟩)
   refine {
     toFun := fun f ↦ ⟨fun i ↦ onStage S D hD U e (B i) (f.val i),
-      fun i ↦ onStage_base S D hD U e a he (B i) _,?_⟩
-    invFun := fun v ↦ ⟨liftBack v,?_⟩
+      fun i ↦ onStage_base S D hD U e a he (B i) _, ?_⟩
+    invFun := fun v ↦ ⟨liftBack v, ?_⟩
     left_inv := ?_
     right_inv := ?_ }
   · intro i j h
-    rw [← onStage_comp S D hD U e t h,f.property i j h]
+    rw [← onStage_comp S D hD U e t h, f.property i j h]
   · intro i j h
     apply onStage_injective S D hD U e
-    rw [onStage_comp,recovers,recovers,v.property.2 i j h]
+    rw [onStage_comp, recovers, recovers, v.property.2 i j h]
   · intro f
     apply Subtype.ext
     funext i

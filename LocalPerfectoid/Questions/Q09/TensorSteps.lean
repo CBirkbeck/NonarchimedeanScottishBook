@@ -44,7 +44,7 @@ private theorem bc_right [Algebra A D] [Algebra A B] (l : D →ₐ[A] B) :
   apply RingHom.ext
   intro x
   change bc R l ((1 : D) ⊗ₜ[A] x) = (1 : B) ⊗ₜ[A] x
-  rw [bc_tmul,map_one]
+  rw [bc_tmul, map_one]
 
 theorem BaseSteps.descend (σ : A →+* D) (g : R) (fs : List R)
     {l : D →+* B} {r : D →+* C} {p : B →+* E} {q : C →+* E}

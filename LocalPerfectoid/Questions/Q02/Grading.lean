@@ -27,7 +27,7 @@ variable {j : ℕ} {q r : ℚ}
 
 omit [Fact p.Prime] in
 theorem piece_z (i : circle p) (h : i.val.2.2 j = q) : z e p i ∈ piece e p j q :=
-  Submodule.le_topologicalClosure _ (Submodule.subset_span ⟨i,h,rfl⟩)
+  Submodule.le_topologicalClosure _ (Submodule.subset_span ⟨i, h, rfl⟩)
 
 omit [Fact p.Prime] in
 theorem piece_one (e : GaussMap K M F) (p j : ℕ) : (1 : D e p) ∈ piece e p j 0 :=
@@ -35,20 +35,20 @@ theorem piece_one (e : GaussMap K M F) (p j : ℕ) : (1 : D e p) ∈ piece e p j
 
 omit [Fact p.Prime] in
 theorem piece_mul {x y : D e p} (hx : x ∈ piece e p j q) (hy : y ∈ piece e p j r) :
-    x*y ∈ piece e p j (q+r) := by
-  let L := piece e p j (q+r)
+    x * y ∈ piece e p j (q + r) := by
+  let L := piece e p j (q + r)
   have hc : IsClosed (L : Set (D e p)) := Submodule.isClosed_topologicalClosure _
-  refine closure_minimal (t := {a | a*y ∈ L}) ?_
+  refine closure_minimal (t := {a | a * y ∈ L}) ?_
     (hc.preimage (continuous_id.mul continuous_const)) hx
   intro a ha
-  refine closure_minimal (t := {b | a*b ∈ L}) ?_
+  refine closure_minimal (t := {b | a * b ∈ L}) ?_
     (hc.preimage (continuous_const.mul continuous_id)) hy
   intro b hb
-  refine Submodule.span_induction₂ (p := fun a b _ _ => a*b ∈ L)
+  refine Submodule.span_induction₂ (p := fun a b _ _ ↦ a * b ∈ L)
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ha hb
-  · rintro _ _ ⟨u,hu,rfl⟩ ⟨v,hv,rfl⟩
+  · rintro _ _ ⟨u, hu, rfl⟩ ⟨v, hv, rfl⟩
     rw [← mono_add]
-    exact piece_z _ (congrArg₂ (·+·) hu hv)
+    exact piece_z _ (congrArg₂ (· + ·) hu hv)
   · intros; rw [zero_mul]; exact L.zero_mem
   · intros; rw [mul_zero]; exact L.zero_mem
   · intro a b c _ _ _ ha hb
@@ -86,23 +86,23 @@ theorem piece_vanish {x : D e p} (hx : x ∈ piece e p j q) (hq : q ≠ 0) :
   let f := read e (circle p) (target p).val
   suffices h : piece e p j q ≤ f.ker from h hx
   refine Submodule.topologicalClosure_minimal _ (Submodule.span_le.mpr ?_) f.isClosed_ker
-  rintro _ ⟨i,hi,rfl⟩
+  rintro _ ⟨i, hi, rfl⟩
   change read e (circle p) (target p).val (monomial e (circle p) i) = 0
-  rw [read_monomial,ite_eq_right]
+  rw [read_monomial, ite_eq_right]
   intro h
   apply (hq _).elim
-  rw [← hi,h]
-  change ((p:ℚ)⁻¹ • ((p:ℚ)⁻¹ • (0 : ℕ →₀ ℚ))) j = 0
-  rw [smul_zero,smul_zero]; rfl
+  rw [← hi, h]
+  change ((p : ℚ)⁻¹ • ((p : ℚ)⁻¹ • (0 : ℕ →₀ ℚ))) j = 0
+  rw [smul_zero, smul_zero]; rfl
 
 def grading (e : GaussMap K M F) (p : ℕ) [Fact p.Prime] (j n : ℕ) :
     Weight (detect e p) where
-  hom k x := x ∈ piece e p j ((k:ℚ)*((p:ℚ)^n)⁻¹)
+  hom k x := x ∈ piece e p j ((k : ℚ) * ((p : ℚ) ^ n)⁻¹)
   one := by simpa using piece_one e p j
-  neg := fun hx => (piece _ _ _ _).neg_mem hx
+  neg := fun hx ↦ (piece _ _ _ _).neg_mem hx
   mul := by
     intro k l x y hx hy
-    rw [Int.cast_add,add_mul]
+    rw [Int.cast_add, add_mul]
     exact piece_mul hx hy
   vanish := by
     intro k x hx hk

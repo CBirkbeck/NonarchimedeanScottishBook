@@ -22,11 +22,10 @@ variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteS
     {d : ℕ} (q : Tate K d →ₐ[K] B) (hq : Function.Surjective q)
     {ϖ : 𝒪[K]} (hϖ : IsPseudoUniformizer (ϖ : K))
 
-
 /-- The same proposed power occurs on both sides. -/
 theorem power_iff_equations (N j : ℕ) :
-    (∀ k : Fin (j+1), ∀ z : H q hq hϖ (k.val+1), (coeff q ϖ)^N • z = 0) ↔
-      Equations (coeff q ϖ) ((coeff q ϖ)^N) (j+1) := by
+    (∀ k : Fin (j + 1), ∀ z : H q hq hϖ (k.val + 1), (coeff q ϖ) ^ N • z = 0) ↔
+      Equations (coeff q ϖ) ((coeff q ϖ) ^ N) (j + 1) := by
   have : IsTateRing B := IsTateRing.of_normedAlgebra K B
   have := coherent q hϖ
   exact (Thick.range_iff_point (powerBounded q hq) (pair_le q hq hϖ)
@@ -37,8 +36,8 @@ theorem power_iff_equations (N j : ℕ) :
 the image of the integral Tate algebra and the chosen scalar. -/
 theorem bounded_iff_equations (j : ℕ) :
     (∀ k : Fin j, ∃ u : model q, IsPseudoUniformizer (u : B) ∧
-      ∀ z : H q hq hϖ (k.val+1), u • z = 0) ↔
-        ∃ N : ℕ, Equations (coeff q ϖ) ((coeff q ϖ)^N) j := by
+      ∀ z : H q hq hϖ (k.val + 1), u • z = 0) ↔
+        ∃ N : ℕ, Equations (coeff q ϖ) ((coeff q ϖ) ^ N) j := by
   have : IsTateRing B := IsTateRing.of_normedAlgebra K B
   have := coherent q hϖ
   exact adic_iff_equations (powerBounded q hq) (pair_le q hq hϖ)

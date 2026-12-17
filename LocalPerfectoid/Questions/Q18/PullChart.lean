@@ -3,6 +3,8 @@ module
 public import LocalPerfectoid.Questions.Q18.Joint
 public import TauCeti.AlgebraicGeometry.AdicSpace.Pullback.Affinoid
 
+/-! # Base change of finite étale charts as a pullback of adic spaces -/
+
 @[expose] public section
 noncomputable section
 
@@ -35,27 +37,27 @@ theorem pull {S T U : Chart} [IsStablyUniform T.R] (r : Hom S T) (g : Hom S U)
   let _ := IsTopologicalAddGroup.rightUniformSpace (B ⊗[A] C)
   have : IsUniformAddGroup (B ⊗[A] C) := isUniformAddGroup_of_addCommGroup
   have : IsTateRing (B ⊗[A] C) := IsTateRing.of_isModuleTopology (A := B)
-  obtain ⟨_,_⟩ := ScottishNine.Laurent.complete_tensor (A := A) (D := B) C
+  obtain ⟨_, _⟩ := ScottishNine.Laurent.complete_tensor (A := A) (D := B) C
   have : IsStablyUniform (B ⊗[A] C) :=
     ScottishNine.stablyUniform_finite_etale_complete (A := B)
   let E := T.pair.finiteAlgebra (B ⊗[A] C)
   have hE := isSheafyForEveryPresentation_of_isStablyUniform E.isRingOfIntegralElements
-  let W : Chart := ⟨_,E,hE⟩
+  let W : Chart := ⟨_, E, hE⟩
   let i : T.pair.Hom E := Pair.finiteAlgebra.algebraHom T.pair _
   have hi : i.toRingHom = algebraMap B (B ⊗[A] C) :=
     Pair.finiteAlgebra.algebraHom_toRingHom _ _
   have heta : i.IsFiniteEtale := Pair.finiteAlgebra.isFiniteEtale_algebraHom _ _
   let ι : C →ₐ[A] B ⊗[A] C := Algebra.TensorProduct.includeRight
-  obtain ⟨j,hj⟩ := h.exists_hom (i.comp r) ι.toRingHom (by
-    rw [hg,Pair.Hom.toRingHom_comp,hi,hr,← IsScalarTower.algebraMap_eq A B (B ⊗[A] C)]
+  obtain ⟨j, hj⟩ := h.exists_hom (i.comp r) ι.toRingHom (by
+    rw [hg, Pair.Hom.toRingHom_comp, hi, hr, ← IsScalarTower.algebraMap_eq A B (B ⊗[A] C)]
     exact RingHom.ext ι.commutes)
   have hij : i.comp r = j.comp g := by
     apply Pair.Hom.ext
-    rw [Pair.Hom.toRingHom_comp,Pair.Hom.toRingHom_comp,hj,hg,hi,hr,
+    rw [Pair.Hom.toRingHom_comp, Pair.Hom.toRingHom_comp, hj, hg, hi, hr,
       ← IsScalarTower.algebraMap_eq A B (B ⊗[A] C)]
     exact (RingHom.ext ι.commutes).symm
   have hp := recover hr hg hi heta hij AlgEquiv.refl (fun x ↦ by rw [hj]; rfl)
-  exact ⟨W,i,j,heta,isPullback_ofPair_of_isCompletedPushout S.sheaf T.sheaf U.sheaf hE hp⟩
+  exact ⟨W, i, j, heta, isPullback_ofPair_of_isCompletedPushout S.sheaf T.sheaf U.sheaf hE hp⟩
 
 end ScottishEighteen.Patch.Chart
 end

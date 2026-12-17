@@ -27,17 +27,17 @@ include hπ ho in
 theorem cover [Fintype α] [Nonempty α] : ⨆ a, U hf a = ⊤ := by
   apply top_unique
   intro x _
-  obtain ⟨a,ha,he⟩ := cover_generators hπ ho f hf x
-  exact Opens.mem_iSup.mpr ⟨a,he⟩
+  obtain ⟨a, ha, he⟩ := cover_generators hπ ho f hf x
+  exact Opens.mem_iSup.mpr ⟨a, he⟩
 
 include hπ ho hn in
 theorem acyclic : Leray.acyclic (X := TopCat.of (Fibre i)) (U hf) (additiveSheaf n i) :=
   acyclic_intersection hπ ho hn (gen hf)
 
-def productDen (t : Fin (k+1) → α) : (i.power k).I :=
+def productDen (t : Fin (k + 1) → α) : (i.power k).I :=
   Model.tupleDen (fun a ↦ gen hf (t a))
 
-theorem power_open (t : Fin (k+1) → α) :
+theorem power_open (t : Fin (k + 1) → α) :
     pullOpenSet hπ ho (i.power_le k) (V hf t) = chartOpen (productDen hf t) 1 :=
   power_tuple_pi hπ ho (fun a ↦ gen hf (t a))
 
@@ -50,7 +50,7 @@ theorem chart_bijective (d : i.I) (W : Opens (Fibre i)) (e : W = chartOpen d 1)
   subst W
   have he : g = (globalChartIso hπ ho d hn).hom := by
     funext z
-    obtain ⟨a,rfl⟩ := reduce_surj n d z
+    obtain ⟨a, rfl⟩ := reduce_surj n d z
     apply Subtype.ext
     funext y
     exact (hg a y ((mem_principal_one ..).mp y.property)).trans
@@ -58,32 +58,32 @@ theorem chart_bijective (d : i.I) (W : Opens (Fibre i)) (e : W = chartOpen d 1)
   rw [he]
   exact ConcreteCategory.bijective_of_isIso _
 
-theorem power_eval (t : Fin (k+1) → α) (y : pullOpenSet hπ ho (i.power_le k) (V hf t))
+theorem power_eval (t : Fin (k + 1) → α) (y : pullOpenSet hπ ho (i.power_le k) (V hf t))
     (hy : (y.val.coord (productDen hf t)).isSome)
     (φ : chart f t →+* C (productDen hf t))
     (hφ : ∀ r, φ (algebraMap R (chart f t) r) = algebraMap R (C (productDen hf t)) r)
     (z : chart f t) :
-    transitionAt hπ ho (i.power_le k) y.val (atPoint hf t ⟨_,y.property⟩ z) = eval hy (φ z) := by
-  let x : V hf t := ⟨_,y.property⟩
+    transitionAt hπ ho (i.power_le k) y.val (atPoint hf t ⟨_, y.property⟩ z) = eval hy (φ z) := by
+  let x : V hf t := ⟨_, y.property⟩
   let g := (transitionAt hπ ho (i.power_le k) y.val).comp (atPoint hf t x)
   have hg (r : R) : g (algebraMap R (chart f t) r) = y.val.scalar r := by
     unfold g
-    rw [RingHom.comp_apply,atPoint_base]
+    rw [RingHom.comp_apply, atPoint_base]
     exact transitionAt_scalar hπ ho (i.power_le k) y.val r
-  obtain ⟨m,a,_,e⟩ := Ideal.exists_pow_mul_eq_algebraMap_affineBlowup (den_mem f t) z
+  obtain ⟨m, a, _, e⟩ := Ideal.exists_pow_mul_eq_algebraMap_affineBlowup (den_mem f t) z
   have h₁ := congrArg g e
   have h₂ := congrArg ((eval hy).comp φ) e
-  rw [map_mul,map_pow,hg,hg] at h₁
-  rw [map_mul,map_pow,RingHom.comp_apply,RingHom.comp_apply,RingHom.comp_apply,
-    hφ,hφ,eval_base,eval_base] at h₂
+  rw [map_mul, map_pow, hg, hg] at h₁
+  rw [map_mul, map_pow, RingHom.comp_apply, RingHom.comp_apply, RingHom.comp_apply,
+    hφ, hφ, eval_base, eval_base] at h₂
   exact ((active_regular hy).pow m).left (h₁.trans h₂.symm)
 
 include hπ ho hn in
-theorem tuple_bijective (t : Fin (k+1) → α) : Function.Bijective (component hf t n) := by
-  rcases i with ⟨I,hg,ha⟩
+theorem tuple_bijective (t : Fin (k + 1) → α) : Function.Bijective (component hf t n) := by
+  rcases i with ⟨I, hg, ha⟩
   change ideal f = I at hf
   subst I
-  let i : Model π := ⟨ideal f,hg,ha⟩
+  let i : Model π := ⟨ideal f, hg, ha⟩
   have e : ideal f = i.I := rfl
   let d := productDen e t
   let W := pullOpenSet hπ ho (i.power_le k) (V e t)
@@ -99,8 +99,8 @@ theorem tuple_bijective (t : Fin (k+1) → α) : Function.Bijective (component h
   · intro a b he
     exact bg.1 (congrArg p he)
   intro w
-  obtain ⟨z,hz⟩ := bg.2 (p w)
-  exact ⟨z,bp.1 hz⟩
+  obtain ⟨z, hz⟩ := bg.2 (p w)
+  exact ⟨z, bp.1 hz⟩
 
 include hπ ho hn in
 theorem bijective : ComponentsBijective hf n :=

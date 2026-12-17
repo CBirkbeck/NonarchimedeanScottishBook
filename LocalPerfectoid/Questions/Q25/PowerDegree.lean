@@ -39,7 +39,7 @@ theorem degree_power (φ : K →+* L) (hf : φ.Finite) :
   have he : φ.comp (iterateFrobenius K p e) = (iterateFrobenius L p e).comp φ :=
     RingHom.ext fun x ↦ map_pow φ x _
   apply Nat.eq_of_mul_eq_mul_right (degree_pos φ hf)
-  rw [degree_comp,he,← degree_comp,mul_comm]
+  rw [degree_comp, he, ← degree_comp, mul_comm]
 
 section Fraction
 
@@ -58,14 +58,14 @@ theorem finite_field :
     .of_smul_eq_zero fun r x hx ↦ or_iff_not_imp_left.mpr fun hr ↦
       (mul_eq_zero.mp (show φ r * x = 0 from hx)).resolve_left
         (fun he ↦ hr (hi (he.trans (map_zero φ).symm)))
-  refine ⟨algebraMap (FractionRing R) (FractionRing S),?_⟩
+  refine ⟨algebraMap (FractionRing R) (FractionRing S), ?_⟩
   exact (inferInstance : FiniteDimensional (FractionRing R) (FractionRing S))
 
 include hf hi in
 theorem degree_fraction [CharP (FractionRing R) p] [CharP (FractionRing S) p] :
     degree (iterateFrobenius (FractionRing R) p e) =
       degree (iterateFrobenius (FractionRing S) p e) := by
-  obtain ⟨g,hg⟩ := finite_field φ hi hf
+  obtain ⟨g, hg⟩ := finite_field φ hi hf
   exact degree_power p e g hg
 
 end Fraction

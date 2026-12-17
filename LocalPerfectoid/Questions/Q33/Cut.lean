@@ -65,13 +65,13 @@ theorem exists_mem_cut (T : Finset A) (s : A) (y : spa Cp) :
     (∃ n : ℕ, y ∈ spaBasicOpen Cp (cutNum φ t n T) (φ s)) ↔
       spaComap φ hc Ap Cp hp y ∈ spaBasicOpen Ap T s := by
   constructor
-  · rintro ⟨n,hn⟩
+  · rintro ⟨n, hn⟩
     exact ((mem_cut hc hp T s t n y).mp hn).1
   intro hy
   have hi := Set.ext_iff.mp (spaComap_preimage_rationalSubset φ hc Ap Cp hp T s) y
   simp only [Set.mem_preimage] at hi
   have hs := ((mem_rationalSubset_iff _ _ _ _).mp (hi.mp (mem_spaBasicOpen.mp hy))).2.2
-  obtain ⟨n,hn⟩ := ((mem_spa_iff _ _).mp y.property).1.exists_pow_vlt_of_isTopologicallyNilpotent
+  obtain ⟨n, hn⟩ := ((mem_spa_iff _ _).mp y.property).1.exists_pow_vlt_of_isTopologicallyNilpotent
     ht.isTopologicallyNilpotent (by simpa using hs : φ s ∉ y.val.supp)
   exact ⟨n, (mem_cut hc hp T s t n y).mpr ⟨hy, ((valuation_lt_iff _ _ _).mpr hn).le⟩⟩
 

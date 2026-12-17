@@ -22,7 +22,7 @@ def coeqIso {X Y : C} (s : X ⟶ X) (q : X ⟶ Y)
     apply Cofork.IsColimit.mk'
     intro r
     have h := hq.2 r.pt trivial r.π (r.condition.trans (Category.id_comp _))
-    exact ⟨h.exists.choose,h.exists.choose_spec,fun he ↦ h.unique he h.exists.choose_spec⟩
+    exact ⟨h.exists.choose, h.exists.choose_spec, fun he ↦ h.unique he h.exists.choose_spec⟩
   exact (colimit.isColimit _).coconePointUniqueUpToIso ht
 
 /-- Both outcomes for the same action in an ambient category with a full
@@ -41,9 +41,9 @@ theorem Outcomes.transfer (e : C ≌ C') (h : ∀ X, D' X ↔ D (e.inverse.obj X
     (Iff.intro (hi (e.unitIso.app U).symm) (hi (e.unitIso.app U))).trans (h _).symm
   have hi' {Y Z : C'} (g : Y ≅ Z) (hz : D' Z) : D' Y :=
     (h Y).mpr (hi (e.inverse.mapIso g) ((h Z).mp hz))
-  obtain ⟨hX,h₁,h₂⟩ := ho
-  obtain ⟨p,q⟩ := Orbit.transfer D D' e h' hi' hX ρ
-  exact ⟨(h' _).mp hX,p.symm.trans h₁,q.symm.trans h₂⟩
+  obtain ⟨hX, h₁, h₂⟩ := ho
+  obtain ⟨p, q⟩ := Orbit.transfer D D' e h' hi' hX ρ
+  exact ⟨(h' _).mp hX, p.symm.trans h₁, q.symm.trans h₂⟩
 
 end ScottishSixteen.Support.Orbit
 end

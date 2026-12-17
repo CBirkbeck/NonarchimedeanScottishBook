@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Category.Grp.Colimits
 public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.Algebra.Category.Grp.EpiMono
 
+/-! # The site defined by a fibre functor, and monodromy on stalks -/
+
 @[expose] public section
 noncomputable section
 
@@ -31,11 +33,11 @@ theorem covers {U : C} (R : Sieve U) : R ∈ topology F U ↔
   have : (Types.jointlySurjectivePrecoverage.comap (F ⋙ forget _)).IsStableUnderBaseChange :=
     isStableUnderBaseChange_comap_jointlySurjectivePrecoverage _ fun f g _ ↦
       (isIso_iff_bijective _).1 inferInstance |>.2
-  rw [topology,Precoverage.mem_toGrothendieck_iff_of_isStableUnderComposition]
+  rw [topology, Precoverage.mem_toGrothendieck_iff_of_isStableUnderComposition]
   constructor
-  · rintro ⟨T,hT,hTR⟩ x
-    obtain ⟨V,f,hf,hx⟩ := (Presieve.mem_comap_jointlySurjectivePrecoverage_iff _).mp hT x
-    exact ⟨V,f,hTR _ _ hf,hx⟩
+  · rintro ⟨T, hT, hTR⟩ x
+    obtain ⟨V, f, hf, hx⟩ := (Presieve.mem_comap_jointlySurjectivePrecoverage_iff _).mp hT x
+    exact ⟨V, f, hTR _ _ hf, hx⟩
   · exact fun h ↦ ⟨_, (Presieve.mem_comap_jointlySurjectivePrecoverage_iff _).mpr h, le_rfl⟩
 
 variable [EssentiallySmall.{0} C]
@@ -45,8 +47,8 @@ abbrev point : (topology F).Point.{0} where
   isCofiltered := Functor.isCofiltered_elements _
   initiallySmall := initiallySmall_of_essentiallySmall _
   jointly_surjective R h x := by
-    obtain ⟨V,f,hf,v,hv⟩ := (covers F R).mp h x
-    exact ⟨V,f,hf,v,hv⟩
+    obtain ⟨V, f, hf, v, hv⟩ := (covers F R).mp h x
+    exact ⟨V, f, hf, v, hv⟩
 
 def translate (g : Aut F) : point F ⟶ point F :=
   ⟨Functor.whiskerRight g.asIso.hom (forget _)⟩
@@ -54,7 +56,7 @@ def translate (g : Aut F) : point F ⟶ point F :=
 theorem translate_one : translate F 1 = 𝟙 (point F) := rfl
 
 theorem translate_mul (g h : Aut F) :
-    translate F (g*h) = translate F g ≫ translate F h := rfl
+    translate F (g * h) = translate F g ≫ translate F h := rfl
 
 abbrev Stalk (P : Cᵒᵖ ⥤ AddCommGrpCat.{0}) :=
   (point F).presheafFiber.obj P
@@ -65,25 +67,25 @@ def move (g : Aut F) : Stalk F P ⟶ Stalk F P :=
   (translate F g).presheafFiber.app P
 
 theorem move_one : move F P 1 = 𝟙 _ := by
-  rw [move,translate_one,GrothendieckTopology.Point.Hom.presheafFiber_id]; rfl
+  rw [move, translate_one, GrothendieckTopology.Point.Hom.presheafFiber_id]; rfl
 
-theorem move_mul (g h : Aut F) : move F P (g*h) = move F P h ≫ move F P g := by
-  rw [move,translate_mul,GrothendieckTopology.Point.Hom.presheafFiber_comp]; rfl
+theorem move_mul (g h : Aut F) : move F P (g * h) = move F P h ≫ move F P g := by
+  rw [move, translate_mul, GrothendieckTopology.Point.Hom.presheafFiber_comp]; rfl
 
 def transport (g : Aut F) : Stalk F P ≃+ Stalk F P where
   toFun := move F P g
   invFun := move F P g⁻¹
   map_add' := map_add (move F P g).hom
   left_inv x := ConcreteCategory.congr_hom
-    (show move F P g ≫ move F P g⁻¹ = 𝟙 _ by rw [← move_mul,inv_mul_cancel,move_one]) x
+    (show move F P g ≫ move F P g⁻¹ = 𝟙 _ by rw [← move_mul, inv_mul_cancel, move_one]) x
   right_inv x := ConcreteCategory.congr_hom
-    (show move F P g⁻¹ ≫ move F P g = 𝟙 _ by rw [← move_mul,mul_inv_cancel,move_one]) x
+    (show move F P g⁻¹ ≫ move F P g = 𝟙 _ by rw [← move_mul, mul_inv_cancel, move_one]) x
 
 theorem transport_one (x : Stalk F P) : transport F P 1 x = x :=
   ConcreteCategory.congr_hom (move_one F P) x
 
 theorem transport_mul (g h : Aut F) (x : Stalk F P) :
-    transport F P (g*h) x = transport F P g (transport F P h x) :=
+    transport F P (g * h) x = transport F P g (transport F P h x) :=
   ConcreteCategory.congr_hom (move_mul F P g h) x
 
 abbrev germ (U : C) (u : F.obj U) := (point F).toPresheafFiber U u P
@@ -96,14 +98,14 @@ theorem transport_germ (g : Aut F) (U : C) (u : F.obj U) (x : P.obj (op U)) :
 
 theorem orbit (g : Aut F) (x : Stalk F P) :
     ∀ᶠ h in 𝓝 g, transport F P h x = transport F P g x := by
-  obtain ⟨U,u,v,rfl⟩ := (point F).toPresheafFiber_jointly_surjective (P := P) x
+  obtain ⟨U, u, v, rfl⟩ := (point F).toPresheafFiber_jointly_surjective (P := P) x
   have hc : Continuous fun a ↦ autEmbedding F a U :=
     (continuous_apply _).comp (autEmbedding_isClosedEmbedding F).continuous
   have he : ∀ᶠ h in 𝓝 g, autEmbedding F h U = autEmbedding F g U :=
     (hc.tendsto g).eventually ((isOpen_discrete _).mem_nhds (Set.mem_singleton _))
   filter_upwards [he] with h hh
   change transport F P h (germ F P U u v) = transport F P g (germ F P U u v)
-  rw [transport_germ F P h U u v,transport_germ F P g U u v]
+  rw [transport_germ F P h U u v, transport_germ F P g U u v]
   exact congrArg (fun a : Aut (F.obj U) ↦ germ F P U (a.asIso.hom u) v) hh
 
 abbrev Fibre (L : Sheaf (topology F) AddCommGrpCat.{0}) := Stalk F L.obj
@@ -125,12 +127,12 @@ open Frames Matrix
 /-- Integral monodromy and compatible coordinates, extracted from a tower of
 abelian sheaves with epimorphic reduction maps and free finite fibres. -/
 theorem local_system {p d : ℕ} [Fact p.Prime]
-    (L : ℕ → Sheaf (topology F) AddCommGrpCat.{0}) (f : ∀ n, L (n+1) ⟶ L n)
+    (L : ℕ → Sheaf (topology F) AddCommGrpCat.{0}) (f : ∀ n, L (n + 1) ⟶ L n)
     [∀ n, Epi (f n)] (h : ∀ n, Nonempty (Vectors p d n ≃+ Fibre F (L n))) :
     ∃ (ρ : Aut F →* GL (Fin d) ℤ_[p]) (e : ∀ n, Vectors p d n ≃+ Fibre F (L n)),
       (∀ i j, Continuous fun g ↦ ρ g i j) ∧
       (∀ n g v, transport F (L n).obj g (e n v) = e n (act (reduce p d n (ρ g)) v)) ∧
-      ∀ n v, ontoMap F (f n) (e (n+1) v) = e n (modMap p n ∘ v) :=
+      ∀ n v, ontoMap F (f n) (e (n + 1) v) = e n (modMap p n ∘ v) :=
   reconstruct (M := fun n ↦ ↥(Fibre F (L n))) (fun n ↦ transport F (L n).obj)
     (fun n ↦ transport_one F (L n).obj) (fun n ↦ transport_mul F (L n).obj)
     (fun n ↦ orbit F (L n).obj)

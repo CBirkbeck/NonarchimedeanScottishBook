@@ -26,10 +26,11 @@ theorem source (f : A →+* B) (hf : Continuous f) :
       (∀ a, f a ∈ g.range) ∧ (∀ r : system p B, r.val 0 ∈ g.range) := by
   let M := Exponents p B
   have := perfectoid A M p (bijective p B)
-  obtain ⟨g,hg,hgf,hgr⟩ := evaluation_perfectoid f hf (base p B) (fun m ↦ m.toAdd.toMul.property.1) p
-  refine ⟨Completion A[M],_,_,_,_,_,_,_,this,g,hg,fun a ↦ ?_,fun r ↦ ?_⟩
-  · exact ⟨_,hgf a⟩
-  · exact ⟨_,hgr (Additive.ofMul r)⟩
+  obtain ⟨g, hg, hgf, hgr⟩ := evaluation_perfectoid f hf (base p B)
+    (fun m ↦ m.toAdd.toMul.property.1) p
+  refine ⟨Completion A[M], _, _, _, _, _, _, _, this, g, hg, fun a ↦ ?_, fun r ↦ ?_⟩
+  · exact ⟨_, hgf a⟩
+  · exact ⟨_, hgr (Additive.ofMul r)⟩
 
 variable {C : Type} [CommRing C] [UniformSpace C] [IsUniformAddGroup C] [IsTopologicalRing C]
     [IsTateRing C] [CompleteSpace C] [T2Space C] [IsPerfectoidTateRing p C]
@@ -41,21 +42,21 @@ theorem receives (D : Subring B) (hd : IsClosed (D : Set B))
     f x.val ∈ D := by
   refine all_bounded p (D.comap f) (hd.preimage hf) (fun r ↦ ?_) x
   let y : system p B :=
-    ⟨fun n ↦ f (r.val n),r.property.1.map_of_isTateRing hf.continuousAt,
-      fun n ↦ by rw [← map_pow,r.property.2]⟩
+    ⟨fun n ↦ f (r.val n), r.property.1.map_of_isTateRing hf.continuousAt,
+      fun n ↦ by rw [← map_pow, r.property.2]⟩
   exact hr y
 
 omit [IsUniformAddGroup B] [IsTateRing B] [IsUniform B] [CompleteSpace B] [T2Space B] in
 theorem contains (D : Subring B) (hd : IsClosed (D : Set B))
     (hr : ∀ r : system p B, r.val 0 ∈ D)
-    (f : C →+* B) (hf : Continuous f) (u : Cˣ) (hu : IsTopologicallyNilpotent (u:C))
+    (f : C →+* B) (hf : Continuous f) (u : Cˣ) (hu : IsTopologicallyNilpotent (u : C))
     (hi : f (↑u⁻¹) ∈ D) (x : C) : f x ∈ D := by
   have h := hu.mul_const x
   rw [zero_mul] at h
-  obtain ⟨n,hn⟩ := (h.eventually ((isOpen_powerBoundedSubring C).mem_nhds (zero_mem _))).exists
-  have h₀ := receives p D hd hr f hf ⟨(u:C)^n*x,hn⟩
+  obtain ⟨n, hn⟩ := (h.eventually ((isOpen_powerBoundedSubring C).mem_nhds (zero_mem _))).exists
+  have h₀ := receives p D hd hr f hf ⟨(u : C) ^ n * x, hn⟩
   have h₁ := mul_mem (D.pow_mem hi n) h₀
-  rw [← map_pow,← map_mul,← mul_assoc,← mul_pow,Units.inv_mul,one_pow,one_mul] at h₁
+  rw [← map_pow, ← map_mul, ← mul_assoc, ← mul_pow, Units.inv_mul, one_pow, one_mul] at h₁
   exact h₁
 
 end ScottishTwenty.Image

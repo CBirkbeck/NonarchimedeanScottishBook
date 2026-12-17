@@ -17,8 +17,8 @@ variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteS
 
 theorem no_neighbourhood (p : ℕ) [hp : Fact p.Prime] [CharP K p] (c : K)
     [Fact (‖c‖ < 1)] : NoPerfectoidNeighbourhood (A p c) := by
-  obtain ⟨x,hx⟩ := missing_root p c
-  refine ⟨x,?_⟩
+  obtain ⟨x, hx⟩ := missing_root p c
+  refine ⟨x, ?_⟩
   intro P U hu
   let R := A p c
   let S := powerBoundedSubring R
@@ -30,14 +30,14 @@ theorem no_neighbourhood (p : ℕ) [hp : Fact p.Prime] [CharP K p] (c : K)
 
 /-- The actual adic space has no perfectoid atlas, even at another prime. -/
 theorem not_perfectoid_space (p : ℕ) [hp : Fact p.Prime] [CharP K p] [PerfectRing K p]
-    (c : K) [Fact (‖c‖ < 1)] (s : K) (hs : IsPseudoUniformizer s) (he : c = s^p)
+    (c : K) [Fact (‖c‖ < 1)] (s : K) (hs : IsPseudoUniformizer s) (he : c = s ^ p)
     (P : PairOfDefinition (A p c)) :
     (spectrum P).isAdic ∧ ∀ q, ¬ Question26.IsPerfectoidSpace q (spectrum P) := by
   have : CharP (A p c) p := ramified_char p c
-  obtain ⟨x,hx⟩ := missing_root p c
+  obtain ⟨x, hx⟩ := missing_root p c
   exact ⟨isAdic_presentationLimitPreAdicSpace_of_isSheafyRing P
     (isRingOfIntegralElements_powerBoundedSubring _) P.le_powerBoundedSubring
-    (sheafy_limit p c s hs he).1,no_space p P x (hx P)⟩
+    (sheafy_limit p c s hs he).1, no_space p P x (hx P)⟩
 
 /-- The canonical inverse-limit comparison and the geometric obstruction
 hold simultaneously for this tower over any characteristic-p perfectoid field. -/
@@ -45,7 +45,7 @@ theorem sheafy_tower (p : ℕ) [hp : Fact p.Prime] (K : Type)
     [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
     [CharP K p] [IsPerfectoidField p K] : SheafyTower p K := by
   have : PerfectRing K p := isPerfectoidField_iff_perfectRing.mp inferInstance
-  obtain ⟨s,hs⟩ := IsTateRing.exists_isPseudoUniformizer (A := K)
+  obtain ⟨s, hs⟩ := IsTateRing.exists_isPseudoUniformizer (A := K)
   let c := s ^ p
   have : Fact (‖c‖ < 1) := ⟨by
     rw [show c = s ^ p from rfl, norm_pow]
@@ -66,10 +66,9 @@ theorem sheafy_tower (p : ℕ) [hp : Fact p.Prime] (K : Type)
   · apply (dense_integral_inclA p c).mono
     intro x hx
     obtain ⟨i, y, rfl⟩ := Set.mem_iUnion.mp hx
-    exact ⟨i,y,rfl⟩
-  · obtain ⟨x,_⟩ := origin_obstructed p c
-    exact ⟨x.val,x.property⟩
-
+    exact ⟨i, y, rfl⟩
+  · obtain ⟨x, _⟩ := origin_obstructed p c
+    exact ⟨x.val, x.property⟩
 
 open scoped ScottishBookTame.Model in
 theorem sheafy_tower_all : TowerStatement := by
@@ -78,7 +77,7 @@ theorem sheafy_tower_all : TowerStatement := by
   have : IsPerfectoidField p K :=
     isPerfectoidField_iff_perfectRing.mpr (IsAlgClosed.perfectRing K p)
   exact ⟨fun L _ _ _ _ _ ↦ sheafy_tower p L,
-    ⟨K,inferInstance,inferInstance,inferInstance,inferInstance,this,sheafy_tower p K⟩⟩
+    ⟨K, inferInstance, inferInstance, inferInstance, inferInstance, this, sheafy_tower p K⟩⟩
 
 end ScottishBook.Question21
 end

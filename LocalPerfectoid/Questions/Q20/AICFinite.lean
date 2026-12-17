@@ -72,10 +72,10 @@ theorem finite_at_prime (p : Ideal A) [p.IsPrime] (q : Ideal B) [q.IsPrime]
   refine Module.Finite.of_surjective u.toLinearMap ?_
   intro y
   change y ∈ P
-  obtain ⟨⟨b,t⟩,he⟩ := IsLocalization.surj q.primeCompl y
+  obtain ⟨⟨b, t⟩, he⟩ := IsLocalization.surj q.primeCompl y
   change y * algebraMap B S t = algebraMap B S b at he
   let x : P := ⟨algebraMap B S t, hP t⟩
-  obtain ⟨n,a,h⟩ := Split.split_integral (t : B) (Algebra.IsIntegral.isIntegral (R := A) _)
+  obtain ⟨n, a, h⟩ := Split.split_integral (t : B) (Algebra.IsIntegral.isIntegral (R := A) _)
   let c (i : Fin n) := algebraMap R P (algebraMap A R (a i))
   have hc (i) : φ x - φ (c i) = algebraMap B S (t - algebraMap A B (a i)) := by
     rw [map_sub, ← IsScalarTower.algebraMap_apply A B S,
@@ -91,9 +91,9 @@ theorem finite_at_prime (p : Ideal A) [p.IsPrime] (q : Ideal B) [q.IsPrime]
           intro hu
           exact t.property (by simpa using q.add_mem hu ((q.mem_of_liesOver p _).mp hai))
         rw [hc]
-        exact IsLocalization.map_units S (⟨_,ht⟩ : q.primeCompl)
+        exact IsLocalization.map_units S (⟨_, ht⟩ : q.primeCompl)
       · left
-        exact (IsLocalization.map_units R (⟨_,hai⟩ : p.primeCompl)).map (algebraMap R P)
+        exact (IsLocalization.map_units R (⟨_, hai⟩ : p.primeCompl)).map (algebraMap R P)
   obtain ⟨v, hv⟩ := hv.exists_right_inv
   have hv' : algebraMap B S t * φ v = 1 := by
     change φ x * φ v = 1

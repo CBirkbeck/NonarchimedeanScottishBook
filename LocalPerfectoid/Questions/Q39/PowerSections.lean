@@ -24,7 +24,7 @@ theorem app_bijective_of_homeomorph {X Y : TopCat.{v}} (f : Y ⟶ X)
     Function.Bijective (a.hom.app (op U)) := by
   apply TopCat.Presheaf.app_bijective_of_stalkFunctor_map_bijective (X := X) a U
   intro x _
-  obtain ⟨y,rfl⟩ := hf.surjective x
+  obtain ⟨y, rfl⟩ := hf.surjective x
   have : IsIso (TopCat.Presheaf.stalkPushforward AddCommGrpCat.{v} f G.obj y) :=
     TopCat.Presheaf.stalkPushforward.stalkPushforward_iso_of_isInducing
       (C := AddCommGrpCat.{v}) (f := f) (hf.homeomorph _).isInducing G.obj y

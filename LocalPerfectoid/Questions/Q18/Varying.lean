@@ -20,16 +20,16 @@ attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGro
 on the small analytic étale site is represented by a finite étale pair.
 The transitions are finite étale surjections. The trace criterion for
 their completed union needs no connectedness or geometric base point. -/
-theorem variable_frame_tower (L : ℕ → AbSheaf (S := S)) (f : ∀ n, L (n+1) ⟶ L n)
+theorem variable_frame_tower (L : ℕ → AbSheaf (S := S)) (f : ∀ n, L (n + 1) ⟶ L n)
     (h : ∀ n, VariableReduction (f n) p n) :
-    ∃ (B : ℕ → CommAlgCat.FiniteEtale.{0} R) (t : ∀ n, B n ⟶ B (n+1))
+    ∃ (B : ℕ → CommAlgCat.FiniteEtale.{0} R) (t : ∀ n, B n ⟶ B (n + 1))
       (hs : ∀ n, Function.Surjective (adicMap S (t n)).left.hom.base)
       (φ : ∀ n U, (U ⟶ obj (standard S (B n))) ≃ RankFrame (L n) p n U),
       (∀ n (U V : Etale S) (u : V ⟶ U) (a : U ⟶ obj (standard S (B n))),
         φ n V (u ≫ a) = rankPull u (φ n U a)) ∧
-      (∀ n U (a : U ⟶ obj (standard S (B (n+1)))) j,
-        (φ n U (a ≫ transition t S n (n+1) (Nat.le_succ _))).val j =
-          (f n).hom.app (op U) ((φ (n+1) U a).val j)) ∧
+      (∀ n U (a : U ⟶ obj (standard S (B (n + 1)))) j,
+        (φ n U (a ≫ transition t S n (n + 1) (Nat.le_succ _))).val j =
+          (f n).hom.app (op U) ((φ (n + 1) U a).val j)) ∧
       (∀ n, AdicSpace.IsFiniteEtale (Affinoid.adic S (B n)).hom ∧
         Function.Surjective (Affinoid.adic S (B n)).hom.hom.base) ∧
       (∀ i j (hij : i ≤ j), AdicSpace.IsFiniteEtale (Site.adic (transition t S i j hij)) ∧
@@ -39,25 +39,26 @@ theorem variable_frame_tower (L : ℕ → AbSheaf (S := S)) (f : ∀ n, L (n+1) 
           TraceCriterion p (fun i ↦ ↥(B i).obj) (ringMap t)) := by
   choose B w hw using fun n ↦ rank_standard (h n).free
   choose t hs ht using fun n ↦ rank_arrow (f n) (h n)
-    (w (n+1)) (hw (n+1)) (w n) (hw n)
+    (w (n + 1)) (hw (n + 1)) (w n) (hw n)
   let φ (n : ℕ) (U : Etale S) :
       (U ⟶ obj (standard S (B n))) ≃ RankFrame (L n) p n U :=
     Equiv.ofBijective (fun a ↦ rankPull a (w n))
-      ⟨fun _ b he ↦ (hw n U (rankPull b (w n))).unique he rfl,fun q ↦ (hw n U q).exists⟩
-  refine ⟨B,t,hs,φ,?_,?_,fun n ↦ ⟨Affinoid.etale S _,rank_surjective (h n).free (w n) (hw n)⟩,
-    fun i j hij ↦ ⟨finite t S i j hij,onto t S hs i j hij⟩,
+      ⟨fun _ b he ↦ (hw n U (rankPull b (w n))).unique he rfl, fun q ↦ (hw n U q).exists⟩
+  refine ⟨B, t, hs, φ, ?_, ?_, fun n ↦ ⟨Affinoid.etale S _, rank_surjective (h n).free (w n)
+    (hw n)⟩,
+    fun i j hij ↦ ⟨finite t S i j hij, onto t S hs i j hij⟩,
     fun hπ ↦ criterion t S hs hπ p⟩
   · intro n U V u a
     refine Subtype.ext (funext fun j ↦ ?_)
     change (L n).obj.map (u ≫ a).op ((w n).val j) =
       (L n).obj.map u.op ((L n).obj.map a.op ((w n).val j))
-    rw [op_comp,Functor.map_comp,AddCommGrpCat.comp_apply]
+    rw [op_comp, Functor.map_comp, AddCommGrpCat.comp_apply]
   · intro n U a j
-    change (L n).obj.map (a ≫ transition t S n (n+1) (Nat.le_succ _)).op ((w n).val j) =
-      (f n).hom.app (op U) ((L (n+1)).obj.map a.op ((w (n+1)).val j))
+    change (L n).obj.map (a ≫ transition t S n (n + 1) (Nat.le_succ _)).op ((w n).val j) =
+      (f n).hom.app (op U) ((L (n + 1)).obj.map a.op ((w (n + 1)).val j))
     unfold transition
-    rw [seq_step,op_comp,Functor.map_comp,AddCommGrpCat.comp_apply,ht,
-      ← AddCommGrpCat.comp_apply,← (f n).hom.naturality,AddCommGrpCat.comp_apply]
+    rw [seq_step, op_comp, Functor.map_comp, AddCommGrpCat.comp_apply, ht,
+      ← AddCommGrpCat.comp_apply, ← (f n).hom.naturality, AddCommGrpCat.comp_apply]
 
 end ScottishEighteen.Affinoid
 end

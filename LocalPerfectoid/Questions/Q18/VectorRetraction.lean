@@ -15,13 +15,12 @@ open Site Successive
 
 variable {R : Type} [CommRing R] [UniformSpace R] [IsUniformAddGroup R]
     [IsTopologicalRing R] [IsTateRing R] [CompleteSpace R] [T2Space R] [IsStablyUniform R]
-    (S : Pair R) {B : ℕ → CommAlgCat.FiniteEtale.{0} R} (t : ∀ n, B n ⟶ B (n+1))
+    (S : Pair R) {B : ℕ → CommAlgCat.FiniteEtale.{0} R} (t : ∀ n, B n ⟶ B (n + 1))
     (hs : ∀ n, Function.Surjective (adicMap S (t n)).left.hom.base)
     {π : R} (hπ : IsPseudoUniformizer π)
 
 attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGroup
   Affinoid.topRing Affinoid.tate Affinoid.comp Affinoid.t2 Affinoid.stable
-
 
 /-- This section is defined on the completed pair before sheafiness is known. -/
 def sectionHom (v : MorphismFamily S t (object (idEtale S))) :
@@ -32,7 +31,7 @@ def sectionHom (v : MorphismFamily S t (object (idEtale S))) :
   let e : space (object (idEtale S)) ≅ ofPair S hS := Iso.refl _
   have he : e.hom ≫ comapOfPair hS hS a = (object (idEtale S)).obj.hom := by
     unfold a
-    rw [comapOfPair_id,Category.comp_id]
+    rw [comapOfPair_id, Category.comp_id]
     rfl
   exact (totalEquiv t S hs hπ S a).symm
     (adicFamilies S t S hS a (object (idEtale S)) e he v)
@@ -49,23 +48,24 @@ theorem perfectoid_iff_of_section (p : ℕ) [Fact p.Prime]
     let a := sectionHom S t hs hπ v
     apply dense_perfectoid_images p Set.univ dense_univ
     intro y _
-    refine ⟨Total t S hs hπ,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
-      inferInstance,inferInstance,h,a.val.toRingHom,a.val.continuous_toRingHom,
-      (totalBase t S hs hπ).toRingHom y,?_⟩
+    refine ⟨Total t S hs hπ, inferInstance, inferInstance, inferInstance, inferInstance,
+      inferInstance,
+      inferInstance, inferInstance, h, a.val.toRingHom, a.val.continuous_toRingHom,
+      (totalBase t S hs hπ).toRingHom y, ?_⟩
     have he := congrArg Pair.Hom.toRingHom a.property
-    rw [Pair.Hom.toRingHom_comp,Pair.Hom.toRingHom_id] at he
+    rw [Pair.Hom.toRingHom_comp, Pair.Hom.toRingHom_id] at he
     exact DFunLike.congr_fun he y
   · intro h
     exact perfectoid_of_factor t S hs hπ p (RingHom.id R) (totalBase t S hs hπ).toRingHom
       continuous_id (totalBase t S hs hπ).continuous_toRingHom rfl
 
-variable {L : ℕ → AbSheaf (S := S)} {f : ∀ n, L (n+1) ⟶ L n}
+variable {L : ℕ → AbSheaf (S := S)} {f : ∀ n, L (n + 1) ⟶ L n}
 
 /-- The zero section at every level is compatible for any additive tower. -/
 def zeroVectorSection (e : MorphismFamily.presheaf S t ≅ VectorFamily.presheaf L f) :
     MorphismFamily S t (object (idEtale S)) :=
   e.inv.app (op (object (idEtale S)))
-    (show VectorFamily L f (object (idEtale S)) from ⟨fun _ ↦ 0,fun _ ↦ map_zero _⟩)
+    (show VectorFamily L f (object (idEtale S)) from ⟨fun _ ↦ 0, fun _ ↦ map_zero _⟩)
 
 end ScottishEighteen.Affinoid
 end

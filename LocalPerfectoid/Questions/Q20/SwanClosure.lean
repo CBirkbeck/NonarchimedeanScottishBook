@@ -20,11 +20,11 @@ local notation "T" => f.range.topologicalClosure
 
 include p hf in
 theorem closed_swan : SwanSeminormal (T) := by
-  obtain ⟨w,hw⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+  obtain ⟨w, hw⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
   let u := Units.map f.toMonoidHom hw.isUnit.unit
-  have h : IsPseudoUniformizer (u:B) := hw.map hf
-  have hmem (x : A) : f x ∈ T := Subring.le_topologicalClosure _ ⟨x,rfl⟩
-  have hm : (u:B) ∈ T := hmem w
+  have h : IsPseudoUniformizer (u : B) := hw.map hf
+  have hmem (x : A) : f x ∈ T := Subring.le_topologicalClosure _ ⟨x, rfl⟩
+  have hm : (u : B) ∈ T := hmem w
   have : IsTateRing (T) := (T).isTateRing_of_isPseudoUniformizer u h hm
     (hmem (↑hw.isUnit.unit⁻¹))
   have : IsUniform (T) := by
@@ -35,7 +35,7 @@ theorem closed_swan : SwanSeminormal (T) := by
   let g := f.codRestrict (T) hmem
   have hd : DenseRange g := by
     intro x
-    rw [IsInducing.subtypeVal.closure_eq_preimage_closure_image,← Set.range_comp]
+    rw [IsInducing.subtypeVal.closure_eq_preimage_closure_image, ← Set.range_comp]
     exact x.property
   have := dense p g (hf.subtype_mk hmem) hd
   exact Laurent.perfectoid_swan (p := p)
@@ -46,13 +46,13 @@ theorem dense_subintegral {C D : Type} [CommRing C] [CommRing D] {j : C →+* D}
     (h : Subintegral j) (i : D →+* B) (hi : DenseRange i)
     (he : ∀ c, i (j c) ∈ T) : DenseRange f := by
   let r := (i.comp j).codRestrict (T) he
-  obtain ⟨k,hk,_⟩ := h.lift (closed_swan p f hf) r
+  obtain ⟨k, hk, _⟩ := h.lift (closed_swan p f hf) r
   have : IsReduced B := IsUniform.isReduced
   have e : (T).subtype.comp k = i :=
     h.unique _ _ (fun c ↦ congrArg Subtype.val (DFunLike.congr_fun hk c))
   intro x
   have hh : Set.range i ⊆ (T : Set B) := by
-    rintro _ ⟨d,rfl⟩
+    rintro _ ⟨d, rfl⟩
     rw [← e]
     exact (k d).property
   exact closure_minimal hh f.range.isClosed_topologicalClosure (hi x)

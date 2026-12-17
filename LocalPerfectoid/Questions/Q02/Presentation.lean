@@ -35,15 +35,15 @@ variable {p : ℕ} {A : Type} [CommRing A]
 
 theorem of_equiv [TopologicalSpace A] {X : Type} [CommRing X] [TopologicalSpace X]
     (H : Presented p A) (e : X ≃+* A) (he : Continuous e) : Presented p X := by
-  obtain ⟨S,h,hl,hr,hf,hg⟩ := H
+  obtain ⟨S, h, hl, hr, hf, hg⟩ := H
   let U : Square X _ _ _ :=
-    ⟨S.l.comp e.toRingHom, S.r.comp e.toRingHom, S.f, S.g, fun x => S.comm (e x)⟩
-  refine ⟨U,?_,hl.comp he,hr.comp he,hf,hg⟩
-  refine ⟨fun x hx hy => e.injective ((h.separated (e x) hx hy).trans (map_zero e).symm),
-    ?_,h.split⟩
+    ⟨S.l.comp e.toRingHom, S.r.comp e.toRingHom, S.f, S.g, fun x ↦ S.comm (e x)⟩
+  refine ⟨U, ?_, hl.comp he, hr.comp he, hf, hg⟩
+  refine ⟨fun x hx hy ↦ e.injective ((h.separated (e x) hx hy).trans (map_zero e).symm),
+    ?_, h.split⟩
   intro b c hbc
-  obtain ⟨a,ha,ha'⟩ := h.glue b c hbc
-  exact ⟨e.symm a,by change S.l (e (e.symm a)) = b; rwa [e.apply_symm_apply],
+  obtain ⟨a, ha, ha'⟩ := h.glue b c hbc
+  exact ⟨e.symm a, by change S.l (e (e.symm a)) = b; rwa [e.apply_symm_apply],
     by change S.r (e (e.symm a)) = c; rwa [e.apply_symm_apply]⟩
 
 variable [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A]
@@ -51,7 +51,7 @@ variable [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRin
 
 omit [T2Space A] in
 theorem uniform (H : Presented p A) : IsUniform A := by
-  obtain ⟨S,h,hl,hr,hf,hg⟩ := H
+  obtain ⟨S, h, hl, hr, hf, hg⟩ := H
   rename_i B C D _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
   have : (𝓤 A).IsCountablyGenerated := IsUniformAddGroup.uniformity_countably_generated
   have : (𝓤 B).IsCountablyGenerated := IsUniformAddGroup.uniformity_countably_generated

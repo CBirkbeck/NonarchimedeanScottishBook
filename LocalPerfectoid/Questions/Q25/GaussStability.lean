@@ -18,14 +18,14 @@ variable {C : Type} [NontriviallyNormedField C] [IsUltrametricDist C] [CharZero 
 
 /-- Finite extensions of each unit-radius Gauss fraction field admit
 orthonormal bases for the spectral norm. The Gauss field can be incomplete. -/
-theorem gauss_stable (hlt : ‖(p:C)‖ < 1) : GaussStable C := by
+theorem gauss_stable (hlt : ‖(p : C)‖ < 1) : GaussStable C := by
   apply gauss_of_kummer hlt
   intro n
   let F := GaussComplete C n
-  obtain ⟨φ,h₁,h₂,h₃⟩ := gauss_field (C := C) n
-  have G : Kummer.Gauss φ := ⟨h₁,h₂,h₃⟩
-  have hp' : ‖(p:F)‖ = ‖(p:C)‖ := Kummer.map_prime C F p
-  have hpos : 0 < ‖(p:F)‖ := by
+  obtain ⟨φ, h₁, h₂, h₃⟩ := gauss_field (C := C) n
+  have G : Kummer.Gauss φ := ⟨h₁, h₂, h₃⟩
+  have hp' : ‖(p : F)‖ = ‖(p : C)‖ := Kummer.map_prime C F p
+  have hpos : 0 < ‖(p : F)‖ := by
     rw [hp']
     exact norm_pos_iff.mpr (Nat.cast_ne_zero.mpr hp.out.ne_zero)
   apply kummerStep_of_solver (F := F) (C := C) (p := p) (gauss_scalar (C := C) n)

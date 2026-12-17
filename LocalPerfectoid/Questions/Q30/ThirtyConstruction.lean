@@ -103,7 +103,7 @@ theorem d_z (i j n : ℕ) : G.d j (G.z i n) = if i = j then 1 else 0 := by
   · rename_i h
     rw [G.offDiag i j n h, zero_mul]
 
-theorem scalar_limit (i : ℕ) : Tendsto (fun n => G.ρ (G.z i n)) atTop (𝓝 0) := by
+theorem scalar_limit (i : ℕ) : Tendsto (fun n ↦ G.ρ (G.z i n)) atTop (𝓝 0) := by
   refine squeeze_zero_norm ?_ (tendsto_pow_atTop_nhds_zero_of_lt_one (norm_nonneg _) (G.W_small i))
   intro n
   rw [z, map_mul, map_pow]
@@ -112,9 +112,9 @@ theorem scalar_limit (i : ℕ) : Tendsto (fun n => G.ρ (G.z i n)) atTop (𝓝 0
   rwa [one_mul] at h
 
 /-- Consecutive coefficients after cancelling their derivative. -/
-def step (i n : ℕ) : A := G.v i (n+1) * G.W i - G.v i n
+def step (i n : ℕ) : A := G.v i (n + 1) * G.W i - G.v i n
 
-theorem difference (i n : ℕ) : G.z i (n+1) - G.z i n = G.step i n * G.W i ^ n := by
+theorem difference (i n : ℕ) : G.z i (n + 1) - G.z i n = G.step i n * G.W i ^ n := by
   rw [z, z, step, pow_succ', sub_mul, mul_assoc]
 
 theorem d_step (i j n : ℕ) : G.d j (G.step i n) = 0 := by
@@ -123,16 +123,16 @@ theorem d_step (i j n : ℕ) : G.d j (G.step i n) = 0 := by
   exact (mul_eq_zero.mp h.symm).resolve_left (pow_ne_zero _ (G.W_nonzero i))
 
 theorem step_bound (i n : ℕ) : ‖G.step i n‖ ≤ ‖G.e (G.W i)‖ + 1 := by
-  refine (G.horizontal _ (fun j => G.d_step i j n)).trans ?_
+  refine (G.horizontal _ (fun j ↦ G.d_step i j n)).trans ?_
   rw [step, map_sub, map_mul]
   refine (norm_sub_le ..).trans (add_le_add ?_ (G.bounded i n))
-  have h := norm_mul_le_of_le (G.bounded i (n+1)) (le_refl ‖G.e (G.W i)‖)
+  have h := norm_mul_le_of_le (G.bounded i (n + 1)) (le_refl ‖G.e (G.W i)‖)
   rwa [one_mul] at h
 
 /-- These coefficients tend to zero on the *whole* annulus. -/
 def h (i n : ℕ) : A := G.π ^ n * G.step i n
 
-theorem difference_chart (i n : ℕ) : G.z i (n+1) - G.z i n = G.h i n * G.u i ^ n := by
+theorem difference_chart (i n : ℕ) : G.z i (n + 1) - G.z i n = G.h i n * G.u i ^ n := by
   rw [G.difference, h, W, mul_pow]
   ac_rfl
 
@@ -140,7 +140,7 @@ theorem null [NormOneClass A] (i : ℕ) : Tendsto (G.h i) atTop (𝓝 0) := by
   have ht := (tendsto_pow_atTop_nhds_zero_of_lt_one (norm_nonneg _) G.small).mul_const
     (‖G.e (G.W i)‖ + 1)
   rw [zero_mul] at ht
-  exact squeeze_zero_norm (fun n => norm_mul_le_of_le (norm_pow_le G.π n) (G.step_bound i n)) ht
+  exact squeeze_zero_norm (fun n ↦ norm_mul_le_of_le (norm_pow_le G.π n) (G.step_bound i n)) ht
 
 theorem square_bound [CharP K 2] (i n : ℕ) : ‖G.v i n ^ 2‖ ≤ 1 := by
   refine (G.horizontal _ ?_).trans ?_
@@ -153,7 +153,7 @@ theorem unbounded (i : ℕ) (C : ℝ) : ∃ n, C < ‖G.v i n‖ := by
   have ht := (tendsto_pow_atTop_nhds_zero_of_lt_one (norm_nonneg _) (G.W_small i)).const_mul C
   rw [mul_zero] at ht
   obtain ⟨n, hn⟩ := (ht.eventually (gt_mem_nhds zero_lt_one)).exists
-  refine ⟨n, lt_of_not_ge fun hle => ?_⟩
+  refine ⟨n, lt_of_not_ge fun hle ↦ ?_⟩
   have h := norm_mul_le_of_le ((G.deriv_le i _).trans hle) (norm_pow_le (G.ρ (G.W i)) n)
   rw [W, G.diagonal, norm_one] at h
   exact hn.not_ge h

@@ -40,8 +40,8 @@ theorem completed_finite_etale :
   let _ : Algebra A (Completion B) := ((Completion.coeRingHom : B →+* Completion B).comp
     (algebraMap A B)).toAlgebra
   have _ : IsScalarTower A (Completion A) (Completion B) :=
-    IsScalarTower.of_algebraMap_eq (fun a => (hmap a).symm)
-  let j : B →ₐ[A] Completion B := { Completion.coeRingHom with commutes' := fun _ => rfl }
+    IsScalarTower.of_algebraMap_eq (fun a ↦ (hmap a).symm)
+  let j : B →ₐ[A] Completion B := { Completion.coeRingHom with commutes' := fun _ ↦ rfl }
   let M := Completion A ⊗[A] B
   let : TopologicalSpace M := moduleTopology (Completion A) M
   have : IsModuleTopology (Completion A) M := ⟨rfl⟩
@@ -53,10 +53,10 @@ theorem completed_finite_etale :
   have : Module.FinitePresentation (Completion A) M :=
     Module.FinitePresentation.of_finite_of_finitePresentation _ _
   have : Module.Projective (Completion A) M := Module.Flat.projective_of_finitePresentation
-  obtain ⟨hm,ht⟩ := (isNaturallyComplete_iff (A := Completion A) (M := M)).mp
+  obtain ⟨hm, ht⟩ := (isNaturallyComplete_iff (A := Completion A) (M := M)).mp
     IsNaturallyComplete.of_projective
   let f : M →ₐ[Completion A] Completion B :=
-    Algebra.TensorProduct.lift (Algebra.ofId _ _) j (fun _ _ => Commute.all _ _)
+    Algebra.TensorProduct.lift (Algebra.ofId _ _) j (fun _ _ ↦ Commute.all _ _)
   have hf : Continuous f := IsModuleTopology.continuous_of_linearMap f.toLinearMap
   let e : B →ₐ[A] M := Algebra.TensorProduct.includeRight
   have : ContinuousSMul (Completion A) M := IsModuleTopology.toContinuousSMul (Completion A) M
@@ -65,13 +65,13 @@ theorem completed_finite_etale :
     exact ((continuous_algebraMap (Completion A) M).comp (Completion.continuous_coe A)).congr
       (fun a ↦ by
         change algebraMap (Completion A) M (algebraMap A (Completion A) a) = e (algebraMap A B a)
-        rw [e.commutes,IsScalarTower.algebraMap_apply A (Completion A) M])
+        rw [e.commutes, IsScalarTower.algebraMap_apply A (Completion A) M])
   let g := Completion.extensionHom e.toRingHom he
   have hg : Continuous g := Completion.continuous_extension
   have hg' (b : B) : g (b : Completion B) = e b := Completion.extensionHom_coe _ _ _
   have hf' (b : B) : f (e b) = (b : Completion B) := by
     change (Algebra.ofId (Completion A) (Completion B)) 1 * j b = _
-    rw [map_one,one_mul]
+    rw [map_one, one_mul]
     rfl
   have hfg : f ∘ g = id := by
     refine Completion.denseRange_coe.equalizer (hf.comp hg) continuous_id ?_
@@ -83,19 +83,19 @@ theorem completed_finite_etale :
       (hg.comp (continuous_algebraMap (Completion A) (Completion B)))
       (continuous_algebraMap (Completion A) M)) ?_
     intro a
-    rw [hmap,hg',e.commutes,IsScalarTower.algebraMap_apply A (Completion A) M]
+    rw [hmap, hg', e.commutes, IsScalarTower.algebraMap_apply A (Completion A) M]
     rfl
   have hgf : Function.LeftInverse g f := by
     intro x
     induction x using TensorProduct.inductionOn with
-    | add x y hx hy => rw [map_add,map_add,hx,hy]
+    | add x y hx hy => rw [map_add, map_add, hx, hy]
     | tmul a b =>
       have heq : a ⊗ₜ[A] b = algebraMap (Completion A) M a * e b := by
-        change _ = (a ⊗ₜ[A] (1:B)) * ((1 : Completion A) ⊗ₜ[A] b)
-        rw [Algebra.TensorProduct.tmul_mul_tmul,mul_one,one_mul]
-      rw [heq,map_mul,hf',f.commutes,map_mul,hw,hg']
+        change _ = (a ⊗ₜ[A] (1 : B)) * ((1 : Completion A) ⊗ₜ[A] b)
+        rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
+      rw [heq, map_mul, hf', f.commutes, map_mul, hw, hg']
   have hbij : Function.Bijective f :=
-    ⟨hgf.injective,Function.RightInverse.surjective (g := g) (congrFun hfg)⟩
+    ⟨hgf.injective, Function.RightInverse.surjective (g := g) (congrFun hfg)⟩
   let F := AlgEquiv.ofBijective f hbij
   have hinv : (⇑F.symm) = g := by
     funext b

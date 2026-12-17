@@ -13,7 +13,7 @@ variable {A B : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A] [T2Space A]
     [CommRing B] [Algebra A B] [Algebra.IsIntegral A B]
     {p : ℕ} [hp : Fact p.Prime] [IsPerfectoidTateRing p A]
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A))
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A))
 
 /-- The source and the map are allowed to depend on the generator. -/
 def FromCompletion (p : ℕ) [Fact p.Prime] (x : B) : Prop :=
@@ -36,7 +36,7 @@ theorem generated (X : Set B) (hX : ∀ x ∈ X, FromCompletion w hw p x)
   let i : B →+* Completion B := Completion.coeRingHom
   let f := i.comp (algebraMap A B)
   have hc : Continuous f := (Completion.continuous_coe B).comp (continuous_constants (hw := hw) HB)
-  obtain ⟨P,_,_,_,_,_,_,_,_,g,hg,ha,hr⟩ := source p f hc
+  obtain ⟨P, _, _, _, _, _, _, _, _, g, hg, ha, hr⟩ := source p f hc
   let D := g.range.topologicalClosure
   have hA (a : A) : i (algebraMap A B a) ∈ D := Subring.le_topologicalClosure _ (ha a)
   have hR (r : system p (Completion B)) : r.val 0 ∈ D :=
@@ -44,17 +44,17 @@ theorem generated (X : Set B) (hX : ∀ x ∈ X, FromCompletion w hw p x)
   have h (x : B) (hx : x ∈ Algebra.adjoin A X) : i x ∈ D := by
     induction hx using Algebra.adjoin_induction with
     | mem x hx =>
-      obtain ⟨C,_,_,_,φ,hφ,y,rfl⟩ := hX x hx
+      obtain ⟨C, _, _, _, φ, hφ, y, rfl⟩ := hX x hx
       exact hit HB D g.range.isClosed_topologicalClosure hA hR φ hφ y
     | algebraMap a => exact hA a
-    | add x y _ _ hx hy => rw [map_add];exact D.add_mem hx hy
-    | mul x y _ _ hx hy => rw [map_mul];exact D.mul_mem hx hy
+    | add x y _ _ hx hy => rw [map_add]; exact D.add_mem hx hy
+    | mul x y _ _ hx hy => rw [map_mul]; exact D.mul_mem hx hy
   let E := Algebra.adjoin A X
   have : Algebra.IsIntegral E B := Algebra.IsIntegral.tower_top A
   have hj : Subintegral (algebraMap E B) :=
-    ⟨fun _ ↦ Algebra.IsIntegral.isIntegral _,fun x he ↦
-      show IsNilpotent x from ⟨1,by rw [pow_one];exact Subtype.ext he⟩,hf⟩
-  exact ⟨hun,dense p g hg (dense_subintegral p g hg hj i Completion.denseRange_coe
+    ⟨fun _ ↦ Algebra.IsIntegral.isIntegral _, fun x he ↦
+      show IsNilpotent x from ⟨1, by rw [pow_one]; exact Subtype.ext he⟩, hf⟩
+  exact ⟨hun, dense p g hg (dense_subintegral p g hg hj i Completion.denseRange_coe
     fun x ↦ h x.val x.property)⟩
 
 end ScottishTwenty.Image

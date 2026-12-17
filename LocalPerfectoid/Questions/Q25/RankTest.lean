@@ -23,7 +23,7 @@ def RankBound (x : B) : Prop :=
 
 omit [IsUniformAddGroup B] [CompleteSpace B] [T2Space B] in
 lemma rankBound_of_pb {x : B} (h : IsPowerBounded x) : RankBound S x := by
-  obtain ⟨π,hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := B)
+  obtain ⟨π, hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := B)
   intro z hz
   let := z.val.toValuativeRel
   let _ : MulArchimedean (z.val.valuation.ValueGroup₀) :=
@@ -38,10 +38,10 @@ def RankTest (D : Set B) (p : ℕ) : Prop :=
   IsBounded {x ∈ D | RankBound S x} ∧
   ∃ v ∈ D, IsPseudoUniformizer v ∧ RankBound S v ∧
     (∀ z : spa S.plus, @ValuativeRel.IsRankLeOne _ _ z.val.toValuativeRel →
-      z.val.valuation (p:B) ≤ z.val.valuation v ^ p) ∧
+      z.val.valuation (p : B) ≤ z.val.valuation v ^ p) ∧
     ∀ x ∈ D, RankBound S x → ∃ y ∈ D, RankBound S y ∧
       ∀ z : spa S.plus, @ValuativeRel.IsRankLeOne _ _ z.val.toValuativeRel →
-        z.val.valuation (x-y^p) ≤ z.val.valuation v ^ p
+        z.val.valuation (x - y ^ p) ≤ z.val.valuation v ^ p
 
 omit [IsUniformAddGroup B] [CompleteSpace B] [T2Space B] hp in
 lemma rank_section [IsUniform B] : RankTest S D p ↔ SectionTest D p := by
@@ -50,7 +50,7 @@ lemma rank_section [IsUniform B] : RankTest S D p ↔ SectionTest D p := by
   simp only [he]
   refine and_congr_right fun _ ↦ exists_congr fun v ↦ and_congr_right fun _ ↦
     and_congr_right fun hv ↦ and_congr_right fun _ ↦ and_congr ?_ ?_
-  · simpa only [map_pow] using (divisible_rank S (p:B) _ (hv.isUnit.pow p)).symm
+  · simpa only [map_pow] using (divisible_rank S (p : B) _ (hv.isUnit.pow p)).symm
   exact forall_congr' fun x ↦ forall_congr' fun _ ↦ forall_congr' fun _ ↦
     exists_congr fun y ↦ and_congr_right fun _ ↦ and_congr_right fun _ ↦
       (difference_rank S p x y v hv.isUnit).symm
@@ -63,7 +63,7 @@ theorem rank_iff (hD : Dense D) :
     have := (uniform_dense hD).mpr h.1
     exact (rank_section S).mpr h
   intro h
-  have := (uniform_dense hD).mpr (h.1.subset fun _ hx ↦ ⟨hx.1,rankBound_of_pb S hx.2⟩)
+  have := (uniform_dense hD).mpr (h.1.subset fun _ hx ↦ ⟨hx.1, rankBound_of_pb S hx.2⟩)
   exact (rank_section S).mp h
 
 end ScottishTwentyFive.Eventual.Rigid

@@ -59,7 +59,7 @@ def cone : PathCone (dynamics r.P r.sheafy r.σ.toRingHom (aff_cont r.aff r.σ))
   (T.restrict_return r.j r.m r.pos r.compat r.back).choose
 
 theorem cone_level (i : ℕ) : (r.cone T).level i ≫ r.j =
-    Y.ofRestrict (T.above r.j).isOpenEmbedding ≫ T.level (r.m*i) :=
+    Y.ofRestrict (T.above r.j).isOpenEmbedding ≫ T.level (r.m * i) :=
   (T.restrict_return r.j r.m r.pos r.compat r.back).choose_spec i
 
 abbrev approx := Approximable _ _ _ _ (r.cone T)
@@ -87,7 +87,7 @@ variable {I : Type*} (R : I → ReturnChart F K) (p : ℕ) [Fact p.Prime]
 /-- Each chart uses its own period, degree, reduction and iteration bound. -/
 theorem periodic_iff (hY : isSheafy Y) :
     (∀ i, (R i).densePerfect T p) ↔ (∀ i, (R i).approx T) ∧ ∀ i, (R i).test p := by
-  simp only [ReturnChart.criterion _ T p hY,forall_and]
+  simp only [ReturnChart.criterion _ T p hY, forall_and]
 
 /-- A covering family of successful return charts gives a perfectoid space,
 with the inverse image of each chart affinoid perfectoid. -/
@@ -96,17 +96,17 @@ theorem periodic (hY : isSheafy Y) (hR : ∀ x : X, ∃ i, x ∈ Set.range (R i)
     IsPerfectoidSpace p Y ∧ ∀ i, IsPerfectoidAffinoid p ((R i).space T) := by
   have h (i : I) := ((R i).affinoid T p hY (ha i) (ht i)).1
   have h' (y : Y) : ∃ U ∈ Y.propOpens (IsPerfectoidAffinoid p), y ∈ U := by
-    obtain ⟨i,hi⟩ := hR ((T.level 0).base y)
-    exact ⟨T.above (R i).j,(mem_propOpens_iff _).mpr (h i),hi⟩
-  refine ⟨⟨Fact.out,isAdic_iff.mpr ⟨hY,?_⟩,h'⟩,h⟩
+    obtain ⟨i, hi⟩ := hR ((T.level 0).base y)
+    exact ⟨T.above (R i).j, (mem_propOpens_iff _).mpr (h i), hi⟩
+  refine ⟨⟨Fact.out, isAdic_iff.mpr ⟨hY, ?_⟩, h'⟩, h⟩
   refine isLocallyAffinoid_of_jointly_surjective
     (fun i ↦ Y.ofRestrict (T.above (R i).j).isOpenEmbedding) ?_ ?_
   · intro i
-    obtain ⟨B,_,_,_,_,_,_,_,_,S,_,Q,hQ,e⟩ := h i
-    exact isLocallyAffinoid_of_isAffinoid ((isAffinoid_iff _).mpr ⟨B,_,_,_,_,S,Q,hQ,e⟩)
+    obtain ⟨B, _, _, _, _, _, _, _, _, S, _, Q, hQ, e⟩ := h i
+    exact isLocallyAffinoid_of_isAffinoid ((isAffinoid_iff _).mpr ⟨B, _, _, _, _, S, Q, hQ, e⟩)
   · intro y
-    obtain ⟨i,hi⟩ := hR ((T.level 0).base y)
-    exact ⟨i,⟨y,hi⟩,rfl⟩
+    obtain ⟨i, hi⟩ := hR ((T.level 0).base y)
+    exact ⟨i, ⟨y, hi⟩, rfl⟩
 
 end ScottishTwentyFive.Eventual.Rigid
 end

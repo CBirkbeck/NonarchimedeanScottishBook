@@ -18,7 +18,7 @@ variable (A B : Type) [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
 /-- The module topology is complete and Hausdorff on a reduced finite
 algebra of finite presentation over any complete Hausdorff Tate ring. -/
 theorem naturally_complete [IsReduced B] : IsNaturallyComplete A B := by
-  obtain ⟨D,_,_,_,_,f,hf,hk⟩ := free_cover_fg A B
+  obtain ⟨D, _, _, _, _, f, hf, hk⟩ := free_cover_fg A B
   let : TopologicalSpace D := moduleTopology A D
   have : IsModuleTopology A D := ⟨rfl⟩
   have := IsModuleTopology.isTopologicalRing A D

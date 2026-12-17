@@ -2,6 +2,8 @@ module
 
 public import LocalPerfectoid.Questions.Q18.Cross
 
+/-! # Gluing representing models over one Laurent cut -/
+
 @[expose] public section
 noncomputable section
 
@@ -20,7 +22,7 @@ theorem image_iff {u : Hom K Z} {g : Hom A K} :
     Set.range (map u).base = (map g).base ⁻¹' (A.point ⁻¹' V) ↔
     Set.range (map u).base = K.point ⁻¹' (g.spaComap ⁻¹' V) := by
   rw [show (map g).base ⁻¹' (A.point ⁻¹' V) = K.point ⁻¹' (g.spaComap ⁻¹' V) by
-    ext p; simp only [Set.mem_preimage,point_map]]
+    ext p; simp only [Set.mem_preimage, point_map]]
 
 theorem etale_binary {a : J.XSpace ⟶ overBase S}
     {b : B.XSpace ⟶ J.XSpace} {c : C.XSpace ⟶ J.XSpace}
@@ -31,14 +33,14 @@ theorem etale_binary {a : J.XSpace ⟶ overBase S}
   let Y : Bool → AdicSpace.{0} := fun i ↦ cond i B.XSpace C.XSpace
   let i : ∀ z, Y z ⟶ J.XSpace := Bool.rec c b
   have hi : ∀ z, PreAdicSpace.IsOpenImmersion (i z).hom := by
-    rintro (_|_)
+    rintro (_ | _)
     · exact inferInstanceAs (PreAdicSpace.IsOpenImmersion c.hom)
     · exact inferInstanceAs (PreAdicSpace.IsOpenImmersion b.hom)
   refine @IsEtaleLocalDescription.of_jointly_surjective _ _ a hb.isAnalytic_target Bool Y i hi ?_ ?_
   · intro z
     have hz : z ∈ Set.range b.hom.base ∪ Set.range c.hom.base := by rw [h]; trivial
-    exact hz.elim (fun h ↦ ⟨true,h⟩) (fun h ↦ ⟨false,h⟩)
-  · rintro (_|_)
+    exact hz.elim (fun h ↦ ⟨true, h⟩) (fun h ↦ ⟨false, h⟩)
+  · rintro (_ | _)
     · exact hc
     · exact hb
 
@@ -77,14 +79,14 @@ theorem overlap (hl : Open l V) (hr : Open r W)
   let m := M.π _ ≫ a
   let n := N.π _ ≫ b
   have hm : Set.range (base m) ⊆ Set.range (base a) := by
-    rintro _ ⟨z,rfl⟩
-    exact ⟨base (M.π _) z,(base_apply _ _ _).symm⟩
+    rintro _ ⟨z, rfl⟩
+    exact ⟨base (M.π _) z, (base_apply _ _ _).symm⟩
   have hn : Set.range (base n) ⊆ Set.range (base b) := by
-    rintro _ ⟨z,rfl⟩
-    exact ⟨base (N.π _) z,(base_apply _ _ _).symm⟩
-  obtain ⟨Z,u,hu,-,-⟩ := Chart.rational
+    rintro _ ⟨z, rfl⟩
+    exact ⟨base (N.π _) z, (base_apply _ _ _).symm⟩
+  obtain ⟨Z, u, hu, -, -⟩ := Chart.rational
     ((M.s.comp l).spaComap_preimage_mem_spaRationalFamily_of_isTateRing hW)
-  obtain ⟨K,v,hv,-,-⟩ := Chart.rational
+  obtain ⟨K, v, hv, -, -⟩ := Chart.rational
     ((N.s.comp r).spaComap_preimage_mem_spaRationalFamily_of_isTateRing hV)
   let i := arrow (restrict M.et u hu.immersion) M.et u rfl
   let j := arrow (restrict N.et v hv.immersion) N.et v rfl
@@ -93,13 +95,13 @@ theorem overlap (hl : Open l V) (hr : Open r W)
   have hi := range_pull hr hu
   have hj := range_pull hl hv
   rw [map_comp] at hi hj
-  obtain ⟨w,hw,hw',he,he'⟩ := cross M.universal.on_target N.universal.on_target hm hn
+  obtain ⟨w, hw, hw', he, he'⟩ := cross M.universal.on_target N.universal.on_target hm hn
     (u := i) (v := j) hi hj
-  obtain ⟨k,hk⟩ := Chart.full (A := N.Y) (B := Z) (adic w).hom
-  refine ⟨Z,u,k,hu,⟨by rw [hk]; exact hw,image_iff.mp ?_⟩,Chart.faithful ?_,w,hk.symm,he'⟩
-  · rw [hk,map_comp,← hl.image]
+  obtain ⟨k, hk⟩ := Chart.full (A := N.Y) (B := Z) (adic w).hom
+  refine ⟨Z, u, k, hu, ⟨by rw [hk]; exact hw, image_iff.mp ?_⟩, Chart.faithful ?_, w, hk.symm, he'⟩
+  · rw [hk, map_comp, ← hl.image]
     exact hw'
-  · rw [map_comp,map_comp,map_comp,map_comp,hk]
+  · rw [map_comp, map_comp, map_comp, map_comp, hk]
     exact congrArg (fun t ↦ (adic t).hom) he.symm
 
 theorem step [IsStablyUniform A.R] (hp : Presieve.IsSheaf (etaleSite S) P)
@@ -108,18 +110,18 @@ theorem step [IsStablyUniform A.R] (hp : Presieve.IsSheaf (etaleSite S) P)
     (hc : V ∪ W = Set.univ) {p : Hom B D} {q : Hom C D} (H : Square l r p q V W)
     (M : Model P (restrict hf l hl.immersion))
     (N : Model P (restrict hf r hr.immersion)) : Nonempty (Model P hf) := by
-  obtain ⟨Z,u,v,hu,hv,e,w,hw,hw'⟩ := overlap hf hl hr hV hW M N
-  obtain ⟨J,a,b,c,ha,hb,hc',hb',hc'',hbc⟩ := Chart.join H hV hW M.fin N.fin hu hv e
+  obtain ⟨Z, u, v, hu, hv, e, w, hw, hw'⟩ := overlap hf hl hr hV hW M N
+  obtain ⟨J, a, b, c, ha, hb, hc', hb', hc'', hbc⟩ := Chart.join H hV hW M.fin N.fin hu hv e
   have hJ := Chart.intersection hc'' (show Open u ((b.comp a).spaComap ⁻¹' W) from hb ▸ hu) hbc
   have hj := Chart.covers hb' hc'' hc
   have eb : morphism b ≫ morphism a ≫ f = morphism M.s ≫ morphism l ≫ f := by
-    rw [← Category.assoc,← Category.assoc]
+    rw [← Category.assoc, ← Category.assoc]
     exact congrArg (· ≫ f) (InducedCategory.hom_ext (show map b ≫ map a = map M.s ≫ map l by
-      rw [← map_comp,← map_comp,hb]))
+      rw [← map_comp, ← map_comp, hb]))
   have ec : morphism c ≫ morphism a ≫ f = morphism N.s ≫ morphism r ≫ f := by
-    rw [← Category.assoc,← Category.assoc]
+    rw [← Category.assoc, ← Category.assoc]
     exact congrArg (· ≫ f) (InducedCategory.hom_ext (show map c ≫ map a = map N.s ≫ map r by
-      rw [← map_comp,← map_comp,hc']))
+      rw [← map_comp, ← map_comp, hc']))
   have ht : IsEtaleLocalDescription (morphism a ≫ f) :=
     @etale_binary _ _ _ _ _ _ _ _ _ _ _ (morphism b) (morphism c) hb'.immersion hc''.immersion
       hj (eb.symm ▸ M.et) (ec.symm ▸ N.et)
@@ -137,13 +139,13 @@ theorem step [IsStablyUniform A.R] (hp : Presieve.IsSheaf (etaleSite S) P)
   have hj' : Overlap (adic i).hom (adic j).hom (adic d).hom (adic w).hom := by
     rw [hw]
     exact hJ
-  obtain ⟨z,hz,hz'⟩ := glue_sections hp (i := i) (j := j) (x := M.x) (y := N.x)
+  obtain ⟨z, hz, hz'⟩ := glue_sections hp (i := i) (j := j) (x := M.x) (y := N.x)
     hj' hj hw'.symm
-  refine ⟨⟨J,a,ha,ht,z,LocallyUniversal.global ?_ hp⟩⟩
+  refine ⟨⟨J, a, ha, ht, z, LocallyUniversal.global ?_ hp⟩⟩
   have ht₁ : i ≫ t = M.π _ ≫ l' := over_ext
-    (show map b ≫ map a = map M.s ≫ map l by rw [← map_comp,← map_comp,hb])
+    (show map b ≫ map a = map M.s ≫ map l by rw [← map_comp, ← map_comp, hb])
   have ht₂ : j ≫ t = N.π _ ≫ r' := over_ext
-    (show map c ≫ map a = map N.s ≫ map r by rw [← map_comp,← map_comp,hc'])
+    (show map c ≫ map a = map N.s ≫ map r by rw [← map_comp, ← map_comp, hc'])
   have h₁ : On t P z (Set.range (base l')) :=
     on_range (i := i) ht₁ (range_pull hl hb') (by rw [hz]; exact M.universal)
   have h₂ : On t P z (Set.range (base r')) :=
@@ -151,10 +153,10 @@ theorem step [IsStablyUniform A.R] (hp : Presieve.IsSheaf (etaleSite S) P)
   intro y
   have hy : y ∈ Set.range (base l') ∪ Set.range (base r') := by
     change y ∈ Set.range (map l).base ∪ Set.range (map r).base
-    rw [hl.image,hr.image,← Set.preimage_union,hc,Set.preimage_univ]
+    rw [hl.image, hr.image, ← Set.preimage_union, hc, Set.preimage_univ]
     trivial
-  exact hy.elim (fun k ↦ ⟨⟨_,hl.immersion.base_open.isOpen_range⟩,k,h₁⟩)
-    (fun k ↦ ⟨⟨_,hr.immersion.base_open.isOpen_range⟩,k,h₂⟩)
+  exact hy.elim (fun k ↦ ⟨⟨_, hl.immersion.base_open.isOpen_range⟩, k, h₁⟩)
+    (fun k ↦ ⟨⟨_, hr.immersion.base_open.isOpen_range⟩, k, h₂⟩)
 
 end ScottishEighteen.Affinoid.Site
 end

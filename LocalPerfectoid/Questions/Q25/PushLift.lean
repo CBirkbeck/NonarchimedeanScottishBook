@@ -36,29 +36,29 @@ theorem lift_tensor {X : Type} [CommRing X]
     apply LinearMap.ext
     intro z
     induction z using TensorProduct.inductionOn with
-    | add a b ha hb => rw [map_add,map_add,ha,hb]
+    | add a b ha hb => rw [map_add, map_add, ha, hb]
     | tmul b u =>
-      rw [LinearMap.liftBaseChange_tmul,Algebra.smul_def]
+      rw [LinearMap.liftBaseChange_tmul, Algebra.smul_def]
       exact (ht b u).symm
   rw [he'] at h
   let e := AlgEquiv.ofBijective t h
   let w := t'.comp e.symm.toAlgHom
   have hw (z : B ⊗[A] U) : w (t z) = t' z := congrArg t' (e.symm_apply_apply z)
-  refine ⟨w.toRingHom,⟨w.comp_algebraMap,?_⟩,?_⟩
+  refine ⟨w.toRingHom, ⟨w.comp_algebraMap, ?_⟩, ?_⟩
   · ext u
     have hu := hw (1 ⊗ₜ[A] u)
-    rw [ht,ht',map_one,one_mul,map_one,one_mul] at hu
+    rw [ht, ht', map_one, one_mul, map_one, one_mul] at hu
     exact hu
-  · rintro v ⟨hv,hv'⟩
+  · rintro v ⟨hv, hv'⟩
     ext x
-    obtain ⟨z,rfl⟩ := e.surjective x
+    obtain ⟨z, rfl⟩ := e.surjective x
     change v (t z) = w (t z)
     rw [hw]
     induction z using TensorProduct.inductionOn with
-    | add x y hx hy => rw [map_add,map_add,map_add,hx,hy]
+    | add x y hx hy => rw [map_add, map_add, map_add, hx, hy]
     | tmul b u =>
-      rw [ht,ht',map_mul]
-      exact congrArg₂ (·*·) (RingHom.congr_fun hv b) (RingHom.congr_fun hv' u)
+      rw [ht, ht', map_mul]
+      exact congrArg₂ (· * ·) (RingHom.congr_fun hv b) (RingHom.congr_fun hv' u)
 
 end
 
@@ -84,19 +84,19 @@ theorem Push.of_base_change [Algebra A U] [Algebra A B]
     Push l f g r := by
   intro X _ _ _ _ _ _ _ P _ χ ψ he
   have he' := congrArg Pair.Hom.toRingHom he
-  rw [Pair.Hom.toRingHom_comp,Pair.Hom.toRingHom_comp,hl,hf] at he'
-  obtain ⟨v,⟨hv,hv'⟩,huniq⟩ := lift_tensor m h χ.toRingHom ψ.toRingHom he'
+  rw [Pair.Hom.toRingHom_comp, Pair.Hom.toRingHom_comp, hl, hf] at he'
+  obtain ⟨v, ⟨hv, hv'⟩, huniq⟩ := lift_tensor m h χ.toRingHom ψ.toRingHom he'
   have : Module.Finite B V := RingHom.finite_algebraMap.mp (hg ▸ hg'.finite)
-  obtain ⟨w,hw⟩ := finite_lift hg' hg χ v (by rw [hg,hv])
-  refine ⟨w,⟨Pair.Hom.ext ?_,Pair.Hom.ext ?_⟩,?_⟩
-  · rw [Pair.Hom.toRingHom_comp,hw,hg,hv]
-  · rw [Pair.Hom.toRingHom_comp,hw,←hm,hv']
-  · rintro z ⟨hz,hz'⟩
+  obtain ⟨w, hw⟩ := finite_lift hg' hg χ v (by rw [hg, hv])
+  refine ⟨w, ⟨Pair.Hom.ext ?_, Pair.Hom.ext ?_⟩, ?_⟩
+  · rw [Pair.Hom.toRingHom_comp, hw, hg, hv]
+  · rw [Pair.Hom.toRingHom_comp, hw, ← hm, hv']
+  · rintro z ⟨hz, hz'⟩
     apply Pair.Hom.ext
     rw [hw]
     apply huniq
-    rw [←hg,hm,←Pair.Hom.toRingHom_comp,←Pair.Hom.toRingHom_comp,hz,hz']
-    exact ⟨rfl,rfl⟩
+    rw [← hg, hm, ← Pair.Hom.toRingHom_comp, ← Pair.Hom.toRingHom_comp, hz, hz']
+    exact ⟨rfl, rfl⟩
 
 end ScottishTwentyFive.Eventual.Descent
 end

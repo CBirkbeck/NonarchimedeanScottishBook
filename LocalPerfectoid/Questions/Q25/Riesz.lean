@@ -33,11 +33,11 @@ theorem separated (F : Submodule K E) (hF : F ≠ ⊤)
   intro a z hz
   by_cases ha : a = 0
   · simp [ha]
-  have h := hx' (-((a*d)⁻¹ • z)) (F.neg_mem (F.smul_mem _ hz))
-  have hn : a*d ≠ 0 := mul_ne_zero ha (norm_pos_iff.mp hd)
+  have h := hx' (-((a * d)⁻¹ • z)) (F.neg_mem (F.smul_mem _ hz))
+  have hn : a * d ≠ 0 := mul_ne_zero ha (norm_pos_iff.mp hd)
   rw [smul_smul, mul_comm ‖d‖, ← norm_mul]
   calc
-    ‖a*d‖ ≤ ‖a*d‖ * ‖x - -((a*d)⁻¹ • z)‖ :=
+    ‖a * d‖ ≤ ‖a * d‖ * ‖x - -((a * d)⁻¹ • z)‖ :=
       le_mul_of_one_le_right (norm_nonneg _) h
     _ = _ := by rw [← norm_smul, sub_neg_eq_add, smul_add, smul_inv_smul₀ hn]
 
@@ -46,7 +46,7 @@ a separated vector at each step. -/
 theorem almost_orthogonal (c d : K) (hc : 1 < ‖c‖) (hcd : ‖c‖ < ‖d‖⁻¹)
     (hd : 0 < ‖d‖) (hd' : ‖d‖ < 1) (n : ℕ) (hn : n ≤ Module.finrank K E) :
     ∃ b : Fin n → E, (∀ i, ‖b i‖ ≤ 1) ∧
-      ∀ a : Fin n → K, ∀ i, ‖d‖^n * ‖a i‖ ≤ ‖∑ j, a j • b j‖ := by
+      ∀ a : Fin n → K, ∀ i, ‖d‖ ^ n * ‖a i‖ ≤ ‖∑ j, a j • b j‖ := by
   induction n with
   | zero => exact ⟨0, fun i ↦ Fin.elim0 i, fun _ i ↦ Fin.elim0 i⟩
   | succ n ih =>

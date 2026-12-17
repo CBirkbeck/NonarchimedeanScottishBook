@@ -45,8 +45,8 @@ theorem section_char (l r : ℝ) (p : ℕ) [CharP F p] : CharP (SectionRing F l 
 
 theorem ordinary_noeth (hl : ¬Irrational l) (hr : ¬Irrational r) (h : l ≤ r) :
     IsNoetherianRing (R F l r) := by
-  obtain ⟨q,rfl⟩ := not_not.mp hl
-  obtain ⟨q',rfl⟩ := not_not.mp hr
+  obtain ⟨q, rfl⟩ := not_not.mp hl
+  obtain ⟨q', rfl⟩ := not_not.mp hr
   exact noetherian_ordinary F q q' (by exact_mod_cast h)
 
 variable (p : ℕ) [Fact p.Prime] [CharP F p] [PerfectRing F p]
@@ -71,8 +71,8 @@ theorem piece_noetherian (ha : a ≤ L) (h : L < T) (hb : T ≤ b)
     unfold P
     infer_instance
   · intro t ht ht' hi
-    obtain ⟨d,e,ht'',hu⟩ := unit_near_irrational ht ht' hi hg
-    refine ⟨d,e,ht'',?_⟩
+    obtain ⟨d, e, ht'', hu⟩ := unit_near_irrational ht ht' hi hg
+    refine ⟨d, e, ht'', ?_⟩
     intro l r hl hlr hr _ _ hs
     have := section_char (F := F) l r p
     have he := Interval.isUnit_of_coeff p
@@ -85,11 +85,11 @@ theorem piece_noetherian (ha : a ≤ L) (h : L < T) (hb : T ≤ b)
   · intro l r q hl hu hv hr hq left right
     have := section_char (F := F) q q p
     apply (rational_cut (F := F) p (ha.trans hl) (hr.trans hb) q hu hv).noetherian_of_unit
-    · rw [restrict_twice,restrict_twice]
+    · rw [restrict_twice, restrict_twice]
       apply Interval.isUnit_of_coeff p
       change IsUnit (res (hl.trans hu.le) le_rfl (hv.le.trans hr) (Ambient.coeff g.val ∅))
       rw [← ev_self (res (hl.trans hu.le) le_rfl (hv.le.trans hr) (Ambient.coeff g.val ∅)), ev_res]
-      exact of_not_not (fun hn ↦ hq ⟨hl.trans hu.le,hv.le.trans hr,hn⟩)
+      exact of_not_not (fun hn ↦ hq ⟨hl.trans hu.le, hv.le.trans hr, hn⟩)
     · rw [restrict_twice]
       exact left
     · rw [restrict_twice]
@@ -98,7 +98,7 @@ theorem piece_noetherian (ha : a ≤ L) (h : L < T) (hb : T ≤ b)
 include p in
 theorem noetherian : IsNoetherianRing (A F) := by
   have hn := piece_noetherian (F := F) p le_rfl ((a_lt_s 0).trans (s_lt_b 0))
-    le_rfl (fun h ↦ h ⟨1,by simp [a]⟩) (.inr rfl)
+    le_rfl (fun h ↦ h ⟨1, by simp [a]⟩) (.inr rfl)
   rw [global_piece] at hn
   let e := (Interval.globalEquiv (tests F)).symm
   exact isNoetherianRing_of_surjective _ _ e.toRingHom e.surjective
@@ -114,9 +114,10 @@ theorem noetherian_example (p : ℕ) [Fact p.Prime] :
     CompleteSpace B ∧ IsTateRing B ∧ IsDomain B ∧ IsNoetherianRing B ∧ CharP B p ∧
     ¬IsUniform B ∧ Function.Injective (inputs (ZMod p)).coordinates.ρ ∧
     ∃ x : spa (powerBoundedSubring B), ∀ P : PairOfDefinition B,
-      ¬IsNoetherianRing ((presentationLimitPresheafInCommRingCat P (powerBoundedSubring B)).stalk x) := by
-  obtain ⟨hc,ht,hd,he⟩ := example_at_prime p
-  exact ⟨hc,ht,hd,noetherian p,he⟩
+      ¬IsNoetherianRing
+      ((presentationLimitPresheafInCommRingCat P (powerBoundedSubring B)).stalk x) := by
+  obtain ⟨hc, ht, hd, he⟩ := example_at_prime p
+  exact ⟨hc, ht, hd, noetherian p, he⟩
 
 end ScottishThirty.Annulus
 end

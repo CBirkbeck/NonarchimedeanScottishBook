@@ -12,7 +12,6 @@ open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum TauCeti.Perfectoid
 open Function Topology TopologicalSpace CategoryTheory PreAdicSpace
 open ScottishNine.LaurentTree
 
-
 section
 variable {X Y : AdicSpace.{0}}
 
@@ -28,16 +27,16 @@ theorem rational_inside {A B : PreAdicSpace.{0}} (f : A ⟶ B)
   have he : g ≫ b.j = d.j := IsOpenImmersion.lift_fac _ _ _
   have e (x : d.A) : b.j.base (g.base x) = d.j.base x :=
     congrArg (fun k ↦ k.base x) he
-  obtain ⟨c,hc⟩ := AffineOpen.rational_inverse f a d h _ (d.comap_rational b g W hW)
-  refine ⟨c,hc.trans (congrArg (Set.preimage f.base) ?_)⟩
+  obtain ⟨c, hc⟩ := AffineOpen.rational_inverse f a d h _ (d.comap_rational b g W hW)
+  refine ⟨c, hc.trans (congrArg (Set.preimage f.base) ?_)⟩
   ext x
   constructor
-  · rintro ⟨u,hu,rfl⟩
-    exact ⟨g.base u,hu,e u⟩
-  · rintro ⟨u,hu,rfl⟩
-    obtain ⟨z,hz⟩ := hw (Set.mem_image_of_mem b.j.base hu)
+  · rintro ⟨u, hu, rfl⟩
+    exact ⟨g.base u, hu, e u⟩
+  · rintro ⟨u, hu, rfl⟩
+    obtain ⟨z, hz⟩ := hw (Set.mem_image_of_mem b.j.base hu)
     have : g.base z = u := b.j.isOpenEmbedding.injective ((e z).trans hz)
-    exact ⟨z,show g.base z ∈ W by rw [this]; exact hu,hz⟩
+    exact ⟨z, show g.base z ∈ W by rw [this]; exact hu, hz⟩
 
 /-- Affinoid inverse image of a prescribed rational presentation. -/
 def PullsBack (f : X ⟶ Y) (b : AffineOpen Y.obj) (p : b.Q.Presentation) :=
@@ -55,8 +54,8 @@ theorem finite_rational_local (f : X ⟶ Y) (hf : AdicSpace.IsFinite f)
     unfold aff
     rw [analyticPoints_presentationLimitPreAdicSpace_of_isTateRing]
     trivial
-  obtain ⟨d,hd,hle,a,ha⟩ := finite_basis f hf _ hz b.U (Set.mem_range_self z)
-  refine ⟨b.j.base ⁻¹' d.U,d.U.isOpen.preimage (map_continuous _),hd,?_⟩
+  obtain ⟨d, hd, hle, a, ha⟩ := finite_basis f hf _ hz b.U (Set.mem_range_self z)
+  refine ⟨b.j.base ⁻¹' d.U, d.U.isOpen.preimage (map_continuous _), hd, ?_⟩
   intro p hp hpr
   have e : domain b.S.plus p = (opens b.S.plus p : Set (spa b.S.plus)) :=
     Set.ext fun x ↦ (mem_opens _ _ _).symm
@@ -75,8 +74,8 @@ theorem finite_tree (f : X ⟶ Y) (hf : AdicSpace.IsFinite f)
       ∀ p : b.Q.Presentation, Admissible p → ∀ i, domain b.S.plus p ⊆ V i → PullsBack f b p := by
   choose V ho hz hh using finite_rational_local f hf b
   have hc : domain b.S.plus (Huber.PairOfDefinition.Presentation.trivial b.Q) ⊆ ⋃ i, V i :=
-    fun x _ ↦ Set.mem_iUnion.mpr ⟨x,hz x⟩
-  exact ⟨V,tree b.S.plus V (admissible_trivial b.Q) ho hc,fun p hp i ↦ hh i p hp⟩
+    fun x _ ↦ Set.mem_iUnion.mpr ⟨x, hz x⟩
+  exact ⟨V, tree b.S.plus V (admissible_trivial b.Q) ho hc, fun p hp i ↦ hh i p hp⟩
 
 end
 
@@ -86,7 +85,7 @@ theorem affinePullback_iff_cuts {X : AdicSpace.{0}} (f : X ⟶ X) (hf : AdicSpac
     AffinePullback f.hom ↔ ∀ b : AffineOpen X.obj, Cuts b.S.plus (PullsBack f b) := by
   constructor
   · intro h b p _ _ _ hp _ _ _ _ _
-    obtain ⟨a,ha⟩ := h b
+    obtain ⟨a, ha⟩ := h b
     unfold PullsBack
     rw [show domain b.S.plus p = (opens b.S.plus p : Set (spa b.S.plus)) from
       Set.ext fun x ↦ (mem_opens _ _ _).symm]
@@ -96,21 +95,21 @@ theorem affinePullback_iff_cuts {X : AdicSpace.{0}} (f : X ⟶ X) (hf : AdicSpac
     | inl he =>
       have : IsEmpty b.A := he
       have hb : Set.range b.j.base = ∅ := Set.range_eq_empty _
-      exact ⟨b,by rw [hb,Set.preimage_empty]⟩
+      exact ⟨b, by rw [hb, Set.preimage_empty]⟩
     | inr he =>
-      obtain ⟨V,ht,hl⟩ := finite_tree f hf b
+      obtain ⟨V, ht, hl⟩ := finite_tree f hf b
       have hh := Refines.descend _ _ ht _ (h b) (admissible_trivial b.Q) (fun p _ ↦ hl p)
       unfold PullsBack at hh
       rw [domain_trivial] at hh
-      obtain ⟨a,ha⟩ := hh
-      exact ⟨a,ha.trans (congrArg (Set.preimage f.hom.base) Set.image_univ)⟩
+      obtain ⟨a, ha⟩ := hh
+      exact ⟨a, ha.trans (congrArg (Set.preimage f.hom.base) Set.image_univ)⟩
 
 theorem towerCover_of_cuts {X : AdicSpace.{0}} (f : X ⟶ X) (hf : AdicSpace.IsFinite f)
     (hx : X.IsAnalytic) (h : ∀ b : AffineOpen X.obj, Cuts b.S.plus (PullsBack f b)) :
     TowerCover f.hom := by
   intro x
-  obtain ⟨b,hb,_⟩ := finite_pair f hf x (hx.mem_analyticPoints x)
-  exact ⟨b.U,hb,((affinePullback_iff_cuts f hf).mpr h).preimages b⟩
+  obtain ⟨b, hb, _⟩ := finite_pair f hf x (hx.mem_analyticPoints x)
+  exact ⟨b.U, hb, ((affinePullback_iff_cuts f hf).mpr h).preimages b⟩
 
 end ScottishTwentyFive.Eventual.Rigid
 end

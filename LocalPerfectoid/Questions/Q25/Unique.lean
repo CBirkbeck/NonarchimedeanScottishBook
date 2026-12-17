@@ -12,7 +12,6 @@ open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum TauCeti.Perfectoid
 open Function Topology TopologicalSpace CategoryTheory PreAdicSpace Opposite
 open ScottishBook.Question26 Model Local ScottishTwentyOne.Tilde
 
-
 variable {X Y Z : PreAdicSpace.{0}}
 
 theorem appTop_induced (f : Z ⟶ Y) (l : Y ⟶ X) (V : Opens X)
@@ -22,13 +21,13 @@ theorem appTop_induced (f : Z ⟶ Y) (l : Y ⟶ X) (V : Opens X)
   have he : (l.c.app (op V) ≫ Y.toPresheafedSpace.presheaf.map (homOfLE hV).op) ≫
       f.c.app (op ⊤) = (f ≫ l).c.app (op V) ≫ Z.toPresheafedSpace.presheaf.map
         (homOfLE h').op := by
-    erw [Category.assoc,f.c.naturality (homOfLE hV).op,←Category.assoc]
+    erw [Category.assoc, f.c.naturality (homOfLE hV).op, ← Category.assoc]
   rw [PreAdicSpace.Hom.appTop_def]
   exact congrArg (fun u ↦ u.hom.val s) he
 
 theorem appTop_imageSections {f g : Z ⟶ Y} {l : Y ⟶ X} (h : f ≫ l = g ≫ l)
     {s : SpaceSections Y} (hs : s ∈ imageSections l) : f.appTop s = g.appTop s := by
-  obtain ⟨V,hV,a,rfl⟩ := hs
+  obtain ⟨V, hV, a, rfl⟩ := hs
   have he {u v : Z ⟶ X} (e : u = v) (hu : ⊤ ≤ (Opens.map u.base).obj V)
       (hv : ⊤ ≤ (Opens.map v.base).obj V) :
       induced u V hu a = induced v V hv a := by subst v; rfl
@@ -45,7 +44,7 @@ theorem dense_appTop {ι : Type*} (l : ι → (Y ⟶ X))
   intro s
   refine closure_minimal ?_ (isClosed_eq f.continuous_appTop g.continuous_appTop) (hd s)
   intro t ht
-  obtain ⟨i,hi⟩ := Set.mem_iUnion.mp ht
+  obtain ⟨i, hi⟩ := Set.mem_iUnion.mp ht
   exact appTop_imageSections (h i) hi
 
 variable {B : Type} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
@@ -58,7 +57,7 @@ theorem dense_unique (hZ : isSheafy Z) {ι : Type*} (l : ι → (aff S Q hQ ⟶ 
     (hd : Dense (⋃ i, imageSections (l i))) {f g : Z ⟶ aff S Q hQ}
     (h : ∀ i, f ≫ l i = g ≫ l i) : f = g := by
   apply presentationLimitAppTop_injective Q _ S.isRingOfIntegralElements.isPowerBounded_of_mem hQ hZ
-  rw [presentationLimitAppTop_eq_appTop_comp,presentationLimitAppTop_eq_appTop_comp,
+  rw [presentationLimitAppTop_eq_appTop_comp, presentationLimitAppTop_eq_appTop_comp,
     dense_appTop l hd h]
 
 /-- A common affinoid open suffices to test equality of maps by the section
@@ -76,21 +75,22 @@ theorem common_unique (hZ : isSheafy Z) (w : aff S Q hQ ⟶ X) [IsOpenImmersion 
     apply RingHom.ext
     intro s
     have hs : s ∈ imageSections w := by
-      simpa only [Category.id_comp,PreAdicSpace.Hom.appTop_id,RingHom.id_apply] using
+      simpa only [Category.id_comp, PreAdicSpace.Hom.appTop_id, RingHom.id_apply] using
         imageSections_of_open (𝟙 _) w s
-    obtain ⟨V,hV,u,rfl⟩ := hs
+    obtain ⟨V, hV, u, rfl⟩ := hs
     have hVa : ⊤ ≤ (Opens.map (a ≫ w).base).obj V := fun z _ ↦ hV (show a.base z ∈ ⊤ from trivial)
     have hVb : ⊤ ≤ (Opens.map (b ≫ w).base).obj V := fun z _ ↦ hV (show b.base z ∈ ⊤ from trivial)
     refine (appTop_induced a w V hV hVa u).trans (Eq.trans ?_
       (appTop_induced b w V hV hVb u).symm)
     have heq : ∀ h₁ h₂, induced (a ≫ w) V h₁ = induced (b ≫ w) V h₂ := by
-      rw [ha,hb]
-      exact h V (by rintro _ ⟨x,rfl⟩; exact hV (show x ∈ ⊤ from trivial))
+      rw [ha, hb]
+      exact h V (by rintro _ ⟨x, rfl⟩; exact hV (show x ∈ ⊤ from trivial))
     exact DFunLike.congr_fun (heq hVa hVb) u
   have hab : a = b := by
-    apply presentationLimitAppTop_injective Q _ S.isRingOfIntegralElements.isPowerBounded_of_mem hQ hZ
-    rw [presentationLimitAppTop_eq_appTop_comp,presentationLimitAppTop_eq_appTop_comp,he]
-  rw [←ha,←hb,hab]
+    apply presentationLimitAppTop_injective Q _
+      S.isRingOfIntegralElements.isPowerBounded_of_mem hQ hZ
+    rw [presentationLimitAppTop_eq_appTop_comp, presentationLimitAppTop_eq_appTop_comp, he]
+  rw [← ha, ← hb, hab]
 
 variable {C : Type} [CommRing C] [UniformSpace C] [IsUniformAddGroup C]
     [IsTopologicalRing C] [IsTateRing C] [CompleteSpace C] [T2Space C]

@@ -2,6 +2,8 @@ module
 
 public import LocalPerfectoid.Questions.Q18.Splits
 
+/-! # The frame tower of a system of finite locally constant sheaves -/
+
 @[expose] public section
 noncomputable section
 
@@ -22,7 +24,7 @@ variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopol
 /-- The analytic frame tower and trace criterion for arbitrary finite
 locally constant levels on the full small étale site. Local charts may be
 arbitrary jointly surjective étale objects, separately at each level. -/
-theorem local_frame_tower (L : ℕ → AbSheaf (S := S)) (f : ∀ n, L (n+1) ⟶ L n)
+theorem local_frame_tower (L : ℕ → AbSheaf (S := S)) (f : ∀ n, L (n + 1) ⟶ L n)
     (hl : ∀ n, HasLocalLifts (f n))
     (h : ∀ n, Site.FiniteLocal (L n) (Frames.Vectors p d n))
     {π : A} (hπ : IsPseudoUniformizer π) (hp : IsUnit (p : A) ∨ (p : A) = 0) :
@@ -31,9 +33,9 @@ theorem local_frame_tower (L : ℕ → AbSheaf (S := S)) (f : ∀ n, L (n+1) ⟶
       (φ : ∀ n U, (U ⟶ stage S x ρ hc n) ≃ Frame (geometricFibre S x) (onFinite x (L n)) p d n U),
       (∀ n (U V : Covers S) (u : V ⟶ U) (a : U ⟶ stage S x ρ hc n),
         φ n V (u ≫ a) = restrictFrame u (φ n U a)) ∧
-      (∀ n U (a : U ⟶ stage S x ρ hc (n+1)) j,
-        (φ n U (a ≫ project S x ρ hc n (n+1) (Nat.le_succ _))).val j =
-          (f n).hom.app (op ((inclusion S).obj U)) ((φ (n+1) U a).val j)) ∧
+      (∀ n U (a : U ⟶ stage S x ρ hc (n + 1)) j,
+        (φ n U (a ≫ project S x ρ hc n (n + 1) (Nat.le_succ _))).val j =
+          (f n).hom.app (op ((inclusion S).obj U)) ((φ (n + 1) U a).val j)) ∧
       (∀ n, AdicSpace.IsFiniteEtale (stage S x ρ hc n).obj.hom ∧
         Function.Surjective (stage S x ρ hc n).obj.hom.hom.base) ∧
       (∀ i j (hij : i ≤ j), AdicSpace.IsFiniteEtale (project S x ρ hc i j hij).hom.left ∧

@@ -22,13 +22,13 @@ local notation "T" => plus A B
 def Test (p : ℕ) (G A B : Type) [CommRing A] [UniformSpace A] [IsTopologicalRing A]
     [IsTateRing A] [CommRing B] [Algebra A B] [Group G] [Fintype G]
     [MulSemiringAction G B] [SMulCommClass G A B] : Prop :=
-  ∃ d : plus A B, ((d ^ (Fintype.card G - 1)) ^ p)^2 ∣ (p : plus A B) ∧
+  ∃ d : plus A B, ((d ^ (Fintype.card G - 1)) ^ p) ^ 2 ∣ (p : plus A B) ∧
     ∀ g : G, g ≠ 1 → d ∈ Ideal.span (Set.range (fun x : plus A B ↦
       x - Tame.action (MulSemiringAction.toAlgHom A B g) x))
 
 /-- The integral lattice need not be finite over the base lattice. -/
-theorem perfectoid (hu : IsUnit (p:A)) (hi : Injective (algebraMap A B))
-    (h : Test p G A B) (w : S) (hw : IsPseudoUniformizer (w:A)) :
+theorem perfectoid (hu : IsUnit (p : A)) (hi : Injective (algebraMap A B))
+    (h : Test p G A B) (w : S) (hw : IsPseudoUniformizer (w : A)) :
     PerfectoidCompletion B w p hw := by
   let v (s : G) := Tame.action (MulSemiringAction.toAlgHom A B s)
   have hv (s : G) (x : T) : (v s x).val = s • x.val := rfl
@@ -43,14 +43,15 @@ theorem perfectoid (hu : IsUnit (p:A)) (hi : Injective (algebraMap A B))
   have : Algebra.IsInvariant (S) (T) G := by
     constructor
     intro x hx
-    obtain ⟨a,ha⟩ := Algebra.IsInvariant.isInvariant (A := A) (G := G) x.val
+    obtain ⟨a, ha⟩ := Algebra.IsInvariant.isInvariant (A := A) (G := G) x.val
       (fun s ↦ (hv s x).symm.trans (congrArg Subtype.val (hx s)))
-    have ha' : IsIntegral (S) a := IsIntegral.tower_bot hi (by rw [ha];exact x.property)
-    obtain ⟨c,hc⟩ := IsIntegrallyClosedIn.algebraMap_eq_of_integral ha'
-    exact ⟨c,Subtype.ext ((congrArg (algebraMap A B) hc).trans ha)⟩
+    have ha' : IsIntegral (S) a := IsIntegral.tower_bot hi (by rw [ha]; exact x.property)
+    obtain ⟨c, hc⟩ := IsIntegrallyClosedIn.algebraMap_eq_of_integral ha'
+    exact ⟨c, Subtype.ext ((congrArg (algebraMap A B) hc).trans ha)⟩
   obtain ⟨D⟩ := data_of_integral p (S)
-  have hB : IsUnit (p:B) := by rw [← map_natCast (algebraMap A B)];exact hu.map _
-  exact (completion_iff_mod_p w hw hu).mpr (Separated.roots (G := G) D hB (show Separated p G (T) from h))
+  have hB : IsUnit (p : B) := by rw [← map_natCast (algebraMap A B)]; exact hu.map _
+  exact (completion_iff_mod_p w hw hu).mpr
+    (Separated.roots (G := G) D hB (show Separated p G (T) from h))
 
 open Solvable
 
@@ -58,9 +59,9 @@ open Solvable
 the one-scale test on the intermediate ring. No free-action condition is
 imposed on the subgroup. -/
 theorem solvable_kernel (H : Subgroup G) [H.Normal] [Group.IsSolvable H]
-    [Fintype (G ⧸ H)] (hu : IsUnit (p:A)) (hi : Injective (algebraMap A B))
+    [Fintype (G ⧸ H)] (hu : IsUnit (p : A)) (hi : Injective (algebraMap A B))
     (hs : SwanSeminormal B) (h : Test p (G ⧸ H) A (FixedPoints.subalgebra A B H))
-    (w : S) (hw : IsPseudoUniformizer (w:A)) : PerfectoidCompletion B w p hw := by
+    (w : S) (hw : IsPseudoUniformizer (w : A)) : PerfectoidCompletion B w p hw := by
   have : IsUniform A := IsPerfectoidTateRing.isUniform p
   let := localize B w hw
   let : UniformSpace B := awayUniformSpace (parameter B w) B
@@ -70,7 +71,7 @@ theorem solvable_kernel (H : Subgroup G) [H.Normal] [Group.IsSolvable H]
   let : IsTateRing B := isTateRing_of_hasBasis hb
   have : IsUniform B := uniform hb
   have : IsReduced (Completion B) := IsUniform.isReduced
-  obtain ⟨a,act,hc,hcomm,hInv,he,hej,heq⟩ := completed hw hb hi
+  obtain ⟨a, act, hc, hcomm, hInv, he, hej, heq⟩ := completed hw hb hi
     (unit_nat hu (Fintype.card_pos (α := G)))
   let f : B →ₐ[A] Completion B :=
     { Completion.coeRingHom with commutes' := fun a ↦ (hej a).symm }

@@ -16,17 +16,17 @@ variable {A B D : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
 
 omit [Algebra.IsIntegral A B] in
 theorem Image.from_tame (hs : SwanSeminormal B) (b : B)
-    {m : ℕ} (hm : 0 < m) (hc : m.Coprime p) {a : A} (hb : b^m = algebraMap A B a)
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+    {m : ℕ} (hm : 0 < m) (hc : m.Coprime p) {a : A} (hb : b ^ m = algebraMap A B a)
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     Image.FromCompletion w hw p b := by
-  let R := AdjoinRoot (X^m-C a)
+  let R := AdjoinRoot (X ^ m - C a)
   let S := SwanObject.ring R
   let : Algebra A S := ((algebraMap R S).comp (algebraMap A R)).toAlgebra
   have : IsScalarTower A R S := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   have : Module.Finite A R := (monic_X_pow_sub_C a hm.ne').finite_adjoinRoot
   have : Algebra.IsIntegral A S := Algebra.IsIntegral.trans R
-  have h : aeval b (X^m-C a) = 0 := by rw [map_sub,map_pow,aeval_X,aeval_C,hb,sub_self]
-  let e : R →ₐ[A] B := AdjoinRoot.liftAlgHom (X^m-C a) (Algebra.ofId A B) b h
+  have h : aeval b (X ^ m - C a) = 0 := by rw [map_sub, map_pow, aeval_X, aeval_C, hb, sub_self]
+  let e : R →ₐ[A] B := AdjoinRoot.liftAlgHom (X ^ m - C a) (Algebra.ofId A B) b h
   exact Image.from_subintegral w hw hs (R := R) (S := ↥S) (SwanObject.subintegral R) b e
     (AdjoinRoot.root _) (AdjoinRoot.liftAlgHom_root _ _ _ _)
     (SwanObject.perfectoid_tame_any hm hc a w hw)
@@ -35,14 +35,14 @@ theorem Image.from_tame (hs : SwanSeminormal B) (b : B)
 theorem perfectoid_tame_family (hs : SwanSeminormal B)
     (j : D →ₐ[A] B) (hj : Subintegral j.toRingHom)
     (U : Set D) (hgen : Algebra.adjoin A U = ⊤)
-    (hX : ∀ b ∈ U, ∃ (m : ℕ) (a : A), 0 < m ∧ m.Coprime p ∧ b^m = algebraMap A D a)
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+    (hX : ∀ b ∈ U, ∃ (m : ℕ) (a : A), 0 < m ∧ m.Coprime p ∧ b ^ m = algebraMap A D a)
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     PerfectoidCompletion B w p hw := by
   apply Image.generated w hw (j '' U)
-  · rintro _ ⟨b,hb,rfl⟩
-    obtain ⟨m,a,hm,hc,he⟩ := hX b hb
-    exact Image.from_tame hs (j b) hm hc (a := a) (by rw [← map_pow,he,j.commutes]) w hw
-  rw [Algebra.adjoin_image,hgen,Algebra.map_top]
+  · rintro _ ⟨b, hb, rfl⟩
+    obtain ⟨m, a, hm, hc, he⟩ := hX b hb
+    exact Image.from_tame hs (j b) hm hc (a := a) (by rw [← map_pow, he, j.commutes]) w hw
+  rw [Algebra.adjoin_image, hgen, Algebra.map_top]
   intro q hq b
   exact hj.scalar_map (RingHom.id B) j.rangeRestrict.toRingHom (fun _ ↦ rfl) b q
 
@@ -51,17 +51,17 @@ namespace SwanObject
 omit [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A]
     [CompleteSpace A] [T2Space A] hp [IsPerfectoidTateRing p A] in
 lemma tame_integral (U : Set D) (hgen : Algebra.adjoin A U = ⊤)
-    (hX : ∀ b ∈ U, ∃ (m : ℕ) (a : A), 0 < m ∧ m.Coprime p ∧ b^m = algebraMap A D a) :
+    (hX : ∀ b ∈ U, ∃ (m : ℕ) (a : A), 0 < m ∧ m.Coprime p ∧ b ^ m = algebraMap A D a) :
     Algebra.IsIntegral A D := by
   apply family_integral U hgen
   intro b hb
-  obtain ⟨m,a,hm,_,he⟩ := hX b hb
-  exact Or.inr ⟨m,a,hm,he⟩
+  obtain ⟨m, a, hm, _, he⟩ := hX b hb
+  exact Or.inr ⟨m, a, hm, he⟩
 
 /-- The actual seminormalization. Integrality is a consequence of the equations. -/
 theorem tame_family (U : Set D) (hgen : Algebra.adjoin A U = ⊤)
-    (hX : ∀ b ∈ U, ∃ (m : ℕ) (a : A), 0 < m ∧ m.Coprime p ∧ b^m = algebraMap A D a)
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+    (hX : ∀ b ∈ U, ∃ (m : ℕ) (a : A), 0 < m ∧ m.Coprime p ∧ b ^ m = algebraMap A D a)
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     let S := ring D
     let : Algebra A S := ((algebraMap D S).comp (algebraMap A D)).toAlgebra
     let : IsScalarTower A D S := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl

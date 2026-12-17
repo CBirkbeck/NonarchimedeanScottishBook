@@ -29,13 +29,13 @@ theorem bound (x : Family R) {C : ℝ} (h : ∀ s, ‖x s‖ ≤ C) : ‖x‖ �
 omit [IsUltrametricDist R] in
 theorem finite_large (x : Family R) {ε : ℝ} (he : 0 < ε) : {s | ¬ ‖x s‖ < ε}.Finite := by
   have h := Metric.tendsto_nhds.mp (zero_at_infty x) ε he
-  simpa [cocompact_eq_cofinite,eventually_cofinite] using h
+  simpa [cocompact_eq_cofinite, eventually_cofinite] using h
 
 def conv (x y : Family R) : Family R where
   toFun s := ∑ t ∈ s.powerset, x t * y (s \ t)
   continuous_toFun := continuous_of_discreteTopology
   zero_at_infty' := by
-    rw [cocompact_eq_cofinite,Metric.tendsto_nhds]
+    rw [cocompact_eq_cofinite, Metric.tendsto_nhds]
     intro ε he
     let δ := ε / 2 / (‖x‖ + ‖y‖ + 1)
     have hd : 0 < δ := by unfold δ; positivity
@@ -47,16 +47,16 @@ def conv (x y : Family R) : Family R where
     by_contra ht
     apply hs
     rw [dist_zero_right]
-    refine lt_of_le_of_lt (norm_sum_le_of_forall_le_of_nonneg (by positivity : 0 ≤ ε/2) ?_)
+    refine lt_of_le_of_lt (norm_sum_le_of_forall_le_of_nonneg (by positivity : 0 ≤ ε / 2) ?_)
       (half_lt_self he)
     intro t hts
     have hx : ‖x t‖ < δ ∨ ‖y (s \ t)‖ < δ := by
       by_contra! hn
-      exact ht ⟨(t,s \ t),⟨hn.1.not_gt,hn.2.not_gt⟩,Finset.union_sdiff_of_subset
+      exact ht ⟨(t, s \ t), ⟨hn.1.not_gt, hn.2.not_gt⟩, Finset.union_sdiff_of_subset
         (Finset.mem_powerset.mp hts)⟩
     refine (norm_mul_le _ _).trans ?_
     have hδ : δ * (‖x‖ + ‖y‖ + 1) = ε / 2 := div_mul_cancel₀ _ (by positivity)
-    rcases hx with hx|hy
+    rcases hx with hx | hy
     · refine le_trans ?_ hδ.le
       exact mul_le_mul hx.le ((estimate y _).trans (by linarith [norm_nonneg x]))
         (norm_nonneg _) hd.le
@@ -80,7 +80,7 @@ structure Tests (R : Type) [NormedCommRing R] where
   inj : ∀ i, Function.Injective (res i)
   cont : ∀ i, Continuous (res i)
   dc : ∀ i, Continuous (d i)
-  rule : ∀ i x y, d i (x*y) = res i x * d i y + d i x * res i y
+  rule : ∀ i x y, d i (x * y) = res i x * d i y + d i x * res i y
 
 attribute [instance] Tests.ring
 variable (G : Tests R)
@@ -91,17 +91,17 @@ def constraints : AddSubgroup (Family R) where
   add_mem' := by
     intro x y hx hy i s hi
     change G.res i (x _ + y _) = G.d i (x s + y s)
-    rw [map_add,map_add,hx i s hi,hy i s hi]
+    rw [map_add, map_add, hx i s hi, hy i s hi]
   neg_mem' := by
     intro x hx i s hi
     change G.res i (-x _) = G.d i (-x s)
-    rw [map_neg,map_neg,hx i s hi]
+    rw [map_neg, map_neg, hx i s hi]
 
 theorem closed : IsClosed (constraints G : Set (Family R)) := by
   have he (s : Finset ℕ) : Continuous (fun x : Family R ↦ x s) := by
-    let ev : Family R →+ R := ⟨⟨fun x ↦ x s,rfl⟩,fun _ _ ↦ rfl⟩
+    let ev : Family R →+ R := ⟨⟨fun x ↦ x s, rfl⟩, fun _ _ ↦ rfl⟩
     exact AddMonoidHomClass.continuous_of_bound ev 1 (fun x ↦ by rw [one_mul]; exact estimate x s)
-  simp only [constraints,AddSubgroup.coe_set_mk,Set.ofPred_forall]
+  simp only [constraints, AddSubgroup.coe_set_mk, Set.ofPred_forall]
   exact isClosed_iInter fun i ↦ isClosed_iInter fun s ↦ isClosed_iInter fun _ ↦
     isClosed_eq ((G.cont i).comp (he _)) ((G.dc i).comp (he _))
 
@@ -109,7 +109,7 @@ theorem conv_mem (x y : constraints G) : conv x.val y.val ∈ constraints G := b
   intro i s hi
   change G.res i (∑ t ∈ (insert i s).powerset, x.val t * y.val (insert i s \ t)) =
     G.d i (∑ t ∈ s.powerset, x.val t * y.val (s \ t))
-  rw [Finset.sum_powerset_insert hi,map_add,map_sum,map_sum,map_sum,← Finset.sum_add_distrib]
+  rw [Finset.sum_powerset_insert hi, map_add, map_sum, map_sum, map_sum, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl ?_
   intro t ht
   have hit : i ∉ t := fun h ↦ hi (Finset.mem_powerset.mp ht h)
@@ -119,8 +119,8 @@ theorem conv_mem (x y : constraints G) : conv x.val y.val ∈ constraints G := b
     by_cases ha : a = i
     · subst a; simp [hi]
     simp [ha]
-  rw [Finset.insert_sdiff_of_notMem s hit,eq,map_mul,map_mul,
-    y.property i _ his,x.property i _ hit,G.rule]
+  rw [Finset.insert_sdiff_of_notMem s hit, eq, map_mul, map_mul,
+    y.property i _ his, x.property i _ hit, G.rule]
 
 end ScottishThirty.Graph
 end

@@ -28,7 +28,7 @@ structure Shift (φ : R →+* T) (t s : R) where
   fraction : φ s * r = φ t
   num : ‖φ t‖ ≤ 1
   den : ‖φ s‖ = 1
-  shift : ∀ a ∈ W, ∃ (n : ℕ) (b : R), ‖b‖ ≤ ‖a‖ ∧ φ b * r^n = a
+  shift : ∀ a ∈ W, ∃ (n : ℕ) (b : R), ‖b‖ ≤ ‖a‖ ∧ φ b * r ^ n = a
 
 variable [IsUltrametricDist R] [IsUltrametricDist T] {φ : R →+* T} {t s : R}
 
@@ -37,7 +37,7 @@ theorem onSeries_indet (hc : Continuous φ) : onSeries hc (indet R) = indet T :=
   rfl
 
 theorem term_mem (a : R) (j : ℕ) : const R a * indet R ^ j ∈ finiteSeries ⊤ := by
-  refine ⟨fun n => Subring.mem_top _, j+1, fun n hn => ?_⟩
+  refine ⟨fun n ↦ Subring.mem_top _, j + 1, fun n hn ↦ ?_⟩
   simp only [atTerm, Subring.coe_mul, SubmonoidClass.coe_pow, const_val, indet_val,
     MvPowerSeries.coeff_C_mul, MvPowerSeries.coeff_X_pow,
     (Finsupp.single_injective (0 : Fin 1)).eq_iff]
@@ -74,8 +74,8 @@ theorem lift_polynomial (hc : Continuous φ) (y : Series T) (hy : y ∈ finiteSe
       gauss T (relation (φ t) (φ s)) ∣ onSeries hc x - y := by
   let v := gauss T (relation (φ t) (φ s))
   let π := Ideal.Quotient.mk (Ideal.span {v})
-  choose n b hb he using fun j => H.shift _ (hy.1 j)
-  let x (j : ℕ) := const R (b j) * indet R ^ (n j+j)
+  choose n b hb he using fun j ↦ H.shift _ (hy.1 j)
+  let x (j : ℕ) := const R (b j) * indet R ^ (n j + j)
   have hterm (j : ℕ) : π (onSeries hc (x j)) =
       π (const T (atTerm y j) * indet T ^ j) := by
     dsimp only [x]
@@ -83,14 +83,14 @@ theorem lift_polynomial (hc : Continuous φ) (y : Series T) (hy : y ∈ finiteSe
     rw [map_mul, onSeries_const, map_pow, onSeries_indet, map_mul, map_pow, hr,
       pow_add, ← mul_assoc, ← map_pow, ← map_mul, ← map_pow, ← map_mul, he,
       map_mul, map_pow, hr]
-  obtain ⟨N,hN⟩ := finite_expansion hy
-  refine ⟨∑ j ∈ Finset.range N, x j, AddSubgroup.sum_mem _ (fun j _ => term_mem _ _), ?_, ?_⟩
-  · exact norm_sum_le_of_forall_le_of_nonneg (norm_nonneg _) fun j _ =>
+  obtain ⟨N, hN⟩ := finite_expansion hy
+  refine ⟨∑ j ∈ Finset.range N, x j, AddSubgroup.sum_mem _ (fun j _ ↦ term_mem _ _), ?_, ?_⟩
+  · exact norm_sum_le_of_forall_le_of_nonneg (norm_nonneg _) fun j _ ↦
       (term_norm _ _).trans ((hb j).trans (term_bound y j))
   · apply Ideal.mem_span_singleton.mp
     apply Ideal.Quotient.eq.mp
     change π (onSeries hc _) = π y
-    rw [map_sum, map_sum, Finset.sum_congr rfl (fun j _ => hterm j), ← map_sum, ← hN]
+    rw [map_sum, map_sum, Finset.sum_congr rfl (fun j _ ↦ hterm j), ← map_sum, ← hN]
 
 /-- All dense-series hypotheses of the comparison theorem follow from
 a coefficient shift, injectivity, and a Laurent relation. -/
@@ -100,12 +100,12 @@ theorem reduction [NormMulClass T] (hc : Continuous φ) (hi : Function.Injective
       (finiteSeries ⊤) (finiteSeries H.W) := by
   refine ⟨dense_finiteSeries (by simp), dense_finiteSeries H.dense, ?_, ?_,
     H.lift_polynomial hc, ?_⟩
-  · rintro x ⟨-,N,hN⟩
-    refine ⟨fun n => ?_, N, fun n hn => ?_⟩
+  · rintro x ⟨-, N, hN⟩
+    refine ⟨fun n ↦ ?_, N, fun n hn ↦ ?_⟩
     · rw [term_map]; exact H.maps _
     · rw [term_map, hN n hn, map_zero]
-  · rintro y ⟨hy,N,hN⟩
-    refine ⟨?_,N+1,?_⟩
+  · rintro y ⟨hy, N, hN⟩
+    refine ⟨?_, N + 1, ?_⟩
     · intro n
       cases n with
       | zero =>
@@ -114,10 +114,10 @@ theorem reduction [NormMulClass T] (hc : Continuous φ) (hi : Function.Injective
       | succ n =>
         rw [term_graph_succ]
         exact H.W.sub_mem (H.W.mul_mem (H.maps t) (hy _)) (H.W.mul_mem (H.maps s) (hy _))
-    · rintro (_|n) hn
+    · rintro (_ | n) hn
       · omega
       · rw [term_graph_succ, hN _ (by omega), hN n (by omega), mul_zero, mul_zero, sub_self]
-  · exact fun x hx => polynomial_cancel hc hi h H.num H.den (finite_polynomial hx)
+  · exact fun x hx ↦ polynomial_cancel hc hi h H.num H.den (finite_polynomial hx)
 
 end Shift
 
@@ -132,7 +132,7 @@ theorem Square.Strict.annulus_of_shift [NormOneClass C]
     (hC : IsPowMul (norm : C → ℝ)) (hg : ∀ x, ‖S.g x‖ ≤ ‖x‖)
     (hi : Function.Injective S.g) (u : A) (shift : Shift S.g (S.r u) 1) :
     H.annulusTest u := by
-  have hD : IsPowMul (norm : D → ℝ) := fun x _ _ => norm_pow x _
+  have hD : IsPowMul (norm : D → ℝ) := fun x _ _ ↦ norm_pow x _
   have hred := shift.reduction H.cg hi (Or.inr rfl)
   rw [map_one] at hred
   exact H.annulus_of_reduction hC hD hg u hred
@@ -142,7 +142,7 @@ theorem Square.Strict.disc_of_shift [NormOneClass B]
     (hB : IsPowMul (norm : B → ℝ)) (hf : ∀ x, ‖S.f x‖ ≤ ‖x‖)
     (hi : Function.Injective S.f) (u : A) (shift : Shift S.f 1 (S.l u)) :
     H.discTest u := by
-  have hD : IsPowMul (norm : D → ℝ) := fun x _ _ => norm_pow x _
+  have hD : IsPowMul (norm : D → ℝ) := fun x _ _ ↦ norm_pow x _
   have hred := shift.reduction H.cf hi (Or.inl rfl)
   rw [map_one] at hred
   exact H.disc_of_reduction hB hD hf u hred

@@ -18,7 +18,7 @@ attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGro
 
 /-- If the trace test holds, the canonical completed pair itself
 presents an affinoid perfectoid space. -/
-theorem perfectoid_total {B : ℕ → CommAlgCat.FiniteEtale.{0} R} (t : ∀ n, B n ⟶ B (n+1))
+theorem perfectoid_total {B : ℕ → CommAlgCat.FiniteEtale.{0} R} (t : ∀ n, B n ⟶ B (n + 1))
     (hs : ∀ n, Function.Surjective (adicMap S (t n)).left.hom.base)
     {π : R} (hπ : IsPseudoUniformizer π)
     (hc : TraceCriterion p (fun i ↦ ↥(B i).obj) (ringMap t)) :
@@ -37,9 +37,9 @@ theorem perfectoid_total {B : ℕ → CommAlgCat.FiniteEtale.{0} R} (t : ∀ n, 
 small analytic étale site. Whenever its completed pair is sheafy,
 the actual adic target represents the same functor. A passing trace
 test supplies such a target with a perfectoid coordinate ring. -/
-theorem completed_frames (L : ℕ → AbSheaf (S := S)) (f : ∀ n, L (n+1) ⟶ L n)
+theorem completed_frames (L : ℕ → AbSheaf (S := S)) (f : ∀ n, L (n + 1) ⟶ L n)
     (h : CofinalFree L p) (hq : ∀ n, IsReductionQuotient (f n) p n) :
-    ∃ (B : ℕ → CommAlgCat.FiniteEtale.{0} R) (t : ∀ n, B n ⟶ B (n+1))
+    ∃ (B : ℕ → CommAlgCat.FiniteEtale.{0} R) (t : ∀ n, B n ⟶ B (n + 1))
       (hs : ∀ n, Function.Surjective (adicMap S (t n)).left.hom.base)
       (_ : MorphismFamily.presheaf S t ≅ FrameFamily.presheaf L f p),
       (∀ n, AdicSpace.IsFiniteEtale (Affinoid.adic S (B n)).hom ∧
@@ -56,11 +56,11 @@ theorem completed_frames (L : ℕ → AbSheaf (S := S)) (f : ∀ n, L (n+1) ⟶ 
           ∃ hT : IsSheafyForEveryPresentation (totalPair t S hs hπ).plus,
             IsPerfectoidAffinoid p (ofPair (totalPair t S hs hπ) hT).obj ∧
             Nonempty (TotalMaps.presheaf S t hs hπ hT ≅ FrameFamily.presheaf L f p)) := by
-  obtain ⟨B,t,hs,φ,hn,hc,hb,ht,hcrit⟩ := cofinal_quotient_frame_tower S L f h hq
+  obtain ⟨B, t, hs, φ, hn, hc, hb, ht, hcrit⟩ := cofinal_quotient_frame_tower S L f h hq
   let e := frameFamiliesIso S t L f φ hc hn
-  refine ⟨B,t,hs,e,hb,ht,fun hπ ↦ ⟨hcrit hπ,fun hT ↦ ⟨
+  refine ⟨B, t, hs, e, hb, ht, fun hπ ↦ ⟨hcrit hπ, fun hT ↦ ⟨
     Presieve.isSheaf_iso _ (adicAllIso S t hs hπ hT ≪≫ e).symm (FrameFamily.isSheaf L f p),
-    ⟨adicAllIso S t hs hπ hT ≪≫ e⟩⟩,fun c ↦ ?_⟩⟩
+    ⟨adicAllIso S t hs hπ hT ≪≫ e⟩⟩, fun c ↦ ?_⟩⟩
   exact ⟨sheafyTotal S t hs hπ c, perfectoid_total S t hs hπ c,
     ⟨adicAllIso S t hs hπ _ ≪≫ e⟩⟩
 

@@ -25,7 +25,7 @@ private theorem sum_mem_tuple {z : Λ → P} (hz : z ∈ collision t) :
   intro g
   funext i
   unfold orbitSum turn
-  rw [Finset.sum_apply,Finset.sum_apply,Finset.smul_sum]
+  rw [Finset.sum_apply, Finset.sum_apply, Finset.smul_sum]
   exact Fintype.sum_equiv (Equiv.mulLeft g) _ _ fun h ↦ by
     simp [mul_smul]
 
@@ -35,18 +35,18 @@ private theorem trace_mem (q : Ideal A) (z : Λ → P)
     ∃ w ∈ q.map (algebraMap A (tuples A G t)), w.val = orbitSum G z := by
   refine Submodule.smul_induction_on hz ?_ ?_
   · intro a ha b hb
-    let u : tuples A G t := ⟨orbitSum G b,sum_mem_tuple A G ht hb⟩
+    let u : tuples A G t := ⟨orbitSum G b, sum_mem_tuple A G ht hb⟩
     refine ⟨algebraMap A (tuples A G t) a * u,
-      Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ ha),?_⟩
+      Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ ha), ?_⟩
     change algebraMap A (Λ → P) a * orbitSum G b = orbitSum G (a • b)
     rw [← Algebra.smul_def]
     unfold orbitSum
     rw [Finset.smul_sum]
     exact Finset.sum_congr rfl fun g _ ↦ funext fun i ↦ (smul_comm g a (b (g⁻¹ • i))).symm
-  · rintro a b ⟨u,hu,he⟩ ⟨v,hv,hf⟩
-    refine ⟨u+v,Ideal.add_mem _ hu hv,?_⟩
+  · rintro a b ⟨u, hu, he⟩ ⟨v, hv, hf⟩
+    refine ⟨u + v, Ideal.add_mem _ hu hv, ?_⟩
     change u.val + v.val = _
-    rw [he,hf]
+    rw [he, hf]
     unfold orbitSum
     rw [← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun g _ ↦ funext fun i ↦
@@ -63,25 +63,25 @@ theorem horizontal_tuple [Fintype Λ] [Algebra.IsInvariant A P G]
     (hm : ∀ i, t i ∈ (q.map (algebraMap A P)).radical) :
     ∃ n : ℕ, 0 < n ∧ (n : tuples A G t) * rootsTuple A G t ht ∈
       q.map (algebraMap A (tuples A G t)) := by
-  obtain ⟨n,hn,hn'⟩ := collision_multiple t hP hS _ (orbit_torsion G hi q hP) hm
-  have hx : (n:P) • t ∈ q • ((collision t).toSubmodule.restrictScalars A) := by
+  obtain ⟨n, hn, hn'⟩ := collision_multiple t hP hS _ (orbit_torsion G hi q hP) hm
+  have hx : (n : P) • t ∈ q • ((collision t).toSubmodule.restrictScalars A) := by
     rw [← Ideal.smul_restrictScalars]
     exact hn'
-  obtain ⟨w,hw,he⟩ := trace_mem G ht q _ hx
-  refine ⟨Fintype.card G * n,Nat.mul_pos Fintype.card_pos hn,?_⟩
-  have hg (g : G) : turn g ((n:P) • t) = (n:P) • t := by
+  obtain ⟨w, hw, he⟩ := trace_mem G ht q _ hx
+  refine ⟨Fintype.card G * n, Nat.mul_pos Fintype.card_pos hn, ?_⟩
+  have hg (g : G) : turn g ((n : P) • t) = (n : P) • t := by
     funext i
-    have hgn : g • (n:P) = n := map_natCast (MulSemiringAction.toRingHom G P g) n
-    simp [turn,smul_mul',ht,hgn]
-  have ee : w = (↑(Fintype.card G*n) : tuples A G t) * rootsTuple A G t ht := by
+    have hgn : g • (n : P) = n := map_natCast (MulSemiringAction.toRingHom G P g) n
+    simp [turn, smul_mul', ht, hgn]
+  have ee : w = (↑(Fintype.card G * n) : tuples A G t) * rootsTuple A G t ht := by
     apply Subtype.ext
     rw [he]
     unfold orbitSum
-    simp only [hg,Finset.sum_const,Finset.card_univ]
+    simp only [hg, Finset.sum_const, Finset.card_univ]
     funext i
-    change (Fintype.card G • ((n:P) • t)) i =
-      ((Fintype.card G*n:ℕ) : Λ → P) i * t i
-    simp [nsmul_eq_mul,mul_assoc]
+    change (Fintype.card G • ((n : P) • t)) i =
+      ((Fintype.card G * n : ℕ) : Λ → P) i * t i
+    simp [nsmul_eq_mul, mul_assoc]
   exact ee ▸ hw
 
 end ScottishTwenty.Ordinary

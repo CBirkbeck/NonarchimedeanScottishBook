@@ -44,14 +44,14 @@ theorem no_local_factor (t : A) (ht : (f t).snd ≠ 0)
   let _ := isTopologicalRing_locUniformSpace P q.num q.den _ q.hasDenominatorPower
   intro v hv hvu
   let F := dualEval hAp ρ hρ f hc hf
-  obtain ⟨g,⟨hg,hu⟩,_⟩ := F.extend_unique q hx
+  obtain ⟨g, ⟨hg, hu⟩, _⟩ := F.extend_unique q hx
   have hcont := hg.comp hv
   have hz := derivation_vanishes p (g.comp v) (TrivSqZeroExt.continuous_fst.comp hcont)
     (TrivSqZeroExt.continuous_snd.comp hcont) (u t)
   apply ht
   have he : g (v (u t)) = f t := by
     change (g.comp (v.comp u)) t = F.f t
-    rw [hvu,hu]
+    rw [hvu, hu]
   rw [← he]
   exact hz
 

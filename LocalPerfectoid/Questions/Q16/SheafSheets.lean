@@ -37,7 +37,7 @@ theorem local_factor {P R T : Cᵒᵖ ⥤ Type 1} (e : R ⟶ T) (f : P ⟶ T)
       (NatTrans.congr_app (toSheafify_naturality J f) (op X)) x).symm
   refine J.transitive (Presheaf.imageSieve_mem J (toSheafify J R) y) _ ?_
   intro Y g hg
-  obtain ⟨z,hz⟩ := hg
+  obtain ⟨z, hz⟩ := hg
   have h' : (toSheafify J T).app _ (e.app (op Y) z) =
       (toSheafify J T).app _ (T.map g.op (f.app _ x)) := by
     have h₁ := ConcreteCategory.congr_hom
@@ -48,10 +48,10 @@ theorem local_factor {P R T : Cᵒᵖ ⥤ Type 1} (e : R ⟶ T) (f : P ⟶ T)
         ((toSheafify J T).naturality_apply g.op (f.app _ x)).symm)))
   refine J.superset_covering ?_ (Presheaf.equalizerSieve_mem J (toSheafify J T) _ _ h')
   intro Z k hk
-  refine ⟨R.map k.op z,?_⟩
+  refine ⟨R.map k.op z, ?_⟩
   change T.map k.op (e.app _ z) = T.map k.op (T.map g.op (f.app _ x)) at hk
   change e.app _ _ = T.map (k ≫ g).op (f.app _ x)
-  rw [op_comp,T.map_comp,ConcreteCategory.comp_apply]
+  rw [op_comp, T.map_comp, ConcreteCategory.comp_apply]
   exact (e.naturality_apply k.op z).trans hk
 
 variable {B : C} {T : Set ℕ → C} (c : ∀ S, T S ⟶ B) (I : Sys)
@@ -59,15 +59,15 @@ variable {B : C} {T : Set ℕ → C} (c : ∀ S, T S ⟶ B) (I : Sys)
 def generated : Sieve B where
   arrows Y f := ∃ (S : Set ℕ) (_ : S ∈ I) (k : Y ⟶ T S), k ≫ c S = f
   downward_closed := by
-    rintro Y Z f ⟨S,hS,k,rfl⟩ g
-    exact ⟨S,hS,g ≫ k,Category.assoc ..⟩
+    rintro Y Z f ⟨S, hS, k, rfl⟩ g
+    exact ⟨S, hS, g ≫ k, Category.assoc ..⟩
 
 def sub : Subfunctor (rep B) where
   obj _ := {f | generated c I f.down}
   map g := fun _ hf ↦ (generated c I).downward_closed hf g.unop
 
 def toSub {S : Set ℕ} (hS : S ∈ I) : rep (T S) ⟶ (sub c I).toFunctor where
-  app Y := TypeCat.ofHom fun f ↦ ⟨⟨f.down ≫ c S⟩,S,hS,f.down,rfl⟩
+  app Y := TypeCat.ofHom fun f ↦ ⟨⟨f.down ≫ c S⟩, S, hS, f.down, rfl⟩
   naturality Y Z g := by
     apply ConcreteCategory.hom_ext
     intro x
@@ -79,7 +79,7 @@ theorem toSub_comp {S : Set ℕ} (hS : S ∈ I) :
 theorem pre_ext {Y : Cᵒᵖ ⥤ Type 1} (f g : (sub c I).toFunctor ⟶ Y)
     (h : ∀ S, ∀ hS : S ∈ I, toSub c I hS ≫ f = toSub c I hS ≫ g) : f = g := by
   ext X x
-  obtain ⟨S,hS,k,hk⟩ := x.property
+  obtain ⟨S, hS, k, hk⟩ := x.property
   have e : (toSub c I hS).app X ⟨k⟩ = x := Subtype.ext (ULift.ext hk)
   exact (congrArg (f.app X) e.symm).trans
     ((ConcreteCategory.congr_hom (NatTrans.congr_app (h S hS) X) ⟨k⟩).trans (congrArg (g.app X) e))
@@ -91,7 +91,7 @@ theorem post_ext {Y : Sheaf J (Type 1)}
   apply ((sheafificationAdjunction J (Type 1)).homEquiv _ _).injective
   apply pre_ext c I
   intro S hS
-  rw [← Adjunction.homEquiv_naturality_left,← Adjunction.homEquiv_naturality_left]
+  rw [← Adjunction.homEquiv_naturality_left, ← Adjunction.homEquiv_naturality_left]
   exact congrArg _ (h S hS)
 
 theorem covering_if_factors {S : Set ℕ} (l : (sheaf J).obj (rep (T S)) ⟶
@@ -101,7 +101,7 @@ theorem covering_if_factors {S : Set ℕ} (l : (sheaf J).obj (rep (T S)) ⟶
   refine J.superset_covering ?_ (local_factor J (sub c I).ι (uliftYoneda.{1}.map (c S)) l h
     (X := T S) ⟨𝟙 _⟩)
   intro Y g hg
-  obtain ⟨z,hz⟩ := hg
+  obtain ⟨z, hz⟩ := hg
   have h' : z.val.down = g ≫ 𝟙 (T S) ≫ c S := congrArg ULift.down hz
   rw [Category.id_comp] at h'
   change generated c I (g ≫ c S)
@@ -122,10 +122,10 @@ def sheets (closed : ∀ S, (generated c I).pullback (c S) ∈ J (T S) → S ∈
     (IsPushout.of_hasPushout (sub c I).ι (sub c I).ι)).map (sheaf J)
   test S := by
     constructor
-    · rintro ⟨l,hl⟩
+    · rintro ⟨l, hl⟩
       exact closed S (covering_if_factors J c I l hl)
     · intro hS
-      exact ⟨(sheaf J).map (toSub c I hS),((sheaf J).map_comp _ _).symm⟩
+      exact ⟨(sheaf J).map (toSub c I hS), ((sheaf J).map_comp _ _).symm⟩
   cover f g h := post_ext J c I f g (fun S hS ↦ h S hS _ ((sheaf J).map_comp _ _).symm)
 
 end ScottishSixteen.Support.Site

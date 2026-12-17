@@ -25,20 +25,20 @@ theorem dvd_of_inside {B : Type} [CommRing B] [TopologicalSpace B]
     (hu : IsTopologicallyNilpotent (u : A)) (x y : A)
     (j : A →+* B) (hj : Inside (x * ↑u⁻¹) j)
     (m : ℕ) (hm : m ≠ 0)
-    (h : ∀ n : ℕ, ∃ a b : A, IsPowerBounded b ∧ (y - x*a)^m = (x^n)^m*b) :
+    (h : ∀ n : ℕ, ∃ a b : A, IsPowerBounded b ∧ (y - x * a) ^ m = (x ^ n) ^ m * b) :
     x ∣ y := by
   let I : Ideal A := Ideal.span {x}
   have : IsNoetherianType A := isNoetherianType_iff_isStronglyNoetherian.mpr inferInstance
   let _ : UniformSpace (A ⧸ I) := IsTopologicalAddGroup.rightUniformSpace _
   have : IsUniformAddGroup (A ⧸ I) := isUniformAddGroup_of_addCommGroup
-  obtain ⟨hc,ht⟩ := IsNoetherianType.completeSpace_quotient I
+  obtain ⟨hc, ht⟩ := IsNoetherianType.completeSpace_quotient I
   have hx : Ideal.Quotient.mk I x = 0 :=
     Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_singleton _))
-  obtain ⟨k,⟨hk,he⟩,_⟩ := hj.2.2 (A ⧸ I) (Ideal.Quotient.mk I)
+  obtain ⟨k, ⟨hk, he⟩, _⟩ := hj.2.2 (A ⧸ I) (Ideal.Quotient.mk I)
     (QuotientRing.isOpenQuotientMap_mk I).continuous (by
       rw [map_mul, hx, zero_mul]; exact isPowerBounded_zero)
   choose a b hb hpow using h
-  let z (n : ℕ) := j ((y - x*a n) * (↑u⁻¹ : A)^n)
+  let z (n : ℕ) := j ((y - x * a n) * (↑u⁻¹ : A) ^ n)
   have hz (n : ℕ) : IsPowerBounded (z n) := by
     apply (isPowerBounded_pow_iff hm).mp
     have heq : z n ^ m = ((j (x * ↑u⁻¹)) ^ n) ^ m * j (b n) := by
@@ -62,14 +62,14 @@ theorem dvd_of_inside {B : Type} [CommRing B] [TopologicalSpace B]
 
 /-- A necessary condition for stable uniformity of a strongly noetherian Tate ring. -/
 theorem dvd_of_stable [IsStablyUniform A] (x y : A) (m : ℕ) (hm : m ≠ 0)
-    (h : ∀ n : ℕ, ∃ a b : A, IsPowerBounded b ∧ (y - x*a)^m = (x^n)^m*b) :
+    (h : ∀ n : ℕ, ∃ a b : A, IsPowerBounded b ∧ (y - x * a) ^ m = (x ^ n) ^ m * b) :
     x ∣ y := by
   classical
   obtain ⟨P⟩ := IsHuberRing.nonempty_pairOfDefinition (A := A)
-  obtain ⟨π,hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+  obtain ⟨π, hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
   let u := hπ.isUnit.unit
   let f : A := x * ↑u⁻¹
-  let T : Finset A := {f,1}
+  let T : Finset A := {f, 1}
   have hT : IsOpen (Ideal.span (T : Set A) : Set A) := by
     rw [(Ideal.eq_top_iff_one _).mpr (Ideal.subset_span (show (1 : A) ∈ (T : Set A) by simp [T]))]
     exact isOpen_univ

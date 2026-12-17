@@ -13,7 +13,6 @@ namespace ScottishTwentySeven
 open TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition
 open _root_.MvPowerSeries TauCeti.MvPowerSeries
 
-
 variable {K R : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   [NormedCommRing R] [NormedAlgebra K R] [IsUltrametricDist R] [CompleteSpace R]
   [IsTateRing R]
@@ -31,7 +30,7 @@ private theorem uniform_relation (hA : IsAffinoidAlgebra K R) (P : PairOfDefinit
   let := P.isUniformAddGroup_locUniformSpace T s (Localization.Away s) hden
   let := P.isTopologicalRing_locUniformSpace T s (Localization.Away s) hden
   let e := rationalQuotientRingEquiv P T s (Localization.Away s) hden f
-    (fun i ↦ Set.mem_insert_of_mem _ ⟨i,rfl⟩) (fun _ ↦ Set.mem_insert_iff.mp)
+    (fun i ↦ Set.mem_insert_of_mem _ ⟨i, rfl⟩) (fun _ ↦ Set.mem_insert_iff.mp)
     (by change Ideal.span (insert s (insert s (Set.range f))) = ⊤; rwa [Set.insert_idem]) hcl
   have he : Continuous e := continuous_rationalQuotientRingEquiv ..
   have he' : Continuous e.symm := continuous_rationalQuotientRingEquiv_symm ..
@@ -57,7 +56,7 @@ theorem stable_of_uniform_fraction (hA : IsAffinoidAlgebra K R)
   have ht : ∀ i, f i ∈ (T : Set R) := fun i ↦ ((Fintype.equivFin T).symm i).property
   have hs : ∀ a ∈ (T : Set R), a ∈ Set.range f := by
     intro a ha
-    refine ⟨Fintype.equivFin T ⟨a,ha⟩,?_⟩
+    refine ⟨Fintype.equivFin T ⟨a, ha⟩, ?_⟩
     simp [f]
   have hspan : Ideal.span (insert s (T : Set R)) = ⊤ :=
     eq_top_mono (Ideal.span_mono (Set.subset_insert s _)) (IsTateRing.eq_top_of_isOpen hT)

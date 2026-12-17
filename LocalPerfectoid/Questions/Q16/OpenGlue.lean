@@ -18,7 +18,6 @@ open CategoryTheory CategoryTheory.Limits TauCeti
 open TopologicalSpace
 open scoped Classical
 
-
 section Binary
 
 variable {X U : AdicSpace.{0}} (a b : U ⟶ X)
@@ -29,7 +28,8 @@ def two : GlueData'.{0} PreAdicSpace.{0} where
   U _ := X.obj
   V _ _ _ := U.obj
   f i _ _ := if i then b.hom else a.hom
-  f_mono := by intro i j h; cases i <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> infer_instance
+  f_mono := by intro i j h; cases i <;> simp only [Bool.false_eq_true,
+                 ↓reduceIte] <;> infer_instance
   f_hasPullback := by
     intro i j k hij hik
     cases i <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> infer_instance
@@ -47,17 +47,16 @@ def data : PreAdicSpace.GlueData.{0} where
     cases i <;> cases j <;>
       simp [GlueData.ofGlueData', GlueData'.f', two] <;> infer_instance
 
-
 /-- Glue two copies along the indicated open embeddings. -/
-def space : AdicSpace.{0} := ⟨(data a b).toGlueData.glued, (data a b).isAdic_glued_iff.mpr fun _ ↦ X.property⟩
+def space : AdicSpace.{0} := ⟨(data a b).toGlueData.glued, (data a b).isAdic_glued_iff.mpr fun _ ↦
+    X.property⟩
 
 def inc (i : Bool) : X ⟶ space a b := ObjectProperty.homMk ((data a b).toGlueData.ι i)
 
 instance (i : Bool) : PreAdicSpace.IsOpenImmersion (inc a b i).hom :=
   (data a b).ι_isOpenImmersion i
 
-
-def overlap (i j : Bool) (h : i ≠ j) : U.obj ≅ (data a b).V (i,j) :=
+def overlap (i j : Bool) (h : i ≠ j) : U.obj ≅ (data a b).V (i, j) :=
   eqToIso (by simp [data, GlueData.ofGlueData', two, h])
 
 @[reassoc] theorem overlap_f (i j : Bool) (h : i ≠ j) :
@@ -89,7 +88,6 @@ theorem condition : a ≫ inc a b false = b ≫ inc a b true :=
 theorem pb : IsPullback a b (inc a b false) (inc a b true) :=
   IsPullback.of_map PreAdicSpace.isAdic.ι (condition a b) (pre_pb a b)
 
-
 theorem pre_po : IsPushout a.hom b.hom (inc a b false).hom (inc a b true).hom := by
   apply IsPushout.mk' (pre_pb a b).w
   · intro Y f g hf hg
@@ -103,7 +101,7 @@ theorem pre_po : IsPushout a.hom b.hom (inc a b false).hom (inc a b true).hom :=
     let k : Bool → (X.obj ⟶ Y) := fun i ↦ if i then g else f
     have he : ∀ p : Bool × Bool, (data a b).diagram.fst p ≫ k p.1 =
         (data a b).diagram.snd p ≫ k p.2 := by
-      rintro ⟨i,j⟩
+      rintro ⟨i, j⟩
       change (data a b).f i j ≫ k i = ((data a b).t i j ≫ (data a b).f j i) ≫ k j
       by_cases hij : i = j
       · subst j
@@ -122,7 +120,6 @@ theorem pre_po : IsPushout a.hom b.hom (inc a b false).hom (inc a b true).hom :=
 theorem po : IsPushout a b (inc a b false) (inc a b true) :=
   IsPushout.of_map PreAdicSpace.isAdic.ι (condition a b) (pre_po a b)
 
-
 theorem cover (x : (space a b).obj) : ∃ i : Bool, ∃ y : X.obj, (inc a b i).hom.base y = x :=
   (data a b).ι_jointly_surjective x
 
@@ -135,14 +132,13 @@ theorem compact [CompactSpace X.obj] : CompactSpace (space a b).obj := by
       Set.range (inc a b false).hom.base ∪ Set.range (inc a b true).hom.base := by
     refine Set.eq_univ_iff_forall.mpr ?_ |>.symm
     intro x
-    obtain ⟨i,y,hy⟩ := cover a b x
+    obtain ⟨i, y, hy⟩ := cover a b x
     cases i
-    · exact Or.inl ⟨y,hy⟩
-    · exact Or.inr ⟨y,hy⟩
+    · exact Or.inl ⟨y, hy⟩
+    · exact Or.inr ⟨y, hy⟩
   rw [h]
   exact (isCompact_range (inc a b false).hom.base.hom.continuous).union
     (isCompact_range (inc a b true).hom.base.hom.continuous)
-
 
 theorem intersection :
     Set.range (a.hom ≫ (inc a b false).hom).base =
@@ -217,7 +213,7 @@ variable {X Y : AdicSpace.{0}} (U V : Opens X.obj)
 theorem factor : (∃ l : X.restrict V ⟶ X.restrict U, l ≫ X.ofRestrict U = X.ofRestrict V) ↔
     V ≤ U := by
   constructor
-  · rintro ⟨l,h⟩ x hx
+  · rintro ⟨l, h⟩ x hx
     let v : (X.restrict V).obj := ⟨x, hx⟩
     have he : (l.hom.base v).val = x := by
       rw [← X.ofRestrict_base_apply U (l.hom.base v)]
@@ -255,7 +251,6 @@ theorem cover_ext {ι : Type*} (O : ι → Opens X.obj)
 
 end Opens
 
-
 section Stone
 
 open ScottishSixteen.Support
@@ -269,7 +264,7 @@ def locus (I : Sys) : Opens K := ⨆ S : I, bar S
 theorem bar_le_iff {I : Sys} (hI : SupportIdeal I) (S : Set ℕ) : bar S ≤ locus I ↔ S ∈ I := by
   constructor
   · intro h
-    obtain ⟨s,hs⟩ := (ultrafilter_isClosed_basic S).isCompact.elim_finite_subcover
+    obtain ⟨s, hs⟩ := (ultrafilter_isClosed_basic S).isCompact.elim_finite_subcover
       (fun A : I ↦ (bar A : Set K)) (fun A ↦ (bar A).isOpen)
       (fun _ hu ↦ Set.mem_iUnion.mpr (Opens.mem_iSup.mp (h hu)))
     have hm (t : Finset I) : (⋃ A ∈ t, (A : Set ℕ)) ∈ I := by
@@ -280,11 +275,12 @@ theorem bar_le_iff {I : Sys} (hI : SupportIdeal I) (S : Set ℕ) : bar S ≤ loc
         exact hI.union A.property ih
     apply hI.lower _ (hm s)
     intro n hn
-    obtain ⟨A,hA⟩ := Set.mem_iUnion.mp (@hs (pt n) (show S ∈ pt n from Ultrafilter.mem_pure.mpr hn))
-    obtain ⟨hAs,hnA⟩ := Set.mem_iUnion.mp hA
+    obtain ⟨A, hA⟩ := Set.mem_iUnion.mp
+      (@hs (pt n) (show S ∈ pt n from Ultrafilter.mem_pure.mpr hn))
+    obtain ⟨hAs, hnA⟩ := Set.mem_iUnion.mp hA
     exact Set.mem_iUnion.mpr ⟨A, Set.mem_iUnion.mpr ⟨hAs, Ultrafilter.mem_pure.mp hnA⟩⟩
   · intro h
-    exact le_iSup (fun A : I ↦ bar A) ⟨S,h⟩
+    exact le_iSup (fun A : I ↦ bar A) ⟨S, h⟩
 
 variable (F : Type) [NontriviallyNormedField F] [IsUltrametricDist F] [CompleteSpace F]
     (p : ℕ) [Fact p.Prime] [CharP F p] [TauCeti.Perfectoid.IsPerfectoidField p F]
@@ -307,7 +303,7 @@ instance (I : Sys) : PreAdicSpace.IsOpenImmersion (inclusion F p I).hom :=
 theorem onStone_le (U V : Opens K) : onStone F p U ≤ onStone F p V ↔ U ≤ V := by
   constructor
   · intro h t ht
-    obtain ⟨x,rfl⟩ := (points F p K).symm.surjective t
+    obtain ⟨x, rfl⟩ := (points F p K).symm.surjective t
     exact h (show x ∈ onStone F p U from ht)
   · exact fun h _ hx ↦ h hx
 
@@ -326,16 +322,15 @@ def sheets {I : Sys} (hI : SupportIdeal I) : Sheets (clopenProbe F p) I where
     refine cover_ext _ (fun A : I ↦ onStone F p (bar A))
       (fun A ↦ (onStone_le F p _ _).mpr ((bar_le_iff hI _).mpr A.property))
       (fun x hx ↦ ?_) f g (fun A ↦ h A A.property)
-    obtain ⟨A,hA⟩ := Opens.mem_iSup.mp (show (points F p K).symm x ∈ locus I from hx)
-    exact ⟨A,hA⟩
-
+    obtain ⟨A, hA⟩ := Opens.mem_iSup.mp (show (points F p K).symm x ∈ locus I from hx)
+    exact ⟨A, hA⟩
 
 theorem not_compact {I : Sys} (hI : SupportIdeal I) (hp : Set.univ ∉ I) :
     ¬ IsCompact (locus I : Set K) := by
   intro h
   have hd : Dense (locus I : Set K) := by
     apply Dense.mono _ (show DenseRange pt from denseRange_pure)
-    rintro _ ⟨n,rfl⟩
+    rintro _ ⟨n, rfl⟩
     apply (bar_le_iff hI _).mpr (hI.fin (Set.finite_singleton n))
     exact Ultrafilter.mem_pure.mpr rfl
   apply hp
@@ -371,10 +366,10 @@ theorem sheets_result {I : Sys} (hI : SupportIdeal I) :
       Z.left ≫ q = 𝟙 _ ∧ Z.right ≫ q = 𝟙 _ ∧
       UniversalQuotient (fun _ ↦ True) σ q := by
   refine ⟨(sheets F p hI).kernel, ?_⟩
-  obtain ⟨σ,hσ,hl,hr⟩ := interchange (inclusion F p I) (inclusion F p I)
+  obtain ⟨σ, hσ, hl, hr⟩ := interchange (inclusion F p I) (inclusion F p I)
     (𝟙 _) (Category.id_comp _) (Category.id_comp _)
-  obtain ⟨q,h₀,h₁,hq⟩ := untwisted (inclusion F p I) σ hl hr
-  exact ⟨σ,q,hσ,hl,hr,h₀,h₁,hq⟩
+  obtain ⟨q, h₀, h₁, hq⟩ := untwisted (inclusion F p I) σ hl hr
+  exact ⟨σ, q, hσ, hl, hr, h₀, h₁, hq⟩
 
 end Stone
 

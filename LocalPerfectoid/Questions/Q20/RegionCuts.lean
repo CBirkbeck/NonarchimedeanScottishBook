@@ -10,14 +10,13 @@ open TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.ValuationSpect
 open ScottishNine.LaurentTree TauCeti.Perfectoid ScottishNine.Laurent
 open scoped TauCeti.TopCommRingCat
 
-
 variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
     [CompleteSpace A] [T2Space A] [IsTateRing A] {P : PairOfDefinition A}
     (p : ℕ) [Fact p.Prime] [IsPerfectoidTateRing p A]
     {c : ℝ} (hc : 0 < c) (hc' : c < 1)
 
 variable (P : PairOfDefinition A) (π : Aˣ) (d : A) (n : ℕ → ℕ)
-    (hπ : IsTopologicallyNilpotent (π:A)) (hn : Monotone n)
+    (hπ : IsTopologicallyNilpotent (π : A)) (hn : Monotone n)
 
 /-- The actual Laurent annuli and the closed reduced quotient supply the
 base gluing data with the uniform bound c⁻², including empty pieces. -/
@@ -29,7 +28,7 @@ def cuts :
     letI := normE p hc hc' P π d n hπ
     letI := normF p hc hc' P π d n hπ
     BaseCuts (U P π d n) (V P π d n) (a P π d n) (z d)
-      (L P π d n hπ hn) (R P π d n hπ hn) (c⁻¹^2) := by
+      (L P π d n hπ hn) (R P π d n hπ hn) (c⁻¹ ^ 2) := by
   letI := normA p π hπ hc hc'
   letI := normZ p π hπ hc hc' d
   letI := normU p hc hc' P π d n hπ
@@ -53,10 +52,10 @@ def cuts :
     ?_ (fun i ↦ ratio π d (n i))
     (fun i ↦ (base_inside P π d (n i)).2.1) (fun i ↦ (base_exterior P π d (n i)).2.1)
     (fun i ↦ by rw [res_sectionMap]; exact base_overlap ..)
-    (π:A) hπ hc hc'
-    (fun i ↦ gauge_scale p π hπ hc hc' _ (outer_open P π d (n i)))
-    (fun i ↦ gauge_scale p π hπ hc hc' _ (inner_open P π d (n i)))
-    (fun i ↦ gauge_scale p π hπ hc hc' _ (edge_open P π d (n i)))
+    (π : A) hπ hc hc'
+    (fun i ↦ gaugeScale p π hπ hc hc' _ (outer_open P π d (n i)))
+    (fun i ↦ gaugeScale p π hπ hc hc' _ (inner_open P π d (n i)))
+    (fun i ↦ gaugeScale p π hπ hc hc' _ (edge_open P π d (n i)))
     (fun i ↦ rfl) (fun i ↦ rfl) (fun i ↦ res_apply (edge_inner P π d (n i)) _)
     (fun i ↦ gauge_pow p π hπ hc hc' _ (outer_open P π d (n i)))
     (fun i ↦ gauge_pow p π hπ hc hc' _ (inner_open P π d (n i)))

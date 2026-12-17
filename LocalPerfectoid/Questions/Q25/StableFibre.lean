@@ -35,7 +35,7 @@ theorem colimit_pow [IsReduced D] (n : ℕ) :
     | succ m ih =>
       rw [pow_succ', pow_succ' τ]
       exact congrArg τ ih
-  have hr (x : D) (hx : q 0 ∣ q x) : (0:D) ∣ (u.toRingHom ^ n) x := by
+  have hr (x : D) (hx : q 0 ∣ q x) : (0 : D) ∣ (u.toRingHom ^ n) x := by
     rw [map_zero, zero_dvd_iff] at hx
     rw [zero_dvd_iff, pow_apply]
     exact ((mem u n x).mp (Ideal.Quotient.eq_zero_iff_mem.mp hx)).eq_zero
@@ -61,7 +61,7 @@ def Test : Prop := TestAt u p (stabilizes u).choose
 
 variable [Algebra.FiniteType k D] [IsReduced D] [PerfectRing k p]
 
-theorem testAt_iff (n : ℕ) (hn : equations u n = equations u (n+1)) :
+theorem testAt_iff (n : ℕ) (hn : equations u n = equations u (n + 1)) :
     TestAt u p n ↔ Surjective (fun x : Tower u.toRingHom ↦ x ^ p) := by
   have := nontrivial u n
   have := reduced u n
@@ -137,7 +137,6 @@ theorem necessary (H : AffinoidLimit f.toRingHom p) : Condition hA f p := by
     zero_mul] at h
   exact h
 
-
 variable {I : Type} [Fintype I] (q : ↥(Disc.Tate I K) →ₐ[K] A)
     (hq : Surjective (q.powerBoundedMap (isAffinoidAlgebra_tate (K := K) (σ := I)) hA))
 
@@ -146,9 +145,9 @@ include hq in
 its reduced iterate image has no given distinguished presentation. A single
 iterate works for every integral element at a suitable precision. -/
 theorem simultaneous (H : Condition hA f p) :
-    ∃ w : powerBoundedSubring A, IsPseudoUniformizer (w:A) ∧ f (w:A) = w ∧
+    ∃ w : powerBoundedSubring A, IsPseudoUniformizer (w : A) ∧ f (w : A) = w ∧
       w ^ p ∣ (p : powerBoundedSubring A) ∧
-      ∃ n : ℕ, ∀ x, ∃ y, w^p ∣ (onPB ^ n) x - y^p := by
+      ∃ n : ℕ, ∀ x, ∃ y, w ^ p ∣ (onPB ^ n) x - y ^ p := by
   have := IsTateRing.of_normedAlgebra K A
   have D := Affinoid.data hA f p q hq
   let t (i : I) := q.powerBoundedMap (isAffinoidAlgebra_tate (K := K) (σ := I)) hA
@@ -158,7 +157,7 @@ theorem simultaneous (H : Condition hA f p) :
   let n := Finset.univ.sup m
   have hn (i : I) : m i ≤ n := Finset.le_sup (f := m) (Finset.mem_univ i)
   choose b hb using fun i ↦ D.surj ((τ ^ (n - m i)) (y i))
-  let e := fun i ↦ (onPB ^ n) (t i) - (b i)^p
+  let e := fun i ↦ (onPB ^ n) (t i) - (b i) ^ p
   have hzero (i : I) : r (e i) = 0 := by
     unfold e
     rw [map_sub, reduction_pow, map_pow, hb, ← map_pow, ← hy]

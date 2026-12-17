@@ -20,7 +20,7 @@ theorem free (π : R) (C : Type) [CommRing C] [Algebra R C] [Module.Free R C]
 
 theorem free_injective (π : R) [Module.Free R C]
     (hi : Function.Injective (algebraMap R C)) : FlatAt π C := by
-  rcases subsingleton_or_nontrivial C with h|h
+  rcases subsingleton_or_nontrivial C with h | h
   · have := hi.subsingleton
     intro D _ _ _
     have := (algebraMap R D).codomain_trivial
@@ -39,8 +39,8 @@ theorem trans (hf : FlatAt π S) (hg : FlatAt (algebraMap R S π) C) : FlatAt π
     Module.FaithfullyFlat.of_linearEquiv _ _
       (Algebra.TensorProduct.commRight R D S).symm.toLinearEquiv
   have he : algebraMap S E (algebraMap R S π) = algebraMap D E (algebraMap R D π) := by
-    change (algebraMap R S π) ⊗ₜ[R] (1:D) = (1:S) ⊗ₜ[R] algebraMap R D π
-    simpa only [Algebra.smul_def,mul_one] using (smul_tmul π (1:S) (1:D))
+    change (algebraMap R S π) ⊗ₜ[R] (1 : D) = (1 : S) ⊗ₜ[R] algebraMap R D π
+    simpa only [Algebra.smul_def, mul_one] using (smul_tmul π (1 : S) (1 : D))
   have : Module.FaithfullyFlat E (E ⊗[S] C) :=
     hg E (he.symm ▸ hD.map (algebraMap D E))
   let : Algebra D (E ⊗[S] C) :=
@@ -53,7 +53,7 @@ theorem trans (hf : FlatAt π S) (hg : FlatAt (algebraMap R S π) C) : FlatAt π
     (Algebra.TensorProduct.comm R C D).toRingEquiv
   have comm (d : D) : e (algebraMap E (E ⊗[S] C) (algebraMap D E d)) =
       algebraMap D (D ⊗[R] C) d := by
-    change d ⊗ₜ[R] ((1:S) • (1:C)) = d ⊗ₜ[R] (1:C)
+    change d ⊗ₜ[R] ((1 : S) • (1 : C)) = d ⊗ₜ[R] (1 : C)
     rw [one_smul]
   let u : (E ⊗[S] C) ≃ₗ[D] (D ⊗[R] C) :=
     { e.toAddEquiv with
@@ -61,7 +61,7 @@ theorem trans (hf : FlatAt π S) (hg : FlatAt (algebraMap R S π) C) : FlatAt π
         change e (d • x) = d • e x
         rw [← IsScalarTower.algebraMap_smul E d x]
         refine (congrArg e (Algebra.smul_def (algebraMap D E d) x)).trans ?_
-        rw [map_mul,comm]
+        rw [map_mul, comm]
         exact (Algebra.smul_def _ _).symm }
   exact Module.FaithfullyFlat.of_linearEquiv _ _ u.symm
 

@@ -26,19 +26,19 @@ theorem laurent_loci :
       {x : spa a.S.plus | x.val.valuation f ≤ 1} ∧
     (spaBasicOpen a.S.plus M f : Set (spa a.S.plus)) =
       {x : spa a.S.plus | 1 ≤ x.val.valuation f} ∧
-    (spaBasicOpen a.S.plus O (1*f) : Set (spa a.S.plus)) =
+    (spaBasicOpen a.S.plus O (1 * f) : Set (spa a.S.plus)) =
       {x : spa a.S.plus | x.val.valuation f = 1} := by
-  refine ⟨?_,?_,?_⟩
+  refine ⟨?_, ?_, ?_⟩
   all_goals
     ext x
-    simp only [SetLike.mem_coe,Set.mem_ofPred_eq,mem_spaBasicOpen,mem_rationalSubset_iff,
-      x.property,true_and,Finset.forall_mem_insert,Finset.mem_singleton,forall_eq,
-      ← valuation_le_iff,map_zero,map_one,map_mul,one_mul,le_refl,and_true]
+    simp only [SetLike.mem_coe, Set.mem_ofPred_eq, mem_spaBasicOpen, mem_rationalSubset_iff,
+      x.property, true_and, Finset.forall_mem_insert, Finset.mem_singleton, forall_eq,
+      ← valuation_le_iff, map_zero, map_one, map_mul, one_mul, le_refl, and_true]
   · simp
-  · exact ⟨And.left,fun h ↦ ⟨h,not_le_of_gt (zero_lt_one.trans_le h)⟩⟩
+  · exact ⟨And.left, fun h ↦ ⟨h, not_le_of_gt (zero_lt_one.trans_le h)⟩⟩
   · constructor
-    · rintro ⟨⟨h,h'⟩,h₀⟩
-      exact le_antisymm (le_of_mul_le_mul_right (by rw [one_mul];exact h) (lt_of_not_ge h₀)) h'
+    · rintro ⟨⟨h, h'⟩, h₀⟩
+      exact le_antisymm (le_of_mul_le_mul_right (by rw [one_mul]; exact h) (lt_of_not_ge h₀)) h'
     · intro h
       simp [h]
 
@@ -59,7 +59,7 @@ theorem laurent_charts [IsStronglyNoetherian a.B] :
   let P := a.Q
   let S₁ := Localization.Away (1 : a.B)
   let S₂ := Localization.Away f
-  let S₁₂ := Localization.Away (1*f)
+  let S₁₂ := Localization.Away (1 * f)
   have h₁ : IsOpen (Ideal.span (L : Set a.B) : Set a.B) := by
     rw [Ideal.eq_top_of_isUnit_mem _ (Ideal.subset_span (by simp)) isUnit_one]
     exact isOpen_univ
@@ -69,7 +69,7 @@ theorem laurent_charts [IsStronglyNoetherian a.B] :
     exact isOpen_univ
   let d₁ := P.hasDenominatorPower_of_isOpen_span L 1 S₁ h₁
   let d₂ := P.hasDenominatorPower_of_isOpen_span M f S₂ h₂
-  let d₁₂ := P.hasDenominatorPower_of_isOpen_span O (1*f) S₁₂ h₁₂
+  let d₁₂ := P.hasDenominatorPower_of_isOpen_span O (1 * f) S₁₂ h₁₂
   let := P.locUniformSpace L 1 S₁ d₁
   have := P.isUniformAddGroup_locUniformSpace L 1 S₁ d₁
   have := P.isTopologicalRing_locUniformSpace L 1 S₁ d₁
@@ -78,26 +78,26 @@ theorem laurent_charts [IsStronglyNoetherian a.B] :
   have := P.isUniformAddGroup_locUniformSpace M f S₂ d₂
   have := P.isTopologicalRing_locUniformSpace M f S₂ d₂
   have := P.isTateRing_completion_locTopology_of_isTateRing M f S₂ d₂
-  let := P.locUniformSpace O (1*f) S₁₂ d₁₂
-  have := P.isUniformAddGroup_locUniformSpace O (1*f) S₁₂ d₁₂
-  have := P.isTopologicalRing_locUniformSpace O (1*f) S₁₂ d₁₂
-  have := P.isTateRing_completion_locTopology_of_isTateRing O (1*f) S₁₂ d₁₂
+  let := P.locUniformSpace O (1 * f) S₁₂ d₁₂
+  have := P.isUniformAddGroup_locUniformSpace O (1 * f) S₁₂ d₁₂
+  have := P.isTopologicalRing_locUniformSpace O (1 * f) S₁₂ d₁₂
+  have := P.isTateRing_completion_locTopology_of_isTateRing O (1 * f) S₁₂ d₁₂
   have := P.isStronglyNoetherian_completion L 1 S₁ d₁
     (Ideal.eq_top_of_isUnit_mem _ (Ideal.subset_span (by simp)) isUnit_one)
   have := P.isStronglyNoetherian_completion M f S₂ d₂
     (Ideal.eq_top_of_isUnit_mem _ (Ideal.subset_span (by simp)) isUnit_one)
-  have := P.isStronglyNoetherian_completion O (1*f) S₁₂ d₁₂
+  have := P.isStronglyNoetherian_completion O (1 * f) S₁₂ d₁₂
     (Ideal.eq_top_of_isUnit_mem _ (Ideal.subset_span (by simp)) isUnit_one)
-  obtain ⟨hl,hr,ho⟩ := laurent_loci a f
+  obtain ⟨hl, hr, ho⟩ := laurent_loci a f
   have cl := chart_on_loc a L 1 S₁ d₁ (by simp)
   have cr := chart_on_loc a M f S₂ d₂ (by simp)
-  have co := chart_on_loc a O (1*f) S₁₂ d₁₂ (by simp)
+  have co := chart_on_loc a O (1 * f) S₁₂ d₁₂ (by simp)
   rw [hl] at cl
   rw [hr] at cr
   rw [ho] at co
   exact binary_charts a f cl cr co
-    (P.eq_restrictionRingHom L 1 S₁ d₁ O (1*f) S₁₂ d₁₂ f rfl (by simp))
-    (P.eq_restrictionRingHom M f S₂ d₂ O (1*f) S₁₂ d₁₂ 1 (mul_comm 1 f) (by simp))
+    (P.eq_restrictionRingHom L 1 S₁ d₁ O (1 * f) S₁₂ d₁₂ f rfl (by simp))
+    (P.eq_restrictionRingHom M f S₂ d₂ O (1 * f) S₁₂ d₁₂ 1 (mul_comm 1 f) (by simp))
     (Descent.laurent P f S₁ S₂ S₁₂ d₁ d₂ d₁₂)
 
 end AffineOpen

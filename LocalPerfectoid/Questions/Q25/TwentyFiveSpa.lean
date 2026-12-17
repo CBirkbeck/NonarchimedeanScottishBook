@@ -42,7 +42,7 @@ include h in
 private theorem step_plus (i j : ℕ) (hij : i ≤ j) :
     ∀ x ∈ powerBoundedSubring A, step f i j hij x ∈ powerBoundedSubring A := by
   intro x hx
-  obtain ⟨a,ha⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+  obtain ⟨a, ha⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
   rw [mem_powerBoundedSubring, ha.isPowerBounded_iff_norm_le_one (fun x n _ ↦ norm_pow x n),
     step_norm f h, ← ha.isPowerBounded_iff_norm_le_one (fun x n _ ↦ norm_pow x n)]
   exact mem_powerBoundedSubring.mp hx
@@ -58,28 +58,29 @@ theorem spa_limit :
       level f h j (step f i j hij x) = level f h i x :=
     DirectLimit.Ring.of_f (G := fun _ : ℕ ↦ A) (f := step f) hij x
   have hd (x : Colim f h) : ∃ i a, level f h i a = x := by
-    obtain ⟨i,a,rfl⟩ := repr f h x
-    exact ⟨i,a,rfl⟩
+    obtain ⟨i, a, rfl⟩ := repr f h x
+    exact ⟨i, a, rfl⟩
   have hk (i : ℕ) (a b : A) (he : level f h i a = level f h i b) :
       ∃ j, ∃ hij : i ≤ j, step f i j hij a = step f i j hij b := by
     have hs : Isometry (level f h i) := Isometry.of_dist_eq fun x y ↦ by
       rw [dist_eq_norm, dist_eq_norm, ← map_sub, norm_level]
-    exact ⟨i,le_rfl, congrArg _ (hs.injective he)⟩
+    exact ⟨i, le_rfl, congrArg _ (hs.injective he)⟩
   obtain ⟨P⟩ := IsHuberRing.nonempty_pairOfDefinition (A := Colim f h)
   have hP : ∀ a ∈ P.idealOfDefinition, ∃ i y, IsTopologicallyNilpotent y ∧ level f h i y = a := by
     intro a ha
     have hm := P.isTopologicallyNilpotent_of_mem_idealOfDefinition ha
-    obtain ⟨i,y,he⟩ := hd a
-    refine ⟨i,y,?_,he⟩
+    obtain ⟨i, y, he⟩ := hd a
+    refine ⟨i, y, ?_, he⟩
     rw [isTopologicallyNilpotent_iff_norm_lt_one_of_isPowMul (fun x n _ ↦ norm_pow x n),
       ← norm_level f h i, he]
     exact (isTopologicallyNilpotent_iff_norm_lt_one_of_isPowMul (fun x n _ ↦ norm_pow x n)).mp hm
-  have hp (i : ℕ) (x : A) : level f h i x ∈ powerBoundedSubring (Colim f h) ↔ x ∈ powerBoundedSubring A := by
+  have hp (i : ℕ) (x : A) : level f h i x ∈ powerBoundedSubring (Colim f h) ↔
+    x ∈ powerBoundedSubring A := by
     rw [mem_powerBoundedSubring, mem_powerBoundedSubring, integral_iff]
   have hp' (x : Colim f h) (hx : x ∈ powerBoundedSubring (Colim f h)) :
       ∃ i, ∃ a ∈ powerBoundedSubring A, level f h i a = x := by
-    obtain ⟨i,a,rfl⟩ := repr f h x
-    exact ⟨i,a,(hp i a).mp hx,rfl⟩
+    obtain ⟨i, a, rfl⟩ := repr f h x
+    exact ⟨i, a, (hp i a).mp hx, rfl⟩
   let e := spaDirectLimitHomeomorph (A := fun _ : ℕ ↦ A) (t := step f) (φ := level f h)
     (fun _ ↦ powerBoundedSubring A) (powerBoundedSubring (Colim f h))
     (level_continuous f h) (fun i a ↦ (hp i a).mpr) hc hd (step_continuous f h)

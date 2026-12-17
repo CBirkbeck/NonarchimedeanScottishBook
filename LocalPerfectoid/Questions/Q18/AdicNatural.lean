@@ -12,10 +12,9 @@ namespace ScottishEighteen.Affinoid
 open CategoryTheory TauCeti TauCeti.Huber TauCeti.AdicSpace
 open Site Successive
 
-
 variable {R : Type} [CommRing R] [UniformSpace R] [IsUniformAddGroup R]
     [IsTopologicalRing R] [IsTateRing R] [CompleteSpace R] [T2Space R] [IsStablyUniform R]
-    (S : Pair R) {B : ℕ → CommAlgCat.FiniteEtale.{0} R} (t : ∀ n, B n ⟶ B (n+1))
+    (S : Pair R) {B : ℕ → CommAlgCat.FiniteEtale.{0} R} (t : ∀ n, B n ⟶ B (n + 1))
     (hs : ∀ n, Function.Surjective (adicMap S (t n)).left.hom.base)
     {π : R} (hπ : IsPseudoUniformizer π)
     {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
@@ -37,7 +36,7 @@ def testBase : S.Hom D :=
 theorem testBase_triangle : e.hom ≫ comapOfPair
     (isSheafyForEveryPresentation_of_isStablyUniform S.isRingOfIntegralElements) hD
     (testBase S D hD U e) = U.obj.hom := by
-  rw [testBase,comapOfPair_ofPairHomEquiv]
+  rw [testBase, comapOfPair_ofPairHomEquiv]
   exact e.hom_inv_id_assoc _
 
 variable [IsUniform A] (hTotal : IsSheafyForEveryPresentation (totalPair t S hs hπ).plus)
@@ -53,9 +52,9 @@ so it does not depend on the chosen chart. -/
 theorem adicCone_apply (v : TotalMaps S t hs hπ U hTotal) (i : ℕ) :
     stageMap S U _ ((adicCone S t hs hπ D hD a U e he hTotal v).val i) =
       v.val ≫ comapOfPair (sheafy S (B i)) hTotal (projection t S hs hπ i) := by
-  rw [adicCone,Equiv.trans_apply,Equiv.trans_apply,adicFamilies_symm_apply,
-    totalEquiv_apply,adicTotal_symm_apply,comapOfPair_comp (sheafy S (B i)) hTotal hD,
-    comapOfPair_ofPairHomEquiv,← Category.assoc,Iso.hom_inv_id_assoc]
+  rw [adicCone, Equiv.trans_apply, Equiv.trans_apply, adicFamilies_symm_apply,
+    totalEquiv_apply, adicTotal_symm_apply, comapOfPair_comp (sheafy S (B i)) hTotal hD,
+    comapOfPair_ofPairHomEquiv, ← Category.assoc, Iso.hom_inv_id_assoc]
 
 section
 variable {S t hs hπ U hTotal} {V : Etale S}
@@ -63,7 +62,7 @@ variable {S t hs hπ U hTotal} {V : Etale S}
 /-- Precomposition with a map of test objects. -/
 def TotalMaps.pull (u : V ⟶ U) (v : TotalMaps S t hs hπ U hTotal) :
     TotalMaps S t hs hπ V hTotal :=
-  ⟨Site.adic u ≫ v.val, by rw [Category.assoc,v.property]; exact Over.w u.hom⟩
+  ⟨Site.adic u ≫ v.val, by rw [Category.assoc, v.property]; exact Over.w u.hom⟩
 
 end
 
@@ -84,7 +83,7 @@ theorem adicCone_natural (u : V ⟶ U) (v : TotalMaps S t hs hπ U hTotal) :
   change stageMap S V _ ((adicCone S t hs hπ D' hD' a' V e' he' hTotal
       (TotalMaps.pull u v)).val i) =
     Site.adic u ≫ stageMap S U _ ((adicCone S t hs hπ D hD a U e he hTotal v).val i)
-  rw [adicCone_apply,adicCone_apply]
+  rw [adicCone_apply, adicCone_apply]
   exact Category.assoc (Site.adic u) v.val _
 
 end ScottishEighteen.Affinoid

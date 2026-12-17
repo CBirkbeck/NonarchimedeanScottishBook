@@ -12,7 +12,6 @@ open ScottishBook.Question26 Model Local ScottishTwentyOne.Tilde
 
 variable {X Y Z : PreAdicSpace.{0}} {F : X ⟶ X}
 
-
 /-- A stably uniform affinoid through each point, without any condition on
 pullbacks from the tower. -/
 def StableOpens (Z : PreAdicSpace.{0}) : Prop :=
@@ -25,9 +24,9 @@ def StableOpens (Z : PreAdicSpace.{0}) : Prop :=
 theorem FractionDense.cancel (i : X ⟶ Y) (j : Y ⟶ Z) (h : FractionDense (i ≫ j)) :
     FractionDense i := by
   refine Dense.mono ?_ h
-  rintro x ⟨a,b,hb,e⟩
+  rintro x ⟨a, b, hb, e⟩
   rw [PreAdicSpace.Hom.appTop_comp] at hb e
-  exact ⟨j.appTop a,j.appTop b,hb,e⟩
+  exact ⟨j.appTop a, j.appTop b, hb, e⟩
 
 theorem FractionDense.of_chart
     {B : Type} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
@@ -48,28 +47,29 @@ theorem FractionDense.of_chart
     unfold v
     rw [presentationLimitHomPairHom_toRingHom,
       presentationLimitHomRingHom_eq_comp_presentationLimitAppTop,
-      presentationLimitAppTop_eq_appTop_comp,RingHom.comp_apply,RingHom.comp_apply]
+      presentationLimitAppTop_eq_appTop_comp, RingHom.comp_apply, RingHom.comp_apply]
     exact presentationLimitPreAdicSpaceTopIso_hom_inv_id_apply _ _ _ _ _
   intro x
   have hx : I.inv.val (I.hom.val x) = x :=
     presentationLimitPreAdicSpaceTopIso_hom_inv_id_apply _ _ _ _ _
   rw [← hx]
   apply closure_minimal _ (isClosed_closure.preimage I.inv.property) (hd (I.hom.val x))
-  rintro y ⟨a,b,hb,e⟩
+  rintro y ⟨a, b, hb, e⟩
   have hu : IsUnit (I.inv.val (v b)) := hb.map _
-  have he : I.inv.val y * I.inv.val (v b) = I.inv.val (v a) := by rw [←map_mul,e]
+  have he : I.inv.val y * I.inv.val (v b) = I.inv.val (v a) := by rw [← map_mul, e]
   rw [hv] at hu
-  rw [hv,hv] at he
-  exact subset_closure ⟨J.inv.val a,J.inv.val b,hu,he⟩
+  rw [hv, hv] at he
+  exact subset_closure ⟨J.inv.val a, J.inv.val b, hu, he⟩
 
 theorem StableOpens.uniform (h : StableOpens Z) : UniformOpens Z := by
   intro z U hz
-  obtain ⟨B,_,_,_,_,_,_,_,hb,S,Q,hQ,w,hw,⟨x,rfl⟩⟩ := h z
-  obtain ⟨C,_,_,_,_,_,_,_,hu,R,hR,W,hW,j,hj,⟨t,ht⟩,ho,_⟩ :=
+  obtain ⟨B, _, _, _, _, _, _, _, hb, S, Q, hQ, w, hw, ⟨x, rfl⟩⟩ := h z
+  obtain ⟨C, _, _, _, _, _, _, _, hu, R, hR, W, hW, j, hj, ⟨t, ht⟩, ho, _⟩ :=
     stable_refinement S Q hQ x ((Opens.map w.base).obj U) hz
-  refine ⟨C,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
-    inferInstance,hu,R,hR,W,hW,j ≫ w,inferInstance,⟨t,congrArg w.base ht⟩,?_⟩
-  rintro _ ⟨a,rfl⟩
+  refine ⟨C, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+    inferInstance,
+    inferInstance, hu, R, hR, W, hW, j ≫ w, inferInstance, ⟨t, congrArg w.base ht⟩, ?_⟩
+  rintro _ ⟨a, rfl⟩
   exact ho (Set.mem_range_self a)
 
 end ScottishTwentyFive.Eventual.Rigid

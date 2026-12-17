@@ -15,29 +15,29 @@ variable {A B C D : Type} [CommRing A] [UniformSpace A] [IsTopologicalRing A]
     [IsTateRing A] [CommRing B] [Algebra A B] [Algebra.IsIntegral A B]
     [CommRing C] [Algebra A C] [Algebra.IsIntegral A C] [CommRing D]
     {p : ℕ} [hp : Fact p.Prime]
-    {w : powerBoundedSubring A} {hw : IsPseudoUniformizer (w:A)}
+    {w : powerBoundedSubring A} {hw : IsPseudoUniformizer (w : A)}
 
 omit [Algebra.IsIntegral A C] [Algebra.IsIntegral A B] in
 theorem continuous_plus [UniformSpace C] [IsTopologicalRing C]
     [UniformSpace B] [IsTopologicalRing B] (g : C →ₐ[A] B)
-    (HC : (𝓝 (0:C)).HasBasis (fun _ : ℕ ↦ True)
+    (HC : (𝓝 (0 : C)).HasBasis (fun _ : ℕ ↦ True)
       fun n ↦ (awayNhd (parameter C w) C n : Set C))
-    (HB : (𝓝 (0:B)).HasBasis (fun _ : ℕ ↦ True)
+    (HB : (𝓝 (0 : B)).HasBasis (fun _ : ℕ ↦ True)
       fun n ↦ (awayNhd (parameter B w) B n : Set B)) : Continuous g := by
   apply continuous_of_continuousAt_zero g
-  rw [ContinuousAt,map_zero]
+  rw [ContinuousAt, map_zero]
   apply HC.tendsto_iff HB |>.mpr
   intro n _
-  refine ⟨n,trivial,?_⟩
+  refine ⟨n, trivial, ?_⟩
   intro x hx
   have hhx : x ∈ awayNhd (parameter C w) C n := hx
-  obtain ⟨b,hb⟩ := (mem_nhd (A := A) (B := C) (w := w) n x).mp hhx
+  obtain ⟨b, hb⟩ := (mem_nhd (A := A) (B := C) (w := w) n x).mp hhx
   have hh := (show IsIntegral (powerBoundedSubring A) b.val from b.property).map
     (g.restrictScalars (powerBoundedSubring A))
   change g x ∈ awayNhd (parameter B w) B n
-  refine (mem_nhd (A := A) (w := w) (B := B) n (g x)).mpr ⟨⟨g b.val,hh⟩,?_⟩
-  change algebraMap A B (w:A)^n*g b.val=g x
-  rw [← hb,map_mul,map_pow,g.commutes]
+  refine (mem_nhd (A := A) (w := w) (B := B) n (g x)).mpr ⟨⟨g b.val, hh⟩, ?_⟩
+  change algebraMap A B (w : A) ^ n * g b.val = g x
+  rw [← hb, map_mul, map_pow, g.commutes]
 
 /-- The map from the perfectoid source can have arbitrary kernel. Its
 image only needs to contain a subring over which the target is subintegral. -/
@@ -68,12 +68,12 @@ theorem perfectoid_of_subintegral_image (g : C →ₐ[A] B) (hc : PerfectoidComp
   have hk : Continuous k := (Completion.continuous_coe B).comp (continuous_plus g HC HB)
   let f := Completion.extensionHom k hk
   have hf : Continuous f := Completion.continuous_extension
-  refine ⟨hun,Image.dense p f hf ?_⟩
+  refine ⟨hun, Image.dense p f hf ?_⟩
   apply Image.dense_subintegral p f hf hj i Completion.denseRange_coe
   intro d
-  obtain ⟨c,hc⟩ := he d
+  obtain ⟨c, hc⟩ := he d
   rw [← hc]
-  exact Subring.le_topologicalClosure _ ⟨↑c,Completion.extensionHom_coe k hk c⟩
+  exact Subring.le_topologicalClosure _ ⟨↑c, Completion.extensionHom_coe k hk c⟩
 
 end ScottishTwenty
 end

@@ -28,65 +28,65 @@ include p
 in the radical of the principal ideal it generates. -/
 theorem radical_squares (d : A) :
     ∃ y t b e : A, y ∈ (Ideal.span {d}).radical ∧ t ∈ (Ideal.span {d}).radical ∧
-      y^2*b + t^2*e = d := by
-  obtain ⟨w,hw⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
-  have ht : Tendsto (fun n : ℕ ↦ w^n * d) atTop (𝓝 0) := by
+      y ^ 2 * b + t ^ 2 * e = d := by
+  obtain ⟨w, hw⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+  have ht : Tendsto (fun n : ℕ ↦ w ^ n * d) atTop (𝓝 0) := by
     simpa only [zero_mul] using
-      (show Tendsto (fun n : ℕ ↦ w^n) atTop (𝓝 0) from hw.isTopologicallyNilpotent).mul_const d
-  obtain ⟨n,hn⟩ := (ht.eventually_mem
+      (show Tendsto (fun n : ℕ ↦ w ^ n) atTop (𝓝 0) from hw.isTopologicallyNilpotent).mul_const d
+  obtain ⟨n, hn⟩ := (ht.eventually_mem
     ((isOpen_powerBoundedSubring A).mem_nhds (powerBoundedSubring A).zero_mem)).exists
-  let x : powerBoundedSubring A := ⟨w^n * d,hn⟩
-  obtain ⟨π,C,y,t,hπ,hC,h⟩ := two_slopes_nat p x
-  let c : ℝ := 1/2
+  let x : powerBoundedSubring A := ⟨w ^ n * d, hn⟩
+  obtain ⟨π, C, y, t, hπ, hC, h⟩ := two_slopes_nat p x
+  let c : ℝ := 1 / 2
   have hc : 0 < c := by norm_num [c]
   have hc' : c < 1 := by norm_num [c]
   let u := hπ.isUnit.unit
-  have hu : IsTopologicallyNilpotent (u:A) := hπ.isTopologicallyNilpotent
+  have hu : IsTopologicallyNilpotent (u : A) := hπ.isTopologicallyNilpotent
   have hh (v : MulRingSeminorm A) (hv : IsNonarchimedean v) (ht : Continuous v)
-      (hb : ∀ b : powerBoundedSubring A, v (b:A) ≤ 1) (he : v (u:A) = c) :
-      c^C * v x.val^2 ≤ max (v y) (v t)^C ∧ max (v y) (v t)^C ≤ v x.val := by
+      (hb : ∀ b : powerBoundedSubring A, v (b : A) ≤ 1) (he : v (u : A) = c) :
+      c ^ C * v x.val ^ 2 ≤ max (v y) (v t) ^ C ∧ max (v y) (v t) ^ C ≤ v x.val := by
     change v π = c at he
     rw [← he]
     exact h v hv ht hb (hc.trans_eq he.symm) (he.trans_lt hc')
   have mem (z : A) (hz : z = y ∨ z = t) : z ∈ (Ideal.span {d}).radical := by
-    refine ⟨C+1,Ideal.mem_span_singleton.mpr ((dvd_mul_left d (w^n)).trans
+    refine ⟨C + 1, Ideal.mem_span_singleton.mpr ((dvd_mul_left d (w ^ n)).trans
       (Ideal.mem_span_singleton.mp (extend_zero_power p hc hc' u hu x.val z
         (show 0 < C by omega) ?_)))⟩
     intro v hv ht hb he
     apply le_trans _ (hh v hv ht hb he).2
     apply pow_le_pow_left₀ (apply_nonneg _ _)
-    rcases hz with rfl|rfl
+    rcases hz with rfl | rfl
     · exact le_max_left _ _
     exact le_max_right _ _
-  obtain ⟨b,e,hbe⟩ := global_bezout p hc hc' u x.val y t hu hC
+  obtain ⟨b, e, hbe⟩ := global_bezout p hc hc' u x.val y t hu hC
     (mem_powerBoundedSubring.mp x.property) hh
   let a := (hw.isUnit.pow n).unit
-  refine ⟨y,t,b * ↑a⁻¹,e * ↑a⁻¹,mem y (Or.inl rfl),mem t (Or.inr rfl),?_⟩
-  rw [← mul_assoc,← mul_assoc,← add_mul,hbe]
-  change ((a:A) * d) * ↑a⁻¹ = d
-  rw [mul_right_comm,Units.mul_inv,one_mul]
+  refine ⟨y, t, b * ↑a⁻¹, e * ↑a⁻¹, mem y (Or.inl rfl), mem t (Or.inr rfl), ?_⟩
+  rw [← mul_assoc, ← mul_assoc, ← add_mul, hbe]
+  change ((a : A) * d) * ↑a⁻¹ = d
+  rw [mul_right_comm, Units.mul_inv, one_mul]
 
 /-- Every radical ideal is idempotent, without any topological condition. -/
-theorem radical_idempotent (J : Ideal A) (hJ : J.IsRadical) : J*J = J := by
+theorem radical_idempotent (J : Ideal A) (hJ : J.IsRadical) : J * J = J := by
   refine le_antisymm Ideal.mul_le_left (fun d hd ↦ ?_)
-  obtain ⟨y,t,b,e,hy,ht,he⟩ := radical_squares p d
+  obtain ⟨y, t, b, e, hy, ht, he⟩ := radical_squares p d
   have h : (Ideal.span {d}).radical ≤ J :=
     hJ.radical_le_iff.mpr (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hd))
-  rw [← he,sq,sq]
-  exact (J*J).add_mem ((J*J).mul_mem_right b (Ideal.mul_mem_mul (h hy) (h hy)))
-    ((J*J).mul_mem_right e (Ideal.mul_mem_mul (h ht) (h ht)))
+  rw [← he, sq, sq]
+  exact (J * J).add_mem ((J * J).mul_mem_right b (Ideal.mul_mem_mul (h hy) (h hy)))
+    ((J * J).mul_mem_right e (Ideal.mul_mem_mul (h ht) (h ht)))
 
 theorem radical_product (I J : Ideal A) (hI : I.IsRadical) (hJ : J.IsRadical) :
-    I*J = I ⊓ J := by
+    I * J = I ⊓ J := by
   refine le_antisymm (le_inf Ideal.mul_le_left Ideal.mul_le_right) ?_
   exact (radical_idempotent p _ (hI.inf hJ)).ge.trans
     (Ideal.mul_mono inf_le_left inf_le_right)
 
 theorem radical_powers (J : Ideal A) (hJ : J.IsRadical) {n : ℕ} (hn : 0 < n) :
-    J^n = J := by
-  induction n,hn using Nat.le_induction with
+    J ^ n = J := by
+  induction n, hn using Nat.le_induction with
   | base => rw [pow_one]
-  | succ n _ ih => rw [pow_succ,ih,radical_idempotent p J hJ]
+  | succ n _ ih => rw [pow_succ, ih, radical_idempotent p J hJ]
 
 section Maps
 open IsLocalRing

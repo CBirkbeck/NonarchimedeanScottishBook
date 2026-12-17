@@ -11,7 +11,6 @@ namespace ScottishEighteen.Affinoid
 open CategoryTheory TauCeti TauCeti.Huber TauCeti.AdicSpace
 open Site Successive
 
-
 variable {R : Type} [CommRing R] [UniformSpace R] [IsUniformAddGroup R]
     [IsTopologicalRing R] [IsTateRing R] [CompleteSpace R] [T2Space R] [IsStablyUniform R]
     (S : Pair R) {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
@@ -32,13 +31,13 @@ def onStage (C : CommAlgCat.FiniteEtale.{0} R) (f : U ⟶ obj (standard S C)) :
   ofPairHomEquiv (sheafy S C) hD (e.inv ≫ stageMap S U _ f)
 
 theorem onStage_comp {B : ℕ → CommAlgCat.FiniteEtale.{0} R}
-    (t : ∀ n, B n ⟶ B (n+1)) {i j : ℕ} (h : i ≤ j) (f : U ⟶ obj (standard S (B j))) :
+    (t : ∀ n, B n ⟶ B (n + 1)) {i j : ℕ} (h : i ≤ j) (f : U ⟶ obj (standard S (B j))) :
     onStage S D hD U e _ (f ≫ transition t S i j h) =
       (onStage S D hD U e _ f).comp (Affinoid.lift S (seq t i j h)) := by
   change ofPairHomEquiv (sheafy S (B i)) hD
     (e.inv ≫ (stageMap S U _ f ≫ comapOfPair (sheafy S (B i)) (sheafy S (B j))
       (Affinoid.lift S (seq t i j h)))) = _
-  rw [← Category.assoc,ofPairHomEquiv_comp,ofPairHomEquiv_comapOfPair]
+  rw [← Category.assoc, ofPairHomEquiv_comp, ofPairHomEquiv_comapOfPair]
   rfl
 
 theorem onStage_injective (C : CommAlgCat.FiniteEtale.{0} R) :
@@ -57,30 +56,30 @@ theorem onStage_base (C : CommAlgCat.FiniteEtale.{0} R) (f : U ⟶ obj (standard
       comapOfPair hS hD a := by
     rw [Category.assoc]
     change e.inv ≫ f.hom.left ≫ (obj (standard S C)).obj.hom = _
-    rw [Over.w,← he]
+    rw [Over.w, ← he]
     exact e.inv_hom_id_assoc _
   have h' := congrArg (ofPairHomEquiv hS hD) h
-  rw [ofPairHomEquiv_comp,ofPairHomEquiv_comapOfPair,ofPairHomEquiv_comapOfPair] at h'
+  rw [ofPairHomEquiv_comp, ofPairHomEquiv_comapOfPair, ofPairHomEquiv_comapOfPair] at h'
   exact h'
 
 /-- Huber's bijection, with the triangle over the base imposed on both sides. -/
 def stageEquiv (C : CommAlgCat.FiniteEtale.{0} R) :
     (U ⟶ obj (standard S C)) ≃ {v : (pair S C).Hom D // v.comp (baseMap S C) = a} where
-  toFun f := ⟨onStage S D hD U e C f,onStage_base S D hD U e a he C f⟩
+  toFun f := ⟨onStage S D hD U e C f, onStage_base S D hD U e a he C f⟩
   invFun v := Site.over (e.hom ≫ comapOfPair (sheafy S C) hD v.val) (by
     change (_ ≫ _) ≫ (Affinoid.adic S C).hom = _
-    rw [adic_hom,Category.assoc,← comapOfPair_comp,v.property]
+    rw [adic_hom, Category.assoc, ← comapOfPair_comp, v.property]
     exact he)
   left_inv f := by
     apply Site.ext
     change e.hom ≫ comapOfPair (sheafy S C) hD (onStage S D hD U e C f) = _
-    rw [onStage,comapOfPair_ofPairHomEquiv,Iso.hom_inv_id_assoc]
+    rw [onStage, comapOfPair_ofPairHomEquiv, Iso.hom_inv_id_assoc]
     rfl
   right_inv v := by
     apply Subtype.ext
     change ofPairHomEquiv (sheafy S C) hD
       (e.inv ≫ e.hom ≫ comapOfPair (sheafy S C) hD v.val) = v.val
-    rw [Iso.inv_hom_id_assoc,ofPairHomEquiv_comapOfPair]
+    rw [Iso.inv_hom_id_assoc, ofPairHomEquiv_comapOfPair]
 
 end ScottishEighteen.Affinoid
 end

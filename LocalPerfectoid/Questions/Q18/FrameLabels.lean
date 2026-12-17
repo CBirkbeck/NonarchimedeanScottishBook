@@ -25,20 +25,20 @@ theorem frame_of_pointwise (e : Trivialization L Y (Vectors p d n)) (a : U ⟶ Y
     (h : ∀ x, IsBasis p n (fun j ↦ e.coordinates a (w j) x)) : FrameTest L p d n U w := by
   intro V b g m hn hm
   obtain ⟨x⟩ := hn
-  obtain ⟨σ,hσ⟩ := h (base b x)
+  obtain ⟨σ, hσ⟩ := h (base b x)
   let r := compare g e (𝟙 V) (b ≫ a) x
-  refine ⟨σ.trans r.symm,fun j ↦ ?_⟩
+  refine ⟨σ.trans r.symm, fun j ↦ ?_⟩
   change m j = r.symm (σ _)
   apply r.injective
-  rw [r.apply_symm_apply,← hσ]
+  rw [r.apply_symm_apply, ← hσ]
   change e.coordinates (b ≫ a) (g.sectionMap (𝟙 V) (m j)) x = _
-  rw [← hm,e.natural]
+  rw [← hm, e.natural]
 
 abbrev Bases (p d n : ℕ) := {m : Fin d → Vectors p d n // IsBasis p n m}
 
 def readBasis (e : Trivialization L Y (Vectors p d n)) (a : U ⟶ Y)
     (w : FullFrame L p d n U) : LocallyConstant (space U).obj (Bases p d n) where
-  toFun x := ⟨_,test_point e a w x⟩
+  toFun x := ⟨_, test_point e a w x⟩
   isLocallyConstant := by
     apply (IsLocallyConstant.iff_eventually_eq _).mpr
     intro x
@@ -49,7 +49,7 @@ def readBasis (e : Trivialization L Y (Vectors p d n)) (a : U ⟶ Y)
 def writeBasis (e : Trivialization L Y (Vectors p d n)) (a : U ⟶ Y)
     (v : LocallyConstant (space U).obj (Bases p d n)) : FullFrame L p d n U := by
   let w j := (e.coordinates a).symm (LocallyConstant.map (fun b ↦ b.val j) v)
-  refine ⟨w,frame_of_pointwise e a w (fun x ↦ ?_)⟩
+  refine ⟨w, frame_of_pointwise e a w (fun x ↦ ?_)⟩
   have he : (fun j ↦ e.coordinates a (w j) x) = (v x).val := by
     funext j
     unfold w
@@ -87,8 +87,8 @@ theorem represented_frame [Fact p.Prime] (h : FiniteLocal L (Vectors p d n)) :
         Works Z (frames L p d n) (Y := object hy) z := by
   apply set_represented (M := Bases p d n) (frames_sheaf L p d n)
   intro t
-  obtain ⟨Y,y,hy,⟨e⟩⟩ := h t
-  exact ⟨Y,y,hy,⟨frameLabels e⟩⟩
+  obtain ⟨Y, y, hy, ⟨e⟩⟩ := h t
+  exact ⟨Y, y, hy, ⟨frameLabels e⟩⟩
 
 end ScottishEighteen.Affinoid.Site
 end

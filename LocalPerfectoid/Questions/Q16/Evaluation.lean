@@ -19,7 +19,7 @@ def table : Cᵒᵖ ⥤ Type 1 where
   map_id U := by
     apply ConcreteCategory.hom_ext
     intro a
-    simp only [unop_id,res_id,Equiv.apply_symm_apply]
+    simp only [unop_id, res_id, Equiv.apply_symm_apply]
     rfl
   map_comp := by
     intro U V W f g
@@ -28,7 +28,7 @@ def table : Cᵒᵖ ⥤ Type 1 where
     change equivShrink.{1} _ (((equivShrink.{1} _).symm a).res _) =
       equivShrink.{1} _ (((equivShrink.{1} _).symm (equivShrink.{1} _
         (((equivShrink.{1} _).symm a).res f.unop))).res g.unop)
-    rw [unop_comp,res_comp,Equiv.symm_apply_apply]
+    rw [unop_comp, res_comp, Equiv.symm_apply_apply]
 
 abbrev pack (U : C) : Response D ρ U ≃ (table D ρ).obj (op U) := equivShrink.{1} _
 
@@ -43,20 +43,20 @@ theorem table_sheaf : Presheaf.IsSheaf J (table D ρ) := by
   have ha (V W : C) (u : V ⟶ U) (v : W ⟶ V) (hu : S u) :
       a W (v ≫ u) (S.downward_closed hu v) = (a V u hu).res v := by
     unfold a
-    rw [hx.to_sieveCompatible u v hu,unpack_map]
-  obtain ⟨t,ht⟩ := glue S hS a ha
-  refine ⟨pack D ρ U t,?_,?_⟩
+    rw [hx.to_sieveCompatible u v hu, unpack_map]
+  obtain ⟨t, ht⟩ := glue S hS a ha
+  refine ⟨pack D ρ U t, ?_, ?_⟩
   · intro V u hu
     apply (pack D ρ V).symm.injective
-    rw [unpack_map,Equiv.symm_apply_apply,ht _ _ hu]
+    rw [unpack_map, Equiv.symm_apply_apply, ht _ _ hu]
   · intro y hy
     apply (pack D ρ U).symm.injective
     rw [Equiv.symm_apply_apply]
     apply sep S hS
     intro V u hu
-    rw [← unpack_map,hy u hu,ht _ _ hu]
+    rw [← unpack_map, hy u hu, ht _ _ hu]
 
-abbrev model : Sheaf J (Type 1) := ⟨table D ρ,table_sheaf D ρ⟩
+abbrev model : Sheaf J (Type 1) := ⟨table D ρ, table_sheaf D ρ⟩
 
 /-- The map into the coherent families evaluates all invariant arrows. -/
 def unit : X ⟶ model D ρ := ⟨{
@@ -68,7 +68,7 @@ def unit : X ⟶ model D ρ := ⟨{
     apply (pack D ρ V.unop).symm.injective
     change (pack D ρ V.unop).symm (pack D ρ V.unop (taut (X.obj.map u x))) =
       (pack D ρ V.unop).symm ((table D ρ).map u.unop.op (pack D ρ U.unop (taut x)))
-    rw [Equiv.symm_apply_apply,unpack_map D ρ u.unop,Equiv.symm_apply_apply]
+    rw [Equiv.symm_apply_apply, unpack_map D ρ u.unop, Equiv.symm_apply_apply]
     ext f
     exact f.map.hom.naturality_apply u x }⟩
 
@@ -108,7 +108,7 @@ theorem evaluate_ext {Y : Sheaf J (Type 1)} (f g : Y ⟶ model D ρ)
 /-- If the canonical sheaf is in the class of targets, the invariant
 mapping property follows from coherence alone. -/
 theorem universal (h : D (model D ρ)) : HasQuotient D ρ := by
-  let q : Probe D ρ := ⟨model D ρ,h,unit D ρ,unit_invariant D ρ⟩
+  let q : Probe D ρ := ⟨model D ρ, h, unit D ρ, unit_invariant D ρ⟩
   have he (f : Probe D ρ) (g : model D ρ ⟶ f.target) (hg : unit D ρ ≫ g = f.map) :
       evaluate q ≫ g = evaluate f := by
     ext U x
@@ -118,10 +118,10 @@ theorem universal (h : D (model D ρ)) : HasQuotient D ρ := by
     intro t
     rw [Category.id_comp]
     exact he t _ (unit_evaluate t)
-  refine ⟨q,fun f ↦ ⟨evaluate f,unit_evaluate f,?_⟩⟩
+  refine ⟨q, fun f ↦ ⟨evaluate f, unit_evaluate f, ?_⟩⟩
   intro g hg
   have e := he f g hg
-  rwa [hi,Category.id_comp] at e
+  rwa [hi, Category.id_comp] at e
 
 end ScottishSixteen.Support.Orbit.Response
 end

@@ -22,11 +22,11 @@ include p A
 
 theorem fiber_swan (hs : SwanSeminormal B)
     (q : Ideal A) [hq : q.IsPrime] : IsReduced (q.Fiber B) := by
-  by_cases h : (p:A) ∈ q
+  by_cases h : (p : A) ∈ q
   · apply fiber_reduced_of_mul
     intro b hb
-    exact ⟨1,hq.one_notMem,by
-      rw [map_one,one_mul]
+    exact ⟨1, hq.one_notMem, by
+      rw [map_one, one_mul]
       exact Content.vertical_radical hs (vertical_power p (A := A) hs) q h hb⟩
   exact horizontal_fiber p hs q h
 
@@ -58,8 +58,8 @@ theorem finite_swan_unramified (hs : SwanSeminormal B) :
 
 theorem finite_swan_iff :
     SwanSeminormal B ↔ IsReduced B ∧ Algebra.FormallyUnramified A B := by
-  refine ⟨fun h ↦ ⟨reduced_of_swan h,finite_swan_unramified p A B h⟩,?_⟩
-  rintro ⟨_,_⟩
+  refine ⟨fun h ↦ ⟨reduced_of_swan h, finite_swan_unramified p A B h⟩, ?_⟩
+  rintro ⟨_, _⟩
   exact swan_of_reduced_unramified p A
 
 /-- Reducedness plus the algebraic Swan condition on the quotient is
@@ -81,7 +81,7 @@ theorem finite_swan_completion (hs : SwanSeminormal B) :
 
 theorem finite_reduced_completion_iff [IsReduced B] :
     IsPerfectoidTateRing p (Completion B) ↔ SwanSeminormal B := by
-  rw [reduced_iff p A B,finite_swan_iff p A B]
+  rw [reduced_iff p A B, finite_swan_iff p A B]
   exact (and_iff_right (show IsReduced B from inferInstance)).symm
 
 end ScottishTwenty.Ordinary

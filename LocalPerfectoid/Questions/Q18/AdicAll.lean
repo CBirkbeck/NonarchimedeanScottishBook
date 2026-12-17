@@ -12,10 +12,9 @@ namespace ScottishEighteen.Affinoid
 open CategoryTheory TauCeti TauCeti.Huber TauCeti.AdicSpace
 open Site Successive
 
-
 variable {R : Type} [CommRing R] [UniformSpace R] [IsUniformAddGroup R]
     [IsTopologicalRing R] [IsTateRing R] [CompleteSpace R] [T2Space R] [IsStablyUniform R]
-    (S : Pair R) {B : ℕ → CommAlgCat.FiniteEtale.{0} R} (t : ∀ n, B n ⟶ B (n+1))
+    (S : Pair R) {B : ℕ → CommAlgCat.FiniteEtale.{0} R} (t : ∀ n, B n ⟶ B (n + 1))
     (hs : ∀ n, Function.Surjective (adicMap S (t n)).left.hom.base)
     {π : R} (hπ : IsPseudoUniformizer π)
     (hT : IsSheafyForEveryPresentation (totalPair t S hs hπ).plus) (U : Etale S)
@@ -27,18 +26,18 @@ attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGro
 at each finite stage. -/
 def projectFamily (v : TotalMaps S t hs hπ U hT) : MorphismFamily S t U := by
   let g (i : ℕ) := comapOfPair (sheafy S (B i)) hT (projection t S hs hπ i)
-  refine ⟨fun i ↦ Site.over (v.val ≫ g i) ?_,?_⟩
+  refine ⟨fun i ↦ Site.over (v.val ≫ g i) ?_, ?_⟩
   · change (_ ≫ _) ≫ (Affinoid.adic S (B i)).hom = _
-    rw [adic_hom,Category.assoc]
+    rw [adic_hom, Category.assoc]
     unfold g
-    rw [← comapOfPair_comp,projection_base]
+    rw [← comapOfPair_comp, projection_base]
     exact v.property
   intro i j hij
   apply Site.ext
   change (v.val ≫ g j) ≫ comapOfPair (sheafy S (B i)) (sheafy S (B j))
     (Affinoid.lift S (seq t i j hij)) = v.val ≫ g i
   unfold g
-  rw [Category.assoc,← comapOfPair_comp,projection_comp]
+  rw [Category.assoc, ← comapOfPair_comp, projection_comp]
 
 theorem unique_project (x : MorphismFamily S t U) :
     ∃! v : TotalMaps S t hs hπ U hT, projectFamily S t hs hπ hT U v = x := by
@@ -47,13 +46,13 @@ theorem unique_project (x : MorphismFamily S t U) :
       L j ≫ comapOfPair (sheafy S (B i)) (sheafy S (B j))
         (Affinoid.lift S (seq t i j h)) = L i :=
     congrArg (stageMap S U (B i)) (x.property i j h)
-  obtain ⟨F,hF,huniq⟩ := etale_lift t S hs hπ hT U L hL
+  obtain ⟨F, hF, huniq⟩ := etale_lift t S hs hπ hT U L hL
   have hS := isSheafyForEveryPresentation_of_isStablyUniform S.isRingOfIntegralElements
   have hbase : F ≫ comapOfPair hS hT (totalBase t S hs hπ) = U.obj.hom := by
-    rw [← projection_base t S hs hπ 0,comapOfPair_comp hS (sheafy S (B 0)) hT,
-      ← Category.assoc,hF]
+    rw [← projection_base t S hs hπ 0, comapOfPair_comp hS (sheafy S (B 0)) hT,
+      ← Category.assoc, hF]
     exact Over.w (x.val 0).hom
-  refine ⟨⟨F,hbase⟩,Subtype.ext (funext fun i ↦ Site.ext (hF i)),?_⟩
+  refine ⟨⟨F, hbase⟩, Subtype.ext (funext fun i ↦ Site.ext (hF i)), ?_⟩
   intro v hv
   apply Subtype.ext
   apply huniq
@@ -74,7 +73,7 @@ theorem adicAll_symm_apply (x : MorphismFamily S t U) (i : ℕ) :
     ((adicAll S t hs hπ hT U).symm x).val ≫
       comapOfPair (sheafy S (B i)) hT (projection t S hs hπ i) =
       stageMap S U _ (x.val i) := by
-  rw [← adicAll_apply,Equiv.apply_symm_apply]
+  rw [← adicAll_apply, Equiv.apply_symm_apply]
 
 variable {U} {V : Etale S}
 
@@ -91,7 +90,7 @@ theorem adicAll_symm_natural (u : V ⟶ U) (x : MorphismFamily S t U) :
     (adicAll S t hs hπ hT V).symm (MorphismFamily.pull u x) =
       TotalMaps.pull u ((adicAll S t hs hπ hT U).symm x) := by
   apply (adicAll S t hs hπ hT V).injective
-  rw [Equiv.apply_symm_apply,adicAll_natural,Equiv.apply_symm_apply]
+  rw [Equiv.apply_symm_apply, adicAll_natural, Equiv.apply_symm_apply]
 
 end ScottishEighteen.Affinoid
 end

@@ -2,6 +2,8 @@ module
 
 public import LocalPerfectoid.Questions.Q18.CoverGlue
 
+/-! # Laurent cuts of Huber pairs give descent squares -/
+
 @[expose] public section
 noncomputable section
 
@@ -37,11 +39,11 @@ theorem restriction_pair (P : PairOfDefinition A) (S : Pair A)
   have _ := P.isTopologicalRing_locUniformSpace T s B h
   have _ := P.isHuberRing_completion_locTopology T s B h
   intro φ hφ hc
-  obtain ⟨i,hi,-⟩ := (rational_represents P S hP T s B h).lift Z W w hw
-  refine ⟨i,hi,P.completion_locTopology_ringHom_ext_of_continuous T s B h _ _
+  obtain ⟨i, hi, -⟩ := (rational_represents P S hP T s B h).lift Z W w hw
+  refine ⟨i, hi, P.completion_locTopology_ringHom_ext_of_continuous T s B h _ _
     i.continuous_toRingHom hφ ?_⟩
   rw [hc]
-  simpa only [Pair.Hom.toRingHom_comp,toRingHom_toCompletionLocHom] using
+  simpa only [Pair.Hom.toRingHom_comp, toRingHom_toCompletionLocHom] using
     congrArg Pair.Hom.toRingHom hi
 
 end Restriction
@@ -66,7 +68,7 @@ def HasSquare (S : Pair A) (V V' : Set (spa S.plus)) : Prop :=
 a square for effective finite étale descent. -/
 theorem laurent_square (S : Pair A) (P : PairOfDefinition A) (hP : P.ringOfDefinition ≤ S.plus)
     (f : A) :
-    HasSquare S (Subtype.val ⁻¹' rationalSubset S.plus {f,1} 1)
+    HasSquare S (Subtype.val ⁻¹' rationalSubset S.plus {f, 1} 1)
       (Subtype.val ⁻¹' rationalSubset S.plus {1} f) := by
   let S₁ := Localization.Away (1 : A)
   let S₂ := Localization.Away f
@@ -106,40 +108,40 @@ theorem laurent_square (S : Pair A) (P : PairOfDefinition A) (hP : P.ringOfDefin
 
   let T := P.rationalLocalizationPair S hP T₁ 1 S₁ h₁
   let U := P.rationalLocalizationPair S hP T₂ f S₂ h₂
-  let W := P.rationalLocalizationPair S hP T₁₂ (1*f) S₁₂ h₁₂
+  let W := P.rationalLocalizationPair S hP T₁₂ (1 * f) S₁₂ h₁₂
   let l' : S.Hom T := P.toCompletionLocHom S hP T₁ 1 S₁ h₁
   let r' : S.Hom U := P.toCompletionLocHom S hP T₂ f S₂ h₂
-  let w : S.Hom W := P.toCompletionLocHom S hP T₁₂ (1*f) S₁₂ h₁₂
+  let w : S.Hom W := P.toCompletionLocHom S hP T₁₂ (1 * f) S₁₂ h₁₂
   have hl : l'.toRingHom = l := P.toRingHom_toCompletionLocHom S hP T₁ 1 S₁ h₁
   have hr : r'.toRingHom = r := P.toRingHom_toCompletionLocHom S hP T₂ f S₂ h₂
-  have hw : w.toRingHom = P.toCompletionLoc T₁₂ (1*f) S₁₂ h₁₂ :=
-    P.toRingHom_toCompletionLocHom S hP T₁₂ (1*f) S₁₂ h₁₂
+  have hw : w.toRingHom = P.toCompletionLoc T₁₂ (1 * f) S₁₂ h₁₂ :=
+    P.toRingHom_toCompletionLocHom S hP T₁₂ (1 * f) S₁₂ h₁₂
   have ho : Represents w ((Subtype.val ⁻¹' rationalSubset S.plus T₁ 1) ∩
       (Subtype.val ⁻¹' rationalSubset S.plus T₂ f)) := by
     have hnum : insert (1 : A) T₁ * insert f T₂ = T₁₂ := by
       ext
-      simp [T₁,T₂,T₁₂,Finset.mem_mul,eq_comm]
+      simp [T₁, T₂, T₁₂, Finset.mem_mul, eq_comm]
       tauto
-    rw [← Set.preimage_inter,rationalSubset_inter,hnum]
-    exact rational_represents P S hP T₁₂ (1*f) S₁₂ h₁₂
-  obtain ⟨p',hp,hp'⟩ := restriction_pair P S hP T₁ 1 S₁ h₁ w (fun y ↦ (ho.image y).1) p
-    (P.continuous_restrictionRingHom T₁ 1 S₁ h₁ T₁₂ (1*f) S₁₂ h₁₂ f rfl (by simp [T₁,T₁₂]))
-    ((P.restrictionRingHom_comp_toCompletionLoc T₁ 1 S₁ h₁ T₁₂ (1*f) S₁₂ h₁₂ f rfl
-      (by simp [T₁,T₁₂])).trans hw.symm)
-  obtain ⟨q',hq,hq'⟩ := restriction_pair P S hP T₂ f S₂ h₂ w (fun y ↦ (ho.image y).2) q
-    (P.continuous_restrictionRingHom T₂ f S₂ h₂ T₁₂ (1*f) S₁₂ h₁₂ 1 (mul_comm 1 f)
-      (by simp [T₂,T₁₂]))
-    ((P.restrictionRingHom_comp_toCompletionLoc T₂ f S₂ h₂ T₁₂ (1*f) S₁₂ h₁₂ 1 (mul_comm 1 f)
-      (by simp [T₂,T₁₂])).trans hw.symm)
-  refine ⟨Completion S₁,Completion S₂,Completion S₁₂,
-    inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
-    inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
-    inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
-    inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
-    T,U,W,l',r',p',q',rational_represents P S hP T₁ 1 S₁ h₁,
-    rational_represents P S hP T₂ f S₂ h₂,?_,hp.trans hq.symm,?_⟩
+    rw [← Set.preimage_inter, rationalSubset_inter, hnum]
+    exact rational_represents P S hP T₁₂ (1 * f) S₁₂ h₁₂
+  obtain ⟨p', hp, hp'⟩ := restriction_pair P S hP T₁ 1 S₁ h₁ w (fun y ↦ (ho.image y).1) p
+    (P.continuous_restrictionRingHom T₁ 1 S₁ h₁ T₁₂ (1 * f) S₁₂ h₁₂ f rfl (by simp [T₁, T₁₂]))
+    ((P.restrictionRingHom_comp_toCompletionLoc T₁ 1 S₁ h₁ T₁₂ (1 * f) S₁₂ h₁₂ f rfl
+      (by simp [T₁, T₁₂])).trans hw.symm)
+  obtain ⟨q', hq, hq'⟩ := restriction_pair P S hP T₂ f S₂ h₂ w (fun y ↦ (ho.image y).2) q
+    (P.continuous_restrictionRingHom T₂ f S₂ h₂ T₁₂ (1 * f) S₁₂ h₁₂ 1 (mul_comm 1 f)
+      (by simp [T₂, T₁₂]))
+    ((P.restrictionRingHom_comp_toCompletionLoc T₂ f S₂ h₂ T₁₂ (1 * f) S₁₂ h₁₂ 1 (mul_comm 1 f)
+      (by simp [T₂, T₁₂])).trans hw.symm)
+  refine ⟨Completion S₁, Completion S₂, Completion S₁₂,
+    inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+    inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+    inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+    inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+    T, U, W, l', r', p', q', rational_represents P S hP T₁ 1 S₁ h₁,
+    rational_represents P S hP T₂ f S₂ h₂, ?_, hp.trans hq.symm, ?_⟩
   · rw [hp]; exact ho
-  · rw [hl,hr,hp',hq']
+  · rw [hl, hr, hp', hq']
     exact laurent P f
 
 end ScottishEighteen.Patch

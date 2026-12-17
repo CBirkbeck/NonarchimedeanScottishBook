@@ -14,24 +14,24 @@ open ScottishBook.Question26 Model Local ScottishTwentyOne.Tilde
 theorem path_cylinder {X : Type} [TopologicalSpace X] (F : X → X) (hF : Continuous F)
     (z : Paths F) (O : Opens (Paths F)) (ho : z ∈ O) (N : ℕ) :
     ∃ n ≥ N, ∃ U : Opens X, z.val n ∈ U ∧ ∀ t : Paths F, t.val n ∈ U → t ∈ O := by
-  obtain ⟨s,hs,he⟩ := isOpen_induced_iff.mp O.isOpen
+  obtain ⟨s, hs, he⟩ := isOpen_induced_iff.mp O.isOpen
   have hz : z.val ∈ s := show z ∈ Subtype.val ⁻¹' s by rw [he]; exact ho
-  obtain ⟨I,V,hV,hI⟩ := isOpen_pi_iff.mp hs _ hz
+  obtain ⟨I, V, hV, hI⟩ := isOpen_pi_iff.mp hs _ hz
   let n := max N (I.sup id)
   have hi (i) (h : i ∈ I) : i ≤ n := le_trans (Finset.le_sup (f := id) h) (le_max_right _ _)
-  let U := ⋂ i ∈ I, F^[n-i] ⁻¹' V i
+  let U := ⋂ i ∈ I, F^[n - i] ⁻¹' V i
   have hu : IsOpen U :=
     I.finite_toSet.isOpen_biInter fun i h ↦ (hV i h).1.preimage (hF.iterate _)
-  refine ⟨n,le_max_left _ _,⟨U,hu⟩,Set.mem_iInter₂.mpr ?_,?_⟩
+  refine ⟨n, le_max_left _ _, ⟨U, hu⟩, Set.mem_iInter₂.mpr ?_, ?_⟩
   · intro i h
-    exact show F^[n-i] (z.val n) ∈ V i by rw [rewind F z i n (hi i h)]; exact (hV i h).2
+    exact show F^[n - i] (z.val n) ∈ V i by rw [rewind F z i n (hi i h)]; exact (hV i h).2
   · intro t ht
     have hs' : t.val ∈ s := by
       apply hI
       intro i h
-      have ht' : F^[n-i] (t.val n) ∈ V i := Set.mem_iInter₂.mp (show t.val n ∈ U from ht) i h
+      have ht' : F^[n - i] (t.val n) ∈ V i := Set.mem_iInter₂.mp (show t.val n ∈ U from ht) i h
       rwa [rewind F t i n (hi i h)] at ht'
-    exact show t ∈ (O : Set (Paths F)) by rw [←he]; exact hs'
+    exact show t ∈ (O : Set (Paths F)) by rw [← he]; exact hs'
 
 variable {X : PreAdicSpace.{0}} {F : X ⟶ X}
 

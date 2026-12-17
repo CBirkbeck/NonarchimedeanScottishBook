@@ -36,7 +36,6 @@ abbrev adj := (Opens.map f).sheafAdjunctionContinuous AddCommGrpCat.{u}
 abbrev free := (Opens.map f).freeYonedaSheafToSheafPullback
   (Opens.grothendieckTopology X) (Opens.grothendieckTopology Y)
 
-
 variable (a : F ⟶ (push f).obj G)
   {U U' : Opens X} {V V' : Opens Y} {W : Opens Z}
 
@@ -69,15 +68,15 @@ theorem map_res (n : ℕ) (h : V ≤ (Opens.map f).obj U) (i : V' ≤ V) :
   let t := (Sheaf.cohomologyPresheafFunctor _ n).map (mate f a)
   have hn := t.naturality (homOfLE i).op
   unfold map
-  dsimp only [Functor.comp_obj,Sheaf.cohomologyPresheaf,t] at hn ⊢
-  rw [Category.assoc,← hn,← Category.assoc,Sheaf.H'.pullback_comp_map]
+  dsimp only [Functor.comp_obj, Sheaf.cohomologyPresheaf, t] at hn ⊢
+  rw [Category.assoc, ← hn, ← Category.assoc, Sheaf.H'.pullback_comp_map]
   rfl
 
 theorem res_map (n : ℕ) (i : U' ≤ U) (h : V ≤ (Opens.map f).obj U') :
     (F.cohomologyPresheaf n).map (homOfLE i).op ≫ map f a n h =
       map f a n (h.trans ((Opens.map f).map (homOfLE i)).le) := by
   unfold map
-  rw [← Category.assoc,Sheaf.H'.map_comp_pullback]
+  rw [← Category.assoc, Sheaf.H'.map_comp_pullback]
   rfl
 
 theorem res_pull (n : ℕ) (h : V ≤ (Opens.map f).obj U) (i : V' ≤ V) (z : F.H' n U) :
@@ -97,7 +96,7 @@ theorem pre_sup (h : V ≤ (Opens.map f).obj U) (h' : V' ≤ (Opens.map f).obj U
 
 theorem pull_boundary (n : ℕ) (h : V ≤ (Opens.map f).obj U) (h' : V' ≤ (Opens.map f).obj U')
     (z : F.H' n (U ⊓ U')) :
-    pull f a (n+1) (pre_sup f h h') (Mayer.boundary F n U U' z) =
+    pull f a (n + 1) (pre_sup f h h') (Mayer.boundary F n U U' z) =
       Mayer.boundary G n V V' (pull f a n (pre_inf f h h') z) := by
   let ψ : (Opens.mayerVietorisSquare V V').toSquare ⟶
       (Opens.mayerVietorisSquare U U').toSquare.map (Opens.map f) :=
@@ -106,11 +105,11 @@ theorem pull_boundary (n : ℕ) (h : V ≤ (Opens.map f).obj U) (h' : V' ≤ (Op
       τ₃ := homOfLE h'
       τ₄ := homOfLE (pre_sup f h h') }
   have e := Sheaf.H'.δ_comp_pullback (pb f) (free f)
-    (Opens.mayerVietorisSquare U U') (Opens.mayerVietorisSquare V V') ψ F n (n+1) rfl
-  exact (congrArg (((Sheaf.cohomologyPresheafFunctor _ (n+1)).map (mate f a)).app _)
+    (Opens.mayerVietorisSquare U U') (Opens.mayerVietorisSquare V V') ψ F n (n + 1) rfl
+  exact (congrArg (((Sheaf.cohomologyPresheafFunctor _ (n + 1)).map (mate f a)).app _)
     (ConcreteCategory.congr_hom e z)).trans
     (ConcreteCategory.congr_hom
-      ((Opens.mayerVietorisSquare V V').δ_naturality_right _ (mate f a) n (n+1) rfl) _)
+      ((Opens.mayerVietorisSquare V V').δ_naturality_right _ (mate f a) n (n + 1) rfl) _)
 
 variable (b : G ⟶ (push g).obj H)
 
@@ -126,16 +125,16 @@ theorem mate_comp :
       (comparison f g).hom.app F ≫ mate (g ≫ f) (compose f g a b) := by
   apply ((adj g).homEquiv _ H).injective
   apply ((adj f).homEquiv F ((push g).obj H)).injective
-  rw [Adjunction.homEquiv_naturality_left,Adjunction.homEquiv_naturality_right (adj f)]
+  rw [Adjunction.homEquiv_naturality_left, Adjunction.homEquiv_naturality_right (adj f)]
   have h₁ : (adj f).homEquiv F G (mate f a) = a := Equiv.apply_symm_apply _ _
   have h₂ : (adj g).homEquiv G H (mate g b) = b := Equiv.apply_symm_apply _ _
-  rw [h₁,h₂]
+  rw [h₁, h₂]
   refine (((adj (g ≫ f)).homEquiv _ _).apply_symm_apply (compose f g a b)).symm.trans ?_
   have he : (adj (g ≫ f)).unit.app F = (adj f).unit.app F ≫
       (push f).map ((adj g).unit.app _ ≫ (push g).map ((comparison f g).hom.app F)) :=
     Functor.sheafAdjunctionContinuous_comp_unit_app (Opens.map f) (Opens.map g) AddCommGrpCat.{u}
       (Opens.grothendieckTopology X) (Opens.grothendieckTopology Y) (Opens.grothendieckTopology Z) F
-  simp only [Adjunction.homEquiv_apply,he,Functor.map_comp]
+  simp only [Adjunction.homEquiv_apply, he, Functor.map_comp]
   rfl
 
 theorem pre_comp (h : V ≤ (Opens.map f).obj U) (k : W ≤ (Opens.map g).obj V) :
@@ -156,8 +155,8 @@ theorem base_comp (F : Ab X) (n : ℕ) (h : V ≤ (Opens.map f).obj U)
 theorem map_comp (n : ℕ) (h : V ≤ (Opens.map f).obj U) (k : W ≤ (Opens.map g).obj V) :
     map f a n h ≫ map g b n k = map (g ≫ f) (compose f g a b) n (pre_comp f g h k) := by
   unfold map
-  rw [Category.assoc,Sheaf.H'.pullback_naturality_assoc,← NatTrans.comp_app,← Functor.map_comp,
-    mate_comp f g a b,Functor.map_comp,NatTrans.comp_app,← Category.assoc _ _ _,
+  rw [Category.assoc, Sheaf.H'.pullback_naturality_assoc, ← NatTrans.comp_app, ← Functor.map_comp,
+    mate_comp f g a b, Functor.map_comp, NatTrans.comp_app, ← Category.assoc _ _ _,
     ← base_comp f g F n h k]
   simp only [Category.assoc]
 
@@ -170,7 +169,7 @@ abbrev counit (X : TopCat.{u}) : pb (𝟙 X) ⟶ 𝟭 (Ab X) := (adj (𝟙 X)).c
 
 theorem mate_id (F : Ab X) : mate (𝟙 X) (G := F) (𝟙 F) = (counit X).app F := by
   unfold mate
-  erw [Adjunction.homEquiv_symm_apply,CategoryTheory.Functor.map_id,Category.id_comp]
+  erw [Adjunction.homEquiv_symm_apply, CategoryTheory.Functor.map_id, Category.id_comp]
 
 theorem free_counit (U : Opens X) :
     (free (𝟙 X)).app U ≫ (counit X).app _ = 𝟙 ((freeYonedaSheafFunctor _).obj U) := by
@@ -186,7 +185,7 @@ theorem free_counit (U : Opens X) :
 
 theorem map_id (F : Ab X) (n : ℕ) (U : Opens X) :
     map (𝟙 X) (G := F) (𝟙 F) n (U := U) (V := U) le_rfl = 𝟙 (F.H' n U) := by
-  erw [map,mate_id,Sheaf.H'.pullback_comp_map_app]
+  erw [map, mate_id, Sheaf.H'.pullback_comp_map_app]
   apply AddCommGrpCat.ext
   intro z
   erw [Sheaf.H'.pullback_apply]
@@ -194,7 +193,7 @@ theorem map_id (F : Ab X) (n : ℕ) (U : Opens X) :
   change (Abelian.Ext.mk₀ ((freeYonedaSheafFunctor _).map (𝟙 U) ≫
       (free (𝟙 X)).app U ≫ (counit X).app _)).comp
     (Abelian.Ext.mapExactFunctor (𝟭 _) z) (zero_add n) = z
-  erw [free_counit,CategoryTheory.Functor.map_id,Category.id_comp,Abelian.Ext.id_mapExactFunctor]
+  erw [free_counit, CategoryTheory.Functor.map_id, Category.id_comp, Abelian.Ext.id_mapExactFunctor]
   simp
 
 theorem pull_id (F : Ab X) (n : ℕ) (U : Opens X) (z : F.H' n U) :
@@ -210,18 +209,18 @@ include e in
 theorem mate_naturality :
     (pb f).map u ≫ mate f a' = mate f a ≫ v := by
   apply ((adj f).homEquiv _ _).injective
-  rw [Adjunction.homEquiv_naturality_left,Adjunction.homEquiv_naturality_right]
+  rw [Adjunction.homEquiv_naturality_left, Adjunction.homEquiv_naturality_right]
   unfold mate
-  rwa [Equiv.apply_symm_apply,Equiv.apply_symm_apply]
+  rwa [Equiv.apply_symm_apply, Equiv.apply_symm_apply]
 
 include e in
 theorem map_naturality (n : ℕ) (h : V ≤ (Opens.map f).obj U) :
     ((Sheaf.cohomologyPresheafFunctor _ n).map u).app (op U) ≫ map f a' n h =
       map f a n h ≫ ((Sheaf.cohomologyPresheafFunctor _ n).map v).app (op V) := by
   unfold map
-  rw [Sheaf.H'.pullback_naturality_assoc,Category.assoc,
-    ← NatTrans.comp_app,← Functor.map_comp,mate_naturality f a a' u v e,
-    Functor.map_comp,NatTrans.comp_app]
+  rw [Sheaf.H'.pullback_naturality_assoc, Category.assoc,
+    ← NatTrans.comp_app, ← Functor.map_comp, mate_naturality f a a' u v e,
+    Functor.map_comp, NatTrans.comp_app]
 
 include e in
 theorem pull_naturality (n : ℕ) (h : V ≤ (Opens.map f).obj U) (z : F.H' n U) :
@@ -265,7 +264,7 @@ theorem pull_comp_of_eq {t : Z ⟶ X} {c : F ⟶ (push t).obj H}
     (n : ℕ) (h : V ≤ (Opens.map f).obj U) (k : W ≤ (Opens.map g).obj V)
     (r : W ≤ (Opens.map t).obj U) (z : F.H' n U) :
     pull g b n k (pull f a n h z) = pull t c n r z := by
-  rw [pull_comp,pull_congr _ _ e he n _ r]
+  rw [pull_comp, pull_congr _ _ e he n _ r]
 
 theorem pull_id_res (F : Ab X) (n : ℕ) (h : U' ≤ U) (z : F.H' n U) :
     pull (𝟙 X) (G := F) (𝟙 F) n (U := U) (V := U') h z = Mayer.res F n h z := by

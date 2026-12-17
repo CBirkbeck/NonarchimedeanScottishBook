@@ -29,14 +29,14 @@ theorem lattice_etale (hs : SwanSeminormal B) : Algebra.Etale (S) (T) :=
 
 /-- No derivative, choice of basis or restriction on p-torsion is needed. -/
 theorem perfectoid_projective (hs : SwanSeminormal B)
-    (w : S) (hw : IsPseudoUniformizer (w:A)) : PerfectoidCompletion B w p hw := by
+    (w : S) (hw : IsPseudoUniformizer (w : A)) : PerfectoidCompletion B w p hw := by
   have := lattice_etale (A := A) (p := p) hs
-  obtain ⟨v,hv,hd,_⟩ := IsPerfectoidTateRing.exists_pseudoUniformizer (R := A) (p := p)
+  obtain ⟨v, hv, hd, _⟩ := IsPerfectoidTateRing.exists_pseudoUniformizer (R := A) (p := p)
   apply completion_of_surjective B w hw v hv hd
   intro x
-  obtain ⟨y,hy⟩ := lattice_roots («S» := ↥(S)) (p := p) x
-  refine ⟨y,dvd_trans ?_ hy⟩
-  simpa only [parameter,map_pow,map_natCast] using map_dvd (algebraMap (S) (T)) hd
+  obtain ⟨y, hy⟩ := lattice_roots («S» := ↥(S)) (p := p) x
+  refine ⟨y, dvd_trans ?_ hy⟩
+  simpa only [parameter, map_pow, map_natCast] using map_dvd (algebraMap (S) (T)) hd
 
 end ScottishTwenty.Content
 end

@@ -8,7 +8,6 @@ noncomputable section
 namespace ScottishTwenty.Quadratic
 open TauCeti TauCeti.Huber TauCeti.Perfectoid Polynomial Function
 
-
 variable {A : Type} [CommRing A] {F : A[X]}
 
 local notation "R" => AdjoinRoot F
@@ -29,18 +28,18 @@ theorem action (hF : F.Monic) (hd : F.natDegree = 2)
   have hi : Injective (algebraMap A B) := by
     apply (injective_iff_map_eq_zero _).mpr
     intro a ha
-    obtain ⟨n,hn⟩ := hj.support (algebraMap A R a) ((j.commutes a).trans ha)
-    exact IsReduced.eq_zero _ ⟨n,hr (by rw [map_pow,hn,map_zero])⟩
-  obtain ⟨u,hu,ht⟩ := swap hF hd
-  obtain ⟨v,hv⟩ := hj.algebra_lift hB (j.comp u)
+    obtain ⟨n, hn⟩ := hj.support (algebraMap A R a) ((j.commutes a).trans ha)
+    exact IsReduced.eq_zero _ ⟨n, hr (by rw [map_pow, hn, map_zero])⟩
+  obtain ⟨u, hu, ht⟩ := swap hF hd
+  obtain ⟨v, hv⟩ := hj.algebra_lift hB (j.comp u)
   have he (c : R) : v (j c) = j (u c) := hv c
-  refine ⟨hi,v,?_,?_⟩
+  refine ⟨hi, v, ?_, ?_⟩
   · have hv' : (v.comp v).toRingHom = RingHom.id B := hj.unique _ _ (fun c ↦ by
       change v (v (j c)) = j c
-      rw [he,he,hu])
+      rw [he, he, hu])
     exact fun z ↦ DFunLike.congr_fun hv' z
   intro b hb
-  obtain ⟨a,ha⟩ := Descent.geometric hi hA hf b (by
+  obtain ⟨a, ha⟩ := Descent.geometric hi hA hf b (by
     intro K _ _ f g hfg
     rcases ht K (f.comp j.toRingHom) (g.comp j.toRingHom) (RingHom.ext fun a ↦ by
       change f (j (algebraMap A R a)) = g (j (algebraMap A R a))
@@ -52,7 +51,7 @@ theorem action (hF : F.Monic) (hd : F.natDegree = 2)
       rw [he]
       exact DFunLike.congr_fun h c)
     exact (DFunLike.congr_fun H b).trans (congrArg g hb))
-  exact ⟨a,ha.symm⟩
+  exact ⟨a, ha.symm⟩
 
 end ScottishTwenty.Quadratic
 end

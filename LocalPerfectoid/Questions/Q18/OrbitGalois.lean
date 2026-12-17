@@ -11,7 +11,6 @@ open TauCeti CategoryTheory AlgebraicGeometry Opposite PreGaloisCategory
 open TauCeti.Huber FiniteEtaleScheme Matrix Affinoid
 open scoped FintypeCatDiscrete
 
-
 variable {A Ω : Type} [CommRing A] [Field Ω] [IsSepClosed Ω]
     (x : Spec (.of Ω) ⟶ Spec (.of A))
     [ConnectedSpace (Spec (.of A))]

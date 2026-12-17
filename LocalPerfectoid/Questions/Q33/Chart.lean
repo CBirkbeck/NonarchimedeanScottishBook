@@ -42,7 +42,7 @@ lemma mem' : e c.s ∈ c.M := c.sub c.s c.mem
 
 lemma product_basic (Ap : Subring A) {T U : Finset A} {s r : A}
     (hs : s ∈ T) (hr : r ∈ U) :
-    spaBasicOpen Ap (T * U) (s*r) = spaBasicOpen Ap T s ⊓ spaBasicOpen Ap U r := by
+    spaBasicOpen Ap (T * U) (s * r) = spaBasicOpen Ap T s ⊓ spaBasicOpen Ap U r := by
   have h := rationalSubset_inter Ap T U s r
   rw [Finset.insert_eq_of_mem hs, Finset.insert_eq_of_mem hr] at h
   apply Opens.ext
@@ -63,7 +63,7 @@ def inf : Chart P Q e (W ⊓ W') (V ⊓ V') where
   hV := by rw [map_mul, product_basic Cp c.mem' d.mem', c.hV, d.hV]
   sub := by
     intro a ha
-    obtain ⟨b,hb,z,hz,rfl⟩ := Finset.mem_mul.mp ha
+    obtain ⟨b, hb, z, hz, rfl⟩ := Finset.mem_mul.mp ha
     rw [map_mul]
     exact Finset.mul_mem_mul (c.sub _ hb) (d.sub _ hz)
   control := by

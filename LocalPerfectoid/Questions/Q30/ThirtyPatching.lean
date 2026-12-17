@@ -46,7 +46,7 @@ theorem descend (l : A →+* B) (r : A →+* C) (p : B →+* D) (q : C →+* D)
     x ∈ Ideal.span (Set.range g) := by
   obtain ⟨a, ha⟩ := Ideal.mem_span_range_iff_exists_fun.mp hl
   obtain ⟨b, hb⟩ := Ideal.mem_span_range_iff_exists_fun.mp hr
-  have rel : Relation (p ∘ l ∘ g) (fun i => p (a i) - q (b i)) := by
+  have rel : Relation (p ∘ l ∘ g) (fun i ↦ p (a i) - q (b i)) := by
     have ea := congrArg p ha
     have eb := congrArg q hb
     simp only [map_sum, map_mul, Function.comp_apply, comm] at ea eb
@@ -56,7 +56,7 @@ theorem descend (l : A →+* B) (r : A →+* C) (p : B →+* D) (q : C →+* D)
   have match' (i : ι) : p (a i - u i) = q (b i - v i) := by
     rw [map_sub, map_sub]
     exact sub_eq_sub_iff_sub_eq_sub.mpr (huv i).symm
-  choose c hc hc' using fun i => glue _ _ (match' i)
+  choose c hc hc' using fun i ↦ glue _ _ (match' i)
   refine Ideal.mem_span_range_iff_exists_fun.mpr ⟨c, separated _ _ ?_ ?_⟩
   · unfold Relation at hu
     simp only [Function.comp_apply] at ha hu
@@ -72,7 +72,7 @@ theorem finite_family [IsNoetherianRing B] (l : A →+* B) (I : Ideal A) :
   have hf : (Submodule.span B (l '' (I : Set A))).FG :=
     (isNoetherianRing_iff_ideal_fg B).mp inferInstance (Ideal.map l I)
   obtain ⟨T, hT, heq⟩ := (Submodule.fg_span_iff_fg_span_finset_subset _).mp hf
-  choose f hf hf' using fun t : T => hT t.property
+  choose f hf hf' using fun t : T ↦ hT t.property
   refine ⟨Set.range f, Set.finite_range f, ?_, ?_⟩
   · rintro _ ⟨i, rfl⟩
     exact hf i
@@ -131,8 +131,8 @@ theorem dense_generators (p : B →L[𝕜] D) (q : C →L[𝕜] D)
   obtain ⟨n, w, hw⟩ := Module.Finite.exists_fin (R := D) (M := Z)
   let E := Fin n → B × C
   let U := Fin n → Z × Z
-  let a : Fin n → E →L[𝕜] D := fun i => p.comp ((fst 𝕜 B C).comp (proj i))
-  let b : Fin n → E →L[𝕜] D := fun i => q.comp ((snd 𝕜 B C).comp (proj i))
+  let a : Fin n → E →L[𝕜] D := fun i ↦ p.comp ((fst 𝕜 B C).comp (proj i))
+  let b : Fin n → E →L[𝕜] D := fun i ↦ q.comp ((snd 𝕜 B C).comp (proj i))
   let L : U →L[𝕜] E →L[𝕜] Z :=
     ∑ i, ((((lsmul 𝕜 D (E := Z)).comp (a i)).flip).comp ((fst 𝕜 Z Z).comp (proj i))
         - (((lsmul 𝕜 D (E := Z)).comp (b i)).flip).comp ((snd 𝕜 Z Z).comp (proj i)))
@@ -140,21 +140,21 @@ theorem dense_generators (p : B →L[𝕜] D) (q : C →L[𝕜] D)
       L u e = ∑ i, (p (e i).1 • (u i).1 - q (e i).2 • (u i).2) := by
     simp [L, a, b]
     rfl
-  have hs : Function.Surjective (L (fun i => (w i, w i))) := by
+  have hs : Function.Surjective (L (fun i ↦ (w i, w i))) := by
     intro t
     obtain ⟨d, hd⟩ := (Submodule.mem_span_range_iff_exists_fun D (v := w) (x := t)).mp
       (by rw [hw]; exact Submodule.mem_top)
-    choose l r h using fun i => diff (d i)
-    refine ⟨fun i => (l i, r i), ?_⟩
+    choose l r h using fun i ↦ diff (d i)
+    refine ⟨fun i ↦ (l i, r i), ?_⟩
     rw [hL]
     simp only [← sub_smul, h, hd]
-  have hd : Dense (Set.univ.pi fun _ : Fin n => X ×ˢ Y) :=
-    dense_pi _ (fun _ _ => hX.prod hY)
+  have hd : Dense (Set.univ.pi fun _ : Fin n ↦ X ×ˢ Y) :=
+    dense_pi _ (fun _ _ ↦ hX.prod hY)
   obtain ⟨u, hu, h⟩ := hd.exists_mem_open
     (TauCeti.isOpen_setOf_surjective_of_completeSpace.preimage L.continuous) ⟨_, hs⟩
   obtain ⟨e, he⟩ := (show Function.Surjective (L u) from h) z
-  exact ⟨n, fun i => (u i).1, fun i => (u i).2, fun i => (e i).1, fun i => (e i).2,
-    fun i => (hu i trivial).1, fun i => (hu i trivial).2, (hL u e).symm.trans he⟩
+  exact ⟨n, fun i ↦ (u i).1, fun i ↦ (u i).2, fun i ↦ (e i).1, fun i ↦ (e i).2,
+    fun i ↦ (hu i trivial).1, fun i ↦ (hu i trivial).2, (hL u e).symm.trans he⟩
 
 end Banach
 end ScottishThirty.Patching
@@ -179,12 +179,13 @@ def liftable (p : R →+* S) (g : ι → R) (w : ι → S) : Set (relations w) :
 theorem liftable_sum (p : R →+* S) (g : ι → R) (w : ι → S)
     {n : ℕ} (v : Fin n → relations w) (hv : ∀ j, v j ∈ liftable p g w)
     (b : Fin n → R) : (∑ j, p (b j) • v j) ∈ liftable p g w := by
-  choose a ha ha' using fun j => (show ∃ x, Relation g x ∧ ∀ i, p (x i) = (v j).val i from hv j)
-  refine ⟨fun i => ∑ j, b j * a j i, ?_, ?_⟩
+  choose a ha ha' using fun j ↦ (show ∃ x, Relation g x ∧ ∀ i, p (x i) = (v j).val i from hv j)
+  refine ⟨fun i ↦ ∑ j, b j * a j i, ?_, ?_⟩
   · unfold Relation
     simp_rw [Finset.sum_mul, mul_assoc]
     rw [Finset.sum_comm]
-    simp only [← Finset.mul_sum, show ∀ j, ∑ i, a j i * g i = 0 from ha, mul_zero, Finset.sum_const_zero]
+    simp only [← Finset.mul_sum, show ∀ j, ∑ i, a j i * g i = 0 from ha, mul_zero,
+      Finset.sum_const_zero]
   · intro i
     simp [map_sum, map_mul, ha', Finset.sum_apply]
 
@@ -203,30 +204,30 @@ theorem dense_liftable [TopologicalSpace S] [IsTopologicalRing S]
     exact hz'
   obtain ⟨k, a, y, ha, hy⟩ := Module.Flat.isTrivialRelation_of_sum_smul_eq_zero
     (R := R) (M := S) (f := g) (x := z.val) hz
-  have hc (j : Fin k) : Relation g (fun i => a i j) := by
+  have hc (j : Fin k) : Relation g (fun i ↦ a i j) := by
     unfold Relation
     simp_rw [mul_comm (a _ j)]
     exact hy j
-  let v : Fin k → relations w := fun j => ⟨fun i => p (a i j), by
+  let v : Fin k → relations w := fun j ↦ ⟨fun i ↦ p (a i j), by
     rw [mem_relations, Relation]
     simp_rw [← hw, ← map_mul, ← map_sum]
     exact (congrArg p (show ∑ i, a i j * g i = 0 from hc j)).trans (map_zero p)⟩
-  have hv (j : Fin k) : v j ∈ liftable p g w := ⟨_, hc j, fun i => rfl⟩
+  have hv (j : Fin k) : v j ∈ liftable p g w := ⟨_, hc j, fun i ↦ rfl⟩
   let L (u : Fin k → S) : relations w := ∑ j, u j • v j
   have hL : Continuous L :=
-    continuous_finsetSum _ fun j _ => (continuous_apply j).smul continuous_const
+    continuous_finsetSum _ fun j _ ↦ (continuous_apply j).smul continuous_const
   have he : L y = z := by
     apply Subtype.ext
     funext i
     rw [ha i]
     simp [L, v, Finset.sum_apply, Algebra.smul_def,
       show algebraMap R S = p from rfl, mul_comm]
-  have hpi : Dense (Set.univ.pi fun _ : Fin k => Set.range p) := dense_pi _ (fun _ _ => hd)
+  have hpi : Dense (Set.univ.pi fun _ : Fin k ↦ Set.range p) := dense_pi _ (fun _ _ ↦ hd)
   rw [← he]
   refine map_mem_closure hL (hpi y) ?_
   intro u hu
-  choose b hb using fun j => hu j trivial
-  have hu' : u = fun j => p (b j) := funext fun j => (hb j).symm
+  choose b hb using fun j ↦ hu j trivial
+  have hu' : u = fun j ↦ p (b j) := funext fun j ↦ (hb j).symm
   rw [hu']
   exact liftable_sum p g w v hv b
 
@@ -254,7 +255,7 @@ theorem split_of_flat (l : A →+* B) (r : A →+* C)
       ext v
       exact mem_relations
     rw [he]
-    exact isClosed_eq (continuous_finsetSum _ (fun i _ =>
+    exact isClosed_eq (continuous_finsetSum _ (fun i _ ↦
       (continuous_apply i).mul continuous_const)) continuous_const
   have : CompleteSpace (relations w) := hc.completeSpace_coe
   have : IsBoundedSMul D (relations w) := by
@@ -264,18 +265,18 @@ theorem split_of_flat (l : A →+* B) (r : A →+* C)
     apply (pi_norm_le_iff_of_nonneg (mul_nonneg (norm_nonneg _) (norm_nonneg _))).mpr
     intro i
     exact norm_mul_le_of_le le_rfl (norm_le_pi_norm x.val i)
-  have hX := dense_liftable p.toRingHom fp dp (l ∘ g) w (fun _ => rfl)
-  have hY := dense_liftable q.toRingHom fq dq (r ∘ g) w (fun i => (comm (g i)).symm)
+  have hX := dense_liftable p.toRingHom fp dp (l ∘ g) w (fun _ ↦ rfl)
+  have hY := dense_liftable q.toRingHom fq dq (r ∘ g) w (fun i ↦ (comm (g i)).symm)
   let P : B →L[𝕜] D := ⟨p.toLinearMap, hp⟩
   let Q : C →L[𝕜] D := ⟨q.toLinearMap, hq⟩
   let t : relations w := ⟨z, mem_relations.mpr hz⟩
   obtain ⟨n, x, y, b, c, hx, hy, he⟩ := dense_generators P Q diff _ _ hX hY t
   obtain ⟨u, hu, hu'⟩ := liftable_sum p.toRingHom (l ∘ g) w x hx b
   obtain ⟨v, hv, hv'⟩ := liftable_sum q.toRingHom (r ∘ g) w y hy c
-  refine ⟨u, v, hu, hv, fun i => ?_⟩
+  refine ⟨u, v, hu, hv, fun i ↦ ?_⟩
   rw [hu', hv']
   rw [Finset.sum_sub_distrib] at he
-  exact congrArg (fun a : relations w => a.val i) he
+  exact congrArg (fun a : relations w ↦ a.val i) he
 
 /-- Noetherianity patches across a Banach pullback with dense flat
 restrictions to the overlap and surjective difference map. -/

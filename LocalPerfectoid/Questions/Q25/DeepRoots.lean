@@ -67,7 +67,7 @@ theorem deep_iterate (H : Surjective (fun x : Tower σ ↦ x ^ p)) (x : D) (r : 
   | succ r ih =>
     obtain ⟨m, y, hy⟩ := ih
     obtain ⟨n, z, hz⟩ := (surjective_power_iff σ p).mp H y
-    refine ⟨n+m, z, ?_⟩
+    refine ⟨n + m, z, ?_⟩
     rw [pow_add]
     change (σ ^ n) ((σ ^ m) x) = _
     rw [hy, map_pow, hz, ← pow_mul, pow_succ']
@@ -84,7 +84,7 @@ theorem deep_coefficients (H : Surjective (fun x : Tower σ ↦ x ^ p)) (P : D[X
     rw [← map_pow, ← hy]
     change _ = ((σ ^ (n - m i)) * (σ ^ m i)) _
     rw [← pow_add, Nat.sub_add_cancel hle]
-  · refine ⟨y (P.natDegree+1), ?_⟩
+  · refine ⟨y (P.natDegree + 1), ?_⟩
     rw [← hy, coeff_eq_zero_of_natDegree_lt (lt_of_not_ge hi),
       coeff_eq_zero_of_natDegree_lt (Nat.lt_succ_self _), map_zero, map_zero]
 

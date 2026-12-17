@@ -103,7 +103,7 @@ theorem disc_criterion (F : k[X]) :
   constructor
   · intro h
     obtain ⟨n, y, hy⟩ := h X
-    exact by_contra fun hF ↦ nonzero_pullback F hF n ((derivative_zero_iff p _).mpr ⟨y,hy⟩)
+    exact by_contra fun hF ↦ nonzero_pullback F hF n ((derivative_zero_iff p _).mpr ⟨y, hy⟩)
   · intro h G
     refine ⟨1, (derivative_zero_iff p _).mp ?_⟩
     rw [pow_one, substMap_apply, derivative_comp, h, zero_mul]
@@ -177,12 +177,12 @@ private def kill (n : ℕ) : Submodule L V where
 semilinear self-map is at most the dimension. The scalar map need not be onto. -/
 theorem semilinear_bound [FiniteDimensional L V] (x : V) (n : ℕ) (h : T^[n] x = 0) :
     T^[Module.finrank L V] x = 0 := by
-  have up (m : ℕ) : kill T m ≤ kill T (m+1) := by
+  have up (m : ℕ) : kill T m ≤ kill T (m + 1) := by
     intro y hy
     change T^[m] y = 0 at hy
-    change T^[m+1] y = 0
+    change T^[m + 1] y = 0
     rw [Function.iterate_succ_apply', hy, map_zero]
-  have stable : ∃ m ≤ Module.finrank L V, kill T m = kill T (m+1) := by
+  have stable : ∃ m ≤ Module.finrank L V, kill T m = kill T (m + 1) := by
     by_contra! hn
     have rank (j : ℕ) (hj : j ≤ Module.finrank L V + 1) :
         j ≤ Module.finrank L (kill T j) := by
@@ -200,7 +200,7 @@ theorem semilinear_bound [FiniteDimensional L V] (x : V) (n : ℕ) (h : T^[n] x 
       rw [Function.iterate_succ_apply] at hy
       change y ∈ kill T m
       rw [e]
-      change T^[m+1] y = 0
+      change T^[m + 1] y = 0
       rw [Function.iterate_succ_apply]
       exact ih _ hy
   exact (monotone_nat_of_le_succ up hm : kill T m ≤ kill T (Module.finrank L V))

@@ -34,42 +34,42 @@ omit [IsUniformAddGroup A] [CompleteSpace A] [T2Space A] in
 theorem over_cuts (g : R) (fs : List R) :
     Cuts (P := P) (powerBoundedSubring A) (Over g fs) := by
   intro U c a b _ hdiv hbound left right both D _ _ _ _ _ _ _ _ σ hc hx
-  obtain ⟨hs,_⟩ := realize (σ := σ) (T := U.num) (s := U.den) hx
+  obtain ⟨hs, _⟩ := realize (σ := σ) (T := U.num) (s := U.den) hx
   have hb := isUnit_of_dvd_unit (map_dvd σ hdiv) hs
   let f := σ a * (↑hb.unit⁻¹ : D)
   have he : σ a = σ b * f := by
     unfold f
-    rw [mul_left_comm,hb.mul_val_inv,mul_one]
-  obtain ⟨B,C,E,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,
-    l,r,p,q,H,hl,⟨y,hy,hy'⟩,hp,⟨z,hz,hz'⟩⟩ := exists_laurent f
-  obtain ⟨el,er,eo⟩ := domains (powerBoundedSubring A) hbound a
+    rw [mul_left_comm, hb.mul_val_inv, mul_one]
+  obtain ⟨B, C, E, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+    l, r, p, q, H, hl, ⟨y, hy, hy'⟩, hp, ⟨z, hz, hz'⟩⟩ := exists_laurent f
+  obtain ⟨el, er, eo⟩ := domains (powerBoundedSubring A) hbound a
   have low {Z : Type} [CommRing Z] [TopologicalSpace Z] [IsTopologicalRing Z] [IsTateRing Z]
       {τ : D →+* Z} (ht : Continuous τ) (h : IsPowerBounded (τ f)) (x) :
       let v := pull (σ := τ.comp σ) (ht.comp hc) x
       v.val.valuation a ≤ v.val.valuation b :=
     pull_le (σ := τ.comp σ) (ht.comp hc)
-      ⟨τ f,h,by simp only [RingHom.comp_apply,he,map_mul]⟩ x
+      ⟨τ f, h, by simp only [RingHom.comp_apply, he, map_mul]⟩ x
   have high {Z : Type} [CommRing Z] [TopologicalSpace Z] [IsTopologicalRing Z] [IsTateRing Z]
       {τ : D →+* Z} (ht : Continuous τ) {w : Z} (hu : τ f * w = 1)
       (h : IsPowerBounded w) (x) :
       let v := pull (σ := τ.comp σ) (ht.comp hc) x
       v.val.valuation b ≤ v.val.valuation a :=
     pull_le (σ := τ.comp σ) (ht.comp hc)
-      ⟨w,h,by simp only [RingHom.comp_apply,he,map_mul,mul_assoc,hu,mul_one]⟩ x
+      ⟨w, h, by simp only [RingHom.comp_apply, he, map_mul, mul_assoc, hu, mul_one]⟩ x
   apply BaseSteps.descend σ g fs H
   · apply left B (l.comp σ) (H.cl.comp hc)
     intro x
     rw [el]
-    exact ⟨comap_mem_comp H.cl hx x,low H.cl hl x⟩
+    exact ⟨comap_mem_comp H.cl hx x, low H.cl hl x⟩
   · apply right C (r.comp σ) (H.cr.comp hc)
     intro x
     rw [er]
-    exact ⟨comap_mem_comp H.cr hx x,high H.cr hy hy' x⟩
+    exact ⟨comap_mem_comp H.cr hx x, high H.cr hy hy' x⟩
   apply both E (p.comp (l.comp σ)) (H.cp.comp (H.cl.comp hc))
   intro x
   rw [eo]
   have hpl : Continuous (p.comp l) := H.cp.comp H.cl
-  exact ⟨comap_mem_comp hpl hx x,le_antisymm (low hpl hp x) (high hpl hz hz' x)⟩
+  exact ⟨comap_mem_comp hpl hx x, le_antisymm (low hpl hp x) (high hpl hz hz' x)⟩
 
 variable [TopologicalSpace R] [IsTopologicalRing R] [IsTateRing R] [IsModuleTopology A R]
 
@@ -81,8 +81,8 @@ theorem local_over (P : PairOfDefinition A) {q : A} (hq : IsUnit q)
       ∀ V : P.Presentation, domain (powerBoundedSubring A) V ⊆ domain (powerBoundedSubring A) U →
         Over g (algebraMap A R q :: fs) V := by
   have : ContinuousSMul A R := IsModuleTopology.toContinuousSMul A R
-  obtain ⟨U,hx,_,hU⟩ := etale_neighbourhood (continuous_algebraMap A R) P x hq g fs
-  refine ⟨U,hx,?_⟩
+  obtain ⟨U, hx, _, hU⟩ := etale_neighbourhood (continuous_algebraMap A R) P x hq g fs
+  refine ⟨U, hx, ?_⟩
   intro V hv D _ _ _ _ _ _ _ _ σ hc him
   let := σ.toAlgebra
   let := moduleTopology D (D ⊗[A] R)
@@ -110,7 +110,7 @@ theorem local_over (P : PairOfDefinition A) {q : A} (hq : IsUnit q)
         rationalSubset (powerBoundedSubring A) U.num U.den := by
     rw [hcomm]
     exact comap_mem_comp (σ := σ) (continuous_algebraMap D _) (fun z ↦ hv (him z)) y
-  obtain ⟨hd,hr⟩ := realize hm
+  obtain ⟨hd, hr⟩ := realize hm
   exact hU _ φ hφ hd hr
 
 /-- Global strictness and uniformity of the successive unmodified equations
@@ -123,12 +123,12 @@ theorem global_steps [Nontrivial A] [IsStablyUniform A] {q : A} (hq : IsUnit q)
     by_contra hn
     have hm (y : spa Ap) : comap (RingHom.id A) y.val ∈ rationalSubset Ap ∅ 0 :=
       (hn ⟨y⟩).elim
-    obtain ⟨hz,_⟩ := realize hm
+    obtain ⟨hz, _⟩ := realize hm
     exact hz.ne_zero rfl
   choose U hu h using local_over P hq g fs
   let V := fun i ↦ domain Ap (U i)
   have ho (i) : IsOpen (V i) := isOpen_val_preimage_rationalSubset _ _ _
-  have hc : ⋃ i, V i = Set.univ := Set.eq_univ_of_forall fun x ↦ Set.mem_iUnion.mpr ⟨x,hu x⟩
+  have hc : ⋃ i, V i = Set.univ := Set.eq_univ_of_forall fun x ↦ Set.mem_iUnion.mpr ⟨x, hu x⟩
   have h' := LaurentTree.global (P := P) Ap V ho hc (Over g (algebraMap A R q :: fs))
     (over_cuts _ _) (fun W _ i ↦ h i W)
   apply h' A (RingHom.id A) continuous_id

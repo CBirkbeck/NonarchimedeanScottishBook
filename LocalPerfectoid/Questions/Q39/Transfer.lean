@@ -25,11 +25,11 @@ theorem weight_annihilates (a : α) (x : Level f k m) : f a ^ m • x = 0 := by
   obtain ⟨z, rfl⟩ := (LinearMap.range (boundaries f m k)).mkQ_surjective x
   rw [← map_smul, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
   have h : insertFirst a z.val ∈ terms f m k := by
-    refine ⟨z.property.1.1.insert a, fun t => ?_⟩
+    refine ⟨z.property.1.1.insert a, fun t ↦ ?_⟩
     exact Ideal.pow_le_pow_right (Nat.mul_le_mul_right m (Nat.le_succ k))
       (z.property.1.2 (Fin.cons a t))
   refine ⟨⟨_, h⟩, Subtype.ext ?_⟩
-  have e := contraction (fun i => f i ^ m) a z.val
+  have e := contraction (fun i ↦ f i ^ m) a z.val
   rw [show differential _ _ z.val = 0 from z.property.2, show insertFirst a
       (0 : Cochains R α (k + 2)) = 0 from rfl] at e
   exact (sub_eq_zero.mp e.symm).symm
@@ -37,9 +37,9 @@ theorem weight_annihilates (a : α) (x : Level f k m) : f a ^ m • x = 0 := by
 /-- One explicit exponent annihilates every degree at a fixed denominator
 level, over arbitrary commutative rings. -/
 theorem level_annihilator [Fintype α] (hπ : π ^ n ∈ ideal f)
-    (x : Level f k m) : π ^ (n * max m ((m-1) * Fintype.card α + 1)) • x = 0 := by
-  let N := max m ((m-1) * Fintype.card α + 1)
-  let J := Ideal.span (Set.range fun i => f i ^ m)
+    (x : Level f k m) : π ^ (n * max m ((m - 1) * Fintype.card α + 1)) • x = 0 := by
+  let N := max m ((m - 1) * Fintype.card α + 1)
+  let J := Ideal.span (Set.range fun i ↦ f i ^ m)
   have hx : (π ^ n) ^ N ∈ J := by
     have hi : (π ^ n) ^ N ∈ ideal f ^ N := Ideal.pow_mem_pow hπ N
     rw [ideal, ← diagonal_reduction f (m := m) (le_max_left _ _)
@@ -63,7 +63,7 @@ theorem chart_torsion [Finite α] (hf : Admissible f π) (x : H f k) :
   obtain ⟨n, hn⟩ := hf
   obtain ⟨u, rfl⟩ := (comparison_bijective f k).2 x
   obtain ⟨m, z, rfl⟩ := Module.DirectLimit.exists_of u
-  refine ⟨n * max m ((m-1) * Fintype.card α + 1), ?_⟩
+  refine ⟨n * max m ((m - 1) * Fintype.card α + 1), ?_⟩
   rw [← map_smul, ← map_smul, level_annihilator f hn z, map_zero, map_zero]
 
 theorem ComparisonData.torsion {j : ℕ} {G : Fin j → Type*} [∀ i, AddCommGroup (G i)]
@@ -121,7 +121,7 @@ theorem injective (comm : ∀ x, a (s x) = t (a x))
     (hs : ∀ x, ∃ n : ℕ, s^[n] x = 0) : Function.Injective a := by
   suffices hz : ∀ x, a x = 0 → x = 0 by
     intro x y h
-    exact sub_eq_zero.mp (hz (x-y) (by rw [map_sub, h, sub_self]))
+    exact sub_eq_zero.mp (hz (x - y) (by rw [map_sub, h, sub_self]))
   intro x hx
   obtain ⟨n, hn⟩ := hs x
   induction n generalizing x with
@@ -136,7 +136,6 @@ theorem injective (comm : ∀ x, a (s x) = t (a x))
 
 end SingleDegree
 
-
 section Graded
 
 variable {M N U V : ℕ → Type*}
@@ -148,10 +147,10 @@ coefficient sheaf. This also applies to filtered colimits of such sequences. -/
 structure Reduction (M U : ℕ → Type*) [∀ k, AddCommGroup (M k)]
     [∀ k, AddCommGroup (U k)] (s : ∀ k, M k →+ M k) where
   reduce : ∀ k, M k →+ U k
-  connect : ∀ k, U k →+ M (k+1)
+  connect : ∀ k, U k →+ M (k + 1)
   exactReduce : ∀ k, Function.Exact (s k) (reduce k)
   exactConnect : ∀ k, Function.Exact (reduce k) (connect k)
-  exactMultiply : ∀ k, Function.Exact (connect k) (s (k+1))
+  exactMultiply : ∀ k, Function.Exact (connect k) (s (k + 1))
 
 variable {s : ∀ k, M k →+ M k} {t : ∀ k, N k →+ N k}
 
@@ -162,16 +161,16 @@ theorem integral_range (S : Reduction M U s) (T : Reduction N V t)
     (a : ∀ k, M k →+ N k) (b : ∀ k, U k →+ V k)
     (comm : ∀ k x, a k (s k x) = t k (a k x))
     (red : ∀ k x, b k (S.reduce k x) = T.reduce k (a k x))
-    (conn : ∀ k x, a (k+1) (S.connect k x) = T.connect k (b k x))
+    (conn : ∀ k x, a (k + 1) (S.connect k x) = T.connect k (b k x))
     (h₀ : Function.Surjective (a 0)) (k : ℕ)
-    (hb : ∀ i ≤ k+1, Function.Bijective (b i))
-    (ht : ∀ i ≤ k, ∀ y, ∃ n : ℕ, (t (i+1))^[n] y = 0)
-    (hs : ∀ x, ∃ n : ℕ, (s (k+1))^[n] x = 0) : Function.Bijective (a (k+1)) := by
-  have ha : ∀ i ≤ k+1, Function.Surjective (a i) := by
+    (hb : ∀ i ≤ k + 1, Function.Bijective (b i))
+    (ht : ∀ i ≤ k, ∀ y, ∃ n : ℕ, (t (i + 1))^[n] y = 0)
+    (hs : ∀ x, ∃ n : ℕ, (s (k + 1))^[n] x = 0) : Function.Bijective (a (k + 1)) := by
+  have ha : ∀ i ≤ k + 1, Function.Surjective (a i) := by
     rintro (_ | i) hi
     · exact h₀
     exact surjective (comm _) (red _) (conn i) (S.exactReduce _) (T.exactReduce _)
-      (T.exactMultiply i) (hb i (by omega)).2 (hb (i+1) hi).1 (ht i (by omega))
+      (T.exactMultiply i) (hb i (by omega)).2 (hb (i + 1) hi).1 (ht i (by omega))
   exact ⟨injective (comm _) (red k) (conn k) (S.exactConnect k) (T.exactConnect k)
     (S.exactMultiply k) (ha k (by omega)) (hb k (by omega)).1 hs, ha _ le_rfl⟩
 
@@ -180,11 +179,11 @@ theorem integral (S : Reduction M U s) (T : Reduction N V t)
     (a : ∀ k, M k →+ N k) (b : ∀ k, U k →+ V k)
     (comm : ∀ k x, a k (s k x) = t k (a k x))
     (red : ∀ k x, b k (S.reduce k x) = T.reduce k (a k x))
-    (conn : ∀ k x, a (k+1) (S.connect k x) = T.connect k (b k x))
+    (conn : ∀ k x, a (k + 1) (S.connect k x) = T.connect k (b k x))
     (h₀ : Function.Surjective (a 0)) (hb : ∀ k, Function.Bijective (b k))
-    (ht : ∀ k y, ∃ n : ℕ, (t (k+1))^[n] y = 0) (k : ℕ)
-    (hs : ∀ x, ∃ n : ℕ, (s (k+1))^[n] x = 0) : Function.Bijective (a (k+1)) :=
-  integral_range S T a b comm red conn h₀ k (fun i _ => hb i) (fun i _ => ht i) hs
+    (ht : ∀ k y, ∃ n : ℕ, (t (k + 1))^[n] y = 0) (k : ℕ)
+    (hs : ∀ x, ∃ n : ℕ, (s (k + 1))^[n] x = 0) : Function.Bijective (a (k + 1)) :=
+  integral_range S T a b comm red conn h₀ k (fun i _ ↦ hb i) (fun i _ ↦ ht i) hs
 
 end Graded
 
@@ -202,12 +201,12 @@ def sheaf {F Q : Sheaf J AddCommGrpCat.{w}} (s : F ⟶ F) (r : F ⟶ Q)
     {e : s ≫ r = 0} (h : (ShortComplex.mk s r e).ShortExact) :
     Reduction (H F) (H Q) (H.map s) where
   reduce := H.map r
-  connect k := H.δ h k (k+1) rfl
+  connect k := H.δ h k (k + 1) rfl
   exactReduce k := (ShortComplex.ab_exact_iff_function_exact _).mp (H.longSequence_exact₂' h k)
   exactConnect k := (ShortComplex.ab_exact_iff_function_exact _).mp
-    (H.longSequence_exact₃' h k (k+1) rfl)
+    (H.longSequence_exact₃' h k (k + 1) rfl)
   exactMultiply k := (ShortComplex.ab_exact_iff_function_exact _).mp
-    (H.longSequence_exact₁' h k (k+1) rfl)
+    (H.longSequence_exact₁' h k (k + 1) rfl)
 
 /-- Comparison of two short exact sequences of abelian sheaves on any
 site. The induced map on positive integral cohomology is bijective once
@@ -219,9 +218,9 @@ theorem sheaf_integral {F G Q P : Sheaf J AddCommGrpCat.{w}}
     (a : F ⟶ G) (b : Q ⟶ P) (comm : a ≫ t = s ≫ a) (red : a ≫ w₁ = r ≫ b)
     (h₀ : Function.Surjective (H.map a 0))
     (hb : ∀ k, Function.Bijective (H.map b k))
-    (ht : ∀ k y, ∃ n : ℕ, (H.map t (k+1))^[n] y = 0)
-    (hs : ∀ k x, ∃ n : ℕ, (H.map s (k+1))^[n] x = 0)
-    (k : ℕ) : Function.Bijective (H.map a (k+1)) := by
+    (ht : ∀ k y, ∃ n : ℕ, (H.map t (k + 1))^[n] y = 0)
+    (hs : ∀ k x, ∃ n : ℕ, (H.map s (k + 1))^[n] x = 0)
+    (k : ℕ) : Function.Bijective (H.map a (k + 1)) := by
   let φ : ShortComplex.mk s r e ⟶ ShortComplex.mk t w₁ d :=
     ShortComplex.homMk a a b comm red
   refine integral (sheaf s r h) (sheaf t w₁ h') (H.map a) (H.map b)
@@ -231,7 +230,7 @@ theorem sheaf_integral {F G Q P : Sheaf J AddCommGrpCat.{w}}
   · intro i x
     change H.map b i (H.map r i x) = H.map w₁ i (H.map a i x)
     rw [← H.map_comp_apply, ← H.map_comp_apply, red]
-  · exact fun i x => (H.δ_naturality i (i+1) rfl h h' φ x).symm
+  · exact fun i x ↦ (H.δ_naturality i (i + 1) rfl h h' φ x).symm
 
 end Sheaves
 
@@ -275,19 +274,19 @@ def Reduction.directLimit {M U : ℕ → ι → Type*}
     (G : ∀ k, ∀ i j : ι, i ≤ j → U k i →+ U k j)
     [∀ k, DirectedSystem (M k) (F k · · ·)] [∀ k, DirectedSystem (U k) (G k · · ·)]
     {s : ∀ k i, M k i →+ M k i}
-    (S : ∀ i, Reduction (fun k => M k i) (fun k => U k i) (fun k => s k i))
+    (S : ∀ i, Reduction (fun k ↦ M k i) (fun k ↦ U k i) (fun k ↦ s k i))
     (hs : ∀ k i j e, (s k j).comp (F k i j e) = (F k i j e).comp (s k i))
     (hr : ∀ k i j e, ((S j).reduce k).comp (F k i j e) =
       (G k i j e).comp ((S i).reduce k))
     (hc : ∀ k i j e, ((S j).connect k).comp (G k i j e) =
-      (F (k+1) i j e).comp ((S i).connect k)) :
-    Reduction (fun k => AddCommGroup.DirectLimit (M k) (F k))
-      (fun k => AddCommGroup.DirectLimit (U k) (G k)) (fun k => map (s k) (hs k)) where
-  reduce k := map (fun i => (S i).reduce k) (hr k)
-  connect k := map (fun i => (S i).connect k) (hc k)
-  exactReduce k := exact_colimit _ _ (hs k) (hr k) fun i => (S i).exactReduce k
-  exactConnect k := exact_colimit _ _ (hr k) (hc k) fun i => (S i).exactConnect k
-  exactMultiply k := exact_colimit _ _ (hc k) (hs (k+1)) fun i => (S i).exactMultiply k
+      (F (k + 1) i j e).comp ((S i).connect k)) :
+    Reduction (fun k ↦ AddCommGroup.DirectLimit (M k) (F k))
+      (fun k ↦ AddCommGroup.DirectLimit (U k) (G k)) (fun k ↦ map (s k) (hs k)) where
+  reduce k := map (fun i ↦ (S i).reduce k) (hr k)
+  connect k := map (fun i ↦ (S i).connect k) (hc k)
+  exactReduce k := exact_colimit _ _ (hs k) (hr k) fun i ↦ (S i).exactReduce k
+  exactConnect k := exact_colimit _ _ (hr k) (hc k) fun i ↦ (S i).exactConnect k
+  exactMultiply k := exact_colimit _ _ (hc k) (hs (k + 1)) fun i ↦ (S i).exactMultiply k
 
 end Filtered
 
@@ -324,8 +323,8 @@ private theorem inj_lift {X : ι → Type*} [∀ i, AddCommGroup (X i)]
       rw [← ha i j e, he, map_zero]
   · intro h x y he
     apply sub_eq_zero.mp
-    have hxy : L (x-y) = 0 := by rw [map_sub, show L x = L y from he, sub_self]
-    generalize x-y = z at hxy ⊢
+    have hxy : L (x - y) = 0 := by rw [map_sub, show L x = L y from he, sub_self]
+    generalize x - y = z at hxy ⊢
     induction z using AddCommGroup.DirectLimit.induction_on with
     | ih i z =>
       obtain ⟨j, e, he⟩ := (h i z).mp ((lift_of ..).symm.trans hxy)
@@ -341,31 +340,31 @@ theorem integral_stages {M U : ℕ → ι → Type*} {N V : ℕ → Type*}
     (G : ∀ k, ∀ i j : ι, i ≤ j → U k i →+ U k j)
     [∀ k, DirectedSystem (M k) (F k · · ·)] [∀ k, DirectedSystem (U k) (G k · · ·)]
     {s : ∀ k i, M k i →+ M k i} {t : ∀ k, N k →+ N k}
-    (S : ∀ i, Reduction (fun k => M k i) (fun k => U k i) (fun k => s k i))
+    (S : ∀ i, Reduction (fun k ↦ M k i) (fun k ↦ U k i) (fun k ↦ s k i))
     (T : Reduction N V t)
     (hs : ∀ k i j e, (s k j).comp (F k i j e) = (F k i j e).comp (s k i))
     (hr : ∀ k i j e, ((S j).reduce k).comp (F k i j e) =
       (G k i j e).comp ((S i).reduce k))
     (hc : ∀ k i j e, ((S j).connect k).comp (G k i j e) =
-      (F (k+1) i j e).comp ((S i).connect k))
+      (F (k + 1) i j e).comp ((S i).connect k))
     (a : ∀ k i, M k i →+ N k) (b : ∀ k i, U k i →+ V k)
     (ha : ∀ k i j e x, a k j (F k i j e x) = a k i x)
     (hb : ∀ k i j e x, b k j (G k i j e x) = b k i x)
     (comm : ∀ k i x, a k i (s k i x) = t k (a k i x))
     (red : ∀ k i x, b k i ((S i).reduce k x) = T.reduce k (a k i x))
-    (conn : ∀ k i x, a (k+1) i ((S i).connect k x) = T.connect k (b k i x))
+    (conn : ∀ k i x, a (k + 1) i ((S i).connect k x) = T.connect k (b k i x))
     (h₀ : ∀ y, ∃ i x, a 0 i x = y)
     (reps : ∀ k y, ∃ i x, b k i x = y)
     (detect : ∀ k i x, b k i x = 0 ↔ ∃ j e, G k i j e x = 0)
-    (tors : ∀ k i x, ∃ n : ℕ, (s (k+1) i)^[n] x = 0)
-    (tort : ∀ k y, ∃ n : ℕ, (t (k+1))^[n] y = 0) (k : ℕ) :
-    (∀ y, ∃ i x, a (k+1) i x = y) ∧
-      (∀ i x, a (k+1) i x = 0 ↔ ∃ j e, F (k+1) i j e x = 0) := by
-  rw [← onto_lift (ha (k+1)), ← inj_lift (ha (k+1)), and_comm]
+    (tors : ∀ k i x, ∃ n : ℕ, (s (k + 1) i)^[n] x = 0)
+    (tort : ∀ k y, ∃ n : ℕ, (t (k + 1))^[n] y = 0) (k : ℕ) :
+    (∀ y, ∃ i x, a (k + 1) i x = y) ∧
+      (∀ i x, a (k + 1) i x = 0 ↔ ∃ j e, F (k + 1) i j e x = 0) := by
+  rw [← onto_lift (ha (k + 1)), ← inj_lift (ha (k + 1)), and_comm]
   refine integral (Reduction.directLimit F G S hs hr hc) T
-    (fun l => lift _ _ _ _ (ha l)) (fun l => lift _ _ _ _ (hb l))
+    (fun l ↦ lift _ _ _ _ (ha l)) (fun l ↦ lift _ _ _ _ (hb l))
     ?_ ?_ ?_ ((onto_lift (ha 0)).mpr h₀)
-    (fun l => ⟨(inj_lift (hb l)).mpr (detect l), (onto_lift (hb l)).mpr (reps l)⟩)
+    (fun l ↦ ⟨(inj_lift (hb l)).mpr (detect l), (onto_lift (hb l)).mpr (reps l)⟩)
     tort k ?_
   · intro l x
     induction x using AddCommGroup.DirectLimit.induction_on with
@@ -380,8 +379,8 @@ theorem integral_stages {M U : ℕ → ι → Type*} {N V : ℕ → Type*}
     induction x using AddCommGroup.DirectLimit.induction_on with
     | ih i x =>
       obtain ⟨n, hn⟩ := tors k i x
-      have he (m : ℕ) : (map _ (hs (k+1)))^[m] (of _ (F (k+1)) i x) =
-          of _ (F (k+1)) i ((s (k+1) i)^[m] x) := by
+      have he (m : ℕ) : (map _ (hs (k + 1)))^[m] (of _ (F (k + 1)) i x) =
+          of _ (F (k + 1)) i ((s (k + 1) i)^[m] x) := by
         induction m with
         | zero => rfl
         | succ m ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih,
@@ -414,45 +413,45 @@ theorem iterate_smulAddHom {X : Type*} [AddCommGroup X] [Module R X] (n : ℕ) (
 cohomology using only the reduction modulo π. Source torsion is automatic
 from the actual affine chart complexes. -/
 def ComparisonData.transfer
-    (C : ComparisonData π (fun i : Fin j => M (i.val+1)))
-    (S : Reduction M U (fun k => smulAddHom R (M k) π))
-    (T : Reduction N V (fun k => smulAddHom R (N k) π))
+    (C : ComparisonData π (fun i : Fin j ↦ M (i.val + 1)))
+    (S : Reduction M U (fun k ↦ smulAddHom R (M k) π))
+    (T : Reduction N V (fun k ↦ smulAddHom R (N k) π))
     (a : ∀ k, M k →ₗ[R] N k) (b : ∀ k, U k →+ V k)
     (red : ∀ k x, b k (S.reduce k x) = T.reduce k (a k x))
-    (conn : ∀ k x, a (k+1) (S.connect k x) = T.connect k (b k x))
+    (conn : ∀ k x, a (k + 1) (S.connect k x) = T.connect k (b k x))
     (h₀ : Function.Surjective (a 0)) (hb : ∀ k ≤ j, Function.Bijective (b k))
-    (ht : ∀ k < j, ∀ y : N (k+1), ∃ n : ℕ, π ^ n • y = 0) :
-    ComparisonData π (fun i : Fin j => N (i.val+1)) := by
-  have ha (i : Fin j) : Function.Bijective (a (i.val+1)) := by
-    refine Transfer.integral_range S T (fun k => (a k).toAddMonoidHom) b
-      (fun k x => map_smul (a k) π x) red conn h₀ i.val
-      (fun k hk => hb k (by omega)) ?_ ?_
+    (ht : ∀ k < j, ∀ y : N (k + 1), ∃ n : ℕ, π ^ n • y = 0) :
+    ComparisonData π (fun i : Fin j ↦ N (i.val + 1)) := by
+  have ha (i : Fin j) : Function.Bijective (a (i.val + 1)) := by
+    refine Transfer.integral_range S T (fun k ↦ (a k).toAddMonoidHom) b
+      (fun k x ↦ map_smul (a k) π x) red conn h₀ i.val
+      (fun k hk ↦ hb k (by omega)) ?_ ?_
     · intro k hk y
       simpa only [iterate_smulAddHom] using ht k (by omega) y
     · intro x
       simpa only [iterate_smulAddHom] using C.torsion i x
-  refine ⟨fun g hg i => (a (i.val+1)).comp (C.toGroup g hg i), ?_, ?_⟩
+  refine ⟨fun g hg i ↦ (a (i.val + 1)).comp (C.toGroup g hg i), ?_, ?_⟩
   · intro i y
     obtain ⟨x, rfl⟩ := (ha i).2 y
     obtain ⟨ι, hι, hn, g, hg, z, rfl⟩ := C.represents i x
     exact ⟨ι, hι, hn, g, hg, z, rfl⟩
   · intro ι _ _ g hg i x
     rw [LinearMap.comp_apply, ← C.detects g hg i x]
-    exact ⟨fun h => (ha i).1 (h.trans (map_zero _).symm), fun h => by rw [h, map_zero]⟩
+    exact ⟨fun h ↦ (ha i).1 (h.trans (map_zero _).symm), fun h ↦ by rw [h, map_zero]⟩
 
 /-- The finite-equations criterion after comparison modulo π in degrees
 zero through j. -/
 theorem bounded_iff_of_reduction [TauCeti.IsCoherentRing R]
-    (C : ComparisonData π (fun i : Fin j => M (i.val+1)))
-    (S : Reduction M U (fun k => smulAddHom R (M k) π))
-    (T : Reduction N V (fun k => smulAddHom R (N k) π))
+    (C : ComparisonData π (fun i : Fin j ↦ M (i.val + 1)))
+    (S : Reduction M U (fun k ↦ smulAddHom R (M k) π))
+    (T : Reduction N V (fun k ↦ smulAddHom R (N k) π))
     (a : ∀ k, M k →ₗ[R] N k) (b : ∀ k, U k →+ V k)
     (red : ∀ k x, b k (S.reduce k x) = T.reduce k (a k x))
-    (conn : ∀ k x, a (k+1) (S.connect k x) = T.connect k (b k x))
+    (conn : ∀ k x, a (k + 1) (S.connect k x) = T.connect k (b k x))
     (h₀ : Function.Surjective (a 0)) (hb : ∀ k ≤ j, Function.Bijective (b k))
-    (ht : ∀ k < j, ∀ y : N (k+1), ∃ n : ℕ, π ^ n • y = 0) :
-    (∀ i : Fin j, ∃ n : ℕ, ∀ y : N (i.val+1), π^n • y = 0) ↔
-      ∃ n : ℕ, Equations π (π^n) j :=
+    (ht : ∀ k < j, ∀ y : N (k + 1), ∃ n : ℕ, π ^ n • y = 0) :
+    (∀ i : Fin j, ∃ n : ℕ, ∀ y : N (i.val + 1), π ^ n • y = 0) ↔
+      ∃ n : ℕ, Equations π (π ^ n) j :=
   bounded_iff π _ (C.transfer S T a b red conn h₀ hb ht)
 
 end ScottishThirtyNine.Charts

@@ -10,7 +10,6 @@ noncomputable section
 namespace ScottishEighteen
 open TauCeti TauCeti.Huber TauCeti.Perfectoid ScottishTwenty.Shell TensorProduct
 
-
 variable (p : ℕ) [Fact p.Prime] {A B C D : Type}
   [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A]
   [CompleteSpace A] [T2Space A] [IsPerfectoidTateRing p A]
@@ -32,7 +31,7 @@ theorem etale_square :
   let _ := s.toAlgebra
   have : IsUniform A := IsPerfectoidTateRing.isUniform p
   let _ := finiteUniform A (A ⊗[B] C)
-  obtain ⟨hg,hr,hm,ht,h₂,hc,_⟩ := finite_properties A (A ⊗[B] C)
+  obtain ⟨hg, hr, hm, ht, h₂, hc, _⟩ := finite_properties A (A ⊗[B] C)
   have he := ScottishTwenty.perfectoid_finite_etale p A (A ⊗[B] C)
   let i := algebraMap A (A ⊗[B] C)
   let j := OpenTensor.incl B C A
@@ -41,9 +40,9 @@ theorem etale_square :
     RingHom.ext fun a ↦ (OpenTensor.incl_scalar B C A a).symm
   have hj : Continuous j := IsModuleTopology.continuous_of_ringHom (R := B) j
     (heq ▸ (show Continuous (i.comp s) from hi.comp hs))
-  obtain ⟨k,⟨hk,hj',hi'⟩,_⟩ :=
+  obtain ⟨k, ⟨hk, hj', hi'⟩, _⟩ :=
     tensor_lift (A := B) (S := A) v u hu h.symm
-  exact ⟨A ⊗[B] C,_,_,hg,hr,ht,hc,h₂,he,i,j,k,hi,hj,hk,heq,hi',hj'⟩
+  exact ⟨A ⊗[B] C, _, _, hg, hr, ht, hc, h₂, he, i, j, k, hi, hj, hk, heq, hi', hj'⟩
 
 end ScottishEighteen
 end

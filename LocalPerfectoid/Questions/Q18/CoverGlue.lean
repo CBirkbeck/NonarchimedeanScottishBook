@@ -2,6 +2,8 @@ module
 
 public import LocalPerfectoid.Questions.Q18.PairGlue
 
+/-! # Gluing finite étale pairs over two rational opens -/
+
 @[expose] public section
 noncomputable section
 
@@ -80,20 +82,20 @@ theorem Square.glue (H : Square l r p q V V')
       (∀ m n, u.toRingHom m = v.toRingHom n →
         ∃ t, b.toRingHom t = m ∧ c.toRingHom t = n) := by
   rw [Pair.Hom.spaComap_comp] at hu hv
-  obtain ⟨z,hz,-⟩ := H.fst.lift Z K (u.comp x) (by
+  obtain ⟨z, hz, -⟩ := H.fst.lift Z K (u.comp x) (by
     rw [Pair.Hom.spaComap_comp]
     exact hu.image)
   change z.comp p = u.comp x at hz
   have hz' : z.comp q = v.comp y := by
     refine (H.right.lift Z K ((v.comp y).comp r) (fun w ↦ by
       rw [Pair.Hom.spaComap_comp]; exact H.right.image _)).unique ?_ rfl
-    rw [Pair.Hom.comp_assoc,← H.comm,← Pair.Hom.comp_assoc,hz,
-      Pair.Hom.comp_assoc,Pair.Hom.comp_assoc,h]
-  obtain ⟨R,_,_,_,_,_,_,_,_,J,a,b,c,ha,hb,hc,hcb,hsep,hgl⟩ :=
+    rw [Pair.Hom.comp_assoc, ← H.comm, ← Pair.Hom.comp_assoc, hz,
+      Pair.Hom.comp_assoc, Pair.Hom.comp_assoc, h]
+  obtain ⟨R, _, _, _, _, _, _, _, _, J, a, b, c, ha, hb, hc, hcb, hsep, hgl⟩ :=
     pair_glue H.patch hx hy (H.fst.pushout hu hz) (H.snd.pushout hv hz')
-  exact ⟨R,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
-    inferInstance,inferInstance,inferInstance,J,a,b,c,ha,hb,hc,H.left.preimage hb,
-    H.right.preimage hc,hcb,hsep,hgl⟩
+  exact ⟨R, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+    inferInstance, inferInstance, inferInstance, J, a, b, c, ha, hb, hc, H.left.preimage hb,
+    H.right.preimage hc, hcb, hsep, hgl⟩
 
 end ScottishEighteen.Patch
 end

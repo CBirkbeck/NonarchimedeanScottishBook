@@ -10,18 +10,18 @@ namespace ScottishTwenty.Tame
 open Polynomial Finset Function
 
 variable {T R : Type} [CommRing T] [CommRing R] [Algebra T R] {m : ℕ}
-    (z : R) (hz : ∀ i : ℕ, (∑ k ∈ range m, (z^i)^k) = if m ∣ i then (m:R) else 0)
+    (z : R) (hz : ∀ i : ℕ, (∑ k ∈ range m, (z ^ i) ^ k) = if m ∣ i then (m : R) else 0)
 
 def weights (z : R) (m : ℕ) (i : Fin m) : R := z ^ i.val
 
 include hz in
 lemma sum_weights (a : T) (n : ℕ) :
-    (∑ i : Fin m, (aeval (weights z m) (C a * X^n)) i) =
-      algebraMap T R (if m ∣ n then (m:T) * a else 0) := by
-  rw [map_mul,aeval_C,map_pow,aeval_X]
-  change (∑ i : Fin m, algebraMap T R a * (z^i.val)^n) = _
+    (∑ i : Fin m, (aeval (weights z m) (C a * X ^ n)) i) =
+      algebraMap T R (if m ∣ n then (m : T) * a else 0) := by
+  rw [map_mul, aeval_C, map_pow, aeval_X]
+  change (∑ i : Fin m, algebraMap T R a * (z ^ i.val) ^ n) = _
   simp_rw [pow_right_comm z _ n]
-  rw [← mul_sum,Fin.sum_univ_eq_sum_range (fun i ↦ (z^n)^i),hz]
+  rw [← mul_sum, Fin.sum_univ_eq_sum_range (fun i ↦ (z ^ n) ^ i), hz]
   split <;> simp [mul_comm]
 
 variable (T)
@@ -40,7 +40,7 @@ lemma lattice_swan [Algebra.IsIntegral T R] (hr : SwanSeminormal R) :
   apply Envelope.swan
   intro a b h
   choose x hx hx' using fun i ↦ hr (a i) (b i) (congrFun h i)
-  exact ⟨x,funext hx,funext hx'⟩
+  exact ⟨x, funext hx, funext hx'⟩
 
 variable {T}
 
@@ -49,12 +49,12 @@ lemma sum_poly (P : T[X]) :
     ∃ a : T, algebraMap T R a = ∑ i : Fin m, (aeval (weights z m) P) i := by
   induction P using Polynomial.induction_on' with
   | add x y hx hy =>
-    obtain ⟨a,ha⟩ := hx
-    obtain ⟨b,hb⟩ := hy
-    exact ⟨a+b,by simp only [map_add,ha,hb,Pi.add_apply,sum_add_distrib]⟩
+    obtain ⟨a, ha⟩ := hx
+    obtain ⟨b, hb⟩ := hy
+    exact ⟨a + b, by simp only [map_add, ha, hb, Pi.add_apply, sum_add_distrib]⟩
   | monomial n a =>
     rw [← C_mul_X_pow_eq_monomial]
-    exact ⟨_,(sum_weights z hz a n).symm⟩
+    exact ⟨_, (sum_weights z hz a n).symm⟩
 
 include hz in
 theorem sum_lattice [Algebra.IsIntegral T R] [IsReduced R] (hi : Injective (algebraMap T R))
@@ -62,20 +62,20 @@ theorem sum_lattice [Algebra.IsIntegral T R] [IsReduced R] (hi : Injective (alge
     ∃ a : T, algebraMap T R a = ∑ i, x.val i := by
   apply Descent.integral_descent hi hs
   intro q hq
-  obtain ⟨s,hs',b,hb⟩ := x.property q hq
-  obtain ⟨P,hP⟩ := b.property
-  obtain ⟨a,ha⟩ := sum_poly z hz P
+  obtain ⟨s, hs', b, hb⟩ := x.property q hq
+  obtain ⟨P, hP⟩ := b.property
+  obtain ⟨a, ha⟩ := sum_poly z hz P
   change aeval (weights z m) P = b.val at hP
   rw [hP] at ha
-  refine ⟨s,a,hs',?_⟩
-  rw [ha,mul_sum,← sum_sub_distrib]
+  refine ⟨s, a, hs', ?_⟩
+  rw [ha, mul_sum, ← sum_sub_distrib]
   apply Ideal.sum_mem
   intro i _
   let e := Pi.evalRingHom (fun _ : Fin m ↦ R) i
-  obtain ⟨n,hn⟩ := hb
+  obtain ⟨n, hn⟩ := hb
   have h := Ideal.mem_map_of_mem e hn
-  rw [Ideal.map_map,map_pow,map_sub,map_mul] at h
-  exact ⟨n,h⟩
+  rw [Ideal.map_map, map_pow, map_sub, map_mul] at h
+  exact ⟨n, h⟩
 
 end ScottishTwenty.Tame
 end

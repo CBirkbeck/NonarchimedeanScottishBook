@@ -16,20 +16,19 @@ open scoped TensorProduct
 open Algebra.TensorProduct
 local notation "R" => E ⊗[A] B
 
-
 variable (H G : Type) [Group H] [Group G] [MulSemiringAction H E] [SMulCommClass H A E]
     [MulSemiringAction G B] [SMulCommClass G A B]
 
 private def relative (s : G) : R →ₐ[E] R :=
-  { (joint H G (A := A) (E := E) (B := B) (1,s)).toRingHom with
+  { (joint H G (A := A) (E := E) (B := B) (1, s)).toRingHom with
     commutes' := fun e ↦ by
-      change joint H G (1,s) (e ⊗ₜ[A] (1:B)) = e ⊗ₜ[A] (1:B)
-      rw [joint_tmul,one_smul,MulSemiringAction.smul_one] }
+      change joint H G (1, s) (e ⊗ₜ[A] (1 : B)) = e ⊗ₜ[A] (1 : B)
+      rw [joint_tmul, one_smul, MulSemiringAction.smul_one] }
 
 private lemma relative_mul (s t : G) (x : R) :
-    relative H G (s*t) x = relative H G s (relative H G t x) := by
-  have h := joint_mul H G (1,s) (1,t) x
-  rw [Prod.mk_mul_mk,one_mul] at h
+    relative H G (s * t) x = relative H G s (relative H G t x) := by
+  have h := joint_mul H G (1, s) (1, t) x
+  rw [Prod.mk_mul_mk, one_mul] at h
   exact h
 
 variable [Fintype G] [Algebra.IsInvariant A B G] [Fintype H] [Algebra.IsInvariant A E H]
@@ -62,21 +61,22 @@ theorem base_change (hA : SwanSeminormal A) (hE : SwanSeminormal E)
   have : IsScalarTower A (R) D := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   have : IsScalarTower E (R) D := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   have : IsScalarTower A E D := IsScalarTower.of_algebraMap_eq fun a ↦ by
-    rw [IsScalarTower.algebraMap_apply A (R) D,IsScalarTower.algebraMap_apply A E (R),
+    rw [IsScalarTower.algebraMap_apply A (R) D, IsScalarTower.algebraMap_apply A E (R),
       IsScalarTower.algebraMap_apply E (R) D]
   have : Algebra.IsIntegral A D := Algebra.IsIntegral.trans (R)
   have : Algebra.IsIntegral E D := Algebra.IsIntegral.trans (R)
   have hD : SwanSeminormal D := SwanObject.swan (R)
   let j := IsScalarTower.toAlgHom A (R) D
   let k := IsScalarTower.toAlgHom E (R) D
-  obtain ⟨h₁,act,hc,hInv,_⟩ := Ordered.lift_action (S := ↥D) hA hf hD (j := j)
+  obtain ⟨h₁, act, hc, hInv, _⟩ := Ordered.lift_action (S := ↥D) hA hf hD (j := j)
     (SwanObject.subintegral (R)) hl (joint H G) (joint_one H G) (joint_mul H G)
     (fun K _ ↦ joint_orbit H G)
-  obtain ⟨h₂,act',hc',hInv',_⟩ := Ordered.lift_action (S := ↥D) hE hf' hD (j := k)
+  obtain ⟨h₂, act', hc', hInv', _⟩ := Ordered.lift_action (S := ↥D) hE hf' hD (j := k)
     (SwanObject.subintegral (R)) hk (relative H G) (joint_one H G) (relative_mul H G)
     (fun K _ ↦ fixed_orbit H G)
-  exact ⟨D,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
-    act,hc,hInv,act',hc',hInv',h₁,h₂,hD,⟨j.comp includeRight⟩⟩
+  exact ⟨D, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+    inferInstance,
+    act, hc, hInv, act', hc', hInv', h₁, h₂, hD, ⟨j.comp includeRight⟩⟩
 
 end ScottishTwenty.Vertical
 end

@@ -41,13 +41,13 @@ theorem whole_top (n : ℕ) (z : F.H' n ⊤) :
 
 theorem whole_id (F : Ab X) (n : ℕ) (z : F.H n) :
     whole (𝟙 X) (G := F) (𝟙 F) n z = z := by
-  obtain ⟨y,rfl⟩ := (ConcreteCategory.bijective_of_isIso
+  obtain ⟨y, rfl⟩ := (ConcreteCategory.bijective_of_isIso
     (F.cohomologyPresheafObjIsoH n isTerminalTop).hom).2 z
-  erw [whole_top,pull_id]
+  erw [whole_top, pull_id]
 
 theorem whole_comp (n : ℕ) (z : F.H n) :
     whole g b n (whole f a n z) = whole (g ≫ f) (compose f g a b) n z := by
-  obtain ⟨y,rfl⟩ := (ConcreteCategory.bijective_of_isIso
+  obtain ⟨y, rfl⟩ := (ConcreteCategory.bijective_of_isIso
     (F.cohomologyPresheafObjIsoH n isTerminalTop).hom).2 z
   refine (congrArg (whole g b n) (whole_top f a n y)).trans ?_
   refine (whole_top g b n _).trans ?_
@@ -67,8 +67,8 @@ variable {s : F ⟶ F} {t : G ⟶ G} {r : H ⟶ H}
 def modulo (e : s ≫ a = a ≫ (push f).map t) :
     cokernel s ⟶ (push f).obj (cokernel t) :=
   cokernel.desc s (a ≫ (push f).map (cokernel.π t)) (by
-    rw [← Category.assoc,e,Category.assoc,← Functor.map_comp,cokernel.condition,
-      Functor.map_zero,comp_zero])
+    rw [← Category.assoc, e, Category.assoc, ← Functor.map_comp, cokernel.condition,
+      Functor.map_zero, comp_zero])
 
 theorem modulo_comm :
     cokernel.π s ≫ modulo f a e = a ≫ (push f).map (cokernel.π t) :=
@@ -98,7 +98,7 @@ theorem whole_reduce (n : ℕ) (z : F.H n) :
 /-- Naturality of the Bockstein for a continuous map and a commuting square
 of sheaf morphisms. -/
 theorem whole_connect (n : ℕ) (z : (cokernel s).H n) :
-    whole f a (n+1) ((sequence s).connect n z) =
+    whole f a (n + 1) ((sequence s).connect n z) =
       (sequence t).connect n (whole f (modulo f a e) n z) :=
   Transfer.pull_connect (pb f) (constantMap f) (regular s) (regular t) (mate f a)
     (mate f (modulo f a e)) (mate_naturality f a a s t e).symm
@@ -108,7 +108,7 @@ theorem whole_sections (z : F.H 0) :
     Sheaf.H.equiv₀ G isTerminalTop (whole f a 0 z) =
       a.hom.app (op ⊤) (Sheaf.H.equiv₀ F isTerminalTop z) := by
   unfold whole Transfer.pull
-  erw [AddMonoidHom.comp_apply,← Sheaf.H.equiv₀_naturality]
+  erw [AddMonoidHom.comp_apply, ← Sheaf.H.equiv₀_naturality]
   have h := Sheaf.H.equiv₀_pullback_sheafPullback
     (J := Opens.grothendieckTopology X) (K := Opens.grothendieckTopology Y) (Opens.map f)
     isTerminalTop isTerminalTop F z
@@ -125,7 +125,7 @@ theorem modulo_id_of_eq {f : X ⟶ X} {a : F ⟶ (push f).obj F}
   subst a
   apply heq_of_eq
   apply (cancel_epi (cokernel.π s)).mp
-  erw [modulo_comm,Category.id_comp]
+  erw [modulo_comm, Category.id_comp]
 
 omit [Mono s] [Mono t] in
 theorem modulo_comp_of_eq {f' : Z ⟶ X} {c : F ⟶ (push f').obj H}
@@ -140,8 +140,8 @@ theorem modulo_comp_of_eq {f' : Z ⟶ X} {c : F ⟶ (push f').obj H}
   rw [modulo_comm]
   change cokernel.π s ≫ modulo f a e ≫ (push f).map (modulo g b d) =
     (a ≫ (push f).map b) ≫ (push f).map ((push g).map (cokernel.π r))
-  rw [← Category.assoc,modulo_comm,Category.assoc,
-    ← Functor.map_comp,modulo_comm,Functor.map_comp]
+  rw [← Category.assoc, modulo_comm, Category.assoc,
+    ← Functor.map_comp, modulo_comm, Functor.map_comp]
   exact (Category.assoc a ((push f).map b)
     ((push f).map ((push g).map (cokernel.π r)))).symm
 
@@ -192,10 +192,10 @@ theorem integral_stages
     (reps : ∀ n y, ∃ i x, whole _ (modulo _ (b i) (eb i)) n x = y)
     (detect : ∀ n i x, whole _ (modulo _ (b i) (eb i)) n x = 0 ↔
       ∃ j, ∃ e : i ≤ j, whole _ (modulo _ (a e) (ea e)) n x = 0)
-    (tors : ∀ n i x, ∃ m : ℕ, (Sheaf.H.map (s i) (n+1))^[m] x = 0)
-    (tort : ∀ n y, ∃ m : ℕ, (Sheaf.H.map t (n+1))^[m] y = 0) (n : ℕ) :
-    (∀ y, ∃ i x, whole _ (b i) (n+1) x = y) ∧
-      (∀ i x, whole _ (b i) (n+1) x = 0 ↔ ∃ j, ∃ e : i ≤ j, whole _ (a e) (n+1) x = 0) := by
+    (tors : ∀ n i x, ∃ m : ℕ, (Sheaf.H.map (s i) (n + 1))^[m] x = 0)
+    (tort : ∀ n y, ∃ m : ℕ, (Sheaf.H.map t (n + 1))^[m] y = 0) (n : ℕ) :
+    (∀ y, ∃ i x, whole _ (b i) (n + 1) x = y) ∧
+      (∀ i x, whole _ (b i) (n + 1) x = 0 ↔ ∃ j, ∃ e : i ≤ j, whole _ (a e) (n + 1) x = 0) := by
   classical
   let u (k : ℕ) (i j : ι) (e : i ≤ j) := whole _ (a e) k
   let v (k : ℕ) (i j : ι) (e : i ≤ j) := whole _ (modulo _ (a e) (ea e)) k
@@ -245,15 +245,15 @@ theorem assembled_bijective (n : ℕ)
   constructor
   · intro x y he
     apply sub_eq_zero.mp
-    have hz : assembled a b fac bc n (x-y) = 0 := by rw [map_sub,he,sub_self]
-    generalize x-y = z at hz ⊢
+    have hz : assembled a b fac bc n (x - y) = 0 := by rw [map_sub, he, sub_self]
+    generalize x - y = z at hz ⊢
     induction z using AddCommGroup.DirectLimit.induction_on with
     | ih i z =>
-      obtain ⟨j,e,h⟩ := (ker i z).mp ((assembled_of a b fac bc n i z).symm.trans hz)
-      rw [← of_f e,h,map_zero]
+      obtain ⟨j, e, h⟩ := (ker i z).mp ((assembled_of a b fac bc n i z).symm.trans hz)
+      rw [← of_f e, h, map_zero]
   · intro y
-    obtain ⟨i,x,h⟩ := sur y
-    exact ⟨_,(assembled_of a b fac bc n i x).trans h⟩
+    obtain ⟨i, x, h⟩ := sur y
+    exact ⟨_, (assembled_of a b fac bc n i x).trans h⟩
 
 include fid fc aid ac in
 theorem integral_bijective
@@ -261,11 +261,11 @@ theorem integral_bijective
     (reps : ∀ n y, ∃ i x, whole _ (modulo _ (b i) (eb i)) n x = y)
     (detect : ∀ n i x, whole _ (modulo _ (b i) (eb i)) n x = 0 ↔
       ∃ j, ∃ e : i ≤ j, whole _ (modulo _ (a e) (ea e)) n x = 0)
-    (tors : ∀ n i x, ∃ m : ℕ, (Sheaf.H.map (s i) (n+1))^[m] x = 0)
-    (tort : ∀ n y, ∃ m : ℕ, (Sheaf.H.map t (n+1))^[m] y = 0) (n : ℕ) :
-    Function.Bijective (assembled a b fac bc (n+1)) :=
+    (tors : ∀ n i x, ∃ m : ℕ, (Sheaf.H.map (s i) (n + 1))^[m] x = 0)
+    (tort : ∀ n y, ∃ m : ℕ, (Sheaf.H.map t (n + 1))^[m] y = 0) (n : ℕ) :
+    Function.Bijective (assembled a b fac bc (n + 1)) :=
   (integral_stages a b fid fc fac aid ac bc ea eb h₀ reps detect tors tort n).elim
-    (assembled_bijective a b fac bc (n+1))
+    (assembled_bijective a b fac bc (n + 1))
 
 end Stages
 

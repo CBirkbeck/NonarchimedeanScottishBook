@@ -48,13 +48,13 @@ theorem evaluate_le (hl : l ≤ q) (hr : (q : ℝ) ≤ r) (y : Poly k l r) :
   apply size_le (nonneg y)
   intro i hi
   change (cf y).mapDomain (substitute q) i ≠ 0 at hi
-  obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp
+  obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp
     (Finsupp.mapDomain_support (Finsupp.mem_support_iff.mpr hi))
   rw [weights]
   exact (wt_le hl hr _).trans (term_le y j (Finsupp.mem_support_iff.mp hj))
 
 theorem nonunit (k : Type) [Field k] (hl : l ≤ q) (hr : (q : ℝ) ≤ r) :
-    let z : R k l r := 1 - term (q.num,q.den) 1
+    let z : R k l r := 1 - term (q.num, q.den) 1
     z ≠ 0 ∧ ¬IsUnit z := by
   have hc : Continuous (evaluate (k := k) (l := l) (r := r) q) :=
     AddMonoidHomClass.continuous_of_bound _ 1 fun y ↦ by
@@ -63,7 +63,7 @@ theorem nonunit (k : Type) [Field k] (hl : l ≤ q) (hr : (q : ℝ) ≤ r) :
   let f := Completion.mapRingHom _ hc
   let j : Exp := (q.num, q.den)
   have hn : j ≠ 0 := fun h ↦ (Nat.cast_ne_zero (R := ℤ)).mpr q.den_pos.ne' (congrArg Prod.snd h)
-  have hv : substitute q j = 0 := by simp [substitute,j,mul_comm]
+  have hv : substitute q j = 0 := by simp [substitute, j, mul_comm]
   have h1 : (term 0 1 : R k l r) = 1 := Completion.coe_one _
   have he : f (term j 1) = 1 := by
     unfold f term
@@ -97,7 +97,7 @@ theorem ordinary_dimension_eq (k : Type) [Field k] (l r : ℚ) (hlr : l ≤ r) :
   by_contra! h
   have h' : ringKrullDim (R k (l : ℝ) (r : ℝ)) ≤ 0 := Order.le_of_lt_succ h
   rw [← Nat.cast_zero, ← Ring.krullDimLE_iff] at h'
-  obtain ⟨hz,hu⟩ := RationalRadius.nonunit l k le_rfl (Rat.cast_le.mpr hlr)
+  obtain ⟨hz, hu⟩ := RationalRadius.nonunit l k le_rfl (Rat.cast_le.mpr hlr)
   exact hu (isUnit_iff_exists_inv.mpr (Ring.KrullDimLE.isField_of_isDomain.mul_inv_cancel hz))
 
 open Graph Radii
@@ -105,9 +105,9 @@ variable {F : Type} [Field F]
 
 /-- The graph element 1 - πT. -/
 def innerEquation (F : Type) [Field F] : A F :=
-  1 - Graph.pure (term (1,1) 1) (fun i ↦ test_const i _)
+  1 - Graph.pure (term (1, 1) 1) (fun i ↦ test_const i _)
 
-theorem scalar_innerEquation : scalar (tests F) (innerEquation F) = 1 - term (1,1) 1 := by
+theorem scalar_innerEquation : scalar (tests F) (innerEquation F) = 1 - term (1, 1) 1 := by
   rw [innerEquation, map_sub, map_one]
   rfl
 

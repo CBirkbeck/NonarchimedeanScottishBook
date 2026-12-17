@@ -11,7 +11,7 @@ open Filter Topology
 
 variable {A B : Type} [NormedCommRing A] [CommRing B] [Algebra A B]
     [Algebra.IsIntegral A B] {E : ℕ → Type} [∀ i, NormedCommRing (E i)]
-    (h : ∀ i, ‖(1:E i)‖ ≤ 1) (hp : ∀ i, IsPowMul (‖·‖ : E i → ℝ))
+    (h : ∀ i, ‖(1 : E i)‖ ≤ 1) (hp : ∀ i, IsPowMul (‖·‖ : E i → ℝ))
     (f : ∀ i, B →+* E i) (hf : ∀ i a, ‖f i (algebraMap A B a)‖ ≤ ‖a‖)
 
 namespace Box
@@ -21,18 +21,18 @@ has a norm, with no topology required on the integral algebra. -/
 def sections : B →+* Box E h where
   toFun b := ofFn h (fun i ↦ f i b)
     (bounded_family h hp f hf (Algebra.IsIntegral.isIntegral b)).choose_spec
-  map_zero' := by apply Box.ext; intro i; rw [eval_ofFn,map_zero,map_zero]
-  map_one' := by apply Box.ext; intro i; rw [eval_ofFn,map_one,map_one]
+  map_zero' := by apply Box.ext; intro i; rw [eval_ofFn, map_zero, map_zero]
+  map_one' := by apply Box.ext; intro i; rw [eval_ofFn, map_one, map_one]
   map_add' := by
     intro x y
     apply Box.ext
     intro i
-    rw [eval_ofFn,map_add,map_add,eval_ofFn,eval_ofFn]
+    rw [eval_ofFn, map_add, map_add, eval_ofFn, eval_ofFn]
   map_mul' := by
     intro x y
     apply Box.ext
     intro i
-    rw [eval_ofFn,map_mul,map_mul,eval_ofFn,eval_ofFn]
+    rw [eval_ofFn, map_mul, map_mul, eval_ofFn, eval_ofFn]
 
 @[simp] theorem eval_sections (i : ℕ) (x : B) :
     eval i (sections h hp f hf x) = f i x := rfl

@@ -20,7 +20,7 @@ variable (p : ℕ) [Fact p.Prime] (A B : Type) [CommRing A]
 
 include p in
 /-- A finitely generated radical ideal in a perfectoid Tate ring is idempotent. -/
-theorem fg_idempotent (I : Ideal A) (hf : I.FG) (hr : I.IsRadical) : I^2 = I :=
+theorem fg_idempotent (I : Ideal A) (hf : I.FG) (hr : I.IsRadical) : I ^ 2 = I :=
   idempotent_of_dense_square I hf hr (Double.dense_square p I (closed_of_fg_radical I hf hr) hr)
 
 include p in

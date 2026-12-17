@@ -34,18 +34,18 @@ theorem Equation.solve (hπ : π ≠ 0) {i : Fin m} (e : Equation φ β π i hC 
     (hchg : γ.comp (change ψ (hC.continuous_algHom ψ) m) = χ.comp β) :
     ∃ (r : Disc C m) (a : C), (∀ d, IsPowerBounded (row r d)) ∧ IsPowerBounded a ∧
       γ (coord C i - π • r) = θ a := by
-  obtain ⟨J,_,f,g,c,hf,hg',hc,he⟩ := e
+  obtain ⟨J, _, f, g, c, hf, hg', hc, he⟩ := e
   let F := change ψ (hC.continuous_algHom ψ) m
-  refine ⟨_,∑ j, c j * ψ (g j),he,?_,?_⟩
+  refine ⟨_, ∑ j, c j * ψ (g j), he, ?_, ?_⟩
   · refine pb_sum _ fun j ↦ (hc j).mul ?_
-    rcases hg' j with h|h
-    · rw [h,map_zero]; exact isPowerBounded_zero
-    rw [h,map_one]; exact isPowerBounded_one
-  rw [smul_inv_smul₀ hπ,sub_sub_cancel,map_sum,map_sum]
+    rcases hg' j with h | h
+    · rw [h, map_zero]; exact isPowerBounded_zero
+    rw [h, map_one]; exact isPowerBounded_one
+  rw [smul_inv_smul₀ hπ, sub_sub_cancel, map_sum, map_sum]
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   change γ (c j • F (f j)) = _
-  rw [Algebra.smul_def,map_mul,hg,← AlgHom.comp_apply,hchg,AlgHom.comp_apply,hf,
-    ← AlgHom.comp_apply,hsq,AlgHom.comp_apply,map_mul]
+  rw [Algebra.smul_def, map_mul, hg, ← AlgHom.comp_apply, hchg, AlgHom.comp_apply, hf,
+    ← AlgHom.comp_apply, hsq, AlgHom.comp_apply, map_mul]
 
 omit [IsUltrametricDist B] [CompleteSpace B] in
 theorem lift_disc (hA : IsAffinoidAlgebra K A) (hC : IsAffinoidAlgebra K C)
@@ -64,33 +64,33 @@ theorem lift_disc (hA : IsAffinoidAlgebra K A) (hC : IsAffinoidAlgebra K C)
   have hchg : γ.comp (change ψ (hC.continuous_algHom ψ) m) = χ.comp β := by
     apply hA.algHom_ext_isRestricted_subring hD
     · intro a
-      rw [AlgHom.comp_apply,AlgHom.comp_apply,he,← AlgHom.comp_apply χ φ,hsq,
-        AlgHom.comp_apply,← hg]
+      rw [AlgHom.comp_apply, AlgHom.comp_apply, he, ← AlgHom.comp_apply χ φ, hsq,
+        AlgHom.comp_apply, ← hg]
       exact congrArg γ (restrictedMapOfContinuous_algebraMap _ _)
     intro i
     exact (congrArg γ (show change ψ (hC.continuous_algHom ψ) m (coord A i) = coord C i from
       restrictedMapOfContinuous_X _ i)).trans (hx i)
   choose r a hr ha hγ using fun i ↦ (h i).solve hπ hsq γ hg hchg
-  obtain ⟨τ,ht,htX,hinv⟩ := contract hC hπ hp r hr
+  obtain ⟨τ, ht, htX, hinv⟩ := contract hC hπ hp r hr
   let δ := hC.restrictedLift hC (AlgHom.id K C) ha
   have hδ : γ.comp τ = θ.comp δ := by
     apply hC.algHom_ext_isRestricted_subring hD
     · intro b
-      rw [AlgHom.comp_apply,AlgHom.comp_apply,ht,hg]
+      rw [AlgHom.comp_apply, AlgHom.comp_apply, ht, hg]
       exact congrArg θ (hC.restrictedLift_algebraMap hC (AlgHom.id K C) ha b).symm
     intro i
     change γ (τ (coord C i)) = θ (δ (coord C i))
-    rw [htX,hγ]
+    rw [htX, hγ]
     exact congrArg θ (hC.restrictedLift_X hC (AlgHom.id K C) ha i).symm
   choose z hz hez using hinv
   have hz' (i) := hC.isPowerBounded_map δ (hz i)
-  refine ⟨hA.restrictedLift hC ψ hz',hA.restrictedLift_algebraMap hC ψ hz',?_⟩
+  refine ⟨hA.restrictedLift hC ψ hz', hA.restrictedLift_algebraMap hC ψ hz', ?_⟩
   apply hA.algHom_ext_isRestricted_subring hD
   · intro b
-    rw [AlgHom.comp_apply,AlgHom.comp_apply,hA.restrictedLift_algebraMap,he]
+    rw [AlgHom.comp_apply, AlgHom.comp_apply, hA.restrictedLift_algebraMap, he]
     exact AlgHom.congr_fun hsq.symm b
   intro i
-  rw [AlgHom.comp_apply,hA.restrictedLift_X,← AlgHom.comp_apply,← hδ,AlgHom.comp_apply,hez,hx]
+  rw [AlgHom.comp_apply, hA.restrictedLift_X, ← AlgHom.comp_apply, ← hδ, AlgHom.comp_apply, hez, hx]
   rfl
 
 omit [IsUltrametricDist B] [CompleteSpace B] in
@@ -101,10 +101,10 @@ theorem surjective_chart (hA : IsAffinoidAlgebra K A) (h : IsAffinoidSubdomainMa
     Function.Surjective θ := by
   have hD := hθ.isAffinoidAlgebra
   have hr : Set.range (hD.maximalSpectrumComap (θ.comp ψ)) ⊆ U := by
-    rw [IsAffinoidAlgebra.maximalSpectrumComap_comp hC hD,Set.range_comp]
+    rw [IsAffinoidAlgebra.maximalSpectrumComap_comp hC hD, Set.range_comp]
     exact Set.image_subset_iff.mpr hθ.range_maximalSpectrumComap_subset
-  obtain ⟨χ,hχ,_⟩ := h.existsUnique_algHom hD (θ.comp ψ) hr
-  obtain ⟨η,hη,hη'⟩ := lift_disc hA hC hD hπ hp he hχ hs
+  obtain ⟨χ, hχ, _⟩ := h.existsUnique_algHom hD (θ.comp ψ) hr
+  obtain ⟨η, hη, hη'⟩ := lift_disc hA hC hD hπ hp he hχ hs
   let I := RingHom.ker θ.toRingHom
   let q := Ideal.Quotient.mkₐ K I
   have hker : RingHom.ker β.toRingHom ≤ RingHom.ker (q.comp η).toRingHom := by
@@ -113,27 +113,27 @@ theorem surjective_chart (hA : IsAffinoidAlgebra K A) (h : IsAffinoidSubdomainMa
     apply Ideal.Quotient.eq_zero_iff_mem.mpr
     change θ (η f) = 0
     have : β f = 0 := hf
-    rw [← AlgHom.comp_apply,hη',AlgHom.comp_apply,this,map_zero]
+    rw [← AlgHom.comp_apply, hη', AlgHom.comp_apply, this, map_zero]
   let ρ := AlgHom.liftOfSurjective β hb (q.comp η) hker
   have hρ : ρ.comp φ = q.comp ψ := by
     have hr : ρ.comp β = q.comp η := AlgHom.liftOfSurjective_comp _ _ _ _
     refine AlgHom.ext fun a ↦ ?_
-    rw [AlgHom.comp_apply,← he,← AlgHom.comp_apply,hr,AlgHom.comp_apply,hη]
+    rw [AlgHom.comp_apply, ← he, ← AlgHom.comp_apply, hr, AlgHom.comp_apply, hη]
     rfl
   have hQ := hC.quotient I
   have hq : Set.range (hQ.maximalSpectrumComap q) ⊆ hC.maximalSpectrumComap ψ ⁻¹' U := by
     have hr := h.range_maximalSpectrumComap_comp_subset hQ ρ
-    rwa [hρ,IsAffinoidAlgebra.maximalSpectrumComap_comp hC hQ,Set.range_comp,
+    rwa [hρ, IsAffinoidAlgebra.maximalSpectrumComap_comp hC hQ, Set.range_comp,
       Set.image_subset_iff] at hr
-  obtain ⟨τ,hτ,_⟩ := hθ.existsUnique_algHom hQ q hq
+  obtain ⟨τ, hτ, _⟩ := hθ.existsUnique_algHom hQ q hq
   let ι := Ideal.Quotient.liftₐ I θ (fun _ hz ↦ hz)
   have hid : ι.comp τ = AlgHom.id K D := by
     apply hθ.algHom_ext hD
-    rw [AlgHom.comp_assoc,hτ,AlgHom.id_comp]
+    rw [AlgHom.comp_assoc, hτ, AlgHom.id_comp]
     rfl
   intro d
-  obtain ⟨c,hc⟩ := Ideal.Quotient.mk_surjective (τ d)
-  exact ⟨c,(congrArg ι hc).trans (AlgHom.congr_fun hid d)⟩
+  obtain ⟨c, hc⟩ := Ideal.Quotient.mk_surjective (τ d)
+  exact ⟨c, (congrArg ι hc).trans (AlgHom.congr_fun hid d)⟩
 
 section Abstract
 
@@ -159,12 +159,12 @@ theorem local_surjective (hR : IsAffinoidAlgebra K R) (h : IsAffinoidSubdomainMa
   let _ := hS.residueNormedAlgebra
   have := hS.isUltrametricDist_residueNormedCommRing
   have := hS.completeSpace_residueNormedCommRing
-  obtain ⟨π,hπ,hp⟩ := NormedField.exists_norm_lt_one K
-  obtain ⟨m,β,hb,he⟩ := hR.exists_surjective_algHom_isRestricted_subring hS f
-  obtain ⟨J,_,W,hW,hcov,hgood⟩ := charts (norm_pos_iff.mp hπ) hR h β hb he
-  refine ⟨J,inferInstance,W,hW,?_,?_⟩
+  obtain ⟨π, hπ, hp⟩ := NormedField.exists_norm_lt_one K
+  obtain ⟨m, β, hb, he⟩ := hR.exists_surjective_algHom_isRestricted_subring hS f
+  obtain ⟨J, _, W, hW, hcov, hgood⟩ := charts (norm_pos_iff.mp hπ) hR h β hb he
+  refine ⟨J, inferInstance, W, hW, ?_, ?_⟩
   · rw [← h.range_maximalSpectrumComap hR]
-    rintro _ ⟨p,rfl⟩
+    rintro _ ⟨p, rfl⟩
     exact Set.mem_iUnion.mpr (hcov p)
   intro j L M _ _ _ _ hL g u hw hu
   let _ := hL.residueNormedCommRing

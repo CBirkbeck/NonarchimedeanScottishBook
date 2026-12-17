@@ -4,6 +4,8 @@ public import LocalPerfectoid.Questions.Q18.Detect
 public import LocalPerfectoid.Questions.Q18.Patching
 public import LocalPerfectoid.Questions.Q09.EtaleCut
 
+/-! # Descent of finite étale algebras over a patching square -/
+
 @[expose] public section
 noncomputable section
 
@@ -26,12 +28,13 @@ def extension (B : Type) [CommRing B] [Algebra A B] [Algebra B X] [IsScalarTower
 @[simp]
 theorem extension_tmul (l : R →ₐ[A] X) (b : B) (x : R) :
     extension B l (b ⊗ₜ[A] x) = b • l x := by
-  rw [extension,Algebra.TensorProduct.lift_tmul,Algebra.smul_def]
+  rw [extension, Algebra.TensorProduct.lift_tmul, Algebra.smul_def]
   rfl
 
 theorem projective (B X : Type) [CommRing B] [CommRing X] [Algebra B X]
     [Module.Finite B X] [Algebra.Etale B X] : Module.Projective B X := by
-  have : Module.FinitePresentation B X := Module.FinitePresentation.of_finite_of_finitePresentation B X
+  have : Module.FinitePresentation B X :=
+    Module.FinitePresentation.of_finite_of_finitePresentation B X
   exact Module.Flat.projective_of_finitePresentation
 
 /-- Glue finite étale algebras over a patching square. Given a ring of sections
@@ -47,13 +50,13 @@ theorem descend (H : ExactSquare A B C D) (hp : UniversalPatching A B C D)
     (hglue : ∀ x y, e (1 ⊗ₜ[B] x) = f (1 ⊗ₜ[C] y) → ∃ t, l t = x ∧ r t = y) :
     Module.Finite A R ∧ Algebra.Etale A R ∧
     Function.Bijective (extension B l) ∧ Function.Bijective (extension C r) := by
-  let P : PatchingData A B C D := ⟨X,Y,e.toLinearEquiv.trans f.toLinearEquiv.symm⟩
+  let P : PatchingData A B C D := ⟨X, Y, e.toLinearEquiv.trans f.toLinearEquiv.symm⟩
   have : Module.Finite B P.left := inferInstanceAs (Module.Finite B X)
   have : Module.Finite C P.right := inferInstanceAs (Module.Finite C Y)
   have : Module.Projective B P.left := projective B X
   have : Module.Projective C P.right := projective C Y
   have hmem (x : X) (y : Y) :
-      (x,y) ∈ P.sections ↔ e (1 ⊗ₜ[B] x) = f (1 ⊗ₜ[C] y) := by
+      (x, y) ∈ P.sections ↔ e (1 ⊗ₜ[B] x) = f (1 ⊗ₜ[C] y) := by
     rw [P.mem_sections_iff]
     exact f.symm_apply_eq
   let u : R →ₗ[A] P.sections :=
@@ -62,11 +65,11 @@ theorem descend (H : ExactSquare A B C D) (hp : UniversalPatching A B C D)
   have hu : Function.Bijective u := by
     constructor
     · intro s t h
-      have h' : (l s,r s) = (l t,r t) := congrArg Subtype.val h
+      have h' : (l s, r s) = (l t, r t) := congrArg Subtype.val h
       exact hsep _ _ (congrArg Prod.fst h') (congrArg Prod.snd h')
-    · rintro ⟨⟨x,y⟩,h⟩
-      obtain ⟨t,ht,ht'⟩ := hglue x y ((hmem _ _).mp h)
-      exact ⟨t,Subtype.ext (Prod.ext ht ht')⟩
+    · rintro ⟨⟨x, y⟩, h⟩
+      obtain ⟨t, ht, ht'⟩ := hglue x y ((hmem _ _).mp h)
+      exact ⟨t, Subtype.ext (Prod.ext ht ht')⟩
   let v := LinearEquiv.ofBijective u hu
   have : Module.Finite A P.sections := H.finite_sections hp
   have : Module.Projective A P.sections := H.projective_sections hp hm P
@@ -77,8 +80,10 @@ theorem descend (H : ExactSquare A B C D) (hp : UniversalPatching A B C D)
     have h : ⇑(extension B l) = P.compareLeft ∘ w := by
       funext z
       induction z using TensorProduct.inductionOn with
-      | tmul b x => rw [extension_tmul,Function.comp_apply,LinearEquiv.baseChange_tmul,P.compareLeft_tmul]; rfl
-      | add s t hs ht => simp only [map_add,hs,ht,Function.comp_apply]
+      | tmul b x =>
+        rw [extension_tmul, Function.comp_apply, LinearEquiv.baseChange_tmul,
+        P.compareLeft_tmul]; rfl
+      | add s t hs ht => simp only [map_add, hs, ht, Function.comp_apply]
     rw [h]
     exact (H.bijective_compareLeft hp).comp w.bijective
   have hc : Function.Bijective (extension C r) := by
@@ -86,13 +91,15 @@ theorem descend (H : ExactSquare A B C D) (hp : UniversalPatching A B C D)
     have h : ⇑(extension C r) = P.compareRight ∘ w := by
       funext z
       induction z using TensorProduct.inductionOn with
-      | tmul c x => rw [extension_tmul,Function.comp_apply,LinearEquiv.baseChange_tmul,P.compareRight_tmul]; rfl
-      | add s t hs ht => simp only [map_add,hs,ht,Function.comp_apply]
+      | tmul c x =>
+        rw [extension_tmul, Function.comp_apply, LinearEquiv.baseChange_tmul,
+        P.compareRight_tmul]; rfl
+      | add s t hs ht => simp only [map_add, hs, ht, Function.comp_apply]
     rw [h]
     exact (H.bijective_compareRight hp).comp w.bijective
   have : Algebra.Etale B (B ⊗[A] R) := Algebra.Etale.of_equiv (AlgEquiv.ofBijective _ hb).symm
   have : Algebra.Etale C (C ⊗[A] R) := Algebra.Etale.of_equiv (AlgEquiv.ofBijective _ hc).symm
-  exact ⟨inferInstance,etale A R H,hb,hc⟩
+  exact ⟨inferInstance, etale A R H, hb, hc⟩
 
 end ScottishEighteen.Patch
 end

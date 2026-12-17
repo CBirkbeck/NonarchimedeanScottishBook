@@ -9,7 +9,6 @@ noncomputable section
 namespace ScottishTwenty.Ordinary
 open TauCeti TauCeti.Huber TauCeti.Perfectoid ScottishTwenty.Shell
 
-
 theorem sequence_base (p : ℕ) [Fact p.Prime] (K : Type)
     [NormedField K] [IsUltrametricDist K] [IsTateRing K] [CompleteSpace K]
     [IsPerfectoidTateRing p K] :
@@ -20,19 +19,19 @@ theorem sequence_base (p : ℕ) [Fact p.Prime] (K : Type)
     (∀ a b, (∀ n, ρ n a = ρ n b) → a = b) ∧
     ∀ (x : ℕ → K) (C : ℝ), (∀ n, ‖x n‖ ≤ C) → ∃ a : A, (∀ n, ρ n a = x n) ∧ ‖a‖ ≤ C := by
   obtain ⟨π, hπ, hd, hs, -⟩ := IsPerfectoidTateRing.exists_pseudoUniformizer (p := p) (R := K)
-  obtain ⟨h0,h1⟩ := isPseudoUniformizer_iff_norm_lt_one.mp hπ
+  obtain ⟨h0, h1⟩ := isPseudoUniformizer_iff_norm_lt_one.mp hπ
   let E := fun _ : ℕ ↦ K
   have h : ∀ i, ‖(1 : E i)‖ ≤ 1 := fun _ ↦ norm_one.le
-  let w : Scale K ‖(π:K)‖ := {
+  let w : Scale K ‖(π : K)‖ := {
     u := Units.mk0 _ h0
     small := le_rfl
     large := (norm_inv _).le
   }
   have : IsTateRing (Box E h) := (Box.scale h (fun _ ↦ w)).tate h1
   have bound (z : powerBoundedSubring K) (hz : π ^ p ∣ z) : ‖(z : K)‖ ≤ ‖(π : K)‖ ^ p := by
-    obtain ⟨b,rfl⟩ := hz
-    change ‖(π:K)^p * (b:K)‖ ≤ _
-    rw [norm_mul,norm_pow]
+    obtain ⟨b, rfl⟩ := hz
+    change ‖(π : K) ^ p * (b : K)‖ ≤ _
+    rw [norm_mul, norm_pow]
     exact mul_le_of_le_one_right (by positivity)
       (isPowerBounded_iff_norm_le_one.mp (mem_powerBoundedSubring.mp b.property))
   have : IsPerfectoidTateRing p (Box E h) := by
@@ -41,14 +40,14 @@ theorem sequence_base (p : ℕ) [Fact p.Prime] (K : Type)
       simpa using bound _ hd
     · intro i x hx
       let a : powerBoundedSubring K :=
-        ⟨x,mem_powerBoundedSubring.mpr (isPowerBounded_iff_norm_le_one.mpr hx)⟩
-      obtain ⟨y,hy⟩ := hs a
-      refine ⟨y,?_⟩
+        ⟨x, mem_powerBoundedSubring.mpr (isPowerBounded_iff_norm_le_one.mpr hx)⟩
+      obtain ⟨y, hy⟩ := hs a
+      refine ⟨y, ?_⟩
       rw [norm_sub_rev]
       exact bound _ hy
-  refine ⟨π,h0,h1,Box E h, inferInstance, inferInstance, inferInstance, inferInstance,
+  refine ⟨π, h0, h1, Box E h, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, Box.eval, fun n a ↦ Box.eval_le a n, fun _ _ ↦ Box.ext, ?_⟩
-  exact fun x C hx ↦ ⟨Box.ofFn h x hx,fun _ ↦ rfl,Box.norm_le hx⟩
+  exact fun x C hx ↦ ⟨Box.ofFn h x hx, fun _ ↦ rfl, Box.norm_le hx⟩
 
 end ScottishTwenty.Ordinary
 end

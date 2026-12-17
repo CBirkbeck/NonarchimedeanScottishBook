@@ -13,7 +13,6 @@ namespace ScottishFifteen
 open TauCeti UniformSpace WittVector Function
 open scoped NormedField Valued
 
-
 variable (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K]
   [SphericallyCompleteSpace (Completion K)] (hK : ∀ r : ℝ, 0 < r → ∃ x : K, ‖x‖ = r)
 
@@ -42,7 +41,7 @@ open TauCeti UniformSpace WittVector Function ScottishFifteen
 open scoped NormedField Valued
 
 /-- The positive case of Problem 15, including incomplete valuation fields. -/
-theorem problem15 (p : ℕ) [Fact p.Prime] (V : Type) [CommRing V] [IsDomain V]
+theorem problem15 (p : ℕ) [Fact p.Prime] (V : Type) [CommRing V]
     [CharP V p] [PerfectRing V p] (K : Type) [NontriviallyNormedField K]
     [IsUltrametricDist K] [Algebra V K] [IsFractionRing V K]
     [SphericallyCompleteSpace (Completion K)]
@@ -50,17 +49,17 @@ theorem problem15 (p : ℕ) [Fact p.Prime] (V : Type) [CommRing V] [IsDomain V]
     (hK : ∀ r : ℝ, 0 < r → ∃ x : K, ‖x‖ = r) : IsCoherentRing (WittVector p V) := by
   let i : V →+* Valued.integer K :=
     (algebraMap V K).codRestrict (Valued.integer K) fun a ↦
-      Valued.integer.mem_iff_norm_le_one.mpr ((hv _).mpr ⟨a,rfl⟩)
+      Valued.integer.mem_iff_norm_le_one.mpr ((hv _).mpr ⟨a, rfl⟩)
   have hi : Injective i := fun a b h ↦ IsFractionRing.injective V K (congrArg Subtype.val h)
   have hs : Surjective i := by
     intro x
-    obtain ⟨v,hv'⟩ := (hv x).mp (Valued.integer.mem_iff_norm_le_one.mp x.property)
-    exact ⟨v,Subtype.ext hv'⟩
+    obtain ⟨v, hv'⟩ := (hv x).mp (Valued.integer.mem_iff_norm_le_one.mp x.property)
+    exact ⟨v, Subtype.ext hv'⟩
   have hp : (p : WittVector p V) ∈ nonZeroDivisors (WittVector p V) :=
     mem_nonZeroDivisors_iff_right.mpr eq_zero_of_p_mul_eq_zero
   apply coherent_integer K hK _ hp (i.comp constantCoeff) (hs.comp (constantCoeff_surjective p))
   intro x
-  rw [RingHom.comp_apply,← map_zero i,hi.eq_iff,← RingHom.mem_ker,ker_constantCoeff,
+  rw [RingHom.comp_apply, ← map_zero i, hi.eq_iff, ← RingHom.mem_ker, ker_constantCoeff,
     Ideal.mem_span_singleton]
 
 end LocalPerfectoid.ScottishBook

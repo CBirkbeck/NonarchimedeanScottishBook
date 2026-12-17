@@ -35,10 +35,10 @@ theorem GaussFamily.bound [NormedSpace K D] [NormedSpace K F] {ι : Type*}
   have hs : ‖L y‖ ≤ M * ‖x‖ := by
     dsimp only [y]
     rw [map_sum]
-    refine norm_sum_le_of_forall_le_of_nonneg (mul_nonneg hM (norm_nonneg _)) fun i hi => ?_
+    refine norm_sum_le_of_forall_le_of_nonneg (mul_nonneg hM (norm_nonneg _)) fun i hi ↦ ?_
     rw [hL, norm_smul, mul_comm M]
     exact mul_le_mul (ha i hi) (h i) (norm_nonneg _) (norm_nonneg _)
-  have H := triangle_lt (z := (0:F)) he (by rw [sub_zero]; exact hs.trans_lt hbad)
+  have H := triangle_lt (z := (0 : F)) he (by rw [sub_zero]; exact hs.trans_lt hbad)
   rw [sub_zero] at H
   exact lt_irrefl _ H
 
@@ -49,19 +49,19 @@ inductive DegreeTest (p : ℕ) (P : D →+ F) (r : ℝ) : D → Prop where
   | bare (d : D) (support : P d = 0 ∨ ‖d‖ ≤ r) : DegreeTest p P r d
   | positive (A X x y : D) (m : ℕ)
       (hA : ‖A‖ ≤ 1) (hX : ‖X‖ ≤ 1) (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1)
-      (he : ‖X - (x+y)‖ ≤ ‖(p:D)‖) (hm : 0 < m)
-      (degree : ∀ j ≤ m, m ≠ p*j → P (A * (y^j * x^(m-j))) = 0) :
-      DegreeTest p P r (A * X^m)
+      (he : ‖X - (x + y)‖ ≤ ‖(p : D)‖) (hm : 0 < m)
+      (degree : ∀ j ≤ m, m ≠ p * j → P (A * (y ^ j * x ^ (m - j))) = 0) :
+      DegreeTest p P r (A * X ^ m)
   | negative (A X V x u y : D) (m : ℕ)
       (hA : ‖A‖ ≤ 1) (hV : ‖V‖ ≤ 1) (hu : ‖u‖ ≤ 1) (hy : ‖y‖ < 1)
-      (hX : X*V = 1) (hx : x*u = 1) (he : ‖X - (x+y)‖ ≤ ‖(p:D)‖)
-      (degree : ∀ (k j : ℕ), 0 < k → P (A * u^k * y^j) = 0) :
-      DegreeTest p P r (A * V^(m+1))
+      (hX : X * V = 1) (hx : x * u = 1) (he : ‖X - (x + y)‖ ≤ ‖(p : D)‖)
+      (degree : ∀ (k j : ℕ), 0 < k → P (A * u ^ k * y ^ j) = 0) :
+      DegreeTest p P r (A * V ^ (m + 1))
 
 variable [NormOneClass D] [IsUltrametricDist D]
 
 theorem DegreeTest.bound {P : D →+ F} (hp : 0 < p) (hP : ∀ x, ‖P x‖ ≤ ‖x‖)
-    {r : ℝ} (hr : ‖(p:D)‖ ≤ r) {d : D} (h : DegreeTest p P r d) : ‖P d‖ ≤ r := by
+    {r : ℝ} (hr : ‖(p : D)‖ ≤ r) {d : D} (h : DegreeTest p P r d) : ‖P d‖ ≤ r := by
   cases h with
   | bare d h =>
     rcases h with h | h
@@ -77,20 +77,20 @@ theorem DegreeTest.bound {P : D →+ F} (hp : 0 < p) (hP : ∀ x, ‖P x‖ ≤ 
 omit [IsUltrametricDist D] in
 /-- At the exceptional monomial the projected coefficient has norm
 |p|^(2/p). For p > 2 it survives every error of size at most |p|. -/
-theorem coefficient_gap [NormMulClass D] (hp : 3 ≤ p) (hu : IsUnit (p:D))
-    (hs : ‖(p:D)‖ < 1) {z t : D} (hz : ‖z‖ = 1) (ht : t^p = (p:D)^2*z) :
-    ‖(p:D)‖ < ‖t‖ := by
-  have hn : 0 < ‖(p:D)‖ := by
+theorem coefficient_gap [NormMulClass D] (hp : 3 ≤ p) (hu : IsUnit (p : D))
+    (hs : ‖(p : D)‖ < 1) {z t : D} (hz : ‖z‖ = 1) (ht : t ^ p = (p : D) ^ 2 * z) :
+    ‖(p : D)‖ < ‖t‖ := by
+  have hn : 0 < ‖(p : D)‖ := by
     have he := congrArg norm hu.unit.mul_inv
     rw [norm_mul, norm_one, hu.unit_spec] at he
-    exact lt_of_le_of_ne (norm_nonneg _) fun h => by
+    exact lt_of_le_of_ne (norm_nonneg _) fun h ↦ by
       rw [← h, zero_mul] at he
       exact zero_ne_one he
   have he := congrArg norm ht
   rw [norm_pow, norm_mul, norm_pow, hz, mul_one] at he
   apply lt_of_not_ge
   intro h
-  have H : ‖(p:D)‖ ^ p < ‖(p:D)‖ ^ 2 := by
+  have H : ‖(p : D)‖ ^ p < ‖(p : D)‖ ^ 2 := by
     apply (pow_le_pow_of_le_one hn.le hs.le hp).trans_lt
     rw [pow_succ]
     exact mul_lt_of_lt_one_right (by positivity) hs
@@ -107,16 +107,16 @@ variable {B C ι ιB ιC : Type*} [NormedCommRing B] [NormedCommRing C]
 surjectivity of the difference map, or missing global root is assumed. -/
 theorem gauss_obstruction [Fact p.Prime] (hp3 : 3 ≤ p)
     {f : B →+* D} {g : C →+* D} {δ : ℝ}
-    (hub : IsUnit (p:B)) (huc : IsUnit (p:C))
-    (hb : ‖(p:B)‖ < 1) (hc : ‖(p:C)‖ < 1)
+    (hub : IsUnit (p : B)) (huc : IsUnit (p : C))
+    (hb : ‖(p : B)‖ < 1) (hc : ‖(p : C)‖ < 1)
     (hB : IsPowMul (norm : B → ℝ)) (hC : IsPowMul (norm : C → ℝ))
-    (hρ : ‖(p:D)‖ ≤ δ) (hs : δ < 1)
+    (hρ : ‖(p : D)‖ ≤ δ) (hs : δ < 1)
     (hf : Continuous f) (hg : Continuous g)
     (hf' : ∀ b, ‖f b‖ ≤ ‖b‖) (hg' : ∀ c, ‖g c‖ ≤ ‖c‖)
     (hfK : ∀ (a : K) (x : B), f (a • x) = a • f x)
     (hgK : ∀ (a : K) (x : C), g (a • x) = a • g x)
     {z : ι → D} (hz : GaussFamily K z) (T : ∀ i, Change p δ f g (z i))
-    (i : ι) (hi : ‖z i‖ = 1) (t : C) (ht : ‖t‖ ≤ 1) (hte : g (t^p) = (p:D)^2 * z i)
+    (i : ι) (hi : ‖z i‖ = 1) (t : C) (ht : ‖t‖ ≤ 1) (hte : g (t ^ p) = (p : D) ^ 2 * z i)
     (P : D →+ F) (hP : ∀ x, ‖P x‖ ≤ ‖x‖)
     (hPK : ∀ (a : K) (x : D), P (a • x) = a • P x) (hPt : ‖P (g t)‖ = ‖g t‖)
     {b : ιB → B} (hBasisB : GaussFamily K b) (hdisc : ∀ j, P (f (b j)) = 0)
@@ -125,23 +125,23 @@ theorem gauss_obstruction [Fact p.Prime] (hp3 : 3 ≤ p)
     letI := tate_equaliser f g hub huc hb hc
     letI := complete_equaliser hf hg
     IsUniform (equaliser f g) ∧ ¬ IsPerfectoidTateRing p (equaliser f g) := by
-  have hu : IsUnit (p:D) := by simpa only [map_natCast] using hub.map f
+  have hu : IsUnit (p : D) := by simpa only [map_natCast] using hub.map f
   have hgap := coefficient_gap hp3 hu (hρ.trans_lt hs) hi ((map_pow g t p).symm.trans hte)
   refine signed_obstruction hp3 hub huc hb hc hB hC hρ hs hf hg hfK hgK hz T i t ht hte
     P hP ?_ ?_ (by rwa [hPt])
   · intro x
     have H := hBasisB.bound (P.comp f.toAddMonoidHom)
-      (fun a y => by change P (f (a • y)) = a • P (f y); rw [hfK, hPK])
-      (fun y => (hP _).trans (hf' y)) (le_refl 0)
-      (fun j => (norm_le_zero_iff.mpr (hdisc j))) x
+      (fun a y ↦ by change P (f (a • y)) = a • P (f y); rw [hfK, hPK])
+      (fun y ↦ (hP _).trans (hf' y)) (le_refl 0)
+      (fun j ↦ (norm_le_zero_iff.mpr (hdisc j))) x
     rw [zero_mul] at H
     exact norm_le_zero_iff.mp H
   · intro x
     rw [hPt]
     exact hBasisC.bound (P.comp g.toAddMonoidHom)
-      (fun a y => by change P (g (a • y)) = a • P (g y); rw [hgK, hPK])
-      (fun y => (hP _).trans (hg' y)) (norm_nonneg _)
-      (fun j => (hann j).bound (by omega) hP hgap.le) x
+      (fun a y ↦ by change P (g (a • y)) = a • P (g y); rw [hgK, hPK])
+      (fun y ↦ (hP _).trans (hg' y)) (norm_nonneg _)
+      (fun j ↦ (hann j).bound (by omega) hP hgap.le) x
 
 end ScottishBook.Question02.Carry
 end

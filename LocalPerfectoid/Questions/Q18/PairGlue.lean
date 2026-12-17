@@ -5,6 +5,8 @@ public import LocalPerfectoid.Questions.Q18.AlgebraGlue
 public import LocalPerfectoid.Questions.Q18.LaurentPatch
 public import LocalPerfectoid.Questions.Q09.TateAscent
 
+/-! # Gluing finite étale Huber pairs over a patching square -/
+
 @[expose] public section
 noncomputable section
 
@@ -84,18 +86,18 @@ theorem pair_glue (H : Patchable l.toRingHom r.toRingHom p.toRingHom q.toRingHom
   have : Module.Finite C Y := hy.finite
   have : Algebra.Etale B X := hx.etale
   have : Algebra.Etale C Y := hy.etale
-  obtain ⟨hex,hm,h₁,h₂,hp⟩ := H
+  obtain ⟨hex, hm, h₁, h₂, hp⟩ := H
   have hu' : u.comp (x.comp l) = v.comp (y.comp r) := by
     have hbase : p.comp l = q.comp r := Pair.Hom.ext (by
-      rw [Pair.Hom.toRingHom_comp,Pair.Hom.toRingHom_comp]
+      rw [Pair.Hom.toRingHom_comp, Pair.Hom.toRingHom_comp]
       exact RingHom.ext hex.algebraMap_eq)
-    rw [← Pair.Hom.comp_assoc,← Pair.Hom.comp_assoc,← hu.condition,← hv.condition,
-      Pair.Hom.comp_assoc,Pair.Hom.comp_assoc,hbase]
+    rw [← Pair.Hom.comp_assoc, ← Pair.Hom.comp_assoc, ← hu.condition, ← hv.condition,
+      Pair.Hom.comp_assoc, Pair.Hom.comp_assoc, hbase]
   have hcomm (a : A) : u.toRingHom (algebraMap A X a) = v.toRingHom (algebraMap A Y a) := by
     have h := congrArg Pair.Hom.toRingHom hu'
-    rw [Pair.Hom.toRingHom_comp u,Pair.Hom.toRingHom_comp v] at h
+    rw [Pair.Hom.toRingHom_comp u, Pair.Hom.toRingHom_comp v] at h
     exact DFunLike.congr_fun h a
-  obtain ⟨R,_,_,L,M,hfin,het,hL,hM,hc,hsep,hgl⟩ :=
+  obtain ⟨R, _, _, L, M, hfin, het, hL, hM, hc, hsep, hgl⟩ :=
     glue (A := A) (B := B) (C := C) (D := D) hex hp hm u.toRingHom v.toRingHom hcomm
       (tensor_of_pushout hu hx) (tensor_of_pushout hv hy)
   let _ := moduleTopology A R
@@ -105,34 +107,34 @@ theorem pair_glue (H : Patchable l.toRingHom r.toRingHom p.toRingHom q.toRingHom
   have : IsUniformAddGroup R := isUniformAddGroup_of_addCommGroup
   have : IsTateRing R := IsTateRing.of_isModuleTopology (A := A)
   have : Module.Projective A R := projective A R
-  obtain ⟨_,_⟩ := (isNaturallyComplete_iff (A := A) (M := R)).mp
+  obtain ⟨_, _⟩ := (isNaturallyComplete_iff (A := A) (M := R)).mp
     IsNaturallyComplete.of_projective
   have : IsStablyUniform R := ScottishNine.stablyUniform_finite_etale_complete (A := A)
   let V := S.finiteAlgebra R
   let a : S.Hom V := Pair.finiteAlgebra.algebraHom S R
   have ha : a.IsFiniteEtale := Pair.finiteAlgebra.isFiniteEtale_algebraHom S R
   have ha' : a.toRingHom = algebraMap A R := Pair.finiteAlgebra.algebraHom_toRingHom S R
-  obtain ⟨b,hb⟩ := ha.exists_hom (x.comp l) L.toRingHom (by
+  obtain ⟨b, hb⟩ := ha.exists_hom (x.comp l) L.toRingHom (by
     rw [ha']; exact RingHom.ext L.commutes)
-  obtain ⟨c,hc'⟩ := ha.exists_hom (y.comp r) M.toRingHom (by
+  obtain ⟨c, hc'⟩ := ha.exists_hom (y.comp r) M.toRingHom (by
     rw [ha']; exact RingHom.ext M.commutes)
-  refine ⟨R,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
-    inferInstance,inferInstance,inferInstance,V,a,b,c,ha,?_,?_,?_,?_,?_⟩
+  refine ⟨R, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+    inferInstance, inferInstance, inferInstance, V, a, b, c, ha, ?_, ?_, ?_, ?_, ?_⟩
   · refine recover rfl ha' rfl hx ?_ (AlgEquiv.ofBijective _ hL) (fun t ↦ ?_)
     · apply Pair.Hom.ext
-      rw [Pair.Hom.toRingHom_comp b,hb,ha']
+      rw [Pair.Hom.toRingHom_comp b, hb, ha']
       exact (RingHom.ext L.commutes).symm
     · rw [hb]; exact (extension_tmul L (1 : B) t).trans (one_smul B _)
   · refine recover rfl ha' rfl hy ?_ (AlgEquiv.ofBijective _ hM) (fun t ↦ ?_)
     · apply Pair.Hom.ext
-      rw [Pair.Hom.toRingHom_comp c,hc',ha']
+      rw [Pair.Hom.toRingHom_comp c, hc', ha']
       exact (RingHom.ext M.commutes).symm
     · rw [hc']; exact (extension_tmul M (1 : C) t).trans (one_smul C _)
   · apply Pair.Hom.ext
-    rw [Pair.Hom.toRingHom_comp,Pair.Hom.toRingHom_comp,hb,hc']
+    rw [Pair.Hom.toRingHom_comp, Pair.Hom.toRingHom_comp, hb, hc']
     exact RingHom.ext hc
-  · rw [hb,hc']; exact hsep
-  · rw [hb,hc']; exact hgl
+  · rw [hb, hc']; exact hsep
+  · rw [hb, hc']; exact hgl
 
 end ScottishEighteen.Patch
 end

@@ -14,7 +14,7 @@ open Function TauCeti TauCeti.Huber TauCeti.Perfectoid Separation
 variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A] [T2Space A]
     {p : ℕ} [hp : Fact p.Prime] [IsPerfectoidTateRing p A]
-    {w : powerBoundedSubring A} {hw : IsPseudoUniformizer (w:A)}
+    {w : powerBoundedSubring A} {hw : IsPseudoUniformizer (w : A)}
 
 namespace Separation
 
@@ -39,7 +39,8 @@ theorem groupCase_iff_prime_powers {G : Type} [Group G] [Fintype G] :
     exact (perfectoid_iff_fibre (p := p) (G := G) hi w hw).mp (h B hi hs) g
   intro h B _ _ _ _ _ _ hi hs
   apply (perfectoid_iff_fibre (p := p) (G := G) hi w hw).mpr
-  exact (fibreTest_iff_prime_powers (p := p) (G := G) (w := w) (B := B)).mpr fun g hg ↦ h g hg B hi hs
+  exact (fibreTest_iff_prime_powers (p := p) (G := G) (w := w) (B := B)).mpr fun g hg ↦
+    h g hg B hi hs
 
 end Separation
 
@@ -68,7 +69,7 @@ theorem finite_iff_cycle_types
   intro H
   apply (finite_iff_prime_powers (hw := hw)).mpr
   intro n g hg
-  obtain ⟨h,hr,he⟩ := cover n g hg
+  obtain ⟨h, hr, he⟩ := cover n g hg
   exact (H n h hr).of_conj (Equiv.Perm.isConj_iff_cycleType_eq.mpr he)
 
 end SwanObject

@@ -12,7 +12,6 @@ open TauCeti CategoryTheory AlgebraicGeometry Opposite PreGaloisCategory
 open TauCeti.Huber FiniteEtaleScheme Matrix Affinoid
 open scoped FintypeCatDiscrete
 
-
 variable {A Ω : Type} [CommRing A] [Field Ω] [IsSepClosed Ω]
     (x : Spec (.of Ω) ⟶ Spec (.of A))
     [ConnectedSpace (Spec (.of A))]
@@ -54,7 +53,7 @@ theorem kernel_iff_frames :
     funext i j h
     apply Uniformization.ringHom_ext (Uniformization.continuous_lift _ _)
       (Uniformization.continuous_lift _ _)
-    rw [Uniformization.lift_comp_toUniformization,Uniformization.lift_comp_toUniformization,eq]
+    rw [Uniformization.lift_comp_toUniformization, Uniformization.lift_comp_toUniformization, eq]
   rw [eu]
 
 end ScottishEighteen.Frames

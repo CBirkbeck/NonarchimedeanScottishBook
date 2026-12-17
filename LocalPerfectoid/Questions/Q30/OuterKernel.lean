@@ -22,7 +22,7 @@ variable (F : Type) [Field F] {l u : ℝ} (hl : l < b)
 def outerEpsilon (i : ℕ) : piece F hl.le hl :=
   if hi : i ∈ free hl then
     epsilon (inner F hl.le) (free hl)
-      ⟨{i},Finset.mem_powerset.mpr (Finset.singleton_subset_iff.mpr hi)⟩
+      ⟨{i}, Finset.mem_powerset.mpr (Finset.singleton_subset_iff.mpr hi)⟩
   else 0
 
 theorem coeff_outerEpsilon (i : ℕ) (hi : i ∈ free hl) (J : Finset ℕ) :
@@ -40,7 +40,7 @@ theorem outerEpsilon_sq (i : ℕ) : outerEpsilon F hl i ^ 2 = 0 := by
   by_cases hi : i ∈ free hl
   · rw [outerEpsilon, dite_eq_left hi, sq, mul_epsilon]
     simp
-  simp [outerEpsilon,hi]
+  simp [outerEpsilon, hi]
 
 theorem restrict_outerEpsilon (hu : l ≤ u) (hb : u < b) (i : ℕ)
     (hi : i ∈ free (hu.trans_lt hb)) :
@@ -68,30 +68,30 @@ theorem outerKernel_generated (x : piece F hl.le hl) (hx : Ambient.coeff x.val �
       subst J
       have hz : part x ∅ (Finset.empty_subset _) = 0 := by
         apply (show Function.Injective (scalar (mute (inner F hl.le) (free hl))) from scalar_inj)
-        rw [part_empty,hx,map_zero]
+        rw [part_empty, hx, map_zero]
       have hc : c (emptyIndex (free hl)) = 0 := by
         change embed _ _ (part x ∅ _) = 0
-        rw [hz,map_zero]
+        rw [hz, map_zero]
       exact ⟨fun _ ↦ 0, by simp [hc]⟩
-    obtain ⟨i,hi⟩ := Finset.ne_empty_iff_nonempty.mp h0
+    obtain ⟨i, hi⟩ := Finset.ne_empty_iff_nonempty.mp h0
     let H : (free hl).powerset :=
-      ⟨J.val.erase i,Finset.mem_powerset.mpr ((Finset.erase_subset _ _).trans hJ)⟩
+      ⟨J.val.erase i, Finset.mem_powerset.mpr ((Finset.erase_subset _ _).trans hJ)⟩
     let I : (free hl).powerset :=
-      ⟨{i},Finset.mem_powerset.mpr (Finset.singleton_subset_iff.mpr (hJ hi))⟩
+      ⟨{i}, Finset.mem_powerset.mpr (Finset.singleton_subset_iff.mpr (hJ hi))⟩
     have hd : Disjoint I.val H.val := Finset.disjoint_singleton_left.mpr
       (Finset.notMem_erase i J.val)
     have he : joinIndex I H = J := by
       apply Subtype.ext
       change {i} ∪ J.val.erase i = J.val
       simp [hi]
-    refine ⟨fun j ↦ if j = i then epsilon _ _ H * c J else 0,?_⟩
+    refine ⟨fun j ↦ if j = i then epsilon _ _ H * c J else 0, ?_⟩
     rw [Finset.sum_eq_single_of_mem i (hJ hi) (by intro k _ hki; simp [hki])]
     simp only [ite_true]
-    rw [← mul_assoc,outerEpsilon, dite_eq_left (hJ hi)]
+    rw [← mul_assoc, outerEpsilon, dite_eq_left (hJ hi)]
     change _ = epsilon (inner F hl.le) (free hl) I * epsilon _ _ H * c J
-    rw [mul_epsilon,ite_eq_left hd,he]
+    rw [mul_epsilon, ite_eq_left hd, he]
   choose w hw using h
-  refine ⟨fun i ↦ ∑ J, w J i,?_⟩
+  refine ⟨fun i ↦ ∑ J, w J i, ?_⟩
   simp only [Finset.mul_sum]
   rw [Finset.sum_comm]
   simp_rw [← hw]
@@ -118,12 +118,12 @@ theorem outerKernel_eq :
     RingHom.ker (outerScalar F hl) = Ideal.span (outerEpsilon F hl '' (free hl : Set ℕ)) := by
   apply le_antisymm
   · intro x hx
-    rw [RingHom.mem_ker,outerScalar_apply] at hx
-    obtain ⟨w,rfl⟩ := outerKernel_generated F hl x hx
+    rw [RingHom.mem_ker, outerScalar_apply] at hx
+    obtain ⟨w, rfl⟩ := outerKernel_generated F hl x hx
     exact Ideal.sum_mem _ fun i hi ↦ Ideal.mul_mem_right _ _
-      (Ideal.subset_span ⟨i,hi,rfl⟩)
+      (Ideal.subset_span ⟨i, hi, rfl⟩)
   · apply Ideal.span_le.mpr
-    rintro _ ⟨i,_,rfl⟩
+    rintro _ ⟨i, _, rfl⟩
     exact (outerScalar_apply F hl _).trans (outerEpsilon_empty F hl _)
 
 /-- The scalar kernel on one outer piece is nilpotent, with a bound
@@ -134,7 +134,7 @@ theorem outerKernel_nilpotent :
     induction J using Finset.induction_on with
     | empty => simp
     | @insert i J hi ih =>
-      rw [Finset.coe_insert,Set.image_insert_eq, Ideal.span_insert, ← Ideal.add_eq_sup,
+      rw [Finset.coe_insert, Set.image_insert_eq, Ideal.span_insert, ← Ideal.add_eq_sup,
         Finset.card_insert_of_notMem hi]
       have hs : Ideal.span {outerEpsilon F hl i} ^ 2 = 0 := by
         rw [Ideal.span_singleton_pow, outerEpsilon_sq, Ideal.zero_eq_bot]

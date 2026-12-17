@@ -16,32 +16,32 @@ variable (p : ℕ) [hp : Fact p.Prime] {A : Type} [CommRing A] [UniformSpace A]
 
 include hp in
 /-- Neither a topology on the target nor regularity of the parameter is needed. -/
-theorem open_nat_unit (hd : (p:A) ∣ d) (hu : IsUnit (algebraMap A S d))
-    {n : ℕ} (hn : 0 < n) : IsUnit (n:S) := by
-  have hpu : IsUnit (p:S) := by
+theorem open_nat_unit (hd : (p : A) ∣ d) (hu : IsUnit (algebraMap A S d))
+    {n : ℕ} (hn : 0 < n) : IsUnit (n : S) := by
+  have hpu : IsUnit (p : S) := by
     rw [← map_natCast (algebraMap A S)]
-    obtain ⟨a,ha⟩ := hd
-    rw [ha,map_mul] at hu
+    obtain ⟨a, ha⟩ := hd
+    rw [ha, map_mul] at hu
     exact isUnit_of_mul_isUnit_left hu
   have : IsIntegralPerfectoid p (powerBoundedSubring A) :=
     (isRingOfIntegralElements_powerBoundedSubring A).isIntegralPerfectoid
   induction n using Nat.strong_induction_on with
   | ind n ih =>
     by_cases h : p ∣ n
-    · obtain ⟨k,rfl⟩ := h
+    · obtain ⟨k, rfl⟩ := h
       have hk := Nat.pos_of_mul_pos_left hn
       have hlt := Nat.mul_lt_mul_of_pos_right hp.out.one_lt hk
       rw [one_mul] at hlt
       rw [Nat.cast_mul]
       exact hpu.mul (ih k hlt hk)
     · let f := (algebraMap A S).comp (powerBoundedSubring A).subtype
-      rw [←map_natCast f]
+      rw [← map_natCast f]
       exact (Tame.unit_order hn (hp.out.coprime_iff_not_dvd.mpr h).symm).map f
 
 variable {B : Type} [CommRing B] [Algebra A B] (G : Type) [Group G] [Fintype G]
     [MulSemiringAction G B] [SMulCommClass G A B] [Algebra.IsInvariant A B G]
     (hi : Injective (algebraMap A B))
-    (hd : (p:A) ∣ d) (hu : IsUnit (algebraMap A S d))
+    (hd : (p : A) ∣ d) (hu : IsUnit (algebraMap A S d))
 
 include hp hi hd hu G
 

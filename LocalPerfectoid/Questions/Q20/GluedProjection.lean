@@ -9,10 +9,9 @@ noncomputable section
 namespace ScottishTwenty.Shell.glued
 open Function Filter Topology
 
-
 variable {W : Type} [NormedCommRing W]
     {H J : ℕ → Type} [∀ i, NormedCommRing (H i)] [∀ i, NormedCommRing (J i)]
-    {h : ∀ i, ‖(1:H i)‖ ≤ 1} (l : ∀ i, H i →+* J i) (r : ∀ i, H (i+1) →+* J i)
+    {h : ∀ i, ‖(1 : H i)‖ ≤ 1} (l : ∀ i, H i →+* J i) (r : ∀ i, H (i + 1) →+* J i)
     (θ : W →+* Corona H h)
 
 local notation "P" => (glued l r θ)
@@ -34,8 +33,8 @@ def closedMap : P →+* W where
 theorem detects : DetectsNorm (shellMap l r θ) (closedMap l r θ) := by
   intro x s
   change max ‖x.val.1‖ ‖x.val.2‖ ≤ s ↔ ‖x.val.2‖ ≤ s ∧ ∀ i, ‖Box.eval i x.val.1‖ ≤ s
-  rw [max_le_iff,and_comm]
-  exact and_congr_right' ⟨fun hs i ↦ (Box.eval_le _ i).trans hs,Box.norm_le⟩
+  rw [max_le_iff, and_comm]
+  exact and_congr_right' ⟨fun hs i ↦ (Box.eval_le _ i).trans hs, Box.norm_le⟩
 
 theorem vanishing (x : P) (hx : closedMap l r θ x = 0) :
     Tendsto (fun i ↦ ‖shellMap l r θ i x‖) atTop (𝓝 0) := by
@@ -44,9 +43,9 @@ theorem vanishing (x : P) (hx : closedMap l r θ x = 0) :
 
 /-- Pair a bounded shell map with its prescribed boundary. -/
 def pair {B : Type} [CommRing B] (f : B →+* Box H h) (g : B →+* W)
-    (hf : ∀ x i, l i (Box.eval i (f x)) = r i (Box.eval (i+1) (f x)))
+    (hf : ∀ x i, l i (Box.eval i (f x)) = r i (Box.eval (i + 1) (f x)))
     (hg : ∀ x, Corona.red (f x) = θ (g x)) : B →+* P :=
-  (f.prod g).codRestrict (glued l r θ) (fun x ↦ ⟨hf x,hg x⟩)
+  (f.prod g).codRestrict (glued l r θ) (fun x ↦ ⟨hf x, hg x⟩)
 
 end ScottishTwenty.Shell.glued
 end

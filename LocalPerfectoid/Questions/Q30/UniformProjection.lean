@@ -73,29 +73,29 @@ theorem spectral_inducing (f : A →+* R) (hf : Continuous f)
   rw [show (toSpectralTop R) ∘ (f.comp (toSpectralTop A).symm.toRingHom) =
       ⇑(SpectralTop.map f) by
     funext x
-    obtain ⟨z,rfl⟩ := (toSpectralTop A).surjective x
+    obtain ⟨z, rfl⟩ := (toSpectralTop A).surjective x
     simp [SpectralTop.map_apply]]
   apply IsTopologicalAddGroup.isInducing_iff_nhds_zero.mpr
-  obtain ⟨π,hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
-  obtain ⟨u,rfl⟩ := hπ.isUnit
+  obtain ⟨π, hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+  obtain ⟨u, rfl⟩ := hπ.isUnit
   have he (n : ℕ) :
       SpectralTop.map f ⁻¹' (toSpectralTop R ''
         (f u ^ n • {x : R | IsTopologicallyNilpotent x})) =
       toSpectralTop A '' ((u : A) ^ n • {x : A | IsTopologicallyNilpotent x}) := by
     ext z
-    obtain ⟨x,rfl⟩ := (toSpectralTop A).surjective z
+    obtain ⟨x, rfl⟩ := (toSpectralTop A).surjective z
     rw [Set.mem_preimage, SpectralTop.map_apply,
       (toSpectralTop R).injective.mem_set_image, (toSpectralTop A).injective.mem_set_image]
     constructor
-    · rintro ⟨y,hy,he⟩
+    · rintro ⟨y, hy, he⟩
       change f u ^ n * y = f x at he
-      refine ⟨↑(u^n)⁻¹ * x, (ht _).mp ?_, ?_⟩
+      refine ⟨↑(u ^ n)⁻¹ * x, (ht _).mp ?_, ?_⟩
       · rw [map_mul, ← he, ← map_pow, ← mul_assoc, ← map_mul, ← Units.val_pow_eq_pow_val,
           Units.inv_mul, map_one, one_mul]
         exact hy
-      · change (u : A)^n * _ = _
+      · change (u : A) ^ n * _ = _
         rw [← Units.val_pow_eq_pow_val, ← mul_assoc, Units.mul_inv, one_mul]
-    · rintro ⟨y,hy,rfl⟩
+    · rintro ⟨y, hy, rfl⟩
       exact ⟨f y, (ht _).mpr hy, by simp [smul_eq_mul]⟩
   ext s
   rw [(SpectralTop.hasBasis_nhds_zero hπ).mem_iff,
@@ -122,7 +122,7 @@ theorem homeomorph_lift (f : A →+* R) (hf : Continuous f)
   rw [hg] at hc
   refine isHomeomorph_iff_isEmbedding_surjective.mpr ⟨hc.isEmbedding, fun y ↦ ?_⟩
   apply closure_minimal _ hc.isClosed_range (hd y)
-  rintro _ ⟨x,rfl⟩
+  rintro _ ⟨x, rfl⟩
   exact ⟨toUniformization A x, Uniformization.lift_toUniformization f hf x⟩
 
 end Graph
@@ -152,14 +152,14 @@ theorem scalar_lift_homeomorph : IsHomeomorph
 
 /-- Uniform completion of the concrete graph forgets the derivative conditions
 and recovers the ordinary Laurent annulus with its original topology. -/
-def uniformization_equiv : Uniformization (A F) ≃+* Base F :=
+def uniformizationEquiv : Uniformization (A F) ≃+* Base F :=
   RingEquiv.ofBijective _ (scalar_lift_homeomorph F p).bijective
 
-theorem uniformization_equiv_homeomorph : IsHomeomorph (uniformization_equiv F p) :=
+theorem uniformizationEquiv_homeomorph : IsHomeomorph (uniformizationEquiv F p) :=
   scalar_lift_homeomorph F p
 
-@[simp] theorem uniformization_equiv_apply (x : A F) :
-    uniformization_equiv F p (toUniformization (A F) x) = scalar (tests F) x :=
+@[simp] theorem uniformizationEquiv_apply (x : A F) :
+    uniformizationEquiv F p (toUniformization (A F) x) = scalar (tests F) x :=
   Uniformization.lift_toUniformization _ _ _
 
 end Annulus

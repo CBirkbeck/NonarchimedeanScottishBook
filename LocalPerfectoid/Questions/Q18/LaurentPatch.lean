@@ -5,6 +5,8 @@ public import LocalPerfectoid.Questions.Q09.LaurentCover
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Support
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.CompletedHomeomorph
 
+/-! # The patching square of a Laurent cover -/
+
 @[expose] public section
 noncomputable section
 
@@ -27,13 +29,13 @@ theorem dense_lift {C S : Type} [CommRing C] [CommRing S] [Algebra A S]
     (he : ∀ x, q (r x) = ((algebraMap A S x : S) : Completion S)) (hs : IsUnit (r s)) :
     DenseRange q := by
   apply Completion.denseRange_coe.mono
-  rintro _ ⟨x,rfl⟩
-  obtain ⟨n,a,hx⟩ := IsLocalization.Away.surj s x
-  obtain ⟨y,hy⟩ := (hs.pow n).exists_left_inv
+  rintro _ ⟨x, rfl⟩
+  obtain ⟨n, a, hx⟩ := IsLocalization.Away.surj s x
+  obtain ⟨y, hy⟩ := (hs.pow n).exists_left_inv
   refine ⟨r a * y, (hs.map q |>.pow n).mul_left_inj.mp ?_⟩
-  rw [← map_pow,← map_mul,mul_assoc,hy,mul_one,he,map_pow,he]
+  rw [← map_pow, ← map_mul, mul_assoc, hy, mul_one, he, map_pow, he]
   have h := congrArg (Completion.coeRingHom : S →+* _) hx
-  rw [map_mul,map_pow] at h
+  rw [map_mul, map_pow] at h
   exact h.symm
 
 variable [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A]
@@ -54,7 +56,7 @@ theorem lift_support (P : PairOfDefinition A) (T : Finset A) (s : A) (S : Type)
   let _ := P.isTopologicalRing_locUniformSpace T s S h
   let x : (Subtype.val ⁻¹' rationalSubset (powerBoundedSubring A) T s :
       Set (spa (powerBoundedSubring A))) :=
-    ⟨⟨v,((mem_rationalSubset_iff ..).mp hv).1⟩,hv⟩
+    ⟨⟨v, ((mem_rationalSubset_iff ..).mp hv).1⟩, hv⟩
   let e := spaCompletedLocalizationHomeomorph P _ P.le_powerBoundedSubring T s S h
   let y := e.symm x
   have hy : comap (P.toCompletionLoc T s S h) y.val = v := by
@@ -68,42 +70,42 @@ theorem lift_support (P : PairOfDefinition A) (T : Finset A) (s : A) (S : Type)
 
 /-- Both sides of the Laurent cut together see every maximal ideal. -/
 theorem covers (P : PairOfDefinition A) (a : A)
-    (h : HasDenominatorPower P ({a,1} : Finset A) 1 (Localization.Away (1 : A)))
+    (h : HasDenominatorPower P ({a, 1} : Finset A) 1 (Localization.Away (1 : A)))
     (h' : HasDenominatorPower P ({1} : Finset A) a (Localization.Away a)) :
-    letI := P.locUniformSpace ({a,1} : Finset A) 1 _ h
-    letI := P.isUniformAddGroup_locUniformSpace ({a,1} : Finset A) 1 _ h
-    letI := P.isTopologicalRing_locUniformSpace ({a,1} : Finset A) 1 _ h
+    letI := P.locUniformSpace ({a, 1} : Finset A) 1 _ h
+    letI := P.isUniformAddGroup_locUniformSpace ({a, 1} : Finset A) 1 _ h
+    letI := P.isTopologicalRing_locUniformSpace ({a, 1} : Finset A) 1 _ h
     letI := P.locUniformSpace ({1} : Finset A) a _ h'
     letI := P.isUniformAddGroup_locUniformSpace ({1} : Finset A) a _ h'
     letI := P.isTopologicalRing_locUniformSpace ({1} : Finset A) a _ h'
-    letI := (P.toCompletionLoc ({a,1} : Finset A) 1 _ h).toAlgebra
+    letI := (P.toCompletionLoc ({a, 1} : Finset A) 1 _ h).toAlgebra
     letI := (P.toCompletionLoc ({1} : Finset A) a _ h').toAlgebra
     ExactSquare.CoversMaximal A (Completion (Localization.Away (1 : A)))
       (Completion (Localization.Away a)) := by
-  let _ := P.locUniformSpace ({a,1} : Finset A) 1 _ h
-  let _ := P.isUniformAddGroup_locUniformSpace ({a,1} : Finset A) 1 _ h
-  let _ := P.isTopologicalRing_locUniformSpace ({a,1} : Finset A) 1 _ h
+  let _ := P.locUniformSpace ({a, 1} : Finset A) 1 _ h
+  let _ := P.isUniformAddGroup_locUniformSpace ({a, 1} : Finset A) 1 _ h
+  let _ := P.isTopologicalRing_locUniformSpace ({a, 1} : Finset A) 1 _ h
   let _ := P.locUniformSpace ({1} : Finset A) a _ h'
   let _ := P.isUniformAddGroup_locUniformSpace ({1} : Finset A) a _ h'
   let _ := P.isTopologicalRing_locUniformSpace ({1} : Finset A) a _ h'
-  let _ := (P.toCompletionLoc ({a,1} : Finset A) 1 _ h).toAlgebra
+  let _ := (P.toCompletionLoc ({a, 1} : Finset A) 1 _ h).toAlgebra
   let _ := (P.toCompletionLoc ({1} : Finset A) a _ h').toAlgebra
   rw [ExactSquare.coversMaximal_iff]
   intro m hm
-  obtain ⟨v,hv,rfl⟩ := exists_mem_spa_supp_eq_of_isMaximal _
+  obtain ⟨v, hv, rfl⟩ := exists_mem_spa_supp_eq_of_isMaximal _
     (isRingOfIntegralElements_powerBoundedSubring A) m
   rcases v.toValuativeRel.vle_total a 1 with ha | ha
   · left
-    refine lift_support P ({a,1} : Finset A) 1 _ h v ((mem_rationalSubset_iff ..).mpr
-      ⟨hv,?_,v.toValuativeRel.not_vle_one_zero⟩)
+    refine lift_support P ({a, 1} : Finset A) 1 _ h v ((mem_rationalSubset_iff ..).mpr
+      ⟨hv, ?_, v.toValuativeRel.not_vle_one_zero⟩)
     intro t ht
-    simp only [Finset.mem_insert,Finset.mem_singleton] at ht
+    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
     rcases ht with rfl | rfl
     · exact ha
     · exact (v.toValuativeRel.vle_total 1 1).elim id id
   · right
     refine lift_support P ({1} : Finset A) a _ h' v ((mem_rationalSubset_iff ..).mpr
-      ⟨hv,?_,fun h₀ ↦ v.toValuativeRel.not_vle_one_zero (v.toValuativeRel.vle_trans ha h₀)⟩)
+      ⟨hv, ?_, fun h₀ ↦ v.toValuativeRel.not_vle_one_zero (v.toValuativeRel.vle_trans ha h₀)⟩)
     simpa using ha
 
 section Square
@@ -140,7 +142,7 @@ theorem patchable (H : StrictCut l r p q) (hd : DenseRange q)
   let _ := (p.comp l).toAlgebra
   have h₁ : IsScalarTower R B D := IsScalarTower.of_algebraMap_eq' rfl
   have h₂ : IsScalarTower R C D := IsScalarTower.of_algebraMap_eq H.comm
-  refine ⟨exact_square (A := R) (B := B) (C := C) (D := D) H,hm,h₁,h₂,?_⟩
+  refine ⟨exact_square (A := R) (B := B) (C := C) (D := D) H, hm, h₁, h₂, ?_⟩
   exact universal (A := R) (B := B) (C := C) (D := D) H hd
 
 end Square
@@ -173,7 +175,8 @@ theorem laurent [IsStablyUniform A] (P : PairOfDefinition A) (f : A) :
     let l := P.toCompletionLoc T₁ 1 S₁ h₁
     let r := P.toCompletionLoc T₂ f S₂ h₂
     let p := P.restrictionRingHom T₁ 1 S₁ h₁ T₁₂ (1 * f) S₁₂ h₁₂ f rfl (by simp [T₁, T₁₂])
-    let q := P.restrictionRingHom T₂ f S₂ h₂ T₁₂ (1 * f) S₁₂ h₁₂ 1 (mul_comm 1 f) (by simp [T₂, T₁₂])
+    let q := P.restrictionRingHom T₂ f S₂ h₂ T₁₂ (1 * f) S₁₂ h₁₂ 1 (mul_comm 1 f)
+      (by simp [T₂, T₁₂])
     Patchable l r p q := by
   have : IsUniform A := IsStablyUniform.isUniform
   let S₁ := Localization.Away (1 : A)
@@ -234,9 +237,9 @@ theorem laurent [IsStablyUniform A] (P : PairOfDefinition A) (f : A) :
   refine patchable H (dense_lift (1 * f) r q ?_ ?_) (covers P f h₁ h₂)
   · intro x
     have hq := P.restrictionRingHom_comp_toCompletionLoc T₂ f S₂ h₂ T₁₂ (1 * f) S₁₂ h₁₂
-      1 (mul_comm 1 f) (by simp [T₂,T₁₂])
+      1 (mul_comm 1 f) (by simp [T₂, T₁₂])
     exact (DFunLike.congr_fun hq x).trans (P.toCompletionLoc_apply T₁₂ (1 * f) S₁₂ h₁₂ x)
-  · rw [one_mul,show r f = ((algebraMap A S₂ f : S₂) : Completion S₂) from
+  · rw [one_mul, show r f = ((algebraMap A S₂ f : S₂) : Completion S₂) from
       P.toCompletionLoc_apply T₂ f S₂ h₂ f]
     exact (IsLocalization.Away.algebraMap_isUnit (S := S₂) f).map Completion.coeRingHom
 

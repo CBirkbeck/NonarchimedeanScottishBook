@@ -32,12 +32,12 @@ theorem standard_domains (h : Ideal.span (T : Set A) = ⊤) :
     rw [← h]
     apply Ideal.span_mono
     intro a ha
-    exact Set.mem_insert_of_mem _ ⟨T.equivFin ⟨a,ha⟩,by simp [f]⟩
-  refine ⟨fun t ↦ ofMap (RationalFraction.isAffinoidSubdomainMap hA.out (hspan t)),?_⟩
+    exact Set.mem_insert_of_mem _ ⟨T.equivFin ⟨a, ha⟩, by simp [f]⟩
+  refine ⟨fun t ↦ ofMap (RationalFraction.isAffinoidSubdomainMap hA.out (hspan t)), ?_⟩
   intro t x
-  rw [mem_ofMap,mem_rationalDomain]
-  refine and_congr_right fun _ ↦ ⟨fun h a ha ↦ ?_,fun h i ↦ h _ (T.equivFin.symm i).property⟩
-  simpa [f] using h (T.equivFin ⟨a,ha⟩)
+  rw [mem_ofMap, mem_rationalDomain]
+  refine and_congr_right fun _ ↦ ⟨fun h a ha ↦ ?_, fun h i ↦ h _ (T.equivFin.symm i).property⟩
+  simpa [f] using h (T.equivFin ⟨a, ha⟩)
 
 theorem standard_glue (ht : T.Nonempty) (h : Ideal.span (T : Set A) = ⊤)
     (U : ↥T → AffinoidSubdomain K A) (hu : ∀ t x, x ∈ U t ↔ MaximalAt K T t x)
@@ -55,23 +55,23 @@ theorem standard_glue (ht : T.Nonempty) (h : Ideal.span (T : Set A) = ⊤)
   have h' : ∃! a : (⊤ : AffinoidSubdomain K A).sections,
       ∀ i, restrict le_top a = s i :=
     hq.1 s (fun i j V a b _ ↦ hs i j V (leOfHom a) (leOfHom b))
-  obtain ⟨a,ha,_⟩ := h'
+  obtain ⟨a, ha, _⟩ := h'
   have idtop : IsAffinoidSubdomainMap (AlgHom.id K A)
       ((⊤ : AffinoidSubdomain K A) : Set (MaximalSpectrum A)) := by
     rw [coe_top]
     exact IsAffinoidSubdomainMap.id hA.out
   let e := (⊤ : AffinoidSubdomain K A).sectionsAlgEquiv idtop
-  refine ⟨e a,fun i ↦ ?_⟩
+  refine ⟨e a, fun i ↦ ?_⟩
   have h₀ : (⊤ : AffinoidSubdomain K A).toSections (e a) = a :=
     e.injective (sectionsAlgEquiv_toSections _ _ _)
-  rw [← restrict_toSections (show U i ≤ ⊤ from le_top),h₀]
+  rw [← restrict_toSections (show U i ≤ ⊤ from le_top), h₀]
   exact ha i
 
 theorem map_mono (V : AffinoidSubdomain K A)
     {W W' : AffinoidSubdomain K V.sections} (hw : W ≤ W') :
     V.mapSubdomain hA.out W ≤ V.mapSubdomain hA.out W' := by
   apply SetLike.coe_subset_coe.mp
-  rw [coe_mapSubdomain,coe_mapSubdomain]
+  rw [coe_mapSubdomain, coe_mapSubdomain]
   exact Set.image_mono hw
 
 theorem relative_glue (V : AffinoidSubdomain K A) {S : Finset V.sections}
@@ -94,21 +94,19 @@ theorem relative_glue (V : AffinoidSubdomain K A) {S : Finset V.sections}
     exact AlgHom.congr_fun (sectionsAlgEquiv_restrict (map_mono V hw)
       (hm W')
       (hm W)
-      (restrict hw) (by rw [← AlgHom.comp_assoc,restrict_comp_toSections])) x
-  obtain ⟨a,ha⟩ := standard_glue ht h U hu (fun i ↦ e _ (s i))
-    (fun i j Z hi hj ↦ by rw [← he,← he,hs i j])
-  refine ⟨a,fun i ↦ (e _).injective ?_⟩
+      (restrict hw) (by rw [← AlgHom.comp_assoc, restrict_comp_toSections])) x
+  obtain ⟨a, ha⟩ := standard_glue ht h U hu (fun i ↦ e _ (s i))
+    (fun i j Z hi hj ↦ by rw [← he, ← he, hs i j])
+  refine ⟨a, fun i ↦ (e _).injective ?_⟩
   have h₀ : (e (U i)).toAlgHom.comp (restrict (V.mapSubdomain_le hA.out (U i))) =
       (U i).toSections := by
     apply V.isAffinoidSubdomainMap.algHom_ext (U i).isAffinoidAlgebra
-    rw [AlgHom.comp_assoc,restrict_comp_toSections]
+    rw [AlgHom.comp_assoc, restrict_comp_toSections]
     exact AlgHom.ext fun b ↦ sectionsAlgEquiv_toSections _ _ _
   exact (AlgHom.congr_fun h₀ a).trans (ha i)
 
 end ScottishEleven.Refine
 end
-
-
 
 /-! # Simultaneous maxima and rational refinement
 
@@ -135,12 +133,12 @@ theorem spanning (hA : IsAffinoidAlgebra K A) {T : Finset A} :
   · intro hs x
     by_contra! h
     refine x.isMaximal.ne_top (top_unique ?_)
-    rw [← hs,Ideal.span_le]
-    exact fun a ha ↦ hA.pointNorm_eq_zero_iff.mp (h ⟨a,ha⟩)
+    rw [← hs, Ideal.span_le]
+    exact fun a ha ↦ hA.pointNorm_eq_zero_iff.mp (h ⟨a, ha⟩)
   intro hx
   by_contra h
-  obtain ⟨I,hi,hI⟩ := Ideal.exists_le_maximal _ h
-  obtain ⟨t,ht⟩ := hx ⟨I,hi⟩
+  obtain ⟨I, hi, hI⟩ := Ideal.exists_le_maximal _ h
+  obtain ⟨t, ht⟩ := hx ⟨I, hi⟩
   exact ht (hA.pointNorm_eq_zero_iff.mpr (hI (Ideal.subset_span t.property)))
 
 theorem point_product [Fintype J] (hA : IsAffinoidAlgebra K A)
@@ -162,37 +160,37 @@ theorem simultaneous [Fintype J] (hA : IsAffinoidAlgebra K A)
   let p (a : ∀ j, ↥(S j)) := ∏ j, (a j).val
   let T := Finset.univ.image p
   choose u hu using hn
-  refine ⟨T,⟨_,Finset.mem_image_of_mem p (Finset.mem_univ (fun j ↦ ⟨u j,hu j⟩))⟩,
-    (spanning hA).mpr ?_,?_⟩
+  refine ⟨T, ⟨_, Finset.mem_image_of_mem p (Finset.mem_univ (fun j ↦ ⟨u j, hu j⟩))⟩,
+    (spanning hA).mpr ?_, ?_⟩
   · intro x
     choose a ha using fun j ↦ (spanning hA).mp (hs j) x
-    refine ⟨⟨p a,Finset.mem_image_of_mem p (Finset.mem_univ a)⟩,?_⟩
+    refine ⟨⟨p a, Finset.mem_image_of_mem p (Finset.mem_univ a)⟩, ?_⟩
     change pointNorm K x (∏ j, (a j).val) ≠ 0
     rw [point_product hA]
     exact Finset.prod_ne_zero_iff.mpr fun j _ ↦ ha j
-  rintro ⟨t,ht⟩
-  obtain ⟨a,_,rfl⟩ := Finset.mem_image.mp ht
-  refine ⟨a,fun x hx j ↦ ?_⟩
+  rintro ⟨t, ht⟩
+  obtain ⟨a, _, rfl⟩ := Finset.mem_image.mp ht
+  refine ⟨a, fun x hx j ↦ ?_⟩
   have hpos : 0 < pointNorm K x (p a) := (pointNorm_nonneg _).lt_of_ne hx.1.symm
   have hn : pointNorm K x (a j) ≠ 0 := by
     have e : pointNorm K x (∏ j, (a j).val) ≠ 0 := hpos.ne'
     rw [point_product hA] at e
     exact Finset.prod_ne_zero_iff.mp e j (Finset.mem_univ _)
-  refine ⟨hn,fun b hb ↦ ?_⟩
-  let a' := Function.update a j ⟨b,hb⟩
+  refine ⟨hn, fun b hb ↦ ?_⟩
+  let a' := Function.update a j ⟨b, hb⟩
   have ep : p a * b = p a' * (a j).val := by
     have hb' : b = ∏ i : J, if i = j then b else 1 := by simp
     have ha' : (a j).val = ∏ i : J, if i = j then (a j).val else 1 := by simp
     dsimp only [p]
     conv_lhs => rhs; rw [hb']
     conv_rhs => rhs; rw [ha']
-    rw [← Finset.prod_mul_distrib,← Finset.prod_mul_distrib]
+    rw [← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib]
     refine Finset.prod_congr rfl fun i _ ↦ ?_
     by_cases h : i = j
-    · subst i; simp [a',mul_comm]
-    simp [a',h]
+    · subst i; simp [a', mul_comm]
+    simp [a', h]
   apply le_of_mul_le_mul_left _ hpos
-  rw [← hA.pointNorm_mul,ep,hA.pointNorm_mul]
+  rw [← hA.pointNorm_mul, ep, hA.pointNorm_mul]
   exact mul_le_mul_of_nonneg_right
     (hx.2 _ (Finset.mem_image_of_mem p (Finset.mem_univ a'))) (pointNorm_nonneg _)
 
@@ -213,24 +211,24 @@ theorem ratios [Fintype J] [Nonempty J] (hB : IsAffinoidAlgebra K B)
   have hmul (y : MaximalSpectrum B) (j) :
       pointNorm K y (r j) * pointNorm K (hB.maximalSpectrumComap φ y) (a j) =
       pointNorm K (hB.maximalSpectrumComap φ y) (g j) := by
-    rw [hB.pointNorm_maximalSpectrumComap,hB.pointNorm_maximalSpectrumComap,
+    rw [hB.pointNorm_maximalSpectrumComap, hB.pointNorm_maximalSpectrumComap,
       ← hB.pointNorm_mul]
     dsimp [r]
-    rw [mul_assoc,(hu j).val_inv_mul,mul_one]
+    rw [mul_assoc, (hu j).val_inv_mul, mul_one]
   have hone (y : MaximalSpectrum B) : ∃ j, 1 ≤ pointNorm K y (r j) := by
-    obtain ⟨j,hj⟩ := hc (hB.maximalSpectrumComap φ y)
-    refine ⟨j,le_of_mul_le_mul_right ?_
+    obtain ⟨j, hj⟩ := hc (hB.maximalSpectrumComap φ y)
+    refine ⟨j, le_of_mul_le_mul_right ?_
       ((pointNorm_nonneg _).lt_of_ne (ha y j).1.symm)⟩
-    rw [hmul,one_mul]
+    rw [hmul, one_mul]
     exact hj.2 _ (a j).property
-  refine ⟨T,Finset.univ_nonempty.image _,(spanning hB).mpr ?_,?_⟩
+  refine ⟨T, Finset.univ_nonempty.image _, (spanning hB).mpr ?_, ?_⟩
   · intro y
-    obtain ⟨j,hj⟩ := hone y
-    exact ⟨⟨r j,Finset.mem_image_of_mem r (Finset.mem_univ _)⟩,(zero_lt_one.trans_le hj).ne'⟩
-  rintro ⟨t,ht⟩
-  obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp ht
-  refine ⟨j,fun y hy ↦ ?_⟩
-  obtain ⟨i,hi⟩ := hone y
+    obtain ⟨j, hj⟩ := hone y
+    exact ⟨⟨r j, Finset.mem_image_of_mem r (Finset.mem_univ _)⟩, (zero_lt_one.trans_le hj).ne'⟩
+  rintro ⟨t, ht⟩
+  obtain ⟨j, _, rfl⟩ := Finset.mem_image.mp ht
+  refine ⟨j, fun y hy ↦ ?_⟩
+  obtain ⟨i, hi⟩ := hone y
   have hle : 1 ≤ pointNorm K y (r j) :=
     hi.trans (hy.2 _ (Finset.mem_image_of_mem r (Finset.mem_univ _)))
   have eq := hmul y j

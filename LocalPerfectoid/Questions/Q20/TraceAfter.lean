@@ -15,7 +15,7 @@ theorem tensor_span {A B ι : Type} [CommRing A] [CommRing B] [Algebra A B]
     (S : Type) [CommRing S] [Algebra A S] :
     Submodule.span S (Set.range (fun i ↦ (1 : S) ⊗ₜ[A] b i)) = ⊤ := by
   have h := congrArg (Submodule.baseChange S) hb
-  rw [Submodule.baseChange_span,Submodule.baseChange_top,← Set.range_comp] at h
+  rw [Submodule.baseChange_span, Submodule.baseChange_top, ← Set.range_comp] at h
   exact h
 
 /-- Checking on the reduced localization already detects étaleness after

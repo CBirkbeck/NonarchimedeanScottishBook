@@ -29,7 +29,7 @@ variable {R S : Type} [CommRing R] [UniformSpace R] [IsUniformAddGroup R]
 /-- A radical conductor is closed for a continuous injection of complete
 Hausdorff Tate rings. Neither ring need be uniform. -/
 theorem conductor_closed_general (g : R →+* S) (hg : Continuous g) (hi : Injective g)
-    (h : ∀ x : S, (∀ y, x^2*y ∈ Set.range g) → ∀ y, x*y ∈ Set.range g) :
+    (h : ∀ x : S, (∀ y, x ^ 2 * y ∈ Set.range g) → ∀ y, x * y ∈ Set.range g) :
     IsClosed (conductorIdeal g : Set S) := by
   obtain ⟨d⟩ := (inferInstance : Nonempty (TateNormDatum R))
   obtain ⟨P⟩ := IsHuberRing.nonempty_pairOfDefinition (A := S)
@@ -58,7 +58,7 @@ theorem conductor_closed_general (g : R →+* S) (hg : Continuous g) (hi : Injec
       isTopologicallyNilpotent_pseudoUniformizer := hπ.map hg
       pseudoUniformizer_mem := by
         change g ((d.pseudoUniformizer ^ n : Rˣ) : R) ∈ _
-        rw [Units.val_pow_eq_pow_val,map_pow]
+        rw [Units.val_pow_eq_pow_val, map_pow]
         exact hm
       radius := d.radius
       radius_pos := d.radius_pos
@@ -68,7 +68,7 @@ theorem conductor_closed_general (g : R →+* S) (hg : Continuous g) (hi : Injec
   have := isUltrametricDist_tateNormedCommRing dS
   exact closed_of_norms g d.radius_pos d.radius_lt_one π
     (by simpa only [norm_tateNormedCommRing] using tateNorm_pseudoUniformizer_mul dR)
-    (by simpa only [norm_tateNormedCommRing,dS,Units.coe_map,RingHom.coe_toMonoidHom]
+    (by simpa only [norm_tateNormedCommRing, dS, Units.coe_map, RingHom.coe_toMonoidHom]
       using tateNorm_pseudoUniformizer_mul dS)
     hg hi (by simpa only [norm_tateNormedCommRing] using tateNorm_one_le dS) h
 
@@ -85,19 +85,19 @@ theorem conductor_iff (x : E × E) :
   have hrange (z : E × E) :
       z ∈ Set.range (ring E I).val.toRingHom ↔ z.1 - z.2 ∈ I := by
     rw [← mem E I]
-    exact ⟨by rintro ⟨z,rfl⟩; exact z.property,fun hz ↦ ⟨⟨z,hz⟩,rfl⟩⟩
+    exact ⟨by rintro ⟨z, rfl⟩; exact z.property, fun hz ↦ ⟨⟨z, hz⟩, rfl⟩⟩
   constructor
   · intro h
-    exact ⟨by simpa using (hrange _).mp (h (1,0)),
-      by simpa using (hrange _).mp (h (0,1))⟩
-  · rintro ⟨h₁,h₂⟩ y
+    exact ⟨by simpa using (hrange _).mp (h (1, 0)),
+      by simpa using (hrange _).mp (h (0, 1))⟩
+  · rintro ⟨h₁, h₂⟩ y
     exact (hrange _).mpr (I.sub_mem (I.mul_mem_right y.1 h₁) (I.mul_mem_right y.2 h₂))
 
 theorem conductor_radical (hI : I.IsRadical) (x : E × E)
-    (h : x^2 ∈ conductorIdeal (ring E I).val.toRingHom) :
+    (h : x ^ 2 ∈ conductorIdeal (ring E I).val.toRingHom) :
     x ∈ conductorIdeal (ring E I).val.toRingHom := by
-  obtain ⟨h₁,h₂⟩ := (conductor_iff I _).mp h
-  exact (conductor_iff I _).mpr ⟨hI ⟨2,h₁⟩,hI ⟨2,h₂⟩⟩
+  obtain ⟨h₁, h₂⟩ := (conductor_iff I _).mp h
+  exact (conductor_iff I _).mpr ⟨hI ⟨2, h₁⟩, hI ⟨2, h₂⟩⟩
 
 end Double
 
@@ -126,9 +126,9 @@ theorem closed_of_fg_radical (I : Ideal E) (hf : I.FG) (hr : I.IsRadical) :
   have hi : Injective g := Subtype.val_injective
   have : T2Space B := T2Space.of_injective_continuous hi hg
   have hc := conductor_closed_general g hg hi (Double.conductor_radical I hr)
-  have he : (I : Set E) = (fun x : E ↦ (x,x)) ⁻¹' (conductorIdeal g : Set (E × E)) := by
+  have he : (I : Set E) = (fun x : E ↦ (x, x)) ⁻¹' (conductorIdeal g : Set (E × E)) := by
     ext x
-    exact ((Double.conductor_iff I (x,x)).trans (and_self_iff (a := x ∈ I))).symm
+    exact ((Double.conductor_iff I (x, x)).trans (and_self_iff (a := x ∈ I))).symm
   rw [he]
   exact hc.preimage (continuous_id.prodMk continuous_id)
 

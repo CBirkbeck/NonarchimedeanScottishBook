@@ -24,17 +24,17 @@ theorem test_approx : Condition hA f p ↔ Approx f p (· < 1) := by
   · intro H x hx
     let X : powerBoundedSubring A := ⟨x, mem_powerBoundedSubring.mpr
       (hA.isPowerBounded_iff_supSeminorm_le_one.mpr hx)⟩
-    obtain ⟨m,u,hu⟩ := H (r X)
-    obtain ⟨y,rfl⟩ := Ideal.Quotient.mk_surjective u
-    have hh : (pb ^ m) X - y^p ∈ topologicallyNilpotentIdeal A := by
+    obtain ⟨m, u, hu⟩ := H (r X)
+    obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective u
+    have hh : (pb ^ m) X - y ^ p ∈ topologicallyNilpotentIdeal A := by
       rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, reduction_pow, hu, map_pow, sub_self]
     have hb := hA.mem_topologicallyNilpotentIdeal_iff_supSeminorm_lt_one.mp hh
-    change supSeminorm K (((pb ^ m) X : A) - (↑(y^p) : A)) < 1 at hb
+    change supSeminorm K (((pb ^ m) X : A) - (↑(y ^ p) : A)) < 1 at hb
     rw [pb_pow, Subring.coe_pow] at hb
-    exact ⟨m,y,hb⟩
+    exact ⟨m, y, hb⟩
   · intro H u
-    obtain ⟨x,rfl⟩ := Ideal.Quotient.mk_surjective u
-    obtain ⟨m,y,hy⟩ := H x (hA.isPowerBounded_iff_supSeminorm_le_one.mp
+    obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective u
+    obtain ⟨m, y, hy⟩ := H x (hA.isPowerBounded_iff_supSeminorm_le_one.mp
       (mem_powerBoundedSubring.mp x.property))
     have hm : (f.toRingHom ^ m) x ∈ powerBoundedSubring A :=
       (pb_pow hA f m x) ▸ ((pb ^ m) x).property
@@ -44,10 +44,10 @@ theorem test_approx : Condition hA f p ↔ Approx f p (· < 1) := by
     rw [sub_sub_cancel] at hu
     let Y : powerBoundedSubring A := ⟨y, mem_powerBoundedSubring.mpr
       ((mem_powerBoundedSubring.mp hu).of_pow hp.out.ne_zero)⟩
-    refine ⟨m,r Y,?_⟩
+    refine ⟨m, r Y, ?_⟩
     rw [← reduction_pow, ← map_pow, ← sub_eq_zero, ← map_sub,
       Ideal.Quotient.eq_zero_iff_mem, hA.mem_topologicallyNilpotentIdeal_iff_supSeminorm_lt_one]
-    change supSeminorm K (((pb ^ m) x : A) - (↑(Y^p) : A)) < 1
+    change supSeminorm K (((pb ^ m) x : A) - (↑(Y ^ p) : A)) < 1
     rw [pb_pow, Subring.coe_pow]
     exact hy
 
@@ -66,9 +66,9 @@ theorem finite_test (L : Type) [Field L] [Algebra K L] [FiniteDimensional K L]
 
 include hA hf in
 theorem finite_approx (L : Type) [Field L] [Algebra K L] [FiniteDimensional K L]
-    (v : K) (hv : 0 < ‖v‖) (hv' : ‖v‖ < 1) (hpv : ‖(p:K)‖ ≤ ‖v‖^p)
+    (v : K) (hv : 0 < ‖v‖) (hv' : ‖v‖ < 1) (hpv : ‖(p : K)‖ ≤ ‖v‖ ^ p)
     (H : AffinoidLimit f.toRingHom p) :
-    Approx ((Scalar.extend L f).restrictScalars K) p (· ≤ ‖v‖^p) := by
+    Approx ((Scalar.extend L f).restrictScalars K) p (· ≤ ‖v‖ ^ p) := by
   let hD := hA.of_algHom_finite (embed L) (Scalar.finite L)
   let := hD.residueNormedCommRing
   let := hD.residueNormedAlgebra
@@ -97,24 +97,24 @@ theorem geometric_test : Condition hA f p ↔ Approx g p (· < 1) := by
   constructor
   · intro H
     exact transport hA hB f g q hd hc he h p _ (fun _ _ h h' ↦ lt_of_le_of_lt h h')
-      ⟨1/2,by norm_num,by norm_num,by norm_num⟩ (fun L _ ↦ finite_test hA f p L H)
+      ⟨1 / 2, by norm_num, by norm_num, by norm_num⟩ (fun L _ ↦ finite_test hA f p L H)
   · intro H
     apply (test_approx hA f p).mpr
     intro x hx
-    obtain ⟨m,y,hy⟩ := H (q x) ((h x).trans hx)
+    obtain ⟨m, y, hy⟩ := H (q x) ((h x).trans hx)
     rw [← eq_iter f g q he] at hy
     have hh := max_lt (IsPerfectoidField.norm_natCast_lt_one p K) hy
-    obtain ⟨v,hv,hv',hpv⟩ := NormedField.exists_lt_norm_pow_of_forall_exists_one_lt_norm_lt
-      (𝕜 := K) (fun _ ↦ IsPerfectoidField.exists_one_lt_norm_lt p) hh (2*p)
+    obtain ⟨v, hv, hv', hpv⟩ := NormedField.exists_lt_norm_pow_of_forall_exists_one_lt_norm_lt
+      (𝕜 := K) (fun _ ↦ IsPerfectoidField.exists_one_lt_norm_lt p) hh (2 * p)
     have hxm : supSeminorm K ((f.toRingHom ^ m) x) ≤ 1 := by
       clear hy hh hpv
       rw [RingHom.coe_pow]
       induction m with
       | zero => exact hx
       | succ n ih => rw [iterate_succ_apply']; exact (hA.supSeminorm_map_le hA f _).trans ih
-    obtain ⟨z,_,hz⟩ := reflect hA p hB q hd hc v hv hv' ((le_max_left _ _).trans hpv.le)
+    obtain ⟨z, _, hz⟩ := reflect hA p hB q hd hc v hv hv' ((le_max_left _ _).trans hpv.le)
       _ hxm y ((le_max_right _ _).trans hpv.le)
-    exact ⟨m,z,hz.trans_lt (pow_lt_one₀ hv.le hv' hp.out.ne_zero)⟩
+    exact ⟨m, z, hz.trans_lt (pow_lt_one₀ hv.le hv' hp.out.ne_zero)⟩
 
 include hA hf hB hd hc he hq in
 /-- The geometric criterion for the perfectoid limit uses the same test
@@ -124,21 +124,21 @@ theorem geometric_iff : AffinoidLimit f.toRingHom p ↔
   have h := contract hA hB q hq
   constructor
   · intro H
-    obtain ⟨v,hv,hv',hpv⟩ := NormedField.exists_lt_norm_pow_of_forall_exists_one_lt_norm_lt
+    obtain ⟨v, hv, hv', hpv⟩ := NormedField.exists_lt_norm_pow_of_forall_exists_one_lt_norm_lt
       (𝕜 := K) (fun _ ↦ IsPerfectoidField.exists_one_lt_norm_lt p)
       (IsPerfectoidField.norm_natCast_lt_one p K) p
-    refine ⟨‖v‖^p,pow_lt_one₀ hv.le hv' hp.out.ne_zero,?_⟩
+    refine ⟨‖v‖ ^ p, pow_lt_one₀ hv.le hv' hp.out.ne_zero, ?_⟩
     exact transport hA hB f g q hd hc he h p _ (fun _ _ h h' ↦ le_trans h h')
-      ⟨_,pow_pos hv _,pow_le_one₀ hv.le hv'.le,le_rfl⟩
+      ⟨_, pow_pos hv _, pow_le_one₀ hv.le hv'.le, le_rfl⟩
       (fun L _ ↦ finite_approx hA f hf p L v hv hv' hpv.le H)
-  · rintro ⟨δ,hδ,H⟩
+  · rintro ⟨δ, hδ, H⟩
     have hh := max_lt (IsPerfectoidField.norm_natCast_lt_one p K) hδ
-    obtain ⟨v,hv,hv',hpv⟩ := NormedField.exists_lt_norm_pow_of_forall_exists_one_lt_norm_lt
-      (𝕜 := K) (fun _ ↦ IsPerfectoidField.exists_one_lt_norm_lt p) hh (2*p)
+    obtain ⟨v, hv, hv', hpv⟩ := NormedField.exists_lt_norm_pow_of_forall_exists_one_lt_norm_lt
+      (𝕜 := K) (fun _ ↦ IsPerfectoidField.exists_one_lt_norm_lt p) hh (2 * p)
     apply descent hA f hf p hB q hd hc v hv hv' ((le_max_left _ _).trans hpv.le)
     intro x hx
-    obtain ⟨m,y,hy⟩ := H (q x) ((h x).trans hx)
-    exact ⟨m,y,by rw [eq_iter f g q he]; exact hy.trans ((le_max_right _ _).trans hpv.le)⟩
+    obtain ⟨m, y, hy⟩ := H (q x) ((h x).trans hx)
+    exact ⟨m, y, by rw [eq_iter f g q he]; exact hy.trans ((le_max_right _ _).trans hpv.le)⟩
 
 variable [Nontrivial B] [IsPerfectoidField p C]
 
@@ -147,19 +147,19 @@ theorem uniform_iff : AffinoidLimit f.toRingHom p ↔
     ∃ δ : ℝ, δ < 1 ∧ Approx f p (· ≤ δ) := by
   constructor
   · intro H
-    obtain ⟨v,hv,hv',hpv⟩ := NormedField.exists_lt_norm_pow_of_forall_exists_one_lt_norm_lt
+    obtain ⟨v, hv, hv', hpv⟩ := NormedField.exists_lt_norm_pow_of_forall_exists_one_lt_norm_lt
       (𝕜 := K) (fun _ ↦ IsPerfectoidField.exists_one_lt_norm_lt p)
       (IsPerfectoidField.norm_natCast_lt_one p K) p
-    exact ⟨‖v‖^p,pow_lt_one₀ hv.le hv' hp.out.ne_zero,
+    exact ⟨‖v‖ ^ p, pow_lt_one₀ hv.le hv' hp.out.ne_zero,
       (spectral_iff hA f hf p v hv hv' hpv.le).mp H⟩
-  · rintro ⟨δ,hδ,H⟩
+  · rintro ⟨δ, hδ, H⟩
     have hh := max_lt (IsPerfectoidField.norm_natCast_lt_one p K) hδ
-    obtain ⟨v,hv,hv',hpv⟩ := NormedField.exists_lt_norm_pow_of_forall_exists_one_lt_norm_lt
+    obtain ⟨v, hv, hv', hpv⟩ := NormedField.exists_lt_norm_pow_of_forall_exists_one_lt_norm_lt
       (𝕜 := K) (fun _ ↦ IsPerfectoidField.exists_one_lt_norm_lt p) hh p
     apply (spectral_iff hA f hf p v hv hv' ((le_max_left _ _).trans hpv.le)).mpr
     intro x hx
-    obtain ⟨m,y,hy⟩ := H x hx
-    exact ⟨m,y,hy.trans ((le_max_right _ _).trans hpv.le)⟩
+    obtain ⟨m, y, hy⟩ := H x hx
+    exact ⟨m, y, hy.trans ((le_max_right _ _).trans hpv.le)⟩
 
 include hA hf hB hd hc he hq in
 /-- Geometric invariance with no presentation condition on either affinoid. -/
@@ -178,22 +178,22 @@ No finiteness condition on the lifted map is needed here. -/
 theorem via_geometric {I : Type} [Fintype I] (π : ↥(Disc.Tate I C) →ₐ[C] B)
     (hπ : Surjective (π.powerBoundedMap (isAffinoidAlgebra_tate (K := C) (σ := I)) hB)) :
     AffinoidLimit f.toRingHom p ↔ Condition hA f p := by
-  refine ⟨necessary hA f p hf,fun H ↦ ?_⟩
-  obtain ⟨w,hw,_,_,n,hn⟩ := simultaneous hB g p π hπ
+  refine ⟨necessary hA f p hf, fun H ↦ ?_⟩
+  obtain ⟨w, hw, _, _, n, hn⟩ := simultaneous hB g p π hπ
     ((condition_iff hA f p hB g q hd hc he hq).mp H)
   apply (geometric_iff hA f hf p hB g q hd hc he hq).mpr
-  refine ⟨supSeminorm C ((w:B)^p),
+  refine ⟨supSeminorm C ((w : B) ^ p),
     hB.isTopologicallyNilpotent_iff_supSeminorm_lt_one.mp
-      (hw.isTopologicallyNilpotent.pow hp.out.ne_zero),?_⟩
+      (hw.isTopologicallyNilpotent.pow hp.out.ne_zero), ?_⟩
   intro x hx
   let X : powerBoundedSubring B := ⟨x, mem_powerBoundedSubring.mpr
     (hB.isPowerBounded_iff_supSeminorm_le_one.mpr hx)⟩
-  obtain ⟨y,u,hu⟩ := hn X
-  refine ⟨n,y,?_⟩
+  obtain ⟨y, u, hu⟩ := hn X
+  refine ⟨n, y, ?_⟩
   have heq := congrArg Subtype.val hu
-  change ((g.powerBoundedMap hB hB ^ n) X : B) - (↑(y^p) : B) = (↑(w^p) : B) * u at heq
+  change ((g.powerBoundedMap hB hB ^ n) X : B) - (↑(y ^ p) : B) = (↑(w ^ p) : B) * u at heq
   rw [pb_pow, Subring.coe_pow, Subring.coe_pow] at heq
-  change supSeminorm C ((g.toRingHom ^ n) (X:B) - (y:B)^p) ≤ _
+  change supSeminorm C ((g.toRingHom ^ n) (X : B) - (y : B) ^ p) ≤ _
   rw [heq]
   exact (hB.supSeminorm_mul_le _ _).trans (mul_le_of_le_one_right (supSeminorm_nonneg _)
     (hB.isPowerBounded_iff_supSeminorm_le_one.mp (mem_powerBoundedSubring.mp u.property)))

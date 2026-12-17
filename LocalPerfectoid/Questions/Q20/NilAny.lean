@@ -26,17 +26,17 @@ theorem split_of_nil_kernel_any (G : Type) [Group G] [Fintype G] [Group.IsSolvab
   classical
   let H : Subgroup G := ⊤
   have : Algebra.IsInvariant A D H := ⟨fun x hx ↦ Algebra.IsInvariant.isInvariant
-    (A := A) (G := G) x (fun g ↦ hx ⟨g,Subgroup.mem_top _⟩)⟩
+    (A := A) (G := G) x (fun g ↦ hx ⟨g, Subgroup.mem_top _⟩)⟩
   have := Algebra.IsInvariant.isIntegral A D G
-  obtain ⟨E,_,_,_,hc,hInv,i,hk,hE,he⟩ := enlarge_perfect_residue H hA hi hf
+  obtain ⟨E, _, _, _, hc, hInv, i, hk, hE, he⟩ := enlarge_perfect_residue H hA hi hf
   have : SMulCommClass G A E := comm_of_fix (fun g a ↦ by
     rw [← i.commutes]
     exact (he g _).trans (congrArg i (smul_algebraMap g a)))
   have : Algebra.IsInvariant A E G := ⟨fun x hx ↦ hInv.isInvariant x (fun g ↦ hx g.val)⟩
   have hi' : Injective (algebraMap A E) :=
-    fun a b h ↦ hi (hk (by rw [i.commutes,i.commutes,h]))
+    fun a b h ↦ hi (hk (by rw [i.commutes, i.commutes, h]))
   have := reduced_of_swan hs
-  obtain ⟨f,hf⟩ := hj.algebra_lift hE (i.comp g)
+  obtain ⟨f, hf⟩ := hj.algebra_lift hE (i.comp g)
   have hf' : Injective f := hj.injective f.toRingHom (fun x hx ↦ hg x (hk
     ((hf x).symm.trans (hx.trans (map_zero i).symm))))
   exact split_of_injection G hi' f hf' b

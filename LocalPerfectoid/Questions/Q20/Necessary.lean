@@ -39,21 +39,21 @@ theorem closure_frobenius (z : B) (hz : z ∈ powerBoundedSubring B) :
     exact congrArg SetLike.coe topologicalClosure_map_coeRingHom_powerBoundedSubring
   have h : j z ∈ T := mem_powerBoundedSubring.mpr
     (isPowerBounded_completion_coe_iff.mpr (mem_powerBoundedSubring.mp hz))
-  obtain ⟨y,u,hu⟩ := IsPerfectoidTateRing.exists_natCast_dvd_sub_pow (p := p) ⟨j z,h⟩
+  obtain ⟨y, u, hu⟩ := IsPerfectoidTateRing.exists_natCast_dvd_sub_pow (p := p) ⟨j z, h⟩
   have he : j z = y.val ^ p + p • u.val := by
     have hu' := congrArg T.subtype hu
-    rw [map_sub,map_pow,map_mul,map_natCast] at hu'
+    rw [map_sub, map_pow, map_mul, map_natCast] at hu'
     rw [nsmul_eq_mul, add_comm]
     exact sub_eq_iff_eq_add.mp hu'
   let f : Completion B × Completion B → Completion B := fun a ↦ a.1 ^ p + p • a.2
   have hm : (y.val, u.val) ∈ closure ((j '' (S : Set B)) ×ˢ (j '' (S : Set B))) := by
     rw [closure_prod_eq, hc]
-    exact ⟨y.property,u.property⟩
+    exact ⟨y.property, u.property⟩
   have hf : Continuous f := by unfold f; fun_prop
   rw [hj.closure_eq_preimage_closure_image, Set.mem_preimage, he]
   refine closure_mono ?_ (closure_subset_preimage_closure_image hf hm)
-  rintro _ ⟨⟨a,b⟩, ⟨⟨r,hr,rfl⟩, ⟨s,hs,rfl⟩⟩,rfl⟩
-  exact ⟨_,⟨r,hr,s,hs,rfl⟩,by simp [f]⟩
+  rintro _ ⟨⟨a, b⟩, ⟨⟨r, hr, rfl⟩, ⟨s, hs, rfl⟩⟩, rfl⟩
+  exact ⟨_, ⟨r, hr, s, hs, rfl⟩, by simp [f]⟩
 
 section Pairing
 
@@ -75,39 +75,39 @@ private theorem pairing_zero_of_power
     change Filter.Tendsto (fun n : ℕ ↦ (p : B) ^ n) _ (𝓝 0)
     rw [(Completion.isUniformInducing_coe B).isInducing.tendsto_nhds_iff]
     change Filter.Tendsto ((Completion.coeRingHom : B →+* Completion B) ∘ _) _
-      (𝓝 (Completion.coeRingHom (0:B)))
+      (𝓝 (Completion.coeRingHom (0 : B)))
     simp only [Function.comp_def, map_pow, map_natCast, map_zero]
     exact IsPerfectoidTateRing.isTopologicallyNilpotent_natCast p
   have : IsUniform B := isUniform_completion_iff.mp (IsPerfectoidTateRing.isUniform p)
   have hb : Huber.IsBounded (powerBoundedSubring B : Set B) :=
     IsUniform.isBounded_powerBoundedSubring
   by_contra hd
-  obtain ⟨U,hU⟩ := NonarchimedeanAddGroup.is_nonarchimedean ({F x z}ᶜ : Set N)
+  obtain ⟨U, hU⟩ := NonarchimedeanAddGroup.is_nonarchimedean ({F x z}ᶜ : Set N)
     (isClosed_singleton.isOpen_compl.mem_nhds (by simpa using Ne.symm hd))
   let P : ℕ → Prop := fun k ↦ ∀ a ∈ powerBoundedSubring B, ∀ b ∈ powerBoundedSubring B,
     p ^ k • F a b ∈ U
-  have hind : ∀ k, P (k+1) → P k := by
+  have hind : ∀ k, P (k + 1) → P k := by
     intro k ih a ha b hb
     have ht : Continuous (fun y ↦ p ^ k • F a y) :=
       (show Continuous (fun y ↦ F a y) from
         hc.comp ((continuous_const (y := a)).prodMk continuous_id)).const_smul (p ^ k)
     refine closure_minimal ?_ (U.isClosed.preimage ht) (closure_frobenius p B b hb)
-    rintro _ ⟨y,hy,t,ht,rfl⟩
+    rintro _ ⟨y, hy, t, ht, rfl⟩
     simp only [Set.mem_preimage, SetLike.mem_coe, map_add, hF, map_nsmul, smul_add,
       smul_smul, ← pow_succ]
     exact U.add_mem (ih _ (Subring.mul_mem _ ha (Subring.pow_mem _ hy _)) _ hy) (ih _ ha _ ht)
   have hs : ∃ k, P k := by
-    have hv : (fun ab : B × B ↦ F ab.1 ab.2) ⁻¹' (U : Set N) ∈ 𝓝 ((0:B), (0:B)) :=
+    have hv : (fun ab : B × B ↦ F ab.1 ab.2) ⁻¹' (U : Set N) ∈ 𝓝 ((0 : B), (0 : B)) :=
       hc.continuousAt (U.isOpen.mem_nhds (by simp))
-    obtain ⟨V,hV,W,hW,hVW⟩ := mem_nhds_prod_iff.mp hv
-    obtain ⟨n,hn'⟩ := hb.exists_pow_mul_subset hn hV
-    obtain ⟨m,hm⟩ := hb.exists_pow_mul_subset hn hW
-    refine ⟨n+m,fun a ha b hb ↦ ?_⟩
-    have he : F ((p:B)^n * a) ((p:B)^m * b) ∈ U :=
-      hVW (a := (_, _)) ⟨hn' ⟨_,rfl,_,ha,rfl⟩,hm ⟨_,rfl,_,hb,rfl⟩⟩
+    obtain ⟨V, hV, W, hW, hVW⟩ := mem_nhds_prod_iff.mp hv
+    obtain ⟨n, hn'⟩ := hb.exists_pow_mul_subset hn hV
+    obtain ⟨m, hm⟩ := hb.exists_pow_mul_subset hn hW
+    refine ⟨n + m, fun a ha b hb ↦ ?_⟩
+    have he : F ((p : B) ^ n * a) ((p : B) ^ m * b) ∈ U :=
+      hVW (a := (_, _)) ⟨hn' ⟨_, rfl, _, ha, rfl⟩, hm ⟨_, rfl, _, hb, rfl⟩⟩
     simpa only [← Nat.cast_pow, ← nsmul_eq_mul, map_nsmul, LinearMap.smul_apply, smul_smul,
-      pow_add,mul_comm (p^m) (p^n)] using he
-  obtain ⟨k,hk⟩ := hs
+      pow_add, mul_comm (p ^ m) (p ^ n)] using he
+  obtain ⟨k, hk⟩ := hs
   have h0 : P 0 := by
     induction k with
     | zero => exact hk
@@ -119,18 +119,18 @@ private theorem pairing_zero
     (F : B →ₗ[A] B →ₗ[A] N)
     (hF : ∀ x y, F x (y ^ p) = p • F (x * y ^ (p - 1)) y)
     (x z : B) : F x z = 0 := by
-  obtain ⟨π,hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+  obtain ⟨π, hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
   have hb := (hπ.map (continuous_algebraMap A B)).isTopologicallyNilpotent
-  have hscale (u : B) : ∃ m : ℕ, (π^m) • u ∈ powerBoundedSubring B := by
-    obtain ⟨m,hm⟩ := (isBounded_singleton u).exists_pow_mul_subset hb
+  have hscale (u : B) : ∃ m : ℕ, (π ^ m) • u ∈ powerBoundedSubring B := by
+    obtain ⟨m, hm⟩ := (isBounded_singleton u).exists_pow_mul_subset hb
       ((isOpen_powerBoundedSubring B).mem_nhds (Subring.zero_mem _))
-    refine ⟨m,?_⟩
-    rw [Algebra.smul_def,map_pow]
-    exact hm ⟨_,rfl,_,rfl,rfl⟩
-  obtain ⟨m,hm⟩ := hscale x
-  obtain ⟨n,hn⟩ := hscale z
+    refine ⟨m, ?_⟩
+    rw [Algebra.smul_def, map_pow]
+    exact hm ⟨_, rfl, _, rfl, rfl⟩
+  obtain ⟨m, hm⟩ := hscale x
+  obtain ⟨n, hn⟩ := hscale z
   have h := pairing_zero_of_power p F hF _ hm _ hn
-  rw [map_smul F,LinearMap.smul_apply,map_smul,(hπ.isUnit.pow m).smul_eq_zero,
+  rw [map_smul F, LinearMap.smul_apply, map_smul, (hπ.isUnit.pow m).smul_eq_zero,
     (hπ.isUnit.pow n).smul_eq_zero] at h
   exact h
 
@@ -138,29 +138,30 @@ include p in
 private theorem vanishing (L : Ω[B⁄A] →ₗ[A] N) (t : Ω[B⁄A]) : L t = 0 := by
   let D := KaehlerDifferential.D A B
   let F : B →ₗ[A] B →ₗ[A] N := LinearMap.mk₂ A (fun x y ↦ L (x • D y))
-    (by intros; rw [add_smul,map_add])
-    (by intros; rw [smul_assoc,map_smul])
-    (by intros; rw [map_add,smul_add,map_add])
-    (by intros; rw [D.map_smul,smul_comm,map_smul])
+    (by intros; rw [add_smul, map_add])
+    (by intros; rw [smul_assoc, map_smul])
+    (by intros; rw [map_add, smul_add, map_add])
+    (by intros; rw [D.map_smul, smul_comm, map_smul])
   have hF (x y : B) : F x (y ^ p) = p • F (x * y ^ (p - 1)) y := by
     change L (x • D (y ^ p)) = p • L ((x * y ^ (p - 1)) • D y)
-    rw [D.leibniz_pow,smul_comm x p,map_nsmul,mul_smul]
+    rw [D.leibniz_pow, smul_comm x p, map_nsmul, mul_smul]
   have ht : t ∈ Submodule.span B (Set.range D) :=
     (KaehlerDifferential.span_range_derivation A B).ge (Submodule.mem_top)
   suffices ∀ b : B, L (b • t) = 0 by simpa using this 1
   induction ht using Submodule.span_induction with
   | mem x hx =>
-    obtain ⟨y,rfl⟩ := hx
+    obtain ⟨y, rfl⟩ := hx
     exact fun b ↦ pairing_zero p F hF b y
   | zero => simp
-  | add x y _ _ hx hy => intro b; rw [smul_add,map_add,hx,hy,zero_add]
-  | smul a x _ hx => intro b; rw [← mul_smul,hx]
+  | add x y _ _ hx hy => intro b; rw [smul_add, map_add, hx, hy, zero_add]
+  | smul a x _ hx => intro b; rw [← mul_smul, hx]
 
 end Pairing
 
 end
 
-variable (p : ℕ) [Fact p.Prime] (A : Type) [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
+variable (p : ℕ) [Fact p.Prime] (A : Type) [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
+  [IsTopologicalRing A]
   [IsTateRing A] [CompleteSpace A] [T2Space A]
   (B : Type) [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
   [IsTopologicalRing B] [IsTateRing B] [IsPerfectoidTateRing p (Completion B)]
@@ -177,11 +178,11 @@ theorem unramified_of_completion : Algebra.FormallyUnramified A B := by
   have : Module.Finite A M := Module.Finite.trans B _
   have : IsCoatomic (Submodule A M) := CompleteLattice.coatomic_of_top_compact
     ((Submodule.fg_iff_compact _).mp Module.Finite.fg_top)
-  obtain ⟨L,hL,_⟩ := (eq_top_or_exists_le_coatom (⊥ : Submodule A M)).resolve_left bot_ne_top
-  obtain ⟨q,hq,⟨e⟩⟩ := isSimpleModule_iff_quot_maximal.mp (isSimpleModule_iff_isCoatom.mpr hL)
+  obtain ⟨L, hL, _⟩ := (eq_top_or_exists_le_coatom (⊥ : Submodule A M)).resolve_left bot_ne_top
+  obtain ⟨q, hq, ⟨e⟩⟩ := isSimpleModule_iff_quot_maximal.mp (isSimpleModule_iff_isCoatom.mpr hL)
   have : IsClosed (q : Set A) := isClosed_of_isMaximal q
   let f : M →ₗ[A] A ⧸ q := e.toLinearMap.comp L.mkQ
-  obtain ⟨v,hv⟩ := e.surjective.comp L.mkQ_surjective 1
+  obtain ⟨v, hv⟩ := e.surjective.comp L.mkQ_surjective 1
   exact one_ne_zero ((show f v = 1 from hv).symm.trans (vanishing p f v))
 
 include p in

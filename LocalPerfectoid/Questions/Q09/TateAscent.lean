@@ -38,11 +38,11 @@ private theorem stable_zero [Subsingleton R] : IsStablyUniform R where
 /-- Ascent over a complete Hausdorff Tate base. -/
 theorem stablyUniform_finite_etale_complete [CompleteSpace A] [T2Space A] :
     IsStablyUniform R := by
-  rcases subsingleton_or_nontrivial R with h|h
+  rcases subsingleton_or_nontrivial R with h | h
   · exact stable_zero
   have : Nontrivial A := (algebraMap A R).domain_nontrivial
   have : ContinuousSMul A R := IsModuleTopology.toContinuousSMul A R
-  obtain ⟨ϖ,hϖ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+  obtain ⟨ϖ, hϖ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
   let := moduleTopology A (A ⊗[A] R)
   have : IsModuleTopology A (A ⊗[A] R) := ⟨rfl⟩
   have := IsModuleTopology.isTopologicalRing A (A ⊗[A] R)
@@ -55,7 +55,7 @@ theorem stablyUniform_finite_etale_complete [CompleteSpace A] [T2Space A] :
     have hm : Continuous e := IsModuleTopology.continuous_of_linearMap e.toLinearMap
     have hn : Continuous e.symm := IsModuleTopology.continuous_of_linearMap e.symm.toLinearMap
     have he : IsInducing e.symm := (show R ≃ₜ A ⊗[A] R from
-      ⟨e.symm.toEquiv,hn,hm⟩).isInducing
+      ⟨e.symm.toEquiv, hn, hm⟩).isInducing
     exact AddMonoidHom.isUniformInducing_of_isInducing (f := rightIn A R A) he
   have hd : DenseRange (rightIn A R A) := e.symm.surjective.denseRange
   apply Graph.stable_of_steps _ hi hd (hϖ.map (continuous_algebraMap A R))
@@ -69,7 +69,7 @@ include A in
 /-- General finite étale ascent with the natural module topology. -/
 theorem stablyUniform_finite_etale : IsStablyUniform R := by
   let := (Completion.mapRingHom (algebraMap A R) (continuous_algebraMap A R)).toAlgebra
-  obtain ⟨hf,he,hm⟩ := completed_finite_etale A R
+  obtain ⟨hf, he, hm⟩ := completed_finite_etale A R
   have : IsStablyUniform (Completion A) := isStablyUniform_completion_iff.mpr inferInstance
   exact isStablyUniform_completion_iff.mp (stablyUniform_finite_etale_complete
     (A := Completion A) (R := Completion R))
@@ -106,7 +106,7 @@ theorem problem9_tate_iff (hφ : φ.IsFiniteEtale)
     (hff : letI := φ.toRingHom.toAlgebra; Module.FaithfullyFlat A B)
     (P : PairOfDefinition A) (Q : PairOfDefinition B) :
     RationalSectionsUniform P S.plus ↔ RationalSectionsUniform Q T.plus :=
-  ⟨problem9_tate_ascent hφ P Q,problem9_descent hφ hff P Q⟩
+  ⟨problem9_tate_ascent hφ P Q, problem9_descent hφ hff P Q⟩
 
 end
 end ScottishNine

@@ -41,13 +41,13 @@ theorem Kernel.of_v {v : pRep p A ⟶ Y} {w : pRep p B ⟶ Y}
     (h : ∀ (X : Aff p) (a : X ⟶ A) (b : X ⟶ B),
       pMap p a ≫ v = pMap p b ≫ w ↔ vMap p a ≫ s = vMap p b ≫ t)
     (hk : DiamondRelation s t) : Kernel v w := by
-  obtain ⟨R,l,r,hl,hr,f,g⟩ := hk
-  exact ⟨R,l,r,hl,hr,fun X u ↦ (h X _ _).mpr (f X u),fun X a b he ↦ g X a b ((h X a b).mp he)⟩
+  obtain ⟨R, l, r, hl, hr, f, g⟩ := hk
+  exact ⟨R, l, r, hl, hr, fun X u ↦ (h X _ _).mpr (f X u), fun X a b he ↦ g X a b ((h X a b).mp he)⟩
 
 theorem pushout_effective {C : Type*} [Category* C] {X Y W : C} {f g : W ⟶ X}
     {v : Bool → (X ⟶ Y)} (sq : IsPushout f g (v false) (v true)) :
     EffectiveEpiFamily (fun _ : Bool ↦ X) v := by
-  refine ⟨⟨⟨fun e h ↦ sq.desc (e false) (e true) (h false true f g sq.w),?_,?_⟩⟩⟩
+  refine ⟨⟨⟨fun e h ↦ sq.desc (e false) (e true) (h false true f g sq.w), ?_, ?_⟩⟩⟩
   · intro Z e h i
     cases i
     · exact sq.inl_desc _ _ _
@@ -61,31 +61,31 @@ variable {ι : Type} {T : ι → Aff p} (v : ∀ i, pRep p (T i) ⟶ Y)
 /-- The presheaf of maps into individual members of the family. -/
 def atlasPre (T : ι → Aff p) : presheaf p where
   obj X := Σ i, (rep (T i)).obj X
-  map f := TypeCat.ofHom fun x ↦ ⟨x.1,(rep (T x.1)).map f x.2⟩
+  map f := TypeCat.ofHom fun x ↦ ⟨x.1, (rep (T x.1)).map f x.2⟩
   map_id X := by
     apply ConcreteCategory.hom_ext
-    rintro ⟨i,x⟩
-    exact congrArg (fun z : (rep (T i)).obj X ↦ (⟨i,z⟩ : Σ j, (rep (T j)).obj X))
+    rintro ⟨i, x⟩
+    exact congrArg (fun z : (rep (T i)).obj X ↦ (⟨i, z⟩ : Σ j, (rep (T j)).obj X))
       (ConcreteCategory.congr_hom ((rep (T i)).map_id X) x)
   map_comp := by
     intro X Y Z f g
     apply ConcreteCategory.hom_ext
-    rintro ⟨i,x⟩
-    exact congrArg (fun z : (rep (T i)).obj Z ↦ (⟨i,z⟩ : Σ j, (rep (T j)).obj Z))
+    rintro ⟨i, x⟩
+    exact congrArg (fun z : (rep (T i)).obj Z ↦ (⟨i, z⟩ : Σ j, (rep (T j)).obj Z))
       (ConcreteCategory.congr_hom ((rep (T i)).map_comp f g) x)
 
 def atlasMap : atlasPre T ⟶ Y.obj where
   app X := TypeCat.ofHom fun x ↦ value (pMap p x.2.down ≫ v x.1)
   naturality X Z f := by
     apply ConcreteCategory.hom_ext
-    rintro ⟨i,⟨x⟩⟩
+    rintro ⟨i, ⟨x⟩⟩
     change value (pMap p (f.unop ≫ x) ≫ v i) = Y.obj.map f (value (pMap p x ≫ v i))
     unfold pMap
-    rw [← section_comp,Category.assoc,value_comp]
+    rw [← section_comp, Category.assoc, value_comp]
     rfl
 
 def enter (i : ι) : rep (T i) ⟶ atlasPre T where
-  app _ := TypeCat.ofHom fun x ↦ ⟨i,x⟩
+  app _ := TypeCat.ofHom fun x ↦ ⟨i, x⟩
   naturality _ _ _ := rfl
 
 theorem locally_surjective [EffectiveEpiFamily (fun i ↦ pRep p (T i)) v] :
@@ -103,13 +103,13 @@ theorem locally_surjective [EffectiveEpiFamily (fun i ↦ pRep p (T i)) v] :
     apply uliftYonedaEquiv.injective
     change value (pMap p (𝟙 (T i)) ≫ v i) = value (v i)
     unfold pMap
-    rw [section_id,Category.id_comp]
+    rw [section_id, Category.id_comp]
   have : Epi q := by
     constructor
     intro W f g hfg
     apply EffectiveEpiFamily.hom_ext _ v
     intro i
-    rw [← he i,Category.assoc,Category.assoc,hfg]
+    rw [← he i, Category.assoc, Category.assoc, hfg]
   have : Sheaf.IsLocallySurjective q := (Sheaf.isLocallySurjective_iff_epi q).mpr inferInstance
   rw [← hq]
   infer_instance
@@ -120,12 +120,12 @@ theorem finite_lifts [EffectiveEpiFamily (fun i ↦ pRep p (T i)) v]
       (∀ j, ∃ i, ∃ t : Z j ⟶ T i, pMap p (q j) ≫ a = pMap p t ≫ v i) ∧
       ∀ x, ∃ j, x ∈ range (ptMap (q j)) := by
   have := locally_surjective v
-  obtain ⟨J,hJ,Z,q,hq,hc⟩ := pro_refine _
+  obtain ⟨J, hJ, Z, q, hq, hc⟩ := pro_refine _
     (Presheaf.imageSieve_mem (proTopology p) (atlasMap v) (U := op X) (value a))
-  refine ⟨J,hJ,Z,q,?_,hc⟩
+  refine ⟨J, hJ, Z, q, ?_, hc⟩
   intro j
-  obtain ⟨⟨i,⟨t⟩⟩,ht⟩ := hq j
-  refine ⟨i,t,value.injective ?_⟩
+  obtain ⟨⟨i, ⟨t⟩⟩, ht⟩ := hq j
+  refine ⟨i, t, value.injective ?_⟩
   rw [value_comp]
   exact ht.symm
 

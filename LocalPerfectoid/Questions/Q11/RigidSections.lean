@@ -35,17 +35,17 @@ abbrev Source (D : Chart K d) := (pulled C).obj (op D.domain)
 
 theorem sourceComparison_bijective (hD : covered C D) :
     Function.Bijective ((sourceComparison C).app (op D.domain)) := by
-  obtain ⟨i,hi⟩ := hD
+  obtain ⟨i, hi⟩ := hD
   have h : location D ≤ chartFamily C i := by
-    rw [location,GTopology.ContinuousMap.comapFunctor_obj,strongToWeak_comap,
-      chartFamily,toStrongAdmissibleOpen_le_iff]
+    rw [location, GTopology.ContinuousMap.comapFunctor_obj, strongToWeak_comap,
+      chartFamily, toStrongAdmissibleOpen_le_iff]
     apply SetLike.coe_subset_coe.mp
-    simpa [Chart.domain,coe_ofMap] using hi
+    simpa [Chart.domain, coe_ofMap] using hi
   exact (analytic_chart C i h).comp (bijective_fromCoordinates K _ _)
 
 theorem chart_representation (D : Chart K d) :
     IsAffinoidSubdomainMap D.inclusion (D.domain : Set (MaximalSpectrum (Disc K d))) := by
-  rw [Chart.domain,coe_ofMap]
+  rw [Chart.domain, coe_ofMap]
   exact D.subdomain
 
 /-- The explicit Laurent algebra is the full ring of analytic sections
@@ -57,7 +57,7 @@ def chartSections (hD : covered C D) : D.Ring ≃+* Source C D :=
 
 theorem domain_le (h : E.points ⊆ D.points) : E.domain ≤ D.domain := by
   apply SetLike.coe_subset_coe.mp
-  simpa [Chart.domain,coe_ofMap] using h
+  simpa [Chart.domain, coe_ofMap] using h
 
 def sourceRestriction (h : E.points ⊆ D.points) : Source C D →+* Source C E :=
   ((pulled C).map (homOfLE (domain_le h)).op).hom
@@ -73,7 +73,7 @@ theorem chartSections_natural (hD : covered C D) (hE : covered C E)
     have h₀ := AlgHom.congr_fun (sectionsAlgEquiv_restrict (domain_le h)
       (chart_representation D) (chart_representation E) φ hφ) (eD.symm x)
     change eE (restrict _ _) = φ (eD (eD.symm x)) at h₀
-    rwa [eD.apply_symm_apply,← eE.apply_symm_apply (φ x)] at h₀
+    rwa [eD.apply_symm_apply, ← eE.apply_symm_apply (φ x)] at h₀
   have hn := ConcreteCategory.congr_hom
     ((sourceComparison C).naturality (homOfLE (domain_le h)).op) (eD.symm x)
   change ((sourceComparison C).app (op E.domain)) (restrict (domain_le h) (eD.symm x)) =
@@ -105,11 +105,11 @@ theorem sectionExtension_natural (hD : covered C D) (hE : covered C E)
     (h : E.points ⊆ D.points) (h' : (E.baseChange L).points ⊆ (D.baseChange L).points) :
     (sectionExtension C L hE hE').comp (sourceRestriction C h) =
     (sourceRestriction (enlarged C L) h').comp (sectionExtension C L hD hD') := by
-  obtain ⟨φ,ψ,hφ,hψ,he⟩ := D.extend_restriction E L h h'
+  obtain ⟨φ, ψ, hφ, hψ, he⟩ := D.extend_restriction E L h h'
   refine RingHom.ext fun x ↦ ?_
-  obtain ⟨x,rfl⟩ := (chartSections C hD).surjective x
-  rw [RingHom.comp_apply,RingHom.comp_apply,chartSections_natural C hD hE h φ hφ,
-    sectionExtension_chartSections,sectionExtension_chartSections,
+  obtain ⟨x, rfl⟩ := (chartSections C hD).surjective x
+  rw [RingHom.comp_apply, RingHom.comp_apply, chartSections_natural C hD hE h φ hφ,
+    sectionExtension_chartSections, sectionExtension_chartSections,
     chartSections_natural _ hD' hE' h' ψ hψ]
   exact congrArg (chartSections _ hE') (DFunLike.congr_fun he x)
 

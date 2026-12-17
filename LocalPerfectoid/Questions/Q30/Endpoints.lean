@@ -38,9 +38,9 @@ theorem gaussMap_dense (n : ℕ) {p : B →+* D} (hp : Continuous p) (hd : Dense
   intro ε hε
   have h (i : Fin n →₀ ℕ) : ∃ x, ‖entry y i - p x‖ < ε ∧ (‖entry y i‖ < ε → x = 0) := by
     by_cases hi : ‖entry y i‖ < ε
-    · exact ⟨0, by simpa using hi, fun _ => rfl⟩
+    · exact ⟨0, by simpa using hi, fun _ ↦ rfl⟩
     obtain ⟨_, ⟨x, rfl⟩, hx⟩ := Metric.mem_closure_iff.mp (hd (entry y i)) ε hε
-    exact ⟨x, by rwa [dist_eq_norm] at hx, fun h => (hi h).elim⟩
+    exact ⟨x, by rwa [dist_eq_norm] at hx, fun h ↦ (hi h).elim⟩
   choose v hv hv' using h
   have ht : Tendsto v cofinite (𝓝 0) := by
     apply (tendsto_const_nhds (x := (0 : B))).congr'
@@ -108,7 +108,7 @@ variable [CompleteSpace B] [CompleteSpace C] [CompleteSpace D]
 /-- The algebra-map version uses the open mapping theorem only on scalar coefficients. -/
 theorem gauss_cut (n : ℕ) {l : A →+* B} {r : A →+* C}
     (p : B →ₐ[K] D) (q : C →ₐ[K] D) (H : Cut l r p.toRingHom q.toRingHom)
-    (hl : Continuous l) (hr : Continuous r) (hi : Isometry (fun x => (l x, r x)))
+    (hl : Continuous l) (hr : Continuous r) (hi : Isometry (fun x ↦ (l x, r x)))
     (hp : Endpoint p.toRingHom) (hq : Endpoint q.toRingHom) :
     Cut (gaussMap n l hl) (gaussMap n r hr) (gaussMap n p.toRingHom hp.continuous)
       (gaussMap n q.toRingHom hq.continuous) := by
@@ -120,7 +120,7 @@ on the overlap concerns the whole overlap algebra, with its additional variables
 theorem noetherian_modulo_gauss_cut (n : ℕ) [IsNoetherianRing (Gauss n D)]
     {l : A →+* B} {r : A →+* C}
     (p : B →ₐ[K] D) (q : C →ₐ[K] D) (H : Cut l r p.toRingHom q.toRingHom)
-    (hl : Continuous l) (hr : Continuous r) (hi : Isometry (fun x => (l x, r x)))
+    (hl : Continuous l) (hr : Continuous r) (hi : Isometry (fun x ↦ (l x, r x)))
     (hp : Endpoint p.toRingHom) (hq : Endpoint q.toRingHom)
     (hpn : Endpoint (gaussMap n p.toRingHom hp.continuous))
     (hqn : Endpoint (gaussMap n q.toRingHom hq.continuous))
@@ -166,7 +166,7 @@ theorem Respects.gauss_endpoint (m : ℕ) {f : A →+* B} (hf : Respects G F H E
     intro s
     rw [coeff_horizontal_mul, coeff_horizontal]
     change _ = Ambient.coeff (1 : Ambient A) s
-    by_cases h : s = ∅ <;> simp [h,he]
+    by_cases h : s = ∅ <;> simp [h, he]
   · apply Ambient.norm_le (hf.restrict (horizontal G F v hv)).val
     intro s
     by_cases h : s = ∅
@@ -264,8 +264,8 @@ theorem series_quotient_iff {B : Type} [NormedCommRing B] [IsUltrametricDist B] 
       IsNoetherianRing (Gauss n B ⧸ Ideal.span {gaussEquiv e}) := by
   let f := Ideal.quotientEquiv (Ideal.span {e}) (Ideal.span {gaussEquiv e}) gaussEquiv
     (by rw [Ideal.map_span, Set.image_singleton]; rfl)
-  exact ⟨fun _ => isNoetherianRing_of_ringEquiv _ f,
-    fun _ => isNoetherianRing_of_ringEquiv _ f.symm⟩
+  exact ⟨fun _ ↦ isNoetherianRing_of_ringEquiv _ f,
+    fun _ ↦ isNoetherianRing_of_ringEquiv _ f.symm⟩
 
 include p in
 /-- Noetherianity on rational pieces where there are no interior thresholds. -/
@@ -282,7 +282,7 @@ theorem series_noetherian_ordinary (n : ℕ) (ha : a ≤ l) (h : l ≤ r) (hb : 
     (hlb : l < b) (il : ¬Irrational l) (ir : ¬Irrational r)
     (hs : ∀ i, l ≤ s i → r ≤ s i) :
     IsNoetherianRing (Series n ↥(piece F h hlb)) := by
-  have hr : r < b := hb.lt_of_ne (fun he => ir (he.symm ▸ irrational_b))
+  have hr : r < b := hb.lt_of_ne (fun he ↦ ir (he.symm ▸ irrational_b))
   obtain ⟨u, rfl⟩ := not_not.mp il
   obtain ⟨v, rfl⟩ := not_not.mp ir
   exact series_noetherian_piece p n u v ha h hr hs

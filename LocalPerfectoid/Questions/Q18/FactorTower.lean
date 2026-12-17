@@ -13,7 +13,7 @@ open CategoryTheory Opposite TauCeti TauCeti.Huber TauCeti.Perfectoid TauCeti.Va
 open Site Patch
 
 variable {R : Type} [CommRing R] {B : ℕ → CommAlgCat.FiniteEtale.{0} R}
-    (f : ∀ n, B n ⟶ B (n+1))
+    (f : ∀ n, B n ⟶ B (n + 1))
     [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R] [IsTateRing R]
     [CompleteSpace R] [T2Space R] [IsStablyUniform R] (S : Pair R)
     (hs : ∀ n, Function.Surjective (adicMap S (f n)).left.hom.base)
@@ -23,7 +23,6 @@ attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGro
   Affinoid.topRing Affinoid.tate Affinoid.comp Affinoid.t2 Affinoid.stable
 
 local instance (i : ℕ) : IsUniform (B i).obj := IsStablyUniform.isUniform
-
 
 /-- The trace test holds as soon as the structural map into the
 completed union factors continuously through a perfectoid Tate ring.
@@ -40,13 +39,14 @@ theorem perfectoid_of_factor (p : ℕ) [Fact p.Prime]
     (embedding f S hs) (first_unit (B := B) hπ)
   refine dense_perfectoid_images p _ hd ?_
   intro y hy
-  obtain ⟨i,x,rfl⟩ := Set.mem_iUnion.mp hy
+  obtain ⟨i, x, rfl⟩ := Set.mem_iUnion.mp hy
   have eq : u.comp s = (v i).comp (algebraMap R (B i).obj) := by
-    rw [he, ← projection_base f S hs hπ i, Pair.Hom.toRingHom_comp,baseMap,
+    rw [he, ← projection_base f S hs hπ i, Pair.Hom.toRingHom_comp, baseMap,
       Pair.finiteAlgebra.algebraHom_toRingHom]
-  obtain ⟨E,_,_,_,_,_,_,_,hE,_,j,k,_,_,hk,_,_,hj⟩ := etale_square p s u (v i) hc hu eq
-  exact ⟨E,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
-    inferInstance,inferInstance,hE,k,hk,j x,DFunLike.congr_fun hj x⟩
+  obtain ⟨E, _, _, _, _, _, _, _, hE, _, j, k, _, _, hk, _, _, hj⟩ := etale_square p s u
+    (v i) hc hu eq
+  exact ⟨E, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+    inferInstance, inferInstance, hE, k, hk, j x, DFunLike.congr_fun hj x⟩
 
 end ScottishEighteen.Affinoid.Successive
 end

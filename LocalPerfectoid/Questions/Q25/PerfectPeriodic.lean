@@ -22,16 +22,17 @@ theorem powers_of_open {A : Type} [NormedCommRing A] [IsUltrametricDist A]
     (j : Y ⟶ Z) [IsOpenImmersion j] (hz : IsPerfectoidSpace p Z) :
     PathPowers f p := by
   intro x b m
-  obtain ⟨y,rfl⟩ := e.surjective x
-  obtain ⟨B,_,_,_,_,_,_,_,_,S,hS,Q,hQ,w,P,v,hc,hp,hw,⟨z,rfl⟩,hv,he,_,hl⟩ := h y
+  obtain ⟨y, rfl⟩ := e.surjective x
+  obtain ⟨B, _, _, _, _, _, _, _, _, S, hS, Q, hQ, w, P, v, hc, hp, hw, ⟨z, rfl⟩, hv, he, _, hl⟩ :=
+    h y
   have hz' := perfectAt_open S hS Q hQ p (w ≫ j) hz z
-  obtain ⟨n,u,t,ht⟩ := residue_power S hS Q hQ P v hc hp f hv p hl z hz' b m
-  have h₀ (i : ℕ) : v i ((f^i) b) = v 0 b := by
+  obtain ⟨n, u, t, ht⟩ := residue_power S hS Q hQ P v hc hp f hv p hl z hz' b m
+  have h₀ (i : ℕ) : v i ((f ^ i) b) = v 0 b := by
     induction i with
     | zero => rfl
-    | succ i ih => rw [pow_succ'];exact (hv i _).trans ih
-  refine ⟨n,u,t,?_⟩
-  rw [he,valuation_lt_iff,comap_vlt,←valuation_lt_iff,map_sub,map_mul,h₀,map_pow,map_pow]
+    | succ i ih => rw [pow_succ']; exact (hv i _).trans ih
+  refine ⟨n, u, t, ?_⟩
+  rw [he, valuation_lt_iff, comap_vlt, ← valuation_lt_iff, map_sub, map_mul, h₀, map_pow, map_pow]
   exact ht
 
 variable {F : X ⟶ X} {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K]
@@ -48,17 +49,18 @@ include hf ha in
 theorem affinoid_of_space (hY : IsPerfectoidSpace p Y) :
     Condition hA f p ∧ IsPerfectoidAffinoid p Y ∧ Dense (⋃ i, Set.range (a i)) := by
   have h := (path_iff hA f hf p).mp (powers_of_open p _ _ _ ha (𝟙 _) hY)
-  exact ⟨h,uniform_affinoid _ _ _ _ _ hY.2.1.isSheafy ha
+  exact ⟨h, uniform_affinoid _ _ _ _ _ hY.2.1.isSheafy ha
     ((Stable.affinoid_iff p hA f hf).mpr h)⟩
 
 include hf ha in
 theorem space_iff (hY : isSheafy Y) : IsPerfectoidSpace p Y ↔ Condition hA f p := by
-  refine ⟨fun h ↦ (affinoid_of_space p hA f hf e a ha h).1,fun h ↦ ?_⟩
-  obtain ⟨C,_,_,_,_,_,_,_,hC,S,hS,Q,hQ,⟨φ⟩⟩ :=
+  refine ⟨fun h ↦ (affinoid_of_space p hA f hf e a ha h).1, fun h ↦ ?_⟩
+  obtain ⟨C, _, _, _, _, _, _, _, hC, S, hS, Q, hQ, ⟨φ⟩⟩ :=
     (uniform_affinoid _ _ _ _ _ hY ha ((Stable.affinoid_iff p hA f hf).mpr h)).1
-  have h' : isAffinoid Y := (isAffinoid_iff _).mpr ⟨C,_,_,_,_,S,Q,hQ,⟨φ⟩⟩
-  refine ⟨Fact.out,isAdic_of_isAffinoid h' hY,fun y ↦ ⟨⊤,?_,Opens.mem_top y⟩⟩
-  exact (mem_propOpens_iff _).mpr ⟨C,_,_,_,_,_,_,_,hC,S,hS,Q,hQ,⟨Y.restrictTopIso ≪≫ φ⟩⟩
+  have h' : isAffinoid Y := (isAffinoid_iff _).mpr ⟨C, _, _, _, _, S, Q, hQ, ⟨φ⟩⟩
+  refine ⟨Fact.out, isAdic_of_isAffinoid h' hY, fun y ↦ ⟨⊤, ?_, Opens.mem_top y⟩⟩
+  exact (mem_propOpens_iff _).mpr ⟨C, _, _, _, _, _, _, _, hC, S, hS, Q, hQ,
+    ⟨Y.restrictTopIso ≪≫ φ⟩⟩
 
 end Single
 
@@ -75,7 +77,7 @@ theorem periodic_perfectoid_iff (hY : isSheafy Y)
     (hR : ∀ x : X, ∃ i, x ∈ Set.range (R i).j.base)
     (ha : ∀ i, (R i).approx T) :
     IsPerfectoidSpace p Y ↔ ∀ i, (R i).test p :=
-  ⟨fun h i ↦ (R i).necessary p T (ha i) h,fun h ↦ (periodic T R p hY hR ha h).1⟩
+  ⟨fun h i ↦ (R i).necessary p T (ha i) h, fun h ↦ (periodic T R p hY hR ha h).1⟩
 
 /-- All inverse images of return charts are then affinoid perfectoid,
 even when originally presented by a different perfectoid cover. -/

@@ -34,11 +34,11 @@ def Cut.separate (H : Cut l r p q) (g : A) (h : IsUnit (p (l g))) :
     obtain ⟨t, ht, ht'⟩ := H.glue _ _ e
     exact ((modulo_mk g).ker x).mpr ⟨t, H.sep _ _ (by rw [map_mul, ht, hu])
       (by rw [map_mul, ht', hv])⟩
-  · rintro ⟨b,c⟩
-    obtain ⟨u,rfl⟩ := (modulo_mk (l g)).onto b
-    obtain ⟨v,rfl⟩ := (modulo_mk (r g)).onto c
-    obtain ⟨w,hw⟩ := (h.dvd : p (l g) ∣ p u - q v)
-    obtain ⟨i,j,hij⟩ := H.diff w
+  · rintro ⟨b, c⟩
+    obtain ⟨u, rfl⟩ := (modulo_mk (l g)).onto b
+    obtain ⟨v, rfl⟩ := (modulo_mk (r g)).onto c
+    obtain ⟨w, hw⟩ := (h.dvd : p (l g) ∣ p u - q v)
+    obtain ⟨i, j, hij⟩ := H.diff w
     have e : p (u - l g * i) = q (v - r g * j) := by
       rw [map_sub, map_sub, map_mul, map_mul, sub_eq_sub_iff_sub_eq_sub,
         hw, ← hij, mul_sub, H.comm]

@@ -47,11 +47,11 @@ theorem pull_reduce (k : ℕ) (x : H F k) :
 
 include comm red in
 theorem pull_connect (k : ℕ) (x : H Q k) :
-    pull pb c a (k+1) ((sheaf s r h).connect k x) =
+    pull pb c a (k + 1) ((sheaf s r h).connect k x) =
       (sheaf t w₁ h').connect k (pull pb c b k x) := by
   let φ : (ShortComplex.mk s r e).map pb ⟶ ShortComplex.mk t w₁ d :=
     ShortComplex.homMk a a b comm red
-  exact H.map_pullback_δ pb c h h' φ k (k+1) rfl x
+  exact H.map_pullback_δ pb c h h' φ k (k + 1) rfl x
 
 include comm red h h' in
 /-- For a change of site, a single comparison modulo the regular
@@ -59,9 +59,9 @@ endomorphism suffices for positive integral cohomology. -/
 theorem pull_integral
     (h₀ : Function.Surjective (pull pb c a 0))
     (hb : ∀ k, Function.Bijective (pull pb c b k))
-    (ht : ∀ k y, ∃ n : ℕ, (H.map t (k+1))^[n] y = 0)
-    (hs : ∀ k x, ∃ n : ℕ, (H.map s (k+1))^[n] x = 0)
-    (k : ℕ) : Function.Bijective (pull pb c a (k+1)) :=
+    (ht : ∀ k y, ∃ n : ℕ, (H.map t (k + 1))^[n] y = 0)
+    (hs : ∀ k x, ∃ n : ℕ, (H.map s (k + 1))^[n] x = 0)
+    (k : ℕ) : Function.Bijective (pull pb c a (k + 1)) :=
   integral (sheaf s r h) (sheaf t w₁ h') (pull pb c a) (pull pb c b)
     (pull_comm pb c a comm) (pull_reduce pb c h h' a b red) (pull_connect pb c h h' a b comm red)
     h₀ hb ht k (hs k)

@@ -20,7 +20,7 @@ theorem problem15_incomplete (p : ℕ) [Fact p.Prime] : IncompleteExample p := b
   apply incomplete_of_dense p (K := HahnSeries ℝ k) (all_sizes k) (L k) (dense_L k)
   intro h
   have hz : gap k ∈ L k := by rw [h]; trivial
-  obtain ⟨x,hx,hb,hc⟩ := mem_L.mp hz
+  obtain ⟨x, hx, hb, hc⟩ := mem_L.mp hz
   exact gap_unbounded x hx hb hc
 
 end LocalPerfectoid.ScottishBook

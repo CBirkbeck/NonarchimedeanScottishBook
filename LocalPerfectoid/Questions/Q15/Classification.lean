@@ -20,8 +20,8 @@ theorem problem15_normed (p : ℕ) [Fact p.Prime] (V : Type) [CommRing V] [IsDom
   constructor
   · intro hc
     have hK := full_of_coherent p V K hv
-    exact ⟨hK,(problem15_iff p V K hv hK).mp hc⟩
-  rintro ⟨hK,hc⟩
+    exact ⟨hK, (problem15_iff p V K hv hK).mp hc⟩
+  rintro ⟨hK, hc⟩
   exact problem15 p V K hv hK
 
 /-- Problem 15 over an arbitrary nonfield perfect valuation domain of
@@ -36,10 +36,10 @@ theorem problem15_classification (p : ℕ) [Fact p.Prime] (V : Type) [CommRing V
         (∀ r : ℝ, 0 < r → ∃ x : K, ‖x‖ = r) ∧ SphericallyCompleteSpace (Completion K) := by
   constructor
   · intro hc
-    obtain ⟨K,_,_,_,_,hv⟩ := real_field V hn (fun h ↦ higher p h hc)
-    exact ⟨K,inferInstance,inferInstance,inferInstance,inferInstance,hv,
+    obtain ⟨K, _, _, _, _, hv⟩ := real_field V hn (fun h ↦ higher p h hc)
+    exact ⟨K, inferInstance, inferInstance, inferInstance, inferInstance, hv,
       (problem15_normed p V K hv).mp hc⟩
-  rintro ⟨K,_,_,_,_,hv,hK,hs⟩
+  rintro ⟨K, _, _, _, _, hv, hK, hs⟩
   exact problem15 p V K hv hK
 
 end LocalPerfectoid.ScottishBook

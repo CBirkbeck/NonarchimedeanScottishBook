@@ -11,7 +11,6 @@ namespace ScottishTwenty.Solvable
 
 open Function TauCeti TauCeti.Huber TauCeti.Perfectoid
 
-
 variable {K B E G : Type} [CommRing K] [CommRing B] [CommRing E]
     [Group G] [MulSemiringAction G B]
 
@@ -24,9 +23,9 @@ theorem swan_action (G : Type) [Group G] [MulSemiringAction G B]
   choose v hv using fun g : G ↦ hj.lift hs (j.comp (MulSemiringAction.toRingHom G B g))
   have he (g : G) (b : B) : v g (j b) = j (g • b) := DFunLike.congr_fun (hv g) b
   have h1 : v 1 = RingHom.id E := hj.unique _ _ (fun b ↦ by
-    rw [he,one_smul,RingHom.id_apply])
-  have hm (g h : G) : v (g*h) = (v g).comp (v h) := hj.unique _ _ (fun b ↦ by
-    rw [RingHom.comp_apply,he,he,he,mul_smul])
+    rw [he, one_smul, RingHom.id_apply])
+  have hm (g h : G) : v (g * h) = (v g).comp (v h) := hj.unique _ _ (fun b ↦ by
+    rw [RingHom.comp_apply, he, he, he, mul_smul])
   let act : MulSemiringAction G E := {
     smul g x := v g x
     one_smul x := DFunLike.congr_fun h1 x
@@ -35,7 +34,7 @@ theorem swan_action (G : Type) [Group G] [MulSemiringAction G B]
     smul_add g := map_add (v g)
     smul_one g := map_one (v g)
     smul_mul g := map_mul (v g) }
-  exact ⟨act,he⟩
+  exact ⟨act, he⟩
 
 /-- For any finite group, subintegral enlargement preserves the fixed
 base when the latter is Swan-seminormal with perfect residue fields. -/
@@ -49,7 +48,7 @@ theorem swan_fixed_any (G : Type) [Group G] [Fintype G] [MulSemiringAction G B]
   intro z hz
   apply Descent.geometric hi hK hf
   intro L _ _ f g hfg
-  obtain ⟨s,hs⟩ := Vertical.conjugate (A := K) G (f.comp j.toRingHom) (g.comp j.toRingHom)
+  obtain ⟨s, hs⟩ := Vertical.conjugate (A := K) G (f.comp j.toRingHom) (g.comp j.toRingHom)
     (RingHom.ext fun a ↦ by
       change f (j (algebraMap K B a)) = g (j (algebraMap K B a))
       rw [j.commutes]

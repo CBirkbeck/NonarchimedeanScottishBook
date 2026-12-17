@@ -43,18 +43,18 @@ theorem generic_iff (t : Fin n → T°)
   have := Affinoid.reduction_nontrivial hA
   have := Affinoid.reduction_char hA p
   have := Algebra.FiniteType.isNoetherianRing 𝓀[K] D
-  obtain ⟨q,hq,hi,he⟩ := image hA π hπ
-  have : Nontrivial D := ⟨0,1,fun h ↦ zero_ne_one (by
+  obtain ⟨q, hq, hi, he⟩ := image hA π hπ
+  have : Nontrivial D := ⟨0, 1, fun h ↦ zero_ne_one (by
     have heq := congrArg q h
-    rwa [map_zero,map_one] at heq)⟩
+    rwa [map_zero, map_one] at heq)⟩
   have H := polynomialCondition_iff (initialIdeal π)
     (MvPolynomial.aeval (fun i ↦ ρ (t i))) (stable_ideal hA π f t ht) p
   refine (condition_iff hA f p).trans ((Iff.trans H ?_).symm)
   refine finite_iff _ _ q hq hi ?_ p
   intro a
   have hd : Surjective (d) := Ideal.Quotient.mk_surjective.comp Disc.red_surj
-  obtain ⟨x,rfl⟩ := hd a
-  obtain ⟨y,hy,hy'⟩ := iter hA π f t ht 1 x
+  obtain ⟨x, rfl⟩ := hd a
+  obtain ⟨y, hy, hy'⟩ := iter hA π f t ht 1 x
   rw [pow_one] at hy hy'
   change q (Ideal.Quotient.mk _ (substitution t (ρ x))) = τ (q (d x))
   rw [← hy']
@@ -71,12 +71,12 @@ theorem generic_test (t : Fin n → T°)
     letI : CharP 𝓀[K] p := Disc.residue_char p
     let J := initialIdeal π
     let L := pull (substitution t) J
-    (∃ m, L m = L (m+1)) ∧
-    ∀ m, L m = L (m+1) → J.radical ≤ L m →
+    (∃ m, L m = L (m + 1)) ∧
+    ∀ m, L m = L (m + 1) → J.radical ≤ L m →
       (AffinoidLimit f.toRingHom p ↔ polynomialCondition J
         (MvPolynomial.aeval (fun i ↦ ρ (t i))) (stable_ideal hA π f t ht) p) := by
   have h := stopping hA π hπ f hf p t ht
-  exact ⟨h.1,fun m hm hr ↦ ((h.2 m hm).2 hr).trans (generic_iff hA π hπ f p t ht)⟩
+  exact ⟨h.1, fun m hm hr ↦ ((h.2 m hm).2 hr).trans (generic_iff hA π hπ f p t ht)⟩
 
 end ScottishTwentyFive.Eventual.Formal
 end

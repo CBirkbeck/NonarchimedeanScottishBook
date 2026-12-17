@@ -10,18 +10,17 @@ open Function
 
 open TauCeti TauCeti.Huber TauCeti.Perfectoid Polynomial
 
-
 variable (A : Type) [CommRing A] {B : Type} [CommRing B] [Algebra A B]
 
 /-- Arithmetic and finitely iterated equations, allowing a new power or
 quartic relation to have coefficients from earlier steps. -/
 inductive Tower : B → Prop
   | scalar (a : A) : Tower (algebraMap A B a)
-  | add {x y : B} : Tower x → Tower y → Tower (x+y)
-  | mul {x y : B} : Tower x → Tower y → Tower (x*y)
-  | power {m : ℕ} (hm : 0<m) (x : B) : Tower (x^m) → Tower x
+  | add {x y : B} : Tower x → Tower y → Tower (x + y)
+  | mul {x y : B} : Tower x → Tower y → Tower (x * y)
+  | power {m : ℕ} (hm : 0 < m) (x : B) : Tower (x ^ m) → Tower x
   | quartic {n : ℕ} (hn : n ≤ 4) (x : B) (a : Fin n → B)
-      (ha : ∀ i, Tower (a i)) (hx : x^n=∑ i, a i*x^i.val) : Tower x
+      (ha : ∀ i, Tower (a i)) (hx : x ^ n = ∑ i, a i * x ^ i.val) : Tower x
 
 variable {A}
 
@@ -35,14 +34,14 @@ theorem Tower.integral {x : B} (hx : Tower A x) : IsIntegral A x := by
     let S := Algebra.adjoin A (Set.range a)
     have : Algebra.IsIntegral A S := by
       apply Algebra.IsIntegral.adjoin
-      rintro _ ⟨i,rfl⟩
+      rintro _ ⟨i, rfl⟩
       exact ih i
-    let b : Fin n → S := fun i ↦ ⟨a i,Algebra.subset_adjoin ⟨i,rfl⟩⟩
+    let b : Fin n → S := fun i ↦ ⟨a i, Algebra.subset_adjoin ⟨i, rfl⟩⟩
     apply isIntegral_trans (A := ↥S)
-    refine ⟨X^n-∑ i, C (b i)*X^i.val,monic_X_pow_sub (degree_sum_fin_lt b),?_⟩
-    rw [←aeval_def,map_sub,map_pow,aeval_X,map_sum,hx]
-    simp only [map_mul,aeval_C,map_pow,aeval_X,show ∀ i, algebraMap (↥S) B (b i) = a i from
-      fun _ ↦ rfl,sub_self]
+    refine ⟨X ^ n - ∑ i, C (b i) * X ^ i.val, monic_X_pow_sub (degree_sum_fin_lt b), ?_⟩
+    rw [← aeval_def, map_sub, map_pow, aeval_X, map_sum, hx]
+    simp only [map_mul, aeval_C, map_pow, aeval_X, show ∀ i, algebraMap (↥S) B (b i) = a i from
+      fun _ ↦ rfl, sub_self]
 
 theorem Tower.adjoin {X : Set B} (h : ∀ x ∈ X, Tower A x) {x : B}
     (hx : x ∈ Algebra.adjoin A X) : Tower A x := by
@@ -54,7 +53,7 @@ theorem Tower.adjoin {X : Set B} (h : ∀ x ∈ X, Tower A x) {x : B}
 
 theorem tower_integral (X : Set B) (hgen : Algebra.adjoin A X = ⊤)
     (hX : ∀ x ∈ X, Tower A x) : Algebra.IsIntegral A B :=
-  ⟨fun x ↦ (Tower.adjoin hX (x := x) (by rw [hgen];trivial)).integral⟩
+  ⟨fun x ↦ (Tower.adjoin hX (x := x) (by rw [hgen]; trivial)).integral⟩
 
 end ScottishTwenty.Solvable
 end

@@ -2,6 +2,8 @@ module
 
 public import LocalPerfectoid.Questions.Q18.AboveFrame
 
+/-! # Representing frames on the small étale site -/
+
 @[expose] public section
 noncomputable section
 
@@ -36,19 +38,19 @@ theorem all_tests {B C : CommAlgCat.FiniteEtale.{0} R} {P : (Etale S)ᵒᵖ ⥤ 
   have hl : PreAdicSpace.IsOpenImmersion (map l) := by unfold l; rw [Chart.map_id]; infer_instance
   have hl' : IsEtaleLocalDescription (morphism l) := hid.symm ▸ idEtale S
   have he : IsEtaleLocalDescription (morphism s ≫ morphism l) := by
-    rw [hid,Category.comp_id]
+    rw [hid, Category.comp_id]
     exact etale (obj (standard S B))
   have hg : IsEtaleLocalDescription (morphism t ≫ morphism l) := by
-    rw [hid,Category.comp_id]
+    rw [hid, Category.comp_id]
     exact etale (obj (standard S C))
   have hb : obj (standard S B) = object he := by
     change object (f := morphism s) _ = _
     congr 1
-    rw [hid,Category.comp_id]
+    rw [hid, Category.comp_id]
   have hc : obj (standard S C) = object hg := by
     change object (f := morphism t) _ = _
     congr 1
-    rw [hid,Category.comp_id]
+    rw [hid, Category.comp_id]
   rw [hb] at h
   have heq : ∀ {Y : Etale S}, Y = object hg →
       ∀ {u : P.obj (op Y)}, Above (object he) P u → Works Z P u := by
@@ -58,7 +60,7 @@ theorem all_tests {B C : CommAlgCat.FiniteEtale.{0} R} {P : (Etale S)ᵒᵖ ⥤ 
     have hw := local_works hl hs hq ht hp hu hl'
     let a : Z ⟶ object hl' := over Z.obj.hom (by
       change Z.obj.hom ≫ morphism l = Z.obj.hom
-      rw [hid,Category.comp_id])
+      rw [hid, Category.comp_id])
     exact hw.global hp a
   exact heq hc h
 
@@ -72,7 +74,7 @@ def universalFrame {C : CommAlgCat.FiniteEtale.{0} R}
     (h : FiniteLocal L (Vectors p d n))
     (φ : ∀ T, (T ⟶ standard S C) ≃ finiteFrame x L p d n T) :
     FullFrame L p d n (obj (standard S C)) :=
-  ⟨_,full_of_finite x h (φ _ (𝟙 _))⟩
+  ⟨_, full_of_finite x h (φ _ (𝟙 _))⟩
 
 theorem frame_works {C : CommAlgCat.FiniteEtale.{0} R}
     (h : FiniteLocal L (Vectors p d n))
@@ -81,7 +83,7 @@ theorem frame_works {C : CommAlgCat.FiniteEtale.{0} R}
       φ V (f ≫ a) = restrictFrame f (φ T a))
     (Z : Etale S) :
     Works Z (frames L p d n) (Y := obj (standard S C)) (universalFrame x h φ) := by
-  obtain ⟨B,hB,⟨e⟩⟩ := split_affine x h
+  obtain ⟨B, hB, ⟨e⟩⟩ := split_affine x h
   apply all_tests (frames_sheaf L p d n) hB
   have hv {T : Covers S} (f : T ⟶ standard S C) (j : Fin d) :
       L.obj.map (lift f).op ((universalFrame x h φ).val j) = (φ T f).val j := by
@@ -93,8 +95,8 @@ theorem frame_works {C : CommAlgCat.FiniteEtale.{0} R}
     apply (φ T).injective
     exact Subtype.ext (funext fun j ↦ (hv b j).symm.trans ((he j).trans (hv c j)))
   · intro m hm
-    obtain ⟨w,hw⟩ := basis_frame x e m hm
-    exact ⟨(φ _).symm w,fun j ↦ (hv _ j).trans
+    obtain ⟨w, hw⟩ := basis_frame x e m hm
+    exact ⟨(φ _).symm w, fun j ↦ (hv _ j).trans
       ((congrArg (fun v ↦ v.val j) ((φ _).apply_symm_apply w)).trans (hw j))⟩
 
 def fullEquiv {C : CommAlgCat.FiniteEtale.{0} R}
@@ -108,7 +110,6 @@ def fullEquiv {C : CommAlgCat.FiniteEtale.{0} R}
     have hw := frame_works x h φ nat Z
     exact ⟨fun _ b he ↦ (hw (pullFrame b (universalFrame x h φ))).unique he rfl,
       fun w ↦ (hw w).exists⟩)
-
 
 end ScottishEighteen.Affinoid.Site
 end

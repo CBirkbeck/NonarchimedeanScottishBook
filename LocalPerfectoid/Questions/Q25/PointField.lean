@@ -22,7 +22,8 @@ variable {A : Type*} [NormedCommRing A] [NormMulClass A] [NormOneClass A]
     [IsUltrametricDist A] [IsTateRing A] (f : A →+* A) (h : ∀ x, ‖f x‖ = ‖x‖)
 
 instance : IsDomain (Colim f h) := by
-  have : Nontrivial (Colim f h) := ⟨0,1,fun e ↦ zero_ne_one (α := ℝ) (by simpa using congrArg norm e)⟩
+  have : Nontrivial (Colim f h) := ⟨0, 1, fun e ↦ zero_ne_one (α := ℝ)
+    (by simpa using congrArg norm e)⟩
   have : NoZeroDivisors (Colim f h) := by
     refine ⟨fun {a b} hab ↦ ?_⟩
     rw [← norm_eq_zero, norm_mul, mul_eq_zero, norm_eq_zero, norm_eq_zero] at hab
@@ -63,14 +64,15 @@ instance : NontriviallyNormedField (Frac f h) :=
   letI := (absFrac f h).toNormedField
   let j := algebraMap (Colim f h) (FractionRing (Colim f h))
   have eq (x) : ‖j x‖ = ‖x‖ :=
-    congrArg NNReal.toReal ((gaussVal f h).extendToLocalization_apply_map_apply (good f h) (FractionRing (Colim f h)) x)
+    congrArg NNReal.toReal ((gaussVal f h).extendToLocalization_apply_map_apply (good f h)
+    (FractionRing (Colim f h)) x)
   have hc : Continuous j := by
     refine Isometry.continuous (Isometry.of_dist_eq fun x y ↦ ?_)
     rw [dist_eq_norm, dist_eq_norm, ← map_sub, eq]
   { (absFrac f h).toNormedField with
     non_trivial := by
-      obtain ⟨a,ha⟩ := IsTateRing.exists_isPseudoUniformizer (A := Colim f h)
-      obtain ⟨h0,h1⟩ := isPseudoUniformizer_iff_norm_lt_one.mp (ha.map hc)
+      obtain ⟨a, ha⟩ := IsTateRing.exists_isPseudoUniformizer (A := Colim f h)
+      obtain ⟨h0, h1⟩ := isPseudoUniformizer_iff_norm_lt_one.mp (ha.map hc)
       exact ⟨(j a)⁻¹, by rw [norm_inv, one_lt_inv₀ (norm_pos_iff.mpr h0)]; exact h1⟩ }
 
 instance : IsUltrametricDist (Frac f h) := by
@@ -84,7 +86,8 @@ def toFrac : Colim f h →+* Frac f h :=
   algebraMap (Colim f h) (FractionRing (Colim f h))
 
 theorem norm_toFrac (x) : ‖toFrac f h x‖ = ‖x‖ :=
-  congrArg NNReal.toReal ((gaussVal f h).extendToLocalization_apply_map_apply (good f h) (FractionRing (Colim f h)) x)
+  congrArg NNReal.toReal ((gaussVal f h).extendToLocalization_apply_map_apply (good f h)
+  (FractionRing (Colim f h)) x)
 
 /-- Completion of the fraction field of the normed direct limit. -/
 abbrev gaussField := Completion (Frac f h)
@@ -98,14 +101,15 @@ def gaussPath : GaussPath f (gaussField f h) where
   dense := by
     apply Dense.mono _ (show Dense (Set.range (Completion.coe' (α := Frac f h))) from
       Completion.denseRange_coe)
-    rintro _ ⟨z,rfl⟩
-    obtain ⟨a,b,hb,he⟩ := IsFractionRing.div_surjective (Colim f h)
+    rintro _ ⟨z, rfl⟩
+    obtain ⟨a, b, hb, he⟩ := IsFractionRing.div_surjective (Colim f h)
       (show FractionRing (Colim f h) from z)
     have hb' := mem_nonZeroDivisors_iff_ne_zero.mp hb
-    have hne : toFrac f h b ≠ 0 := by rw [← norm_ne_zero_iff, norm_toFrac]; exact norm_ne_zero_iff.mpr hb'
+    have hne : toFrac f h b ≠ 0 := by
+      rw [← norm_ne_zero_iff, norm_toFrac]; exact norm_ne_zero_iff.mpr hb'
     have eq : toFrac f h a = z * toFrac f h b := (div_eq_iff hne).mp he
-    obtain ⟨i,x,y,rfl,rfl⟩ := repr₂ f h a b
-    refine ⟨i,x,y,fun e ↦ hb' (by rw [e,map_zero]), ?_⟩
+    obtain ⟨i, x, y, rfl, rfl⟩ := repr₂ f h a b
+    refine ⟨i, x, y, fun e ↦ hb' (by rw [e, map_zero]), ?_⟩
     exact (congrArg Completion.coeRingHom eq).trans (map_mul _ _ _)
 
 end ScottishTwentyFive.Isometric

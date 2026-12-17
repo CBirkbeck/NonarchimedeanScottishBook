@@ -27,8 +27,8 @@ private theorem coeff_extend {D : Type} [NormedCommRing D] [IsUltrametricDist D]
   have hb : Continuous (coeff (A := B) i) := AddMonoidHom.continuous_extension _ _
   refine Completion.induction_on x (isClosed_eq (hd.comp (extend_cont I hf)) (hC.comp hb)) ?_
   intro y
-  rw [extend,Completion.extensionHom_coe,RingHom.comp_apply,Completion.coeRingHom_apply,
-    coeff_coe,coeff_coe]
+  rw [extend, Completion.extensionHom_coe, RingHom.comp_apply, Completion.coeRingHom_apply,
+    coeff_coe, coeff_coe]
   rfl
 
 /-- Coefficients of a nilpotent Laurent series vanish at every bounded
@@ -38,17 +38,16 @@ theorem nilpotent_coeff_field {L : Type} [NormedField L] [IsUltrametricDist L]
     (i : I) : f (coeff i x) = 0 := by
   have hh (i : I) (n : ℕ) (_ : 0 < n) : ‖Z L i ^ n‖ = ‖Z L i‖ ^ n := by
     rw [← (expansion (A := L) I).nsmul]
-    simp [Z,norm_term,nsmul_eq_mul,Real.exp_natCast_mul]
+    simp [Z, norm_term, nsmul_eq_mul, Real.exp_natCast_mul]
   have hpow := ((expansion (A := L) I).norm_and_expansion
     (fun a n _ ↦ norm_pow a n) hh).1
   have hz : extend I hf x = 0 := by
-    obtain ⟨n,h⟩ := hx.map (extend I hf)
+    obtain ⟨n, h⟩ := hx.map (extend I hf)
     have e : ‖extend I hf x ^ n.succ‖ = ‖extend I hf x‖ ^ n.succ :=
       hpow (extend I hf x) (Nat.succ_pos n)
-    rw [pow_succ,h,zero_mul,norm_zero] at e
+    rw [pow_succ, h, zero_mul, norm_zero] at e
     exact norm_eq_zero.mp (eq_zero_of_pow_eq_zero e.symm)
-  rw [←coeff_extend hf,hz,map_zero]
-
+  rw [← coeff_extend hf, hz, map_zero]
 
 private theorem field_zero {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K]
     [CompleteSpace K] {E : Type} [Field E] [Algebra K E] [FiniteDimensional K E]
@@ -59,8 +58,8 @@ private theorem field_zero {K : Type} [NontriviallyNormedField K] [IsUltrametric
   have : IsUltrametricDist E := TauCeti.isUltrametricDist_spectralNormedField K E
   have : CompleteSpace E := FiniteDimensional.completeSpace K E
   have hb : Bdd f := by
-    refine ⟨1,zero_le_one,fun b ↦ ?_⟩
-    rw [one_mul,TauCeti.norm_spectralNormedField]
+    refine ⟨1, zero_le_one, fun b ↦ ?_⟩
+    rw [one_mul, TauCeti.norm_spectralNormedField]
     exact hf b
   exact nilpotent_coeff_field hb hx i
 
@@ -72,9 +71,9 @@ theorem nilpotent_coeff {K : Type} [NontriviallyNormedField K] [IsUltrametricDis
     (g : B →+* D) (hg : ∀ b, ‖g b‖ = ‖b‖) {x : Series B I} (hx : IsNilpotent x)
     (i : I) : IsNilpotent (coeff i x) := by
   suffices H : IsNilpotent (g (coeff i x)) by
-    obtain ⟨n,hn⟩ := H
-    exact ⟨n, norm_eq_zero.mp (by rw [←hg,map_pow,hn,norm_zero])⟩
-  rw [←hD.supSeminorm_eq_zero_iff,hD.supSeminorm_eq_zero_iff_forall_mem]
+    obtain ⟨n, hn⟩ := H
+    exact ⟨n, norm_eq_zero.mp (by rw [← hg, map_pow, hn, norm_zero])⟩
+  rw [← hD.supSeminorm_eq_zero_iff, hD.supSeminorm_eq_zero_iff_forall_mem]
   intro m
   let E := D ⧸ m.asIdeal
   let := Ideal.Quotient.field m.asIdeal

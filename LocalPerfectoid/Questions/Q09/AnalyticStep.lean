@@ -42,30 +42,30 @@ theorem Syzygy.step (i : ι) (π : A →+* B)
     exact Ideal.subset_span (Set.mem_singleton _)
   have ht' : ∑ j : J, π (d j) * π (c j) = 0 := by
     rw [sum_except i] at hc
-    simpa only [map_add,map_mul,map_sum,map_zero,hz,zero_mul,zero_add] using congrArg π hc
-  obtain ⟨w,hw⟩ := ht (fun j ↦ π (c j)) ht'
+    simpa only [map_add, map_mul, map_sum, map_zero, hz, zero_mul, zero_add] using congrArg π hc
+  obtain ⟨w, hw⟩ := ht (fun j ↦ π (c j)) ht'
   choose v hv using fun k j ↦ hs (w k j)
   have hmul (k : J) : d i ∣ c k - ∑ j : J, (v k j - v j k) * d j := by
     rw [← Ideal.mem_span_singleton, ← hk, RingHom.mem_ker]
-    simp only [map_sub,map_sum,map_mul,hv,hw k]
+    simp only [map_sub, map_sum, map_mul, hv, hw k]
     exact sub_eq_zero.mpr rfl
   choose t ht using hmul
   let W (k j : ι) := if hk : k ≠ i then
-    if hj : j ≠ i then v ⟨k,hk⟩ ⟨j,hj⟩ else t ⟨k,hk⟩
+    if hj : j ≠ i then v ⟨k, hk⟩ ⟨j, hj⟩ else t ⟨k, hk⟩
     else 0
   let C (k : ι) := ∑ j, (W k j - W j k) * d j
   have he (k : J) : c k = C k := by
     unfold C
     rw [sum_except i]
     have hs : ∀ j : J, W k j = v k j ∧ W j k = v j k := fun j ↦ by
-      simp [W,k.property,j.property]
+      simp [W, k.property, j.property]
     simp only [fun j ↦ (hs j).1, fun j ↦ (hs j).2]
-    rw [show W k i = t k by simp [W,k.property], show W i k = 0 by simp [W],
-      sub_zero,mul_comm (t k)]
+    rw [show W k i = t k by simp [W, k.property], show W i k = 0 by simp [W],
+      sub_zero, mul_comm (t k)]
     exact (sub_eq_iff_eq_add.mp (ht k))
   refine ⟨W, fun k ↦ ?_⟩
   by_cases h : k ≠ i
-  · exact he ⟨k,h⟩
+  · exact he ⟨k, h⟩
   obtain rfl := not_not.mp h
   apply hi
   have hC : ∑ k, d k * C k = 0 := alternating_zero d W
@@ -89,13 +89,13 @@ theorem comap_tail (i : ι) (π : A →+* B)
   have h : Set.range e ∪ {d i} = Set.range d := by
     ext x
     constructor
-    · rintro (⟨j,rfl⟩ | rfl)
-      · exact ⟨j,rfl⟩
-      · exact ⟨i,rfl⟩
-    · rintro ⟨j,rfl⟩
+    · rintro (⟨j, rfl⟩ | rfl)
+      · exact ⟨j, rfl⟩
+      · exact ⟨i, rfl⟩
+    · rintro ⟨j, rfl⟩
       by_cases hj : j = i
       · exact Or.inr (congrArg d hj)
-      · exact Or.inl ⟨⟨j,hj⟩,rfl⟩
+      · exact Or.inl ⟨⟨j, hj⟩, rfl⟩
   rw [← Ideal.span_union, h]
 
 section Topology
@@ -137,12 +137,12 @@ theorem Syzygy.reindex {κ : Type} [Fintype ι] [Fintype κ] {e : κ → A}
   intro c hc
   have h' : ∑ k, e k * c (σ k) = 0 := by
     simpa only [hσ] using (σ.sum_comp (fun i ↦ d i * c i)).trans hc
-  obtain ⟨w,hw⟩ := h (fun k ↦ c (σ k)) h'
+  obtain ⟨w, hw⟩ := h (fun k ↦ c (σ k)) h'
   refine ⟨fun i j ↦ w (σ.symm i) (σ.symm j), fun i ↦ ?_⟩
-  obtain ⟨k,rfl⟩ := σ.surjective i
+  obtain ⟨k, rfl⟩ := σ.surjective i
   rw [← σ.sum_comp (fun j ↦ (w (σ.symm (σ k)) (σ.symm j) -
     w (σ.symm j) (σ.symm (σ k))) * d j)]
-  simpa only [hσ,Equiv.symm_apply_apply] using hw k
+  simpa only [hσ, Equiv.symm_apply_apply] using hw k
 
 /-- Version of the quotient step where the projected equations are
 presented on another index type, for example `Fin n`. -/
@@ -155,11 +155,11 @@ theorem quotient_step_reindex [TopologicalSpace A] [IsTopologicalRing A]
   have hr : Set.range (fun j : {j : ι // j ≠ i} ↦ π (d j)) = Set.range e := by
     ext x
     constructor
-    · rintro ⟨j,rfl⟩
-      obtain ⟨k,rfl⟩ := σ.surjective j
-      exact ⟨k,(hσ k).symm⟩
-    · rintro ⟨k,rfl⟩
-      exact ⟨σ k,hσ k⟩
+    · rintro ⟨j, rfl⟩
+      obtain ⟨k, rfl⟩ := σ.surjective j
+      exact ⟨k, (hσ k).symm⟩
+    · rintro ⟨k, rfl⟩
+      exact ⟨σ k, hσ k⟩
   apply quotient_step i π ho hk
   · rwa [hr]
   · unfold relQuot

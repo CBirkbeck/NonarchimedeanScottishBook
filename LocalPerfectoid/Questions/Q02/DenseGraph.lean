@@ -29,7 +29,7 @@ structure Reduction (φ : E →+* F) (u : E) (v : F) (X : AddSubgroup E) (Y : Ad
   denseX : Dense (X : Set E)
   denseY : Dense (Y : Set F)
   maps : ∀ x ∈ X, φ x ∈ Y
-  stable : ∀ y ∈ Y, v*y ∈ Y
+  stable : ∀ y ∈ Y, v * y ∈ Y
   lift : ∀ y ∈ Y, ∃ x ∈ X, ‖x‖ ≤ ‖y‖ ∧ v ∣ φ x - y
   cancel : ∀ x ∈ X, v ∣ φ x → u ∣ x
 
@@ -51,12 +51,12 @@ theorem injective (hφ : ∀ x, ‖φ x‖ ≤ ‖x‖)
   rw [← hu.closure_eq]
   rw [Metric.mem_closure_iff]
   intro ε hε
-  obtain ⟨a,ha,ha'⟩ := Metric.mem_closure_iff.mp (H.denseX x) ε hε
-  obtain ⟨b,hb,hb'⟩ := H.denseY.exists_mem_open
-    (isOpen_lt (show Continuous (fun b => ‖v*y - v*b‖) from
+  obtain ⟨a, ha, ha'⟩ := Metric.mem_closure_iff.mp (H.denseX x) ε hε
+  obtain ⟨b, hb, hb'⟩ := H.denseY.exists_mem_open
+    (isOpen_lt (show Continuous (fun b ↦ ‖v * y - v * b‖) from
       (continuous_const.sub (continuous_const.mul continuous_id)).norm)
       continuous_const) ⟨y, by simpa using hε⟩
-  have herr : ‖φ a - v*b‖ < ε := by
+  have herr : ‖φ a - v * b‖ < ε := by
     apply triangle_lt (y := φ x)
     · rw [← map_sub]
       apply (hφ _).trans_lt
@@ -64,14 +64,14 @@ theorem injective (hφ : ∀ x, ‖φ x‖ ≤ ‖x‖)
       exact ha'
     · rw [hy]
       exact hb'
-  obtain ⟨a',ha'',hn,hd⟩ := H.lift _ (Y.sub_mem (H.maps a ha) (H.stable b hb))
-  have hd' : v ∣ φ (a-a') := by
+  obtain ⟨a', ha'', hn, hd⟩ := H.lift _ (Y.sub_mem (H.maps a ha) (H.stable b hb))
+  have hd' : v ∣ φ (a - a') := by
     rw [map_sub]
-    obtain ⟨z,hz⟩ := hd
-    refine ⟨b-z, ?_⟩
+    obtain ⟨z, hz⟩ := hd
+    refine ⟨b - z, ?_⟩
     rw [mul_sub, ← hz]
     abel
-  refine ⟨a-a', Ideal.mem_span_singleton.mpr (H.cancel _ (X.sub_mem ha ha'') hd'), ?_⟩
+  refine ⟨a - a', Ideal.mem_span_singleton.mpr (H.cancel _ (X.sub_mem ha ha'') hd'), ?_⟩
   rw [dist_eq_norm]
   apply triangle_lt (y := a) (by rwa [← dist_eq_norm])
   rw [sub_sub_cancel]
@@ -79,42 +79,42 @@ theorem injective (hφ : ∀ x, ‖φ x‖ ≤ ‖x‖)
 
 theorem surjective [CompleteSpace E] [CompleteSpace F]
     (hc : Continuous φ) (hφ : ∀ x, ‖φ x‖ ≤ ‖x‖)
-    (hv : ∀ y, ‖y‖ ≤ ‖v*y‖) (he : φ u = v) :
+    (hv : ∀ y, ‖y‖ ≤ ‖v * y‖) (he : φ u = v) :
     Function.Surjective (Square.reduce φ he) := by
   let := ultra_prod (B := E) (C := F)
   let d : E × F →+ F := {
-    toFun := fun z => φ z.1 - v*z.2
+    toFun := fun z ↦ φ z.1 - v * z.2
     map_zero' := by simp
-    map_add' := fun x y => by simp only [Prod.fst_add, Prod.snd_add, map_add, mul_add]; abel }
+    map_add' := fun x y ↦ by simp only [Prod.fst_add, Prod.snd_add, map_add, mul_add]; abel }
   have hd : Continuous d := (hc.comp continuous_fst).sub (continuous_const.mul continuous_snd)
-  have approx (y : F) : ∃ z, ‖z‖ ≤ (1:ℝ)*‖y‖ ∧ ‖y-d z‖ ≤ (1/2:ℝ)*‖y‖ := by
+  have approx (y : F) : ∃ z, ‖z‖ ≤ (1 : ℝ) * ‖y‖ ∧ ‖y - d z‖ ≤ (1 / 2 : ℝ) * ‖y‖ := by
     by_cases hy : y = 0
-    · exact ⟨0,by simp [hy],by simp [hy]⟩
+    · exact ⟨0, by simp [hy], by simp [hy]⟩
     have hp := norm_pos_iff.mpr hy
-    obtain ⟨b,hb,hb'⟩ := Metric.mem_closure_iff.mp (H.denseY y) (1/2*‖y‖) (by positivity)
+    obtain ⟨b, hb, hb'⟩ := Metric.mem_closure_iff.mp (H.denseY y) (1 / 2 * ‖y‖) (by positivity)
     rw [dist_eq_norm] at hb'
     have hbn : ‖b‖ ≤ ‖y‖ := by
-      have hby : ‖b-y‖ ≤ ‖y‖ := by
+      have hby : ‖b - y‖ ≤ ‖y‖ := by
         rw [norm_sub_rev]
         exact hb'.le.trans (mul_le_of_le_one_left hp.le (by norm_num))
-      simpa using (norm_add_le_max (b-y) y).trans (max_le hby le_rfl)
+      simpa using (norm_add_le_max (b - y) y).trans (max_le hby le_rfl)
     obtain ⟨a, -, han, c, hc'⟩ := H.lift b hb
-    refine ⟨(a,c), ?_, ?_⟩
+    refine ⟨(a, c), ?_, ?_⟩
     · rw [Prod.norm_mk, one_mul]
       apply max_le (han.trans hbn)
       apply (hv c).trans
       rw [← hc', sub_eq_add_neg]
       exact (norm_add_le_max _ _).trans (max_le ((hφ _).trans (han.trans hbn))
         (by rwa [norm_neg]))
-    · change ‖y-(φ a - v*c)‖ ≤ _
+    · change ‖y - (φ a - v * c)‖ ≤ _
       rw [← hc', sub_sub_cancel]
       exact hb'.le
   intro y
-  obtain ⟨y,rfl⟩ := Ideal.Quotient.mk_surjective y
-  obtain ⟨⟨a,b⟩,hab,-⟩ := Carry.lift d hd zero_le_one (by norm_num) (by norm_num) approx y
+  obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y
+  obtain ⟨⟨a, b⟩, hab, -⟩ := Carry.lift d hd zero_le_one (by norm_num) (by norm_num) approx y
   refine ⟨Ideal.Quotient.mk _ a, ?_⟩
   rw [Square.reduce_mk, Ideal.Quotient.eq, Ideal.mem_span_singleton]
-  change φ a - v*b = y at hab
+  change φ a - v * b = y at hab
   exact ⟨b, by rw [← hab, sub_sub_cancel]⟩
 
 end Reduction

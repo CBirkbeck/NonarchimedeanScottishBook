@@ -33,7 +33,7 @@ def HasSquareZeroChart (P : PairOfDefinition A) : Prop :=
     letI := P.locUniformSpace T 1 S hden
     letI := P.isUniformAddGroup_locUniformSpace T 1 S hden
     letI := P.isTopologicalRing_locUniformSpace T 1 S hden
-    ∃ z : Completion S, z ≠ 0 ∧ z^2 = 0
+    ∃ z : Completion S, z ≠ 0 ∧ z ^ 2 = 0
 
 theorem bad_chart (P : PairOfDefinition A) (j : orderRing →+* A)
     (hj : ∀ r, j r ∈ P.ringOfDefinition) (hxy : ¬ j x ∣ j y) :
@@ -42,15 +42,15 @@ theorem bad_chart (P : PairOfDefinition A) (j : orderRing →+* A)
   have hb (r) : IsPowerBounded (j r) :=
     mem_powerBoundedSubring.mp (P.le_powerBoundedSubring (hj r))
   have hs (n : ℕ) :
-      ∃ b : A, IsPowerBounded b ∧ (j y - j x * j (truncation n))^2 = (j x^n)^2*b := by
+      ∃ b : A, IsPowerBounded b ∧ (j y - j x * j (truncation n)) ^ 2 = (j x ^ n) ^ 2 * b := by
     obtain ⟨b, he⟩ := approx_square n
     exact ⟨j b, hb b, by simpa only [map_pow, map_mul, map_sub] using congrArg j he⟩
   refine ⟨?_, fun _ ↦ hxy (dvd_of_stable (j x) (j y) 2 (by decide)
     (fun n ↦ ⟨j (truncation n), hs n⟩))⟩
-  obtain ⟨π,hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+  obtain ⟨π, hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
   let u := hπ.isUnit.unit
   let f : A := j x * ↑u⁻¹
-  let T : Finset A := {f,1}
+  let T : Finset A := {f, 1}
   have hT : IsOpen (Ideal.span (T : Set A) : Set A) := by
     rw [(Ideal.eq_top_iff_one _).mpr (Ideal.subset_span (show (1 : A) ∈ (T : Set A) by simp [T]))]
     exact isOpen_univ
@@ -64,7 +64,7 @@ theorem bad_chart (P : PairOfDefinition A) (j : orderRing →+* A)
   apply nil_inside u hπ.isTopologicallyNilpotent (j x) (j y) _
     (canonical_inside f P S hden) hxy 2 (by decide) (fun n ↦ j (truncation n)) hs
   intro n
-  obtain ⟨c,hc⟩ := truncation_step n
+  obtain ⟨c, hc⟩ := truncation_step n
   exact ⟨j c, hb c, by simpa only [map_pow, map_mul, map_sub] using congrArg j hc⟩
 
 theorem uniform_not_stable :

@@ -26,10 +26,10 @@ theorem top_restrict (X : PreAdicSpace.{0}) (U : Opens X) :
   have h : (Opens.isOpenEmbedding U).functor.obj ⊤ = U := by
     ext x
     change x ∈ U.inclusion' '' (Set.univ : Set U) ↔ _
-    exact ⟨fun ⟨y,_,he⟩ ↦ he ▸ y.property,fun hx ↦ ⟨⟨x,hx⟩,Set.mem_univ _,rfl⟩⟩
+    exact ⟨fun ⟨y, _, he⟩ ↦ he ▸ y.property, fun hx ↦ ⟨⟨x, hx⟩, Set.mem_univ _, rfl⟩⟩
   change (TopCommRingCat.isCompleteSeparated.ι ⋙ forget₂ TopCommRingCat CommRingCat).obj
     ((X.restrict (Opens.isOpenEmbedding U)).toPresheafedSpace.presheaf.obj (op ⊤)) = _
-  rw [PreAdicSpace.restrict_toPresheafedSpace,PresheafedSpace.restrict_presheaf]
+  rw [PreAdicSpace.restrict_toPresheafedSpace, PresheafedSpace.restrict_presheaf]
   change X.toRingPresheafedSpace.presheaf.obj (op ((Opens.isOpenEmbedding U).functor.obj ⊤)) = _
   rw [h]
 
@@ -46,7 +46,7 @@ theorem no_chart (p : ℕ) [hp : Fact p.Prime] [CharP R p] (P : PairOfDefinition
     (U : Opens (spectrum P)) (hx : x ∈ U) (q : ℕ) [Fact q.Prime] :
     U ∉ (spectrum P).propOpens (IsPerfectoidAffinoid q) := by
   intro hu
-  obtain ⟨B,_,_,_,_,_,_,_,_,S,_,Q,hQ,⟨e⟩⟩ := (PreAdicSpace.mem_propOpens_iff _).mp hu
+  obtain ⟨B, _, _, _, _, _, _, _, _, S, _, Q, hQ, ⟨e⟩⟩ := (PreAdicSpace.mem_propOpens_iff _).mp hu
   let F := presentationLimitPresheafInCommRingCat P (powerBoundedSubring R)
   let f : R →+* F.obj (op U) := (globalMap P (powerBoundedSubring R) ≫
     F.map (homOfLE (le_top : U ≤ ⊤)).op).hom
@@ -59,9 +59,9 @@ theorem no_space (p : ℕ) [hp : Fact p.Prime] [CharP R p] (P : PairOfDefinition
     (x : spa (powerBoundedSubring R))
     (hm : MissingRoot (presentationLimitPresheafInCommRingCat P (powerBoundedSubring R)) x p)
     (q : ℕ) : ¬ IsPerfectoidSpace q (spectrum P) := by
-  rintro ⟨hq,_,h⟩
+  rintro ⟨hq, _, h⟩
   have : Fact q.Prime := ⟨hq⟩
-  obtain ⟨U,hu,hx⟩ := h x
+  obtain ⟨U, hu, hx⟩ := h x
   exact no_chart p P x hm U hx q hu
 
 end ScottishTwentyOne

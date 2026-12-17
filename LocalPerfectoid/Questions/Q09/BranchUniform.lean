@@ -5,6 +5,8 @@ public import TauCeti.RingTheory.Huber.StableUniform
 public import TauCeti.RingTheory.Huber.Completion.Uniform
 public import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 
+/-! # Uniformity of a completed branch of an integral equation -/
+
 @[expose] public section
 
 noncomputable section
@@ -57,7 +59,7 @@ theorem exists_power_of_isPowerBounded {b x π : A} (hT : T ⊆ {b, 1})
     letI := P.isTopologicalRing_locUniformSpace T 1 S hden
     IsPowerBounded (P.toCompletionLoc T 1 S hden x) →
       ∃ m : ℕ, 0 < m ∧ ∃ H : A[X], (∀ i, H.coeff i ∈ powerBoundedSubring A) ∧
-        H.eval b = (π * x)^m := by
+        H.eval b = (π * x) ^ m := by
   intro hden
   let _ := P.locUniformSpace T 1 S hden
   have _ := P.isUniformAddGroup_locUniformSpace T 1 S hden
@@ -98,8 +100,8 @@ theorem uniform_of_polynomial_bound [IsUniform A] {b u : A} (hb : b ∈ T) (hu :
   intro h
   apply isUniform_completion_iff.mpr
   apply isUniform_iff.mpr
-  obtain ⟨π,hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
-  obtain ⟨n,hn⟩ := (IsUniform.isBounded_powerBoundedSubring (A := A)).exists_pow_mul_subset
+  obtain ⟨π, hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+  obtain ⟨n, hn⟩ := (IsUniform.isBounded_powerBoundedSubring (A := A)).exists_pow_mul_subset
     hπ.isTopologicallyNilpotent (P.isOpen_ringOfDefinition.mem_nhds (Subring.zero_mem _))
   have hunit := ((hπ.isUnit.pow n).mul hu).map (algebraMap A S)
   have hR : Huber.IsBounded (P.locSubring T 1 S : Set S) := by
@@ -110,13 +112,13 @@ theorem uniform_of_polynomial_bound [IsUniform A] {b u : A} (hb : b ∈ T) (hu :
     exact P.divBy_mem_locSubring T 1 S hb
   refine ((isBounded_singleton (↑hunit.unit⁻¹ : S)).mul hR).subset ?_
   intro z hz
-  obtain ⟨k,x,hx⟩ := IsLocalization.Away.surj (1 : A) z
+  obtain ⟨k, x, hx⟩ := IsLocalization.Away.surj (1 : A) z
   rw [map_one, one_pow, mul_one] at hx
   subst z
   obtain ⟨q, hq, he⟩ := h x (by
     rw [P.toCompletionLoc_apply, isPowerBounded_completion_coe_iff]
     exact hz)
-  have hl : algebraMap A S (π^n * u) * algebraMap A S x ∈ P.locSubring T 1 S := by
+  have hl : algebraMap A S (π ^ n * u) * algebraMap A S x ∈ P.locSubring T 1 S := by
     rw [← map_mul, mul_assoc, ← he, eval_eq_sum_range, Finset.mul_sum, map_sum]
     refine Subring.sum_mem _ fun i _ ↦ ?_
     rw [← mul_assoc, map_mul, map_pow]
@@ -129,14 +131,14 @@ One unit must clear all elements with a positive power in `A°[b]`. -/
 theorem uniform_of_power_bound [IsUniform A] {b u : A}
     (hb : b ∈ T) (hT : T ⊆ {b, 1}) (hu : IsUnit u)
     (h : ∀ y : A, (∃ m : ℕ, 0 < m ∧ ∃ H : A[X], (∀ i, H.coeff i ∈ powerBoundedSubring A) ∧
-        H.eval b = y^m) →
+        H.eval b = y ^ m) →
       ∃ q : A[X], (∀ i, q.coeff i ∈ powerBoundedSubring A) ∧ q.eval b = u * y) :
     let hden := P.hasDenominatorPower_denom_one T S
     letI := P.locUniformSpace T 1 S hden
     letI := P.isUniformAddGroup_locUniformSpace T 1 S hden
     letI := P.isTopologicalRing_locUniformSpace T 1 S hden
     IsUniform (Completion S) := by
-  obtain ⟨π,hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+  obtain ⟨π, hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
   apply uniform_of_polynomial_bound P T S hb (hu.mul hπ.isUnit)
   intro x hx
   rw [mul_assoc]
@@ -154,12 +156,12 @@ theorem uniform_of_simple_root [IsUniform A] {k : ℕ}
     letI := P.isUniformAddGroup_locUniformSpace T 1 S hden
     letI := P.isTopologicalRing_locUniformSpace T 1 S hden
     IsUniform (Completion S) := by
-  obtain ⟨π,hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
-  obtain ⟨n,hn⟩ := simple_root_bound hπ F h₀ hk b hb hu
+  obtain ⟨π, hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+  obtain ⟨n, hn⟩ := simple_root_bound hπ F h₀ hk b hb hu
   refine uniform_of_power_bound P T S hmem hT (hπ.isUnit.pow n) ?_
   rintro y ⟨m, hm, H, hH, he⟩
-  obtain ⟨g,hg,heq⟩ := hn y m hm H (fun i ↦ mem_powerBoundedSubring.mp (hH i)) he
-  exact ⟨g,fun i ↦ mem_powerBoundedSubring.mpr (hg i),heq⟩
+  obtain ⟨g, hg, heq⟩ := hn y m hm H (fun i ↦ mem_powerBoundedSubring.mp (hH i)) he
+  exact ⟨g, fun i ↦ mem_powerBoundedSubring.mpr (hg i), heq⟩
 
 /-- Bundled version for Tau Ceti's completed rational sections. -/
 theorem uniform_simple_root_chart [IsUniform A] [DecidableEq A] {k : ℕ}

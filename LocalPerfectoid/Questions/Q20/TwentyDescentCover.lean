@@ -24,11 +24,11 @@ private theorem factor_ring {D E F : Type} [CommRing D] [CommRing E] [CommRing F
   choose g hg using h
   let j : D →+* E := {
     toFun := g
-    map_zero' := hi (by rw [hg,map_zero,map_zero])
-    map_one' := hi (by rw [hg,map_one,map_one])
-    map_add' := fun x y ↦ hi (by rw [hg,map_add,map_add,hg,hg])
-    map_mul' := fun x y ↦ hi (by rw [hg,map_mul,map_mul,hg,hg]) }
-  exact ⟨j,hg⟩
+    map_zero' := hi (by rw [hg, map_zero, map_zero])
+    map_one' := hi (by rw [hg, map_one, map_one])
+    map_add' := fun x y ↦ hi (by rw [hg, map_add, map_add, hg, hg])
+    map_mul' := fun x y ↦ hi (by rw [hg, map_mul, map_mul, hg, hg]) }
+  exact ⟨j, hg⟩
 
 variable {p : ℕ} [Fact p.Prime] {A B P R ι G : Type} [CommRing A] [CommRing B]
     [TopologicalSpace A] [IsTopologicalRing A] [IsTateRing A] [Algebra A B]
@@ -69,13 +69,13 @@ theorem presentation_of_cover (v : PseudoUniformizerRoots p A) (b : plus A B)
   have hτ : (τ.comp s).IsIntegral :=
     RingHom.IsIntegral.trans _ _ hint (fun y ↦ integralClosure.isIntegral y)
   have hpre (y : D) : ∃ a : plus A B, i a = (j.comp D.subtype) y := by
-    obtain ⟨a,ha'⟩ := descend_equivariant hinj hs hf e he _ _ _ hb (heq x) (heq y) (hcol y)
+    obtain ⟨a, ha'⟩ := descend_equivariant hinj hs hf e he _ _ _ hb (heq x) (heq y) (hcol y)
     have ha'' : IsIntegral (powerBoundedSubring A) a := by
       apply RingHom.IsIntegralElem.of_map hinj
-      rw [← hj,ha']
+      rw [← hj, ha']
       exact (hτ y.val).map j
-    exact ⟨⟨a,ha''⟩,ha'⟩
-  obtain ⟨f,hf'⟩ := factor_ring i (j.comp D.subtype) hi hpre
+    exact ⟨⟨a, ha''⟩, ha'⟩
+  obtain ⟨f, hf'⟩ := factor_ring i (j.comp D.subtype) hi hpre
   refine HasPresentation.mk C ha hc s hv hfix f (hi ?_) x (hi ?_)
   · rw [hf']
     exact hes (v.rootPB 0)

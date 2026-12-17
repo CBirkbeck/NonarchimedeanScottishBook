@@ -50,7 +50,7 @@ variable [hp : Fact p.Prime]
 and reflection of divisibility at all positive powers. -/
 private theorem transfer [IsIntegralPerfectoid p T] (f : S →+* T)
     (hs : ∀ t : T, ∃ s : S, (p : T) ∣ t - f s)
-    (hi : ∀ (s : S) (n : ℕ), 0 < n → (p : T)^n ∣ f s → (p : S)^n ∣ s) :
+    (hi : ∀ (s : S) (n : ℕ), 0 < n → (p : T) ^ n ∣ f s → (p : S) ^ n ∣ s) :
     IsIntegralPerfectoid p C(S) := by
   have hmap : (span {(p : S)}).map f ≤ span {(p : T)} := by
     rw [Ideal.map_span, Set.image_singleton, map_natCast]
@@ -68,9 +68,9 @@ private theorem transfer [IsIntegralPerfectoid p T] (f : S →+* T)
     rcases n.eq_zero_or_pos with rfl | hn
     · simp
     obtain ⟨s, h⟩ := approx p z n
-    have h' : (p : T)^n ∣ f s := by
+    have h' : (p : T) ^ n ∣ f s := by
       simpa only [map_pow, map_natCast, map_sub, hz, zero_sub, hg, dvd_neg] using map_dvd g h
-    have h'' : (p : C(S))^n ∣ algebraMap S C(S) s := by
+    have h'' : (p : C(S)) ^ n ∣ algebraMap S C(S) s := by
       simpa only [map_pow, map_natCast] using map_dvd (algebraMap S C(S)) (hi s n hn h')
     exact (dvd_sub_left h'').mp h
   have hsurj : Function.Surjective g := by
@@ -123,25 +123,25 @@ private theorem special (hker : ∀ x : S, ∃ y : S, x - y ^ p ∈ r(S)) :
 
 omit hp in
 private theorem reflect_power [IsReduced S] (f : S →+* T) (hf : Function.Surjective f)
-    (ht : ∀ x, f x = 0 → ∃ n : ℕ, (p : S)^n * x = 0)
-    (x : S) (n : ℕ) (hn : 0 < n) (h : (p : T)^n ∣ f x) (hx : x ∈ r(S)) :
-    (p : S)^n ∣ x := by
+    (ht : ∀ x, f x = 0 → ∃ n : ℕ, (p : S) ^ n * x = 0)
+    (x : S) (n : ℕ) (hn : 0 < n) (h : (p : T) ^ n ∣ f x) (hx : x ∈ r(S)) :
+    (p : S) ^ n ∣ x := by
   obtain ⟨t, he⟩ := h
   obtain ⟨s, rfl⟩ := hf t
-  let d := x - (p : S)^n * s
+  let d := x - (p : S) ^ n * s
   obtain ⟨k, hk⟩ := ht d (by simp only [d, map_sub, map_mul, map_pow, map_natCast, he, sub_self])
   have hd : d ∈ r(S) := sub_mem hx <| le_radical <| Ideal.mem_span_singleton.mpr
     (dvd_mul_of_dvd_left (dvd_pow_self _ hn.ne') _)
   obtain ⟨m, hm⟩ := hd
   obtain ⟨z, hz⟩ := mem_span_singleton.mp hm
-  have h0 : d = 0 := IsReduced.eq_zero _ ⟨m*k+1, by
+  have h0 : d = 0 := IsReduced.eq_zero _ ⟨m * k + 1, by
     rw [pow_succ, pow_mul, hz, mul_pow, mul_right_comm, hk, zero_mul]⟩
   exact ⟨s, sub_eq_zero.mp h0⟩
 
 /-- Glue the perfectoid completion of a quotient by power torsion to the
 reduced special fibre. The quotient need not be complete or separated. -/
 theorem perfectoid_of_surjective [IsReduced S] (f : S →+* T) (hf : Function.Surjective f)
-    (ht : ∀ x, f x = 0 → ∃ n : ℕ, (p : S)^n * x = 0)
+    (ht : ∀ x, f x = 0 → ∃ n : ℕ, (p : S) ^ n * x = 0)
     (h : IsIntegralPerfectoid p C(T))
     (hker : ∀ x : S, ∃ y : S, x - y ^ p ∈ r(S))
     (hlift : ∀ x : T, x ∈ r(T) → ∃ y : S, y ∈ r(S) ∧ f y = x) :

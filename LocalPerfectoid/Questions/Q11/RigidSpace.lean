@@ -51,7 +51,7 @@ def OpenImmersion (j : F ⟶ G) : Prop :=
 theorem open_id (F : Aff K ⥤ Type) : OpenImmersion (𝟙 F) := by
   refine ⟨fun _ ↦ Function.injective_id, fun A y ↦ ⟨⊤, fun B φ ↦ ?_⟩⟩
   rw [StrongAdmissibleOpen.coe_top]
-  exact iff_of_true ⟨_,rfl⟩ (Set.subset_univ _)
+  exact iff_of_true ⟨_, rfl⟩ (Set.subset_univ _)
 
 variable {I : Type} {U : I → Aff K} (x : ∀ i, F.obj (U i))
 
@@ -65,10 +65,10 @@ def IsSpace (F : Aff K ⥤ Type) : Prop :=
     (∀ i, OpenImmersion (yon (x i))) ∧ Covers x
 
 theorem points_isSpace (A : Aff K) : IsSpace (points A) := by
-  refine ⟨points_isSheaf A,Unit,fun _ ↦ A,fun _ ↦ 𝟙 A,fun _ ↦ open_id _,?_⟩
+  refine ⟨points_isSheaf A, Unit, fun _ ↦ A, fun _ ↦ 𝟙 A, fun _ ↦ open_id _, ?_⟩
   intro B a
-  refine ⟨Unit,inferInstance,fun _ ↦ ⊤,fun y ↦ ⟨(),?_⟩,fun j ↦ ⟨(),?_,?_⟩⟩
-  · rw [← SetLike.mem_coe,coe_top]
+  refine ⟨Unit, inferInstance, fun _ ↦ ⊤, fun y ↦ ⟨(), ?_⟩, fun j ↦ ⟨(), ?_, ?_⟩⟩
+  · rw [← SetLike.mem_coe, coe_top]
     exact Set.mem_univ _
   · exact (⊤ : AffinoidSubdomain K B).toSections.comp a
   · rfl
@@ -86,18 +86,19 @@ instance : Category.{1} (Space K) where
   comp_id f := Category.comp_id (show _ ⟶ _ from f)
   assoc f g h := Category.assoc (show _ ⟶ _ from f) g h
 
-def Sp (A : Aff K) : Space K := ⟨_,points_isSpace A⟩
+def Sp (A : Aff K) : Space K := ⟨_, points_isSpace A⟩
 
 def Space.IsOpenImmersion {X Y : Space K} (f : X ⟶ Y) : Prop :=
   OpenImmersion (F := X.presheaf) (G := Y.presheaf) f
 
-theorem AffinoidSheaf.ext (hF : AffinoidSheaf F) {J : Type} [Finite J] (W : J → AffinoidSubdomain K A)
+theorem AffinoidSheaf.ext (hF : AffinoidSheaf F) {J : Type} [Finite J]
+    (W : J → AffinoidSubdomain K A)
     (hc : ∀ x, ∃ j, x ∈ W j) {x y : F.obj A}
     (h : ∀ j, F.map (toPiece (W j)) x = F.map (toPiece (W j)) y) : x = y := by
   refine (hF A W hc (fun j ↦ F.map (toPiece (W j)) y) ?_).unique h (fun _ ↦ rfl)
   intro i j Z hi hj
   have e (j) (h : Z ≤ W j) : toPiece (W j) ≫ res h = toPiece Z := restrict_comp_toSections _
-  rw [map_comp,map_comp,e,e]
+  rw [map_comp, map_comp, e, e]
 
 end ScottishEleven.Rigid
 end

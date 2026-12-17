@@ -23,11 +23,11 @@ theorem linear_splitting [Algebra A B] [Module.Projective A B] [Module.Faithfull
       map_add' := fun _ _ ↦ rfl
       map_smul' := fun _ _ ↦ rfl }
   let I : Ideal A := LinearMap.range ev
-  obtain ⟨s,hs⟩ := Module.projective_def.mp (inferInstance : Module.Projective A B)
+  obtain ⟨s, hs⟩ := Module.projective_def.mp (inferInstance : Module.Projective A B)
   have hi : I • (⊤ : Submodule A B) = ⊤ := by
     apply top_unique
     intro b _
-    have he : (Finsupp.linearCombination A id) (s 1) * b = b := by rw [hs 1,one_mul]
+    have he : (Finsupp.linearCombination A id) (s 1) * b = b := by rw [hs 1, one_mul]
     rw [← he, Finsupp.linearCombination_apply, Finsupp.sum, Finset.sum_mul]
     refine Submodule.sum_mem _ fun i _ ↦ ?_
     rw [smul_mul_assoc]
@@ -45,9 +45,10 @@ The rings need not be complete, and the map need not be étale. -/
 theorem stablyUniform_of_projective [Algebra A B] [Module.Projective A B]
     [Module.FaithfullyFlat A B] [IsModuleTopology A B]
     (he : Continuous (algebraMap A B)) [IsStablyUniform B] : IsStablyUniform A := by
-  obtain ⟨r,hr⟩ := linear_splitting A B
+  obtain ⟨r, hr⟩ := linear_splitting A B
   exact Summand.stablyUniform (algebraMap A B) r.toAddMonoidHom hr
-    (fun a b ↦ by rw [← Algebra.smul_def]; exact r.map_smul a b) he (IsModuleTopology.continuous_of_linearMap r)
+    (fun a b ↦ by rw [← Algebra.smul_def]; exact r.map_smul a b) he
+      (IsModuleTopology.continuous_of_linearMap r)
 
 variable {A B}
 open LocalPerfectoid.IntegralChoice

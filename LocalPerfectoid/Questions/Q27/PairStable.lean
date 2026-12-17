@@ -9,7 +9,6 @@ public section
 namespace ScottishTwentySeven.Pair
 open TauCeti.Huber
 
-
 variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
     (d : K) [hd : Fact (0 < ‖d‖ ∧ ‖d‖ < 1)]
 

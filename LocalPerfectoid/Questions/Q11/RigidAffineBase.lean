@@ -22,8 +22,8 @@ variable {K L : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [Complet
 theorem Across.Represents.pre_equiv {e : Across A B} (h : e.Represents)
     (u : D ≃ₐ[K] A) : (e.pre (D := D) u.toAlgHom).Represents := by
   intro E φ
-  obtain ⟨f,hf,hu⟩ := h E (φ.pre (D := A) u.symm.toAlgHom)
-  refine ⟨f,Across.ext fun a ↦ ?_,fun f' hf' ↦ hu f' (Across.ext fun a ↦ ?_)⟩
+  obtain ⟨f, hf, hu⟩ := h E (φ.pre (D := A) u.symm.toAlgHom)
+  refine ⟨f, Across.ext fun a ↦ ?_, fun f' hf' ↦ hu f' (Across.ext fun a ↦ ?_)⟩
   · have he := congrArg (fun g ↦ g.hom (u a)) hf
     change f (e.hom (u a)) = φ.hom (u.symm (u a)) at he
     rwa [u.symm_apply_apply] at he
@@ -34,14 +34,14 @@ theorem Across.Represents.pre_equiv {e : Across A B} (h : e.Represents)
 variable (L) in
 /-- Existence for every strict affinoid, including singular and nonreduced algebras. -/
 theorem affinoid_extension (A : Aff K) : ∃ (B : Aff L) (e : Across A B), e.Represents := by
-  obtain ⟨n,f,hf⟩ := (isAffinoidAlgebra_iff K A).mp A.aff
+  obtain ⟨n, f, hf⟩ := (isAffinoidAlgebra_iff K A).mp A.aff
   let I := RingHom.ker f.toRingHom
   let J := I.map (Chart.coeffMap (K := K) (d := n) L)
   let u := (Ideal.quotientKerAlgEquivOfSurjective hf).symm
   let h := (Chart.baseChange_disc (K := K) (d := n) L).quotient (I := I) (J := J) rfl
   have he := represents_changeQuot (K := K) (L := L) (I := I) (J := J)
     (A := Disc K n) (B := Disc L n) isAffinoidAlgebra_tate isAffinoidAlgebra_tate h
-  exact ⟨_,_,he.pre_equiv (D := A) u⟩
+  exact ⟨_, _, he.pre_equiv (D := A) u⟩
 
 /-- A choice of extended affinoids, with their universal maps. -/
 structure AffineBase (K L : Type) [NontriviallyNormedField K] [IsUltrametricDist K]
@@ -55,7 +55,7 @@ namespace AffineBase
 
 instance : Nonempty (AffineBase K L) := by
   choose B e he using affinoid_extension (K := K) L
-  exact ⟨⟨B,e,he⟩⟩
+  exact ⟨⟨B, e, he⟩⟩
 
 variable (Q : AffineBase K L)
 
@@ -94,7 +94,6 @@ def functor : Aff K ⥤ Aff L where
   map f := Q.map f
   map_id A := Q.lift_unit A
   map_comp {_A D E} f g := Q.lift_pre f ((Q.unit E).pre (D := D) g)
-
 
 variable {F : Aff K ⥤ Type} {G : Aff L ⥤ Type}
 
@@ -143,8 +142,8 @@ theorem universal (X : Extended K L) (Z : Space L)
     (φ : X.source.presheaf ⟶ Q.functor ⋙ Z.presheaf) :
     ∃! τ : X.target.presheaf ⟶ Z.presheaf,
       Q.evaluate X.unit ≫ Functor.whiskerLeft Q.functor τ = φ := by
-  obtain ⟨τ,hτ,hu⟩ := X.universal Z (Q.comparison.symm φ)
-  refine ⟨τ,?_,fun σ hσ ↦ hu σ ?_⟩
+  obtain ⟨τ, hτ, hu⟩ := X.universal Z (Q.comparison.symm φ)
+  refine ⟨τ, ?_, fun σ hσ ↦ hu σ ?_⟩
   · exact (congrArg Q.comparison hτ).trans (Q.comparison.apply_symm_apply φ)
   · exact Q.comparison.injective (hσ.trans (Q.comparison.apply_symm_apply φ).symm)
 

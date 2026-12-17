@@ -24,27 +24,28 @@ on the other branch has a positive power in the original ring, killing the
 difference from the first scalar. -/
 private lemma power_data (x : ring A J.radical) :
     ∃ a b s : ring A J, ∃ N : ℕ, 0 < N ∧
-      (x - toRadical A J b)^N = toRadical A J s ∧
-      toRadical A J s * x = toRadical A J (s*a) := by
-  obtain ⟨n,h⟩ := (mem A J.radical).mp x.property
+      (x - toRadical A J b) ^ N = toRadical A J s ∧
+      toRadical A J s * x = toRadical A J (s * a) := by
+  obtain ⟨n, h⟩ := (mem A J.radical).mp x.property
   let d := x.val.1 - x.val.2
-  have hd : d^(n+1) ∈ J := by
+  have hd : d ^ (n + 1) ∈ J := by
     rw [pow_succ]
     exact J.mul_mem_right _ h
-  let a : ring A J := ⟨(x.val.1,x.val.1),(mem A J).mpr (by simp)⟩
-  let b : ring A J := ⟨(x.val.2,x.val.2),(mem A J).mpr (by simp)⟩
-  let s : ring A J := ⟨(d^(n+1),0),(mem A J).mpr (by simpa using hd)⟩
-  refine ⟨a,b,s,n+1,Nat.succ_pos _,Subtype.ext (Prod.ext rfl ?_),Subtype.ext (Prod.ext rfl ?_)⟩
-  · change (x.val.2 - x.val.2)^(n+1) = 0
+  let a : ring A J := ⟨(x.val.1, x.val.1), (mem A J).mpr (by simp)⟩
+  let b : ring A J := ⟨(x.val.2, x.val.2), (mem A J).mpr (by simp)⟩
+  let s : ring A J := ⟨(d ^ (n + 1), 0), (mem A J).mpr (by simpa using hd)⟩
+  refine ⟨a, b, s, n + 1, Nat.succ_pos _, Subtype.ext (Prod.ext rfl ?_), Subtype.ext
+    (Prod.ext rfl ?_)⟩
+  · change (x.val.2 - x.val.2) ^ (n + 1) = 0
     simp
   · change 0 * x.val.2 = 0 * x.val.1
     simp
 
 theorem subintegral : Subintegral (toRadical A J).toRingHom := by
-  refine ⟨?_,fun c hc ↦ ?_,?_⟩
+  refine ⟨?_, fun c hc ↦ ?_, ?_⟩
   · intro x
     let := (toRadical A J).toRingHom.toAlgebra
-    obtain ⟨_,b,s,N,hN,he,_⟩ := power_data A J x
+    obtain ⟨_, b, s, N, hN, he, _⟩ := power_data A J x
     have hi : IsIntegral (ring A J) (x - toRadical A J b) := by
       apply IsIntegral.of_pow hN
       rw [he]
@@ -54,15 +55,15 @@ theorem subintegral : Subintegral (toRadical A J).toRingHom := by
   · have hz := toRadical_injective A J (show toRadical A J c = toRadical A J 0 from
       hc.trans (map_zero _).symm)
     rw [hz]
-    exact ⟨1,pow_one _⟩
+    exact ⟨1, pow_one _⟩
   · intro q hq x
-    obtain ⟨a,b,s,N,_,he,hx⟩ := power_data A J x
+    obtain ⟨a, b, s, N, _, he, hx⟩ := power_data A J x
     by_cases hs : s ∈ q
-    · refine ⟨1,b,hq.one_notMem,N,?_⟩
-      rw [map_one,one_mul]
+    · refine ⟨1, b, hq.one_notMem, N, ?_⟩
+      rw [map_one, one_mul]
       exact he.symm ▸ Ideal.mem_map_of_mem (toRadical A J).toRingHom hs
-    · refine ⟨s,s*a,hs,?_⟩
-      rw [show (toRadical A J).toRingHom s * x = (toRadical A J).toRingHom (s*a) from hx,
+    · refine ⟨s, s * a, hs, ?_⟩
+      rw [show (toRadical A J).toRingHom s * x = (toRadical A J).toRingHom (s * a) from hx,
         sub_self]
       exact Ideal.zero_mem _
 
@@ -83,21 +84,21 @@ private theorem compare {C E F : Type} [CommRing C] [CommRing E] [CommRing F]
     ∃ e : E ≃ₐ[A] F, ∀ c, e (i c) = j c := by
   have : IsReduced E := reduced_of_swan he
   have : IsReduced F := reduced_of_swan hf
-  obtain ⟨u,hu⟩ := Subintegral.algebra_lift hi hf j
-  obtain ⟨v,hv⟩ := Subintegral.algebra_lift hj he i
+  obtain ⟨u, hu⟩ := Subintegral.algebra_lift hi hf j
+  obtain ⟨v, hv⟩ := Subintegral.algebra_lift hj he i
   have huv : u.comp v = AlgHom.id A F := by
     apply AlgHom.toRingHom_injective
     apply hj.unique
     intro c
     change u (v (j c)) = j c
-    rw [hv,hu]
+    rw [hv, hu]
   have hvu : v.comp u = AlgHom.id A E := by
     apply AlgHom.toRingHom_injective
     apply hi.unique
     intro c
     change v (u (i c)) = i c
-    rw [hu,hv]
-  exact ⟨AlgEquiv.ofAlgHom u v huv hvu,hu⟩
+    rw [hu, hv]
+  exact ⟨AlgEquiv.ofAlgHom u v huv hvu, hu⟩
 
 private theorem compare_object {C F : Type} [CommRing C] [CommRing F]
     [Algebra A C] [Algebra A F] {j : C →ₐ[A] F}

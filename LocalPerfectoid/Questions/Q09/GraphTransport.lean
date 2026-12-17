@@ -25,10 +25,10 @@ theorem Syzygy.of_equiv [Fintype ι] (e : A ≃+* B) (h : ∀ i, e (a i) = b i)
     (hb : Syzygy b) : Syzygy a := by
   intro c hc
   have h' : ∑ i, b i * e (c i) = 0 := by
-    simpa only [map_sum,map_mul,h,map_zero] using congrArg e hc
-  obtain ⟨w,hw⟩ := hb (e ∘ c) h'
-  refine ⟨fun i j ↦ e.symm (w i j),fun i ↦ e.injective ?_⟩
-  simp only [map_sum,map_mul,map_sub,RingEquiv.apply_symm_apply,h]
+    simpa only [map_sum, map_mul, h, map_zero] using congrArg e hc
+  obtain ⟨w, hw⟩ := hb (e ∘ c) h'
+  refine ⟨fun i j ↦ e.symm (w i j), fun i ↦ e.injective ?_⟩
+  simp only [map_sum, map_mul, map_sub, RingEquiv.apply_symm_apply, h]
   exact hw i
 
 variable [TopologicalSpace A] [TopologicalSpace B] [IsTopologicalRing A] [IsTopologicalRing B]
@@ -53,12 +53,12 @@ theorem quotient_of_equiv (e : A ≃+* B) (he : Continuous e) (he' : Continuous 
   have hrl : r.comp l = RingHom.id _ := by
     apply RingHom.ext
     intro x
-    obtain ⟨x,rfl⟩ := Ideal.Quotient.mk_surjective x
+    obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
     exact congrArg (relMk a) (e.symm_apply_apply x)
   have hlr : l.comp r = RingHom.id _ := by
     apply RingHom.ext
     intro x
-    obtain ⟨x,rfl⟩ := Ideal.Quotient.mk_surjective x
+    obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
     exact congrArg (relMk b) (e.apply_symm_apply x)
   exact ⟨hpre.symm ▸ hc.preimage he,
     IsUniform.of_ringEquiv (RingEquiv.ofRingHom r l hrl hlr)
@@ -78,7 +78,7 @@ def seriesEquiv (n : ℕ) : Series n R ≃+* Series n S :=
     (RingHom.ext fun x ↦ Laurent.ext fun i ↦ by simp)
 
 include he he' in
-theorem transport : graph_good (e g) (e ∘ f) → graph_good g f := by
+theorem transport : GraphGood (e g) (e ∘ f) → GraphGood g f := by
   intro h
   exact quotient_of_equiv (seriesEquiv e he he' n)
     (res_cont n (f := e.toRingHom) he) (res_cont n (f := e.symm.toRingHom) he')

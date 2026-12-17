@@ -24,25 +24,25 @@ local notation "ρ" => g.reductionMap isAffinoidAlgebra_tate hA
 
 theorem rank_of_unit_family {I : Type} [Fintype I]
     (v : I → A) (hv : ∀ i, s (v i) = 1)
-    (h : ∀ a : I → T, ∀ i, ‖a i‖ ≤ s (∑ j, g (a j)*v j))
+    (h : ∀ a : I → T, ∀ i, ‖a i‖ ≤ s (∑ j, g (a j) * v j))
     (hd : ∀ w : Option I → A, ¬ Independent g.toRingHom w) :
     RankBound hA g := by
   have hT : IsAffinoidAlgebra K T := isAffinoidAlgebra_tate
-  let t (i : I) : powerBoundedSubring A := ⟨v i,mem_powerBoundedSubring.mpr
+  let t (i : I) : powerBoundedSubring A := ⟨v i, mem_powerBoundedSubring.mpr
     (hA.isPowerBounded_iff_supSeminorm_le_one.mpr (hv i).le)⟩
-  refine ⟨I,inferInstance,fun i ↦ r (t i),?_,hd⟩
+  refine ⟨I, inferInstance, fun i ↦ r (t i), ?_, hd⟩
   intro c hc i
   choose y hy using fun j ↦ Ideal.Quotient.mk_surjective (c j)
   have he : r (∑ j, g.powerBoundedMap hT hA (y j) * t j) = 0 := by
-    simp only [map_sum,map_mul,← AlgHom.reductionMap_mk,hy]
+    simp only [map_sum, map_mul, ← AlgHom.reductionMap_mk, hy]
     exact hc
   have hlt := hA.mem_topologicallyNilpotentIdeal_iff_supSeminorm_lt_one.mp
     (Ideal.Quotient.eq_zero_iff_mem.mp he)
-  have hl : s (∑ j, g (y j)*v j) < 1 := by
-    change s ((powerBoundedSubring A).subtype (∑ j, g.powerBoundedMap hT hA (y j)*t j)) < 1 at hlt
-    simpa only [map_sum,map_mul,Subring.coe_subtype,AlgHom.coe_powerBoundedMap,t] using hlt
-  rw [← hy,Ideal.Quotient.eq_zero_iff_mem,
-    hT.mem_topologicallyNilpotentIdeal_iff_supSeminorm_lt_one,supSeminorm_eq_norm]
+  have hl : s (∑ j, g (y j) * v j) < 1 := by
+    change s ((powerBoundedSubring A).subtype (∑ j, g.powerBoundedMap hT hA (y j) * t j)) < 1 at hlt
+    simpa only [map_sum, map_mul, Subring.coe_subtype, AlgHom.coe_powerBoundedMap, t] using hlt
+  rw [← hy, Ideal.Quotient.eq_zero_iff_mem,
+    hT.mem_topologicallyNilpotentIdeal_iff_supSeminorm_lt_one, supSeminorm_eq_norm]
   exact (h (fun j ↦ y j) i).trans_lt hl
 
 theorem ranks (H : GaussStable K) : Ranks K := by
@@ -62,7 +62,7 @@ theorem ranks (H : GaussStable K) : Ranks K := by
     (A := L) fun t ↦ (IsFractionRing.lift_algebraMap hTL t).symm
   have : Algebra.IsIntegral U A := Algebra.IsIntegral.of_finite U A
   have : FiniteDimensional F L := Module.Finite.of_isLocalization U A (nonZeroDivisors U)
-  obtain ⟨v,hv,h⟩ := unit_family (L := L) (n := n) hA H
+  obtain ⟨v, hv, h⟩ := unit_family (L := L) (n := n) hA H
   exact rank_of_unit_family hA g v hv h (no_larger (L := L) (F := F) (R := U) (S := A))
 
 variable [Nontrivial A] (f : A →ₐ[K] A) (hf : f.Finite)

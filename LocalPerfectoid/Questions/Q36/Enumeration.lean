@@ -18,20 +18,20 @@ theorem enumerate_algebraic (t : K) :
     exact (Subfield.cardinalMk_closure_le_max _).trans
       (max_le (Set.countable_singleton _).le_aleph0 le_rfl)
   exact (Algebraic.countable (Subfield.closure ({t} : Set K)) K).exists_eq_range
-    ⟨0,isAlgebraic_zero⟩ |>.imp fun _ h ↦ h.symm
+    ⟨0, isAlgebraic_zero⟩ |>.imp fun _ h ↦ h.symm
 
 theorem algebraic_isometry (p : ℕ) [Fact p.Prime] [CharP K p] [IsUltrametricDist K]
     [IsAlgClosed K] [CompleteSpace K] (t : K) (ht : 0 < ‖t‖) (ht' : ‖t‖ < 1)
     (hd : Dense {z : K | IsAlgebraic (Subfield.closure ({t} : Set K)) z})
     {x : K} (ha : IsAlgebraic (Subfield.closure ({t} : Set K)) x) (hx : ‖x‖ = ‖t‖) :
     ∃ g : K ≃+* K, Isometry g ∧ g t = x := by
-  obtain ⟨f,hf,he⟩ := PowerSubstitution.scaled_substitution (c := (1 : ℝ)) one_pos p t x
+  obtain ⟨f, hf, he⟩ := PowerSubstitution.scaled_substitution (c := (1 : ℝ)) one_pos p t x
     ht ht' ((Real.rpow_one _).trans hx) hd
   have hi : Isometry f := AddMonoidHomClass.isometry_of_norm _
     (fun z ↦ (Real.rpow_one _).symm.trans (hf z))
-  have hg := algebraic_good p t ht ht' hd (x := x) ⟨hx.symm ▸ ht,hx.symm ▸ ht'⟩ ha
+  have hg := algebraic_good p t ht ht' hd (x := x) ⟨hx.symm ▸ ht, hx.symm ▸ ht'⟩ ha
   have hb := (good_iff_bijective p t ht ht' hd f hi.continuous).mp (he.symm ▸ hg)
-  exact ⟨RingEquiv.ofBijective f hb,hi,he⟩
+  exact ⟨RingEquiv.ofBijective f hb, hi, he⟩
 
 end ScottishBookTame
 end

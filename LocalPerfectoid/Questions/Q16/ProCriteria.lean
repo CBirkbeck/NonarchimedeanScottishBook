@@ -31,8 +31,8 @@ theorem model_pro {I : Sys} (hI : SupportIdeal I) (ht : HasTop I) :
     exact iff_of_true rfl (finite_empty.inter_of_right S)
   have hcross : agrees p F Q.right Q.left = I :=
     by refine Eq.trans ?_ Q.kernel; exact Set.ext fun _ ↦ eq_comm
-  obtain ⟨J,hJ⟩ := realized_iff.mp ((realized_iff_top hI).mpr ht)
-  refine ⟨Bool,fun _ ↦ profinite p F K,v,gluing_cover p F I hI,?_⟩
+  obtain ⟨J, hJ⟩ := realized_iff.mp ((realized_iff_top hI).mpr ht)
+  refine ⟨Bool, fun _ ↦ profinite p F K, v, gluing_cover p F I hI, ?_⟩
   intro i j
   cases i <;> cases j
   · exact Remainder.pro_relation p F ∅ _ _ r hl hl (hsame Q.left)
@@ -51,12 +51,12 @@ theorem presentation_tests : Tests (c (J := vTopology p) p F) D where
     intro Y hY a b h
     obtain ⟨M⟩ := upper _ hY
     exact Atlas.geometric p M F a b h
-  models J := ⟨vGluing p F _ (ideal_away J),lower _ (model_pro p F (ideal_away J)
-    ((realized_iff_top (ideal_away J)).mp (realized_iff.mpr ⟨J,rfl⟩)))⟩
+  models J := ⟨vGluing p F _ (ideal_away J), lower _ (model_pro p F (ideal_away J)
+    ((realized_iff_top (ideal_away J)).mp (realized_iff.mpr ⟨J, rfl⟩)))⟩
 
 theorem sheaf_criterion (I : Sys) (hI : SupportIdeal I) :
     D (vGluing p F I hI).Q ↔ HasTop I :=
-  ⟨fun h ↦ (atlas_iff p F I hI).mp (upper _ h),fun h ↦ lower _ (model_pro p F hI h)⟩
+  ⟨fun h ↦ (atlas_iff p F I hI).mp (upper _ h), fun h ↦ lower _ (model_pro p F hI h)⟩
 
 theorem quotient_criteria (I : Sys) (hI : SupportIdeal I)
     (σ : actionSpace F p I ⟶ actionSpace F p I)

@@ -16,16 +16,16 @@ variable (p : ℕ) [hp : Fact p.Prime] {A I : Type} [CommRing A] [UniformSpace A
 local notation "S" => powerBoundedSubring A
 
 private lemma auxiliary {m : ℕ} (hm : 0 < m) (a : A)
-    {B : Type} [CommRing B] [Algebra A B] (j : AdjoinRoot (X^m-C a) →ₐ[A] B)
+    {B : Type} [CommRing B] [Algebra A B] (j : AdjoinRoot (X ^ m - C a) →ₐ[A] B)
     (hs : SwanSeminormal B) (h : Subintegral j.toRingHom) :
-    ∃ D : TowerCover p A, ∃ t : D.R, t^m = algebraMap A D.R a := by
+    ∃ D : TowerCover p A, ∃ t : D.R, t ^ m = algebraMap A D.R a := by
   have : NeZero m := ⟨hm.ne'⟩
   let _ := Fintype.ofFinite (Aff m)
   have hA : SwanSeminormal A := Laurent.perfectoid_swan (p := p)
   have : IsReduced A := reduced_of_swan hA
   have : IsReduced B := reduced_of_swan hs
   have hj : Injective (algebraMap A B) := by
-    have hi : Injective (algebraMap A (AdjoinRoot (X^m-C a))) := by
+    have hi : Injective (algebraMap A (AdjoinRoot (X ^ m - C a))) := by
       cases subsingleton_or_nontrivial A with
       | inl _ => exact fun _ _ _ ↦ Subsingleton.elim _ _
       | inr _ =>
@@ -34,29 +34,29 @@ private lemma auxiliary {m : ℕ} (hm : 0 < m) (a : A)
         exact_mod_cast hm
     apply (injective_iff_map_eq_zero _).mpr
     intro x hx
-    obtain ⟨n,hn⟩ := h.support (algebraMap A _ x) ((j.commutes x).trans hx)
+    obtain ⟨n, hn⟩ := h.support (algebraMap A _ x) ((j.commutes x).trans hx)
     apply IsReduced.eq_zero
-    exact ⟨n,hi (by rw [map_pow,hn,map_zero])⟩
-  obtain ⟨R,_,_,_,z,hBR,hw,hz⟩ := characters_any m B
+    exact ⟨n, hi (by rw [map_pow, hn, map_zero])⟩
+  obtain ⟨R, _, _, _, z, hBR, hw, hz⟩ := characters_any m B
   let _ : Algebra A R := ((algebraMap B R).comp (algebraMap A B)).toAlgebra
   have : IsScalarTower A B R := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
-  let y := algebraMap B R (j (AdjoinRoot.root (X^m-C a)))
-  have hy : y^m = algebraMap A R a := by
+  let y := algebraMap B R (j (AdjoinRoot.root (X ^ m - C a)))
+  have hy : y ^ m = algebraMap A R a := by
     unfold y
-    rw [← map_pow,Tame.root_eq,← IsScalarTower.algebraMap_apply]
+    rw [← map_pow, Tame.root_eq, ← IsScalarTower.algebraMap_apply]
   have hi : Injective (algebraMap A R) := hBR.comp hj
-  let D := Algebra.adjoin A ({shifted z,rotated z y} : Set (Aff m → R))
-  obtain ⟨act,hcomm,hInv⟩ := invariant_any z y hw hy hi hA (Descent.perfect_residue p) hz
+  let D := Algebra.adjoin A ({shifted z, rotated z y} : Set (Aff m → R))
+  obtain ⟨act, hcomm, hInv⟩ := invariant_any z y hw hy hi hA (Descent.perfect_residue p) hz
   have hi' : Injective (algebraMap A D) :=
     fun _ _ h ↦ hi (congrArg (fun d : D ↦ d.val 1) h)
-  let t : D := ⟨rotated z y,Algebra.subset_adjoin (by simp)⟩
-  have ht : t^m = algebraMap A D a := Subtype.ext (rotated_pow z y hw hy)
-  obtain ⟨E,⟨f⟩⟩ := TowerCover.receive (p := p) (Aff m) hi'
-  exact ⟨E,f t,by rw [← map_pow,ht,f.commutes]⟩
+  let t : D := ⟨rotated z y, Algebra.subset_adjoin (by simp)⟩
+  have ht : t ^ m = algebraMap A D a := Subtype.ext (rotated_pow z y hw hy)
+  obtain ⟨E, ⟨f⟩⟩ := TowerCover.receive (p := p) (Aff m) hi'
+  exact ⟨E, f t, by rw [← map_pow, ht, f.commutes]⟩
 
 private lemma one {m : ℕ} (hm : 0 < m) (a : A) :
-    ∃ D : TowerCover p A, ∃ t : D.R, t^m = algebraMap A D.R a := by
-  let C₀ := AdjoinRoot (X^m-C a)
+    ∃ D : TowerCover p A, ∃ t : D.R, t ^ m = algebraMap A D.R a := by
+  let C₀ := AdjoinRoot (X ^ m - C a)
   let B := SwanObject.ring C₀
   let _ : Algebra A B := ((algebraMap C₀ B).comp (algebraMap A C₀)).toAlgebra
   have : IsScalarTower A C₀ B := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
@@ -74,23 +74,24 @@ theorem cover [Finite I] (m : I → ℕ) (hm : ∀ i, 0 < m i) (a : I → S) :
       ∃ t : I → powerBoundedSubring P, ∀ i, (t i).val ^ m i = algebraMap A P (a i).val := by
   classical
   choose D y hy using fun i ↦ one p (hm i) (a i).val
-  obtain ⟨E,hE⟩ := TowerCover.collect D
+  obtain ⟨E, hE⟩ := TowerCover.collect D
   have := Algebra.IsInvariant.isIntegral A E.R E.G
-  obtain ⟨P,_,_,_,_,_,_,_,_,_,_,_,_,_,he,⟨ρ⟩⟩ := target_any (p := p) E.G E.inj
+  obtain ⟨P, _, _, _, _, _, _, _, _, _, _, _, _, _, he, ⟨ρ⟩⟩ := target_any (p := p) E.G E.inj
   let j (i) := ρ.comp (Classical.choice (hE i))
   have hj (i) : j i (y i) ^ m i = algebraMap A P (a i).val := by
-    rw [← map_pow,hy,(j i).commutes]
-  obtain ⟨w,hw⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+    rw [← map_pow, hy, (j i).commutes]
+  obtain ⟨w, hw⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
   have hi (i) : j i (y i) ∈ powerBoundedSubring P := by
     apply mem_powerBoundedSubring.mpr
     apply IsPowerBounded.of_pow (hm i).ne'
     rw [hj]
     exact IsPowerBounded.map_of_isPseudoUniformizer hw he.continuous.continuousAt
       (mem_powerBoundedSubring.mp (a i).property)
-  exact ⟨E.G,_,inferInstance,P,_,_,inferInstance,inferInstance,inferInstance,
-    inferInstance,inferInstance,inferInstance,_,_,inferInstance,inferInstance,inferInstance,he,
+  exact ⟨E.G, _, inferInstance, P, _, _, inferInstance, inferInstance, inferInstance,
+    inferInstance, inferInstance, inferInstance, _, _, inferInstance, inferInstance, inferInstance,
+    he,
     integral_intermediate E.G he (show IsEmbedding (algebraMap P P) from IsEmbedding.id),
-    fun i ↦ ⟨_,hi i⟩,hj⟩
+    fun i ↦ ⟨_, hi i⟩, hj⟩
 
 end ScottishTwenty.Critical
 end

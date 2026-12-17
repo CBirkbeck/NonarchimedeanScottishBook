@@ -17,9 +17,9 @@ variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteS
 
 theorem maxima_coverage {T : Finset A} (ht : T.Nonempty) (h : Ideal.span (T : Set A) = ⊤)
     (x : MaximalSpectrum A) : ∃ t : ↥T, MaximalAt K T t x := by
-  obtain ⟨a,ha,he⟩ := Finset.exists_max_image T (pointNorm K x) ht
-  obtain ⟨t,ht⟩ := (spanning hA.out).mp h x
-  exact ⟨⟨a,ha⟩,(((pointNorm_nonneg _).lt_of_ne ht.symm).trans_le (he t t.property)).ne',he⟩
+  obtain ⟨a, ha, he⟩ := Finset.exists_max_image T (pointNorm K x) ht
+  obtain ⟨t, ht⟩ := (spanning hA.out).mp h x
+  exact ⟨⟨a, ha⟩, (((pointNorm_nonneg _).lt_of_ne ht.symm).trans_le (he t t.property)).ne', he⟩
 
 theorem standard_coverage {S : Finset V.sections} (ht : S.Nonempty)
     (h : Ideal.span (S : Set V.sections) = ⊤)
@@ -29,11 +29,11 @@ theorem standard_coverage {S : Finset V.sections} (ht : S.Nonempty)
   have hr : x ∈ Set.range (V.isAffinoidAlgebra.maximalSpectrumComap V.toSections) := by
     rw [V.isAffinoidSubdomainMap.range_maximalSpectrumComap hA.out]
     exact hx
-  obtain ⟨y,rfl⟩ := hr
-  obtain ⟨t,ht⟩ := maxima_coverage (K := K) ht h y
-  refine ⟨t,?_⟩
-  rw [← SetLike.mem_coe,coe_mapSubdomain]
-  exact ⟨y,(hu t y).mpr ht,rfl⟩
+  obtain ⟨y, rfl⟩ := hr
+  obtain ⟨t, ht⟩ := maxima_coverage (K := K) ht h y
+  refine ⟨t, ?_⟩
+  rw [← SetLike.mem_coe, coe_mapSubdomain]
+  exact ⟨y, (hu t y).mpr ht, rfl⟩
 
 theorem map_subdomain_point (V : AffinoidSubdomain K A)
     (W : AffinoidSubdomain K V.sections) (x : MaximalSpectrum (V.mapSubdomain hA.out W).sections) :
@@ -42,7 +42,7 @@ theorem map_subdomain_point (V : AffinoidSubdomain K A)
   have h := (isAffinoidSubdomainMap_restrict (V.mapSubdomain_le hA.out W))
     |>.range_maximalSpectrumComap_subset (Set.mem_range_self x)
   rw [Set.mem_preimage] at h
-  obtain ⟨y,hy,he⟩ := (coe_mapSubdomain hA.out V W).le h
+  obtain ⟨y, hy, he⟩ := (coe_mapSubdomain hA.out V W).le h
   exact (V.isAffinoidSubdomainMap.maximalSpectrumComap_injective hA.out he) ▸ hy
 
 /-- Closure under standard covers, restricted to subdomains of the
@@ -61,22 +61,22 @@ theorem reduce_maxima [Fintype I] [Nonempty I] {P : AffinoidSubdomain K A → Pr
     (hleaf : ∀ i (X : AffinoidSubdomain K A),
       (X : Set (MaximalSpectrum A)) ⊆ V.isAffinoidAlgebra.maximalSpectrumComap V.toSections ''
         {x | MaximalAt K (S i) (g i) x} → P X) : P V := by
-  obtain ⟨T,ht,hT,hmax⟩ := simultaneous V.isAffinoidAlgebra S (fun i ↦ ⟨g i,hg i⟩) hspan
-  obtain ⟨U,hu⟩ := standard_domains (K := K) hT
+  obtain ⟨T, ht, hT, hmax⟩ := simultaneous V.isAffinoidAlgebra S (fun i ↦ ⟨g i, hg i⟩) hspan
+  obtain ⟨U, hu⟩ := standard_domains (K := K) hT
   refine hs V le_rfl T ht hT U hu fun t ↦ ?_
-  obtain ⟨a,ha⟩ := hmax t
+  obtain ⟨a, ha⟩ := hmax t
   let W := V.mapSubdomain hA.out (U t)
   have hw : W ≤ V := V.mapSubdomain_le hA.out _
   let φ := restrict hw
-  obtain ⟨T',ht',hT',hr⟩ := ratios W.isAffinoidAlgebra φ S g a
+  obtain ⟨T', ht', hT', hr⟩ := ratios W.isAffinoidAlgebra φ S g a
     (fun y ↦ ha _ ((hu t _).mp (map_subdomain_point V (U t) y))) hc
-  obtain ⟨U',hu'⟩ := standard_domains (K := K) hT'
+  obtain ⟨U', hu'⟩ := standard_domains (K := K) hT'
   refine hs W hw T' ht' hT' U' hu' fun u ↦ ?_
-  obtain ⟨i,hi⟩ := hr u
+  obtain ⟨i, hi⟩ := hr u
   apply hleaf i
   rw [coe_mapSubdomain]
-  rintro _ ⟨x,hx,rfl⟩
-  refine ⟨_,hi x ((hu' u x).mp hx),?_⟩
+  rintro _ ⟨x, hx, rfl⟩
+  refine ⟨_, hi x ((hu' u x).mp hx), ?_⟩
   have e := IsAffinoidAlgebra.maximalSpectrumComap_comp V.isAffinoidAlgebra
     W.isAffinoidAlgebra V.toSections φ
   rw [show φ.comp V.toSections = W.toSections from restrict_comp_toSections hw] at e
@@ -88,10 +88,10 @@ theorem rational_data {R : Type} [CommRing R] [Algebra K R]
     ∃ (S : Finset R) (g : R), g ∈ S ∧ Ideal.span (S : Set R) = ⊤ ∧
       W = {x | MaximalAt K S g x} := by
   classical
-  obtain ⟨m,g,f,hgf,rfl⟩ := isRationalDomain_iff.mp hw
-  refine ⟨insert g (Finset.univ.image f),g,Finset.mem_insert_self ..,by simpa using hgf,?_⟩
+  obtain ⟨m, g, f, hgf, rfl⟩ := isRationalDomain_iff.mp hw
+  refine ⟨insert g (Finset.univ.image f), g, Finset.mem_insert_self .., by simpa using hgf, ?_⟩
   ext x
-  simp [MaximalAt,mem_rationalDomain]
+  simp [MaximalAt, mem_rationalDomain]
 
 theorem reduce_affinoids [Finite I] {P : AffinoidSubdomain K A → Prop}
     (hs : StandardLocal V P) (W : I → AffinoidSubdomain K A) (hW : ∀ i, W i ≤ V)
@@ -104,40 +104,38 @@ theorem reduce_affinoids [Finite I] {P : AffinoidSubdomain K A → Prop}
     (isAffinoidSubdomainMap_restrict (hW i))
   have hcover (x : MaximalSpectrum V.sections) :
       ∃ p : Σ i, J i, x ∈ U p.1 p.2 := by
-    obtain ⟨i,hi⟩ := hc _ (V.isAffinoidSubdomainMap.range_maximalSpectrumComap_subset
+    obtain ⟨i, hi⟩ := hc _ (V.isAffinoidSubdomainMap.range_maximalSpectrumComap_subset
       (Set.mem_range_self x))
     have h : x ∈ V.isAffinoidAlgebra.maximalSpectrumComap V.toSections ⁻¹'
         (W i : Set (MaximalSpectrum A)) := hi
     rw [he] at h
-    obtain ⟨j,hj⟩ := Set.mem_iUnion.mp h
-    exact ⟨⟨i,j⟩,hj⟩
+    obtain ⟨j, hj⟩ := Set.mem_iUnion.mp h
+    exact ⟨⟨i, j⟩, hj⟩
   by_cases hv : ∀ x, x ∉ V
   · exact hempty hv
   push Not at hv
-  obtain ⟨x,hx⟩ := hv
+  obtain ⟨x, hx⟩ := hv
   have hr : x ∈ Set.range (V.isAffinoidAlgebra.maximalSpectrumComap V.toSections) := by
     rw [V.isAffinoidSubdomainMap.range_maximalSpectrumComap hA.out]
     exact hx
-  obtain ⟨y,_⟩ := hr
+  obtain ⟨y, _⟩ := hr
   have : Nonempty (Σ i, J i) := ⟨(hcover y).choose⟩
   choose S g hg hspan hsg using fun p : Σ i, J i ↦ rational_data (hU p.1 p.2)
   refine reduce_maxima hs S g hg hspan (fun x ↦ ?_) (fun p X hX ↦ hbase p.1 X ?_)
-  · obtain ⟨p,hp⟩ := hcover x
+  · obtain ⟨p, hp⟩ := hcover x
     rw [hsg p] at hp
-    exact ⟨p,hp⟩
+    exact ⟨p, hp⟩
   rw [← hsg p] at hX
   apply SetLike.coe_subset_coe.mp
   intro x hx
-  obtain ⟨y,hy,rfl⟩ := hX hx
+  obtain ⟨y, hy, rfl⟩ := hX hx
   exact show y ∈ V.isAffinoidAlgebra.maximalSpectrumComap V.toSections ⁻¹'
     (W p.1 : Set (MaximalSpectrum A)) by
       rw [he]
-      exact Set.mem_iUnion.mpr ⟨p.2,hy⟩
+      exact Set.mem_iUnion.mpr ⟨p.2, hy⟩
 
 end ScottishEleven.Refine
 end
-
-
 
 /-! # Tate gluing on the classical weak site
 
@@ -164,10 +162,10 @@ theorem finite_intersections (W : I → AffinoidSubdomain K A)
   refine sections_ext_of_finite_cover (fun i ↦ X ⊓ W i) (fun i ↦ inf_le_left) ?_
     (fun i ↦ h i _ inf_le_left inf_le_right)
   intro x hx
-  obtain ⟨i,hi⟩ := hc x (hX hx)
-  refine ⟨i,?_⟩
-  rw [← SetLike.mem_coe,coe_inf]
-  exact ⟨hx,hi⟩
+  obtain ⟨i, hi⟩ := hc x (hX hx)
+  refine ⟨i, ?_⟩
+  rw [← SetLike.mem_coe, coe_inf]
+  exact ⟨hx, hi⟩
 
 /-- **Tate gluing.** This is the actual algebra of sections, including
 all nilpotent functions, with the original restriction homomorphisms. -/
@@ -179,11 +177,11 @@ theorem tate_gluing (W : I → AffinoidSubdomain K A) (hW : ∀ i, W i ≤ V)
   let P (X : AffinoidSubdomain K A) := ∃ a : X.sections, ∀ i
     (Z : AffinoidSubdomain K A) (hz : Z ≤ X) (hi : Z ≤ W i), restrict hz a = restrict hi (s i)
   have hbase (i) (X : AffinoidSubdomain K A) (hi : X ≤ W i) : P X := by
-    refine ⟨restrict hi (s i),fun j Z hz hj ↦ ?_⟩
+    refine ⟨restrict hi (s i), fun j Z hz hj ↦ ?_⟩
     rw [restrict_restrict]
     exact hs i j Z _ _
   have hempty (hv : ∀ x, x ∉ V) : P V := by
-    refine ⟨0,fun i Z hz hi ↦ ?_⟩
+    refine ⟨0, fun i Z hz hi ↦ ?_⟩
     exact sections_ext_of_finite_cover (fun k : Empty ↦ Z) (fun _ ↦ le_rfl)
       (fun x hx ↦ (hv x (hz hx)).elim) (fun k ↦ k.elim)
   have hlocal : StandardLocal V P := by
@@ -194,20 +192,20 @@ theorem tate_gluing (W : I → AffinoidSubdomain K A) (hW : ∀ i, W i ≤ V)
       intro i j Z hi hj
       apply finite_intersections W hc ((hi.trans (X.mapSubdomain_le hA.out _)).trans hx)
       intro k Y hy hk
-      rw [restrict_restrict,restrict_restrict,hb i k Y _ hk,hb j k Y _ hk]
-    obtain ⟨a,ha⟩ := relative_glue X ht h U hu b hb'
-    refine ⟨a,fun i Z hz hi ↦ ?_⟩
+      rw [restrict_restrict, restrict_restrict, hb i k Y _ hk, hb j k Y _ hk]
+    obtain ⟨a, ha⟩ := relative_glue X ht h U hu b hb'
+    refine ⟨a, fun i Z hz hi ↦ ?_⟩
     apply finite_intersections _ (standard_coverage ht h U hu) hz
     intro j Y hy hj
-    rw [restrict_restrict,restrict_restrict]
+    rw [restrict_restrict, restrict_restrict]
     have he := congrArg (restrict hj) (ha j)
     rw [restrict_restrict] at he
     exact he.trans (hb j i Y hj (hy.trans hi))
-  obtain ⟨a,ha⟩ := reduce_affinoids hlocal W hW hc hbase hempty
+  obtain ⟨a, ha⟩ := reduce_affinoids hlocal W hW hc hbase hempty
   have ha' (i : I) : restrict (hW i) a = s i := by
-    rw [ha i _ _ le_rfl,restrict_refl]
+    rw [ha i _ _ le_rfl, restrict_refl]
     rfl
-  refine ⟨a,ha',fun b hb ↦ sections_ext_of_finite_cover W hW hc ?_⟩
+  refine ⟨a, ha', fun b hb ↦ sections_ext_of_finite_cover W hW hc ?_⟩
   exact fun i ↦ (hb i).trans (ha' i).symm
 
 theorem sheafFor_finite (W : I → AffinoidSubdomain K A) (hW : ∀ i, W i ≤ V)
@@ -219,8 +217,8 @@ theorem sheafFor_finite (W : I → AffinoidSubdomain K A) (hW : ∀ i, W i ≤ V
   have ht : ∀ i j (Z : AffinoidSubdomain K A) (hi : Z ≤ W i) (hj : Z ≤ W j),
       restrict hi (t i) = restrict hj (t j) :=
     fun i j Z hi hj ↦ hs (homOfLE hi) (homOfLE hj) (hR i) (hR j) (Subsingleton.elim ..)
-  obtain ⟨a,ha,huniq⟩ := tate_gluing W hW hc t ht
-  refine ⟨a,?_,fun b hb ↦ huniq b (fun i ↦ hb _ (hR i))⟩
+  obtain ⟨a, ha, huniq⟩ := tate_gluing W hW hc t ht
+  refine ⟨a, ?_, fun b hb ↦ huniq b (fun i ↦ hb _ (hR i))⟩
   intro X f hf
   change restrict (leOfHom f) a = _
   apply finite_intersections W hc (leOfHom f)
@@ -236,7 +234,7 @@ theorem coordinates_isSheaf : Presheaf.IsSheaf (weak K A) (coordinates K A) := b
   apply (Presheaf.isSheaf_iff_isSheaf_forget _ _ (forget CommRingCat)).mpr
   apply (isSheaf_iff_isSheaf_of_type _ _).mpr
   intro V R hR
-  obtain ⟨S,hf,he,hsub⟩ := mem_weakGTopology_grothendieckTopology_iff.mp hR
+  obtain ⟨S, hf, he, hsub⟩ := mem_weakGTopology_grothendieckTopology_iff.mp hR
   have hm := (weakGTopology_covers_iff_of_finite hf).mpr he
   have hs := (weakGTopology_covers_iff.mp hm).1
   let : Finite S := hf
@@ -246,8 +244,8 @@ theorem coordinates_isSheaf : Presheaf.IsSheaf (weak K A) (coordinates K A) := b
   intro x hx
   have h : x ∈ ⋃₀ ((fun W : AffinoidSubdomain K A ↦ (W : Set (MaximalSpectrum A))) '' S) :=
     he.symm ▸ hx
-  obtain ⟨_,⟨W,hw,rfl⟩,hxw⟩ := h
-  exact ⟨⟨W,hw⟩,hxw⟩
+  obtain ⟨_, ⟨W, hw, rfl⟩, hxw⟩ := h
+  exact ⟨⟨W, hw⟩, hxw⟩
 
 variable (K A) in
 /-- Restriction of the strong analytic ring sheaf to the original

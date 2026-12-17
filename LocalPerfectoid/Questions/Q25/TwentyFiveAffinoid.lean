@@ -32,7 +32,7 @@ def AffinoidLimit (p : ℕ) [Fact p.Prime] : Prop :=
       IsPerfectoidTateRing p B ∧ IsSheafyForEveryPresentation S.plus ∧
       (∀ i, Continuous (ι i)) ∧
       (∀ i a, a ∈ powerBoundedSubring A → ι i a ∈ S.plus) ∧
-      (∀ i x, ι (i+1) (f x) = ι i x) ∧ Dense (⋃ i, Set.range (ι i)) ∧
+      (∀ i x, ι (i + 1) (f x) = ι i x) ∧ Dense (⋃ i, Set.range (ι i)) ∧
       ∃ e : spa S.plus ≃ₜ Isometric.compatible f,
         ∀ x i, ((e x).val i).val = comap (ι i) x.val
 
@@ -47,7 +47,7 @@ private def normVal (A : Type) [NormedCommRing A] [NormMulClass A] [NormOneClass
   map_add_le_max' := IsUltrametricDist.nnNorm_add_le_max
 
 private theorem integral_norm (x : A) : x ∈ powerBoundedSubring A ↔ ‖x‖ ≤ 1 := by
-  obtain ⟨a,ha⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+  obtain ⟨a, ha⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
   rw [mem_powerBoundedSubring, ha.isPowerBounded_iff_norm_le_one (fun x n _ ↦ norm_pow x n)]
 
 private def gauss (A : Type) [NormedCommRing A] [NormMulClass A] [NormOneClass A]
@@ -56,14 +56,14 @@ private def gauss (A : Type) [NormedCommRing A] [NormMulClass A] [NormOneClass A
     (isContinuous_ofValuation_iff _).mpr (Valuation.isContinuous_def.mpr
       (fun b ↦ isOpen_lt (continuous_nnNorm (E := A)) (continuous_const (y := ‖b‖₊)))),
     fun a ha ↦ by
-      rw [vle_ofValuation,map_one]
+      rw [vle_ofValuation, map_one]
       change ‖a‖₊ ≤ 1
       rw [← NNReal.coe_le_coe, coe_nnNorm, NNReal.coe_one]
       exact (integral_norm a).mp ha⟩⟩
 
 private theorem gauss_le (x y : A) :
     (gauss A).val.toValuativeRel.vle x y ↔ ‖x‖ ≤ ‖y‖ := by
-  rw [gauss,Subtype.coe_mk,vle_ofValuation]
+  rw [gauss, Subtype.coe_mk, vle_ofValuation]
   exact NNReal.coe_le_coe.symm
 
 variable (h : ∀ x, ‖f x‖ = ‖x‖) (p : ℕ) [Fact p.Prime]
@@ -83,20 +83,20 @@ theorem presentation_of_affinoidLimit (H : AffinoidLimit f p) :
     ∃ (B : Type) (_ : CommRing B) (_ : UniformSpace B) (_ : IsUniformAddGroup B)
       (_ : IsTopologicalRing B) (_ : IsTateRing B) (_ : CompleteSpace B) (_ : T2Space B)
       (ι : ℕ → A →+* B), IsPerfectoidTateRing p B ∧ Presentation (integral f h) ι := by
-  obtain ⟨B,_,_,_,_,_,_,_,S,ι,hB,_,hc,_,ht,hd,e,he⟩ := H
-  refine ⟨B,_,_,_,_,_,_,_,ι,hB,hc,?_,fun i a ↦ ht i a,hd⟩
+  obtain ⟨B, _, _, _, _, _, _, _, S, ι, hB, _, hc, _, ht, hd, e, he⟩ := H
+  refine ⟨B, _, _, _, _, _, _, _, ι, hB, hc, ?_, fun i a ↦ ht i a, hd⟩
   intro i a
   constructor
   · intro hm
-    obtain ⟨z,hz⟩ := e.surjective (gaussPath f h)
+    obtain ⟨z, hz⟩ := e.surjective (gaussPath f h)
     have hv : (gauss A).val = comap (ι i) z.val := by
       rw [← he, hz]; rfl
     rw [integral_norm]
     by_contra! hbig
-    obtain ⟨t,ht⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
-    have : Nontrivial A := ⟨1,0,fun h0 ↦ by simpa using congrArg norm h0⟩
+    obtain ⟨t, ht⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+    have : Nontrivial A := ⟨1, 0, fun h0 ↦ by simpa using congrArg norm h0⟩
     have ht0 : 0 < ‖t‖ := norm_pos_iff.mpr ht.isUnit.ne_zero
-    obtain ⟨n,hn⟩ := pow_unbounded_of_one_lt (1 / ‖t‖) hbig
+    obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt (1 / ‖t‖) hbig
     have hi := ((mem_powerBoundedSubring.mp hm).pow n).isTopologicallyNilpotent_mul
       (ht.map (hc i)).isTopologicallyNilpotent
     have hle : ‖a ^ n * t‖ ≤ ‖(1 : A)‖ := by
@@ -116,7 +116,7 @@ theorem affinoidLimit_of_perfectoid (hb : IsPerfectoidTateRing p (Limit f h)) :
   have hsh := (isSheafyRing_of_isStablyUniform (A := Limit f h)).isSheafyForEveryPresentation
     S.isRingOfIntegralElements
   have H := presentation f h
-  refine ⟨Limit f h,_,_,_,_,_,_,_,S,inclusion f h,hb,hsh,H.continuous,
+  refine ⟨Limit f h, _, _, _, _, _, _, _, S, inclusion f h, hb, hsh, H.continuous,
     ?_, ?_, H.dense, ?_⟩
   · intro i a ha
     rw [show S.plus = powerBoundedSubring (Limit f h) from Pair.powerBounded_plus]
@@ -131,14 +131,14 @@ theorem affinoidLimit_of_perfectoid (hb : IsPerfectoidTateRing p (Limit f h)) :
 /-- A finite-stage criterion for isometric towers with multiplicative norm.
 The precision is fixed in advance, while the iterate can depend on the input. -/
 theorem affinoidLimit_iff (w : powerBoundedSubring A)
-    (hu : IsPseudoUniformizer (w:A)) (hw : f (w:A) = (w:A))
-    (hd : w^p ∣ (p:powerBoundedSubring A)) :
+    (hu : IsPseudoUniformizer (w : A)) (hw : f (w : A) = (w : A))
+    (hd : w ^ p ∣ (p : powerBoundedSubring A)) :
     AffinoidLimit f p ↔
-      ∀ a, ∃ n : ℕ, ∃ b, w^p ∣ (integral f h ^ n) a - b^p := by
+      ∀ a, ∃ n : ℕ, ∃ b, w ^ p ∣ (integral f h ^ n) a - b ^ p := by
   have hw' : integral f h w = w := Subtype.ext hw
   constructor
   · intro H
-    obtain ⟨B,_,_,_,_,_,_,_,ι,hB,P⟩ := presentation_of_affinoidLimit f h p H
+    obtain ⟨B, _, _, _, _, _, _, _, ι, hB, P⟩ := presentation_of_affinoidLimit f h p H
     have := IsPerfectoidTateRing.isUniform p (R := B)
     exact (P.perfectoid_iff p w hu hw' hd).mp hB
   · intro H
@@ -163,7 +163,7 @@ theorem problem25_affinoid :
       (((specialFibre F hfin hflat).toRingHom ^ Fintype.card I) (MvPolynomial.X a)) = 0 := by
   constructor
   · intro H
-    obtain ⟨B,_,_,_,_,_,_,_,ι,hB,P⟩ :=
+    obtain ⟨B, _, _, _, _, _, _, _, ι, hB, P⟩ :=
       Isometric.presentation_of_affinoidLimit _ (norm_eq F hfin hflat) p H
     have := IsPerfectoidTateRing.isUniform p (R := B)
     exact (jacobian_iff p (onIntegral F hfin hflat) (onIntegral_constant F hfin hflat) P).mp hB

@@ -16,18 +16,18 @@ include p hs in
 /-- No finiteness or flatness is needed for principal radical descent. -/
 theorem full : Full S T := by
   intro q hq l d hd v hv
-  by_cases hpq : (p:S) ∈ q
+  by_cases hpq : (p : S) ∈ q
   · exact vertical hs q hpq l d hd v hv
-  obtain ⟨b,hb⟩ := hv
-  let n := b+1
+  obtain ⟨b, hb⟩ := hv
+  let n := b + 1
   have hn : 0 < n := Nat.succ_pos _
-  have h : algebraMap S T d ∣ v^n :=
+  have h : algebraMap S T d ∣ v ^ n :=
     (Ideal.mem_span_singleton.mp hb).trans (pow_dvd_pow v (Nat.le_succ _))
   obtain ⟨D⟩ := data_of_integral p S
-  let s := 2*n
-  have he : s ≤ p^s := (Nat.lt_pow_self hp.out.one_lt).le
-  obtain ⟨r,hr⟩ := Nat.exists_eq_succ_of_ne_zero (pow_ne_zero s hp.out.ne_zero)
-  have hle : 2*n ≤ r+1 := he.trans_eq hr
+  let s := 2 * n
+  have he : s ≤ p ^ s := (Nat.lt_pow_self hp.out.one_lt).le
+  obtain ⟨r, hr⟩ := Nat.exists_eq_succ_of_ne_zero (pow_ne_zero s hp.out.ne_zero)
+  have hle : 2 * n ≤ r + 1 := he.trans_eq hr
   have hh := close_power (p := p) (coefficient_approx hs hn h l D hle s hr)
   have hq' := hq.mem_of_pow_mem _ (hq.mem_of_pow_mem _ (q.mem_of_dvd hh hd))
   exact hq.mem_of_pow_mem _ ((hq.mem_or_mem hq').resolve_left hpq)

@@ -18,7 +18,7 @@ variable {A B : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [Algebra.IsInvariant A B G]
 
 theorem cover (hi : Injective (algebraMap A B)) {w : powerBoundedSubring A}
-    {hw : IsPseudoUniformizer (w:A)} (H : PerfectoidCompletion B w p hw) :
+    {hw : IsPseudoUniformizer (w : A)} (H : PerfectoidCompletion B w p hw) :
     ∃ (P : Type) (_ : CommRing P) (_ : UniformSpace P) (_ : IsUniformAddGroup P)
       (_ : IsTopologicalRing P) (_ : IsTateRing P) (_ : CompleteSpace P) (_ : T2Space P)
       (_ : IsPerfectoidTateRing p P) (_ : Algebra A P) (_ : MulSemiringAction G P)
@@ -44,12 +44,12 @@ theorem cover (hi : Injective (algebraMap A B)) {w : powerBoundedSubring A}
   let v := fun s : G ↦ Completion.extensionHom (k s) (hk s)
   have hv (s : G) : Continuous (v s) := Completion.continuous_extension
   have he (s : G) (x : B) : v s (i x) = i (s • x) := Completion.extensionHom_coe _ _ _
-  obtain ⟨act,hcont,hsm,hInv,_⟩ := complete_action (A := A) G i Completion.denseRange_coe
+  obtain ⟨act, hcont, hsm, hInv, _⟩ := complete_action (A := A) G i Completion.denseRange_coe
     (fun _ ↦ rfl) v hv he (Laurent.perfectoid_swan (p := p)) (Descent.perfect_residue p) hc
   let ρ : B →ₐ[A] Completion B := {i with commutes' := fun _ ↦ rfl}
-  exact ⟨Completion B,inferInstance,inferInstance,inferInstance,inferInstance,
-    inferInstance,inferInstance,inferInstance,hP,f.toAlgebra,act,hcont,hsm,hInv,
-    hc.isEmbedding,⟨ρ⟩⟩
+  exact ⟨Completion B, inferInstance, inferInstance, inferInstance, inferInstance,
+    inferInstance, inferInstance, inferInstance, hP, f.toAlgebra, act, hcont, hsm, hInv,
+    hc.isEmbedding, ⟨ρ⟩⟩
 
 end ScottishTwenty.Ordered
 end

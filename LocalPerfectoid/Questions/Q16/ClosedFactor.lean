@@ -24,7 +24,7 @@ variable (F : Type) [NontriviallyNormedField F] [IsUltrametricDist F] [CompleteS
     [IsTopologicalRing R] [CompleteSpace R] [T0Space R] [IsHuberRing R]
     {P : TauCeti.Huber.Pair R} {hP : IsSheafyForEveryPresentation P.plus}
 
-theorem maps_vanish (f : ofPair P hP ⟶ chart F p T) (g : C(T,F))
+theorem maps_vanish (f : ofPair P hP ⟶ chart F p T) (g : C(T, F))
     (hg : ∀ x, g ((points F p T).symm (f.hom.base x)) = 0) :
     (ofPairHomEquiv (sheafy F p T) hP f).toRingHom g = 0 := by
   let φ := ofPairHomEquiv (sheafy F p T) hP f
@@ -45,7 +45,7 @@ theorem maps_vanish (f : ofPair P hP ⟶ chart F p T) (g : C(T,F))
     exact hh.symm.trans (map_zero _)
   rw [Metric.mem_closure_iff]
   intro ε he
-  let U := g ⁻¹' Metric.closedBall 0 (ε/2)
+  let U := g ⁻¹' Metric.closedBall 0 (ε / 2)
   have hu : IsClopen U := (IsUltrametricDist.isClopen_closedBall _
     (half_pos he).ne').preimage g.continuous
   have hm (x) : (points F p T).symm (f.hom.base x) ∈ U := by
@@ -55,25 +55,25 @@ theorem maps_vanish (f : ofPair P hP ⟶ chart F p T) (g : C(T,F))
   have hunit : IsUnit (φ.toRingHom (chi F hu)) := by
     apply (isUnit_iff_forall_mem_spa_notMem_supp _ P.isRingOfIntegralElements _).mpr
     intro v hv
-    suffices hh : chi F hu ∉ (φ.spaComap ⟨v,hv⟩).val.supp by
-      rw [Pair.Hom.spaComap_val,supp_comap,Ideal.mem_comap] at hh
+    suffices hh : chi F hu ∉ (φ.spaComap ⟨v, hv⟩).val.supp by
+      rw [Pair.Hom.spaComap_val, supp_comap, Ideal.mem_comap] at hh
       exact hh
-    rw [hφ,point_mem_supp,chi_apply,ite_eq_left (hm _)]
+    rw [hφ, point_mem_supp, chi_apply, ite_eq_left (hm _)]
     exact one_ne_zero
-  refine ⟨g * chi F hu,?_,?_⟩
+  refine ⟨g * chi F hu, ?_, ?_⟩
   · change φ.toRingHom _ = φ.toRingHom g
     apply hunit.mul_right_cancel
-    rw [← map_mul,mul_assoc,chi_mul,map_mul]
+    rw [← map_mul, mul_assoc, chi_mul, map_mul]
   · rw [dist_zero_left]
     refine lt_of_le_of_lt ((ContinuousMap.norm_le _ (half_pos he).le).mpr ?_) (half_lt_self he)
     intro t
-    rw [mul_apply,chi_apply]
+    rw [mul_apply, chi_apply]
     split
     · rename_i ht
-      simpa using (show g t ∈ Metric.closedBall 0 (ε/2) from ht)
+      simpa using (show g t ∈ Metric.closedBall 0 (ε / 2) from ht)
     · simp [(half_pos he).le]
 
-variable {S : Type} [TopologicalSpace S] [CompactSpace S] (i : C(S,T))
+variable {S : Type} [TopologicalSpace S] [CompactSpace S] (i : C(S, T))
     (hi : Function.Injective i)
 include hi
 
@@ -86,13 +86,13 @@ theorem mono_restriction (hs : Function.Surjective (pull F i).toRingHom)
   have he := congrArg (ofPairHomEquiv (sheafy F p T) hP) h
   rw [ofPairHomEquiv_comp (sheafy F p T) (sheafy F p S) hP,
     ofPairHomEquiv_comp (sheafy F p T) (sheafy F p S) hP,
-    ProfiniteChart.map,ofPairHomEquiv_comapOfPair] at he
+    ProfiniteChart.map, ofPairHomEquiv_comapOfPair] at he
   apply Pair.Hom.ext
   apply RingHom.ext
   intro g
-  obtain ⟨t,rfl⟩ := hs g
+  obtain ⟨t, rfl⟩ := hs g
   have hh := congrArg (fun ψ ↦ ψ.toRingHom t) he
-  rw [Pair.Hom.toRingHom_comp,Pair.Hom.toRingHom_comp] at hh
+  rw [Pair.Hom.toRingHom_comp, Pair.Hom.toRingHom_comp] at hh
   exact hh
 
 theorem closed_factor (f : ofPair P hP ⟶ chart F p T)
@@ -103,13 +103,13 @@ theorem closed_factor (f : ofPair P hP ⟶ chart F p T)
     intro a ha
     apply maps_vanish F p f
     intro x
-    obtain ⟨z,hz⟩ := hf x
+    obtain ⟨z, hz⟩ := hf x
     rw [← hz]
     exact DFunLike.congr_fun (RingHom.mem_ker.mp ha) z
-  let α := (pull F i).toRingHom.liftOfSurjective (pull_surjective F i hi) ⟨φ.toRingHom,hker⟩
+  let α := (pull F i).toRingHom.liftOfSurjective (pull_surjective F i hi) ⟨φ.toRingHom, hker⟩
   have e (a) : α ((pull F i).toRingHom a) = φ.toRingHom a :=
     RingHom.liftOfSurjective_comp_apply _ _ _ _
-  let ψ : Pair.Hom (pair C(S,F)) P := {
+  let ψ : Pair.Hom (pair C(S, F)) P := {
     toRingHom := α
     continuous_toRingHom := by
       apply ((pull_open F i hi).isQuotientMap (pull F i).continuous_toRingHom
@@ -117,19 +117,19 @@ theorem closed_factor (f : ofPair P hP ⟶ chart F p T)
       rw [show α ∘ (pull F i).toRingHom = φ.toRingHom from funext e]
       exact φ.continuous_toRingHom
     map_mem_plus u hu := by
-      obtain ⟨a,ha,rfl⟩ := pull_integral F i hi hu
+      obtain ⟨a, ha, rfl⟩ := pull_integral F i hi hu
       rw [e]
       exact φ.map_mem_plus a ha }
   let g := comapOfPair (sheafy F p S) hP ψ
   have he : g ≫ ProfiniteChart.map F p i = f := by
     apply (ofPairHomEquiv (sheafy F p T) hP).injective
     unfold g
-    rw [ofPairHomEquiv_comp (sheafy F p T) (sheafy F p S) hP,ProfiniteChart.map,
-      ofPairHomEquiv_comapOfPair,ofPairHomEquiv_comapOfPair]
+    rw [ofPairHomEquiv_comp (sheafy F p T) (sheafy F p S) hP, ProfiniteChart.map,
+      ofPairHomEquiv_comapOfPair, ofPairHomEquiv_comapOfPair]
     apply Pair.Hom.ext
     rw [Pair.Hom.toRingHom_comp]
     exact RingHom.ext e
-  exact ⟨g,he,fun g' hg' ↦ mono_restriction F p i (pull_surjective F i hi) _ _
+  exact ⟨g, he, fun g' hg' ↦ mono_restriction F p i (pull_surjective F i hi) _ _
     (hg'.trans he.symm)⟩
 
 end ScottishSixteen.ProfiniteChart

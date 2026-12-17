@@ -39,7 +39,7 @@ theorem unique [IsReduced P] (f g : B →+* P) (he : ∀ c, f (j c) = g (j c)) :
   let q := RingHom.ker (u.comp j)
   have : q.IsPrime := RingHom.ker_isPrime _
   have he' (c : C) : u (j c) = v (j c) := congrArg k (he c)
-  obtain ⟨s,a,hs,ha⟩ := h.scalar q x
+  obtain ⟨s, a, hs, ha⟩ := h.scalar q x
   have hr (w : B →+* Q.val.ResidueField) (hw : ∀ c, u (j c) = w (j c)) :
       u (j s) * w x = u (j a) := by
     have hl : q.map j ≤ RingHom.ker w := Ideal.map_le_iff_le_comap.mpr
@@ -47,22 +47,22 @@ theorem unique [IsReduced P] (f g : B →+* P) (he : ∀ c, f (j c) = g (j c)) :
     have hz : w (j s * x - j a) = 0 :=
       (Ideal.IsPrime.isRadical (RingHom.ker_isPrime w))
         (Ideal.radical_mono hl ha)
-    rw [map_sub,map_mul,sub_eq_zero] at hz
-    rwa [hw s,hw a]
+    rw [map_sub, map_mul, sub_eq_zero] at hz
+    rwa [hw s, hw a]
   exact mul_left_cancel₀ (show u (j s) ≠ 0 from hs) ((hr u fun _ ↦ rfl).trans (hr v he').symm)
 
 include h in
 theorem scalar_map {D : Type} [CommRing D] [Algebra P D] (f : B →+* D) (e : C →+* P)
     (he : ∀ c, f (j c) = algebraMap P D (e c))
     (x : B) (Q : Ideal P) [Q.IsPrime] : ScalarFibre Q (f x) := by
-  obtain ⟨s,a,hs,m,hm⟩ := h.scalar (Q.comap e) x
-  refine ⟨e s,e a,hs,m,?_⟩
+  obtain ⟨s, a, hs, m, hm⟩ := h.scalar (Q.comap e) x
+  refine ⟨e s, e a, hs, m, ?_⟩
   have hl : (Q.comap e).map j ≤ (Q.map (algebraMap P D)).comap f :=
     Ideal.map_le_iff_le_comap.mpr (fun c hc ↦ by
-      rw [Ideal.mem_comap,Ideal.mem_comap,he]
+      rw [Ideal.mem_comap, Ideal.mem_comap, he]
       exact Ideal.mem_map_of_mem _ hc)
   have hz := hl hm
-  rw [Ideal.mem_comap,map_pow,map_sub,map_mul,he,he] at hz
+  rw [Ideal.mem_comap, map_pow, map_sub, map_mul, he, he] at hz
   exact hz
 
 include h in
@@ -93,7 +93,7 @@ theorem lift (hs : SwanSeminormal P) (f : C →+* P) :
     intro x y hxy
     apply SwanAscent.faithful
     funext Q
-    let q : PrimeSpectrum P := ⟨Q.val,Q.property⟩
+    let q : PrimeSpectrum P := ⟨Q.val, Q.property⟩
     have : q.asIdeal.IsPrime := q.isPrime
     exact (algebraMap q.asIdeal.ResidueField (L q)).injective
       (congrArg (fun z : R ↦ z.val q) hxy)
@@ -103,19 +103,20 @@ theorem lift (hs : SwanSeminormal P) (f : C →+* P) :
   choose z hz using fun x ↦ integral_descent hi hs (t x) (h.scalar_map t f ht x)
   let g : B →+* P :=
     { toFun := z
-      map_one' := hi (by rw [hz,map_one,map_one])
-      map_zero' := hi (by rw [hz,map_zero,map_zero])
-      map_add' := fun x y ↦ hi (by rw [hz,map_add,map_add,hz,hz])
-      map_mul' := fun x y ↦ hi (by rw [hz,map_mul,map_mul,hz,hz]) }
+      map_one' := hi (by rw [hz, map_one, map_one])
+      map_zero' := hi (by rw [hz, map_zero, map_zero])
+      map_add' := fun x y ↦ hi (by rw [hz, map_add, map_add, hz, hz])
+      map_mul' := fun x y ↦ hi (by rw [hz, map_mul, map_mul, hz, hz]) }
   have hg : g.comp j = f := RingHom.ext fun c ↦ hi ((hz (j c)).trans (ht c))
-  exact ⟨g,hg,fun u hu ↦ h.unique u g fun c ↦ DFunLike.congr_fun (hu.trans hg.symm) c⟩
+  exact ⟨g, hg, fun u hu ↦ h.unique u g fun c ↦ DFunLike.congr_fun (hu.trans hg.symm) c⟩
 
 theorem algebra_lift {A : Type} [CommRing A] [Algebra A C] [Algebra A B] [Algebra A P]
     {e : C →ₐ[A] B} (he : Subintegral e.toRingHom) (hs : SwanSeminormal P)
     (f : C →ₐ[A] P) : ∃ g : B →ₐ[A] P, ∀ c, g (e c) = f c := by
-  obtain ⟨g,hg,_⟩ := he.lift hs f.toRingHom
+  obtain ⟨g, hg, _⟩ := he.lift hs f.toRingHom
   have hv (c : C) : g (e c) = f c := DFunLike.congr_fun hg c
-  exact ⟨{g with commutes' := fun a ↦ by change g (algebraMap A B a) = _;rw [← e.commutes,hv,f.commutes]},hv⟩
+  exact ⟨{g with commutes' := fun a ↦ by change g (algebraMap A B a) = _; rw
+                                           [← e.commutes, hv, f.commutes]}, hv⟩
 
 end Subintegral
 end ScottishTwenty

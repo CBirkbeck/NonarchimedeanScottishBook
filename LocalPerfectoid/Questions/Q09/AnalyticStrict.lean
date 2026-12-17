@@ -52,7 +52,7 @@ theorem strict_of_complete (hA : Ideal.span {x : A | IsTopologicallyNilpotent x}
   have := metrizable (A := D)
   refine ⟨H, hp, hq, ?_, ?_⟩
   · let := (l.prod r).toAlgebra
-    have : ContinuousConstSMul A (B × C) := ⟨fun a => continuous_const.mul continuous_id⟩
+    have : ContinuousConstSMul A (B × C) := ⟨fun a ↦ continuous_const.mul continuous_id⟩
     let F := Algebra.linearMap A (B × C)
     have he : (F : A → B × C) = l.prod r := rfl
     have hc : Continuous F := hl.prodMk hr
@@ -60,13 +60,13 @@ theorem strict_of_complete (hA : Ideal.span {x : A | IsTopologicallyNilpotent x}
     refine ⟨isEmbedding_iff_isStrictMap_injective.mpr ⟨?_, ?_⟩, hcl⟩
     · rw [← he]
       exact isStrictMap_of_isClosed_range hA F hc.continuousAt hcl
-    · exact fun _ _ e => H.sep _ _ (congrArg Prod.fst e) (congrArg Prod.snd e)
+    · exact fun _ _ e ↦ H.sep _ _ (congrArg Prod.fst e) (congrArg Prod.snd e)
   · let := l.toAlgebra
     let := r.toAlgebra
     let := (p.comp l).toAlgebra
     have : ContinuousSMul A B := ⟨(hl.comp continuous_fst).mul continuous_snd⟩
     have : ContinuousSMul A C := ⟨(hr.comp continuous_fst).mul continuous_snd⟩
-    have : ContinuousConstSMul A D := ⟨fun a => continuous_const.mul continuous_id⟩
+    have : ContinuousConstSMul A D := ⟨fun a ↦ continuous_const.mul continuous_id⟩
     let G : (B × C) →ₗ[A] D :=
       { toFun := delta p q
         map_add' := by
@@ -80,8 +80,8 @@ theorem strict_of_complete (hA : Ideal.span {x : A | IsTopologicallyNilpotent x}
     have hc : Continuous G := (hp.comp continuous_fst).sub (hq.comp continuous_snd)
     apply isOpenMap hA G _ hc.continuousAt
     intro d
-    obtain ⟨b,c,hbc⟩ := H.diff d
-    exact ⟨(b,c),hbc⟩
+    obtain ⟨b, c, hbc⟩ := H.diff d
+    exact ⟨(b, c), hbc⟩
 
 end Complete
 

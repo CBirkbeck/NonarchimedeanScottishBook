@@ -28,8 +28,6 @@ variable {B C : Type} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
 local notation "F" => spaComapTopHom θ hθ hθp
 local notation "V⁻" => Functor.obj (Opens.map F)
 
-
-
 open Opposite
 
 private theorem iso_on_image {X Y : TopCat.{0}} {D : Type 1} [Category.{0} D]
@@ -47,22 +45,22 @@ private theorem iso_on_image {X Y : TopCat.{0}} {D : Type 1} [Category.{0} D]
   have hB : Opens.IsBasis (Set.range (fun i : I ↦ i.val)) := by
     rw [Opens.isBasis_iff_nbhd]
     intro V x hx
-    obtain ⟨Z,hZ,hxZ,hZV⟩ := Opens.isBasis_iff_nbhd.mp hU
-      (show g x ∈ hg.functor.obj V from ⟨x,hx,rfl⟩)
+    obtain ⟨Z, hZ, hxZ, hZV⟩ := Opens.isBasis_iff_nbhd.mp hU
+      (show g x ∈ hg.functor.obj V from ⟨x, hx, rfl⟩)
     let T := (Opens.map g).obj Z
     have ht : hg.functor.obj T = Z := by
       apply le_antisymm
-      · rintro _ ⟨y,hy,rfl⟩
+      · rintro _ ⟨y, hy, rfl⟩
         exact hy
       · intro z hz
-        obtain ⟨y,_,rfl⟩ := hZV hz
-        exact ⟨y,hz,rfl⟩
-    refine ⟨T,⟨⟨T,ht.symm ▸ hZ⟩,rfl⟩,hxZ,?_⟩
+        obtain ⟨y, _, rfl⟩ := hZV hz
+        exact ⟨y, hz, rfl⟩
+    refine ⟨T, ⟨⟨T, ht.symm ▸ hZ⟩, rfl⟩, hxZ, ?_⟩
     intro y hy
-    obtain ⟨t,ht,he⟩ := hZV hy
+    obtain ⟨t, ht, he⟩ := hZV hy
     exact hg.injective he ▸ ht
   have : IsIso β := TopCat.Sheaf.isIso_iff_isIso_basis hB fun i ↦
-    h _ i.property (by rintro _ ⟨y,_,rfl⟩;exact ⟨y,rfl⟩)
+    h _ i.property (by rintro _ ⟨y, _, rfl⟩; exact ⟨y, rfl⟩)
   have hβ := (TopCat.Sheaf.forget D X).map_isIso β
   have : IsIso β.hom := hβ
   exact inferInstanceAs (IsIso (β.hom.app (op W)))
@@ -70,7 +68,6 @@ private theorem iso_on_image {X Y : TopCat.{0}} {D : Type 1} [Category.{0} D]
 variable {A : Type} [NormedCommRing A] [IsUltrametricDist A] [IsTateRing A]
 variable (P : ℕ → PairOfDefinition A) (v : ℕ → A →+* B) (hc : ∀ n, Continuous (v n))
     (hp : ∀ n a, a ∈ powerBoundedSubring A → v n a ∈ S.plus)
-
 
 /-- The actual morphism of pre-adic spaces is an open immersion whenever
 the chart is open on points and has local finite-stage approximation. -/
@@ -81,16 +78,17 @@ theorem chart_open_immersion [IsStablyUniform C] (hr : IsSheafyForEveryPresentat
     (hl : LocallyApproximable S hs Q hQ P v hc hp) :
     PreAdicSpace.IsOpenImmersion
       (presentationLimitPreAdicSpaceComap θ hθ hθp
-        R.isRingOfIntegralElements.isPowerBounded_of_mem S.isRingOfIntegralElements.isPowerBounded_of_mem
+        R.isRingOfIntegralElements.isPowerBounded_of_mem
+        S.isRingOfIntegralElements.isPowerBounded_of_mem
         hW hQ (hs.isSheaf Q hQ)) := by
   unfold PreAdicSpace.IsOpenImmersion
   rw [presentationLimitPreAdicSpaceComap_toHom]
-  refine ⟨hi,fun U ↦ ?_⟩
+  refine ⟨hi, fun U ↦ ?_⟩
   have hB : Opens.IsBasis (spaRationalOpens R.plus) := by
     rw [Opens.isBasis_iff_nbhd]
     intro V x hx
-    obtain ⟨q,hq,hx',hV⟩ := exists_presentation_mem_spaBasicOpen_le W hx
-    exact ⟨_,spaBasicOpen_mem_spaRationalOpens hq,hx',hV⟩
+    obtain ⟨q, hq, hx', hV⟩ := exists_presentation_mem_spaBasicOpen_le W hx
+    exact ⟨_, spaBasicOpen_mem_spaRationalOpens hq, hx', hV⟩
   apply iso_on_image F hi (presentationLimitPresheaf W R.plus) (presentationLimitPresheaf Q S.plus)
     (hr.isSheaf W hW) (hs.isSheaf Q hQ) (presentationLimitPresheafComap θ hθ hθp
       S.isRingOfIntegralElements.isPowerBounded_of_mem (hs.isSheaf Q hQ))
@@ -99,13 +97,13 @@ theorem chart_open_immersion [IsStablyUniform C] (hr : IsSheafyForEveryPresentat
   rw [presentationLimitPresheafComap_app]
   let m := presentationLimitComap (P := W) (P' := Q) θ hθ hθp
     S.isRingOfIntegralElements.isPowerBounded_of_mem (hs.isSheaf Q hQ) V
-  obtain ⟨hcl,ho⟩ := chart_rational R S hs W hW Q hQ θ hθ hθp P v hc hp hr
+  obtain ⟨hcl, ho⟩ := chart_rational R S hs W hW Q hQ θ hθ hθp P v hc hp hr
     u huc hup he hi.isInducing hl hV hs'
   have hm : IsIso m := by
     apply (ObjectProperty.isIso_hom_iff m).mp
     have : IsIso ((forget₂ _root_.TopCommRingCat TopCat).map m.hom) :=
       (TopCat.isIso_iff_isHomeomorph _).mpr (isHomeomorph_iff_isEmbedding_surjective.mpr
-        ⟨hcl.isEmbedding,ho⟩)
+        ⟨hcl.isEmbedding, ho⟩)
     exact isIso_of_reflects_iso m.hom (forget₂ _root_.TopCommRingCat TopCat)
   dsimp only [m] at hm
   infer_instance

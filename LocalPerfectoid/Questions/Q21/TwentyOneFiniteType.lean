@@ -40,24 +40,24 @@ theorem sheafy_D_pair (P : Pair (D p c i)) : IsSheafyForEveryPresentation P.plus
 
 section Pairs
 
-variable [CharP K p] (s : K) (hs : IsUnit s) (he : c = s^p)
+variable [CharP K p] (s : K) (hs : IsUnit s) (he : c = s ^ p)
 
 omit [CompleteSpace K] in
 include hs he in
 /-- For any choice of plus ring downstairs, the integral closure upstairs
 makes the consecutive transition finite étale as a map of Huber pairs. -/
 theorem next_pair (S : Pair (D p c i)) :
-    ∃ (T : Pair (D p c (i+1))) (f : S.Hom T),
-      f.toRingHom = incl p c i (i+1) (Nat.le_succ i) ∧ f.IsFiniteEtale := by
-  let φ := incl p c i (i+1) (Nat.le_succ i)
+    ∃ (T : Pair (D p c (i + 1))) (f : S.Hom T),
+      f.toRingHom = incl p c i (i + 1) (Nat.le_succ i) ∧ f.IsFiniteEtale := by
+  let φ := incl p c i (i + 1) (Nat.le_succ i)
   let := φ.toAlgebra
-  obtain ⟨hfin,_,het⟩ := incl_etale p c i (i+1) (Nat.le_succ i) (level_etale p c i s hs he)
-  have hcont : ContinuousSMul (D p c i) (D p c (i+1)) :=
-    continuousSMul_of_algebraMap _ _ (incl_continuous p c i (i+1) (Nat.le_succ i))
-  have : (uniformity (D p c (i+1))).IsCountablyGenerated :=
+  obtain ⟨hfin, _, het⟩ := incl_etale p c i (i + 1) (Nat.le_succ i) (level_etale p c i s hs he)
+  have hcont : ContinuousSMul (D p c i) (D p c (i + 1)) :=
+    continuousSMul_of_algebraMap _ _ (incl_continuous p c i (i + 1) (Nat.le_succ i))
+  have : (uniformity (D p c (i + 1))).IsCountablyGenerated :=
     IsUniformAddGroup.uniformity_countably_generated
-  have : IsModuleTopology (D p c i) (D p c (i+1)) :=
-    IsTateRing.isModuleTopology (A := D p c i) (M := D p c (i+1))
+  have : IsModuleTopology (D p c i) (D p c (i + 1)) :=
+    IsTateRing.isModuleTopology (A := D p c i) (M := D p c (i + 1))
   exact ⟨S.finiteAlgebra _, Pair.finiteAlgebra.algebraHom S _,
     (Pair.finiteAlgebra.algebraHom_toRingHom S _).trans (RingHom.algebraMap_toAlgebra φ),
     Pair.finiteAlgebra.isFiniteEtale_algebraHom S _⟩
@@ -69,14 +69,14 @@ full subring of power-bounded elements. -/
 theorem finite_etale_pairs (S₀ : Pair (D p c 0)) :
     ∃ S : ∀ n, Pair (D p c n), S 0 = S₀ ∧
     (∀ n, IsSheafyForEveryPresentation (S n).plus) ∧
-    (∀ n, ∃ f : (S n).Hom (S (n+1)),
-      f.toRingHom = incl p c n (n+1) (Nat.le_succ n) ∧ f.IsFiniteEtale) ∧
+    (∀ n, ∃ f : (S n).Hom (S (n + 1)),
+      f.toRingHom = incl p c n (n + 1) (Nat.le_succ n) ∧ f.IsFiniteEtale) ∧
     ∀ n, ∃ g : (S n).Hom (Pair.powerBounded (A p c)), g.toRingHom = inclA p c n := by
   choose T hT using fun n (S : Pair (D p c n)) ↦ next_pair p c n s hs he S
   let S := Nat.rec (motive := fun n ↦ Pair (D p c n)) S₀ T
-  refine ⟨S,rfl,fun n ↦ sheafy_D_pair p c n (S n),fun n ↦ hT n (S n),?_⟩
+  refine ⟨S, rfl, fun n ↦ sheafy_D_pair p c n (S n), fun n ↦ hT n (S n), ?_⟩
   intro n
-  refine ⟨⟨inclA p c n, inclA_continuous p c n, ?_⟩,rfl⟩
+  refine ⟨⟨inclA p c n, inclA_continuous p c n, ?_⟩, rfl⟩
   intro a ha
   rw [Pair.powerBounded_plus, mem_powerBoundedSubring]
   exact ((S n).isRingOfIntegralElements.isPowerBounded_of_mem ha).map_of_isTateRing

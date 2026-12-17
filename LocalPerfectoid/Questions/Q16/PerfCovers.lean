@@ -19,7 +19,7 @@ theorem v_cover_iff {T : Space p} (S : Sieve T) :
         ∃ (ι : Type) (_ : Finite ι) (Y : ι → Aff p) (f : ∀ i, Y i ⟶ U),
           (∀ i, S ((affine p).map (f i) ≫ a)) ∧
           ∀ x, ∃ i, x ∈ Set.range (ptMap (f i)) :=
-  ⟨fun h U a ↦ (cover_iff _ _).mp (h U a),fun h U a ↦ (cover_iff _ _).mpr (h U a)⟩
+  ⟨fun h U a ↦ (cover_iff _ _).mp (h U a), fun h U a ↦ (cover_iff _ _).mpr (h U a)⟩
 
 /-- Open covers and the affine finite jointly surjective pro-étale
 families generate the full pro-étale topology. -/
@@ -32,21 +32,21 @@ theorem pro_generated (K : GrothendieckTopology (Space p)) :
         (Sieve.ofArrows _ f).functorPushforward (affine p) ∈ K _ := by
   rw [pro_generators]
   constructor
-  · rintro ⟨h,k⟩
-    refine ⟨h,?_⟩
+  · rintro ⟨h, k⟩
+    refine ⟨h, ?_⟩
     intro X ι hι Y f hf hc
     apply k
     exact (GrothendieckTopology.mem_sInf _ _).mpr fun _ hJ ↦ hJ X ι hι Y f hf hc
-  · rintro ⟨h,k⟩
-    refine ⟨h,?_⟩
+  · rintro ⟨h, k⟩
+    refine ⟨h, ?_⟩
     have : (affine p).IsCoverDense K := by
       constructor
       intro T
       apply h
       intro x
-      obtain ⟨X,i,hi,hx⟩ := T.cover x
+      obtain ⟨X, i, hi, hx⟩ := T.cover x
       let j : (affine p).obj X ⟶ T := i
-      exact ⟨_,j,Presieve.in_coverByImage (affine p) j,hi,hx⟩
+      exact ⟨_, j, Presieve.in_coverByImage (affine p) j, hi, hx⟩
     have hp : proTopology p ≤ (affine p).restrictedTopology K := by
       apply sInf_le
       exact fun X ι hι Y f hf hc ↦ Functor.mem_restrictedTopology_iff.mpr (k X ι hι Y f hf hc)

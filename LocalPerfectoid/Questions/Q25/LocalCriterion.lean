@@ -25,10 +25,10 @@ include hf in
 /-- Pointwise approximation by fractions of arbitrary depth detects the
 bounded test on the original reduction, even for a noninjective self-map. -/
 theorem path_iff : PathPowers σ p ↔ Condition hA f p := by
-  refine ⟨fun H ↦ ?_,path_powers hA f p⟩
+  refine ⟨fun H ↦ ?_, path_powers hA f p⟩
   apply (Stable.affinoid_iff p hA f hf).mp
   have := hA.isNoetherianRing
-  obtain ⟨n,hn⟩ := stabilizes f
+  obtain ⟨n, hn⟩ := stabilizes f
   have := hA.isClosed_ideal (equations f n)
   have := nontrivial f n
   have := reduced f n

@@ -35,7 +35,7 @@ theorem value_send (a : pRep p A ⟶ (sheaf (proTopology p)).obj P) :
 theorem send_comp (g : A ⟶ B) (a : pRep p B ⟶ (sheaf (proTopology p)).obj P) :
     send (pMap p g ≫ a) = vMap p g ≫ send a := by
   apply value.injective
-  rw [value_send,value_comp,value_comp,value_send]
+  rw [value_send, value_comp, value_comp, value_send]
   exact (compare P).naturality_apply _ _
 
 theorem send_map (u : rep A ⟶ P) :
@@ -59,13 +59,13 @@ theorem send_covers : Covers T (fun i ↦ send (v i)) := by
     Presheaf.isLocallySurjective_of_isLocallySurjective_fac _ to_compare
   have := Presheaf.isLocallySurjective_of_le (pro_le_v p) _ (locally_surjective v)
   intro X x
-  obtain ⟨J,hJ,Z,q,hq,hc⟩ := Site.finite_of_mem (underlying p)
+  obtain ⟨J, hJ, Z, q, hq, hc⟩ := Site.finite_of_mem (underlying p)
     (Presheaf.imageSieve_mem (vTopology p) (atlasMap v ≫ compare P) (U := op X) (value x))
-  refine ⟨J,hJ,Z,q,?_,hc⟩
+  refine ⟨J, hJ, Z, q, ?_, hc⟩
   intro j
-  obtain ⟨⟨i,⟨t⟩⟩,ht⟩ := hq j
-  refine ⟨i,t,value.injective ?_⟩
-  rw [value_comp,← send_comp,value_send]
+  obtain ⟨⟨i, ⟨t⟩⟩, ht⟩ := hq j
+  refine ⟨i, t, value.injective ?_⟩
+  rw [value_comp, ← send_comp, value_send]
   exact ht.symm
 
 theorem send_injective
@@ -80,8 +80,8 @@ theorem send_injective
     (Presheaf.imageSieve_mem (proTopology p) (atlasMap v) (U := op A) (value x))
     (Presheaf.imageSieve_mem (proTopology p) (atlasMap v) (U := op A) (value y))
   apply (((sheaf (proTopology p)).obj P).property.isSheafFor _ hc).isSeparatedFor.ext
-  rintro W f ⟨⟨⟨i,⟨u⟩⟩,hu⟩,⟨⟨j,⟨w⟩⟩,hw⟩⟩
-  rw [← value_comp,← value_comp]
+  rintro W f ⟨⟨⟨i, ⟨u⟩⟩, hu⟩, ⟨⟨j, ⟨w⟩⟩, hw⟩⟩
+  rw [← value_comp, ← value_comp]
   have hu' : pMap p f ≫ x = pMap p u ≫ v i := by
     apply value.injective
     rw [value_comp]
@@ -90,25 +90,25 @@ theorem send_injective
     apply value.injective
     rw [value_comp]
     exact hw.symm
-  rw [hu',hw']
+  rw [hu', hw']
   apply congrArg value
   apply h
-  rw [← send_comp,← send_comp,← hu',← hw',send_comp,send_comp,e]
+  rw [← send_comp, ← send_comp, ← hu', ← hw', send_comp, send_comp, e]
 
 omit [EffectiveEpiFamily (fun i ↦ pRep p (T i)) v]
 
 theorem Diamond.to_v (h : Diamond ((sheaf (proTopology p)).obj P))
     (hi : ∀ A, Function.Injective (send (P := P) (A := A))) :
     Perf.Diamond ((sheaf (vTopology p)).obj P) := by
-  obtain ⟨ι,T,u,hc,hk⟩ := h
-  refine ⟨ι,T,fun i ↦ send (u i),send_covers u,?_⟩
+  obtain ⟨ι, T, u, hc, hk⟩ := h
+  refine ⟨ι, T, fun i ↦ send (u i), send_covers u, ?_⟩
   intro i j
-  obtain ⟨R,s,t,hs,ht,f,g⟩ := hk i j
-  refine ⟨R,s,t,hs,ht,?_,?_⟩
+  obtain ⟨R, s, t, hs, ht, f, g⟩ := hk i j
+  refine ⟨R, s, t, hs, ht, ?_, ?_⟩
   · intro X q
-    rw [← send_comp,← send_comp,f X q]
+    rw [← send_comp, ← send_comp, f X q]
   · intro X a b he
-    rw [← send_comp,← send_comp] at he
+    rw [← send_comp, ← send_comp] at he
     exact g X a b (hi _ he)
 
 end ScottishSixteen.Support.Perf.Etale

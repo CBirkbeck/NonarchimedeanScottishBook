@@ -28,11 +28,12 @@ theorem omitted_agreement {Y : Sheaf (vTopology p) (Type 1)}
   have hfull := strict_separation.2.2.2 _ h (he.realized (h (omitted_ideal.fin finite_empty)))
   have htop : vMap p (inc p F univ) ≫ a = vMap p (inc p F univ) ≫ b :=
     hfull (mem_univ univ)
-  obtain ⟨k,hk⟩ := probe_factor p F (𝟙 (profinite p F K)) (A := univ)
+  obtain ⟨k, hk⟩ := probe_factor p F (𝟙 (profinite p F K)) (A := univ)
     (fun _ _ _ ↦ mem_univ _)
   have h' := congrArg (vMap p k ≫ ·) htop
   unfold vMap at h'
-  rwa [section_comp_assoc,section_comp_assoc,hk,section_id,Category.id_comp,Category.id_comp] at h'
+  rwa [section_comp_assoc, section_comp_assoc, hk, section_id, Category.id_comp,
+    Category.id_comp] at h'
 
 include hl hr in
 theorem projection_universal :
@@ -41,37 +42,37 @@ theorem projection_universal :
   have po := action_pushout p F omitted
   have he : σ ≫ project F p omitted = project F p omitted := by
     apply (OpenGlue.po (j F p omitted) (k F p omitted)).hom_ext
-    · rw [← Category.assoc,hl,sheet_project,sheet_project]
-    · rw [← Category.assoc,hr,sheet_project,sheet_project]
-  refine ⟨by rw [← (space p).map_comp,he],?_⟩
+    · rw [← Category.assoc, hl, sheet_project, sheet_project]
+    · rw [← Category.assoc, hr, sheet_project, sheet_project]
+  refine ⟨by rw [← (space p).map_comp, he], ?_⟩
   rintro Y ⟨M⟩ f hf
   let u := (space p).map (sheet F p omitted false) ≫ f
   have h' : (space p).map (sheet F p omitted true) ≫ f = u := by
-    rw [← hl,(space p).map_comp,Category.assoc,hf]
+    rw [← hl, (space p).map_comp, Category.assoc, hf]
   have hc : (space p).map (j F p omitted) ≫ u = (space p).map (k F p omitted) ≫ u := by
     unfold u
-    rw [← Category.assoc,po.w,Category.assoc,h']
+    rw [← Category.assoc, po.w, Category.assoc, h']
   have hab := omitted_agreement p F M _ _ ((overlap_agreement p F omitted omitted_ideal u).mp hc)
   let g := fromLeft p F u
   have hg : (space p).map (ProfiniteChart.map F p Twisted.coord) ≫ g = u := by
     apply double_ext p F
     · change (space p).map (ProfiniteChart.map F p left) ≫ _ = _
-      erw [← Category.assoc,← (space p).map_comp,← map_comp,
+      erw [← Category.assoc, ← (space p).map_comp, ← map_comp,
         show Twisted.coord.comp left = ContinuousMap.id K from ContinuousMap.ext coord_left,
-        map_id,(space p).map_id,Category.id_comp]
+        map_id, (space p).map_id, Category.id_comp]
     · change (space p).map (ProfiniteChart.map F p right) ≫ _ = _
-      erw [← Category.assoc,← (space p).map_comp,← map_comp,
+      erw [← Category.assoc, ← (space p).map_comp, ← map_comp,
         show Twisted.coord.comp right = ContinuousMap.id K from ContinuousMap.ext coord_right,
-        map_id,(space p).map_id,Category.id_comp]
+        map_id, (space p).map_id, Category.id_comp]
       exact hab
-  refine ⟨g,?_,?_⟩
+  refine ⟨g, ?_, ?_⟩
   · apply po.hom_ext
-    · erw [← Category.assoc,← (space p).map_comp,sheet_project,hg]
-    · erw [← Category.assoc,← (space p).map_comp,sheet_project,hg,h']
+    · erw [← Category.assoc, ← (space p).map_comp, sheet_project, hg]
+    · erw [← Category.assoc, ← (space p).map_comp, sheet_project, hg, h']
   · intro w hw
     have h' := congrArg ((space p).map (probeMap F p omitted) ≫ ·) hw
-    rw [← Category.assoc,← (space p).map_comp,probe_project,(space p).map_id,
-      Category.id_comp,probeMap,(space p).map_comp,Category.assoc] at h'
+    rw [← Category.assoc, ← (space p).map_comp, probe_project, (space p).map_id,
+      Category.id_comp, probeMap, (space p).map_comp, Category.assoc] at h'
     exact h'
 
 end ScottishSixteen.Support.Perf

@@ -18,9 +18,8 @@ variable {A B G : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
 section Topology
 variable [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B]
     (hw : IsPseudoUniformizer (w : A))
-    (hb : (𝓝 (0:B)).HasBasis (fun _ : ℕ ↦ True)
+    (hb : (𝓝 (0 : B)).HasBasis (fun _ : ℕ ↦ True)
       fun n ↦ (awayNhd (parameter B w) B n : Set B))
-
 
 include hb hw in
 /-- The algebraic action remains invariant after uniform completion.
@@ -50,9 +49,9 @@ theorem completed_swan [IsUniform A] (hi : Injective (algebraMap A B))
   let v (s : G) := Completion.extensionHom (k s) (hk s)
   have hv (s : G) : Continuous (v s) := Completion.continuous_extension
   have he (s : G) (x : B) : v s (i x) = i (s • x) := Completion.extensionHom_coe _ _ _
-  obtain ⟨act,hcont,hsm,hInv,he'⟩ := Ordered.complete_action (A := A) G i
+  obtain ⟨act, hcont, hsm, hInv, he'⟩ := Ordered.complete_action (A := A) G i
     Completion.denseRange_coe (fun _ ↦ rfl) v hv he hs hf hclosed
-  exact ⟨f.toAlgebra,act,hcont,hsm,hInv,hclosed.isEmbedding,fun _ ↦ rfl,he'⟩
+  exact ⟨f.toAlgebra, act, hcont, hsm, hInv, hclosed.isEmbedding, fun _ ↦ rfl, he'⟩
 
 variable {p : ℕ} [hp : Fact p.Prime] [IsPerfectoidTateRing p A]
 
@@ -75,7 +74,7 @@ variable {p : ℕ} [hp : Fact p.Prime] [IsPerfectoidTateRing p A] [Algebra.IsInt
 theorem cover_any (G : Type) [Group G] [Fintype G] [MulSemiringAction G B]
     [SMulCommClass G A B] [Algebra.IsInvariant A B G]
     (hi : Injective (algebraMap A B))
-    (hw : IsPseudoUniformizer (w:A)) (hP : PerfectoidCompletion B w p hw) :
+    (hw : IsPseudoUniformizer (w : A)) (hP : PerfectoidCompletion B w p hw) :
     ∃ (P : Type) (_ : CommRing P) (_ : UniformSpace P) (_ : IsUniformAddGroup P)
       (_ : IsTopologicalRing P) (_ : IsTateRing P) (_ : CompleteSpace P) (_ : T2Space P)
       (_ : IsPerfectoidTateRing p P) (_ : Algebra A P) (_ : MulSemiringAction G P)

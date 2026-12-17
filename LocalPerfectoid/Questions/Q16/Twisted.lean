@@ -18,7 +18,6 @@ open ScottishSixteen.Support ScottishSixteen.OpenGlue
 open ScottishSixteen.ProfiniteChart
 open scoped Classical
 
-
 /-- Two sheets over principal points, a single sheet over every other point. -/
 abbrev Double := {z : K × (ℕ → Bool) // ∀ n, z.2 n = true → pt n = z.1}
 
@@ -39,7 +38,7 @@ instance : CompactSpace Double := by
   ext z
   simp [imp_iff_not_or]
 
-def coord : C(Double,K) := ⟨fun z ↦ z.val.1, continuous_fst.comp continuous_subtypeVal⟩
+def coord : C(Double, K) := ⟨fun z ↦ z.val.1, continuous_fst.comp continuous_subtypeVal⟩
 
 def tag (t : K) (n : ℕ) : Bool := decide (pt n = t)
 
@@ -54,11 +53,11 @@ theorem tag_continuous (n : ℕ) : Continuous (fun t ↦ tag t n) := by
   exact ((pt_open n).inter isOpen_const).union
     (isClosed_singleton.isOpen_compl.inter isOpen_const)
 
-def left : C(K,Double) :=
+def left : C(K, Double) :=
   ⟨fun t ↦ ⟨(t, fun _ ↦ false), by simp⟩,
     (continuous_id.prodMk continuous_const).subtype_mk (by simp)⟩
 
-def right : C(K,Double) :=
+def right : C(K, Double) :=
   ⟨fun t ↦ ⟨(t, tag t), by simp [tag]⟩,
     (continuous_id.prodMk (continuous_pi tag_continuous)).subtype_mk (by simp [tag])⟩
 
@@ -122,7 +121,6 @@ theorem covering (z : Double) : left (coord z) = z ∨ right (coord z) = z := by
       simp [tag, he, show z.val.2 m = true by simpa using hn]
     · simp [tag, he, Bool.eq_false_iff.mpr (mt (z.property m) he)]
 
-
 variable (F : Type) [NontriviallyNormedField F] [IsUltrametricDist F] [CompleteSpace F]
     (p : ℕ) [Fact p.Prime] [CharP F p] [TauCeti.Perfectoid.IsPerfectoidField p F]
     (I : Sys)
@@ -167,12 +165,12 @@ theorem involution :
       sheet F p I true ≫ σ = sheet F p I false := by
   have h : Set.range (k F p I).hom.base ⊆ Set.range (j F p I).hom.base := by
     rw [j, AdicSpace.range_ofRestrict]
-    rintro _ ⟨x,rfl⟩
+    rintro _ ⟨x, rfl⟩
     change (ProfiniteChart.map F p swap).hom.base ((j F p I).hom.base x) ∈ overlap F p I
     have hx : (j F p I).hom.base x ∈ overlap F p I := by
       rw [j, AdicSpace.ofRestrict_base_apply]
       exact x.property
-    obtain ⟨z,hz⟩ := (points F p Double).surjective ((j F p I).hom.base x)
+    obtain ⟨z, hz⟩ := (points F p Double).surjective ((j F p I).hom.base x)
     rw [← hz, mem_overlap] at hx
     rw [← hz, map_points, mem_overlap, coord_swap]
     exact hx
@@ -233,7 +231,7 @@ theorem invariant_desc (σ : actionSpace F p I ⟶ actionSpace F p I)
       j F p I ≫ g = k F p I ≫ g := by
   have Z := po (j F p I) (k F p I)
   constructor
-  · rintro ⟨f,⟨hf,rfl⟩,_⟩
+  · rintro ⟨f, ⟨hf, rfl⟩, _⟩
     rw [← Category.assoc, Z.w]
     change (k F p I ≫ sheet F p I true) ≫ f = _
     rw [← hl, Category.assoc, Category.assoc, hf]
@@ -241,13 +239,13 @@ theorem invariant_desc (σ : actionSpace F p I ⟶ actionSpace F p I)
     let f := Z.desc g g h
     have hf : sheet F p I false ≫ f = g := Z.inl_desc ..
     have hf' : sheet F p I true ≫ f = g := Z.inr_desc ..
-    refine ⟨f,⟨Z.hom_ext ?_ ?_, hf⟩, fun v hv ↦ Z.hom_ext ?_ ?_⟩
+    refine ⟨f, ⟨Z.hom_ext ?_ ?_, hf⟩, fun v hv ↦ Z.hom_ext ?_ ?_⟩
     · rw [← Category.assoc, hl, hf, hf']
     · rw [← Category.assoc, hr, hf, hf']
     · exact hv.2.trans hf.symm
     · change sheet F p I true ≫ v = sheet F p I true ≫ f
       rw [hf', ← hl, Category.assoc]
-      obtain ⟨hv,hw⟩ := hv
+      obtain ⟨hv, hw⟩ := hv
       rw [hv, hw]
 
 theorem coord_condition :
@@ -277,7 +275,7 @@ variable {Y : AdicSpace.{0}}
 image lies inside the selected open. -/
 theorem invariant_on (g : chart F p Double ⟶ Y) (h : j F p I ≫ g = k F p I ≫ g)
     {T : Type} [TopologicalSpace T] [CompactSpace T] [T2Space T] [TotallyDisconnectedSpace T]
-    (f : C(T,K)) (hf : ∀ t, f t ∈ locus I) :
+    (f : C(T, K)) (hf : ∀ t, f t ∈ locus I) :
     ProfiniteChart.map F p f ≫ ProfiniteChart.map F p left ≫ g =
       ProfiniteChart.map F p f ≫ ProfiniteChart.map F p right ≫ g := by
   let u := ProfiniteChart.map F p (left.comp f)
@@ -318,7 +316,7 @@ theorem affinoid_agrees (hI : SupportIdeal I) (g : chart F p Double ⟶ ofPair P
   refine congrFun (denseRange_pure.equalizer (ContinuousMap.continuous _)
     (ContinuousMap.continuous _) ?_)
   funext n
-  let f : C(Unit,K) := ContinuousMap.const _ (pt n)
+  let f : C(Unit, K) := ContinuousMap.const _ (pt n)
   have hf : ∀ t, f t ∈ locus I :=
     fun _ ↦ (bar_le_iff hI _).mpr (hI.fin (Set.finite_singleton n))
       (show pt n ∈ bar {n} from Ultrafilter.mem_pure.mpr rfl)
@@ -351,7 +349,7 @@ theorem affinoid_factor (hI : SupportIdeal I) (g : chart F p Double ⟶ ofPair P
   ext a z
   let u := (ofPairHomEquiv hP (sheafy F p Double) g).toRingHom a
   change u (left (coord z)) = u z
-  rcases covering z with hz|hz
+  rcases covering z with hz | hz
   · exact congrArg u hz
   · have H := congrArg (fun ψ ↦ ψ.toRingHom a (coord z)) h'
     rw [TauCeti.Huber.Pair.Hom.toRingHom_comp, TauCeti.Huber.Pair.Hom.toRingHom_comp] at H
@@ -362,7 +360,7 @@ an incomplete presentation. -/
 theorem factor_of_isAffinoid (hI : SupportIdeal I) (hY : Y.obj.isAffinoid)
     (g : chart F p Double ⟶ Y) (h : j F p I ≫ g = k F p I ≫ g) :
     ProfiniteChart.map F p coord ≫ ProfiniteChart.map F p left ≫ g = g := by
-  obtain ⟨A,_,_,_,_,_,_,_,S,P,hP,hs,⟨e⟩⟩ := hY.exists_complete_isSheaf
+  obtain ⟨A, _, _, _, _, _, _, _, S, P, hP, hs, ⟨e⟩⟩ := hY.exists_complete_isSheaf
     (PreAdicSpace.isAdic_iff.mp Y.property).1
   have hS : IsSheafyForEveryPresentation S.plus :=
     (isSheafyForEveryPresentation_iff_isRingOfIntegralElements_and_isSheaf P).mpr
@@ -415,9 +413,9 @@ theorem result (hI : SupportIdeal I) (hp : Set.univ ∉ I) :
       σ ≫ σ = 𝟙 _ ∧ σ ≠ 𝟙 _ ∧ sheet F p I false ≫ σ = sheet F p I true ∧
       sheet F p I true ≫ σ = sheet F p I false ∧
       UniversalQuotient (fun Z ↦ Z.obj.isAffinoid) σ (project F p I) := by
-  obtain ⟨σ,hσ,hl,hr⟩ := involution F p I
+  obtain ⟨σ, hσ, hl, hr⟩ := involution F p I
   exact ⟨action_analytic F p I, action_compact F p I, action_not_quasiSeparated F p I hI hp,
-    σ,hσ,action_nontrivial F p I hp hI σ hl,hl,hr,quotient_affinoid F p I hI σ hl hr⟩
+    σ, hσ, action_nontrivial F p I hp hI σ hl, hl, hr, quotient_affinoid F p I hI σ hl hr⟩
 
 end ScottishSixteen.Twisted
 end

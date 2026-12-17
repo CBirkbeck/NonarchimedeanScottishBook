@@ -18,13 +18,13 @@ variable {A : Type} [NormedCommRing A] [IsUltrametricDist A] [IsTateRing A]
     (f : A →+* A) (hc : Continuous f) {Y : PreAdicSpace.{0}}
 
 abbrev fullPair (A : Type) [NormedCommRing A] [IsUltrametricDist A] [IsTateRing A] : Pair A :=
-  ⟨powerBoundedSubring A,isRingOfIntegralElements_powerBoundedSubring A⟩
+  ⟨powerBoundedSubring A, isRingOfIntegralElements_powerBoundedSubring A⟩
 
 abbrev chart := presentationLimitPreAdicSpace P (powerBoundedSubring A)
   (isRingOfIntegralElements_powerBoundedSubring A).isPowerBounded_of_mem P.le_powerBoundedSubring
 
 abbrev returnHom : Pair.Hom (fullPair A) (fullPair A) :=
-  ⟨f,hc,plus hc⟩
+  ⟨f, hc, plus hc⟩
 
 abbrev dynamics : chart P ⟶ chart P :=
   presentationLimitPreAdicSpacePairComap P P P.le_powerBoundedSubring P.le_powerBoundedSubring
@@ -35,15 +35,15 @@ variable (T : PathCone (dynamics P hs f hc) Y)
 omit [CompleteSpace A] in
 theorem dynamics_base :
     (fun y : Space A ↦ ((dynamics P hs f hc).base y : Space A)) = pull f hc := by
-  rw [dynamics,presentationLimitPreAdicSpacePairComap_base]
+  rw [dynamics, presentationLimitPreAdicSpacePairComap_base]
   rfl
 
 omit [CompleteSpace A] in
 theorem point_paths :
     ∃ E : Y ≃ₜ Isometric.compatible f, ∀ y i, (E y).val i = (T.level i).base y := by
   have h : Paths (fun y : Space A ↦ ((dynamics P hs f hc).base y : Space A)) =
-      Isometric.compatible f := by rw [dynamics_base,affinoid_paths]
-  exact ⟨T.points.trans (Homeomorph.setCongr h),T.at_level⟩
+      Isometric.compatible f := by rw [dynamics_base, affinoid_paths]
+  exact ⟨T.points.trans (Homeomorph.setCongr h), T.at_level⟩
 
 abbrev scalars (n : ℕ) : A →+* SpaceSections Y :=
   presentationLimitAppTop P (powerBoundedSubring A)
@@ -72,8 +72,8 @@ local notation "v" => onChart P hs f hc T S Q hQ w
 
 include hS in
 theorem chart_compat (i : ℕ) (a : A) :
-    (v (i+1)).toRingHom (f a) = (v i).toRingHom a := by
-  have h : (v (i+1)).comp (returnHom f hc) = v i := by
+    (v (i + 1)).toRingHom (f a) = (v i).toRingHom a := by
+  have h : (v (i + 1)).comp (returnHom f hc) = v i := by
     let ψ := presentationLimitPreAdicSpaceHomEquiv P Q (fullPair A) S
       P.le_powerBoundedSubring hQ (hS.isSheaf Q hQ)
     apply ψ.symm.injective
@@ -82,7 +82,7 @@ theorem chart_compat (i : ℕ) (a : A) :
       presentationLimitPreAdicSpaceHomEquiv_symm_apply,
       presentationLimitPreAdicSpacePairComap_comp P P Q P.le_powerBoundedSubring
       P.le_powerBoundedSubring hQ (hs.isSheaf P P.le_powerBoundedSubring),
-      comap_eq P hs f hc T S hS Q hQ w,comap_eq P hs f hc T S hS Q hQ w,Category.assoc]
+      comap_eq P hs f hc T S hS Q hQ w, comap_eq P hs f hc T S hS Q hQ w, Category.assoc]
     exact congrArg (fun u ↦ w ≫ u) (T.compat i)
   have h' := congrArg Pair.Hom.toRingHom h
   rw [Pair.Hom.toRingHom_comp] at h'
@@ -102,7 +102,7 @@ theorem chart_sections (i : ℕ) (z : A) :
     w.appTop (scalars P hs f hc T i z) = (presentationLimitPreAdicSpaceTopIso Q S.plus
         S.isRingOfIntegralElements.isPowerBounded_of_mem hQ).inv.val ((v i).toRingHom z) := by
   unfold scalars
-  rw [← RingHom.comp_apply,← presentationLimitAppTop_comp,←comap_eq P hs f hc T S hS Q hQ w i]
+  rw [← RingHom.comp_apply, ← presentationLimitAppTop_comp, ← comap_eq P hs f hc T S hS Q hQ w i]
   exact RingHom.congr_fun (presentationLimitAppTop_pairComap P Q (fullPair A) S
     P.le_powerBoundedSubring hQ (hS.isSheaf Q hQ) (v i)) z
 

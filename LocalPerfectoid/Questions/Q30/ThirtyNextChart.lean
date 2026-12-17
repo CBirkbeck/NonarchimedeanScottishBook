@@ -36,7 +36,7 @@ theorem bounded_difference {l : A →+* B} {r : A →+* C}
     obtain ⟨b, c, he⟩ := H.diff d
     exact ⟨(b, c), he⟩
   obtain ⟨M, _, hM⟩ := L.exists_preimage_norm_le hl
-  refine ⟨max M 1, le_max_right _ _, fun d => ?_⟩
+  refine ⟨max M 1, le_max_right _ _, fun d ↦ ?_⟩
   obtain ⟨y, hy, hy'⟩ := hM d
   have h := hy'.trans (mul_le_mul_of_nonneg_right (le_max_left M 1) (norm_nonneg _))
   erw [Prod.norm_def] at h
@@ -61,7 +61,7 @@ theorem Cut.dense_right (H : Cut l r p q) (hp : DenseRange p)
   obtain ⟨b, hb⟩ := hp.exists_dist_lt (q c) (div_pos hε hm)
   rw [dist_comm, dist_eq_norm, lt_div_iff₀' hm] at hb
   obtain ⟨v, w, h, _, hw⟩ := hd (p b - q c)
-  have h' : p (b-v) = q (c-w) := by
+  have h' : p (b - v) = q (c - w) := by
     rw [map_sub, map_sub]
     exact sub_eq_sub_iff_sub_eq_sub.mpr h.symm
   obtain ⟨x, _, hx⟩ := H.glue _ _ h'
@@ -94,9 +94,9 @@ theorem Cut.chart_bound (H : Cut l r p q)
     cases i with
     | zero => exact hs
     | succ i =>
-      have h : ‖p (l v) ^ (i+1)‖ ≤ 1 :=
+      have h : ‖p (l v) ^ (i + 1)‖ ≤ 1 :=
         (norm_pow_le' _ (Nat.succ_pos i)).trans (pow_le_one₀ (norm_nonneg _) hv)
-      have ht' : t (i+1) = p (l v) ^ (i+1) * t 0 := by
+      have ht' : t (i + 1) = p (l v) ^ (i + 1) * t 0 := by
         simp only [t, map_mul, map_pow, pow_zero, one_mul]
       rw [ht']
       exact (norm_mul_le_of_le h hs).trans (one_mul ε).le
@@ -104,37 +104,37 @@ theorem Cut.chart_bound (H : Cut l r p q)
       (i = 0 → b = 0 ∧ c = -r x) ∧ (i = N → b = l (v ^ N * x) ∧ c = 0) := by
     by_cases hi : i = 0
     · subst i
-      refine ⟨0, -r x, ?_, by rw [norm_zero]; exact h0, ?_, fun _ => ⟨rfl, rfl⟩, ?_⟩
+      refine ⟨0, -r x, ?_, by rw [norm_zero]; exact h0, ?_, fun _ ↦ ⟨rfl, rfl⟩, ?_⟩
       · simp only [t, map_zero, map_neg, sub_neg_eq_add, zero_add, pow_zero, one_mul, H.comm]
       · rw [norm_neg]
         exact hε.le.trans heM
-      · exact fun h => absurd h hN.ne
+      · exact fun h ↦ absurd h hN.ne
     by_cases hi' : i = N
     · subst i
       exact ⟨_, 0, by rw [map_zero, sub_zero], hN'.trans heM, by rw [norm_zero]; exact h0,
-        fun h => absurd h hi, fun _ => ⟨rfl, rfl⟩⟩
+        fun h ↦ absurd h hi, fun _ ↦ ⟨rfl, rfl⟩⟩
     obtain ⟨b, c, hbc, hb, hc⟩ := hd (t i)
     have h := mul_le_mul_of_nonneg_left (ht i) hm.le
-    exact ⟨b, c, hbc, hb.trans h, hc.trans h, fun h => absurd h hi, fun h => absurd h hi'⟩
+    exact ⟨b, c, hbc, hb.trans h, hc.trans h, fun h ↦ absurd h hi, fun h ↦ absurd h hi'⟩
   choose b c hbc hb hc hstart hend using lift
   have hglue (i : ℕ) :
-      p (l u * b (i+1) - b i) = q (r u * c (i+1) - c i) := by
-    have hstep : p (l u) * t (i+1) = t i := by
+      p (l u * b (i + 1) - b i) = q (r u * c (i + 1) - c i) := by
+    have hstep : p (l u) * t (i + 1) = t i := by
       simp only [t, ← map_mul, pow_succ', ← mul_assoc, hu, one_mul]
     rw [← hbc, ← hbc, mul_sub] at hstep
     rw [map_sub, map_sub, map_mul, map_mul, ← H.comm, sub_eq_sub_iff_sub_eq_sub]
     exact hstep
-  choose a ha ha' using fun i => H.glue _ _ (hglue i)
+  choose a ha ha' using fun i ↦ H.glue _ _ (hglue i)
   obtain ⟨hb₀, hc₀⟩ := hstart 0 rfl
   obtain ⟨hbN, hcN⟩ := hend N rfl
   refine ⟨N, a, H.sep _ _ ?_ ?_, ?_⟩
   · rw [map_sum]
     simp only [map_mul, map_pow, ha, mul_sub, ← mul_assoc, ← pow_succ]
-    rw [Finset.sum_range_sub (fun i => l u ^ i * b i), hb₀, hbN, mul_zero, sub_zero,
+    rw [Finset.sum_range_sub (fun i ↦ l u ^ i * b i), hb₀, hbN, mul_zero, sub_zero,
       ← map_pow, ← map_mul, ← mul_assoc, ← mul_pow, hu, one_pow, one_mul]
   · rw [map_sum]
     simp only [map_mul, map_pow, ha', mul_sub, ← mul_assoc, ← pow_succ]
-    rw [Finset.sum_range_sub (fun i => r u ^ i * c i), hc₀, hcN, mul_zero, pow_zero,
+    rw [Finset.sum_range_sub (fun i ↦ r u ^ i * c i), hc₀, hcN, mul_zero, pow_zero,
       one_mul, sub_neg_eq_add, zero_add]
   · intro i
     refine (hn _).trans ?_

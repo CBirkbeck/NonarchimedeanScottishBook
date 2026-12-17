@@ -27,7 +27,7 @@ variable {B C : Type} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
 variable {A : Type} [NormedCommRing A] [IsUltrametricDist A] [IsTateRing A]
 variable (P : ℕ → PairOfDefinition A) (v : ℕ → A →+* B) (hc : ∀ n, Continuous (v n))
     (hp : ∀ n a, a ∈ powerBoundedSubring A → v n a ∈ S.plus)
-variable (f : A →+* A) (hv : ∀ n a, v (n+1) (f a) = v n a)
+variable (f : A →+* A) (hv : ∀ n a, v (n + 1) (f a) = v n a)
     (e : spa S.plus → Isometric.compatible f) (ho : IsOpenEmbedding e)
     (he : ∀ y i, ((e y).val i).val = ValuationSpectrum.comap (v i) y.val)
 
@@ -39,7 +39,7 @@ theorem chart_comparison [IsUniform B] [IsStablyUniform C]
     (hr : IsSheafyForEveryPresentation R.plus)
     (u : ℕ → A →+* C) (huc : ∀ n, Continuous (u n))
     (hup : ∀ n a, a ∈ powerBoundedSubring A → u n a ∈ R.plus)
-    (hu : ∀ n a, u (n+1) (f a) = u n a) (hd : Dense (⋃ i, Set.range (u i)))
+    (hu : ∀ n a, u (n + 1) (f a) = u n a) (hd : Dense (⋃ i, Set.range (u i)))
     (E : spa R.plus ≃ₜ Isometric.compatible f)
     (hE : ∀ x i, ((E x).val i).val = ValuationSpectrum.comap (u i) x.val)
     (hl : LocallyApproximable S hs Q hQ P v hc hp) :
@@ -54,35 +54,35 @@ theorem chart_comparison [IsUniform B] [IsStablyUniform C]
   have hi (i : ℕ) (a : A) (ha : u i a ∈ R.plus) : v i a ∈ S.plus := by
     apply S.isRingOfIntegralElements.mem_of_forall_vle_one
     intro y hy
-    obtain ⟨x,hx⟩ := E.surjective (e ⟨y,hy⟩)
+    obtain ⟨x, hx⟩ := E.surjective (e ⟨y, hy⟩)
     have ht := hE x i
-    rw [hx,he] at ht
-    rw [←map_one (v i),←comap_vle,ht,comap_vle,map_one]
+    rw [hx, he] at ht
+    rw [← map_one (v i), ← comap_vle, ht, comap_vle, map_one]
     exact ((mem_spa_iff _ _).mp x.property).2 _ ha
-  obtain ⟨θ,hθ,hθp,huv⟩ := extend R S f u v hu hv (huc 0) (hc 0) hi hd
+  obtain ⟨θ, hθ, hθp, huv⟩ := extend R S f u v hu hv (huc 0) (hc 0) hi hd
   let g := spaComapTopHom θ hθ hθp
   have hg : (g : spa S.plus → spa R.plus) = E.symm ∘ e := by
     funext y
     apply E.injective
-    rw [Function.comp_apply,Homeomorph.apply_symm_apply]
+    rw [Function.comp_apply, Homeomorph.apply_symm_apply]
     apply Subtype.ext
     funext i
     apply Subtype.ext
-    rw [hE,he,show (g y).val = ValuationSpectrum.comap θ y.val
-      from spaComap_val θ hθ R.plus S.plus hθp y,ValuationSpectrum.comap_comap,huv]
+    rw [hE, he, show (g y).val = ValuationSpectrum.comap θ y.val
+      from spaComap_val θ hθ R.plus S.plus hθp y, ValuationSpectrum.comap_comap, huv]
 
   have hi' : IsOpenEmbedding g := by
     rw [hg]
     exact E.symm.isOpenEmbedding.comp ho
-  let χ : Pair.Hom R S := ⟨θ,hθ,hθp⟩
-  refine ⟨presentationLimitPreAdicSpacePairComap W Q hW hQ (hs.isSheaf Q hQ) χ,?_,?_,?_⟩
+  let χ : Pair.Hom R S := ⟨θ, hθ, hθp⟩
+  refine ⟨presentationLimitPreAdicSpacePairComap W Q hW hQ (hs.isSheaf Q hQ) χ, ?_, ?_, ?_⟩
   · rw [presentationLimitPreAdicSpacePairComap_def]
     exact chart_open_immersion R S hs W hW Q hQ θ hθ hθp P v hc hp hr u huc hup huv hi' hl
   · intro y
     rw [presentationLimitPreAdicSpacePairComap_base]
     exact (congrArg E (congrFun hg y)).trans (E.apply_symm_apply _)
   · intro i a
-    rw [presentationLimitAppTop_pairComap,RingHom.comp_apply]
+    rw [presentationLimitAppTop_pairComap, RingHom.comp_apply]
     exact congrArg (presentationLimitPreAdicSpaceTopIso Q S.plus
       S.isRingOfIntegralElements.isPowerBounded_of_mem hQ).inv.val (RingHom.congr_fun (huv i) a)
 

@@ -34,27 +34,27 @@ private theorem shift_mem {z : Option Λ → P} (hz : z ∈ collision (zeroPoint
   exact hz (some i) (some j)
 
 private theorem sat_add {N : Submodule P (Λ → P)} {z w : Λ → P}
-    (hz : ∃ n : ℕ, 0 < n ∧ (n:P) • z ∈ N)
-    (hw : ∃ n : ℕ, 0 < n ∧ (n:P) • w ∈ N) :
-    ∃ n : ℕ, 0 < n ∧ (n:P) • (z+w) ∈ N := by
-  obtain ⟨n,hn,hz⟩ := hz
-  obtain ⟨m,hm,hw⟩ := hw
-  refine ⟨m*n,Nat.mul_pos hm hn,?_⟩
-  rw [Nat.cast_mul,smul_add,mul_smul,mul_comm (m:P) n,mul_smul]
+    (hz : ∃ n : ℕ, 0 < n ∧ (n : P) • z ∈ N)
+    (hw : ∃ n : ℕ, 0 < n ∧ (n : P) • w ∈ N) :
+    ∃ n : ℕ, 0 < n ∧ (n : P) • (z + w) ∈ N := by
+  obtain ⟨n, hn, hz⟩ := hz
+  obtain ⟨m, hm, hw⟩ := hw
+  refine ⟨m * n, Nat.mul_pos hm hn, ?_⟩
+  rw [Nat.cast_mul, smul_add, mul_smul, mul_comm (m : P) n, mul_smul]
   exact N.add_mem (N.smul_mem _ hz) (N.smul_mem _ hw)
 
 private theorem cut_mul (u : Finset (Option Λ)) (a b : P) :
-    (shiftPoint (piece u (a*b)) : Λ → P) = a • shiftPoint (piece u b) := by
-  have he : piece u (a*b) = a • piece u b := by
+    (shiftPoint (piece u (a * b)) : Λ → P) = a • shiftPoint (piece u b) := by
+  have he : piece u (a * b) = a • piece u b := by
     funext i
-    by_cases hi : i ∈ u <;> simp [piece,hi]
-  rw [he,map_smul]
+    by_cases hi : i ∈ u <;> simp [piece, hi]
+  rw [he, map_smul]
 
 variable [Fintype Λ]
 
 private theorem crossing_mem {K : Λ → Λ → Ideal P} {u : Finset Λ} {a : P}
     (ha : a ∈ crossing K u) (i : Λ) (hi : i ∈ u) (j : Λ) (hj : j ∉ u) :
-    a ∈ K i j := (mem_cross _).mp ha i hi j (Finset.mem_sdiff.mpr ⟨Finset.mem_univ _,hj⟩)
+    a ∈ K i j := (mem_cross _).mp ha i hi j (Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, hj⟩)
 
 variable (hP : ∀ J : Ideal P, J.IsRadical → J * J = J)
     (hS : ∀ J : Ideal P, J.IsRadical → SwanSeminormal (P ⧸ J))
@@ -65,18 +65,18 @@ include hP hS
 tuples have the required coefficients. -/
 theorem collision_multiple (I : Ideal P) (hi : I.radical ≤ intSat I)
     (ht : ∀ i, t i ∈ I.radical) :
-    ∃ n : ℕ, 0 < n ∧ (n:P) • t ∈ I • (collision t).toSubmodule := by
+    ∃ n : ℕ, 0 < n ∧ (n : P) • t ∈ I • (collision t).toSubmodule := by
   let N := I • (collision t).toSubmodule
-  let Q (z : Option Λ → P) := ∃ n : ℕ, 0 < n ∧ (n:P) • shiftPoint z ∈ N
-  have h0 : Q 0 := ⟨1,by decide,by rw [map_zero,smul_zero]; exact N.zero_mem⟩
-  have hadd (f g : Option Λ → P) (hf : Q f) (hg : Q g) : Q (f+g) := by
+  let Q (z : Option Λ → P) := ∃ n : ℕ, 0 < n ∧ (n : P) • shiftPoint z ∈ N
+  have h0 : Q 0 := ⟨1, by decide, by rw [map_zero, smul_zero]; exact N.zero_mem⟩
+  have hadd (f g : Option Λ → P) (hf : Q f) (hg : Q g) : Q (f + g) := by
     unfold Q
     rw [map_add]
     exact sat_add hf hg
   have he : shiftPoint (zeroPoint t) = t := by
     funext i
     exact sub_zero _
-  change ∃ n : ℕ, 0 < n ∧ (n:P) • t ∈ N
+  change ∃ n : ℕ, 0 < n ∧ (n : P) • t ∈ N
   rw [← he]
   apply algebraic_cuts hS (rootIdeal (zeroPoint t)) (rootIdeal_rad _)
     (rootIdeal_symm _) (rootIdeal_triangle _ hS) (zeroPoint t)
@@ -84,16 +84,16 @@ theorem collision_multiple (I : Ideal P) (hi : I.radical ≤ intSat I)
   intro u a ha
   let L := crossing (rootIdeal (zeroPoint t)) u
   by_cases h : ∃ i ∈ u, ∃ j, j ∉ u
-  · obtain ⟨i,hui,j,huj⟩ := h
+  · obtain ⟨i, hui, j, huj⟩ := h
     have hmem := crossing_mem ha i hui j huj
     have ht' : ∀ i, zeroPoint t i ∈ I.radical := by
-      rintro (_|i)
+      rintro (_ | i)
       · exact Ideal.zero_mem _
       · exact ht i
     have hJ : a ∈ I.radical := by
       apply I.radical_isRadical
       apply Ideal.radical_mono _ hmem
-      rw [Ideal.span_le,Set.singleton_subset_iff]
+      rw [Ideal.span_le, Set.singleton_subset_iff]
       exact (I.radical.sub_mem (ht' i) (ht' j))
     have hed := hP (I.radical ⊓ L)
       (I.radical_isRadical.inf (crossing_rad (rootIdeal_rad _) _))
@@ -101,17 +101,17 @@ theorem collision_multiple (I : Ideal P) (hi : I.radical ≤ intSat I)
       have hsub : (I.radical ⊓ L) * (I.radical ⊓ L) ≤ I.radical * L :=
         mul_le_mul' inf_le_left inf_le_right
       rw [hed] at hsub
-      exact hsub (show a ∈ I.radical ⊓ L from ⟨hJ,ha⟩)
+      exact hsub (show a ∈ I.radical ⊓ L from ⟨hJ, ha⟩)
     refine Submodule.smul_induction_on (p := fun b ↦ Q (piece u b)) hmul ?_ ?_
     · intro x hx b hb
-      obtain ⟨n,hn,hx'⟩ := hi hx
-      refine ⟨n,hn,?_⟩
-      rw [smul_eq_mul,cut_mul,← mul_smul]
+      obtain ⟨n, hn, hx'⟩ := hi hx
+      refine ⟨n, hn, ?_⟩
+      rw [smul_eq_mul, cut_mul, ← mul_smul]
       exact Submodule.smul_mem_smul hx' (shift_mem t (cut_mem (zeroPoint t) u hb))
     intro x y hx hy
-    have ee : piece u (x+y) = piece u x + piece u y := by
+    have ee : piece u (x + y) = piece u x + piece u y := by
       funext i
-      by_cases hi : i ∈ u <;> simp [piece,hi]
+      by_cases hi : i ∈ u <;> simp [piece, hi]
     rw [ee]
     exact hadd _ _ hx hy
   · have hz : (shiftPoint (piece u a) : Λ → P) = 0 := by
@@ -120,11 +120,11 @@ theorem collision_multiple (I : Ideal P) (hi : I.radical ≤ intSat I)
       have hn : some i ∈ u ↔ none ∈ u := by
         constructor
         · intro hi
-          exact by_contra fun hh ↦ h ⟨_,hi,none,hh⟩
+          exact by_contra fun hh ↦ h ⟨_, hi, none, hh⟩
         · intro hi
-          exact by_contra fun hh ↦ h ⟨_,hi,some i,hh⟩
-      by_cases h0 : none ∈ u <;> simp [piece,hn,h0]
-    exact ⟨1,by decide,by rw [hz,smul_zero]; exact N.zero_mem⟩
+          exact by_contra fun hh ↦ h ⟨_, hi, some i, hh⟩
+      by_cases h0 : none ∈ u <;> simp [piece, hn, h0]
+    exact ⟨1, by decide, by rw [hz, smul_zero]; exact N.zero_mem⟩
 
 end ScottishTwenty.Ordinary
 end

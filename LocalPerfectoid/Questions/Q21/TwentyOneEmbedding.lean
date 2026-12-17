@@ -13,8 +13,8 @@ variable {R S : Type*} [CommRing R] [CommRing S] [UniformSpace R] [UniformSpace 
     [IsTopologicalRing R] [IsTopologicalRing S] [Nontrivial R] [Nontrivial S]
 
 theorem coordinates_embedding (p : ℕ) (z : R) :
-    IsEmbedding (AdjoinRoot.basisXPowSubC (p+1) z).equivFun := by
-  let e := (AdjoinRoot.basisXPowSubC (p+1) z).equivFun
+    IsEmbedding (AdjoinRoot.basisXPowSubC (p + 1) z).equivFun := by
+  let e := (AdjoinRoot.basisXPowSubC (p + 1) z).equivFun
   exact IsEmbedding.of_leftInverse e.left_inv
     (IsModuleTopology.continuous_of_linearMap e.symm.toLinearMap)
     (IsModuleTopology.continuous_of_linearMap e.toLinearMap)
@@ -23,9 +23,9 @@ theorem embedding_change (p : ℕ) (z : R) (w : S) (f : R →+* S) (h : f z = w)
     (hf : IsEmbedding f) : IsEmbedding (change p z w f h) := by
   apply IsEmbedding.of_comp (continuous_change p z w f h hf.continuous)
     (coordinates_embedding p w).continuous
-  have hh : (AdjoinRoot.basisXPowSubC (p+1) w).equivFun ∘ (change p z w f h) =
-      (Pi.map (fun _ : Fin (p+1) ↦ (f : R → S))) ∘
-        (AdjoinRoot.basisXPowSubC (p+1) z).equivFun := by
+  have hh : (AdjoinRoot.basisXPowSubC (p + 1) w).equivFun ∘ (change p z w f h) =
+      (Pi.map (fun _ : Fin (p + 1) ↦ (f : R → S))) ∘
+        (AdjoinRoot.basisXPowSubC (p + 1) z).equivFun := by
     funext x i
     exact change_coord p z w f h x i
   rw [hh]
@@ -34,16 +34,16 @@ theorem embedding_change (p : ℕ) (z : R) (w : S) (f : R →+* S) (h : f z = w)
 omit [Nontrivial R] [Nontrivial S] [IsTopologicalRing R] [IsTopologicalRing S] in
 theorem reflects_power_bounded (f : R →+* S) (hf : IsEmbedding f) {x : R}
     (hx : IsPowerBounded (f x)) : IsPowerBounded x := by
-  rw [isPowerBounded_iff,isBounded_iff] at hx ⊢
+  rw [isPowerBounded_iff, isBounded_iff] at hx ⊢
   intro U hU
-  rw [hf.isInducing.nhds_eq_comap,map_zero,Filter.mem_comap] at hU
-  obtain ⟨V,hV,hVU⟩ := hU
-  obtain ⟨W,hW,hWV⟩ := hx V hV
-  refine ⟨f ⁻¹' W,hf.continuous.continuousAt.preimage_mem_nhds (by rwa [map_zero]),?_⟩
-  rintro _ ⟨a,ha,_,⟨n,rfl⟩,rfl⟩
+  rw [hf.isInducing.nhds_eq_comap, map_zero, Filter.mem_comap] at hU
+  obtain ⟨V, hV, hVU⟩ := hU
+  obtain ⟨W, hW, hWV⟩ := hx V hV
+  refine ⟨f ⁻¹' W, hf.continuous.continuousAt.preimage_mem_nhds (by rwa [map_zero]), ?_⟩
+  rintro _ ⟨a, ha, _, ⟨n, rfl⟩, rfl⟩
   apply hVU
-  change f (a * x^n) ∈ V
-  rw [map_mul,map_pow]
+  change f (a * x ^ n) ∈ V
+  rw [map_mul, map_pow]
   exact hWV (Set.mul_mem_mul ha (Set.mem_range_self n))
 
 end Maps
@@ -69,11 +69,11 @@ theorem dense_integral_inclA :
   apply dense_iff_inter_open.mpr
   intro U hU hne
   have ho := (isOpen_powerBoundedSubring (A p c)).isOpenMap_subtypeVal _ hU
-  obtain ⟨_,hi,⟨x,hx,rfl⟩⟩ := (dense_inclA p c).exists_mem_open ho (hne.image _)
-  obtain ⟨i,y,hy⟩ := Set.mem_iUnion.mp hi
+  obtain ⟨_, hi, ⟨x, hx, rfl⟩⟩ := (dense_inclA p c).exists_mem_open ho (hne.image _)
+  obtain ⟨i, y, hy⟩ := Set.mem_iUnion.mp hi
   have hy' : IsPowerBounded y := (inclA_integral p c i y).mp (by
     rw [hy]
     exact mem_powerBoundedSubring.mp x.property)
-  refine ⟨x,hx,Set.mem_iUnion.mpr ⟨i,⟨y,mem_powerBoundedSubring.mpr hy'⟩,Subtype.ext hy⟩⟩
+  refine ⟨x, hx, Set.mem_iUnion.mpr ⟨i, ⟨y, mem_powerBoundedSubring.mpr hy'⟩, Subtype.ext hy⟩⟩
 
 end ScottishTwentyOne.Gauss

@@ -19,11 +19,11 @@ variable {A R S G : Type} [CommRing A] [CommRing R] [CommRing S] [Group G]
 
 include hA hf hS hj in
 theorem lift_action (hi : Injective (algebraMap A R))
-    (u : G → R →ₐ[A] R) (ho : ∀ z, u 1 z=z)
-    (hm : ∀ s t z, u (s*t) z=u s (u t z))
+    (u : G → R →ₐ[A] R) (ho : ∀ z, u 1 z = z)
+    (hm : ∀ s t z, u (s * t) z = u s (u t z))
     (ht : ∀ (K : Type) [Field K] (f g : R →+* K),
       f.comp (algebraMap A R) = g.comp (algebraMap A R) →
-      ∃ s : G, ∀ z, f z=g (u s z)) :
+      ∃ s : G, ∀ z, f z = g (u s z)) :
     Injective (algebraMap A S) ∧ ∃ (_ : MulSemiringAction G S),
       SMulCommClass G A S ∧ Algebra.IsInvariant A S G ∧ ∀ s c, s • j c = j (u s c) := by
   have := reduced_of_swan hA
@@ -32,17 +32,17 @@ theorem lift_action (hi : Injective (algebraMap A R))
     apply (injective_iff_map_eq_zero _).mpr
     intro a ha
     have he := hj.support (algebraMap A R a) ((j.commutes a).trans ha)
-    obtain ⟨n,hn⟩ := he
-    exact IsReduced.eq_zero _ ⟨n,hi (by rw [map_pow,hn,map_zero])⟩
+    obtain ⟨n, hn⟩ := he
+    exact IsReduced.eq_zero _ ⟨n, hi (by rw [map_pow, hn, map_zero])⟩
   choose v hv using fun s ↦ hj.algebra_lift hS (j.comp (u s))
   have he (s : G) (c : R) : v s (j c) = j (u s c) := hv s c
   have hv₁ : (v 1).toRingHom = RingHom.id S := hj.unique _ _ fun c ↦ by
-    change v 1 (j c)=j c
-    rw [he,ho]
-  have hv₂ (s t : G) : (v (s*t)).toRingHom = ((v s).comp (v t)).toRingHom :=
+    change v 1 (j c) = j c
+    rw [he, ho]
+  have hv₂ (s t : G) : (v (s * t)).toRingHom = ((v s).comp (v t)).toRingHom :=
     hj.unique _ _ fun c ↦ by
-      change v (s*t) (j c)=v s (v t (j c))
-      rw [he,hm,he,he]
+      change v (s * t) (j c) = v s (v t (j c))
+      rw [he, hm, he, he]
   let act : MulSemiringAction G S :=
     { smul s z := v s z
       one_smul z := DFunLike.congr_fun hv₁ z
@@ -51,14 +51,14 @@ theorem lift_action (hi : Injective (algebraMap A R))
       smul_add s := map_add (v s)
       smul_one s := map_one (v s)
       smul_mul s := map_mul (v s) }
-  refine ⟨hI,act,⟨?_⟩,⟨?_⟩,he⟩
+  refine ⟨hI, act, ⟨?_⟩, ⟨?_⟩, he⟩
   · intro s a z
-    change v s (a • z)=a • v s z
+    change v s (a • z) = a • v s z
     exact map_smul (v s) a z
   · intro z hz
     apply Descent.geometric hI hA hf
     intro K _ _ f g hfg
-    obtain ⟨s,hs⟩ := ht K (f.comp j.toRingHom) (g.comp j.toRingHom) (RingHom.ext fun a ↦ by
+    obtain ⟨s, hs⟩ := ht K (f.comp j.toRingHom) (g.comp j.toRingHom) (RingHom.ext fun a ↦ by
       change f (j (algebraMap A R a)) = g (j (algebraMap A R a))
       rw [j.commutes]
       exact DFunLike.congr_fun hfg a)

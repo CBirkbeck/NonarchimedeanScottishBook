@@ -13,7 +13,7 @@ open CategoryTheory Opposite TauCeti TauCeti.Huber TauCeti.Perfectoid TauCeti.Va
 open Site Patch
 
 variable {R : Type} [CommRing R] {B : ℕ → CommAlgCat.FiniteEtale.{0} R}
-    (f : ∀ n, B n ⟶ B (n+1))
+    (f : ∀ n, B n ⟶ B (n + 1))
     [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R] [IsTateRing R]
     [CompleteSpace R] [T2Space R] [IsStablyUniform R] (S : Pair R)
     (hs : ∀ n, Function.Surjective (adicMap S (f n)).left.hom.base)
@@ -63,7 +63,7 @@ theorem projection_comp (i j : ℕ) (h : i ≤ j) :
     (projection f S hs hπ j).comp (Affinoid.lift S (seq f i j h)) =
       projection f S hs hπ i := by
   apply Pair.Hom.ext
-  rw [Pair.Hom.toRingHom_comp,pairMap_ring]
+  rw [Pair.Hom.toRingHom_comp, pairMap_ring]
   exact Analytic.compatible (ringMap f) (embedding f S hs) (first_unit (B := B) hπ) i j h
 
 theorem comparison :
@@ -74,19 +74,19 @@ theorem comparison :
     (∀ U ∈ spaRationalFamily (totalPair f S hs hπ).plus, ∃ i,
       ∃ V ∈ spaRationalFamily (pairs (B := B) S i).plus,
         (projection f S hs hπ i).spaComap ⁻¹' V = U) := by
-  obtain ⟨⟨e,he⟩,hd⟩ := Analytic.plus_comparison (ringMap f) (embedding f S hs)
+  obtain ⟨⟨e, he⟩, hd⟩ := Analytic.plus_comparison (ringMap f) (embedding f S hs)
     (first_unit (B := B) hπ) (pairs (B := B) S) (transition_plus f S)
   have hw (i j : ℕ) (h : i ≤ j) (w : spa (pairs (B := B) S j).plus) :
       (Affinoid.lift S (seq f i j h)).spaComap w =
         spaComap (ringMap f i j h) (embedding f S hs i j h).continuous _ _
           (transition_plus f S i j h) w := by
     apply Subtype.ext
-    rw [Pair.Hom.spaComap_val,pairMap_ring,spaComap_val]
+    rw [Pair.Hom.spaComap_val, pairMap_ring, spaComap_val]
   have eq : Analytic.SpaceLimit (ringMap f) (embedding f S hs) (pairs (B := B) S)
       (transition_plus f S) = {w : ∀ i, spa (pairs (B := B) S i).plus |
         ∀ i j (h : i ≤ j), (Affinoid.lift S (seq f i j h)).spaComap (w j) = w i} := by
-    simp only [Analytic.SpaceLimit,hw]
-  exact ⟨⟨e.trans (Homeomorph.setCongr eq),he⟩,hd⟩
+    simp only [Analytic.SpaceLimit, hw]
+  exact ⟨⟨e.trans (Homeomorph.setCongr eq), he⟩, hd⟩
 
 end ScottishEighteen.Affinoid.Successive
 end

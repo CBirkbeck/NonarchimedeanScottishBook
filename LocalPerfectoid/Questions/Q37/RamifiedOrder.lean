@@ -76,7 +76,7 @@ def truncation (n : ℕ) : orderRing :=
   ⟨approx n, orderRing.algebraMap_mem ⟨_, approx_mem n⟩⟩
 
 lemma truncation_step (n : ℕ) :
-    ∃ c : orderRing, truncation (n+1) - truncation n = x ^ n * c := by
+    ∃ c : orderRing, truncation (n + 1) - truncation n = x ^ n * c := by
   have h : C (coord n) ∈ small := by
     filter_upwards [eventually_gt_atTop n] with i hi
     ext j
@@ -85,10 +85,10 @@ lemma truncation_step (n : ℕ) :
     · rw [coordDeriv_coord, ite_eq_right hi.ne']
     · exact map_zero _
   refine ⟨⟨_, orderRing.algebraMap_mem ⟨_, h⟩⟩, Subtype.ext ?_⟩
-  change approx (n+1) - approx n = X ^ n * C (coord n)
+  change approx (n + 1) - approx n = X ^ n * C (coord n)
   ext i
   simp only [map_sub, approx, coeff_mk, coeff_mul_C, coeff_X_pow]
-  rcases lt_trichotomy i n with h|rfl|h
+  rcases lt_trichotomy i n with h | rfl | h
   · simp [h, h.trans (Nat.lt_succ_self _), h.ne]
   · simp
   · simp [h.ne', h.not_gt, Nat.not_lt.mpr h]
@@ -100,8 +100,8 @@ theorem approx_square (n : ℕ) :
     intro i hi
     simp [approx, hi]
   obtain ⟨t, ht⟩ := hd
-  refine ⟨⟨(X*t)^2, orderRing.algebraMap_mem ⟨_, square_mem _⟩⟩, Subtype.ext ?_⟩
-  change (X * mk coord - X * approx n : Series) ^ 2 = (X ^ n) ^ 2 * (X*t)^2
+  refine ⟨⟨(X * t) ^ 2, orderRing.algebraMap_mem ⟨_, square_mem _⟩⟩, Subtype.ext ?_⟩
+  change (X * mk coord - X * approx n : Series) ^ 2 = (X ^ n) ^ 2 * (X * t) ^ 2
   rw [← mul_sub, ht, mul_left_comm, mul_pow]
 
 end ScottishThirtySeven.Ramified

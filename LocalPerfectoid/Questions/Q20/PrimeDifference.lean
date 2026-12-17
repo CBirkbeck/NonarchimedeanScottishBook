@@ -24,7 +24,7 @@ theorem le_of_prime_powers [Finite G] {U V : Subgroup G}
     fun g hg ↦ this _ g rfl hg
   refine Nat.recOnPosPrimePosCoprime ?_ ?_ ?_ ?_
   · intro q n hq hn g he hg
-    exact h g hg ((isPrimePow_nat_iff _).mpr ⟨q,n,hq,hn,he.symm⟩)
+    exact h g hg ((isPrimePow_nat_iff _).mpr ⟨q, n, hq, hn, he.symm⟩)
   · intro g he
     exact ((orderOf_pos g).ne' he).elim
   · intro g he _
@@ -33,84 +33,83 @@ theorem le_of_prime_powers [Finite G] {U V : Subgroup G}
   · intro a b ha hb hab ih₁ ih₂ g he hg
     have hg₁ : g ^ b ∈ V := by
       apply ih₁ _ _ (U.pow_mem hg _)
-      rw [orderOf_pow_of_dvd (by omega : b ≠ 0) (he.symm ▸ dvd_mul_left b a),he,
+      rw [orderOf_pow_of_dvd (by omega : b ≠ 0) (he.symm ▸ dvd_mul_left b a), he,
         Nat.mul_div_cancel _ (by omega : 0 < b)]
     have hg₂ : g ^ a ∈ V := by
       apply ih₂ _ _ (U.pow_mem hg _)
-      rw [orderOf_pow_of_dvd (by omega : a ≠ 0) (he.symm ▸ dvd_mul_right a b),he,
+      rw [orderOf_pow_of_dvd (by omega : a ≠ 0) (he.symm ▸ dvd_mul_right a b), he,
         Nat.mul_div_cancel_left _ (by omega : 0 < a)]
     have heq : (1 : ℤ) = a * Nat.gcdA a b + b * Nat.gcdB a b := by
-      rw [← Nat.gcd_eq_gcd_ab,hab.gcd_eq_one,Nat.cast_one]
+      rw [← Nat.gcd_eq_gcd_ab, hab.gcd_eq_one, Nat.cast_one]
     have hpow : g ^ (1 : ℤ) ∈ V := by
-      rw [heq,zpow_add,zpow_mul,zpow_mul,zpow_natCast,zpow_natCast]
+      rw [heq, zpow_add, zpow_mul, zpow_mul, zpow_natCast, zpow_natCast]
       exact V.mul_mem (V.zpow_mem hg₂ _) (V.zpow_mem hg₁ _)
     rwa [zpow_one] at hpow
 
 /-- The subgroup acting trivially modulo an ideal. The ideal need not be invariant. -/
 def fixedModulo (G : Type) [Group G] [MulSemiringAction G T] (J : Ideal T) : Subgroup G where
   carrier := {g | ∀ x : T, x - g • x ∈ J}
-  one_mem' := fun x ↦ by rw [one_smul,sub_self];exact J.zero_mem
+  one_mem' := fun x ↦ by rw [one_smul, sub_self]; exact J.zero_mem
   mul_mem' := by
     intro g h hg hh x
-    rw [mul_smul,←sub_add_sub_cancel x (h • x)]
+    rw [mul_smul, ← sub_add_sub_cancel x (h • x)]
     exact J.add_mem (hh x) (hg (h • x))
   inv_mem' := by
     intro g hg x
-    simpa only [smul_inv_smul,neg_sub] using J.neg_mem (hg (g⁻¹ • x))
+    simpa only [smul_inv_smul, neg_sub] using J.neg_mem (hg (g⁻¹ • x))
 
 lemma mem_fixedModulo {g : G} {J : Ideal T} :
     g ∈ fixedModulo G J ↔ differences T g ≤ J := by
-  rw [differences,Ideal.span_le,Set.range_subset_iff]
+  rw [differences, Ideal.span_le, Set.range_subset_iff]
   rfl
 
 /-- Inverse image of the reduction of an ideal under Frobenius, written
 in the original ring. -/
-def preFrobIdeal (p : ℕ) [hp : Fact p.Prime] (J : Ideal T) (hJ : (p:T) ∈ J) : Ideal T where
-  carrier := {x | x^p ∈ J}
-  zero_mem' := by simp only [Set.mem_ofPred_eq,zero_pow hp.out.ne_zero];exact J.zero_mem
+def preFrobIdeal (p : ℕ) [hp : Fact p.Prime] (J : Ideal T) (hJ : (p : T) ∈ J) : Ideal T where
+  carrier := {x | x ^ p ∈ J}
+  zero_mem' := by simp only [Set.mem_ofPred_eq, zero_pow hp.out.ne_zero]; exact J.zero_mem
   add_mem' := by
     intro a b ha hb
-    change (a+b)^p ∈ J
-    obtain ⟨c,hc⟩ := exists_add_pow_prime_eq hp.out a b
+    change (a + b) ^ p ∈ J
+    obtain ⟨c, hc⟩ := exists_add_pow_prime_eq hp.out a b
     rw [hc]
     exact J.add_mem (J.add_mem ha hb) (J.mul_mem_right _ (J.mul_mem_right _ (J.mul_mem_right _ hJ)))
   smul_mem' := by
     intro a b hb
-    change (a*b)^p ∈ J
+    change (a * b) ^ p ∈ J
     rw [mul_pow]
     exact J.mul_mem_left _ hb
-
 
 variable {t : T}
 
 /-- The fixed-point ideal test for a single operator, modulo p and t. -/
 def OperatorMod (p : ℕ) (t : T) (g : G) : Prop :=
   differences T g ≤ Ideal.span
-    (insert (p:T) (insert t (Set.range (fun x : T ↦ (x - g • x)^p))))
+    (insert (p : T) (insert t (Set.range (fun x : T ↦ (x - g • x) ^ p))))
 
 lemma operatorMod_iff {g : G} :
-    OperatorMod p t g ↔ ∀ J : Ideal T, (p:T) ∈ J → t ∈ J →
-      (∀ x : T, (x - g • x)^p ∈ J) → ∀ x : T, x - g • x ∈ J := by
+    OperatorMod p t g ↔ ∀ J : Ideal T, (p : T) ∈ J → t ∈ J →
+      (∀ x : T, (x - g • x) ^ p ∈ J) → ∀ x : T, x - g • x ∈ J := by
   constructor
   · intro h J hJ ht hx x
     have hle : differences T g ≤ J := by
       apply h.trans
       apply Ideal.span_le.mpr
-      rintro _ (rfl|rfl|⟨y,rfl⟩)
+      rintro _ (rfl | rfl | ⟨y, rfl⟩)
       · exact hJ
       · exact ht
       exact hx y
     exact hle (Ideal.subset_span (Set.mem_range_self x))
   intro h
   apply Ideal.span_le.mpr
-  rintro _ ⟨x,rfl⟩
-  exact h (Ideal.span (insert (p:T) (insert t (Set.range (fun x : T ↦ (x-g • x)^p)))))
+  rintro _ ⟨x, rfl⟩
+  exact h (Ideal.span (insert (p : T) (insert t (Set.range (fun x : T ↦ (x - g • x) ^ p)))))
     (Ideal.subset_span (Set.mem_insert _ _))
     (Ideal.subset_span (Set.mem_insert_of_mem _ (Set.mem_insert _ _)))
-    (fun y ↦ Ideal.subset_span (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ ⟨y,rfl⟩))) x
+    (fun y ↦ Ideal.subset_span (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ ⟨y, rfl⟩))) x
 
 lemma operatorMod_iff_subgroups [Fact p.Prime] :
-    (∀ g : G, OperatorMod p t g) ↔ ∀ (J : Ideal T) (hJ : (p:T) ∈ J),
+    (∀ g : G, OperatorMod p t g) ↔ ∀ (J : Ideal T) (hJ : (p : T) ∈ J),
       t ∈ J → fixedModulo G (preFrobIdeal p J hJ) ≤ fixedModulo G J := by
   constructor
   · intro h J hJ ht g hg
@@ -127,20 +126,20 @@ theorem operatorMod_iff_prime_powers [Finite G] [Fact p.Prime] :
 
 lemma OperatorMod.of_conj {g h : G} (hg : OperatorMod p t g) (he : IsConj g h)
     (ht : ∀ u : G, u • t = t) : OperatorMod p t h := by
-  obtain ⟨u,rfl⟩ := isConj_iff.mp he
+  obtain ⟨u, rfl⟩ := isConj_iff.mp he
   rw [operatorMod_iff] at hg ⊢
   intro J hJ htJ hw x
   let r := MulSemiringAction.toRingHom G T u
-  have hJ' : (p:T) ∈ J.comap r := by rw [Ideal.mem_comap,map_natCast]; exact hJ
-  have htJ' : t ∈ J.comap r := by change u • t ∈ J; rw [ht];exact htJ
-  have hk (y : T) : (y-g • y)^p ∈ J.comap r := by
-    rw [Ideal.mem_comap,map_pow,map_sub]
-    change (u • y - u • (g • y))^p ∈ J
-    simpa only [mul_smul,inv_smul_smul] using hw (u • y)
+  have hJ' : (p : T) ∈ J.comap r := by rw [Ideal.mem_comap, map_natCast]; exact hJ
+  have htJ' : t ∈ J.comap r := by change u • t ∈ J; rw [ht]; exact htJ
+  have hk (y : T) : (y - g • y) ^ p ∈ J.comap r := by
+    rw [Ideal.mem_comap, map_pow, map_sub]
+    change (u • y - u • (g • y)) ^ p ∈ J
+    simpa only [mul_smul, inv_smul_smul] using hw (u • y)
   have hh := hg (J.comap r) hJ' htJ' hk (u⁻¹ • x)
-  rw [Ideal.mem_comap,map_sub] at hh
+  rw [Ideal.mem_comap, map_sub] at hh
   change u • (u⁻¹ • x) - u • (g • (u⁻¹ • x)) ∈ J at hh
-  rwa [smul_inv_smul,←mul_smul,←mul_smul] at hh
+  rwa [smul_inv_smul, ← mul_smul, ← mul_smul] at hh
 
 lemma OperatorMod.of_zpowers [Fact p.Prime] {g h : G} (hg : OperatorMod p t g)
     (he : Subgroup.zpowers g = Subgroup.zpowers h) : OperatorMod p t h := by
@@ -155,7 +154,6 @@ lemma OperatorMod.of_zpowers [Fact p.Prime] {g h : G} (hg : OperatorMod p t g)
   exact Subgroup.zpowers_le.mp hk
 
 section Lattice
-
 
 variable {A B : Type} [CommRing A] [UniformSpace A] [IsTopologicalRing A] [IsTateRing A]
     [CommRing B] [Algebra A B] [MulSemiringAction G B] [SMulCommClass G A B]
@@ -180,7 +178,7 @@ def DifferenceAt (p : ℕ) {A : Type} [CommRing A] [UniformSpace A] [IsTopologic
     [MulSemiringAction G B] [SMulCommClass G A B] (g : G) : Prop :=
   let u := fun x : plus A B ↦ x - Tame.action (MulSemiringAction.toAlgHom A B g) x
   Ideal.span (Set.range u) ≤ Ideal.span
-    (insert (p:plus A B) (insert (parameter B w) (Set.range fun x ↦ u x ^ p)))
+    (insert (p : plus A B) (insert (parameter B w) (Set.range fun x ↦ u x ^ p)))
 
 variable {w : powerBoundedSubring A}
 
@@ -202,7 +200,7 @@ theorem fibreTest_of_representatives [Finite G] [Fact p.Prime]
       Subgroup.zpowers b = Subgroup.zpowers g ∧ DifferenceAt p w B a) :
     FibreTest p G w B := by
   refine fibreTest_iff_prime_powers.mpr fun g hg ↦ ?_
-  obtain ⟨a,b,hab,hbg,ha⟩ := H g hg
+  obtain ⟨a, b, hab, hbg, ha⟩ := H g hg
   let _ := latticeAction G A B
   exact OperatorMod.of_zpowers (g := b) (h := g) (t := parameter B w) (p := p)
     (ha.of_conj hab) hbg

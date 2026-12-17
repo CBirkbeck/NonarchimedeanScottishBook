@@ -42,24 +42,24 @@ theorem glued_span (H : Cut l r p q) (el : ∀ i, l (a i) = b i)
     (eq : ∀ i, q (c i) = d i) (hd : Syzygy d) (x : A)
     (hb : l x ∈ Ideal.span (Set.range b)) (hc : r x ∈ Ideal.span (Set.range c)) :
     x ∈ Ideal.span (Set.range a) := by
-  obtain ⟨u,hu⟩ := (span_iff _ _).mp hb
-  obtain ⟨v,hv⟩ := (span_iff _ _).mp hc
-  obtain ⟨w,hw⟩ := hd (fun i ↦ p (u i) - q (v i)) (by
-    have h : p (∑ i, b i * u i) = q (∑ i, c i * v i) := by rw [hu,hv,H.comm]
-    simp only [map_sum,map_mul,ep,eq] at h
-    simp only [mul_sub,Finset.sum_sub_distrib,h,sub_self])
+  obtain ⟨u, hu⟩ := (span_iff _ _).mp hb
+  obtain ⟨v, hv⟩ := (span_iff _ _).mp hc
+  obtain ⟨w, hw⟩ := hd (fun i ↦ p (u i) - q (v i)) (by
+    have h : p (∑ i, b i * u i) = q (∑ i, c i * v i) := by rw [hu, hv, H.comm]
+    simp only [map_sum, map_mul, ep, eq] at h
+    simp only [mul_sub, Finset.sum_sub_distrib, h, sub_self])
   choose s t hst using fun i j ↦ H.diff (w i j)
   let U i := ∑ j, (s i j - s j i) * b j
   let V i := ∑ j, (t i j - t j i) * c j
   have he (i) : p (u i - U i) = q (v i - V i) := by
-    rw [map_sub,map_sub,sub_eq_sub_iff_sub_eq_sub,hw]
-    simp only [U,V,map_sum,map_mul,map_sub,ep,eq,←Finset.sum_sub_distrib,←sub_mul,←hst]
+    rw [map_sub, map_sub, sub_eq_sub_iff_sub_eq_sub, hw]
+    simp only [U, V, map_sum, map_mul, map_sub, ep, eq, ← Finset.sum_sub_distrib, ← sub_mul, ← hst]
     exact Finset.sum_congr rfl fun j _ ↦ by ring
   choose z hz hz' using fun i ↦ H.glue _ _ (he i)
-  refine (span_iff _ _).mpr ⟨z,H.sep _ _ ?_ ?_⟩
-  · simp only [map_sum,map_mul,el,hz,mul_sub,Finset.sum_sub_distrib,hu]
+  refine (span_iff _ _).mpr ⟨z, H.sep _ _ ?_ ?_⟩
+  · simp only [map_sum, map_mul, el, hz, mul_sub, Finset.sum_sub_distrib, hu]
     exact sub_eq_self.mpr (alternating_zero b s)
-  · simp only [map_sum,map_mul,er,hz',mul_sub,Finset.sum_sub_distrib,hv]
+  · simp only [map_sum, map_mul, er, hz', mul_sub, Finset.sum_sub_distrib, hv]
     exact sub_eq_self.mpr (alternating_zero c t)
 
 end ScottishNine.Analytic

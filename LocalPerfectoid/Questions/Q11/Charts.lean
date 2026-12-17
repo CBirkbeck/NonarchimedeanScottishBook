@@ -33,18 +33,18 @@ theorem charts_one (hπ : π ≠ 0) (hA : IsAffinoidAlgebra K A) (h : IsAffinoid
         (hC : IsAffinoidAlgebra K C) (ψ : A →ₐ[K] C),
         Set.range (hC.maximalSpectrumComap ψ) ⊆ W j → Equation φ β π i hC ψ := by
   classical
-  obtain ⟨J,_,f,g,c,hf,hg,hc,hh⟩ := columns hA h β hb he i (norm_pos_iff.mpr hπ)
-  obtain ⟨S,hs⟩ := truncate hπ (coord A i) f
+  obtain ⟨J, _, f, g, c, hf, hg, hc, hh⟩ := columns hA h β hb he i (norm_pos_iff.mpr hπ)
+  obtain ⟨S, hs⟩ := truncate hπ (coord A i) f
   let hB := h.isAffinoidAlgebra
   let hφ := hB.continuous_algHom φ
   let d := fun a : ↥S ↦ row (coord A i) a
-  refine ⟨↥S → J ⊕ ↥S,inferInstance,chart K (augmented f π S) d Sum.inr,
-    fun w ↦ chart_rational _ _ _ w (aug_unit _ hπ _),?_,?_⟩
+  refine ⟨↥S → J ⊕ ↥S, inferInstance, chart K (augmented f π S) d Sum.inr,
+    fun w ↦ chart_rational _ _ _ w (aug_unit _ hπ _), ?_, ?_⟩
   · rw [← show change φ hφ m (coord A i) = coord B i from restrictedMapOfContinuous_X _ i] at hh
     exact aug_cover hπ hB φ hφ (coord A i) f c hc hh S
   intro w C _ _ _ _ hC ψ hw
-  obtain ⟨v,hv,hv'⟩ := aug_solve hπ (coord A i) f S hs w hC ψ hw
-  refine ⟨↥S,inferInstance,fun j ↦ pad f (w j),fun j ↦ pad g (w j),v,?_,?_,hv,?_⟩
+  obtain ⟨v, hv, hv'⟩ := aug_solve hπ (coord A i) f S hs w hC ψ hw
+  refine ⟨↥S, inferInstance, fun j ↦ pad f (w j), fun j ↦ pad g (w j), v, ?_, ?_, hv, ?_⟩
   · intro j
     dsimp only
     cases w j with
@@ -70,11 +70,11 @@ theorem charts (hπ : π ≠ 0) (hA : IsAffinoidAlgebra K A) (h : IsAffinoidSubd
         Set.range (hC.maximalSpectrumComap ψ) ⊆ W j → ∀ i : Fin m, Equation φ β π i hC ψ := by
   classical
   choose J hJ W hW hpt hsol using charts_one hπ hA h β hb he
-  refine ⟨∀ i, J i,inferInstance,fun j ↦ ⋂ i, W i (j i),
-    fun j ↦ IsRationalDomain.iInter hA (fun i ↦ hW i (j i)),?_,?_⟩
+  refine ⟨∀ i, J i, inferInstance, fun j ↦ ⋂ i, W i (j i),
+    fun j ↦ IsRationalDomain.iInter hA (fun i ↦ hW i (j i)), ?_, ?_⟩
   · intro p
     choose j hj using fun i ↦ hpt i p
-    exact ⟨j,Set.mem_iInter.mpr hj⟩
+    exact ⟨j, Set.mem_iInter.mpr hj⟩
   intro j C _ _ _ _ hC ψ hw i
   exact hsol i (j i) C hC ψ (hw.trans (Set.iInter_subset _ i))
 

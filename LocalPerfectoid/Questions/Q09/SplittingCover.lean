@@ -25,16 +25,16 @@ theorem stablyUniform_of_splitting [Algebra A B] [Algebra A D]
   classical
   let w : B ⊗[A] D →ₗ[B] B := ((Algebra.linearMap A B).comp l).liftBaseChange B
   have hw : w 1 = 1 := by
-    change w ((1:B) ⊗ₜ[A] (1:D)) = 1
-    simp [w,hl]
+    change w ((1 : B) ⊗ₜ[A] (1 : D)) = 1
+    simp [w, hl]
   let f : B →ₐ[A] (ι → D) := φ.toAlgHom.comp Algebra.TensorProduct.includeLeft
   let r : (ι → D) →ₗ[A] B := (w.restrictScalars A).comp φ.symm.toLinearEquiv.toLinearMap
   have hr : r 1 = 1 := by
     change w (φ.symm 1) = 1
     rw [map_one, hw]
   have hr' (x : B) (y : ι → D) : r (f x * y) = x * r y := by
-    change w (φ.symm (φ (x ⊗ₜ[A] (1:D)) * y)) = x * w (φ.symm y)
-    rw [map_mul,φ.symm_apply_apply]
+    change w (φ.symm (φ (x ⊗ₜ[A] (1 : D)) * y)) = x * w (φ.symm y)
+    rw [map_mul, φ.symm_apply_apply]
     have h := w.map_smul x (φ.symm y)
     rw [Algebra.smul_def] at h
     exact h
@@ -60,7 +60,7 @@ theorem stablyUniform_of_splitting [Algebra A B] [Algebra A D]
     rw [← map_sum]
     convert hr using 2
     funext j
-    rw [Finset.sum_apply,Finset.sum_eq_single j]
+    rw [Finset.sum_apply, Finset.sum_eq_single j]
     · simp
     · intro i _ h
       exact Pi.single_eq_of_ne (Ne.symm h) _
@@ -89,7 +89,7 @@ theorem problem9_splitting_cover {S : Pair A} {T : Pair B} {U : Pair D}
   have : IsStablyUniform D :=
     (isStablyUniform_iff_forall_isUniform_completionLocObj P).mpr
       ((uniform_iff P U.isRingOfIntegralElements).mp h)
-  obtain ⟨l,hl⟩ := linear_splitting A D
+  obtain ⟨l, hl⟩ := linear_splitting A D
   exact (uniform_iff Q T.isRingOfIntegralElements).mpr
     ((isStablyUniform_iff_forall_isUniform_completionLocObj Q).mp
       (stablyUniform_of_splitting l hl split))

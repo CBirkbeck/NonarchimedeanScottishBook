@@ -25,23 +25,23 @@ def cleared (φ : R →+* T) (u : R) : Subring T where
   zero_mem' := ⟨0, by simp⟩
   one_mem' := ⟨0, by simp⟩
   add_mem' := by
-    rintro a b ⟨m,hm⟩ ⟨n,hn⟩
-    have h : φ u ∈ φ.range := ⟨u,rfl⟩
-    refine ⟨m+n, ?_⟩
+    rintro a b ⟨m, hm⟩ ⟨n, hn⟩
+    have h : φ u ∈ φ.range := ⟨u, rfl⟩
+    refine ⟨m + n, ?_⟩
     rw [add_mul, pow_add, ← mul_assoc, mul_comm (φ u ^ m), ← mul_assoc]
     exact φ.range.add_mem (φ.range.mul_mem hm (φ.range.pow_mem h n))
       (φ.range.mul_mem hn (φ.range.pow_mem h m))
   neg_mem' := by
-    rintro a ⟨m,hm⟩
+    rintro a ⟨m, hm⟩
     exact ⟨m, by rw [neg_mul]; exact φ.range.neg_mem hm⟩
   mul_mem' := by
-    rintro a b ⟨m,hm⟩ ⟨n,hn⟩
-    refine ⟨m+n, ?_⟩
+    rintro a b ⟨m, hm⟩ ⟨n, hn⟩
+    refine ⟨m + n, ?_⟩
     rw [pow_add, mul_mul_mul_comm]
     exact φ.range.mul_mem hm hn
 
 theorem cleared_image (φ : R →+* T) (u b : R) : φ b ∈ cleared φ u :=
-  ⟨0, by rw [pow_zero, mul_one]; exact ⟨b,rfl⟩⟩
+  ⟨0, by rw [pow_zero, mul_one]; exact ⟨b, rfl⟩⟩
 
 theorem dense_cleared {K ι : Type*} [NontriviallyNormedField K]
     [NormedSpace K R] [NormedAlgebra K T] {z : ι → T} (hz : GaussFamily K z)
@@ -50,12 +50,12 @@ theorem dense_cleared {K ι : Type*} [NontriviallyNormedField K]
     Dense (cleared φ u : Set T) := by
   apply Metric.dense_iff.mpr
   intro d ε hε
-  obtain ⟨s,a,-,he⟩ := hz d _ (half_pos hε)
+  obtain ⟨s, a, -, he⟩ := hz d _ (half_pos hε)
   refine ⟨∑ i ∈ s, a i • z i, ?_, (cleared φ u).sum_mem ?_⟩
   · rw [Metric.mem_ball, dist_comm, dist_eq_norm]
     exact he.trans_lt (half_lt_self hε)
   · intro i _
-    obtain ⟨n,b,hb⟩ := h i
+    obtain ⟨n, b, hb⟩ := h i
     exact ⟨n, a i • b, by rw [hφ, hb, smul_mul_assoc]⟩
 
 variable [NormOneClass T] [NormMulClass T] {φ : R →+* T} {u : R}
@@ -72,8 +72,8 @@ def discShift (hf : ∀ x, ‖φ x‖ = ‖x‖) (hu : IsUnit (φ u))
   num := by rw [map_one, norm_one]
   den := hn
   shift := by
-    rintro a ⟨n,b,hb⟩
-    refine ⟨n,b,?_,?_⟩
+    rintro a ⟨n, b, hb⟩
+    refine ⟨n, b, ?_, ?_⟩
     · rw [← hf, hb, norm_mul, norm_pow, hn, one_pow, mul_one]
     · rw [hb, mul_assoc, ← mul_pow, show φ u * ↑hu.unit⁻¹ = 1 from hu.unit.mul_inv,
         one_pow, mul_one]
@@ -82,7 +82,7 @@ def discShift (hf : ∀ x, ‖φ x‖ = ‖x‖) (hu : IsUnit (φ u))
 structure Endpoints (φ : R →+* T) (u : R) where
   outer : R → ℝ
   nonneg : ∀ x, 0 ≤ outer x
-  mul : ∀ x y, outer (x*y) = outer x * outer y
+  mul : ∀ x y, outer (x * y) = outer x * outer y
   norm_eq : ∀ x, ‖x‖ = max ‖φ x‖ (outer x)
   outer_gt : 1 < outer u
   inner : ‖φ u‖ = 1
@@ -102,7 +102,7 @@ theorem mul_pow_outer (b : R) (n : ℕ) : E.outer (b * u ^ n) = E.outer b * E.ou
 include E in
 theorem powMul : IsPowMul (norm : R → ℝ) := by
   intro x n hn
-  have hm : E.outer (x^n) = E.outer x ^ n := by
+  have hm : E.outer (x ^ n) = E.outer x ^ n := by
     induction n with
     | zero => omega
     | succ n ih =>
@@ -118,23 +118,23 @@ def annulusShift (E : Endpoints φ u) : Shift φ u 1 where
   W := φ.range
   r := φ u
   dense := E.dense
-  maps b := ⟨b,rfl⟩
+  maps b := ⟨b, rfl⟩
   unit := by simp
   fraction := by simp
   num := E.inner.le
   den := by rw [map_one, norm_one]
   shift := by
-    rintro _ ⟨c,rfl⟩
+    rintro _ ⟨c, rfl⟩
     by_cases h : φ c = 0
-    · exact ⟨0,0,by simp,by simp [h]⟩
-    obtain ⟨n,hn⟩ := pow_unbounded_of_one_lt (E.outer c / ‖φ c‖) E.outer_gt
+    · exact ⟨0, 0, by simp, by simp [h]⟩
+    obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt (E.outer c / ‖φ c‖) E.outer_gt
     let b := c * (↑E.unit.unit⁻¹ : R) ^ n
-    have hb : b * u^n = c := by
+    have hb : b * u ^ n = c := by
       dsimp only [b]
       rw [mul_assoc, ← mul_pow,
         show (↑E.unit.unit⁻¹ : R) * u = 1 from E.unit.unit.inv_mul, one_pow, mul_one]
     have he : φ b * φ u ^ n = φ c := by rw [← map_pow, ← map_mul, hb]
-    refine ⟨n,b,?_,he⟩
+    refine ⟨n, b, ?_, he⟩
     rw [E.norm_eq, max_le_iff]
     constructor
     · have hh := congrArg norm he

@@ -29,7 +29,7 @@ theorem point_sum (hB : IsAffinoidAlgebra K B) (x : MaximalSpectrum B)
     pointNorm K x (∑ j ∈ s, a j) ≤ r := by
   classical
   induction s using Finset.induction_on with
-  | empty => rwa [Finset.sum_empty,pointNorm_zero]
+  | empty => rwa [Finset.sum_empty, pointNorm_zero]
   | @insert j s hj ih =>
     rw [Finset.sum_insert hj]
     exact (hB.pointNorm_add_le x _ _).trans (max_le (ha j) ih)
@@ -44,14 +44,14 @@ theorem replace (F : J → I → A) (w : I → J) (j : J) (i : I) :
   ext a b
   by_cases h : b = i
   · subst b; simp [square]
-  simp [square,h]
+  simp [square, h]
 
 omit [IsUltrametricDist K] [CompleteSpace K] [IsUltrametricDist B] [CompleteSpace B] in
 theorem cramer_map (F : J → I → A) (w : I → J) (d : I → A)
     (φ : A →ₐ[K] B) (i : I) :
     φ ((square F w).cramer d i) =
       (φ.mapMatrix (square F w)).cramer (φ ∘ d) i := by
-  rw [cramer_apply,φ.map_det,cramer_apply]
+  rw [cramer_apply, φ.map_det, cramer_apply]
   congr 1
   ext a b
   by_cases h : b = i
@@ -70,13 +70,13 @@ theorem chart_rational (F : J → I → A) (d : I → A) (w₀ w : I → J)
   let e := Fintype.equivFin (Option I)
   let a := fun i : Option I ↦ i.elim (square F w₀).det ((square F w).cramer d)
   apply isRationalDomain_iff.mpr
-  refine ⟨_,(square F w).det,a ∘ e.symm,?_,?_⟩
+  refine ⟨_, (square F w).det, a ∘ e.symm, ?_, ?_⟩
   · refine Ideal.eq_top_of_isUnit_mem _ (Ideal.subset_span (Set.mem_insert_of_mem _ ?_)) h₀
-    exact ⟨e none,by simp [a]⟩
+    exact ⟨e none, by simp [a]⟩
   ext x
   rw [mem_rationalDomain]
   change (_ ∧ _ ∧ _) ↔ _
-  refine and_congr_right fun _ ↦ ⟨fun h i ↦ ?_,fun h ↦ ⟨?_,?_⟩⟩
+  refine and_congr_right fun _ ↦ ⟨fun h i ↦ ?_, fun h ↦ ⟨?_, ?_⟩⟩
   · change pointNorm K x (a (e.symm i)) ≤ _
     cases e.symm i with
     | none => exact h.1
@@ -92,19 +92,19 @@ theorem chart_covers [Fintype J] (F : J → I → A) (d : I → A) (w₀ : I →
     ∃ w : I → J, hB.maximalSpectrumComap φ x ∈ chart K F d w₀ w := by
   classical
   let r (w : I → J) := pointNorm K x (φ (square F w).det)
-  obtain ⟨w,_,hw⟩ := Finset.exists_max_image Finset.univ r ⟨w₀,Finset.mem_univ _⟩
+  obtain ⟨w, _, hw⟩ := Finset.exists_max_image Finset.univ r ⟨w₀, Finset.mem_univ _⟩
   have hm (w' : I → J) := hw w' (Finset.mem_univ _)
   have hn := hB.isUnit_iff_forall_pointNorm_ne_zero.mp (h₀.map φ) x
   have hp : 0 < r w := ((pointNorm_nonneg _).lt_of_ne hn.symm).trans_le (hm w₀)
-  refine ⟨w,?_⟩
-  simp only [chart,Set.mem_ofPred_eq,hB.pointNorm_maximalSpectrumComap]
-  refine ⟨hp.ne',hm w₀,fun i ↦ ?_⟩
+  refine ⟨w, ?_⟩
+  simp only [chart, Set.mem_ofPred_eq, hB.pointNorm_maximalSpectrumComap]
+  refine ⟨hp.ne', hm w₀, fun i ↦ ?_⟩
   have hd : φ ∘ d = ∑ j, c j • (φ ∘ F j) := by
     ext k
-    simp only [Function.comp_apply,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,he]
-  rw [cramer_map,hd,map_sum,Finset.sum_apply]
+    simp only [Function.comp_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, he]
+  rw [cramer_map, hd, map_sum, Finset.sum_apply]
   refine point_sum hB x _ _ hp.le fun j ↦ ?_
-  rw [map_smul,Pi.smul_apply,smul_eq_mul,hB.pointNorm_mul,← cramer_map,replace]
+  rw [map_smul, Pi.smul_apply, smul_eq_mul, hB.pointNorm_mul, ← cramer_map, replace]
   exact (mul_le_of_le_one_left (pointNorm_nonneg _)
     (hB.isPowerBounded_iff_forall_pointNorm_le_one.mp (hc j) x)).trans (hm _)
 
@@ -113,24 +113,24 @@ theorem chart_solve (F : J → I → A) (d : I → A) (w₀ w : I → J)
     (h : Set.range (hB.maximalSpectrumComap φ) ⊆ chart K F d w₀ w) :
     ∃ c : I → B, (∀ i, IsPowerBounded (c i)) ∧ ∀ k, φ (d k) = ∑ i, c i * φ (F (w i) k) := by
   have h' (x : MaximalSpectrum B) := h (Set.mem_range_self x)
-  simp only [chart,Set.mem_ofPred_eq,hB.pointNorm_maximalSpectrumComap] at h'
+  simp only [chart, Set.mem_ofPred_eq, hB.pointNorm_maximalSpectrumComap] at h'
   let M := square F w
   have hu : IsUnit (φ M.det) := hB.isUnit_iff_forall_pointNorm_ne_zero.mpr fun x ↦ (h' x).1
   let v := (↑hu.unit⁻¹ : B)
   have hv : v * φ M.det = 1 := hu.val_inv_mul
-  refine ⟨fun i ↦ v * φ (M.cramer d i),fun i ↦ ?_,fun k ↦ ?_⟩
+  refine ⟨fun i ↦ v * φ (M.cramer d i), fun i ↦ ?_, fun k ↦ ?_⟩
   · rw [hB.isPowerBounded_iff_forall_pointNorm_le_one]
     intro x
     rw [hB.pointNorm_mul]
     exact (mul_le_mul_of_nonneg_left ((h' x).2.2 i) (pointNorm_nonneg _)).trans
-      (by rw [← hB.pointNorm_mul]; change pointNorm K x (v * φ M.det) ≤ _; rw [hv,pointNorm_one])
+      (by rw [← hB.pointNorm_mul]; change pointNorm K x (v * φ M.det) ≤ _; rw [hv, pointNorm_one])
   have eq := congrFun (M.mulVec_cramer d) k
   change ∑ i, F (w i) k * M.cramer d i = M.det * d k at eq
   calc
-    _ = v * φ (M.det * d k) := by rw [map_mul,← mul_assoc,hv,one_mul]
+    _ = v * φ (M.det * d k) := by rw [map_mul, ← mul_assoc, hv, one_mul]
     _ = _ := by
-      rw [← eq,map_sum,Finset.mul_sum]
-      exact Finset.sum_congr rfl fun i _ ↦ by rw [map_mul,mul_comm (φ (F (w i) k)),mul_assoc]
+      rw [← eq, map_sum, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun i _ ↦ by rw [map_mul, mul_comm (φ (F (w i) k)), mul_assoc]
 
 end ScottishEleven.Refine
 end

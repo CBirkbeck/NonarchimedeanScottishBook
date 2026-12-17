@@ -11,7 +11,7 @@ open CategoryTheory Opposite TauCeti TauCeti.Huber TauCeti.Perfectoid TauCeti.Va
 open Site Patch
 
 variable {R : Type} [CommRing R] {B : ℕ → CommAlgCat.FiniteEtale.{0} R}
-    (f : ∀ n, B n ⟶ B (n+1))
+    (f : ∀ n, B n ⟶ B (n + 1))
     [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R] [IsTateRing R]
     [CompleteSpace R] [T2Space R] [IsStablyUniform R] (S : Pair R)
     (hs : ∀ n, Function.Surjective (adicMap S (f n)).left.hom.base)
@@ -22,10 +22,9 @@ attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGro
 
 local instance (i : ℕ) : IsUniform (B i).obj := IsStablyUniform.isUniform
 
-
-variable {C : ℕ → CommAlgCat.FiniteEtale.{0} R} (t : ∀ n, C n ⟶ C (n+1))
+variable {C : ℕ → CommAlgCat.FiniteEtale.{0} R} (t : ∀ n, C n ⟶ C (n + 1))
     (ht : ∀ n, Function.Surjective (adicMap S (t n)).left.hom.base)
-    (u : ∀ n, B n ⟶ C n) (hu : ∀ n, f n ≫ u (n+1) = u n ≫ t n)
+    (u : ∀ n, B n ⟶ C n) (hu : ∀ n, f n ≫ u (n + 1) = u n ≫ t n)
 
 omit [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R] [IsTateRing R] [CompleteSpace R]
     [T2Space R] [IsStablyUniform R] in
@@ -33,26 +32,26 @@ include hu in
 theorem seq_natural {i j : ℕ} (h : i ≤ j) :
     seq f i j h ≫ u j = u i ≫ seq t i j h := by
   induction h with
-  | refl => rw [seq_id,seq_id,Category.comp_id,Category.id_comp]
-  | step h ih => rw [seq_succ f h,seq_succ t h,Category.assoc,hu,
-      ← Category.assoc,ih,Category.assoc]
+  | refl => rw [seq_id, seq_id, Category.comp_id, Category.id_comp]
+  | step h ih => rw [seq_succ f h, seq_succ t h, Category.assoc, hu,
+      ← Category.assoc, ih, Category.assoc]
 
 omit [IsUniformAddGroup R] [CompleteSpace R] [T2Space R] [IsStablyUniform R] in
 theorem compose_lift {X Y Z : CommAlgCat.FiniteEtale.{0} R} (a : X ⟶ Y) (b : Y ⟶ Z) :
     (Affinoid.lift S b).comp (Affinoid.lift S a) = Affinoid.lift S (a ≫ b) := by
   apply Pair.Hom.ext
-  simp only [Affinoid.lift,Pair.Hom.toRingHom_comp,Pair.finiteAlgebra.lift_toRingHom]
+  simp only [Affinoid.lift, Pair.Hom.toRingHom_comp, Pair.finiteAlgebra.lift_toRingHom]
   rfl
 
 /-- A compatible family of maps to the second completed union. -/
-def mapFamily (hu : ∀ n, f n ≫ u (n+1) = u n ≫ t n) :
+def mapFamily (hu : ∀ n, f n ≫ u (n + 1) = u n ≫ t n) :
     PairFamily S f (totalPair t S ht hπ) (totalBase t S ht hπ) := by
   refine ⟨fun i ↦ (projection t S ht hπ i).comp (Affinoid.lift S (u i)), ?_, ?_⟩
   · intro i
-    rw [Pair.Hom.comp_assoc,lift_comp,projection_base]
+    rw [Pair.Hom.comp_assoc, lift_comp, projection_base]
   · intro i j h
-    rw [Pair.Hom.comp_assoc,compose_lift,seq_natural f t u hu h,
-      ← compose_lift,← Pair.Hom.comp_assoc,projection_comp]
+    rw [Pair.Hom.comp_assoc, compose_lift, seq_natural f t u hu h,
+      ← compose_lift, ← Pair.Hom.comp_assoc, projection_comp]
 
 include hu in
 /-- For the spectral completions of two towers, no surjectivity or

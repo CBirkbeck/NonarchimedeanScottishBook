@@ -11,7 +11,6 @@ open TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.ValuationSpect
 open ScottishNine.LaurentTree ScottishNine.Branch CategoryTheory Filter Topology
 open scoped TauCeti.TopCommRingCat
 
-
 variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
     [CompleteSpace A] [T2Space A] [IsTateRing A] {P : PairOfDefinition A}
 
@@ -26,7 +25,7 @@ private lemma transport_perfectoid {p : ℕ} {X : TopCommRingCat}
   subst X
   let := TopCommRingCat.uniformSpace (TopCommRingCat.of Y)
   let := TopCommRingCat.isUniformAddGroup (TopCommRingCat.of Y)
-  exact ⟨h.isBounded_powerBoundedSubring,h.exists_pseudoUniformizer⟩
+  exact ⟨h.isBounded_powerBoundedSubring, h.exists_pseudoUniformizer⟩
 
 variable (p : ℕ) [Fact p.Prime] [IsPerfectoidTateRing p A]
 
@@ -37,7 +36,7 @@ theorem sections_perfectoid (M : P.Presentation) (hM : Admissible M) :
   let := P.locUniformSpace M.num M.den S h
   have := P.isUniformAddGroup_locUniformSpace M.num M.den S h
   have := P.isTopologicalRing_locUniformSpace M.num M.den S h
-  let c : RationalChart A := ⟨M.den,M.num,IsTateRing.eq_top_of_isOpen hM⟩
+  let c : RationalChart A := ⟨M.den, M.num, IsTateRing.eq_top_of_isOpen hM⟩
   have H : IsPerfectoidTateRing p (c.model P) := rational p c P
   have := P.isTateRing_completion_locTopology_of_isTateRing M.num M.den S h
   exact transport_perfectoid (completionLocObj_obj P M.num M.den S h) H

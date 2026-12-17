@@ -48,23 +48,23 @@ theorem problem32_split_descent {B : Type} [NormedCommRing B] [NormedAlgebra K B
   let _ := IsAdicHom.of_isTateRing hA
   let _ := IsTateRing.of_normedAlgebra K B
   let _ := tensorDiscAdic K B
-  obtain ⟨n,π,hπ⟩ := (isAffinoidAlgebra_iff K B).mp hB
+  obtain ⟨n, π, hπ⟩ := (isAffinoidAlgebra_iff K B).mp hB
   let _ := gaussDiscAdic K n
   have _ := stable_tensor (K := K) A p n
   have _ := TauCeti.MvPowerSeries.isNoetherianRing_isRestricted_subring (K := K)
-    (c := fun _ : Fin n => 1)
+    (c := fun _ : Fin n ↦ 1)
   have ha : IsOpenQuotientMap (RingHom.id A) := .id
   have hb : IsOpenQuotientMap π.toRingHom := hB.isOpenQuotientMap π hπ
   have hi : (RingHom.id A).comp (algebraMap K A) = algebraMap K A := rfl
   have hj : π.toRingHom.comp (algebraMap K (Disc K (Fin n))) = algebraMap K B :=
     RingHom.ext π.commutes
-  obtain ⟨i,h⟩ := hs
+  obtain ⟨i, h⟩ := hs
   have hgood : Good (RingHom.ker π.toRingHom) (inr K A (Disc K (Fin n))) :=
     problem32_charts K A hA p n _
   apply sheafy_of_linearlySplit (Descended (RingHom.ker π.toRingHom) (inr K A (Disc K (Fin n))))
     Descended.chart (Descended.closed (Good.ideal hgood)) h
-  refine ⟨CompletedTensor K A (Disc K (Fin n)),inferInstance,inferInstance,inferInstance,
-    inferInstance,_,_,.base,isOpenQuotientMap_map hi hj ha hb,?_⟩
+  refine ⟨CompletedTensor K A (Disc K (Fin n)), inferInstance, inferInstance, inferInstance,
+    inferInstance, _, _, .base, isOpenQuotientMap_map hi hj ha hb, ?_⟩
   have h0 : RingHom.ker (RingHom.id A) = ⊥ :=
     Ideal.ext fun x ↦ RingHom.mem_ker.trans Ideal.mem_bot.symm
   rw [ker_map hi hj ha hb, h0, Ideal.map_bot, bot_sup_eq]

@@ -25,26 +25,26 @@ theorem perfectoid_monogenic (hs : SwanSeminormal B)
     (b : B) (hg : Function.Surjective (aeval (R := A) b))
     (F : A[X]) (hb : aeval b F = 0) (x : ι → P)
     (hx : F.map (algebraMap A P) = ∏ i, (X - C (x i)))
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     PerfectoidCompletion B w p hw := by
   have := Algebra.IsInvariant.isIntegral A P G
   have := reduced_of_swan hs
-  obtain ⟨R,_,_,_,_,hi,e,he,he'⟩ := evaluation b x F hb hx h.injective
+  obtain ⟨R, _, _, _, _, hi, e, he, he'⟩ := evaluation b x F hb hx h.injective
   obtain ⟨v⟩ := (inferInstance : Nonempty (PseudoUniformizerRoots p A))
   apply perfectoid_of_scaled v _ w hw
   intro c
-  obtain ⟨Q,hQ⟩ := hg c.val
+  obtain ⟨Q, hQ⟩ := hg c.val
   let r := (algebraMap P (ι → P)).comp (algebraMap A P)
   apply scaled_of_evaluation G h v c hs (Q.eval₂ r x) hi e he
   have hr : e.comp r = (algebraMap B R).comp (algebraMap A B) := RingHom.ext he
-  rw [← hQ,aeval_def,hom_eval₂,hom_eval₂,hr,he']
+  rw [← hQ, aeval_def, hom_eval₂, hom_eval₂, hr, he']
 
 include G h in
 /-- The arbitrary integral case when the extension embeds into a finite
 power of the cover. The image is allowed to be infinitely generated. -/
 theorem perfectoid_subextension (hs : SwanSeminormal B)
     (j : B →ₐ[A] (ι → P)) (hj : Function.Injective j)
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     PerfectoidCompletion B w p hw := by
   have := Algebra.IsInvariant.isIntegral A P G
   have hi : (algebraMap A (ι → P)).IsIntegral := RingHom.IsIntegral.trans

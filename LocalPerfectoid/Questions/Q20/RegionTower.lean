@@ -10,17 +10,16 @@ open TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.ValuationSpect
 open ScottishNine.LaurentTree ScottishNine.Branch CategoryTheory Filter Topology
 open scoped TauCeti.TopCommRingCat
 
-
 variable {A : Type} [CommRing A] [UniformSpace A] [IsTopologicalRing A]
     [IsTateRing A]
 
 variable (P : PairOfDefinition A) (π : Aˣ) (d : A) (n : ℕ → ℕ)
-  (hπ : IsTopologicallyNilpotent (π:A)) (hn : Monotone n)
+  (hπ : IsTopologicallyNilpotent (π : A)) (hn : Monotone n)
 
 include hπ hn in
 lemma bound_mono (v : spa (powerBoundedSubring A)) {i j : ℕ} (hij : i ≤ j) :
-    v.val.valuation ((π:A)^n j) ≤ v.val.valuation ((π:A)^n i) := by
-  rw [map_pow,map_pow]
+    v.val.valuation ((π : A) ^ n j) ≤ v.val.valuation ((π : A) ^ n i) := by
+  rw [map_pow, map_pow]
   have h := ((isContinuous_def _).mp ((mem_spa_iff _ _).mp v.property).1)
     |>.lt_one_of_isTopologicallyNilpotent hπ
   exact pow_le_pow_of_le_one zero_le h.le (hn hij)
@@ -44,7 +43,7 @@ lemma annulus_outer (i : ℕ) :
   | succ i => exact fun _ hv ↦ (mem_outer ..).mpr ((mem_annulus ..).mp hv).1
 
 lemma annulus_inner (i : ℕ) :
-    region (annulus P π d n (i+1)) ⊆ region (inner P π d (n i)) :=
+    region (annulus P π d n (i + 1)) ⊆ region (inner P π d (n i)) :=
   fun _ hv ↦ (mem_inner ..).mpr ((mem_annulus ..).mp hv).2
 
 include hπ hn in
@@ -67,14 +66,14 @@ lemma left (i : ℕ) :
   | succ i =>
     intro v hv
     have he := (mem_edge ..).mp hv
-    exact (mem_annulus ..).mpr ⟨he.le,he.ge.trans (bound_mono π n hπ hn v (Nat.le_succ i))⟩
+    exact (mem_annulus ..).mpr ⟨he.le, he.ge.trans (bound_mono π n hπ hn v (Nat.le_succ i))⟩
 
 include hπ hn in
 lemma right (i : ℕ) :
-    region (edge P π d (n i)) ⊆ region (annulus P π d n (i+1)) := by
+    region (edge P π d (n i)) ⊆ region (annulus P π d n (i + 1)) := by
   intro v hv
   have he := (mem_edge ..).mp hv
-  exact (mem_annulus ..).mpr ⟨(bound_mono π n hπ hn v (Nat.le_succ i)).trans he.le,he.ge⟩
+  exact (mem_annulus ..).mpr ⟨(bound_mono π n hπ hn v (Nat.le_succ i)).trans he.le, he.ge⟩
 
 end ScottishTwenty.Shell.Regions
 end

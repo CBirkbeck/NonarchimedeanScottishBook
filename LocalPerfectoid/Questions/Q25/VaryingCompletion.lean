@@ -12,7 +12,6 @@ namespace ScottishTwentyFive.Eventual.Varying
 open TauCeti TauCeti.Huber TauCeti.Perfectoid TauCeti.ValuationSpectrum Topology Filter UniformSpace
 open Rigid
 
-
 variable {A : ℕ → Type} [∀ i, CommRing (A i)] [∀ i, TopologicalSpace (A i)]
     [∀ i, IsTopologicalRing (A i)] [∀ i, IsTateRing (A i)]
     (S : ∀ i, Pair (A i))
@@ -52,7 +51,6 @@ theorem stage_comp (i j : ℕ) (h : i ≤ j) :
 abbrev transitions (i j : ℕ) (h : i ≤ j) : spa (S j).plus → spa (S i).plus :=
   spaComap (σ i j h) (hc i j h) _ _ (hp i j h)
 
-
 /-- The completed plus ring retains the full path condition, including
 higher-rank valuations, without injectivity of any of the stage maps. -/
 theorem comparison :
@@ -68,12 +66,13 @@ theorem comparison :
     (fun x ↦ (lattice_iff S σ hc hp hπ x).mp)
   let H := (Homeomorph.setCongr (congrArg spa (limitPair_plus S σ hc hp hπ))).trans
     (spaCompletionHomeomorph (lattice S σ hc hp hπ))
-  refine ⟨H.trans E,fun x i ↦ ?_⟩
+  refine ⟨H.trans E, fun x i ↦ ?_⟩
   apply Subtype.ext
   change ((E (H x)).val i).val = _
   unfold E H
-  erw [spaTateDirectLimitHomeomorph_apply_coe,Homeomorph.trans_apply,spaCompletionHomeomorph_apply,
-    spaComap_val,spaComap_val,ValuationSpectrum.comap_comap,Pair.Hom.spaComap_val]
+  erw [spaTateDirectLimitHomeomorph_apply_coe, Homeomorph.trans_apply,
+    spaCompletionHomeomorph_apply,
+    spaComap_val, spaComap_val, ValuationSpectrum.comap_comap, Pair.Hom.spaComap_val]
   rfl
 
 end ScottishTwentyFive.Eventual.Varying

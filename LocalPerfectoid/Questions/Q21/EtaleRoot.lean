@@ -23,22 +23,22 @@ theorem etale_basis (hd : IsUnit (d : A)) (hz : IsUnit z) :
   · intro x y h
     apply b.repr.injective
     ext i
-    have he := DFunLike.congr_fun h (t ^ (d-i.val))
-    rw [Algebra.projectiveTraceForm_apply,Algebra.projectiveTraceForm_apply,
-      Algebra.projectiveTrace_eq_trace,mul_comm x,mul_comm y,
-      trace_coord b hb ht,trace_coord b hb ht] at he
+    have he := DFunLike.congr_fun h (t ^ (d - i.val))
+    rw [Algebra.projectiveTraceForm_apply, Algebra.projectiveTraceForm_apply,
+      Algebra.projectiveTrace_eq_trace, mul_comm x, mul_comm y,
+      trace_coord b hb ht, trace_coord b hb ht] at he
     exact hz.mul_left_cancel (hd.mul_left_cancel he)
   · intro f
-    refine ⟨∑ i, (f (b i) * ↑hu.unit⁻¹) • t ^ (d-i.val),?_⟩
+    refine ⟨∑ i, (f (b i) * ↑hu.unit⁻¹) • t ^ (d - i.val), ?_⟩
     apply b.ext
     intro j
     rw [Algebra.projectiveTraceForm_apply, Algebra.projectiveTrace_eq_trace,
       Finset.sum_mul]
-    simp only [smul_mul_assoc,map_sum,map_smul,trace_pair b hb ht]
+    simp only [smul_mul_assoc, map_sum, map_smul, trace_pair b hb ht]
     rw [Finset.sum_eq_single j]
-    · rw [ite_eq_left rfl,smul_eq_mul,mul_assoc,hu.val_inv_mul,mul_one]
+    · rw [ite_eq_left rfl, smul_eq_mul, mul_assoc, hu.val_inv_mul, mul_one]
     · intro i _ hi
-      rw [ite_eq_right hi,smul_zero]
+      rw [ite_eq_right hi, smul_zero]
     · simp
 
 include hb ht in
@@ -48,9 +48,9 @@ theorem etale_tensor (D : Type*) [CommRing D] [Algebra A D]
   let u : R →ₐ[A] D ⊗[A] R := Algebra.TensorProduct.includeRight
   apply etale_basis (b.baseChange D) (t := u t) _ _ _ hz
   · intro i
-    rw [Module.Basis.baseChange_apply,hb,← map_pow]
+    rw [Module.Basis.baseChange_apply, hb, ← map_pow]
     rfl
-  · rw [← map_pow,ht,u.commutes,IsScalarTower.algebraMap_apply A D (D ⊗[A] R)]
+  · rw [← map_pow, ht, u.commutes, IsScalarTower.algebraMap_apply A D (D ⊗[A] R)]
   · simpa only [map_natCast] using hd.map (algebraMap A D)
 
 end ScottishTwentyOne.TameRoot

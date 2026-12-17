@@ -20,56 +20,56 @@ theorem generated_orbit [IsReduced A] {F : A[X]} (hF : F.Monic) :
       Injective (algebraMap A R) ∧
       F.map (algebraMap A R) = (∏ i : Fin n, ((X : R[X]) - C (y i))) ∧
       Algebra.adjoin A (Set.range y) = ⊤ ∧
-      (∀ z, u 1 z=z) ∧ (∀ s t z, u (s*t) z=u s (u t z)) ∧
-      (∀ s i, u s (y i)=y (s i)) ∧
+      (∀ z, u 1 z = z) ∧ (∀ s t z, u (s * t) z = u s (u t z)) ∧
+      (∀ s i, u s (y i) = y (s i)) ∧
       ∀ (K : Type) [Field K] (f g : R →+* K),
         f.comp (algebraMap A R) = g.comp (algebraMap A R) →
-        ∃ s : G, ∀ z, f z=g (u s z) := by
+        ∃ s : G, ∀ z, f z = g (u s z) := by
   intro n G
-  obtain ⟨D,_,_,hi,x,hx⟩ := split hF
-  obtain ⟨P,_,_,_,r,v,hP,hr,ho,hm,hv,_⟩ := orbit hF hi x hx
+  obtain ⟨D, _, _, hi, x, hx⟩ := split hF
+  obtain ⟨P, _, _, _, r, v, hP, hr, ho, hm, hv, _⟩ := orbit hF hi x hx
   let R := Algebra.adjoin A (Set.range r)
-  let y : Fin n → R := fun i ↦ ⟨r i,Algebra.subset_adjoin (Set.mem_range_self _)⟩
+  let y : Fin n → R := fun i ↦ ⟨r i, Algebra.subset_adjoin (Set.mem_range_self _)⟩
   have hy : F.map (algebraMap A R) = ∏ i : Fin n, ((X : R[X]) - C (y i)) := by
     apply Polynomial.map_injective R.val.toRingHom (show Injective R.val from Subtype.val_injective)
-    rw [Polynomial.map_map,Polynomial.map_prod]
-    simp only [Polynomial.map_sub,map_X,map_C]
+    rw [Polynomial.map_map, Polynomial.map_prod]
+    simp only [Polynomial.map_sub, map_X, map_C]
     exact hr
   have hgen : Algebra.adjoin A (Set.range y) = ⊤ := by
     have he : Set.range y = ((↑) : R → P) ⁻¹' Set.range r := by
       ext z
       constructor
-      · rintro ⟨i,rfl⟩
-        exact ⟨i,rfl⟩
-      · rintro ⟨i,hi⟩
-        exact ⟨i,Subtype.ext hi⟩
+      · rintro ⟨i, rfl⟩
+        exact ⟨i, rfl⟩
+      · rintro ⟨i, hi⟩
+        exact ⟨i, Subtype.ext hi⟩
     rw [he]
     exact Algebra.adjoin_adjoin_coe_preimage
   have hsub (s : G) : R ≤ R.comap (v s) := by
     apply Algebra.adjoin_le
-    rintro _ ⟨i,rfl⟩
+    rintro _ ⟨i, rfl⟩
     change v s (r i) ∈ R
     rw [hv]
     exact (y _).property
   let u : G → R →ₐ[A] R := fun s ↦ ((v s).comp R.val).codRestrict R (fun z ↦ hsub s z.property)
   have hu (s : G) (i : Fin n) : u s (y i) = y (s i) := Subtype.ext (hv s i)
-  refine ⟨R,inferInstance,inferInstance,inferInstance,y,u,?_,hy,hgen,?_,?_,hu,?_⟩
+  refine ⟨R, inferInstance, inferInstance, inferInstance, y, u, ?_, hy, hgen, ?_, ?_, hu, ?_⟩
   · exact fun a b h ↦ hP (congrArg R.val h)
   · exact fun z ↦ Subtype.ext (ho z.val)
   · exact fun s t z ↦ Subtype.ext (hm s t z.val)
   intro K _ f g he
   have hh := map_factor f hy
-  rw [Polynomial.map_map,he,← Polynomial.map_map,map_factor g hy] at hh
-  obtain ⟨s,hs⟩ := reorder (fun i ↦ f (y i)) (fun i ↦ g (y i)) hh.symm
+  rw [Polynomial.map_map, he, ← Polynomial.map_map, map_factor g hy] at hh
+  obtain ⟨s, hs⟩ := reorder (fun i ↦ f (y i)) (fun i ↦ g (y i)) hh.symm
   let := (g.comp (algebraMap A R)).toAlgebra
   let l : R →ₐ[A] K := { f with commutes' := fun a ↦ DFunLike.congr_fun he a }
   let m : R →ₐ[A] K := { g with commutes' := fun _ ↦ rfl }
   have hl : l = m.comp (u s) := by
     apply AlgHom.ext_of_adjoin_eq_top hgen
-    rintro _ ⟨i,rfl⟩
+    rintro _ ⟨i, rfl⟩
     change f (y i) = g (u s (y i))
-    rw [hu,hs]
-  exact ⟨s,fun z ↦ DFunLike.congr_fun hl z⟩
+    rw [hu, hs]
+  exact ⟨s, fun z ↦ DFunLike.congr_fun hl z⟩
 
 end ScottishTwenty.Ordered
 end

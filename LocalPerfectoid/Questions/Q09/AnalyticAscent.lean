@@ -32,7 +32,7 @@ variable {A R : Type} [CommRing A] [CommRing R] [Algebra A R]
 private theorem right_bc [Algebra A D] [Algebra A B] (l : D →ₐ[A] B) (x : R) :
     bc R l (rightIn A R D x) = rightIn A R B x := by
   change bc R l ((1 : D) ⊗ₜ[A] x) = (1 : B) ⊗ₜ[A] x
-  rw [bc_tmul,map_one]
+  rw [bc_tmul, map_one]
 
 variable [Module.Finite A R]
     [UniformSpace D] [IsUniformAddGroup D] [IsTopologicalRing D] [IsHuberRing D]
@@ -43,7 +43,7 @@ private def baseGraph (σ : A →+* D) (g : R) (f : Fin n → R) : Prop :=
   letI : IsModuleTopology D (D ⊗[A] R) := ⟨rfl⟩
   letI := IsModuleTopology.isTopologicalRing D (D ⊗[A] R)
   letI : IsHuberRing (D ⊗[A] R) := IsHuberRing.of_isModuleTopology (A := D)
-  graph_good (rightIn A R D g) (rightIn A R D ∘ f)
+  GraphGood (rightIn A R D g) (rightIn A R D ∘ f)
 
 private def baseKoszul (σ : A →+* D) (g : R) (f : Fin n → R) : Prop :=
   letI := σ.toAlgebra
@@ -71,12 +71,12 @@ private theorem leaf (σ : A →+* D) {P : PairOfDefinition D}
   obtain ⟨_, _⟩ := complete_tensor (A := A) (D := D) R
   apply tate_graph D (D ⊗[A] R) (rightIn A R D g) (rightIn A R D ∘ f) (σ s ^ m)
     (hs.isUnit.pow m)
-  obtain ⟨i,hi⟩ := hf
+  obtain ⟨i, hi⟩ := hf
   refine ⟨i, ?_⟩
   have he : rightIn A R D (algebraMap A R s) = algebraMap D (D ⊗[A] R) (σ s) := by
     let e : R →ₐ[A] D ⊗[A] R := Algebra.TensorProduct.includeRight
     exact (e.commutes s).trans (IsScalarTower.algebraMap_apply A D _ s)
-  rw [Function.comp_apply,hi,map_pow,map_pow,he]
+  rw [Function.comp_apply, hi, map_pow, map_pow, he]
 
 variable [UniformSpace B] [UniformSpace C] [UniformSpace E]
     [IsTopologicalRing B] [IsTopologicalRing C] [IsTopologicalRing E]
@@ -131,12 +131,12 @@ private theorem glue (σ : A →+* D) (g : R) (f : Fin n → R)
   have ht := strict_tensor (l := L) (r := S) (p := P) (q := Q) R ha H
   have := IsModuleTopology.toContinuousSMul D (D ⊗[A] R)
   have hDR := span_map ha (continuous_algebraMap D (D ⊗[A] R))
-  apply graph_good.descend hDR ht (rightIn A R D g) (rightIn A R D ∘ f)
-  · simpa only [Function.comp_def,right_bc] using! hB
-  · simpa only [Function.comp_def,right_bc] using! hC
-  · have he : graph_good (rightIn A R E g) (rightIn A R E ∘ f) := hE
-    simpa only [Function.comp_def,right_bc] using! he.1
-  · simpa only [Function.comp_def,right_bc] using! hK
+  apply GraphGood.descend hDR ht (rightIn A R D g) (rightIn A R D ∘ f)
+  · simpa only [Function.comp_def, right_bc] using! hB
+  · simpa only [Function.comp_def, right_bc] using! hC
+  · have he : GraphGood (rightIn A R E g) (rightIn A R E ∘ f) := hE
+    simpa only [Function.comp_def, right_bc] using! he.1
+  · simpa only [Function.comp_def, right_bc] using! hK
 
 end BaseChange
 
@@ -159,9 +159,9 @@ private theorem graph_id {P : PairOfDefinition A} (hP : UniformCharts P)
   · intro D B C E _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
         φ l r p q _ ha H PE hE s hss hφ hb hc
     have hu : IsPseudoUniformizer ((p.comp (l.comp φ)) s) := by
-      rw [RingHom.comp_apply,RingHom.comp_apply,H.comm]
+      rw [RingHom.comp_apply, RingHom.comp_apply, H.comm]
       exact hφ
-    obtain ⟨hg,hk⟩ := leaf (p.comp (l.comp φ)) hE hu g f (hf s hss)
+    obtain ⟨hg, hk⟩ := leaf (p.comp (l.comp φ)) hE hu g f (hf s hss)
     exact glue φ g f ha H hb hc hg hk
   · simpa using h
 
@@ -169,7 +169,7 @@ variable [UniformSpace R] [IsTopologicalRing R] [IsHuberRing R] [IsModuleTopolog
 
 omit [Algebra.Etale A R] [IsUniformAddGroup A] [CompleteSpace A] [T2Space A] in
 private theorem of_graph_id {n : ℕ} (g : R) (f : Fin n → R)
-    (h : baseGraph (RingHom.id A) g f) : graph_good g f := by
+    (h : baseGraph (RingHom.id A) g f) : GraphGood g f := by
   let := moduleTopology A (A ⊗[A] R)
   have : IsModuleTopology A (A ⊗[A] R) := ⟨rfl⟩
   have := IsModuleTopology.isTopologicalRing A (A ⊗[A] R)
@@ -183,12 +183,12 @@ end Ascent
 
 /-- Analytic ascent on complete Hausdorff rings.
 The zero ring is included by adjoining zero to the finite generating family. -/
-theorem complete_ascent : CompleteAscent.{0,0} := by
+theorem complete_ascent : CompleteAscent.{0, 0} := by
   classical
   intro A R _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hA _ P Q hP
-  obtain ⟨T,hT,hgen⟩ := (Ideal.span_eq_top_iff_finite _).mp hA
+  obtain ⟨T, hT, hgen⟩ := (Ideal.span_eq_top_iff_finite _).mp hA
   let S := insert 0 T
-  have hne : S.Nonempty := ⟨0,Finset.mem_insert_self ..⟩
+  have hne : S.Nonempty := ⟨0, Finset.mem_insert_self ..⟩
   have hs : ∀ s ∈ S, IsTopologicallyNilpotent s := by
     intro s hs
     rcases Finset.mem_insert.mp hs with rfl | hs

@@ -9,7 +9,6 @@ namespace ScottishTwentyFive.Eventual.Rigid
 open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum TauCeti.Perfectoid
 open Function Topology TopologicalSpace CategoryTheory PreAdicSpace
 
-
 /-- An affinoid open presented by a complete sheafy Tate pair. -/
 structure AffineOpen (X : PreAdicSpace.{0}) where
   B : Type
@@ -36,7 +35,7 @@ attribute [instance] ring uniform add top tate complete t2 hj
 abbrev A (a : AffineOpen X) : PreAdicSpace.{0} := aff a.S a.Q a.hQ
 
 def U (a : AffineOpen X) : Opens X :=
-  ⟨Set.range a.j.base,a.j.isOpenEmbedding.isOpen_range⟩
+  ⟨Set.range a.j.base, a.j.isOpenEmbedding.isOpen_range⟩
 
 end AffineOpen
 

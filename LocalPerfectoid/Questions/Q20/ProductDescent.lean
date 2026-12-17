@@ -14,26 +14,24 @@ open Polynomial Function MulSemiringAction
 variable {A B E : Type} [CommRing A] [CommRing B] [Algebra A B]
     [CommRing E] [Algebra A E]
 
-
 open TauCeti TauCeti.Huber TauCeti.Perfectoid Topology
 
 variable {p : ℕ} [hp : Fact p.Prime]
     [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A]
     [CompleteSpace A] [T2Space A] [IsPerfectoidTateRing p A]
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A))
-
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A))
 
 theorem descent (G H : Type) [Group G] [Fintype G] [Group H] [Fintype H]
-    [MulSemiringAction G B] [SMulCommClass G A B] [Algebra.IsInvariant A B G]
+    [MulSemiringAction G B] [Algebra.IsInvariant A B G]
     [MulSemiringAction H E] [SMulCommClass H A E] [Algebra.IsInvariant A E H]
     [Algebra.IsIntegral A B] [Algebra.IsIntegral A E]
     (hs : SwanSeminormal B) (hi : Injective (algebraMap A E)) (j : B →ₐ[A] E)
     (hc : PerfectoidCompletion E w p hw) : PerfectoidCompletion B w p hw := by
-  obtain ⟨P,_,_,_,_,_,_,_,_,_,_,_,_,_,he,⟨ρ⟩⟩ := Ordered.cover H hi hc
+  obtain ⟨P, _, _, _, _, _, _, _, _, _, _, _, _, _, he, ⟨ρ⟩⟩ := Ordered.cover H hi hc
   obtain ⟨v⟩ := PseudoUniformizerRoots.nonempty (p := p) (R := A)
   apply Descent.perfectoid_of_scaled v _ w hw
   intro b
-  obtain ⟨F,hF⟩ := (mem_lifts _).mp (Algebra.IsInvariant.charpoly_mem_lifts A B G b.val)
+  obtain ⟨F, hF⟩ := (mem_lifts _).mp (Algebra.IsInvariant.charpoly_mem_lifts A B G b.val)
   have hb : aeval b.val F = 0 := by
     rw [aeval_def, ← eval_map, hF, MulSemiringAction.eval_charpoly]
   let f := ρ.comp j
@@ -53,10 +51,10 @@ theorem change_base (G H : Type) [Group G] [Fintype G] [Group H] [Fintype H]
     [MulSemiringAction H E] [SMulCommClass H A E] [Algebra.IsInvariant A E H]
     [ContinuousConstSMul H E]
     (hk : IsEmbedding (algebraMap A E)) (v : powerBoundedSubring E)
-    (hv : IsPseudoUniformizer (v:E)) (hc : Ordered.groupCase p v hv G) :
+    (hv : IsPseudoUniformizer (v : E)) (hc : Ordered.groupCase p v hv G) :
     Ordered.groupCase p w hw G := by
   intro B _ _ _ _ _ _ hi hs
-  obtain ⟨D,_,_,_,_,_,_,_,_,_,_,_,_,hA,hE,hD,⟨j⟩⟩ :=
+  obtain ⟨D, _, _, _, _, _, _, _, _, _, _, _, _, hA, hE, hD, ⟨j⟩⟩ :=
     base_change H G (Laurent.perfectoid_swan (p := p)) (Laurent.perfectoid_swan (p := p))
       (Descent.perfect_residue p) (Descent.perfect_residue p) hi hk.injective
   have ht := Solvable.integral_intermediate H hk (K := E)

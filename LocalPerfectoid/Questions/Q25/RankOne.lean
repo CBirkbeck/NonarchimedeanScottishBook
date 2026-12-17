@@ -22,9 +22,9 @@ theorem rank_one_above {B : Type} [CommRing B] [TopologicalSpace B]
       ∀ a b : B, w.val.valuation a < w.val.valuation b →
         v.val.valuation a < v.val.valuation b := by
   have hc := ((mem_spa_iff _ _).mp v.property).1
-  obtain ⟨w,h,hS,hR,hn⟩ := isMicrobial_iff_exists_specializes.mp
+  obtain ⟨w, h, hS, hR, hn⟩ := isMicrobial_iff_exists_specializes.mp
     ((isAnalyticPoint_of_isTateRing v.val).isMicrobial hc)
-  refine ⟨⟨w,mem_spa_of_specializes_of_supp_eq v.property h hS hn⟩,hR,hn,?_⟩
+  refine ⟨⟨w, mem_spa_of_specializes_of_supp_eq v.property h hS hn⟩, hR, hn, ?_⟩
   intro a b hab
   exact lt_of_not_ge fun he ↦ hab.not_ge (valuation_le_of_specializes_of_supp_eq h hS he)
 
@@ -48,17 +48,17 @@ theorem pathPowers_of_rank_one
       IsPerfectoidTateRing p (residueFieldValuation v.val).Completion) :
     PathPowers f.toRingHom p := by
   intro x a m
-  obtain ⟨E,hE⟩ := paths hA f hf hi hπ
-  obtain ⟨v,rfl⟩ := E.surjective x
+  obtain ⟨E, hE⟩ := paths hA f hf hi hπ
+  obtain ⟨v, rfl⟩ := E.surjective x
   let t := step f.toRingHom
   let e := embedding hA f hf hi
   let ι := Analytic.inclusion (A := fun _ ↦ A) t e hπ
   have P := presentation hA f hf hi hπ
-  obtain ⟨w,hR,_,hw⟩ := rank_one_above v
-  obtain ⟨n,b,c,h⟩ := residue_approx f.toRingHom ι P.continuous
+  obtain ⟨w, hR, _, hw⟩ := rank_one_above v
+  obtain ⟨n, b, c, h⟩ := residue_approx f.toRingHom ι P.continuous
     (Analytic.compatible (A := fun _ ↦ A) t e hπ) P.dense p w (H w hR) (E w) (hE w) a m
-  refine ⟨n,b,c,?_⟩
-  rw [hE,valuation_lt_iff,comap_vlt,← valuation_lt_iff] at h ⊢
+  refine ⟨n, b, c, ?_⟩
+  rw [hE, valuation_lt_iff, comap_vlt, ← valuation_lt_iff] at h ⊢
   exact hw _ _ h
 
 end Affinoid

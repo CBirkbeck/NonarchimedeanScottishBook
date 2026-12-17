@@ -14,7 +14,7 @@ variable {A D E F : Type} [CommRing A] [CommRing D] [CommRing E] [CommRing F]
   [TopologicalSpace A] {z : A}
 
 omit [TopologicalSpace A] in
-theorem strict_retract [TopologicalSpace E] [TopologicalSpace F] [IsTopologicalRing E]
+theorem strict_retract [TopologicalSpace E] [TopologicalSpace F]
     {σ : A →+* E} {τ : A →+* F} (h : Strict z τ)
     (i : E →+* F) (j : F →+* E) (hi : Continuous i) (hj : Continuous j)
     (hij : j.comp i = RingHom.id _) (hσ : i.comp σ = τ) (hτ : j.comp τ = σ) : Strict z σ := by
@@ -31,9 +31,9 @@ theorem strict_retract [TopologicalSpace E] [TopologicalSpace F] [IsTopologicalR
   let J := Ideal.span ({τ z} : Set F)
   let m := (Ideal.Quotient.mk I).comp j
   have hJ (x) (hx : x ∈ J) : m x = 0 := by
-    obtain ⟨y,rfl⟩ := Ideal.mem_span_singleton.mp hx
+    obtain ⟨y, rfl⟩ := Ideal.mem_span_singleton.mp hx
     change Ideal.Quotient.mk I (j _) = 0
-    rw [map_mul,show j (τ z) = σ z from DFunLike.congr_fun hτ z,Ideal.Quotient.eq_zero_iff_mem]
+    rw [map_mul, show j (τ z) = σ z from DFunLike.congr_fun hτ z, Ideal.Quotient.eq_zero_iff_mem]
     exact Ideal.mem_span_singleton.mpr (dvd_mul_right _ _)
   let f := Ideal.Quotient.lift J m hJ
   have hsur : Function.Surjective f := by
@@ -78,16 +78,16 @@ theorem strict_upper [UniformSpace F] [IsUniformAddGroup F] [IsTopologicalRing F
   have hu : IsUnit (q 1) := isUnit_one.map q
   have hi : (↑hu.unit⁻¹ : E) = 1 := by simp
   have hb (a) (ha : a ∈ T) : IsPowerBounded (q a * ↑hu.unit⁻¹) := by
-    rw [hi,mul_one]
+    rw [hi, mul_one]
     rcases Finset.mem_insert.mp ha with rfl | ha
     · exact h
-    · rw [Finset.mem_singleton.mp ha,map_one]
+    · rw [Finset.mem_singleton.mp ha, map_one]
       exact isPowerBounded_one
-  obtain ⟨j,⟨hj,he⟩,_⟩ := P.existsUnique_continuous_ringHom_completion_locTopology
+  obtain ⟨j, ⟨hj, he⟩, _⟩ := P.existsUnique_continuous_ringHom_completion_locTopology
     T 1 S hT hq.continuousAt hu hb
   exact ⟨Completion S, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
-    inferInstance, inferInstance, v, j, P.continuous_toCompletionLoc T 1 S hT,hj,he,
-    hp F σ ht hc (hs F σ ht hc) P T 1 hT (.inl ⟨rfl,f,rfl⟩),hv⟩
+    inferInstance, inferInstance, v, j, P.continuous_toCompletionLoc T 1 S hT, hj, he,
+    hp F σ ht hc (hs F σ ht hc) P T 1 hT (.inl ⟨rfl, f, rfl⟩), hv⟩
 
 omit [IsStablyUniform D] [T0Space D] [CompleteSpace D] [IsUniformAddGroup D] in
 theorem strict_overlap [UniformSpace F] [IsUniformAddGroup F] [IsTopologicalRing F]
@@ -95,50 +95,51 @@ theorem strict_overlap [UniformSpace F] [IsUniformAddGroup F] [IsTopologicalRing
     (hs : Splits z) (hp : Propagates z) (σ : A →+* D) (hc : Continuous σ)
     (f : D) (r : D →+* F) (hr : Continuous r) (ht : Strict z (r.comp σ))
     (y : F) (he : r f * y = 1) (hy : IsPowerBounded y)
-    (P : PairOfDefinition D) (S : Type) [CommRing S] [Algebra D S] [IsLocalization.Away (1*f) S]
-    (d : P.HasDenominatorPower (↑({f*f,f,1} : Finset D)) (1*f) S) :
-    letI := P.locUniformSpace (↑({f*f,f,1} : Finset D)) (1*f) S d
+    (P : PairOfDefinition D) (S : Type) [CommRing S] [Algebra D S] [IsLocalization.Away (1 * f) S]
+    (d : P.HasDenominatorPower (↑({f * f, f, 1} : Finset D)) (1 * f) S) :
+    letI := P.locUniformSpace (↑({f * f, f, 1} : Finset D)) (1 * f) S d
     letI := P.isUniformAddGroup_locUniformSpace _ _ _ d
     letI := P.isTopologicalRing_locUniformSpace _ _ _ d
     ∀ (q : F →+* Completion S), Continuous q → q.comp r = P.toCompletionLoc _ _ _ d →
       IsPowerBounded (q (r f)) → Strict z (q.comp (r.comp σ)) := by
-  let T : Finset D := {f*f, f, 1}
-  let _ := P.locUniformSpace T (1*f) S d
-  have _ := P.isUniformAddGroup_locUniformSpace T (1*f) S d
-  have _ := P.isTopologicalRing_locUniformSpace T (1*f) S d
-  have _ := P.isTateRing_completion_locTopology_of_isTateRing T (1*f) S d
+  let T : Finset D := {f * f, f, 1}
+  let _ := P.locUniformSpace T (1 * f) S d
+  have _ := P.isUniformAddGroup_locUniformSpace T (1 * f) S d
+  have _ := P.isTopologicalRing_locUniformSpace T (1 * f) S d
+  have _ := P.isTateRing_completion_locTopology_of_isTateRing T (1 * f) S d
   intro q hq hqr hf
-  obtain ⟨B,_,_,_,_,_,_,_,v,j,hv,hj,hjv,hvs,hvf⟩ :=
+  obtain ⟨B, _, _, _, _, _, _, _, v, j, hv, hj, hjv, hvs, hvf⟩ :=
     strict_upper hs hp (r.comp σ) (hr.comp hc) ht (r f) q hq hf
-  obtain ⟨π,hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := F)
+  obtain ⟨π, hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := F)
   let u := v.comp r
   have hu : Continuous u := hv.comp hr
-  have he' : u f * v y = 1 := by rw [show u f = v (r f) from rfl,← map_mul,he,map_one]
-  have hs' : IsUnit (u (1*f)) := by rw [one_mul]; exact ⟨⟨_,_,he',(mul_comm _ _).trans he'⟩,rfl⟩
+  have he' : u f * v y = 1 := by rw [show u f = v (r f) from rfl, ← map_mul, he, map_one]
+  have hs' : IsUnit (u (1 * f)) := by
+    rw [one_mul]; exact ⟨⟨_, _, he', (mul_comm _ _).trans he'⟩, rfl⟩
   have hi : (↑hs'.unit⁻¹ : B) = v y := by
-    have h : u (1*f) * v y = 1 := by rw [one_mul]; exact he'
-    rw [← one_mul (v y),← hs'.val_inv_mul,mul_assoc,h,mul_one]
+    have h : u (1 * f) * v y = 1 := by rw [one_mul]; exact he'
+    rw [← one_mul (v y), ← hs'.val_inv_mul, mul_assoc, h, mul_one]
   have hb (a) (ha : a ∈ T) : IsPowerBounded (u a * ↑hs'.unit⁻¹) := by
     rw [hi]
-    simp only [T,Finset.mem_insert,Finset.mem_singleton] at ha
+    simp only [T, Finset.mem_insert, Finset.mem_singleton] at ha
     rcases ha with rfl | rfl | rfl
-    · rw [map_mul,mul_assoc,he',mul_one]
+    · rw [map_mul, mul_assoc, he', mul_one]
       exact hvf
     · rw [he']
       exact isPowerBounded_one
-    · rw [map_one,one_mul]
+    · rw [map_one, one_mul]
       exact IsPowerBounded.map_of_isPseudoUniformizer hπ hv.continuousAt hy
-  obtain ⟨i,⟨hic,hie⟩,_⟩ := P.existsUnique_continuous_ringHom_completion_locTopology
-    T (1*f) S d hu.continuousAt hs' hb
+  obtain ⟨i, ⟨hic, hie⟩, _⟩ := P.existsUnique_continuous_ringHom_completion_locTopology
+    T (1 * f) S d hu.continuousAt hs' hb
   have hij : j.comp i = RingHom.id _ := by
-    apply P.eq_id_of_comp_toCompletionLoc_eq_self T (1*f) S d _ (hj.comp hic)
-    rw [RingHom.comp_assoc,hie,← hqr]
+    apply P.eq_id_of_comp_toCompletionLoc_eq_self T (1 * f) S d _ (hj.comp hic)
+    rw [RingHom.comp_assoc, hie, ← hqr]
     change j.comp (v.comp r) = q.comp r
-    rw [← RingHom.comp_assoc,hjv]
+    rw [← RingHom.comp_assoc, hjv]
   apply strict_retract hvs i j hic hj hij
   · change (i.comp (q.comp r)).comp σ = u.comp σ
-    rw [hqr,hie]
-  · rw [← RingHom.comp_assoc,hjv]
+    rw [hqr, hie]
+  · rw [← RingHom.comp_assoc, hjv]
 
 /-- Both Laurent charts and the overlap preserve the divisor conditions. -/
 theorem strict_laurent (hs : Splits z) (hp : Propagates z) (σ : A →+* D)
@@ -223,14 +224,14 @@ theorem strict_laurent (hs : Splits z) (hp : Propagates z) (σ : A →+* D)
     simp [r, y, ← Completion.coe_mul, Completion.coe_one]
   obtain ⟨π, hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := Completion S₁)
   obtain ⟨ϖ, hϖ⟩ := IsTateRing.exists_isPseudoUniformizer (A := Completion S₂)
-  have hs₁ := hp D σ ht hc (hs D σ ht hc) P T₁ 1 h₁ (.inl ⟨rfl,f,rfl⟩)
-  have hs₂ := hp D σ ht hc (hs D σ ht hc) P T₂ f h₂ (.inr ⟨f,rfl,rfl⟩)
+  have hs₁ := hp D σ ht hc (hs D σ ht hc) P T₁ 1 h₁ (.inl ⟨rfl, f, rfl⟩)
+  have hs₂ := hp D σ ht hc (hs D σ ht hc) P T₂ f h₂ (.inr ⟨f, rfl, rfl⟩)
   have hb := IsPowerBounded.map_of_isPseudoUniformizer hπ H.cp.continuousAt hl
   have hs₁₂ : Strict z (p.comp (l.comp σ)) := by
     have e : p.comp l = q.comp r := RingHom.ext H.comm
-    rw [← RingHom.comp_assoc,e,RingHom.comp_assoc]
+    rw [← RingHom.comp_assoc, e, RingHom.comp_assoc]
     exact strict_overlap hs hp σ hc f r H.cr hs₂ y he hy P S₁₂ h₁₂ q H.cq
-      (P.restrictionRingHom_comp_toCompletionLoc T₂ f S₂ h₂ T₁₂ (1*f) S₁₂ h₁₂ 1
+      (P.restrictionRingHom_comp_toCompletionLoc T₂ f S₂ h₂ T₁₂ (1 * f) S₁₂ h₁₂ 1
         (mul_comm 1 f) (by simp [T₂, T₁₂])) (H.comm f ▸ hb)
   exact ⟨Completion S₁, Completion S₂, Completion S₁₂,
     inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
@@ -242,7 +243,6 @@ theorem strict_laurent (hs : Splits z) (hp : Propagates z) (σ : A →+* D)
     IsPowerBounded.map_of_isPseudoUniformizer hπ H.cp.continuousAt hl,
     q y, by rw [H.comm, ← map_mul, he, map_one],
     IsPowerBounded.map_of_isPseudoUniformizer hϖ H.cq.continuousAt hy⟩
-
 
 end ScottishTwentyOne.TameRoot
 end

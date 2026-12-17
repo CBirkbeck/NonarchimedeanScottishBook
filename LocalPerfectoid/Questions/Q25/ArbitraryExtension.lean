@@ -51,7 +51,7 @@ theorem relative_iff :
   have := hD.isNoetherianRing
   have := (injective (K := K) (A := A) M).nontrivial
   let := relative (K := K) (A := A) M L
-  have : @ContinuousConstSMul Gal(L/M) D _ (relative (K := K) (A := A) M L).toSMul :=
+  have : @ContinuousConstSMul Gal(L / M) D _ (relative (K := K) (A := A) M L).toSMul :=
     ⟨fun s ↦ hD.continuous_algHom (Algebra.TensorProduct.map
       (s.restrictScalars K).toAlgHom (AlgHom.id K A))⟩
   let r := (extend M f).restrictScalars K
@@ -61,7 +61,7 @@ theorem relative_iff :
       (fun a l ↦ relative_tmul M L a l 1) (extend_finite M f hf) (extend_finite L f hf)
       (baseMap_finite M L).to_isIntegral (baseMap_injective M L)
       (baseMap_commutes M L f) (baseMap_invariants M L)
-  · exact descent hB hD r s (baseMap M L) p Gal(L/M)
+  · exact descent hB hD r s (baseMap M L) p Gal(L / M)
       (extend_finite M f hf) (extend_finite L f hf)
       (baseMap_finite M L).to_isIntegral (baseMap_injective M L)
       (baseMap_commutes M L f) (baseMap_fixed M L) (baseMap_invariants M L)

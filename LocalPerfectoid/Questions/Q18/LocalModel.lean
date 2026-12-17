@@ -2,6 +2,8 @@ module
 
 public import LocalPerfectoid.Questions.Q18.Ordinary
 
+/-! # Local models of a finite local system -/
+
 @[expose] public section
 noncomputable section
 
@@ -11,12 +13,13 @@ open CategoryTheory Opposite TauCeti TauCeti.Huber TauCeti.AdicSpace
 open TauCeti.ValuationSpectrum TopologicalSpace Patch
 open Chart (Hom Open map morphism point_map map_comp)
 
-variable {R : Type} [CommRing R] [UniformSpace R] [IsUniformAddGroup R] [CompleteSpace R] [T2Space R] [IsTopologicalRing R]
+variable {R : Type} [CommRing R] [UniformSpace R] [IsUniformAddGroup R] [CompleteSpace R]
+  [T2Space R] [IsTopologicalRing R]
     [IsTateRing R] [IsStablyUniform R] {S : Pair R}
     {L : AbSheaf (S := S)} {M : Type} [AddCommGroup M]
     {A B : Chart} {X Y : Etale S}
 
-abbrev std (S : Pair R) : Chart := ⟨R,S,
+abbrev std (S : Pair R) : Chart := ⟨R, S,
   isSheafyForEveryPresentation_of_isStablyUniform S.isRingOfIntegralElements⟩
 
 /-- A finite local system with the prescribed fibre, allowing arbitrary
@@ -29,11 +32,11 @@ omit [IsUniformAddGroup R] [CompleteSpace R] [T2Space R] in
 theorem ordinary_of_factors (e : Trivialization L Y M)
     (h : ∀ z, z ∈ Chart.factors Y.obj.hom X.obj.hom) : Ordinary L M X := by
   intro z
-  obtain ⟨U,u,v,hu,hz,hv⟩ := h z
+  obtain ⟨U, u, v, hu, hz, hv⟩ := h z
   let T := object ((etale X).isOpenImmersion_comp u)
   let i : T ⟶ X := over u rfl
   let j : T ⟶ Y := over v hv
-  exact ⟨T,i,hu,hz,⟨e.pull j⟩⟩
+  exact ⟨T, i, hu, hz, ⟨e.pull j⟩⟩
 
 theorem stable [IsStablyUniform A.R] {x : Hom A B} (h : x.IsFiniteEtale) :
     IsStablyUniform B.R := by
@@ -53,14 +56,15 @@ theorem local_model [Finite M] (h : FiniteLocal L M) (p : (overBase S).obj) :
       IsStablyUniform A.R ∧ Open l V ∧ V ∈ spaRationalFamily S.plus ∧
       p ∈ Set.range (map l).base ∧ s.IsFiniteEtale ∧ Function.Surjective (map s).base ∧
       Nonempty (Model (L.obj ⋙ forget _) he) := by
-  obtain ⟨Y,y,rfl,⟨e⟩⟩ := h p
-  obtain ⟨A,B,l,s,V,ha,hl,hV,hp,hs,hq,hf⟩ := Chart.dominance (A := std S) (etale Y) y
+  obtain ⟨Y, y, rfl, ⟨e⟩⟩ := h p
+  obtain ⟨A, B, l, s, V, ha, hl, hV, hp, hs, hq, hf⟩ := Chart.dominance (A := std S) (etale Y) y
   have : PreAdicSpace.IsOpenImmersion (morphism l).hom := hl.immersion
   have he : IsEtaleLocalDescription (morphism s ≫ morphism l) :=
-    (IsEtaleLocalDescription.of_isFiniteEtale (isFiniteEtale_comapOfPair _ _ _ hs)).comp_isOpenImmersion
+    (IsEtaleLocalDescription.of_isFiniteEtale
+    (isFiniteEtale_comapOfPair _ _ _ hs)).comp_isOpenImmersion
       (morphism l) (IsAnalytic.ofPair _ _)
   have := stable hs
-  exact ⟨A,B,l,s,V,he,ha,hl,hV,hp,hs,hq,
+  exact ⟨A, B, l, s, V, he, ha, hl, hV, hp, hs, hq,
     ordinary he (ordinary_of_factors (X := object he) e hf)⟩
 
 end ScottishEighteen.Affinoid.Site

@@ -30,32 +30,31 @@ theorem neumann (hπ : π ≠ 0) (hp : ‖π‖ < 1)
     induction n with
     | zero => exact hx
     | succ n ih => exact he _ ih
-  let w := fun n ↦ π^n • z n
+  let w := fun n ↦ π ^ n • z n
   have hw (n : ℕ) : w n ∈ S := by
-    rw [show w n = algebraMap K T π ^ n * z n by simp [w,Algebra.smul_def]]
+    rw [show w n = algebraMap K T π ^ n * z n by simp [w, Algebra.smul_def]]
     exact S.mul_mem (S.pow_mem hm n) (hz n)
   have := IsTateRing.of_normedAlgebra K T
-  obtain ⟨t,ht⟩ := IsTateRing.exists_isPseudoUniformizer (A := T)
-  obtain ⟨M,hM⟩ := ht.isBounded_iff_forall_norm_le.mp hs
+  obtain ⟨t, ht⟩ := IsTateRing.exists_isPseudoUniformizer (A := T)
+  obtain ⟨M, hM⟩ := ht.isBounded_iff_forall_norm_le.mp hs
   have hs' : Summable w := by
     refine Summable.of_norm_bounded ((summable_geometric_of_lt_one (norm_nonneg π) hp).mul_right M)
       (fun n ↦ ?_)
-    rw [show w n = π^n • z n from rfl,norm_smul,norm_pow]
+    rw [show w n = π ^ n • z n from rfl, norm_smul, norm_pow]
     exact mul_le_mul_of_nonneg_left (hM _ (hz n)) (by positivity)
   refine ⟨∑' n, w n, hc.mem_of_tendsto hs'.hasSum
-    (Eventually.of_forall fun s ↦ S.sum_mem (fun i _ ↦ hw i)),?_⟩
-  have hψw (n : ℕ) : ψ (w n) = w n - w (n+1) := by
-    change ψ (π^n • z n) = π^n • z n - π^(n+1) • π⁻¹ • (z n - ψ (z n))
-    rw [map_smul,pow_succ,mul_smul,smul_inv_smul₀ hπ,smul_sub,sub_sub_cancel]
+    (Eventually.of_forall fun s ↦ S.sum_mem (fun i _ ↦ hw i)), ?_⟩
+  have hψw (n : ℕ) : ψ (w n) = w n - w (n + 1) := by
+    change ψ (π ^ n • z n) = π ^ n • z n - π ^ (n + 1) • π⁻¹ • (z n - ψ (z n))
+    rw [map_smul, pow_succ, mul_smul, smul_inv_smul₀ hπ, smul_sub, sub_sub_cancel]
   have ht := hs'.hasSum.map ψ hψ
-  simp only [Function.comp_def,hψw] at ht
+  simp only [Function.comp_def, hψw] at ht
   have hu := hs'.hasSum.sub (hs'.comp_injective (add_left_injective 1)).hasSum
   have h := ht.unique hu
-  rw [h,hs'.tsum_eq_zero_add]
+  rw [h, hs'.tsum_eq_zero_add]
   simp only [Function.comp_def]
   rw [add_sub_cancel_right]
-  simp [w,z]
-
+  simp [w, z]
 
 omit [CompleteSpace K] [IsUltrametricDist K] [CompleteSpace T] in
 theorem divides_closure (hπ : π ≠ 0) (Z : Set T)
@@ -76,17 +75,17 @@ theorem divides_closure (hπ : π ≠ 0) (Z : Set T)
   | zero => simp
   | one => simp
   | add x y _ _ h k =>
-    rw [map_add,add_sub_add_comm,smul_add]
+    rw [map_add, add_sub_add_comm, smul_add]
     exact S.add_mem h k
   | neg x _ h =>
-    rw [map_neg,← neg_sub',smul_neg]
+    rw [map_neg, ← neg_sub', smul_neg]
     exact S.neg_mem h
   | mul x y hx hy h k =>
     have hy' : ψ y ∈ S := by
       have := S.sub_mem ((Subring.closure Z).le_topologicalClosure hy) (S.mul_mem hm k)
-      rwa [← Algebra.smul_def,smul_inv_smul₀ hπ,sub_sub_cancel] at this
-    rw [map_mul,show x*y-ψ x*ψ y = x*(y-ψ y)+(x-ψ x)*ψ y by ring,smul_add,
-      ← mul_smul_comm,← smul_mul_assoc]
+      rwa [← Algebra.smul_def, smul_inv_smul₀ hπ, sub_sub_cancel] at this
+    rw [map_mul, show x * y - ψ x * ψ y = x * (y - ψ y) + (x - ψ x) * ψ y by ring, smul_add,
+      ← mul_smul_comm, ← smul_mul_assoc]
     exact S.add_mem (S.mul_mem ((Subring.closure Z).le_topologicalClosure hx) k)
       (S.mul_mem h hy')
 
@@ -106,7 +105,7 @@ theorem bounded_closure (K : Type) [NontriviallyNormedField K] [NormedAlgebra K 
   by_cases h : z ∈ P.ringOfDefinition
   · exact (le_sup_left : P.ringOfDefinition ≤ _ ⊔ Subring.closure (Z \ P.ringOfDefinition)) h
   · exact (le_sup_right : Subring.closure (Z \ P.ringOfDefinition) ≤ P.ringOfDefinition ⊔ _)
-      (Subring.subset_closure ⟨hz,h⟩)
+      (Subring.subset_closure ⟨hz, h⟩)
 
 variable {A : Type} [NormedCommRing A] [IsUltrametricDist A] {m : ℕ}
 
@@ -121,17 +120,17 @@ theorem mem_disc (S : Subring (Disc A m)) (hs : IsClosed (S : Set (Disc A m)))
     (f : Disc A m) (hf : ∀ d, algebraMap A (Disc A m) (coeff d f.val) ∈ S) :
     f ∈ S := by
   refine hs.mem_of_tendsto (tendsto_truncFinset_atTop f) (Eventually.of_forall fun s ↦ ?_)
-  rw [truncFinset_apply,map_sum]
+  rw [truncFinset_apply, map_sum]
   refine S.sum_mem fun d _ ↦ ?_
-  rw [MvPolynomial.monomial_eq,map_mul]
+  rw [MvPolynomial.monomial_eq, map_mul]
   apply S.mul_mem
   · have h (a : A) : polynomialToRestricted (fun _ : Fin m ↦ 1) (MvPolynomial.C a) =
         algebraMap A (Disc A m) a := Subtype.ext (by simp)
     rw [h]
     exact hf d
-  · rw [Finsupp.prod,map_prod]
+  · rw [Finsupp.prod, map_prod]
     refine S.prod_mem fun i _ ↦ ?_
-    rw [map_pow,polynomialToRestricted_X]
+    rw [map_pow, polynomialToRestricted_X]
     exact S.pow_mem (hX i) _
 
 variable [NormedAlgebra K A] [CompleteSpace A]
@@ -153,11 +152,11 @@ theorem contract (hA : IsAffinoidAlgebra K A) (hπ : π ≠ 0) (hp : ‖π‖ < 
   let S := (Subring.closure Z).topologicalClosure
   have hb : IsBounded (S : Set (Disc A m)) := by
     apply bounded_closure K
-    · rintro x ((⟨i,rfl⟩|h)|h)
+    · rintro x ((⟨i, rfl⟩ | h) | h)
       · exact isPowerBounded_X i
       · cases Set.mem_singleton_iff.mp h
         exact hT.isPowerBounded_map (Algebra.ofId K _) (IsPowerBounded.of_norm_le_one hp.le)
-      · obtain ⟨i,d,rfl⟩ := Set.mem_iUnion.mp h
+      · obtain ⟨i, d, rfl⟩ := Set.mem_iUnion.mp h
         exact hT.isPowerBounded_map ι (hr i d)
     intro U hU
     have hf (i : Fin m) : (Set.range (F i) \ U).Finite := by
@@ -166,21 +165,21 @@ theorem contract (hA : IsAffinoidAlgebra K A) (hπ : π ≠ 0) (hp : ‖π‖ < 
         rw [map_zero] at h
         exact h
       have h : {d | F i d ∉ U}.Finite := hF hU
-      exact (h.image (F i)).subset (by rintro x ⟨⟨d,rfl⟩,hx⟩; exact ⟨d,hx,rfl⟩)
+      exact (h.image (F i)).subset (by rintro x ⟨⟨d, rfl⟩, hx⟩; exact ⟨d, hx, rfl⟩)
     refine (((Set.finite_range (coord A (m := m))).union
       (Set.finite_singleton (algebraMap K (Disc A m) π))).union
       (Set.finite_iUnion hf)).subset ?_
-    rintro x ⟨h|h,hx⟩
+    rintro x ⟨h | h, hx⟩
     · exact Or.inl h
-    obtain ⟨i,hi⟩ := Set.mem_iUnion.mp h
-    exact Or.inr (Set.mem_iUnion.mpr ⟨i,hi,hx⟩)
+    obtain ⟨i, hi⟩ := Set.mem_iUnion.mp h
+    exact Or.inr (Set.mem_iUnion.mpr ⟨i, hi, hx⟩)
   have hZ {y} (hy : y ∈ Z) : y ∈ S :=
     (Subring.closure Z).le_topologicalClosure (Subring.subset_closure hy)
   have hm : algebraMap K (Disc A m) π ∈ S := hZ (Or.inl (Or.inr rfl))
   have hc := (Subring.closure Z).isClosed_topologicalClosure
-  have hx (i : Fin m) : coord A i ∈ S := hZ (Or.inl (Or.inl ⟨i,rfl⟩))
+  have hx (i : Fin m) : coord A i ∈ S := hZ (Or.inl (Or.inl ⟨i, rfl⟩))
   have hR (i : Fin m) : r i ∈ S := mem_disc S hc hx (r i)
-    fun d ↦ hZ (Or.inr (Set.mem_iUnion.mpr ⟨i,d,rfl⟩))
+    fun d ↦ hZ (Or.inr (Set.mem_iUnion.mpr ⟨i, d, rfl⟩))
   let v := fun i ↦ coord A i - π • r i
   have hv (i : Fin m) : IsPowerBounded (v i) := by
     apply hb.isPowerBounded_of_mem
@@ -195,19 +194,19 @@ theorem contract (hA : IsAffinoidAlgebra K A) (hπ : π ≠ 0) (hp : ‖π‖ < 
   have hψ := hT.continuous_algHom ψ
   have he : ∀ z ∈ S, π⁻¹ • (z - ψ z) ∈ S := by
     apply divides_closure hπ Z hm ψ hψ
-    rintro x ((⟨i,rfl⟩|h)|h)
-    · rw [hx',sub_sub_cancel,inv_smul_smul₀ hπ]
+    rintro x ((⟨i, rfl⟩ | h) | h)
+    · rw [hx', sub_sub_cancel, inv_smul_smul₀ hπ]
       exact hR i
     · cases Set.mem_singleton_iff.mp h
-      rw [ψ.commutes,sub_self,smul_zero]
+      rw [ψ.commutes, sub_self, smul_zero]
       exact S.zero_mem
-    obtain ⟨i,d,rfl⟩ := Set.mem_iUnion.mp h
+    obtain ⟨i, d, rfl⟩ := Set.mem_iUnion.mp h
     change π⁻¹ • (algebraMap A (Disc A m) _ - ψ (algebraMap A _ _)) ∈ S
-    rw [hm',sub_self,smul_zero]
+    rw [hm', sub_self, smul_zero]
     exact S.zero_mem
-  refine ⟨ψ,hm',hx',fun i ↦ ?_⟩
-  obtain ⟨z,hz,he⟩ := neumann hπ hp S hb hc hm ψ hψ he (hx i)
-  exact ⟨z,hb.isPowerBounded_of_mem hz,he⟩
+  refine ⟨ψ, hm', hx', fun i ↦ ?_⟩
+  obtain ⟨z, hz, he⟩ := neumann hπ hp S hb hc hm ψ hψ he (hx i)
+  exact ⟨z, hb.isPowerBounded_of_mem hz, he⟩
 
 end ScottishEleven.Refine
 end

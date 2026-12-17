@@ -25,11 +25,11 @@ theorem change {P Q : presheaf p} {f g : P ⟶ Q}
     ((sheaf (vTopology p)).obj Q).property
   have hm := Presheaf.IsSheaf.of_le (pro_le_v p) hs
   have e : f ≫ toSheafify (proTopology p) Q = g ≫ toSheafify (proTopology p) Q := by
-    rw [toSheafify_naturality,toSheafify_naturality]
+    rw [toSheafify_naturality, toSheafify_naturality]
     exact congrArg (fun m ↦ toSheafify (proTopology p) P ≫ m.hom) h
   have he := congrArg (· ≫ sheafifyLift (proTopology p) (toSheafify (vTopology p) Q) hm) e
-  rw [Category.assoc,Category.assoc,toSheafify_sheafifyLift,
-    toSheafify_naturality,toSheafify_naturality] at he
+  rw [Category.assoc, Category.assoc, toSheafify_sheafifyLift,
+    toSheafify_naturality, toSheafify_naturality] at he
   exact Sheaf.hom_ext (sheafify_hom_ext _ _ _ hs he)
 
 theorem injective {A B : Aff p} : Function.Injective (fun f : A ⟶ B ↦ pMap p f) :=
@@ -51,17 +51,17 @@ theorem change_forward {X : Aff p} (a b : X ⟶ profinite p F K)
   let g := uliftYoneda.{1}.map b ≫ Limits.pushout.inr e e
   have he : (sheaf (proTopology p)).map f = (sheaf (proTopology p)).map g := by
     unfold f g
-    rw [Functor.map_comp,Functor.map_comp]
+    rw [Functor.map_comp, Functor.map_comp]
     exact h
   have hv := change he
   unfold f g at hv
-  rw [Functor.map_comp,Functor.map_comp] at hv
+  rw [Functor.map_comp, Functor.map_comp] at hv
   exact hv
 
 theorem change_iff {X : Aff p} (a b : X ⟶ profinite p F K) :
     pMap p a ≫ (pGluing p F I hI).left = pMap p b ≫ (pGluing p F I hI).right ↔
       vMap p a ≫ (vGluing p F I hI).left = vMap p b ≫ (vGluing p F I hI).right := by
-  refine ⟨change_forward p F I hI a b,?_⟩
+  refine ⟨change_forward p F I hI a b, ?_⟩
   intro h
   let Q := vGluing p F I hI
   let r := Q.po.desc (𝟙 _) (𝟙 _) rfl
@@ -69,14 +69,14 @@ theorem change_iff {X : Aff p} (a b : X ⟶ profinite p F K) :
   have h₂ : Q.right ≫ r = 𝟙 _ := Q.po.inr_desc _ _ _
   have hd : a = b := by
     have ht := congrArg (· ≫ r) h
-    rw [Category.assoc,Category.assoc,h₁,h₂,Category.comp_id,Category.comp_id] at ht
+    rw [Category.assoc, Category.assoc, h₁, h₂, Category.comp_id, Category.comp_id] at ht
     exact vMap_injective ht
   subst b
   have hs := principal_mem p F Q.left Q.right (Q.kernel.ge (hI.fin Set.finite_empty)) a h
   have hm := (pGluing p F I hI).kernel.ge (Q.kernel.le hs)
-  obtain ⟨u,hu⟩ := probe_factor p F a (A := principalImage p F a) (fun z n hn ↦ ⟨z,hn.symm⟩)
+  obtain ⟨u, hu⟩ := probe_factor p F a (A := principalImage p F a) (fun z n hn ↦ ⟨z, hn.symm⟩)
   unfold pMap
-  rw [← hu,← section_comp,Category.assoc,Category.assoc]
+  rw [← hu, ← section_comp, Category.assoc, Category.assoc]
   exact congrArg (pMap p u ≫ ·) hm
 
 theorem legs_iff {X : Aff p} (i j : Bool) (a b : X ⟶ profinite p F K) :
@@ -94,8 +94,8 @@ theorem legs_iff {X : Aff p} (i j : Bool) (a b : X ⟶ profinite p F K) :
       exact mono_of_mono_fac hr
     have h₁ : Mono (leg p F I hI k) := monoLeg (pGluing p F I hI).po k
     have h₂ : Mono (vleg p F I hI k) := monoLeg (vGluing p F I hI).po k
-    rw [cancel_mono,cancel_mono]
-    exact ⟨fun h ↦ congrArg (vMap p) (injective h),fun h ↦ congrArg (pMap p) (vMap_injective h)⟩
+    rw [cancel_mono, cancel_mono]
+    exact ⟨fun h ↦ congrArg (vMap p) (injective h), fun h ↦ congrArg (pMap p) (vMap_injective h)⟩
   cases i <;> cases j
   · exact diag false
   · exact change_iff p F I hI a b

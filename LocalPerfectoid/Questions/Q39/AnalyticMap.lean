@@ -32,12 +32,12 @@ variable {B : Type v} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
 
 /-- The center projection as a continuous map. -/
 abbrev centerHom (i : Model π) : TopCat.of ↥(spa R) ⟶ TopCat.of (Fibre i) :=
-  TopCat.ofHom ⟨center hπ i,continuous_center hπ i⟩
+  TopCat.ofHom ⟨center hπ i, continuous_center hπ i⟩
 
 /-- The image in the sheaf quotient of a section of the integral presheaf. -/
 def reducedSection (π : R) (n : ℕ) {U : Opens ↥(spa R)}
     (z : Integral.Plus hR hP U) : (Integral.quotientSheaf hR hP hs π n).obj.obj (op U) :=
-  (cokernel.π (Integral.mult hR hP hs (π^n))).hom.app (op U) z
+  (cokernel.π (Integral.mult hR hP hs (π ^ n))).hom.app (op U) z
 
 theorem reducedSection_germ {U : Opens ↥(spa R)} (z : Integral.Plus hR hP U)
     (x : spa R) (hx : x ∈ U) :
@@ -48,7 +48,7 @@ theorem reducedSection_germ {U : Opens ↥(spa R)} (z : Integral.Plus hR hP U)
       ((presentationLimitPlusPresheaf hR hP).germ U x hx z) := by
   have e := TopCat.Presheaf.stalkFunctor_map_germ_apply (X := TopCat.of ↥(spa R))
     (C := AddCommGrpCat.{v}) (F := Integral.plusSections hR hP hs) U x hx
-    (cokernel.π (Integral.mult hR hP hs (π^n))).hom z
+    (cokernel.π (Integral.mult hR hP hs (π ^ n))).hom z
   exact (congrArg (Integral.quotientStalkIso hR hP hs x hπ n).hom e.symm).trans
     (Integral.quotientStalkIso_germ hR hP hs x hπ n U hx z)
 
@@ -70,7 +70,7 @@ theorem analyticStalk_germ (x : spa R) (U : Opens (Fibre i)) (hx : center hπ i 
     (Integral.quotientStalkIso hR hP hs x hπ n).hom
       (analyticStalk hR hP hs hπ n i x
         ((additivePresheaf n i).germ U (center hπ i x) hx s)) =
-      toTarget hR hP x hπ (i := i) n rfl (s.val ⟨center hπ i x,hx⟩) := by
+      toTarget hR hP x hπ (i := i) n rfl (s.val ⟨center hπ i x, hx⟩) := by
   refine (apply_inv (Integral.quotientStalkIso hR hP hs x hπ n)
     (toTarget hR hP x hπ (i := i) n rfl).toAddMonoidHom
     (additiveStalkIso n (center hπ i x)).hom
@@ -87,7 +87,7 @@ theorem toTarget_fraction (x : spa R) {d : i.I} {a b : C d}
     Ideal.Quotient.mk (Ideal.span {plusBase hR hP x hπ π ^ n}) z =
       toTarget hR hP x hπ (i := i) n rfl w := by
   apply ((unit_atMod n hb).map (toTarget hR hP x hπ (i := i) n rfl)).mul_right_inj.mp
-  rw [← map_mul, hw, toTarget_chart, toTarget_chart, ← map_mul,mul_comm,hz]
+  rw [← map_mul, hw, toTarget_chart, toTarget_chart, ← map_mul, mul_comm, hz]
 
 /-- Around each analytic point the image of a model section can be
 represented by a single section of the integral analytic presheaf. -/
@@ -97,18 +97,18 @@ theorem analytic_representative (U : Opens (Fibre i)) (s : sections n U)
       (z : Integral.Plus hR hP V), ∀ y (hy : y ∈ V),
       Ideal.Quotient.mk (Ideal.span {plusBase hR hP y hπ π ^ n})
         ((presentationLimitPlusPresheaf hR hP).germ V y hy z) =
-          toTarget hR hP y hπ (i := i) n rfl (s.val ⟨center hπ i y,j hy⟩) := by
-  obtain ⟨d,hd⟩ := (center hπ i x).cover
-  obtain ⟨V,hxV,j,a,b,hf⟩ := loc_fraction n s.val s.property (center hπ i x) hx d hd
-  obtain ⟨hb,_⟩ := hf ⟨_,hxV⟩
-  obtain ⟨W,hxW,hW,z,hz⟩ := chartPlus_fraction_section hR hP x hπ i.fg d.property
+          toTarget hR hP y hπ (i := i) n rfl (s.val ⟨center hπ i y, j hy⟩) := by
+  obtain ⟨d, hd⟩ := (center hπ i x).cover
+  obtain ⟨V, hxV, j, a, b, hf⟩ := loc_fraction n s.val s.property (center hπ i x) hx d hd
+  obtain ⟨hb, _⟩ := hf ⟨_, hxV⟩
+  obtain ⟨W, hxW, hW, z, hz⟩ := chartPlus_fraction_section hR hP x hπ i.fg d.property
     (active_mem x hπ (i := i) rfl hd) a b (map_unit hR hP x hπ (i := i) rfl hb)
   let T := (Opens.map (centerHom hπ i)).obj V ⊓ W
   have h : T ≤ (Opens.map (centerHom hπ i)).obj U :=
     inf_le_left.trans ((Opens.map (centerHom hπ i)).map (homOfLE j)).le
   let k : T ⟶ W := homOfLE inf_le_right
-  refine ⟨T,h,⟨hxV,hxW⟩,(presentationLimitPlusPresheaf hR hP).map k.op z,fun y hy => ?_⟩
-  obtain ⟨hb',hw⟩ := hf ⟨center hπ i y, hy.1⟩
+  refine ⟨T, h, ⟨hxV, hxW⟩, (presentationLimitPlusPresheaf hR hP).map k.op z, fun y hy ↦ ?_⟩
+  obtain ⟨hb', hw⟩ := hf ⟨center hπ i y, hy.1⟩
   rw [TopCat.Presheaf.germ_res_apply]
   exact toTarget_fraction hR hP hπ n y hb' _ hw _ (hW hy.2) (hz y hy.2).2
 
@@ -118,8 +118,8 @@ theorem analytic_local (i : Model π) :
       (centerHom hπ i) (analyticStalk hR hP hs hπ n i) := by
   intro U s x hx
   change sections n U at s
-  obtain ⟨V,j,hxV,z,hz⟩ := analytic_representative hR hP hπ n U s x hx
-  refine ⟨V,j,hxV,reducedSection hR hP hs π n z,fun y hy => ?_⟩
+  obtain ⟨V, j, hxV, z, hz⟩ := analytic_representative hR hP hπ n U s x hx
+  refine ⟨V, j, hxV, reducedSection hR hP hs π n z, fun y hy ↦ ?_⟩
   apply (ConcreteCategory.bijective_of_isIso (Integral.quotientStalkIso hR hP hs y hπ n).hom).1
   exact (reducedSection_germ hR hP hs hπ n z y hy).trans
     ((hz y hy).trans (analyticStalk_germ hR hP hs hπ n y U (j hy) s).symm)
@@ -136,7 +136,7 @@ theorem analyticMap_germ (x : spa R) (U : Opens (Fibre i)) (hx : center hπ i x 
       (GermMap.germ (X := TopCat.of ↥(spa R)) (Integral.quotientSheaf hR hP hs π n)
         ((Opens.map (centerHom hπ i)).obj U) x hx
         ((analyticMap hR hP hs hπ n i).hom.app (op U) s)) =
-      toTarget hR hP x hπ (i := i) n rfl (s.val ⟨center hπ i x,hx⟩) := by
+      toTarget hR hP x hπ (i := i) n rfl (s.val ⟨center hπ i x, hx⟩) := by
   exact (congrArg (Integral.quotientStalkIso hR hP hs x hπ n).hom
     (GermMap.germ_glue _ _ (analytic_local hR hP hs hπ n i) U s x hx)).trans
     (analyticStalk_germ hR hP hs hπ n x U hx s)

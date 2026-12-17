@@ -33,20 +33,20 @@ section Points
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
     {T : Type*} [TopologicalSpace T] [CompactSpace T]
 
-scoped instance ultra : IsUltrametricDist C(T,K) := by
+scoped instance ultra : IsUltrametricDist C(T, K) := by
   apply IsUltrametricDist.isUltrametricDist_of_forall_norm_add_le_max_norm
   intro x y
-  refine ((x+y).norm_le ((norm_nonneg _).trans (le_max_left ..))).mpr fun t ↦ ?_
+  refine ((x + y).norm_le ((norm_nonneg _).trans (le_max_left ..))).mpr fun t ↦ ?_
   exact (IsUltrametricDist.norm_add_le_max (x t) (y t)).trans
     (max_le_max (x.norm_coe_le_norm t) (y.norm_coe_le_norm t))
 
-scoped instance tate : IsTateRing C(T,K) := IsTateRing.of_normedAlgebra K _
+scoped instance tate : IsTateRing C(T, K) := IsTateRing.of_normedAlgebra K _
 
 omit [IsUltrametricDist K] in
-theorem powMul : IsPowMul (‖·‖ : C(T,K) → ℝ) := by
+theorem powMul : IsPowMul (‖·‖ : C(T, K) → ℝ) := by
   intro f n hn
   apply le_antisymm
-  · refine ((f^n).norm_le (by positivity)).mpr fun t ↦ ?_
+  · refine ((f ^ n).norm_le (by positivity)).mpr fun t ↦ ?_
     rw [pow_apply, norm_pow]
     exact pow_le_pow_left₀ (norm_nonneg _) (f.norm_coe_le_norm t) n
   · by_contra! h
@@ -60,27 +60,27 @@ theorem powMul : IsPowMul (‖·‖ : C(T,K) → ℝ) := by
     by_contra! h'
     apply h.not_ge
     apply (pow_le_pow_left₀ (norm_nonneg _) h' n).trans
-    simpa [norm_pow] using (f^n).norm_coe_le_norm t
+    simpa [norm_pow] using (f ^ n).norm_coe_le_norm t
 
-scoped instance uniform : IsUniform C(T,K) := by
-  obtain ⟨π,hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := C(T,K))
+scoped instance uniform : IsUniform C(T, K) := by
+  obtain ⟨π, hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := C(T, K))
   exact IsUniform.of_isPowMul hπ powMul
 
-theorem integral_iff (f : C(T,K)) :
-    f ∈ powerBoundedSubring C(T,K) ↔ ∀ t, ‖f t‖ ≤ 1 := by
-  obtain ⟨π,hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := C(T,K))
+theorem integral_iff (f : C(T, K)) :
+    f ∈ powerBoundedSubring C(T, K) ↔ ∀ t, ‖f t‖ ≤ 1 := by
+  obtain ⟨π, hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := C(T, K))
   exact mem_powerBoundedSubring.trans
     ((hπ.isPowerBounded_iff_norm_le_one powMul).trans (f.norm_le zero_le_one))
 
 variable (K T) in
 omit [CompactSpace T] in
 theorem perfect (p : ℕ) [Fact p.Prime] [CompleteSpace K] [CharP K p]
-    [IsPerfectoidField p K] : PerfectRing C(T,K) p := by
+    [IsPerfectoidField p K] : PerfectRing C(T, K) p := by
   have : PerfectRing K p := isPerfectoidField_iff_perfectRing.mp inferInstance
   refine ⟨⟨fun f g h ↦ ?_, fun f ↦ ?_⟩⟩
   · ext t
     apply (PerfectRing.bijective_frobenius (R := K) (p := p)).1
-    simpa using congrArg (fun x : C(T,K) ↦ x t) h
+    simpa using congrArg (fun x : C(T, K) ↦ x t) h
   · have hc : Continuous (frobeniusEquiv K p).symm :=
       (frobeniusEquiv K p).toEquiv.continuous_symm_iff.mpr (isOpenMap_frobenius p)
     refine ⟨⟨_, hc.comp f.continuous⟩, ?_⟩
@@ -91,27 +91,27 @@ theorem perfect (p : ℕ) [Fact p.Prime] [CompleteSpace K] [CharP K p]
 variable (K T) in
 /-- Continuous function rings, including the ring of the empty chart. -/
 theorem perfectoid (p : ℕ) [Fact p.Prime] [CompleteSpace K] [CharP K p]
-    [IsPerfectoidField p K] : IsPerfectoidTateRing p C(T,K) := by
+    [IsPerfectoidField p K] : IsPerfectoidTateRing p C(T, K) := by
   rcases isEmpty_or_nonempty T with hT | hT
   · exact isPerfectoidTateRing_of_subsingleton p _
-  have : CharP C(T,K) p := (CharP.charP_iff_prime_eq_zero Fact.out).mpr (by
-    rw [← map_natCast (algebraMap K C(T,K)), CharP.cast_eq_zero K p, map_zero])
+  have : CharP C(T, K) p := (CharP.charP_iff_prime_eq_zero Fact.out).mpr (by
+    rw [← map_natCast (algebraMap K C(T, K)), CharP.cast_eq_zero K p, map_zero])
   exact isPerfectoidTateRing_iff_perfectRing.mpr (perfect K T p)
 
 variable (K T) in
 theorem stable (p : ℕ) [Fact p.Prime] [CompleteSpace K] [CharP K p]
-    [IsPerfectoidField p K] : IsStablyUniform C(T,K) := by
+    [IsPerfectoidField p K] : IsStablyUniform C(T, K) := by
   have := perfect K T p
   apply isStablyUniform_of_perfectRing (p := p)
-  rw [← map_natCast (algebraMap K C(T,K)), CharP.cast_eq_zero K p, map_zero]
+  rw [← map_natCast (algebraMap K C(T, K)), CharP.cast_eq_zero K p, map_zero]
 
 /-- Evaluation into the actual adic spectrum. -/
-def point (t : T) : spa (powerBoundedSubring C(T,K)) :=
+def point (t : T) : spa (powerBoundedSubring C(T, K)) :=
   ⟨comap (ContinuousMap.evalAlgHom K K t).toRingHom (normSpaPoint K).val,
     comap_mem_spa (continuous_eval_const t) (fun f hf ↦ mem_powerBoundedSubring.mpr
       (isPowerBounded_iff_norm_le_one.mpr ((integral_iff f).mp hf t))) (normSpaPoint K).property⟩
 
-theorem vle_point (t : T) (f g : C(T,K)) :
+theorem vle_point (t : T) (f g : C(T, K)) :
     (point (K := K) t).val.toValuativeRel.vle f g ↔ ‖f t‖ ≤ ‖g t‖ := by
   change (comap (ContinuousMap.evalAlgHom K K t).toRingHom
     (normSpaPoint K).val).toValuativeRel.vle f g ↔ _
@@ -123,7 +123,7 @@ section Clopens
 omit [IsUltrametricDist K]
 
 /-- Idempotent of a clopen subspace. -/
-def chi (K : Type*) [NontriviallyNormedField K] {U : Set T} (h : IsClopen U) : C(T,K) :=
+def chi (K : Type*) [NontriviallyNormedField K] {U : Set T} (h : IsClopen U) : C(T, K) :=
   ⟨_, h.continuous_indicator (f := fun _ ↦ (1 : K)) continuous_const⟩
 
 omit [CompactSpace T] in
@@ -137,7 +137,7 @@ theorem chi_mul {U : Set T} (h : IsClopen U) : chi K h * chi K h = chi K h := by
   simp only [mul_apply, chi_apply]
   split <;> simp
 
-variable {Γ : Type*} [LinearOrderedCommMonoidWithZero Γ] [Nontrivial Γ] (v : Valuation C(T,K) Γ)
+variable {Γ : Type*} [LinearOrderedCommMonoidWithZero Γ] [Nontrivial Γ] (v : Valuation C(T, K) Γ)
 
 /-- A valuation selects a point through the clopens on which it is nonzero. -/
 theorem exists_center :
@@ -145,7 +145,7 @@ theorem exists_center :
   by_contra! h
   choose U h ht hz using h
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover U (fun t ↦ (h t).isOpen)
-    (fun t _ ↦ Set.mem_iUnion.mpr ⟨t,ht t⟩)
+    (fun t _ ↦ Set.mem_iUnion.mpr ⟨t, ht t⟩)
   have he : ∏ i ∈ s, (1 - chi K (h i)) = 0 := by
     ext t
     change ContinuousMap.evalAlgHom K K t _ = (0 : K)
@@ -159,20 +159,20 @@ theorem exists_center :
   have hv : v (∏ i ∈ s, (1 - chi K (h i))) = 1 := by
     rw [map_prod]
     exact Finset.prod_eq_one fun i _ ↦ (v.map_sub_of_right_eq_zero (hz i)).trans (map_one v)
-  exact (zero_ne_one : (0:Γ) ≠ 1) ((map_zero v).symm.trans (he ▸ hv))
+  exact (zero_ne_one : (0 : Γ) ≠ 1) ((map_zero v).symm.trans (he ▸ hv))
 
 variable [T2Space T] [TotallyDisconnectedSpace T]
 
 /-- A continuous valuation kills all functions vanishing at its center. -/
 theorem exists_support (hv : v.IsContinuous) :
-    ∃ t : T, ∀ f : C(T,K), f t = 0 → v f = 0 := by
+    ∃ t : T, ∀ f : C(T, K), f t = 0 → v f = 0 := by
   obtain ⟨t, ht⟩ := exists_center v
   refine ⟨t, fun f hft ↦ ?_⟩
   by_contra hf
   have ho := (Valuation.isContinuous_iff_forall_ne_zero v).mp hv f hf
-  obtain ⟨ε,hε,he⟩ := Metric.isOpen_iff.mp ho (0 : C(T,K))
+  obtain ⟨ε, hε, he⟩ := Metric.isOpen_iff.mp ho (0 : C(T, K))
     (by change v 0 < v f; rw [map_zero]; exact pos_iff_ne_zero.mpr hf)
-  obtain ⟨U,hU,hUt,hUs⟩ := isTopologicalBasis_isClopen.mem_nhds_iff.mp
+  obtain ⟨U, hU, hUt, hUs⟩ := isTopologicalBasis_isClopen.mem_nhds_iff.mp
     ((isOpen_lt f.continuous.norm (continuous_const (y := ε))).mem_nhds
       (x := t) (by simpa [hft] using hε))
   have hsmall : ‖chi K hU * f‖ < ε := by
@@ -197,13 +197,13 @@ theorem surjective_point : Function.Surjective (point (K := K) (T := T)) := by
   let v := x.val.valuation
   obtain ⟨t, ht⟩ := exists_support v
     ((isContinuous_def x.val).mp ((mem_spa_iff _ x.val).mp x.property).1)
-  let ι := algebraMap K C(T,K)
+  let ι := algebraMap K C(T, K)
   have hc : comap ι x.val ∈ spa (powerBoundedSubring K) := by
-    refine comap_mem_spa (continuous_algebraMap K C(T,K)) (fun a ha ↦ ?_) x.property
+    refine comap_mem_spa (continuous_algebraMap K C(T, K)) (fun a ha ↦ ?_) x.property
     refine (integral_iff _).mpr fun _ ↦ ?_
     simpa using
       isPowerBounded_iff_norm_le_one.mp (mem_powerBoundedSubring.mp ha)
-  have he (f : C(T,K)) : x.val.valuation f = x.val.valuation (ι (f t)) := by
+  have he (f : C(T, K)) : x.val.valuation f = x.val.valuation (ι (f t)) := by
     have h : v (f - ι (f t)) = 0 := ht _ (by simp [ι])
     simpa only [add_sub_cancel] using v.map_add_of_right_eq_zero (x := ι (f t)) h
   refine ⟨t, Subtype.ext (ext' fun f g ↦ ?_)⟩
@@ -211,7 +211,7 @@ theorem surjective_point : Function.Surjective (point (K := K) (T := T)) := by
   simpa only [comap_vle] using (vle_iff_norm_le_of_mem_spa hc (f t) (g t)).symm
 
 omit [T2Space T] [TotallyDisconnectedSpace T] in
-theorem point_mem_supp (t : T) (f : C(T,K)) :
+theorem point_mem_supp (t : T) (f : C(T, K)) :
     f ∈ (point (K := K) t).val.supp ↔ f t = 0 := by
   rw [mem_supp_iff, vle_point]
   simp
@@ -219,7 +219,7 @@ theorem point_mem_supp (t : T) (f : C(T,K)) :
 theorem injective_point : Function.Injective (point (K := K) (T := T)) := by
   intro s t h
   by_contra hst
-  obtain ⟨U,hU,hUs,hUt⟩ := isTopologicalBasis_isClopen.mem_nhds_iff.mp
+  obtain ⟨U, hU, hUs, hUt⟩ := isTopologicalBasis_isClopen.mem_nhds_iff.mp
     (isClosed_singleton.isOpen_compl.mem_nhds (x := s) (show s ∈ ({t}ᶜ : Set T) from hst))
   have ht : t ∉ U := fun ht ↦ hUt ht rfl
   have h0 := (point_mem_supp t (chi K hU)).mpr (by simp [chi_apply, ht])
@@ -228,7 +228,7 @@ theorem injective_point : Function.Injective (point (K := K) (T := T)) := by
 
 variable (K T) in
 /-- The entire adic space is the given profinite set. -/
-def homeomorph : T ≃ₜ spa (powerBoundedSubring C(T,K)) := by
+def homeomorph : T ≃ₜ spa (powerBoundedSubring C(T, K)) := by
   let e := Equiv.ofBijective (point (K := K) (T := T)) ⟨injective_point, surjective_point⟩
   have hc : Continuous e.symm := by
     apply isTopologicalBasis_isClopen.continuous_iff.mpr
@@ -259,28 +259,28 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
 
 variable (K T) in
 /-- The structure map on the Huber pairs. -/
-def constants : Pair.Hom (pair K) (pair C(T,K)) where
-  toRingHom := algebraMap K C(T,K)
-  continuous_toRingHom := continuous_algebraMap K C(T,K)
+def constants : Pair.Hom (pair K) (pair C(T, K)) where
+  toRingHom := algebraMap K C(T, K)
+  continuous_toRingHom := continuous_algebraMap K C(T, K)
   map_mem_plus a ha := (integral_iff _).mpr fun _ ↦ by
     simpa using isPowerBounded_iff_norm_le_one.mp (mem_powerBoundedSubring.mp ha)
 
 variable (K) in
 /-- Pullback on Huber pairs along an arbitrary continuous map. -/
-def pull (f : C(S,T)) : Pair.Hom (pair C(T,K)) (pair C(S,K)) where
+def pull (f : C(S, T)) : Pair.Hom (pair C(T, K)) (pair C(S, K)) where
   toRingHom := (ContinuousMap.compRightAlgHom K K f).toRingHom
   continuous_toRingHom := ContinuousMap.compRightAlgHom_continuous K K f
   map_mem_plus g hg := (integral_iff _).mpr fun s ↦ (integral_iff g).mp hg (f s)
 
-theorem pull_constants (f : C(S,T)) :
+theorem pull_constants (f : C(S, T)) :
     (pull K f).comp (constants K T) = constants K S := by
   apply Pair.Hom.ext
   rw [Pair.Hom.toRingHom_comp]
   ext a s
-  change (algebraMap K C(T,K) a) (f s) = (algebraMap K C(S,K) a) s
+  change (algebraMap K C(T, K) a) (f s) = (algebraMap K C(S, K) a) s
   simp
 
-theorem pull_point (f : C(S,T)) (s : S) :
+theorem pull_point (f : C(S, T)) (s : S) :
     (pull K f).spaComap (point s) = point (f s) := by
   refine Subtype.ext (ext' fun a b ↦ ?_)
   rw [Pair.Hom.spaComap_val, comap_vle, vle_point, vle_point]
@@ -298,22 +298,21 @@ variable [T2Space S] [TotallyDisconnectedSpace S]
 
 /-- Every continuous homomorphism of the Huber pairs over the base field
 is the pullback by its map on points. -/
-theorem exists_pull (φ : Pair.Hom (pair C(T,K)) (pair C(S,K)))
+theorem exists_pull (φ : Pair.Hom (pair C(T, K)) (pair C(S, K)))
     (hφ : φ.comp (constants K T) = constants K S) :
-    ∃ f : C(S,T), pull K f = φ := by
-  let f : C(S,T) := ⟨_, (homeomorph K T).symm.continuous.comp
+    ∃ f : C(S, T), pull K f = φ := by
+  let f : C(S, T) := ⟨_, (homeomorph K T).symm.continuous.comp
     (φ.continuous_spaComap.comp (homeomorph K S).continuous)⟩
   have hf (s : S) : point (K := K) (f s) = φ.spaComap (point s) := by
     exact (homeomorph K T).apply_symm_apply _
   refine ⟨f, Pair.Hom.ext ?_⟩
   ext g s
   let c := g (f s)
-  have hzero : g - algebraMap K C(T,K) c ∈ (point (K := K) (f s)).val.supp :=
+  have hzero : g - algebraMap K C(T, K) c ∈ (point (K := K) (f s)).val.supp :=
     (point_mem_supp _ _).mpr (by simp [c])
   rw [hf, Pair.Hom.spaComap_val, mem_supp_iff, comap_vle, map_zero, ← mem_supp_iff,
     point_mem_supp, map_sub] at hzero
-  have hc : φ.toRingHom (algebraMap K C(T,K) c) = algebraMap K C(S,K) c :=
-    by
+  have hc : φ.toRingHom (algebraMap K C(T, K) c) = algebraMap K C(S, K) c := by
       have H := congrArg (fun ψ ↦ ψ.toRingHom c) hφ
       rw [Pair.Hom.toRingHom_comp] at H
       exact H
@@ -333,9 +332,9 @@ variable (K : Type u) [NontriviallyNormedField K] [IsUltrametricDist K] [Complet
     (T : Type u) [TopologicalSpace T] [CompactSpace T]
 
 include p in
-theorem sheafy : IsSheafyForEveryPresentation (pair C(T,K)).plus := by
+theorem sheafy : IsSheafyForEveryPresentation (pair C(T, K)).plus := by
   have := stable K T p
-  exact isSheafyForEveryPresentation_of_isStablyUniform (pair C(T,K)).isRingOfIntegralElements
+  exact isSheafyForEveryPresentation_of_isStablyUniform (pair C(T, K)).isRingOfIntegralElements
 
 include p in
 theorem sheafy_base : IsSheafyForEveryPresentation (pair K).plus := by
@@ -344,7 +343,7 @@ theorem sheafy_base : IsSheafyForEveryPresentation (pair K).plus := by
   exact isSheafyForEveryPresentation_of_isStablyUniform (pair K).isRingOfIntegralElements
 
 /-- The affinoid perfectoid chart over the given base field. -/
-abbrev chart : AdicSpace := ofPair (pair C(T,K)) (sheafy K p T)
+abbrev chart : AdicSpace := ofPair (pair C(T, K)) (sheafy K p T)
 
 /-- The base point. -/
 abbrev base : AdicSpace := ofPair (pair K) (sheafy_base K p)
@@ -358,10 +357,10 @@ def projection : chart K p T ⟶ base K p :=
 
 variable {T} {S : Type u} [TopologicalSpace S] [CompactSpace S]
 
-def map (f : C(S,T)) : chart K p S ⟶ chart K p T :=
+def map (f : C(S, T)) : chart K p S ⟶ chart K p T :=
   comapOfPair (sheafy K p T) (sheafy K p S) (pull K f)
 
-theorem map_projection (f : C(S,T)) :
+theorem map_projection (f : C(S, T)) :
     map K p f ≫ projection K p T = projection K p S := by
   rw [map, projection, projection, ← comapOfPair_comp, pull_constants]
 
@@ -372,7 +371,7 @@ variable (T) in
 def points : T ≃ₜ (chart K p T).obj :=
   (homeomorph K T).trans (ofPairHomeomorph _ (sheafy K p T)).symm
 
-theorem map_points (f : C(S,T)) (s : S) :
+theorem map_points (f : C(S, T)) (s : S) :
     (map K p f).hom.base (points K p S s) = points K p T (f s) := by
   have h := comapOfPair_base_ofPairHomeomorph_symm (sheafy K p T) (sheafy K p S)
     (pull K f) (point s)
@@ -382,7 +381,7 @@ theorem map_points (f : C(S,T)) (s : S) :
 /-- Full faithfulness on morphisms of adic spaces over the perfectoid point. -/
 theorem existsUnique_map (φ : chart K p S ⟶ chart K p T)
     (hφ : φ ≫ projection K p T = projection K p S) :
-    ∃! f : C(S,T), map K p f = φ := by
+    ∃! f : C(S, T), map K p f = φ := by
   let ψ := ofPairHomEquiv (sheafy K p T) (sheafy K p S) φ
   have hψ : ψ.comp (constants K T) = constants K S := by
     have h := congrArg (ofPairHomEquiv (sheafy_base K p) (sheafy K p S)) hφ
@@ -400,7 +399,7 @@ theorem existsUnique_map (φ : chart K p S ⟶ chart K p T)
 
 omit [T2Space T] [TotallyDisconnectedSpace T] in
 theorem map_id : map K p (ContinuousMap.id T) = 𝟙 (chart K p T) := by
-  have h : pull K (ContinuousMap.id T) = Pair.Hom.id (pair C(T,K)) := by
+  have h : pull K (ContinuousMap.id T) = Pair.Hom.id (pair C(T, K)) := by
     apply Pair.Hom.ext
     rw [Pair.Hom.toRingHom_id]
     ext g t
@@ -408,7 +407,7 @@ theorem map_id : map K p (ContinuousMap.id T) = 𝟙 (chart K p T) := by
   rw [map, h, comapOfPair_id]
 
 omit [T2Space T] [TotallyDisconnectedSpace T] [T2Space S] [TotallyDisconnectedSpace S] in
-theorem map_comp {R : Type u} [TopologicalSpace R] [CompactSpace R] (f : C(R,S)) (g : C(S,T)) :
+theorem map_comp {R : Type u} [TopologicalSpace R] [CompactSpace R] (f : C(R, S)) (g : C(S, T)) :
     map K p (g.comp f) = map K p f ≫ map K p g := by
   have h : pull K (g.comp f) = (pull K f).comp (pull K g) := by
     apply Pair.Hom.ext
@@ -453,7 +452,7 @@ theorem section_of_surjective {V : Type} [TopologicalSpace V] [CompactSpace V]
     rw [map_points] at hx
     exact ⟨s, (points F p K).injective hx⟩
   obtain ⟨g, hg, hfg⟩ := split_cover f f.continuous hf
-  let u : C(K,V) := ⟨g,hg⟩
+  let u : C(K, V) := ⟨g, hg⟩
   have h : f.comp u = ContinuousMap.id K := ContinuousMap.ext (congrFun hfg)
   refine ⟨map F p u, ?_, map_projection F p u⟩
   rw [← map_comp, h, map_id]

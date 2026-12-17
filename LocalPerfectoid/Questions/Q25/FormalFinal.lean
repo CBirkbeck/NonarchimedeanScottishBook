@@ -58,8 +58,8 @@ theorem polynomial_only_extension (m : ℕ) :
       initialIdeal (K := L) (A := L ⊗[K] Q f m) (I := Fin n) π = J →
       let u := MvPolynomial.aeval (fun i ↦ Disc.red (t i))
       let C := pull u.toRingHom J
-      (∃ l, C l = C (l+1)) ∧
-      ∀ l, C l = C (l+1) → J.radical ≤ C l →
+      (∃ l, C l = C (l + 1)) ∧
+      ∀ l, C l = C (l + 1) → J.radical ≤ C l →
         (AffinoidLimit f.toRingHom p ↔ ∃ hu, polynomialCondition J u hu p) := by
   have : IsUltrametricDist L := IsUltrametricDist.of_normedAlgebra K
   have : CompleteSpace L := FiniteDimensional.completeSpace K L
@@ -78,7 +78,7 @@ theorem polynomial_only_extension (m : ℕ) :
     (scalar_iff (hA.quotient _) (next f m) (finite f m hf) p hL)
   have h := polynomial_only hL (Scalar.extend L (next f m))
     (Scalar.extend_finite L _ (finite f m hf)) p k hk π hπ t ht J he
-  exact ⟨h.1,fun l hl hr ↦ hi.trans (h.2 l hl hr)⟩
+  exact ⟨h.1, fun l hl hr ↦ hi.trans (h.2 l hl hr)⟩
 
 end ScottishTwentyFive.Eventual.Formal
 end

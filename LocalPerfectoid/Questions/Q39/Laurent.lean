@@ -190,12 +190,13 @@ theorem difference_of_localization (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowe
     rintro W rfl _ _
     exact h
   have he : pull (U ⊓ V) = pull U ⊓ pull V := locOpensComap_inf ..
-  obtain ⟨⟨y₁,y₂⟩,hy⟩ := aux _ he (he.le.trans inf_le_left) (he.le.trans inf_le_right)
-    ((presentationLimitLocIso P Aplus p.num p.den _ p.hasDenominatorPower hAplus hp _ hO hw).hom.hom.val z)
-  obtain ⟨x₁,rfl⟩ := hu'.2 y₁
-  obtain ⟨x₂,rfl⟩ := hv'.2 y₂
-  refine ⟨(x₁,x₂),ho'.1 ?_⟩
-  rw [map_sub,presentationLimitLocIso_hom_presentationLimitMap_apply P Aplus p.num p.den _
+  obtain ⟨⟨y₁, y₂⟩, hy⟩ := aux _ he (he.le.trans inf_le_left) (he.le.trans inf_le_right)
+    ((presentationLimitLocIso P Aplus p.num p.den _ p.hasDenominatorPower hAplus hp _ hO
+      hw).hom.hom.val z)
+  obtain ⟨x₁, rfl⟩ := hu'.2 y₁
+  obtain ⟨x₂, rfl⟩ := hv'.2 y₂
+  refine ⟨(x₁, x₂), ho'.1 ?_⟩
+  rw [map_sub, presentationLimitLocIso_hom_presentationLimitMap_apply P Aplus p.num p.den _
     p.hasDenominatorPower hAplus hp hu hO hU inf_le_left,
     presentationLimitLocIso_hom_presentationLimitMap_apply P Aplus p.num p.den _
     p.hasDenominatorPower hAplus hp hv hO hV inf_le_right]
@@ -214,13 +215,13 @@ theorem Difference.sections {P : PairOfDefinition A} {U V : Opens ↥(spa Aplus)
   let ι (W : Opens ↥(spa Aplus)) :=
     eqToHom (presentationLimitPresheafInCommRingCat_obj P Aplus (Opposite.op W))
   have hι (W : Opens ↥(spa Aplus)) := ConcreteCategory.bijective_of_isIso (ι W)
-  obtain ⟨⟨u,v⟩,huv⟩ := h (ι _ z)
-  obtain ⟨x,rfl⟩ := (hι U).2 u
-  obtain ⟨y,rfl⟩ := (hι V).2 v
-  refine ⟨x,y,(hι _).1 ?_⟩
+  obtain ⟨⟨u, v⟩, huv⟩ := h (ι _ z)
+  obtain ⟨x, rfl⟩ := (hι U).2 u
+  obtain ⟨y, rfl⟩ := (hι V).2 v
+  refine ⟨x, y, (hι _).1 ?_⟩
   unfold ι
-  rw [map_sub,← ConcreteCategory.comp_apply,← ConcreteCategory.comp_apply,
-    presentationLimitPresheafInCommRingCat_map,presentationLimitPresheafInCommRingCat_map]
+  rw [map_sub, ← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply,
+    presentationLimitPresheafInCommRingCat_map, presentationLimitPresheafInCommRingCat_map]
   exact huv
 
 theorem Difference.sections_on {P : PairOfDefinition A} {U V W : Opens ↥(spa Aplus)}
@@ -244,7 +245,7 @@ theorem opens_union {p : P.Presentation} {c : Aˣ} {b : A}
     (h : Lower Aplus p c b) (a : A) :
     opens Aplus (branch p c a b) ⊔ opens Aplus (branch p c b a) = opens Aplus p := by
   ext x
-  obtain ⟨hl,hr,_⟩ := domains Aplus h a
+  obtain ⟨hl, hr, _⟩ := domains Aplus h a
   simp only [SetLike.mem_coe, Opens.mem_sup, mem_opens, hl, hr, Set.mem_ofPred_eq,
     ← and_or_left, le_total, and_true]
 
@@ -265,13 +266,13 @@ theorem branch_difference (hp : Admissible p) (hb : b ∣ p.den)
   let _ := locUniformSpace P p.num p.den _ p.hasDenominatorPower
   have _ := isUniformAddGroup_locUniformSpace P p.num p.den _ p.hasDenominatorPower
   have _ := isTopologicalRing_locUniformSpace P p.num p.den _ p.hasDenominatorPower
-  obtain ⟨hl,hr⟩ := opens_branch Aplus h a
+  obtain ⟨hl, hr⟩ := opens_branch Aplus h a
   refine difference_of_localization P hAplus p hp
     (spaBasicOpen_mem_spaRationalOpens (admissible_branch hp ..))
     (spaBasicOpen_mem_spaRationalOpens (admissible_branch hp ..))
     (hl.le.trans inf_le_left) (hr.le.trans inf_le_left) ?_
-  obtain ⟨hl',hr',_⟩ := laurent Aplus hb h a
-  rw [hl',hr']
+  obtain ⟨hl', hr', _⟩ := laurent Aplus hb h a
+  rw [hl', hr']
   exact laurent_difference _ (isPowerBounded_of_mem_completedPlusSubring P Aplus hAplus
     p.num p.den _ p.hasDenominatorPower) _
 

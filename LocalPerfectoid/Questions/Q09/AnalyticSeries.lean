@@ -30,7 +30,7 @@ abbrev equations (g : A) (f : Fin n → A) (i : Fin n) : Series n A :=
 
 /-- Closedness of the graph ideal and uniformity of the algebraic quotient
 with its quotient ring topology. -/
-def graph_good (g : A) (f : Fin n → A) : Prop :=
+def GraphGood (g : A) (f : Fin n → A) : Prop :=
   IsClosed (Ideal.span (Set.range (equations g f)) : Set (Series n A)) ∧
     IsUniform (relQuot (equations g f))
 
@@ -66,22 +66,22 @@ theorem strict_series (hA : Ideal.span {x : A | IsTopologicallyNilpotent x} = �
 
 /-- A binary cut descends simultaneous graph equations once first Koszul
 exactness and closedness are known on the overlap. -/
-theorem graph_good.descend (hA : Ideal.span {x : A | IsTopologicallyNilpotent x} = ⊤)
+theorem GraphGood.descend (hA : Ideal.span {x : A | IsTopologicallyNilpotent x} = ⊤)
     (H : StrictCut l r p q) {n : ℕ} (g : A) (f : Fin n → A)
-    (hb : graph_good (l g) (l ∘ f)) (hc : graph_good (r g) (r ∘ f))
+    (hb : GraphGood (l g) (l ∘ f)) (hc : GraphGood (r g) (r ∘ f))
     (he : IsClosed (Ideal.span (Set.range (equations (p (l g)) (p ∘ l ∘ f))) :
       Set (Series n D))) (hd : Syzygy (equations (p (l g)) (p ∘ l ∘ f))) :
-    graph_good g f := by
+    GraphGood g f := by
   have el := res_equations H.cl g f
   have er := res_equations H.cr g f
   have ep := res_equations H.cp (l g) (l ∘ f)
   have eq (i : Fin n) : res n H.cq (equations (r g) (r ∘ f) i) =
       equations (p (l g)) (p ∘ l ∘ f) i := by
     rw [res_equations]
-    simp only [equations,Function.comp_apply,H.comm]
+    simp only [equations, Function.comp_apply, H.comm]
   have hs := strict_series hA H n
   have hq := strict_quotient (span_series hA n) hs el er ep eq hd hb.1 hc.1 he
-  refine ⟨closed_span hs.toCut hs.cl hs.cr el er ep eq hd hb.1 hc.1,?_⟩
+  refine ⟨closed_span hs.toCut hs.cl hs.cr el er ep eq hd hb.1 hc.1, ?_⟩
   have hu := hb.2
   have hv := hc.2
   have hm := (QuotientRing.isOpenQuotientMap_mk

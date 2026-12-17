@@ -8,7 +8,6 @@ noncomputable section
 namespace ScottishTwenty.Solvable
 open Function
 
-
 variable {A E D L : Type} [CommRing A] [CommRing E] [CommRing D] [CommRing L]
     [Algebra A E] [Algebra E D] [Algebra A D] [IsScalarTower A E D] [Algebra A L]
     (G H : Type) [Group G] [Group H] [MulSemiringAction G E] [SMulCommClass G A E]
@@ -30,11 +29,12 @@ theorem wreath [IsReduced E] (hA : SwanSeminormal A)
   have : SMulCommClass H A D := by
     constructor
     intro h a d
-    rw [Algebra.smul_def,Algebra.smul_def,IsScalarTower.algebraMap_apply A E D,
-      MulSemiringAction.smul_mul,smul_algebraMap]
-  obtain ⟨P,_,_,_,i,x,hj,hx⟩ := Wreath.simultaneous (A := A) G hi
-  obtain ⟨hI,act,hc,inv⟩ := Wreath.invariant G H i x hx hj hk hA hf
-  exact ⟨Wreath.algebra G H x,inferInstance,inferInstance,act,hc,inv,hI,⟨Wreath.copy G H x 1⟩⟩
+    rw [Algebra.smul_def, Algebra.smul_def, IsScalarTower.algebraMap_apply A E D,
+      MulSemiringAction.smul_mul, smul_algebraMap]
+  obtain ⟨P, _, _, _, i, x, hj, hx⟩ := Wreath.simultaneous (A := A) G hi
+  obtain ⟨hI, act, hc, inv⟩ := Wreath.invariant G H i x hx hj hk hA hf
+  exact ⟨Wreath.algebra G H x, inferInstance, inferInstance, act, hc, inv, hI,
+    ⟨Wreath.copy G H x 1⟩⟩
 
 end ScottishTwenty.Solvable
 end

@@ -23,7 +23,7 @@ theorem reduced_target_swan [IsReduced D] (f : B →+* D) (hf : Surjective f) :
   let := moduleTopology A B
   have : IsModuleTopology A B := ⟨rfl⟩
   have := IsModuleTopology.isTopologicalRing A B
-  obtain ⟨P,_,_,_,_,_,_,_,_,g,hg⟩ := unramified_presentation p (A := A) (B := B)
+  obtain ⟨P, _, _, _, _, _, _, _, _, g, hg⟩ := unramified_presentation p (A := A) (B := B)
   let h := f.comp g
   have hh : Surjective h := hf.comp hg.surjective
   have hk := (RingHom.ker_isRadical_iff_reduced_of_surjective hh).mpr (inferInstance : IsReduced D)

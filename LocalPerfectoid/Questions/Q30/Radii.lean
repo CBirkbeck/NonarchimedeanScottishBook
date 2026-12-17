@@ -265,7 +265,8 @@ theorem dominant_packet {ι : Type*} [Nonempty ι] (v : ι → ℤ × ℤ) {l x 
       fun _ h' _ ↦ h'
   have hle : 0 < logWeight x (v i) - c := sub_pos.mpr (hk.trans_le (hmax k hkS))
   obtain ⟨δ, hδpos, hδlt, hgap⟩ := ((show ∀ᶠ δ in 𝓝[>] (0 : ℝ), 0 < δ from
-    self_mem_nhdsWithin).and (((eventually_lt_nhds hle).filter_mono nhdsWithin_le_nhds).and hδ)).exists
+    self_mem_nhdsWithin).and
+    (((eventually_lt_nhds hle).filter_mono nhdsWithin_le_nhds).and hδ)).exists
   have hc (j : ι) : Continuous (fun y ↦ logWeight y (v j)) :=
     continuous_const.add (continuous_id.mul continuous_const)
   have htop : ∀ᶠ y in 𝓝 x, δ < logWeight y (v i) - c :=

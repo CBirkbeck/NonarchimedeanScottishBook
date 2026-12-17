@@ -30,11 +30,10 @@ private theorem coeff_norm {a : F} (ha : a ≠ 0) :
     ⟨Fintype.card F - 1, Nat.sub_pos_of_lt Fintype.one_lt_card, ?_⟩
   rw [← map_pow, FiniteField.pow_card_sub_one_eq_one a ha, map_one]
 
-
 private theorem scale_max (x y : K) {c : ℝ} (hc : 0 < c) :
     ‖x + y‖ ^ c ≤ max (‖x‖ ^ c) (‖y‖ ^ c) := by
   apply (Real.rpow_le_rpow (norm_nonneg _) (IsUltrametricDist.norm_add_le_max x y) hc.le).trans
-  rcases le_total ‖x‖ ‖y‖ with h|h
+  rcases le_total ‖x‖ ‖y‖ with h | h
   · rw [max_eq_right h]
     exact le_max_right _ _
   · rw [max_eq_left h]
@@ -75,8 +74,9 @@ private theorem norm_aeval_small {t x : K} (ht : 0 < ‖t‖) (ht' : ‖t‖ < 1
   | MX f hf ih =>
     have hlt : ‖aeval t f‖ * ‖t‖ < 1 :=
       lt_of_le_of_lt (mul_le_of_le_one_left ht.le ih.2.1) ht'
-    rw [map_mul, map_mul, aeval_X, aeval_X, norm_mul, norm_mul, Real.mul_rpow (norm_nonneg _) (norm_nonneg _), hx, ih.1]
-    exact ⟨rfl, hlt.le, fun _ => hlt, fun _ => mul_pos (ih.2.2.2 hf) ht⟩
+    rw [map_mul, map_mul, aeval_X, aeval_X, norm_mul, norm_mul, Real.mul_rpow (norm_nonneg _)
+      (norm_nonneg _), hx, ih.1]
+    exact ⟨rfl, hlt.le, fun _ ↦ hlt, fun _ ↦ mul_pos (ih.2.2.2 hf) ht⟩
 
 omit hc in
 private theorem transcendental_of_small (F : Type) [Field F] [Fintype F] [Algebra F K]
@@ -86,7 +86,8 @@ private theorem transcendental_of_small (F : Type) [Field F] [Fintype F] [Algebr
 
 private theorem substitution_rat (F : Type) [Field F] [Fintype F] [Algebra F K]
     (t x : K) (ht : 0 < ‖t‖) (ht' : ‖t‖ < 1) (hx : ‖x‖ ^ c = ‖t‖) :
-    ∃ f : (F⟮t⟯ : IntermediateField F K) →+* K, (∀ y, ‖f y‖ ^ c = ‖y‖) ∧ f (AdjoinSimple.gen F t) = x := by
+    ∃ f : (F⟮t⟯ : IntermediateField F K) →+* K, (∀ y, ‖f y‖ ^ c = ‖y‖) ∧ f (AdjoinSimple.gen F t) =
+    x := by
   have ht0 := transcendental_of_small F ht ht'
   have hx1 : 0 < ‖x‖ := by
     by_contra! h
@@ -112,7 +113,6 @@ private theorem substitution_rat (F : Type) [Field F] [Fintype F] [Algebra F K]
   · change (d (e.symm (AdjoinSimple.gen F t)) : K) = x
     unfold e d
     rw [RatFunc.algEquivOfTranscendental_symm_gen, RatFunc.algEquivOfTranscendental_X]
-
 
 end Evaluation
 
@@ -143,8 +143,8 @@ private theorem extend_iso [CompleteSpace K] (i : B →+* L) (hi : Isometry i)
     IsDenseInducing.extendRingHom_eq hi.isUniformInducing hd (uniform hc f hf)
   refine ⟨g, ?_, he⟩
   intro z
-  refine hd.induction_on (p := fun y => ‖g y‖ ^ c = ‖y‖) z
-    (isClosed_eq (hg.norm.rpow_const (fun _ ↦ .inr hc.le)) continuous_norm) (fun y => ?_)
+  refine hd.induction_on (p := fun y ↦ ‖g y‖ ^ c = ‖y‖) z
+    (isClosed_eq (hg.norm.rpow_const (fun _ ↦ .inr hc.le)) continuous_norm) (fun y ↦ ?_)
   rw [he, hf, hi.norm_map_of_map_zero (map_zero i)]
 
 /-- Extend to an algebraic extension of a complete base. The pullback
@@ -157,7 +157,7 @@ private theorem extend_algebraic {A : Type} [NontriviallyNormedField A]
   let : Algebra A K := f.toAlgebra
   let d : L →ₐ[A] K := IsAlgClosed.lift
   let g : L →+* K := d.toRingHom
-  have he : ∀ a : A, g (algebraMap A L a) = f a := fun a => d.commutes a
+  have he : ∀ a : A, g (algebraMap A L a) = f a := fun a ↦ d.commutes a
   refine ⟨g, ?_, he⟩
   let v := (scaled (K := K) hc).comp (f := g) g.injective
   have hv : ∀ a : A, v (algebraMap A L a) = ‖a‖ := by
@@ -180,7 +180,7 @@ private theorem dense_algebraics_over {t : K}
   let T := Subfield.closure ({t} : Set K)
   have hle : T ≤ A := Subfield.closure_le.mpr (Set.singleton_subset_iff.mpr hta)
   let : Algebra T A := (Subfield.inclusion hle).toAlgebra
-  have : IsScalarTower T A K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : IsScalarTower T A K := IsScalarTower.of_algebraMap_eq (fun _ ↦ rfl)
   apply hd.mono
   intro z hz
   have halg : IsAlgebraic T z := hz
@@ -193,12 +193,12 @@ private theorem extend_subfield (S : Subfield K) (t : K) (htS : t ∈ S)
     ∃ g : K →+* K, (∀ y, ‖g y‖ ^ c = ‖y‖) ∧ g t = f ⟨t, htS⟩ := by
   let A := S.topologicalClosure
   let i : S →+* A := Subfield.inclusion S.le_topologicalClosure
-  have hi : Isometry i := AddMonoidHomClass.isometry_of_norm _ (fun _ => rfl)
+  have hi : Isometry i := AddMonoidHomClass.isometry_of_norm _ (fun _ ↦ rfl)
   have hda : DenseRange i := by
     intro a
     apply closure_subtype.mpr
     have h : (S : Set K) ⊆ Subtype.val '' Set.range i :=
-      fun y hy => ⟨i ⟨y, hy⟩, ⟨_, rfl⟩, rfl⟩
+      fun y hy ↦ ⟨i ⟨y, hy⟩, ⟨_, rfl⟩, rfl⟩
     exact closure_mono h a.property
   obtain ⟨u, hu, hue⟩ := extend_iso hc i hi hda f hf
   let a : A := i ⟨t, htS⟩
@@ -207,12 +207,11 @@ private theorem extend_subfield (S : Subfield K) (t : K) (htS : t ∈ S)
   have : CompleteSpace A := S.isClosed_topologicalClosure.isComplete.completeSpace_coe
   have : IsUltrametricDist A := IsUltrametricDist.subtype (· ∈ A)
   let L := algebraicClosure A K
-  obtain ⟨v, hv, hve⟩ := extend_algebraic hc (A := A) (L := L) (fun _ => rfl) u hu
-  have hj : Isometry L.val.toRingHom := AddMonoidHomClass.isometry_of_norm _ (fun _ => rfl)
+  obtain ⟨v, hv, hve⟩ := extend_algebraic hc (A := A) (L := L) (fun _ ↦ rfl) u hu
+  have hj : Isometry L.val.toRingHom := AddMonoidHomClass.isometry_of_norm _ (fun _ ↦ rfl)
   obtain ⟨g, hg, hge⟩ := extend_iso hc L.val.toRingHom hj
     (dense_algebraics_over hd A (S.le_topologicalClosure htS)) v hv
   exact ⟨g, hg, (hge (algebraMap A L a)).trans ((hve a).trans (hue ⟨t, htS⟩))⟩
-
 
 variable (p : ℕ) [Fact p.Prime] [CharP K p]
 

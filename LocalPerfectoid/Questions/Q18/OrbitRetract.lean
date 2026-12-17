@@ -14,9 +14,9 @@ open scoped FintypeCatDiscrete
 variable {p d : ℕ} [Fact p.Prime] {G : Type*} [Group G] (ρ : G →* GL (Fin d) ℤ_[p])
 
 theorem splitStep (n : ℕ) (r : CosetRetraction (H ρ n)) :
-    ∃ s : CosetRetraction (H ρ (n+1)), ∀ x,
-      projectH ρ n (n+1) (Nat.le_succ _) (s.toH x) =
-        r.toH (project p d n (n+1) (Nat.le_succ _) x) :=
+    ∃ s : CosetRetraction (H ρ (n + 1)), ∀ x,
+      projectH ρ n (n + 1) (Nat.le_succ _) (s.toH x) =
+        r.toH (project p d n (n + 1) (Nat.le_succ _) x) :=
   CosetRetraction.step _ _ (projectH_surjective ρ (Nat.le_succ n)) (fun _ ↦ rfl) r
 
 /-- Choose compatible coset coordinates recursively. -/
@@ -34,8 +34,8 @@ def orbitRetraction (i : ℕ) : action ρ hc i ⟶ orbit ρ hc i := by
   exact (orbitCoordinates ρ i).equivariant (onH ρ i g) b
 
 theorem orbitRetraction_step (n : ℕ) :
-    orbitRetraction ρ hc (n+1) ≫ orbitTransition ρ hc n (n+1) (Nat.le_succ _) =
-      transition ρ hc n (n+1) (Nat.le_succ _) ≫ orbitRetraction ρ hc n := by
+    orbitRetraction ρ hc (n + 1) ≫ orbitTransition ρ hc n (n + 1) (Nat.le_succ _) =
+      transition ρ hc n (n + 1) (Nat.le_succ _) ≫ orbitRetraction ρ hc n := by
   apply InducedCategory.hom_ext
   apply Action.Hom.ext
   apply FintypeCat.hom_ext
@@ -45,11 +45,11 @@ theorem orbitRetraction_natural (i j : ℕ) (h : i ≤ j) :
     orbitRetraction ρ hc j ≫ orbitTransition ρ hc i j h =
       transition ρ hc i j h ≫ orbitRetraction ρ hc i := by
   induction h with
-  | refl => rw [orbitTransition_id,transition_id,Category.comp_id,Category.id_comp]
+  | refl => rw [orbitTransition_id, transition_id, Category.comp_id, Category.id_comp]
   | @step j h ih =>
     rw [← orbitTransition_comp ρ hc h (Nat.le_succ j),
-      ← transition_comp ρ hc h (Nat.le_succ j),← Category.assoc,orbitRetraction_step,
-      Category.assoc,ih,Category.assoc]
+      ← transition_comp ρ hc h (Nat.le_succ j), ← Category.assoc, orbitRetraction_step,
+      Category.assoc, ih, Category.assoc]
 
 theorem orbitRetract (i : ℕ) :
     orbitInclusion ρ hc i ≫ orbitRetraction ρ hc i = 𝟙 _ := by

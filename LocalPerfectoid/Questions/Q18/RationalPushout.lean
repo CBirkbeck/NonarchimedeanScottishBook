@@ -4,6 +4,8 @@ public import TauCeti.RingTheory.Huber.TensorProduct.Pushout
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.UniversalProperty.Pair
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.CompletedHomeomorph
 
+/-! # Rational restriction as a completed pushout -/
+
 @[expose] public section
 noncomputable section
 
@@ -60,15 +62,15 @@ theorem Represents.pushout (hr : Represents r V) (hs : Represents s (g.spaComap 
   intro L _ _ _ _ _ _ _ Z a b hab
   have hb (y) : b.spaComap y ∈ g.spaComap ⁻¹' V := by
     change (g.spaComap ∘ b.spaComap) y ∈ V
-    rw [← Pair.Hom.spaComap_comp,← hab,Pair.Hom.spaComap_comp]
+    rw [← Pair.Hom.spaComap_comp, ← hab, Pair.Hom.spaComap_comp]
     exact hr.image _
-  obtain ⟨k,hk,hk'⟩ := hs.lift L Z b hb
-  refine ⟨k,⟨?_,hk⟩,fun k' h ↦ hk' k' h.2⟩
+  obtain ⟨k, hk, hk'⟩ := hs.lift L Z b hb
+  refine ⟨k, ⟨?_, hk⟩, fun k' h ↦ hk' k' h.2⟩
   have ha (y) : (a.comp r).spaComap y ∈ V := by
     rw [Pair.Hom.spaComap_comp]
     exact hr.image _
   refine (hr.lift L Z _ ha).unique ?_ rfl
-  rw [Pair.Hom.comp_assoc,hi,← Pair.Hom.comp_assoc,hk,hab]
+  rw [Pair.Hom.comp_assoc, hi, ← Pair.Hom.comp_assoc, hk, hab]
 
 /-- Nested restrictions have the expected universal property over the larger
 open. This avoids making any choice of an iterated presentation. -/
@@ -78,19 +80,19 @@ theorem Represents.relative {V' : Set (spa S.plus)} {i : T.Hom U}
   constructor
   · intro y
     change (r.spaComap ∘ i.spaComap) y ∈ V'
-    rw [← Pair.Hom.spaComap_comp,hi]
+    rw [← Pair.Hom.spaComap_comp, hi]
     exact hg.image _
   · intro L _ _ _ _ _ _ _ Z a ha
-    obtain ⟨k,hk,hk'⟩ := hg.lift L Z (a.comp r) (by
+    obtain ⟨k, hk, hk'⟩ := hg.lift L Z (a.comp r) (by
       rw [Pair.Hom.spaComap_comp]
       exact ha)
-    refine ⟨k,?_,fun k' h ↦ hk' k' ?_⟩
+    refine ⟨k, ?_, fun k' h ↦ hk' k' ?_⟩
     · refine (hr.lift L Z (a.comp r) (fun y ↦ by
         rw [Pair.Hom.spaComap_comp]; exact hr.image _)).unique ?_ rfl
-      rw [Pair.Hom.comp_assoc,hi,hk]
+      rw [Pair.Hom.comp_assoc, hi, hk]
     · change k'.comp g = a.comp r
       change k'.comp i = a at h
-      rw [← hi,← Pair.Hom.comp_assoc,h]
+      rw [← hi, ← Pair.Hom.comp_assoc, h]
 
 end ScottishEighteen.Patch
 end

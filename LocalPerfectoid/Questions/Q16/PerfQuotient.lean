@@ -22,10 +22,10 @@ theorem pro_quotient_tests {X : Sheaf (topology (proTopology p)) (Type 1)}
     (Diamond (colimit (SingleObj.functor ρ)) ↔ OrbitTest (action ρ)) ∧
     (HasColimit (SingleObj.functor (Orbit.restrict (D := Diamond) ρ hX)) ↔
       ResponseTest Etale.Diamond (action ρ)) := by
-  obtain ⟨h,k⟩ := Orbit.transfer Diamond Etale.Diamond (basisEquiv (proTopology p)).symm
+  obtain ⟨h, k⟩ := Orbit.transfer Diamond Etale.Diamond (basisEquiv (proTopology p)).symm
     pro_iff (fun e ↦ Etale.diamond_iso e) hX ρ
-  obtain ⟨s,t,_⟩ := Etale.quotient_tests ((pro_iff X).mp hX) (action ρ)
-  exact ⟨h.trans s,k.trans t⟩
+  obtain ⟨s, t, _⟩ := Etale.quotient_tests ((pro_iff X).mp hX) (action ρ)
+  exact ⟨h.trans s, k.trans t⟩
 
 /-- The two questions for v-sheaves on all perfectoid spaces. -/
 theorem v_quotient_tests {X : Sheaf (topology (vTopology p)) (Type 1)}
@@ -33,10 +33,10 @@ theorem v_quotient_tests {X : Sheaf (topology (vTopology p)) (Type 1)}
     (Diamond (colimit (SingleObj.functor ρ)) ↔ OrbitTest (action ρ)) ∧
     (HasColimit (SingleObj.functor (Orbit.restrict (D := Diamond) ρ hX)) ↔
       ResponseTest Perf.Diamond (action ρ)) := by
-  obtain ⟨h,k⟩ := Orbit.transfer Diamond Perf.Diamond (basisEquiv (vTopology p)).symm
+  obtain ⟨h, k⟩ := Orbit.transfer Diamond Perf.Diamond (basisEquiv (vTopology p)).symm
     v_iff (fun e ↦ diamond_iso e) hX ρ
-  obtain ⟨s,t,_⟩ := Perf.quotient_tests ((v_iff X).mp hX) (action ρ)
-  exact ⟨h.trans s,k.trans t⟩
+  obtain ⟨s, t, _⟩ := Perf.quotient_tests ((v_iff X).mp hX) (action ρ)
+  exact ⟨h.trans s, k.trans t⟩
 
 end ScottishSixteen.Support.Perf.Space
 end

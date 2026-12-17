@@ -28,9 +28,9 @@ theorem dense_transfer [SphericallyCompleteSpace K] (L : Subfield K) (h : Dense 
     apply top_unique
     intro x _
     have hr : x ∈ Set.range ((↑) : L → K) := by
-      rw [←hi.isClosedEmbedding.isClosed_range.closure_eq]
+      rw [← hi.isClosedEmbedding.isClosed_range.closure_eq]
       exact hd x
-    obtain ⟨y,rfl⟩ := hr
+    obtain ⟨y, rfl⟩ := hr
     exact y.property
   have := SphericallyCompleteSpace.completeSpace K
   let f := Completion.extension ((↑) : L → K)
@@ -42,7 +42,7 @@ theorem dense_transfer [SphericallyCompleteSpace K] (L : Subfield K) (h : Dense 
   have hs : Function.Surjective f := by
     intro x
     change x ∈ Set.range f
-    rw [←hf.isClosedEmbedding.isClosed_range.closure_eq]
+    rw [← hf.isClosedEmbedding.isClosed_range.closure_eq]
     exact hfd x
   exact (hf.sphericallyCompleteSpace_iff hs).mpr inferInstance
 
@@ -52,13 +52,14 @@ theorem full_of_dense [IsUltrametricDist K] (L : Subfield K) (h : Dense (L : Set
     (hK : ∀ r : ℝ, 0 < r → ∃ x : K, ‖x‖ = r) :
     ∀ r : ℝ, 0 < r → ∃ x : L, ‖x‖ = r := by
   intro r hr
-  obtain ⟨x,hx⟩ := hK r hr
-  obtain ⟨y,hy,hy'⟩ := h.exists_dist_lt x hr
-  have he : ‖x + -y‖ < max ‖x‖ ‖-y‖ :=
-    (by rw [←sub_eq_add_neg,←dist_eq_norm]; exact hy'.trans_le (hx.symm.trans_le (le_max_left _ _)))
+  obtain ⟨x, hx⟩ := hK r hr
+  obtain ⟨y, hy, hy'⟩ := h.exists_dist_lt x hr
+  have he : ‖x + -y‖ < max ‖x‖ ‖ - y‖ :=
+    (by rw [← sub_eq_add_neg, ← dist_eq_norm]; exact hy'.trans_le
+          (hx.symm.trans_le (le_max_left _ _)))
   have hxy := norm_eq_of_add_norm_lt_max he
   rw [norm_neg] at hxy
-  exact ⟨⟨y,hy⟩,hxy.symm.trans hx⟩
+  exact ⟨⟨y, hy⟩, hxy.symm.trans hx⟩
 
 end ScottishFifteen
 end

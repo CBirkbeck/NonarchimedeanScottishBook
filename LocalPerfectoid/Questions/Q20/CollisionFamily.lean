@@ -28,21 +28,21 @@ theorem presentation_of_family (v : PseudoUniformizerRoots p A) (b : plus A B)
     (hes : ∀ a, e (fun _ ↦ (s a : P)) = algebraMap B R (algebraMap (powerBoundedSubring A) B a))
     (hb : e x = algebraMap B R b.val) : HasPresentation p v b := by
   let := collisionAction x hx hP
-  let c : collision x := ⟨x,fun i j ↦ Ideal.le_radical (Ideal.mem_span_singleton_self _)⟩
-  let y : plus P (collision x) := ⟨c,(Split.mem_plus _ _).mpr hbd⟩
+  let c : collision x := ⟨x, fun i j ↦ Ideal.le_radical (Ideal.mem_span_singleton_self _)⟩
+  let y : plus P (collision x) := ⟨c, (Split.mem_plus _ _).mpr hbd⟩
   have hy : y ∈ FixedPoints.subring (plus P (collision x)) G := by
     intro g
     refine Subtype.ext (Subtype.ext (funext fun i ↦ ?_))
     exact (rotate_apply x hx hP g y i).trans ((hx _ _).trans (congrArg x (smul_inv_smul g i)))
   refine presentation_of_cover (G := G) v b hs hf (collision x) (perfectoid_approximation p P)
-    (collision_square x) s hint hv ?_ ⟨y,hy⟩ ?_ ?_ hinj e he hes hb
+    (collision_square x) s hint hv ?_ ⟨y, hy⟩ ?_ ?_ hinj e he hes hb
   · intro a g
     refine Subtype.ext (Subtype.ext (funext fun i ↦ ?_))
     exact (rotate_apply x hx hP g (parameter (collision x) (s a)) i).trans (hfix a g)
   · intro z g i
     have h : rotate x hx hP g z.val = z.val := z.property g
     have h' := rotate_apply x hx hP g z.val (g • i)
-    rwa [h,inv_smul_smul,eq_comm] at h'
+    rwa [h, inv_smul_smul, eq_comm] at h'
   · exact fun z ↦ z.val.val.property
 
 end ScottishTwenty.Descent

@@ -28,8 +28,8 @@ theorem map_mem_span (l : A →+* B) (el : ∀ i, l (a i) = b i) {x : A}
     (hx : x ∈ Ideal.span (Set.range a)) : l x ∈ Ideal.span (Set.range b) := by
   change x ∈ Ideal.comap l (Ideal.span (Set.range b))
   refine (Ideal.span_le.mpr ?_) hx
-  rintro _ ⟨i,rfl⟩
-  exact Ideal.subset_span (show l (a i) ∈ Set.range b from ⟨i,(el i).symm⟩)
+  rintro _ ⟨i, rfl⟩
+  exact Ideal.subset_span (show l (a i) ∈ Set.range b from ⟨i, (el i).symm⟩)
 
 def relMap (l : A →+* B) (el : ∀ i, l (a i) = b i) : relQuot a →+* relQuot b :=
   Ideal.Quotient.lift _ ((relMk b).comp l) fun _ hx ↦
@@ -51,11 +51,11 @@ theorem quotient_cut (H : Cut l r p q) (el : ∀ i, l (a i) = b i)
     (eq : ∀ i, q (c i) = d i) (hd : Syzygy d) :
     Cut (relMap l el) (relMap r er) (relMap p ep) (relMap q eq) where
   comm x := by
-    obtain ⟨x,rfl⟩ := Ideal.Quotient.mk_surjective x
+    obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
     exact congrArg (relMk d) (H.comm x)
   sep x y hl hr := by
-    obtain ⟨x,rfl⟩ := Ideal.Quotient.mk_surjective x
-    obtain ⟨y,rfl⟩ := Ideal.Quotient.mk_surjective y
+    obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
+    obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y
     apply Ideal.Quotient.eq.mpr
     apply glued_span H el er ep eq hd
     · rw [map_sub]
@@ -63,22 +63,22 @@ theorem quotient_cut (H : Cut l r p q) (el : ∀ i, l (a i) = b i)
     · rw [map_sub]
       exact Ideal.Quotient.eq.mp hr
   glue x y he := by
-    obtain ⟨x,rfl⟩ := Ideal.Quotient.mk_surjective x
-    obtain ⟨y,rfl⟩ := Ideal.Quotient.mk_surjective y
-    obtain ⟨u,hu⟩ := (span_iff d (p x - q y)).mp (Ideal.Quotient.eq.mp he)
+    obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
+    obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y
+    obtain ⟨u, hu⟩ := (span_iff d (p x - q y)).mp (Ideal.Quotient.eq.mp he)
     choose v w hvw using fun i ↦ H.diff (u i)
     have he' : p (x - ∑ i, b i * v i) = q (y - ∑ i, c i * w i) := by
-      rw [map_sub,map_sub,sub_eq_sub_iff_sub_eq_sub,←hu]
-      simp only [map_sum,map_mul,ep,eq,←Finset.sum_sub_distrib,←mul_sub,hvw]
-    obtain ⟨z,hz,hz'⟩ := H.glue _ _ he'
+      rw [map_sub, map_sub, sub_eq_sub_iff_sub_eq_sub, ← hu]
+      simp only [map_sum, map_mul, ep, eq, ← Finset.sum_sub_distrib, ← mul_sub, hvw]
+    obtain ⟨z, hz, hz'⟩ := H.glue _ _ he'
     refine ⟨relMk a z, ?_, ?_⟩
-    · rw [relMap_mk,hz,map_sub,Ideal.Quotient.eq_zero_iff_mem.mpr
-        ((span_iff b _).mpr ⟨v,rfl⟩),sub_zero]
-    · rw [relMap_mk,hz',map_sub,Ideal.Quotient.eq_zero_iff_mem.mpr
-        ((span_iff c _).mpr ⟨w,rfl⟩),sub_zero]
+    · rw [relMap_mk, hz, map_sub, Ideal.Quotient.eq_zero_iff_mem.mpr
+        ((span_iff b _).mpr ⟨v, rfl⟩), sub_zero]
+    · rw [relMap_mk, hz', map_sub, Ideal.Quotient.eq_zero_iff_mem.mpr
+        ((span_iff c _).mpr ⟨w, rfl⟩), sub_zero]
   diff z := by
-    obtain ⟨z,rfl⟩ := Ideal.Quotient.mk_surjective z
-    obtain ⟨x,y,h⟩ := H.diff z
+    obtain ⟨z, rfl⟩ := Ideal.Quotient.mk_surjective z
+    obtain ⟨x, y, h⟩ := H.diff z
     exact ⟨relMk b x, relMk c y, (map_sub (relMk d) _ _).symm.trans (congrArg (relMk d) h)⟩
 
 section Topology
@@ -89,7 +89,8 @@ variable [UniformSpace A] [UniformSpace B] [UniformSpace C] [UniformSpace D]
     [CompleteSpace A] [CompleteSpace B] [CompleteSpace C] [CompleteSpace D]
     [IsHuberRing A] [IsHuberRing B] [IsHuberRing C] [IsHuberRing D]
 
-omit [UniformSpace D] [IsUniformAddGroup A] [IsUniformAddGroup B] [IsUniformAddGroup C] [IsUniformAddGroup D]
+omit [UniformSpace D] [IsUniformAddGroup A] [IsUniformAddGroup B] [IsUniformAddGroup C]
+  [IsUniformAddGroup D]
     [CompleteSpace A] [CompleteSpace B] [CompleteSpace C] [CompleteSpace D]
     [IsTopologicalRing A] [IsTopologicalRing B] [IsTopologicalRing C] [IsTopologicalRing D]
     [IsHuberRing A] [IsHuberRing B] [IsHuberRing C] [IsHuberRing D] in
@@ -102,7 +103,7 @@ theorem closed_span (H : Cut l r p q) (hl : Continuous l) (hr : Continuous r)
     IsClosed (Ideal.span (Set.range a) : Set A) := by
   have he : (Ideal.span (Set.range a) : Set A) =
       l ⁻¹' (Ideal.span (Set.range b) : Set B) ∩ r ⁻¹' (Ideal.span (Set.range c) : Set C) :=
-    Set.ext fun x ↦ ⟨fun h ↦ ⟨map_mem_span _ el h,map_mem_span _ er h⟩,
+    Set.ext fun x ↦ ⟨fun h ↦ ⟨map_mem_span _ el h, map_mem_span _ er h⟩,
       fun h ↦ glued_span H el er ep eq hd x h.1 h.2⟩
   exact he.symm ▸ (hb.preimage hl).inter (hc.preimage hr)
 

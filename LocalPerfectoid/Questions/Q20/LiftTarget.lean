@@ -6,9 +6,8 @@ public import LocalPerfectoid.Questions.Q20.ClosedTarget
 @[expose] public section
 noncomputable section
 namespace ScottishTwenty.Shell
-open TensorProduct Solvable SwanObject Function TauCeti TauCeti.Huber TauCeti.Perfectoid Topology UniformSpace Polynomial
-
-
+open TensorProduct Solvable SwanObject Function TauCeti TauCeti.Huber TauCeti.Perfectoid Topology
+  UniformSpace Polynomial
 
 /-- Lift a perfectoid target across one principal closed set. Only the
 closed target must have the universal extension property. -/
@@ -17,7 +16,7 @@ def LiftTarget (p : ℕ) [Fact p.Prime] : Prop :=
     [IsTateRing A] [CompleteSpace A] [T2Space A] [IsPerfectoidTateRing p A]
     [CommRing B] [Algebra A B] [Module.Finite A B] [IsReduced B] [Group G] [Fintype G]
     [MulSemiringAction G B] [SMulCommClass G A B] [Algebra.IsInvariant A B G],
-    Injective (algebraMap A B) → ∀ d : A, (p:A) ∣ d →
+    Injective (algebraMap A B) → ∀ d : A, (p : A) ∣ d →
     (∀ (S : Type) [CommRing S] [Algebra A S], IsUnit (algebraMap A S d) →
       Algebra.Etale S (S ⊗[A] B)) →
     ClosedTarget d p G B → HasTarget p G A B
@@ -33,10 +32,10 @@ theorem finite_iff_lift :
     (∀ (R : Type) [CommRing R] [UniformSpace R] [IsUniformAddGroup R]
       [IsTopologicalRing R] [IsTateRing R] [CompleteSpace R] [T2Space R]
       [IsPerfectoidTateRing p R] (w : powerBoundedSubring R)
-      (hw : IsPseudoUniformizer (w:R)), FiniteCase p w hw) ↔ LiftTarget p := by
+      (hw : IsPseudoUniformizer (w : R)), FiniteCase p w hw) ↔ LiftTarget p := by
   constructor
   · intro h A B G _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hi d hd he hc
-    obtain ⟨w,hw⟩ := exists_parameter A
+    obtain ⟨w, hw⟩ := exists_parameter A
     exact (statement_iff_target p G hi w hw).mp (h A w hw B)
   · exact fun h ↦ (finite_iff_step p).mpr (step_of_lift p h)
 

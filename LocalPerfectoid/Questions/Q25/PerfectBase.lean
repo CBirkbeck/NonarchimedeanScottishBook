@@ -19,16 +19,17 @@ variable (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteS
 
 include p in
 theorem perfect_base : PerfectField K := by
-  rcases CharP.exists' K with h|⟨q,hq,hc⟩
+  rcases CharP.exists' K with h | ⟨q, hq, hc⟩
   · infer_instance
-  · have hp0 : (p:K) = 0 := by
+  · have hp0 : (p : K) = 0 := by
       by_contra hn
       have : CharP (powerBoundedSubring K) q :=
         (CharP.charP_iff_prime_eq_zero hq.out).mpr
-          (Subtype.ext (show (q:K) = 0 from CharP.cast_eq_zero K q))
-      have hu : IsUnit (p:powerBoundedSubring K) :=
+          (Subtype.ext (show (q : K) = 0 from CharP.cast_eq_zero K q))
+      have hu : IsUnit (p : powerBoundedSubring K) :=
         (CharP.isUnit_natCast_iff hq.out).mpr (fun h ↦ hn ((CharP.cast_eq_zero_iff K q p).mpr h))
-      have hd := (powerBoundedSubring.dvd_iff_norm_le).mp (show (p:powerBoundedSubring K) ∣ 1 from hu.dvd)
+      have hd := (powerBoundedSubring.dvd_iff_norm_le).mp (show (p : powerBoundedSubring K) ∣
+        1 from hu.dvd)
       rw [Subring.coe_natCast, Subring.coe_one, norm_one] at hd
       exact (IsPerfectoidField.norm_natCast_lt_one p K).not_ge hd
     have : CharP K p := (CharP.charP_iff_prime_eq_zero hp.out).mpr hp0

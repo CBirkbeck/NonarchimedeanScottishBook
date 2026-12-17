@@ -25,7 +25,7 @@ namespace Scalars
 def axis (i : Exp) : Prop := i.2 = 0
 
 theorem weight (l r u v : ℝ) (i : Exp) (hi : axis i) : W l r i ≤ W u v i := by
-  simp [W,wt,show i.2 = 0 from hi]
+  simp [W, wt, show i.2 = 0 from hi]
 
 theorem coeff (x : Poly (Residue F) a b) (i : Exp) :
     cf (projPoly axis a b x) i = if axis i then cf x i else 0 :=
@@ -53,7 +53,7 @@ theorem fix_mul (x y : Base F) :
   rename_i hi
   symm
   by_contra h
-  obtain ⟨j,hj,t,ht,rfl⟩ := Finset.mem_add.mp
+  obtain ⟨j, hj, t, ht, rfl⟩ := Finset.mem_add.mp
     (AddMonoidAlgebra.support_coeff_mul_subset (U : AddMonoidAlgebra (Residue F) Exp) V
       (Finsupp.mem_support_iff.mpr h))
   have hj' : axis j := by
@@ -91,7 +91,7 @@ def vertical (F : Type) [Field F] : Subring (Base F) where
     have h := fix_mul x y
     change keep axis x = x at hx
     change keep axis y = y at hy
-    rw [hx,hy] at h
+    rw [hx, hy] at h
     exact h
 
 instance : CompleteSpace (vertical F) := by
@@ -104,7 +104,7 @@ theorem norm_res (ha : a ≤ l) (h : l ≤ r) (hb : r ≤ b) (x : vertical F) :
   let d := weight a b l r
   have e : proj d (res ha h hb x.val) = x.val := by
     apply ev_inj ha (h.trans hb)
-    rw [ev_proj d ha (h.trans hb) le_rfl h,ev_res]
+    rw [ev_proj d ha (h.trans hb) le_rfl h, ev_res]
     have hh := congrArg (ev ha (h.trans hb)) (show keep axis x.val = x.val from x.property)
     unfold keep at hh
     rw [ev_proj _ ha (h.trans hb) ha (h.trans hb)] at hh
@@ -133,7 +133,7 @@ zero. Its reciprocal is an approximate inverse within the closed subring. -/
 theorem unit {x : vertical F} (hx : x ≠ 0) : IsUnit x := by
   let y := ev a_le_b le_rfl x.val
   have hy : y ≠ 0 := (map_ne_zero_iff _ (ev_inj _ _)).mpr (fun h ↦ hx (Subtype.ext h))
-  obtain ⟨i,c,hc,he,hl⟩ := leading irrational_b hy
+  obtain ⟨i, c, hc, he, hl⟩ := leading irrational_b hy
   have hi : axis i := by
     by_contra h
     have hk : keep axis y = y := by
@@ -151,17 +151,17 @@ theorem unit {x : vertical F} (hx : x ≠ 0) : IsUnit x := by
   have hu : term (-i) c⁻¹ * term i c = (1 : Fibre F b) := by
     rw [term_mul, neg_add_cancel, inv_mul_cancel₀ hc, term_one]
   have hv : ‖(term (-i) c⁻¹ : Fibre F b)‖ * ‖y‖ = 1 := by
-    rw [he,norm_term _ (inv_ne_zero hc),W,W,max_self,max_self,← wt_add,neg_add_cancel]
+    rw [he, norm_term _ (inv_ne_zero hc), W, W, max_self, max_self, ← wt_add, neg_add_cancel]
     simp [wt]
   have hpos : 0 < ‖(term (-i) c⁻¹ : Fibre F b)‖ := by
     rw [norm_term _ (inv_ne_zero hc)]
     exact positive ..
   have hh := (norm_mul_le _ _).trans_lt (mul_lt_mul_of_pos_left hl hpos)
-  rw [mul_sub,hu,hv,norm_sub_rev] at hh
-  have hh' : ‖1 - u*x‖ < 1 := by
+  rw [mul_sub, hu, hv, norm_sub_rev] at hh
+  have hh' : ‖1 - u * x‖ < 1 := by
     rw [← norm_ev]
     change ‖ev a_le_b le_rfl (1 - term (-i) c⁻¹ * x.val)‖ < 1
-    rw [map_sub,map_one,map_mul,ev_term]
+    rw [map_sub, map_one, map_mul, ev_term]
     exact hh
   have ht := isUnit_one_sub_of_norm_lt_one hh'
   rw [sub_sub_cancel] at ht
@@ -182,14 +182,14 @@ def constants (F : Type) [Field F] : Subring (Base F) where
 theorem constants_unit {x : constants F} (hx : x ≠ 0) : IsUnit x := by
   let y : vertical F := ⟨x.val, x.property.1⟩
   have hy : y ≠ 0 := fun h ↦ hx (Subtype.ext (congrArg (fun u : vertical F ↦ u.val) h))
-  obtain ⟨z,hz⟩ := (unit hy).exists_left_inv
+  obtain ⟨z, hz⟩ := (unit hy).exists_left_inv
   have hz' : z.val * x.val = 1 := congrArg Subtype.val hz
-  let w : constants F := ⟨z.val,z.property,horiz_inverse hz' x.property.2⟩
-  exact isUnit_of_mul_isUnit_right (show IsUnit (w*x) from
-    (show w*x = 1 from Subtype.ext hz').symm ▸ isUnit_one)
+  let w : constants F := ⟨z.val, z.property, horiz_inverse hz' x.property.2⟩
+  exact isUnit_of_mul_isUnit_right (show IsUnit (w * x) from
+    (show w * x = 1 from Subtype.ext hz').symm ▸ isUnit_one)
 
 theorem universal_norm (x : constants F) : ‖ev a_le_b le_rfl x.val‖ = ‖x‖ :=
-  norm_ev (⟨x.val,x.property.1⟩ : vertical F)
+  norm_ev (⟨x.val, x.property.1⟩ : vertical F)
 
 instance field : NontriviallyNormedField (constants F) :=
   letI : Nontrivial (constants F) := NormOneClass.nontrivial
@@ -205,10 +205,10 @@ instance field : NontriviallyNormedField (constants F) :=
       change ‖ev a_le_b le_rfl (x.val * y.val)‖ = _
       rw [map_mul, norm_product irrational_b]
     non_trivial := by
-      refine ⟨⟨term (-1,0) 1,keep_term (i := (-1,0)) rfl _,fun i ↦ test_const i _⟩, ?_⟩
-      change 1 < ‖(term (-1,0) 1 : Base F)‖
+      refine ⟨⟨term (-1, 0) 1, keep_term (i := (-1, 0)) rfl _, fun i ↦ test_const i _⟩, ?_⟩
+      change 1 < ‖(term (-1, 0) 1 : Base F)‖
       rw [norm_term _ one_ne_zero]
-      simp [W,wt,Real.one_lt_exp_iff] }
+      simp [W, wt, Real.one_lt_exp_iff] }
 
 abbrev K (F : Type) [Field F] := ↥(constants F)
 
@@ -243,7 +243,7 @@ theorem norm_piece (ha : a ≤ l) (h : l ≤ r) (hb : r ≤ b) (hl : l < b) (x :
     exact h'.trans_eq (norm_ρ x)
   · have h' := Ambient.coeff_le (fromGlobal ha h hb hl (ρ F x)).val ∅
     rw [coeff_fromGlobal] at h'
-    exact (norm_res ha h hb (⟨x.val,x.property.1⟩ : vertical F)).symm.trans_le h'
+    exact (norm_res ha h hb (⟨x.val, x.property.1⟩ : vertical F)).symm.trans_le h'
 
 theorem isometry_piece (F : Type) [Field F] (ha : a ≤ l) (h : l ≤ r)
     (hb : r ≤ b) (hl : l < b) :
@@ -309,7 +309,7 @@ theorem rational_bound (ha : a ≤ l) (hb : r ≤ b) (q : ℚ) (hl : l < q) (hr 
   let := pieceAlgebra F ha hl.le ht.le (hl.trans ht)
   let := pieceAlgebra F (ha.trans hl.le) hr.le hb ht
   let := pieceAlgebra F (ha.trans hl.le) le_rfl ht.le ht
-  obtain ⟨h₁,h₂⟩ := rational_endpoints (scalar_dense (F := F) p) ha hb q hl hr
+  obtain ⟨h₁, h₂⟩ := rational_endpoints (scalar_dense (F := F) p) ha hb q hl hr
   exact Patching.bounded_difference
     (pieceMap F ha hl.le le_rfl le_rfl ht.le ht)
     (pieceMap F (ha.trans hl.le) le_rfl le_rfl hr.le hb ht)

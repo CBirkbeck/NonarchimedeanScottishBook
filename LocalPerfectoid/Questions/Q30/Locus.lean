@@ -39,7 +39,7 @@ theorem norm_lt_near (hl : l ≤ s) (hr : s ≤ r) (x : R k l r) {C : ℝ}
     rwa [sub_add_cancel] at hh
   have ho : IsOpen {t | ‖evalPoly t y‖ < C} :=
     isOpen_lt (continuous_poly_radius y) continuous_const
-  obtain ⟨d,e,hde,hsub⟩ := mem_nhds_iff_exists_Ioo_subset.mp (ho.mem_nhds hmem)
+  obtain ⟨d, e, hde, hsub⟩ := mem_nhds_iff_exists_Ioo_subset.mp (ho.mem_nhds hmem)
   refine ⟨d, e, hde, ?_⟩
   intro u v hu huv hv huv'
   have hsmall (t : ℝ) (ht : t ∈ Set.Icc u v) :
@@ -64,8 +64,8 @@ theorem unit_near (hl : l ≤ s) (hr : s ≤ r) (x : R k l r) (hx : IsUnit (ev h
   obtain ⟨z, hz⟩ := hd.exists_mem_open (s := {w | ‖1 - w * ev hl hr x‖ < 1})
     (isOpen_lt (by fun_prop) continuous_const) ⟨y, by simp [hy]⟩
   have he : ‖ev hl hr (1 - z * x)‖ < 1 := by rw [map_sub, map_one, map_mul]; exact hz
-  obtain ⟨d,e,hde,h⟩ := norm_lt_near hl hr _ he
-  refine ⟨d,e,hde,?_⟩
+  obtain ⟨d, e, hde, h⟩ := norm_lt_near hl hr _ he
+  refine ⟨d, e, hde, ?_⟩
   intro u v hu huv hv hsub
   have hinv := isUnit_one_sub_of_norm_lt_one (h hu huv hv hsub)
   rw [map_sub, map_one, map_mul, sub_sub_cancel] at hinv
@@ -212,7 +212,7 @@ theorem unit_of_sides (hl : l ≤ s) (hr : s ≤ r) (x : R k l r)
 theorem unit_iff_all (hlr : l ≤ r) (x : R k l r) :
     IsUnit x ↔ ∀ ⦃t : ℝ⦄ (hl : l ≤ t) (hr : t ≤ r), IsUnit (ev hl hr x) := by
   refine ⟨fun h _ hl hr ↦ h.map _, fun h ↦ ?_⟩
-  rcases hlr.eq_or_lt with he|hlt
+  rcases hlr.eq_or_lt with he | hlt
   · subst r
     simpa only [ev_self] using h le_rfl le_rfl
   let Q (u v : ℝ) := ∀ (hu : l ≤ u) (huv : u ≤ v) (hv : v ≤ r), IsUnit (res hu huv hv x)
@@ -225,7 +225,7 @@ theorem unit_iff_all (hlr : l ≤ r) (x : R k l r) :
       · rw [res_res]
         exact hR (hu.trans huq.le) hqv.le hv
     intro t ht
-    obtain ⟨d,e,hde,hh⟩ := unit_near ht.1 ht.2 x (h ht.1 ht.2)
+    obtain ⟨d, e, hde, hh⟩ := unit_near ht.1 ht.2 x (h ht.1 ht.2)
     exact ⟨Set.Ioo d e, isOpen_Ioo, hde, fun _ _ hu hv huv _ _ hsub _ _ _ ↦ hh hu huv.le hv hsub⟩
   simpa only [res_self] using hall le_rfl hlr le_rfl
 
@@ -239,13 +239,13 @@ theorem finite_unit_test {x : R k l r} (hx : x ≠ 0) :
   let H := finite_nonunits hx
   refine ⟨H.toFinset, ?_, ?_⟩
   · intro t ht
-    obtain ⟨hl,hr,h⟩ := H.mem_toFinset.mp ht
-    exact ⟨⟨hl,hr⟩, by by_contra hi; exact h (unit_at_irrational hl hr hi hx)⟩
+    obtain ⟨hl, hr, h⟩ := H.mem_toFinset.mp ht
+    exact ⟨⟨hl, hr⟩, by by_contra hi; exact h (unit_at_irrational hl hr hi hx)⟩
   intro u v hu huv hv
   rw [unit_iff_all huv]
   constructor
   · intro h t ht ht'
-    obtain ⟨hl,hr,hn⟩ := H.mem_toFinset.mp ht
+    obtain ⟨hl, hr, hn⟩ := H.mem_toFinset.mp ht
     apply hn
     simpa only [ev_res] using h ht'.1 ht'.2
   intro h t ht ht'

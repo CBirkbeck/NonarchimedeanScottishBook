@@ -26,9 +26,9 @@ variable {P : Type*} [CommRing P] [TopologicalSpace P] [IsTopologicalRing P]
 theorem closure_mul_le (I J : Ideal P) :
     I.closure * J.closure ≤ (I * J).closure := by
   refine Ideal.mul_le.mpr fun x hx y hy ↦ ?_
-  have hm : (x,y) ∈ closure ((I : Set P) ×ˢ (J : Set P)) := by
+  have hm : (x, y) ∈ closure ((I : Set P) ×ˢ (J : Set P)) := by
     rw [closure_prod_eq]
-    exact ⟨hx,hy⟩
+    exact ⟨hx, hy⟩
   exact map_mem_closure (f := fun z : P × P ↦ z.1 * z.2) continuous_mul hm
     (show Set.MapsTo (fun z : P × P ↦ z.1 * z.2) ((I : Set P) ×ˢ (J : Set P))
       ((I * J : Ideal P) : Set P) from fun _ h ↦ Ideal.mul_mem_mul h.1 h.2)
@@ -68,18 +68,18 @@ theorem closure_mul (I J : Ideal P) (hi : I.closure.IsRadical) (hj : J.closure.I
   have hc : IsClosed (K : Set P) :=
     (show IsClosed (closure (I : Set P)) from isClosed_closure).inter isClosed_closure
   have hr : K.IsRadical := hi.inf hj
-  have hle : K^2 ≤ (I * J).closure := by
+  have hle : K ^ 2 ≤ (I * J).closure := by
     rw [pow_two]
     exact (Ideal.mul_mono (show K ≤ I.closure from inf_le_left)
       (show K ≤ J.closure from inf_le_right)).trans (closure_mul_le I J)
   intro x hx
-  exact closure_minimal (show (↑(K^2) : Set P) ⊆ closure (↑(I*J) : Set P) from hle)
+  exact closure_minimal (show (↑(K ^ 2) : Set P) ⊆ closure (↑(I * J) : Set P) from hle)
     isClosed_closure (dense_square p K hc hr x hx)
 
 /-- Powers of an ideal with radical closure have the same closure. -/
 theorem closure_power_of_isRadical (J : Ideal P) (hr : J.closure.IsRadical)
-    {n : ℕ} (hn : 0 < n) : (J^n).closure = J.closure := by
-  induction n,hn using Nat.le_induction with
+    {n : ℕ} (hn : 0 < n) : (J ^ n).closure = J.closure := by
+  induction n, hn using Nat.le_induction with
   | base => rw [pow_one]
   | succ n _ ih =>
     rw [pow_succ, closure_mul p _ _ (ih.symm ▸ hr) hr, ih, inf_idem]
@@ -87,7 +87,7 @@ theorem closure_power_of_isRadical (J : Ideal P) (hr : J.closure.IsRadical)
 /-- The closure of a positive ideal power equals the closure of the
 radical precisely when the original ideal has radical closure. -/
 theorem closure_power_iff (J : Ideal P) {n : ℕ} (hn : 0 < n) :
-    (J^n).closure = J.radical.closure ↔ J.closure.IsRadical := by
+    (J ^ n).closure = J.radical.closure ↔ J.closure.IsRadical := by
   constructor
   · intro he
     have h : J.closure = J.radical.closure :=
@@ -96,19 +96,19 @@ theorem closure_power_iff (J : Ideal P) {n : ℕ} (hn : 0 < n) :
     rw [h]
     exact ((perfectoid_lattice p P).closed J).2
   · intro hr
-    rw [closure_power_of_isRadical p J hr hn,radical_closure_of_isRadical hr]
+    rw [closure_power_of_isRadical p J hr hn, radical_closure_of_isRadical hr]
 
 /-- Radicality of the closure of one positive power is equivalent to
 radicality of the closure of the ideal. -/
 theorem radical_closure_power_iff (J : Ideal P) {n : ℕ} (hn : 0 < n) :
-    (J^n).closure.IsRadical ↔ J.closure.IsRadical := by
+    (J ^ n).closure.IsRadical ↔ J.closure.IsRadical := by
   constructor
   · intro hr
-    have hle : J ≤ (J^n).closure :=
-      fun _ hx ↦ hr ⟨n,subset_closure (show _ ∈ (↑(J^n) : Set P) from Ideal.pow_mem_pow hx n)⟩
-    have he : J.closure = (J^n).closure :=
+    have hle : J ≤ (J ^ n).closure :=
+      fun _ hx ↦ hr ⟨n, subset_closure (show _ ∈ (↑(J ^ n) : Set P) from Ideal.pow_mem_pow hx n)⟩
+    have he : J.closure = (J ^ n).closure :=
       le_antisymm (closure_minimal
-        (show (J : Set P) ⊆ closure (↑(J^n) : Set P) from hle) isClosed_closure)
+        (show (J : Set P) ⊆ closure (↑(J ^ n) : Set P) from hle) isClosed_closure)
         (closure_le (Ideal.pow_le_self hn.ne'))
     rwa [he]
   · intro hr
@@ -116,10 +116,10 @@ theorem radical_closure_power_iff (J : Ideal P) {n : ℕ} (hn : 0 < n) :
 
 /-- Every radical ideal contains its powers densely, even before closure. -/
 theorem dense_power_of_radical (J : Ideal P) (hr : J.IsRadical)
-    (n : ℕ) (x : P) (hx : x ∈ J) : x ∈ closure (↑(J^n) : Set P) := by
+    (n : ℕ) (x : P) (hx : x ∈ J) : x ∈ closure (↑(J ^ n) : Set P) := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
-  · exact subset_closure (by rw [pow_zero,Ideal.one_eq_top]; exact Submodule.mem_top)
-  change x ∈ (J^n).closure
+  · exact subset_closure (by rw [pow_zero, Ideal.one_eq_top]; exact Submodule.mem_top)
+  change x ∈ (J ^ n).closure
   rw [closure_power_of_isRadical p J (radical_closure p J hr) hn]
   exact subset_closure hx
 
@@ -133,14 +133,14 @@ theorem closure_prod {ι : Type*} (s : Finset ι) (I : ι → Ideal P)
       (∏ i ∈ s, I i).closure.IsRadical from h.1
   induction s using Finset.induction_on with
   | empty =>
-    rw [Finset.prod_empty,Finset.inf_empty,Ideal.one_eq_top,
+    rw [Finset.prod_empty, Finset.inf_empty, Ideal.one_eq_top,
       Ideal.closure_eq_of_isClosed _ (by simp)]
-    exact ⟨rfl,fun _ _ ↦ Submodule.mem_top⟩
+    exact ⟨rfl, fun _ _ ↦ Submodule.mem_top⟩
   | @insert i s hnot ih =>
-    obtain ⟨he,h⟩ := ih (fun j hj ↦ hr j (Finset.mem_insert_of_mem hj))
+    obtain ⟨he, h⟩ := ih (fun j hj ↦ hr j (Finset.mem_insert_of_mem hj))
     have hri := hr i (Finset.mem_insert_self _ _)
     rw [Finset.prod_insert hnot, Finset.inf_insert, closure_mul p _ _ hri h]
-    exact ⟨congrArg ((I i).closure ⊓ ·) he,hri.inf h⟩
+    exact ⟨congrArg ((I i).closure ⊓ ·) he, hri.inf h⟩
 
 end ScottishTwenty.Ordinary.Double
 

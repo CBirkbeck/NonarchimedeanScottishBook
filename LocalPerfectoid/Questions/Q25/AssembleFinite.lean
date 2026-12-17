@@ -73,28 +73,28 @@ theorem assemble (hc : p.comp l = q.comp r) (hm : m.comp f = k.comp p) (hn : n.c
     commutes' := fun x ↦ RingHom.congr_fun hn' x }
   have hp' := (hp.base_change hw rfl rfl rfl M rfl hf).1
   have hq' := (hq.base_change hw rfl rfl rfl J rfl hg).1
-  obtain ⟨hfin,hl,hr⟩ := Effective.join (A := A) (D := D) M J hp' hq' he
+  obtain ⟨hfin, hl, hr⟩ := Effective.join (A := A) (D := D) M J hp' hq' he
   let E := joined A D M J
   have : Module.Finite A ↥E := hfin
-  obtain ⟨iE,ia,it,ir,ic,ih,_,isn,Z,hZ,u,hu,huf⟩ := finite_model S ↥E
+  obtain ⟨iE, ia, it, ir, ic, ih, _, isn, Z, hZ, u, hu, huf⟩ := finite_model S ↥E
   let : TopologicalSpace ↥E := iE.toTopologicalSpace
   let α : ↥E →ₐ[A] U := (AlgHom.fst A U V).comp E.val
   let β : ↥E →ₐ[A] V := (AlgHom.snd A U V).comp E.val
   have hα : α.toRingHom.comp u.toRingHom = (f.comp l).toRingHom := by
-    rw [hu,Pair.Hom.toRingHom_comp]
+    rw [hu, Pair.Hom.toRingHom_comp]
     exact α.comp_algebraMap
   have hβ : β.toRingHom.comp u.toRingHom = (g.comp r).toRingHom := by
-    rw [hu,Pair.Hom.toRingHom_comp]
+    rw [hu, Pair.Hom.toRingHom_comp]
     exact β.comp_algebraMap
-  obtain ⟨a,ha⟩ := finite_lift huf hu (f.comp l) α.toRingHom hα
-  obtain ⟨b,hb⟩ := finite_lift huf hu (g.comp r) β.toRingHom hβ
-  refine ⟨↥E,inferInstance,iE,ia,it,ir,ic,ih,isn,Z,hZ,u,a,b,huf,?_,?_,?_,?_,?_⟩
+  obtain ⟨a, ha⟩ := finite_lift huf hu (f.comp l) α.toRingHom hα
+  obtain ⟨b, hb⟩ := finite_lift huf hu (g.comp r) β.toRingHom hβ
+  refine ⟨↥E, inferInstance, iE, ia, it, ir, ic, ih, isn, Z, hZ, u, a, b, huf, ?_, ?_, ?_, ?_, ?_⟩
   · apply Pair.Hom.ext
-    rw [Pair.Hom.toRingHom_comp,ha,hα]
+    rw [Pair.Hom.toRingHom_comp, ha, hα]
   · apply Pair.Hom.ext
-    rw [Pair.Hom.toRingHom_comp,hb,hβ]
+    rw [Pair.Hom.toRingHom_comp, hb, hβ]
   · apply Pair.Hom.ext
-    rw [Pair.Hom.toRingHom_comp,Pair.Hom.toRingHom_comp,ha,hb]
+    rw [Pair.Hom.toRingHom_comp, Pair.Hom.toRingHom_comp, ha, hb]
     exact RingHom.ext fun x ↦ x.property
   · exact Push.of_base_change rfl hu rfl α ha.symm hf hl
   · exact Push.of_base_change rfl hu rfl β hb.symm hg hr

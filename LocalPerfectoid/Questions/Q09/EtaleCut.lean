@@ -45,7 +45,7 @@ private theorem dual [Module.Finite A R] [Module.Projective A R] :
     ∃ (n : ℕ) (f : Fin n → R →ₗ[A] A) (e : Fin n → R), ∀ x, ∑ i, f i x • e i = x := by
   obtain ⟨n, v, hv⟩ := Module.Finite.exists_fin' A R
   obtain ⟨s, hs⟩ := v.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr hv)
-  refine ⟨n, fun i => (LinearMap.proj i).comp s, fun i => v (Pi.single i 1), fun x => ?_⟩
+  refine ⟨n, fun i ↦ (LinearMap.proj i).comp s, fun i ↦ v (Pi.single i 1), fun x ↦ ?_⟩
   have he (y : Fin n → A) : ∑ i, y i • Pi.single i 1 = y := by
     funext j
     rw [Finset.sum_apply, Finset.sum_eq_single j]
@@ -75,14 +75,14 @@ theorem tensor_cut [Module.Finite A R] [Module.Projective A R]
     | add _ _ hx hy => simp only [map_add, hx, hy]
     | tmul d y =>
       simp only [bc_tmul]
-      exact congrArg (fun a : E => a ⊗ₜ[A] y) (H.comm d)
+      exact congrArg (fun a : E ↦ a ⊗ₜ[A] y) (H.comm d)
   · intro x y hl hr
     have h (i) : coord R (f i) x = coord R (f i) y := by
       apply H.sep
       · simpa only [coord_bc] using! congrArg (coord R (f i)) hl
       · simpa only [coord_bc] using! congrArg (coord R (f i)) hr
-    exact (expand R he x).symm.trans ((Finset.sum_congr rfl fun i _ =>
-      congrArg (fun a : D => a ⊗ₜ[A] e i) (h i)).trans (expand R he y))
+    exact (expand R he x).symm.trans ((Finset.sum_congr rfl fun i _ ↦
+      congrArg (fun a : D ↦ a ⊗ₜ[A] e i) (h i)).trans (expand R he y))
   · intro x y h
     have hi (i) := H.glue (coord R (f i) x) (coord R (f i) y) (by
       simpa only [coord_bc] using! congrArg (coord R (f i)) h)
@@ -93,7 +93,7 @@ theorem tensor_cut [Module.Finite A R] [Module.Projective A R]
     · simp only [map_sum, bc_tmul, hz, expand R he]
     · simp only [map_sum, bc_tmul, hz', expand R he]
   · intro z
-    choose x y h using fun i => H.diff (coord R (f i) z)
+    choose x y h using fun i ↦ H.diff (coord R (f i) z)
     change ∀ i, p (x i) - q (y i) = _ at h
     refine ⟨∑ i, x i ⊗ₜ[A] e i, ∑ i, y i ⊗ₜ[A] e i, ?_⟩
     simp only [map_sum, bc_tmul, ← Finset.sum_sub_distrib, ← sub_tmul, h, expand R he]
@@ -164,7 +164,8 @@ theorem strict_tensor (H : StrictCut l.toRingHom r.toRingHom p.toRingHom q.toRin
   have : IsUniformAddGroup (E ⊗[A] R) := isUniformAddGroup_of_addCommGroup
   have : IsTateRing (E ⊗[A] R) := IsTateRing.of_isModuleTopology (A := E)
   obtain ⟨_, _⟩ := complete_tensor (A := A) (D := E) R
-  have : Module.FinitePresentation A R := Module.FinitePresentation.of_finite_of_finitePresentation A R
+  have : Module.FinitePresentation A R :=
+    Module.FinitePresentation.of_finite_of_finitePresentation A R
   have : Module.Projective A R := Module.Flat.projective_of_finitePresentation
   exact strict_of_complete (tensor_cut R H.toCut) (continuous_bc R H.cl) (continuous_bc R H.cr)
     (continuous_bc R H.cp) (continuous_bc R H.cq)

@@ -40,7 +40,7 @@ theorem cut_cover (T₀ : Finset A) (s₀ : A) (N₀ : ℕ) {ι : Type*}
     exact Set.mem_iUnion.mpr ⟨n, Opens.mem_iSup.mpr ⟨i, hn⟩⟩
   have hk : IsCompact (V : Set (spa Cp)) := isCompact_of_mem_spaRationalFamily
     (mem_spaRationalOpens.mp (spaBasicOpen_mem_spaRationalOpens (cut_open φ ht N₀ T₀)))
-  obtain ⟨N,hN⟩ := hk.elim_directed_cover (fun n ↦ (U n : Set (spa Cp)))
+  obtain ⟨N, hN⟩ := hk.elim_directed_cover (fun n ↦ (U n : Set (spa Cp)))
     (fun n ↦ (U n).isOpen) hcov
     (fun m n ↦ ⟨max m n, hm (le_max_left _ _), hm (le_max_right _ _)⟩)
   exact ⟨N, fun _ hn ↦ le_trans (show V ≤ U N from hN) (hm hn)⟩
@@ -54,11 +54,11 @@ theorem cut_cover_inter (T₀ : Finset A) (s₀ : A) (N₀ : ℕ) {ι : Type*}
       spaBasicOpen Cp (cutNum φ t N₀ T₀) (φ s₀) =
         ⨆ i, spaBasicOpen Cp (cutNum φ t N₀ T₀) (φ s₀) ⊓
           spaBasicOpen Cp (cutNum φ t (n i) (T i)) (φ (s i)) := by
-  obtain ⟨N,hN⟩ := cut_cover hc hp ht T₀ s₀ N₀ T s h
+  obtain ⟨N, hN⟩ := cut_cover hc hp ht T₀ s₀ N₀ T s h
   refine ⟨fun i ↦ max N (r i), fun i ↦ le_max_right _ _, le_antisymm ?_
     (iSup_le fun i ↦ inf_le_left)⟩
   intro y hy
-  obtain ⟨i,hi⟩ := Opens.mem_iSup.mp (hN N le_rfl hy)
+  obtain ⟨i, hi⟩ := Opens.mem_iSup.mp (hN N le_rfl hy)
   exact Opens.mem_iSup.mpr ⟨i, hy, cut_mono ht Cp φ (T i) (s i) (le_max_left N (r i)) hi⟩
 
 end ScottishThirtyThree

@@ -48,10 +48,13 @@ theorem analyticMap_mult (i : Model π) (r : R) :
   intro x hx
   let E := quotientStalkIso hR hP hs x hπ n
   apply (ConcreteCategory.bijective_of_isIso E.hom).1
-  refine (analyticMap_germ hR hP hs hπ n x U hx (constant n r U * (show sections n U from s))).trans ?_
+  refine (analyticMap_germ hR hP hs hπ n x U hx
+    (constant n r U * (show sections n U from s))).trans ?_
   refine Eq.trans ?_ (modMult_germ hR hP hs hπ x n r V hx t).symm
   refine Eq.trans ?_ (congrArg (_ * ·) (analyticMap_germ hR hP hs hπ n x U hx s)).symm
-  exact (map_mul (toTarget hR hP x hπ n (i := i) rfl) (quotient n _ ((center hπ i x).scalar r)) ((show sections n U from s).val ⟨center hπ i x,hx⟩)).trans (congrArg (· * _) (map_constant hR hP hπ n x (i := i) r))
+  exact (map_mul (toTarget hR hP x hπ n (i := i) rfl) (quotient n _ ((center hπ i x).scalar r))
+    ((show sections n U from s).val ⟨center hπ i x, hx⟩)).trans (congrArg (· * _)
+    (map_constant hR hP hπ n x (i := i) r))
 
 open Integral
 
@@ -69,24 +72,24 @@ theorem integralClass_surjective (hic : ∀ b : B, IsIntegral R b → b ∈ R) :
   intro z
   have := Global.global_iso P R hR
   let t := zeroEquiv hR hP hs z
-  obtain ⟨b,hb⟩ := (ConcreteCategory.bijective_of_isIso (Global.globalMap P R)).2 t.val
+  obtain ⟨b, hb⟩ := (ConcreteCategory.bijective_of_isIso (Global.globalMap P R)).2 t.val
   have ho : IsOpen (R : Set B) := AddSubgroup.isOpen_of_mem_nhds R.toAddSubgroup
     (Filter.mem_of_superset (P.isOpen_ringOfDefinition.mem_nhds P.ringOfDefinition.zero_mem) hP)
   have : IsHuberRing B := ⟨⟨P⟩⟩
   have hi : IsIntegral R b := by
     apply isIntegral_of_forall_continuous_valuation_le_one ho
     have hb' : Global.globalMap P R b ∈ presentationLimitPlusSubring hR hP ⊤ := hb.symm ▸ t.property
-    exact fun v hv hv' ↦ (Global.plus_iff P R hR hP b).mp hb' ⟨v,(mem_spa_iff ..).mpr ⟨hv,hv'⟩⟩
-  refine ⟨⟨b,hic _ hi⟩,(zeroEquiv hR hP hs).injective (Subtype.ext ?_)⟩
+    exact fun v hv hv' ↦ (Global.plus_iff P R hR hP b).mp hb' ⟨v, (mem_spa_iff ..).mpr ⟨hv, hv'⟩⟩
+  refine ⟨⟨b, hic _ hi⟩, (zeroEquiv hR hP hs).injective (Subtype.ext ?_)⟩
   refine Eq.trans ?_ hb
-  rw [zero_coe,integralClass_value,incl_intoPlus,Integral.scalar]
+  rw [zero_coe, integralClass_value, incl_intoPlus, Integral.scalar]
   have he : (homOfLE (le_top : (⊤ : Opens ↥(spa R)) ≤ ⊤)).op = 𝟙 _ :=
     Subsingleton.elim _ _
-  erw [he,CategoryTheory.Functor.map_id,CommRingCat.id_apply]
+  erw [he, CategoryTheory.Functor.map_id, CommRingCat.id_apply]
 
 theorem whole_constant (i : Model π) (r : R) :
     whole _ (analyticMap hR hP hs hπ n i) 0 (constantClass n i r) =
-      Sheaf.H.map (reduce hR hP hs (π^n)) 0 (integralClass hR hP hs r) := by
+      Sheaf.H.map (reduce hR hP hs (π ^ n)) 0 (integralClass hR hP hs r) := by
   apply (Sheaf.H.equiv₀ (quotientSheaf hR hP hs π n) isTerminalTop).injective
   refine (whole_sections _ (analyticMap hR hP hs hπ n i) (constantClass n i r)).trans ?_
   have hc : Sheaf.H.equiv₀ (additiveSheaf n i) isTerminalTop (constantClass n i r) =
@@ -94,11 +97,11 @@ theorem whole_constant (i : Model π) (r : R) :
     (Sheaf.H.equiv₀ (additiveSheaf n i) isTerminalTop).apply_symm_apply _
   refine (congrArg ((analyticMap hR hP hs hπ n i).hom.app (op ⊤)) hc).trans ?_
   have hr : Sheaf.H.equiv₀ (quotientSheaf hR hP hs π n) isTerminalTop
-      (Sheaf.H.map (reduce hR hP hs (π^n)) 0 (integralClass hR hP hs r)) =
-      (reduce hR hP hs (π^n)).hom.app (op ⊤)
+      (Sheaf.H.map (reduce hR hP hs (π ^ n)) 0 (integralClass hR hP hs r)) =
+      (reduce hR hP hs (π ^ n)).hom.app (op ⊤)
         (Sheaf.H.equiv₀ (plusSheaf hR hP hs) isTerminalTop (integralClass hR hP hs r)) := by
     erw [← Sheaf.H.equiv₀_naturality]
-  refine Eq.trans ?_ (hr.trans (congrArg ((reduce hR hP hs (π^n)).hom.app (op ⊤))
+  refine Eq.trans ?_ (hr.trans (congrArg ((reduce hR hP hs (π ^ n)).hom.app (op ⊤))
     (integralClass_value hR hP hs r))).symm
   refine GermMap.section_ext (X := TopCat.of ↥(spa R)) (quotientSheaf hR hP hs π n) ⊤
     (s := (analyticMap hR hP hs hπ n i).hom.app (op ⊤)

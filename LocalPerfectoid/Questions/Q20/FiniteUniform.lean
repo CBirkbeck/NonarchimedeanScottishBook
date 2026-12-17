@@ -12,7 +12,8 @@ namespace ScottishTwenty.Shell
 open TauCeti TauCeti.Huber
 
 /-- The additive uniform structure of the finite module topology. -/
-@[instance_reducible] def finiteUniform (S T : Type) [CommRing S] [TopologicalSpace S] [IsTopologicalRing S]
+@[instance_reducible] def finiteUniform (S T : Type) [CommRing S] [TopologicalSpace S]
+    [IsTopologicalRing S]
     [CommRing T] [Algebra S T] [Module.Finite S T] : UniformSpace T :=
   letI : TopologicalSpace T := moduleTopology S T
   letI := IsModuleTopology.isTopologicalAddGroup S T
@@ -35,9 +36,9 @@ theorem finite_properties (S T : Type) [CommRing S] [UniformSpace S] [IsUniformA
   have : Module.FinitePresentation S T :=
     Module.FinitePresentation.of_finite_of_finitePresentation _ _
   have : Module.Projective S T := Module.Flat.projective_of_finitePresentation
-  obtain ⟨hc,h₂⟩ :=
+  obtain ⟨hc, h₂⟩ :=
     (isNaturallyComplete_iff (A := S) (M := T)).mp IsNaturallyComplete.of_projective
-  exact ⟨hg,hr,hm,ht,h₂,hc,IsUniform.of_isModuleTopology_of_etale (A := S)⟩
+  exact ⟨hg, hr, hm, ht, h₂, hc, IsUniform.of_isModuleTopology_of_etale (A := S)⟩
 
 theorem finite_family {ι : Type} (S T : ι → Type)
     [∀ i, CommRing (S i)] [∀ i, UniformSpace (S i)] [∀ i, IsUniformAddGroup (S i)]
@@ -51,7 +52,7 @@ theorem finite_family {ι : Type} (S T : ι → Type)
       (∀ i, T2Space (T i)) ∧ (∀ i, CompleteSpace (T i)) ∧ ∀ i, IsUniform (T i) := by
   let : ∀ i, UniformSpace (T i) := fun i ↦ finiteUniform (S i) (T i)
   choose hg hr hm ht h using fun i ↦ finite_properties (S i) (T i)
-  exact ⟨hg,hr,hm,ht,fun i ↦ (h i).1,fun i ↦ (h i).2.1,fun i ↦ (h i).2.2⟩
+  exact ⟨hg, hr, hm, ht, fun i ↦ (h i).1, fun i ↦ (h i).2.1, fun i ↦ (h i).2.2⟩
 
 end ScottishTwenty.Shell
 end

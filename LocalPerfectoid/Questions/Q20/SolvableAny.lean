@@ -24,7 +24,7 @@ theorem solved_any (p : ℕ) [hp : Fact p.Prime] (G : Type) [Group G]
     subst n
     cases subsingleton_or_nontrivial G with
     | inl h =>
-      exact base_any (G := G) (.inr (Nat.card_eq_one_iff_unique.mpr ⟨inferInstance,inferInstance⟩))
+      exact base_any (G := G) (.inr (Nat.card_eq_one_iff_unique.mpr ⟨inferInstance, inferInstance⟩))
     | inr h =>
       by_cases hsimple : IsSimpleGroup G
       · have : IsMulCommutative G :=
@@ -38,8 +38,8 @@ theorem solved_any (p : ℕ) [hp : Fact p.Prime] (G : Type) [Group G]
         intro H hH
         by_cases he : H = ⊥
         · exact .inl he
-        exact .inr (by_contra fun htop ↦ hh ⟨H,hH,he,htop⟩)
-      obtain ⟨H,hN,hl,hu⟩ := hproper
+        exact .inr (by_contra fun htop ↦ hh ⟨H, hH, he, htop⟩)
+      obtain ⟨H, hN, hl, hu⟩ := hproper
       have h₁ := Subgroup.one_lt_index_of_ne_top hu
       have h₂ := H.one_lt_card_iff_ne_bot.mpr hl
       have hs : Nat.card H < Nat.card G := by
@@ -60,7 +60,7 @@ theorem perfectoid_any (G : Type) [Group G] [Finite G] [Group.IsSolvable G] {A B
     [CommRing B] [Algebra A B] [Algebra.IsIntegral A B]
     [MulSemiringAction G B] [SMulCommClass G A B] [Algebra.IsInvariant A B G]
     (hi : Injective (algebraMap A B)) (hs : SwanSeminormal B)
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     PerfectoidCompletion B w p hw :=
   solved_any p G hi hs w hw
 

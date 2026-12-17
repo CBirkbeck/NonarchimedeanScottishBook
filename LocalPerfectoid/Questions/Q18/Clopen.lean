@@ -2,6 +2,8 @@ module
 
 public import LocalPerfectoid.Questions.Q18.FullSite
 
+/-! # Open and closed subspaces are finite étale -/
+
 @[expose] public section
 noncomputable section
 
@@ -26,7 +28,7 @@ theorem iso_of_open_surj (f : Z ⟶ Y) [PreAdicSpace.IsOpenImmersion f.hom]
 theorem clopen_finite (Y : AdicSpace.{0}) (hY : Y.IsAnalytic) (U : Opens Y.obj)
     (h : IsClosed (U : Set Y.obj)) :
     AdicSpace.IsFiniteEtale (Y.ofRestrict U) := by
-  let V : Opens Y.obj := ⟨(U : Set Y.obj)ᶜ,h.isOpen_compl⟩
+  let V : Opens Y.obj := ⟨(U : Set Y.obj)ᶜ, h.isOpen_compl⟩
   let f := Y.ofRestrict U
   have ht : ∀ W : Opens Y.obj, (Y.restrict W).IsAnalytic :=
     fun W ↦ IsAnalytic.of_isOpenImmersion (Y.ofRestrict W) hY
@@ -40,9 +42,9 @@ theorem clopen_finite (Y : AdicSpace.{0}) (hY : Y.IsAnalytic) (U : Opens Y.obj)
   · apply Opens.ext
     exact Set.eq_univ_iff_forall.mpr fun y ↦ Opens.mem_iSup.mpr (by
       by_cases hy : y ∈ U
-      · exact ⟨true,hy⟩
-      · exact ⟨false,hy⟩)
-  · rintro (_|_)
+      · exact ⟨true, hy⟩
+      · exact ⟨false, hy⟩)
+  · rintro (_ | _)
     · have : IsEmpty ((Y.restrict U).restrict ((Opens.map f.hom.base).obj V)).obj := by
         constructor
         intro z
@@ -54,9 +56,10 @@ theorem clopen_finite (Y : AdicSpace.{0}) (hY : Y.IsAnalytic) (U : Opens Y.obj)
         apply iso_of_open_surj
         intro z
         have hz : z ∈ (Opens.map f.hom.base).obj U :=
-          Opens.mem_map.mpr (by rw [show f = Y.ofRestrict U from rfl,ofRestrict_base_apply]; exact z.property)
-        refine ⟨⟨z,hz⟩,?_⟩
-        exact (restrictPreimage_base_apply f U ⟨z,hz⟩).trans
+          Opens.mem_map.mpr
+          (by rw [show f = Y.ofRestrict U from rfl, ofRestrict_base_apply]; exact z.property)
+        refine ⟨⟨z, hz⟩, ?_⟩
+        exact (restrictPreimage_base_apply f U ⟨z, hz⟩).trans
           (Subtype.ext (ofRestrict_base_apply Y U z))
       exact hd U (isFiniteEtale_of_isIso (restrictPreimage f U) (ht U))
 
@@ -70,14 +73,14 @@ attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGro
 
 theorem composite (Y : Covers S) {Z : AdicSpace.{0}} (f : Z ⟶ Y.obj.left)
     (hf : AdicSpace.IsFiniteEtale f) : AdicSpace.IsFiniteEtale (f ≫ Y.obj.hom) := by
-  obtain ⟨X,⟨e⟩⟩ := Y.property
+  obtain ⟨X, ⟨e⟩⟩ := Y.property
   let i : (adic S X.unop).left ≅ Y.obj.left := (Over.forget _).mapIso e
   have h : AdicSpace.IsFiniteEtale (f ≫ i.inv) :=
     (MorphismProperty.cancel_right_of_respectsIso (@AdicSpace.IsFiniteEtale) _ _).mpr hf
-  obtain ⟨C,g,hg,k,hk⟩ := Chart.presentation (A := chart S X.unop) (f := f ≫ i.inv) h
+  obtain ⟨C, g, hg, k, hk⟩ := Chart.presentation (A := chart S X.unop) (f := f ≫ i.inv) h
   have hi : i.inv ≫ (adic S X.unop).hom = Y.obj.hom := Over.w e.inv
-  rw [← hi,← Category.assoc,← MorphismProperty.cancel_left_of_respectsIso
-    (@AdicSpace.IsFiniteEtale) k.hom,← Category.assoc,hk,adic_hom,← comapOfPair_comp]
+  rw [← hi, ← Category.assoc, ← MorphismProperty.cancel_left_of_respectsIso
+    (@AdicSpace.IsFiniteEtale) k.hom, ← Category.assoc, hk, adic_hom, ← comapOfPair_comp]
   exact isFiniteEtale_comapOfPair _ _ _ (hg.comp (Pair.finiteAlgebra.isFiniteEtale_algebraHom _ _))
 
 end ScottishEighteen.Affinoid

@@ -34,8 +34,8 @@ instance : CommRing (Col S σ hc hp hπ) := inferInstanceAs (CommRing (DirectLim
 def level (i : ℕ) : A i →+* Col S σ hc hp hπ := DirectLimit.Ring.of A σ i
 
 theorem repr (x : Col S σ hc hp hπ) : ∃ i a, level S σ hc hp hπ i a = x := by
-  obtain ⟨i,a,h⟩ := DirectLimit.exists_eq_mk σ x
-  exact ⟨i,a,h.symm⟩
+  obtain ⟨i, a, h⟩ := DirectLimit.exists_eq_mk σ x
+  exact ⟨i, a, h.symm⟩
 
 theorem compat (i j : ℕ) (h : i ≤ j) (a : A i) :
     level S σ hc hp hπ j (σ i j h a) = level S σ hc hp hπ i a :=
@@ -43,8 +43,8 @@ theorem compat (i j : ℕ) (h : i ≤ j) (a : A i) :
 
 theorem ker (i : ℕ) (a b : A i) (he : level S σ hc hp hπ i a = level S σ hc hp hπ i b) :
     ∃ j, ∃ h : i ≤ j, σ i j h a = σ i j h b := by
-  obtain ⟨j,h,_,hj⟩ := Quotient.eq.mp he
-  exact ⟨j,h,hj⟩
+  obtain ⟨j, h, _, hj⟩ := Quotient.eq.mp he
+  exact ⟨j, h, hj⟩
 
 def lattice : Subring (Col S σ hc hp hπ) :=
   ⨆ i, ((S i).plus).map (level S σ hc hp hπ i)
@@ -52,23 +52,25 @@ def lattice : Subring (Col S σ hc hp hπ) :=
 theorem level_mem (i : ℕ) (a : A i) (ha : a ∈ (S i).plus) :
     level S σ hc hp hπ i a ∈ lattice S σ hc hp hπ :=
   le_iSup (fun j ↦ ((S j).plus).map (level S σ hc hp hπ j)) i
-    (Subring.mem_map.mpr ⟨a,ha,rfl⟩)
+    (Subring.mem_map.mpr ⟨a, ha, rfl⟩)
 
 theorem lattice_iff (x : Col S σ hc hp hπ) : x ∈ lattice S σ hc hp hπ ↔
     ∃ i, ∃ a ∈ (S i).plus, level S σ hc hp hπ i a = x := by
   have h : Monotone fun i ↦ ((S i).plus).map (level S σ hc hp hπ i) := by
-    rintro i j hij _ ⟨a,ha,rfl⟩
-    exact ⟨σ i j hij a,hp i j hij a ha,compat S σ hc hp hπ i j hij a⟩
+    rintro i j hij _ ⟨a, ha, rfl⟩
+    exact ⟨σ i j hij a, hp i j hij a ha, compat S σ hc hp hπ i j hij a⟩
   rw [lattice, Subring.mem_iSup_of_directed h.directed_le]
   rfl
 
 def unit : lattice S σ hc hp hπ :=
-  ⟨level S σ hc hp hπ 0 π,level_mem S σ hc hp hπ 0 _ ((S 0).isRingOfIntegralElements.mem_of_isTopologicallyNilpotent hπ.isTopologicallyNilpotent)⟩
+  ⟨level S σ hc hp hπ 0 π, level_mem S σ hc hp hπ 0 _
+  ((S 0).isRingOfIntegralElements.mem_of_isTopologicallyNilpotent hπ.isTopologicallyNilpotent)⟩
 
 instance : IsLocalization.Away (unit S σ hc hp hπ) (Col S σ hc hp hπ) :=
   TauCeti.Huber.DirectLimit.isLocalization_away (compat S σ hc hp hπ)
     hc (fun i ↦ (S i).plus)
-    (fun i ↦ (S i).isRingOfIntegralElements.isOpen) (level_mem S σ hc hp hπ) hπ rfl (repr S σ hc hp hπ)
+    (fun i ↦ (S i).isRingOfIntegralElements.isOpen) (level_mem S σ hc hp hπ) hπ rfl
+      (repr S σ hc hp hπ)
 
 instance : UniformSpace (Col S σ hc hp hπ) := awayUniformSpace (unit S σ hc hp hπ) _
 instance : IsUniformAddGroup (Col S σ hc hp hπ) :=
@@ -100,15 +102,15 @@ theorem isIntegral : IsRingOfIntegralElements (lattice S σ hc hp hπ) := by
 
 instance : IsUniform (Col S σ hc hp hπ) := by
   let B := Col S σ hc hp hπ
-  obtain ⟨v,hv⟩ := IsTateRing.exists_isPseudoUniformizer (A := B)
+  obtain ⟨v, hv⟩ := IsTateRing.exists_isPseudoUniformizer (A := B)
   have hs := isBounded_subring_of_hasBasis (basis S σ hc hp hπ)
   apply isUniform_iff.mpr
   refine ((isBounded_singleton (↑hv.isUnit.unit⁻¹ : B)).mul hs).subset ?_
   intro x hx
-  have ht : IsTopologicallyNilpotent (v*x) := by
+  have ht : IsTopologicallyNilpotent (v * x) := by
     rw [mul_comm]
     exact IsPowerBounded.isTopologicallyNilpotent_mul hx hv.isTopologicallyNilpotent
-  exact ⟨_,rfl,_,(isIntegral S σ hc hp hπ).mem_of_isTopologicallyNilpotent ht,
+  exact ⟨_, rfl, _, (isIntegral S σ hc hp hπ).mem_of_isTopologicallyNilpotent ht,
     hv.isUnit.unit.inv_mul_cancel_left x⟩
 
 /-- The separated completion of the normalized direct limit. -/
@@ -125,9 +127,9 @@ theorem compatible (i j : ℕ) (h : i ≤ j) :
 theorem dense : Dense (⋃ i, Set.range (inclusion S σ hc hp hπ i)) := by
   apply Dense.mono _ (show Dense (Set.range (Completion.coe' (α := Col S σ hc hp hπ))) from
     Completion.denseRange_coe)
-  rintro _ ⟨x,rfl⟩
-  obtain ⟨i,a,rfl⟩ := repr S σ hc hp hπ x
-  exact Set.mem_iUnion.mpr ⟨i,a,rfl⟩
+  rintro _ ⟨x, rfl⟩
+  obtain ⟨i, a, rfl⟩ := repr S σ hc hp hπ x
+  exact Set.mem_iUnion.mpr ⟨i, a, rfl⟩
 
 end ScottishTwentyFive.Eventual.Varying
 end

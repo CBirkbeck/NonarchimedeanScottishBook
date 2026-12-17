@@ -68,16 +68,17 @@ theorem germ_lift :
     (coefficients hπ ho n).GermLift (coconeMap hR hP hs hπ ho n) := by
   intro x y
   let E := Integral.quotientStalkIso hR hP hs x hπ n
-  obtain ⟨i,z,hz⟩ := toTarget_surjective hR hP x hπ n ho (E.hom y)
-  obtain ⟨U,hx,s,hsz⟩ := section_surj n (center hπ i x) z
-  refine ⟨OrderDual.toDual i,U,hx,s,(ConcreteCategory.bijective_of_isIso E.hom).1 ?_⟩
+  obtain ⟨i, z, hz⟩ := toTarget_surjective hR hP x hπ n ho (E.hom y)
+  obtain ⟨U, hx, s, hsz⟩ := section_surj n (center hπ i x) z
+  refine ⟨OrderDual.toDual i, U, hx, s, (ConcreteCategory.bijective_of_isIso E.hom).1 ?_⟩
   exact (analyticMap_germ hR hP hs hπ n x U hx s).trans
     ((congrArg (toTarget hR hP x hπ n (i := i) rfl) hsz).trans hz)
 
-omit [UniformSpace B] [IsTateRing B] [IsUniformAddGroup B] [CompleteSpace B] [T0Space B] [IsTopologicalRing B] in
+omit [UniformSpace B] [IsTateRing B] [IsUniformAddGroup B] [CompleteSpace B] [T0Space B]
+  [IsTopologicalRing B] in
 theorem value_eq {U : Opens (Fibre i)} (s : sections n U)
     {y z : Fibre i} (h : y = z) (hz : z ∈ U) (hy : y ∈ U) :
-    (h.symm ▸ s.val ⟨z,hz⟩ : Residue n y) = s.val ⟨y,hy⟩ := by
+    (h.symm ▸ s.val ⟨z, hz⟩ : Residue n y) = s.val ⟨y, hy⟩ := by
   subst z
   rfl
 
@@ -86,11 +87,11 @@ theorem germ_kernel :
   intro x k U hx s he
   let i := OrderDual.ofDual k
   have hz : toTarget hR hP x hπ n (i := i) rfl
-      ((show sections n U from s).val ⟨center hπ i x,hx⟩) = 0 := by
+      ((show sections n U from s).val ⟨center hπ i x, hx⟩) = 0 := by
     refine (analyticMap_germ hR hP hs hπ n x (i := i) U hx s).symm.trans ?_
     exact (congrArg (Integral.quotientStalkIso hR hP hs x hπ n).hom he).trans (map_zero _)
-  obtain ⟨j,e,hj⟩ := toTarget_zero hR hP x hπ ho n (i := i) rfl _ hz
-  refine ⟨OrderDual.toDual j,e,?_⟩
+  obtain ⟨j, e, hj⟩ := toTarget_zero hR hP x hπ ho n (i := i) rfl _ hz
+  refine ⟨OrderDual.toDual j, e, ?_⟩
   have hw := transition_center hπ ho e x
   have hw' : transition hπ ho e (center hπ j x) ∈ U := hw.symm ▸ hx
   apply (identify n (center hπ j x)).injective
@@ -101,7 +102,8 @@ theorem germ_kernel :
   have ht : (show sections n (pullOpenSet hπ ho e U) from
       ((coefficients hπ ho n).a (i := k) (j := OrderDual.toDual j) e).hom.app (op U) s) =
       sectionTransition hπ ho n e U s := coefficients_section hπ ho n e U s
-  refine (congrArg (fun t : sections n (pullOpenSet hπ ho e U) ↦ t.val ⟨center hπ j x,hw'⟩) ht).trans ?_
+  refine (congrArg (fun t : sections n (pullOpenSet hπ ho e U) ↦ t.val
+    ⟨center hπ j x, hw'⟩) ht).trans ?_
   exact (congrArg (transitionMod hπ ho n e (center hπ j x))
     (value_eq n (i := i) s hw hx hw').symm).trans (hj hw)
 
@@ -113,7 +115,7 @@ def comparison (q : ℕ) := assembled (coefficients hπ ho n).a (coconeMap hR hP
   (projections hπ ho).factor (cocone_compat hR hP hs hπ ho n) q
 
 theorem comparison_bijective (q : ℕ) : Function.Bijective (comparison hR hP hs hπ ho n q) := by
-  obtain ⟨sur,ker⟩ := (coefficients hπ ho n).continuity
+  obtain ⟨sur, ker⟩ := (coefficients hπ ho n).continuity
     (coconeMap hR hP hs hπ ho n) (cocone_compat hR hP hs hπ ho n)
     (germ_kernel hR hP hs hπ ho n) (germ_lift hR hP hs hπ ho n) q
   exact assembled_bijective _ _ (projections hπ ho).factor

@@ -60,10 +60,10 @@ def Represents (e : Across A B) : Prop :=
 
 theorem of_isBaseChange {e : Across A B} (h : IsBaseChange K L e.hom) : e.Represents := by
   intro E φ
-  obtain ⟨f,⟨_,hf,he⟩,hu⟩ := h.universal E φ.hom φ.cont φ.scalar
+  obtain ⟨f, ⟨_, hf, he⟩, hu⟩ := h.universal E φ.hom φ.cont φ.scalar
   let g : B →ₐ[L] E := { f with commutes' := hf }
-  refine ⟨g,ext fun x ↦ DFunLike.congr_fun he x,fun g' e' ↦ ?_⟩
-  have h' := hu g'.toRingHom ⟨Aff.continuous g',g'.commutes,congrArg Across.hom e'⟩
+  refine ⟨g, ext fun x ↦ DFunLike.congr_fun he x, fun g' e' ↦ ?_⟩
+  have h' := hu g'.toRingHom ⟨Aff.continuous g', g'.commutes, congrArg Across.hom e'⟩
   exact AlgHom.ext fun x ↦ DFunLike.congr_fun h' x
 
 end Across

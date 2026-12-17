@@ -27,18 +27,18 @@ theorem completion_map :
   constructor
   · intro y
     have hr := (Completion.isUniformInducing_coe B).isComplete_range.isClosed
-    have hy := (Completion.denseRange_coe (α:=B)) y
+    have hy := (Completion.denseRange_coe (α := B)) y
     rw [hr.closure_eq] at hy
-    obtain ⟨b,rfl⟩ := hy
-    obtain ⟨a,rfl⟩ := hf.surjective b
-    exact ⟨a,rfl⟩
+    obtain ⟨b, rfl⟩ := hy
+    obtain ⟨a, rfl⟩ := hf.surjective b
+    exact ⟨a, rfl⟩
   · apply SetLike.ext'
     have eq : (RingHom.ker f : Set A) = f ⁻¹' {0} := rfl
-    rw [Ideal.coe_closure,eq,←hf.isOpenMap.preimage_closure_eq_closure_preimage hf.continuous,
+    rw [Ideal.coe_closure, eq, ← hf.isOpenMap.preimage_closure_eq_closure_preimage hf.continuous,
       (Completion.isUniformInducing_coe B).isInducing.closure_eq_preimage_closure_image,
-      Set.image_singleton,closure_singleton]
+      Set.image_singleton, closure_singleton]
     ext x
-    change g x = 0 ↔ g x = (↑(0:B) : Completion B)
+    change g x = 0 ↔ g x = (↑(0 : B) : Completion B)
     rw [Completion.coe_zero]
 
 variable (p : ℕ) [Fact p.Prime] [IsPerfectoidTateRing p A]
@@ -47,15 +47,15 @@ include hf A in
 theorem quotient_iff : IsPerfectoidTateRing p (Completion B) ↔
     (RingHom.ker f).closure.IsRadical := by
   let g := (Completion.coeRingHom : B →+* Completion B).comp f
-  obtain ⟨hg,hk⟩ := completion_map f hf
-  rw [←hk]
+  obtain ⟨hg, hk⟩ := completion_map f hf
+  rw [← hk]
   change _ ↔ (RingHom.ker g).IsRadical
   constructor
   · intro hp
     have : IsReduced (Completion B) := IsPerfectoidTateRing.isReduced p
     apply (Ideal.isRadical_iff_pow_one_lt 2 (by decide)).mpr
     intro x hx
-    exact IsReduced.eq_zero (x:=g x) ⟨2,by rw [←map_pow]; exact hx⟩
+    exact IsReduced.eq_zero (x := g x) ⟨2, by rw [← map_pow]; exact hx⟩
   · intro hr
     let I := RingHom.ker g
     have hc : Continuous g := (Completion.continuous_coe B).comp hf.continuous
@@ -91,7 +91,7 @@ theorem quotient_reduced [IsReduced B] : IsPerfectoidTateRing p (Completion B) :
   have hr : (RingHom.ker f).IsRadical := by
     apply (Ideal.isRadical_iff_pow_one_lt 2 (by decide)).mpr
     intro x hx
-    exact IsReduced.eq_zero (x:=f x) ⟨2,by rw [←map_pow]; exact hx⟩
+    exact IsReduced.eq_zero (x := f x) ⟨2, by rw [← map_pow]; exact hx⟩
   apply (quotient_iff f hf p).mpr
   have h := (perfectoid_lattice p A).closed (RingHom.ker f)
   rw [hr.radical] at h

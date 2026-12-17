@@ -25,16 +25,17 @@ variable {A B : Type} [CommRing A] [CommRing B] {p : ℕ} [hp : Fact p.Prime]
 theorem approximation_of_pow_surjective
     (h : Function.Surjective (fun a : A ↦ a ^ p)) :
     AlgebraicApproximation p A := by
-  refine ⟨1,fun x z ↦ ?_⟩
-  obtain ⟨y,hy⟩ := h (x ^ p + p * z)
+  refine ⟨1, fun x z ↦ ?_⟩
+  obtain ⟨y, hy⟩ := h (x ^ p + p * z)
   change y ^ p = _ at hy
-  refine ⟨y,⟨p,dvd_of_eq hy.symm⟩,?_⟩
-  obtain ⟨r,hr⟩ := exists_add_pow_prime_eq hp.out (y-x) x
-  rw [sub_add_cancel,hy] at hr
+  refine ⟨y, ⟨p, dvd_of_eq hy.symm⟩, ?_⟩
+  obtain ⟨r, hr⟩ := exists_add_pow_prime_eq hp.out (y - x) x
+  rw [sub_add_cancel, hy] at hr
   rw [pow_one]
-  refine ⟨z - (y-x)*x*r,?_⟩
+  refine ⟨z - (y - x) * x * r, ?_⟩
   calc
-    _ = ((y-x)^p + x^p + (p:A)*(y-x)*x*r) - x^p - (p:A)*(y-x)*x*r := by ring
+    _ = ((y - x) ^ p + x ^ p + (p : A) * (y - x) * x * r) - x ^ p - (p : A) * (y - x) * x * r := by
+      ring
     _ = _ := by rw [← hr]; ring
 
 theorem aic_of_integrallyClosedIn [Algebra A B] [IsIntegrallyClosedIn A B]
@@ -42,35 +43,35 @@ theorem aic_of_integrallyClosedIn [Algebra A B] [IsIntegrallyClosedIn A B]
   constructor
   intro f hf hd
   have hi := (isIntegrallyClosedIn_iff.mp (inferInstance : IsIntegrallyClosedIn A B)).1
-  rcases subsingleton_or_nontrivial B with h|h
-  · exact ⟨0,hi (Subsingleton.elim _ _)⟩
-  obtain ⟨y,hy⟩ := IsAbsolutelyIntegrallyClosed.exists_root _ (hf.map (algebraMap A B))
+  rcases subsingleton_or_nontrivial B with h | h
+  · exact ⟨0, hi (Subsingleton.elim _ _)⟩
+  obtain ⟨y, hy⟩ := IsAbsolutelyIntegrallyClosed.exists_root _ (hf.map (algebraMap A B))
     (by rwa [hf.natDegree_map])
-  have hint : IsIntegral A y := ⟨f,hf,by rw [← eval_map]; exact hy⟩
-  obtain ⟨a,rfl⟩ := IsIntegrallyClosedIn.algebraMap_eq_of_integral hint
-  refine ⟨a,hi ?_⟩
-  rw [map_zero,← eval_map_apply]
+  have hint : IsIntegral A y := ⟨f, hf, by rw [← eval_map]; exact hy⟩
+  obtain ⟨a, rfl⟩ := IsIntegrallyClosedIn.algebraMap_eq_of_integral hint
+  refine ⟨a, hi ?_⟩
+  rw [map_zero, ← eval_map_apply]
   exact hy
 
 omit [CommRing A] in
 private theorem enumerate (s : Multiset A) (f : A → B) :
     ∃ (n : ℕ) (x : Fin n → A), ∏ i, f (x i) = (s.map f).prod := by
   induction s using Multiset.induction_on with
-  | empty => exact ⟨0,Fin.elim0,by simp⟩
+  | empty => exact ⟨0, Fin.elim0, by simp⟩
   | @cons a s ih =>
-    obtain ⟨n,x,hx⟩ := ih
-    exact ⟨n+1,Fin.cons a x,by simp [Fin.prod_univ_succ,hx]⟩
+    obtain ⟨n, x, hx⟩ := ih
+    exact ⟨n + 1, Fin.cons a x, by simp [Fin.prod_univ_succ, hx]⟩
 
 theorem split_integral [Algebra A B] [IsAbsolutelyIntegrallyClosed A] (b : B)
     (hb : IsIntegral A b) :
     ∃ (n : ℕ) (x : Fin n → A), (∏ i, (b - algebraMap A B (x i))) = 0 := by
-  obtain ⟨f,hf,hb⟩ := hb
-  obtain ⟨m,hm⟩ := splits_iff_exists_multiset.mp (IsAbsolutelyIntegrallyClosed.splits hf)
-  rw [hf.leadingCoeff,map_one,one_mul] at hm
-  rw [hm,eval₂_multiset_prod] at hb
-  simp only [Multiset.map_map,Function.comp_def,eval₂_sub,eval₂_X,eval₂_C] at hb
-  obtain ⟨n,x,hx⟩ := enumerate m (fun a ↦ b - algebraMap A B a)
-  exact ⟨n,x,hx.trans hb⟩
+  obtain ⟨f, hf, hb⟩ := hb
+  obtain ⟨m, hm⟩ := splits_iff_exists_multiset.mp (IsAbsolutelyIntegrallyClosed.splits hf)
+  rw [hf.leadingCoeff, map_one, one_mul] at hm
+  rw [hm, eval₂_multiset_prod] at hb
+  simp only [Multiset.map_map, Function.comp_def, eval₂_sub, eval₂_X, eval₂_C] at hb
+  obtain ⟨n, x, hx⟩ := enumerate m (fun a ↦ b - algebraMap A B a)
+  exact ⟨n, x, hx.trans hb⟩
 
 variable [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A]
     [CompleteSpace A] [T2Space A] [IsPerfectoidTateRing p A]
@@ -81,18 +82,18 @@ omit [IsUniformAddGroup A] [CompleteSpace A] [T2Space A] [IsPerfectoidTateRing p
 theorem bounded_pow_surjective (h : Function.Surjective (fun a : A ↦ a ^ p)) (hp : p ≠ 0) :
     Function.Surjective (fun a : powerBoundedSubring A ↦ a ^ p) := by
   intro x
-  obtain ⟨y,hy⟩ := h x.val
+  obtain ⟨y, hy⟩ := h x.val
   change y ^ p = _ at hy
   have hb : y ^ p ∈ powerBoundedSubring A := hy.symm ▸ x.property
-  exact ⟨⟨y,mem_powerBoundedSubring.mpr ((isPowerBounded_pow_iff hp).mp
-    (mem_powerBoundedSubring.mp hb))⟩,Subtype.ext hy⟩
+  exact ⟨⟨y, mem_powerBoundedSubring.mpr ((isPowerBounded_pow_iff hp).mp
+    (mem_powerBoundedSubring.mp hb))⟩, Subtype.ext hy⟩
 
 theorem perfectoid_of_split_pow_surjective
     (h : Function.Surjective (fun a : A ↦ a ^ p))
     (hs : SwanSeminormal B)
     (split : ∀ b : plus A B, ∃ (n : ℕ) (x : Fin n → powerBoundedSubring A),
       (∏ i, (b.val - algebraMap A B (x i : A))) = 0)
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     PerfectoidCompletion B w p hw :=
   perfectoid_of_split_equations (approximation_of_pow_surjective
     (bounded_pow_surjective h hp.out.ne_zero)) hs split w hw
@@ -100,7 +101,7 @@ theorem perfectoid_of_split_pow_surjective
 /-- Problem 20 for absolutely integrally closed perfectoid Tate bases. Applies
 to all integral Swan-seminormal B, with no splitting condition on B. -/
 theorem perfectoid_of_aic [IsAbsolutelyIntegrallyClosed A] (hs : SwanSeminormal B)
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     PerfectoidCompletion B w p hw := by
   apply perfectoid_of_split_pow_surjective
     (fun a ↦ IsAbsolutelyIntegrallyClosed.exists_pow_nat_eq a hp.out.pos) hs _ w hw

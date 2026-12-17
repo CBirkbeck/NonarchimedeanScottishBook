@@ -13,7 +13,6 @@ open ScottishBook.Question26 Model Local ScottishTwentyOne.Tilde
 
 variable {X Y Z : PreAdicSpace.{0}}
 
-
 variable {F : X ⟶ X} (T : PathCone F Y)
 
 /-- A basis of complete uniform affinoid charts on the proposed adic limit.
@@ -49,17 +48,17 @@ theorem dense_chart (hd : Dense (L.images w)) :
   rw [← he]
   apply closure_minimal _ (isClosed_closure.preimage I.hom.property) (hd _)
   intro x hx
-  obtain ⟨i,hi⟩ := Set.mem_iUnion.mp hx
+  obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hx
   apply subset_closure
-  exact ⟨i,chart_image S hS Q hQ P (w ≫ L.level i) (I.hom.val x)
-    (by rw [presentationLimitPreAdicSpaceTopIso_hom_inv_id_apply];exact hi)⟩
+  exact ⟨i, chart_image S hS Q hQ P (w ≫ L.level i) (I.hom.val x)
+    (by rw [presentationLimitPreAdicSpaceTopIso_hom_inv_id_apply]; exact hi)⟩
 
 theorem approx_chart (hd : Dense (L.images w)) :
     let v := onChart P hs f hc L S Q hQ w
     LocallyApproximable S hS Q hQ (fun _ ↦ P) (fun i ↦ (v i).toRingHom)
       (fun i ↦ (v i).continuous_toRingHom) (fun i ↦ (v i).map_mem_plus) := by
   intro _ y b
-  refine ⟨⊤,Opens.mem_top y,?_⟩
+  refine ⟨⊤, Opens.mem_top y, ?_⟩
   have h := dense_chart S hS Q hQ P hs f hc L w hd
   apply closure_minimal _ (isClosed_closure.preimage (coeff_cont S Q ⊤)) (h b)
   exact fun _ h' ↦ subset_closure h'
@@ -71,14 +70,15 @@ theorem UniformBasis.approx (h : UniformBasis T) : r.approx T := by
   let O := T.above r.j
   let k := Y.ofRestrict O.isOpenEmbedding
   intro y
-  obtain ⟨B,_,_,_,_,_,_,_,_,S,hS,Q,hQ,w,hw,⟨x,hx⟩,hO,hd⟩ := h (k.base y) O y.property
+  obtain ⟨B, _, _, _, _, _, _, _, _, S, hS, Q, hQ, w, hw, ⟨x, hx⟩, hO, hd⟩ :=
+    h (k.base y) O y.property
   have hwk : Set.range w.base ⊆ Set.range k.base := by
     intro z hz
-    exact ⟨⟨z,hO hz⟩,rfl⟩
+    exact ⟨⟨z, hO hz⟩, rfl⟩
   let l := IsOpenImmersion.lift k w hwk
   have hl : l ≫ k = w := IsOpenImmersion.lift_fac _ _ _
-  refine ⟨B,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
-    inferInstance,inferInstance,inferInstance,S,hS,Q,hQ,l,inferInstance,⟨x,?_⟩,?_⟩
+  refine ⟨B, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+    inferInstance, inferInstance, inferInstance, S, hS, Q, hQ, l, inferInstance, ⟨x, ?_⟩, ?_⟩
   · exact k.isOpenEmbedding.injective ((congrArg (fun g ↦ g.base x) hl).trans hx)
   · apply approx_chart S hS Q hQ _ _ _ _ (r.cone T) l
     exact (show Dense (T.images (l ≫ k)) from hl.symm ▸ hd).mono (image_return T r l)

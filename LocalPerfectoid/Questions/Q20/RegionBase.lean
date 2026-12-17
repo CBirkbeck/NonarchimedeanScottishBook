@@ -12,7 +12,6 @@ open TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.ValuationSpect
 open ScottishNine.LaurentTree ScottishNine.Branch CategoryTheory Filter Topology
 open scoped TauCeti.TopCommRingCat
 
-
 variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
     [CompleteSpace A] [T0Space A] [IsTateRing A] {P : PairOfDefinition A}
 
@@ -21,29 +20,31 @@ open ScottishNine.Laurent
 variable (P : PairOfDefinition A) (π : Aˣ) (d : A) (m : ℕ)
 
 /-- The parameter d/π^m, on which the two standard Laurent domains are based. -/
-def ratio := d * (↑(π^m)⁻¹ : A)
+def ratio := d * (↑(π ^ m)⁻¹ : A)
 
 omit [IsUniformAddGroup A] [CompleteSpace A] [T0Space A] in
 lemma inside_iff (v : spa (powerBoundedSubring A)) :
     v ∈ region (inner P π d m) ↔ v.val.valuation (ratio π d m) ≤ 1 := by
-  rw [region,mem_inner]
-  have h := pos_iff_ne_zero.mpr ((π^m).isUnit.map v.val.valuation).ne_zero
-  conv_rhs => rw [←mul_le_mul_iff_left₀ h,one_mul,←map_mul,ratio,mul_assoc,Units.inv_mul,mul_one,
+  rw [region, mem_inner]
+  have h := pos_iff_ne_zero.mpr ((π ^ m).isUnit.map v.val.valuation).ne_zero
+  conv_rhs => rw [← mul_le_mul_iff_left₀ h, one_mul, ← map_mul, ratio, mul_assoc, Units.inv_mul,
+    mul_one,
     Units.val_pow_eq_pow_val]
 
 omit [IsUniformAddGroup A] [CompleteSpace A] [T0Space A] in
 lemma exterior_iff (v : spa (powerBoundedSubring A)) :
     v ∈ region (outer P π d m) ↔ 1 ≤ v.val.valuation (ratio π d m) := by
-  rw [region,mem_outer]
-  have h := pos_iff_ne_zero.mpr ((π^m).isUnit.map v.val.valuation).ne_zero
-  conv_rhs => rw [←mul_le_mul_iff_left₀ h,one_mul,←map_mul,ratio,mul_assoc,Units.inv_mul,mul_one,
+  rw [region, mem_outer]
+  have h := pos_iff_ne_zero.mpr ((π ^ m).isUnit.map v.val.valuation).ne_zero
+  conv_rhs => rw [← mul_le_mul_iff_left₀ h, one_mul, ← map_mul, ratio, mul_assoc, Units.inv_mul,
+    mul_one,
     Units.val_pow_eq_pow_val]
 
 omit [IsUniformAddGroup A] [CompleteSpace A] [T0Space A] in
 lemma edge_iff (v : spa (powerBoundedSubring A)) :
     v ∈ region (edge P π d m) ↔ v.val.valuation (ratio π d m) = 1 := by
-  rw [edge,region,domain_common,Set.mem_inter_iff,←region,←region,exterior_iff,inside_iff,
-    le_antisymm_iff,and_comm]
+  rw [edge, region, domain_common, Set.mem_inter_iff, ← region, ← region, exterior_iff, inside_iff,
+    le_antisymm_iff, and_comm]
 
 omit [IsUniformAddGroup A] [CompleteSpace A] [T0Space A] in
 lemma edge_inner : region (edge P π d m) ⊆ region (inner P π d m) :=
@@ -67,7 +68,7 @@ theorem base_cut [IsUniform A] :
       (res (edge_inner P π d m)) (res (edge_outer P π d m)) := by
   apply universal_cut (ratio π d m) (base_inside ..) (base_exterior ..) _
     (res_cont _) (res_cont _)
-  · intro x; rw [res_apply,res_apply]
+  · intro x; rw [res_apply, res_apply]
   · rw [res_sectionMap]; exact base_overlap ..
 
 end ScottishTwenty.Shell.Regions

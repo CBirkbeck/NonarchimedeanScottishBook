@@ -22,7 +22,7 @@ namespace ScottishForty
 variable (p : ℕ) [hp : Fact p.Prime]
 
 theorem integral_relative {R : Type} [CommRing R] [IsIntegralPerfectoid p R]
-    (v : R) (hv : Associated (v ^ p) (p : R)) (x : R) (hx : v^p ∣ x^p) : v ∣ x := by
+    (v : R) (hv : Associated (v ^ p) (p : R)) (x : R) (hx : v ^ p ∣ x ^ p) : v ∣ x := by
   have : IsAdicComplete (span {v} ^ p) R := by
     rw [Ideal.span_singleton_pow]
     exact IsAdicComplete.span_singleton_of_dvd hv.symm.dvd
@@ -32,7 +32,7 @@ theorem integral_relative {R : Type} [CommRing R] [IsIntegralPerfectoid p R]
 
 private theorem etale_inj {C D E : Type} [CommRing C] [CommRing D] [CommRing E]
     [Algebra C D] [Algebra C E] [Algebra.Etale C D] [Algebra.Etale C E]
-    (F : D →ₐ[C] E) (s : E →+* D) (hs : ∀ d : D, s (F d) = d^p) :
+    (F : D →ₐ[C] E) (s : E →+* D) (hs : ∀ d : D, s (F d) = d ^ p) :
     Function.Injective F := by
   let := F.toRingHom.toAlgebra
   have : IsScalarTower C D E := IsScalarTower.of_algebraMap_eq fun c ↦ (F.commutes c).symm
@@ -51,8 +51,8 @@ private theorem square {A C T E : Type} [CommRing A] [CommRing C] [CommRing T] [
     (f : A →+* C) (hf : Function.Injective f) (hpC : (p : C) = 0)
     (i : A →+* T) (j : C →+* E) (hi : i.Etale) (hj : j.Etale)
     (g : T →+* E) (s : E →+* T) (hc : ∀ a, g (i a) = j (f a))
-    (hs : ∀ t, s (g t) = t^p)
-    (hu : ∀ c, ∃ a, f a = c^p ∧ s (j c) = i a) : Function.Injective g := by
+    (hs : ∀ t, s (g t) = t ^ p)
+    (hu : ∀ c, ∃ a, f a = c ^ p ∧ s (j c) = i a) : Function.Injective g := by
   let := f.toAlgebra
   let := i.toAlgebra
   let := j.toAlgebra

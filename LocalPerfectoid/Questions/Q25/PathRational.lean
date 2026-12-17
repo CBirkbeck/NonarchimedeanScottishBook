@@ -12,7 +12,6 @@ open Function Topology TopologicalSpace CategoryTheory PreAdicSpace UniformSpace
 open ScottishBook.Question26 LocalPerfectoid.Sparse LocalPerfectoid.ScottishBook.Step
 open Huber.PairOfDefinition Model Local
 
-
 variable {B : Type} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
     [IsTopologicalRing B] [IsTateRing B] [CompleteSpace B] [T2Space B]
     (S : Pair B) (hS : IsSheafyForEveryPresentation S.plus)
@@ -31,8 +30,8 @@ theorem perfect_rational_chart (p : ℕ) [Fact p.Prime] [IsPerfectoidTateRing p 
       IsOpenImmersion w ∧ Set.range w.base = (U : Set (spa S.plus)) ∧
       let v := (presentationLimitHomPairHom Q W S R hQ hW w).toRingHom
       Dense {x : C | ∃ a b : B, IsUnit (v b) ∧ x * v b = v a} := by
-  obtain ⟨T,s,ht,rfl⟩ := mem_spaRationalOpens_iff_exists_spaBasicOpen.mp hU
-  let c : RationalChart B := ⟨s,T,IsTateRing.eq_top_of_isOpen ht⟩
+  obtain ⟨T, s, ht, rfl⟩ := mem_spaRationalOpens_iff_exists_spaBasicOpen.mp hU
+  let c : RationalChart B := ⟨s, T, IsTateRing.eq_top_of_isOpen ht⟩
   have := LocalPerfectoid.ScottishBook.Step.stable p B
   let L := Localization.Away s
   let d := Q.hasDenominatorPower_of_isOpen_span T s L ht
@@ -54,8 +53,8 @@ theorem perfect_rational_chart (p : ℕ) [Fact p.Prime] [IsPerfectoidTateRing p 
     rw [presentationLimitPreAdicSpacePairComap_def]
     exact range_presentationLimitPreAdicSpaceComap_toCompletionLocHom_base Q hQ T s L d hs
   have hC : IsPerfectoidTateRing p (Completion L) := rational p c Q
-  refine ⟨Completion L,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
-    inferInstance,inferInstance,hC,R,hR,W,hW,w,?_,hw,?_⟩
+  refine ⟨Completion L, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+    inferInstance, inferInstance, hC, R, hR, W, hW, w, ?_, hw, ?_⟩
   · unfold w
     rw [presentationLimitPreAdicSpacePairComap_def]
     exact isOpenImmersion_presentationLimitPreAdicSpaceComap_toCompletionLocHom
@@ -63,13 +62,14 @@ theorem perfect_rational_chart (p : ℕ) [Fact p.Prime] [IsPerfectoidTateRing p 
   · unfold w
     rw [presentationLimitHomPairHom_presentationLimitPreAdicSpacePairComap]
     let v := Q.toCompletionLoc T s L d
-    obtain ⟨hu,hd⟩ := fractions_completion (s := s) (S := L) (RingHom.id _)
-      continuous_id surjective_id v (fun a ↦ by rw [RingHom.id_apply];exact (Q.toCompletionLoc_apply _ _ _ _ _).symm)
+    obtain ⟨hu, hd⟩ := fractions_completion (s := s) (S := L) (RingHom.id _)
+      continuous_id surjective_id v
+        (fun a ↦ by rw [RingHom.id_apply]; exact (Q.toCompletionLoc_apply _ _ _ _ _).symm)
     unfold u
     rw [toRingHom_toCompletionLocHom]
     apply hd.mono
-    rintro x ⟨n,a,hx⟩
-    refine ⟨a,s ^ n,?_,?_⟩
+    rintro x ⟨n, a, hx⟩
+    refine ⟨a, s ^ n, ?_, ?_⟩
     · rw [map_pow]
       exact hu.pow n
     · rw [map_pow]

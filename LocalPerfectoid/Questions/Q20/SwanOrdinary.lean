@@ -24,7 +24,7 @@ omit [T2Space A] [IsTopologicalRing B] [IsTateRing B] in
 include A in
 theorem module_complete : CompleteSpace B := by
   have ht : @T2Space B (moduleTopology A B) := by
-    rw [←eq_moduleTopology A B]
+    rw [← eq_moduleTopology A B]
     infer_instance
   exact ((isNaturallyComplete_iff (A := A) (M := B)).mp
     (isNaturallyComplete_iff_t2Space.mpr ht)).1
@@ -36,9 +36,9 @@ variable [CompleteSpace B]
 
 include p in
 /-- The uniform completion is already attained, with its topology. -/
-theorem comparison (hw : IsPseudoUniformizer (w:A)) (hs : SwanSeminormal B)
+theorem comparison (hw : IsPseudoUniformizer (w : A)) (hs : SwanSeminormal B)
     (f : B →+* E) (hd : DenseRange f)
-    (hb : ((𝓝 (0:E)).comap f).HasBasis (fun _ : ℕ ↦ True)
+    (hb : ((𝓝 (0 : E)).comap f).HasBasis (fun _ : ℕ ↦ True)
       (fun n ↦ (awayNhd (parameter B w) B n : Set B))) :
     ∃ e : B ≃+* E, (e : B → E) = f ∧ Continuous e ∧ Continuous e.symm := by
   have : IsUniform E := IsPerfectoidTateRing.isUniform p
@@ -49,8 +49,8 @@ theorem comparison (hw : IsPseudoUniformizer (w:A)) (hs : SwanSeminormal B)
   have hc := conductor_closed f hf hi (conductor_root f hi hs)
   have ho := surjective p (continuous_algebraMap A B) hw f hf hd hb
     (radical_conductor f hi hs) hc
-  let e : B ≃+* E := RingEquiv.ofBijective f ⟨hi,ho⟩
-  refine ⟨e,rfl,hf,?_⟩
+  let e : B ≃+* E := RingEquiv.ofBijective f ⟨hi, ho⟩
+  refine ⟨e, rfl, hf, ?_⟩
   have : (𝓤 E).IsCountablyGenerated := IsUniformAddGroup.uniformity_countably_generated
   let := f.toAlgebra
   let : ContinuousConstSMul B E := ⟨fun b ↦ (continuous_const (y := f b)).mul continuous_id⟩
@@ -60,9 +60,9 @@ theorem comparison (hw : IsPseudoUniformizer (w:A)) (hs : SwanSeminormal B)
 include A in
 /-- The finite Hausdorff algebra itself is perfectoid for the module topology. -/
 theorem perfectoid (hs : SwanSeminormal B) : IsPerfectoidTateRing p B := by
-  obtain ⟨v,hv⟩ := exists_parameter A
-  obtain ⟨T,_,_,_,_,_,_,_,_,f,hd,hb⟩ := model p hv hs
-  obtain ⟨e,_,he,he'⟩ := comparison p hv hs f hd hb
+  obtain ⟨v, hv⟩ := exists_parameter A
+  obtain ⟨T, _, _, _, _, _, _, _, _, f, hd, hb⟩ := model p hv hs
+  obtain ⟨e, _, he, he'⟩ := comparison p hv hs f hd hb
   exact IsPerfectoidTateRing.of_ringEquiv e.symm he' he
 
 end
@@ -73,7 +73,7 @@ theorem perfectoid_iff :
     let := module_complete (A := A) (B := B)
     IsPerfectoidTateRing p B ↔ SwanSeminormal B := by
   let := module_complete (A := A) (B := B)
-  exact ⟨fun _ ↦ Laurent.perfectoid_swan (p:=p),perfectoid (A := A) p⟩
+  exact ⟨fun _ ↦ Laurent.perfectoid_swan (p := p), perfectoid (A := A) p⟩
 
 end ScottishTwenty.Ordinary
 end

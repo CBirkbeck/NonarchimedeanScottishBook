@@ -36,7 +36,7 @@ theorem Full.isUnit_discr (H : Full S T)
   let d := Algebra.discr S b
   rw [← Ideal.span_singleton_eq_top]
   by_contra h
-  obtain ⟨⟨q,hq⟩⟩ := Ideal.nonempty_minimalPrimes h
+  obtain ⟨⟨q, hq⟩⟩ := Ideal.nonempty_minimalPrimes h
   have : q.IsPrime := hq.1.1
   have : Module.Finite S T := Module.Finite.of_basis b
   have : Module.Free S T := Module.Free.of_basis b
@@ -54,7 +54,6 @@ theorem etale (p : ℕ) [Fact p.Prime] [IsIntegralPerfectoid p S]
   let b := Module.Free.chooseBasis S T
   exact TauCeti.Algebra.etale_of_isUnit_discr b (H.isUnit_discr (perfect_residue p) b)
 
-
 section Projective
 
 variable [Module.Finite S T] [Module.Projective S T]
@@ -71,7 +70,7 @@ theorem Full.etale_fiber (H : Full S T)
   have : Module.Free R U := Module.free_of_flat_of_isLocalRing
   let b := Module.Free.chooseBasis R U
   let δ := Algebra.discr R b
-  obtain ⟨⟨d,s⟩,he⟩ := IsLocalization.surj q.primeCompl δ
+  obtain ⟨⟨d, s⟩, he⟩ := IsLocalization.surj q.primeCompl δ
   change δ * algebraMap S R s.val = algebraMap S R d at he
   let j := algebraMap R q.ResidueField
   suffices hn : j δ ≠ 0 by
@@ -82,9 +81,10 @@ theorem Full.etale_fiber (H : Full S T)
   intro hδ
   have hd : d ∈ q := by
     apply Ideal.algebraMap_residueField_eq_zero.mp
-    rw [IsScalarTower.algebraMap_apply S R,← he,map_mul]
+    rw [IsScalarTower.algebraMap_apply S R, ← he, map_mul]
     exact mul_eq_zero_of_left hδ _
-  obtain ⟨r,hr,hrq⟩ := Ideal.exists_minimalPrimes_le (show Ideal.span {d} ≤ q from Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hd))
+  obtain ⟨r, hr, hrq⟩ := Ideal.exists_minimalPrimes_le
+    (show Ideal.span {d} ≤ q from Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hd))
   have : r.IsPrime := hr.1.1
   have := hf r
   have hunit (a : q.primeCompl) : IsUnit (algebraMap S r.ResidueField a.val) :=
@@ -100,8 +100,8 @@ theorem Full.etale_fiber (H : Full S T)
     (TauCeti.Algebra.algebraMap_discr_ne_zero_iff_etale_baseChange b r.ResidueField).mpr
       etale_of_reduced
   have hm := congrArg f he
-  rw [map_mul,show f (algebraMap S R s.val) = algebraMap S r.ResidueField s.val from
-    IsLocalization.lift_eq hunit _,show f (algebraMap S R d) = algebraMap S r.ResidueField d from
+  rw [map_mul, show f (algebraMap S R s.val) = algebraMap S r.ResidueField s.val from
+    IsLocalization.lift_eq hunit _, show f (algebraMap S R d) = algebraMap S r.ResidueField d from
     IsLocalization.lift_eq hunit _] at hm
   exact (mul_ne_zero hn (hunit s).ne_zero) (hm.trans (Ideal.algebraMap_residueField_eq_zero.mpr
     (hr.1.2 (Ideal.mem_span_singleton_self d))))

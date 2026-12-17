@@ -4,6 +4,8 @@ public import LocalPerfectoid.Questions.Q18.FiniteSite
 public import LocalPerfectoid.Questions.Q18.FrameSheaf
 public import Mathlib.CategoryTheory.HomCongr
 
+/-! # Stages of the tower represent frames -/
+
 @[expose] public section
 noncomputable section
 
@@ -23,7 +25,7 @@ variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopol
 
 def actionMaps (n : ℕ) (U : Covers S) :
     ((classification S x).functor.obj U ⟶ Frames.action ρ hc n) ≃ Matrices ρ n U where
-  toFun a := ⟨a.hom.hom,fun g u ↦ by
+  toFun a := ⟨a.hom.hom, fun g u ↦ by
     have h := a.hom.comm g
     rw [classification_action] at h
     exact ConcreteCategory.congr_hom h u⟩
@@ -52,7 +54,7 @@ theorem maps_post (i j : ℕ) (h : i ≤ j) (U : Covers S) (a : U ⟶ stage S x 
     (u : (geometricFibre S x).obj U) :
     (maps S x ρ hc i U (a ≫ project S x ρ hc i j h)).val u =
       Frames.project p d i j h ((maps S x ρ hc j U a).val u) := by
-  rw [maps_apply,Functor.map_comp,Category.assoc,frame_natural,← Category.assoc,maps_apply]
+  rw [maps_apply, Functor.map_comp, Category.assoc, frame_natural, ← Category.assoc, maps_apply]
   rfl
 
 theorem classification_map {U V : Covers S} (f : V ⟶ U) :
@@ -79,7 +81,7 @@ theorem maps_pre (n : ℕ) {U V : Covers S} (f : V ⟶ U) (a : U ⟶ stage S x �
     (v : (geometricFibre S x).obj V) :
     (maps S x ρ hc n V (f ≫ a)).val v =
       (maps S x ρ hc n U a).val ((geometricFibre S x).map f v) := by
-  rw [maps_as,maps_as,Functor.map_comp,Category.assoc]
+  rw [maps_as, maps_as, Functor.map_comp, Category.assoc]
   exact actionMaps_pre S x ρ hc n f _ v
 
 variable (L : Sheaf (finiteSite S x) AddCommGrpCat.{0}) {n : ℕ}
@@ -105,16 +107,16 @@ theorem represent_pre {U V : Covers S} (f : V ⟶ U) (a : U ⟶ stage S x ρ hc 
     (maps S x ρ hc n V (f ≫ a)) (maps_pre S x ρ hc n f a)
 
 theorem represent_post (K : Sheaf (finiteSite S x) AddCommGrpCat.{0})
-    (f : K ⟶ L) (b : Frames.Vectors p d (n+1) ≃+ Fibre (geometricFibre S x) K)
+    (f : K ⟶ L) (b : Frames.Vectors p d (n + 1) ≃+ Fibre (geometricFibre S x) K)
     (hb : ∀ g v, transport (geometricFibre S x) K.obj g (b v) =
-      b (Frames.act (Frames.reduce p d (n+1) (ρ g)) v))
+      b (Frames.act (Frames.reduce p d (n + 1) (ρ g)) v))
     (h : ∀ v, ontoMap (geometricFibre S x) f (b v) = e (Frames.modMap p n ∘ v))
-    (U : Covers S) (a : U ⟶ stage S x ρ hc (n+1)) (j : Fin d) :
-    (represent S x ρ hc L e he U (a ≫ project S x ρ hc n (n+1) (Nat.le_succ _))).val j =
+    (U : Covers S) (a : U ⟶ stage S x ρ hc (n + 1)) (j : Fin d) :
+    (represent S x ρ hc L e he U (a ≫ project S x ρ hc n (n + 1) (Nat.le_succ _))).val j =
       f.hom.app (op U) ((represent S x ρ hc K b hb U a).val j) :=
-  project_frameEquiv (lifts S x) e he f b hb h (maps S x ρ hc (n+1) U a)
-    (maps S x ρ hc n U (a ≫ project S x ρ hc n (n+1) (Nat.le_succ _)))
-    (maps_post S x ρ hc n (n+1) (Nat.le_succ _) U a) j
+  project_frameEquiv (lifts S x) e he f b hb h (maps S x ρ hc (n + 1) U a)
+    (maps S x ρ hc n U (a ≫ project S x ρ hc n (n + 1) (Nat.le_succ _)))
+    (maps_post S x ρ hc n (n + 1) (Nat.le_succ _) U a) j
 
 end ScottishEighteen.Affinoid
 end

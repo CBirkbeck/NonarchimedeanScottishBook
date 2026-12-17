@@ -21,7 +21,7 @@ variable {K L ι : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [Comp
 theorem approximate_sum (b : ι → L) (hb : ∀ i, ‖b i‖ ≤ 1)
     (a : ι → K) (ha : ∀ i, ‖a i‖ ≤ 1) :
     ∃ c : ι → K, (∀ i, ‖a i‖ = 1 → ‖c i‖ = 1) ∧
-      ‖(∑ i, a i • b i ^ p) - (∑ i, c i • b i)^p‖ ≤ ‖(p:L)‖ := by
+      ‖(∑ i, a i • b i ^ p) - (∑ i, c i • b i) ^ p‖ ≤ ‖(p : L)‖ := by
   let A (i : ι) : powerBoundedSubring K := ⟨a i,
     mem_powerBoundedSubring.mpr (isPowerBounded_iff_norm_le_one.mpr (ha i))⟩
   let B (i : ι) : powerBoundedSubring L := ⟨b i,
@@ -40,7 +40,7 @@ theorem approximate_sum (b : ι → L) (hb : ∀ i, ‖b i‖ ≤ 1)
     have hv : ‖(c i : K)‖ ≤ 1 :=
       isPowerBounded_iff_norm_le_one.mp (mem_powerBoundedSubring.mp (c i).property)
     refine hv.eq_or_lt.resolve_right fun hlt ↦ ?_
-    have he := (norm_add_le_max (a i - (c i : K)^p) ((c i : K)^p)).trans_lt
+    have he := (norm_add_le_max (a i - (c i : K) ^ p) ((c i : K) ^ p)).trans_lt
       (max_lt h (by rw [norm_pow]; exact pow_lt_one₀ (norm_nonneg _) hlt hp.out.ne_zero))
     rw [sub_add_cancel, hi] at he
     exact lt_irrefl _ he
@@ -53,7 +53,7 @@ theorem approximate_sum (b : ι → L) (hb : ∀ i, ‖b i‖ ≤ 1)
     rw [map_natCast, map_sub, map_pow] at ht
     rw [Ideal.Quotient.powMk_apply, mul_pow, map_mul, map_mul]
     exact congrArg (· * q (B i ^ p)) (Ideal.Quotient.eq.mpr (Ideal.mem_span_singleton.mpr ht))
-  have hq : q (∑ i, u (A i) * B i ^ p) = q ((∑ i, u (c i) * B i)^p) := by
+  have hq : q (∑ i, u (A i) * B i ^ p) = q ((∑ i, u (c i) * B i) ^ p) := by
     have h' : q (∑ i, u (A i) * B i ^ p) = Φ (∑ i, u (c i) * B i) := by
       rw [map_sum, map_sum]
       exact Finset.sum_congr rfl fun i _ ↦ he i
@@ -61,18 +61,17 @@ theorem approximate_sum (b : ι → L) (hb : ∀ i, ‖b i‖ ≤ 1)
   have hd := powerBoundedSubring.dvd_iff_norm_le.mp
     (Ideal.mem_span_singleton.mp (Ideal.Quotient.eq.mp hq))
   change ‖(powerBoundedSubring L).subtype
-    ((∑ i, u (A i) * B i ^ p) - (∑ i, u (c i) * B i)^p)‖ ≤ ‖(p:L)‖ at hd
+    ((∑ i, u (A i) * B i ^ p) - (∑ i, u (c i) * B i) ^ p)‖ ≤ ‖(p : L)‖ at hd
   simp only [map_sub, map_sum, map_mul, map_pow] at hd
   simp only [Algebra.smul_def]
   exact hd
 
-
 /-- The lower bound for the p-th powers on arbitrary coefficients is
 the p-th power of the original bound, provided it exceeds the error. -/
 theorem power_bound (b : ι → L) (hb : ∀ i, ‖b i‖ ≤ 1) (r : ℝ) (hr : 0 < r)
-    (hrp : ‖(p:L)‖ < r^p)
+    (hrp : ‖(p : L)‖ < r ^ p)
     (hl : ∀ a : ι → K, ∀ i, r * ‖a i‖ ≤ ‖∑ j, a j • b j‖) (a : ι → K) (j : ι) :
-    r^p * ‖a j‖ ≤ ‖∑ i, a i • b i ^ p‖ := by
+    r ^ p * ‖a j‖ ≤ ‖∑ i, a i • b i ^ p‖ := by
   obtain ⟨i, _, hi⟩ := Finset.exists_max_image Finset.univ (fun i ↦ ‖a i‖)
     ⟨j, Finset.mem_univ _⟩
   apply (mul_le_mul_of_nonneg_left (hi j (Finset.mem_univ _)) (pow_pos hr p).le).trans
@@ -90,10 +89,10 @@ theorem power_bound (b : ι → L) (hb : ∀ i, ‖b i‖ ≤ 1) (r : ℝ) (hr :
   rw [hc', mul_one] at h
   have h' := pow_le_pow_left₀ hr.le h p
   rw [← norm_pow] at h'
-  have he' : r^p ≤ ‖∑ k, u k • b k ^ p‖ := by
+  have he' : r ^ p ≤ ‖∑ k, u k • b k ^ p‖ := by
     by_contra! hsmall
     have hs := (norm_add_le_max (∑ k, u k • b k ^ p)
-      (-((∑ k, u k • b k ^ p) - (∑ k, c k • b k)^p))).trans_lt
+      (-((∑ k, u k • b k ^ p) - (∑ k, c k • b k) ^ p))).trans_lt
         (max_lt hsmall (by rw [norm_neg]; exact he.trans_lt hrp))
     rw [← sub_eq_add_neg, sub_sub_cancel] at hs
     exact hs.not_ge h'

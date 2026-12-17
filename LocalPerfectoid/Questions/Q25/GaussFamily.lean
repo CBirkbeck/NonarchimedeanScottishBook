@@ -11,8 +11,8 @@ namespace ScottishTwentyFive.Eventual.Stable
 open Function TauCeti TauCeti.Huber TauCeti.MvPowerSeries
 open _root_.MvPowerSeries
 
-local notation "𝕋" n:max K:max => IsRestricted.subring (R := K) (fun _ : Fin n ↦ 1)
-local notation "𝔽" n:max K:max => GaussFractionField (Fin n) K (fun _ ↦ 1)
+local notation "𝕋" n : max K : max => IsRestricted.subring (R := K) (fun _ : Fin n ↦ 1)
+local notation "𝔽" n : max K : max => GaussFractionField (Fin n) K (fun _ ↦ 1)
 
 variable {K A L : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
     [CommRing A] [Algebra K A] [IsDomain A] (hA : IsAffinoidAlgebra K A)
@@ -33,13 +33,13 @@ theorem unit_family (H : GaussStable K) :
     ∃ a : Fin (Module.finrank F L) → A, (∀ i, supSeminorm K (a i) = 1) ∧
       ∀ u : Fin (Module.finrank F L) → T, ∀ i, ‖u i‖ ≤
         supSeminorm K (∑ j, φ (u j) * a j) := by
-  obtain ⟨z,hz,ho⟩ := H n L
+  obtain ⟨z, hz, ho⟩ := H n L
   choose a ha c hc he using fun i ↦ unit_vector (n := n) hA (z i) (hz i)
-  refine ⟨a,ha,fun u i ↦ ?_⟩
+  refine ⟨a, ha, fun u i ↦ ?_⟩
   have h := ho (fun j ↦ algebraMap T F (u j) * c j) i
-  rw [norm_mul,hc,mul_one,norm_algebraMap_gaussFractionField] at h
+  rw [norm_mul, hc, mul_one, norm_algebraMap_gaussFractionField] at h
   rw [← spectral_eq (L := L) (n := n) hA]
-  simpa only [map_sum,map_mul,he,mul_assoc,← IsScalarTower.algebraMap_apply T F L,
+  simpa only [map_sum, map_mul, he, mul_assoc, ← IsScalarTower.algebraMap_apply T F L,
     ← IsScalarTower.algebraMap_apply T A L] using h
 
 end ScottishTwentyFive.Eventual.Stable

@@ -35,7 +35,7 @@ theorem on_g {U V : Opens (spa O)} (h : V ≤ U) (a : A) :
   Integral.res_scalar _ _
 
 theorem g_mem (U : Opens (spa O)) {a : A} (ha : a ∈ O) : g P U a ∈ Plus P U :=
-  Integral.scalar_mem _ _ _ ⟨a,ha⟩
+  Integral.scalar_mem _ _ _ ⟨a, ha⟩
 
 omit [IsUniformAddGroup A] [T0Space A] [CompleteSpace A] in
 theorem res_mem {U V : Opens (spa O)} (h : V ≤ U) {x : Sec P U} (hx : x ∈ Plus P U) :
@@ -44,28 +44,27 @@ theorem res_mem {U V : Opens (spa O)} (h : V ≤ U) {x : Sec P U} (hx : x ∈ Pl
 
 omit [IsUniformAddGroup A] [T0Space A] [CompleteSpace A] in
 theorem quad_mem (U : Opens (spa O)) {x b : Sec P U} (hb : b ∈ Plus P U)
-    (he : x^2 = b*x) : x ∈ Plus P U := by
-  rw [Plus,mem_presentationLimitPlusSubring_iff] at hb ⊢
+    (he : x ^ 2 = b * x) : x ∈ Plus P U := by
+  rw [Plus, mem_presentationLimitPlusSubring_iff] at hb ⊢
   intro v hv
   specialize hb v hv
   let f := ((Integral.sections P O).germ U v hv).hom
   let w := (presentationLimitStalkValuation (Aplus := O) (fun _ h ↦ pb h)
     P.le_powerBoundedSubring v).valuation
-  rw [← valuation_le_iff,map_one] at hb ⊢
+  rw [← valuation_le_iff, map_one] at hb ⊢
   change w (f b) ≤ 1 at hb
   change w (f x) ≤ 1
   by_cases h : w (f x) = 0
   · exact h.trans_le zero_le_one
   apply le_trans _ hb
   apply le_of_mul_le_mul_right _ (pos_of_ne_zero h)
-  rw [← sq,← map_pow,← map_pow,he,map_mul,map_mul]
-
+  rw [← sq, ← map_pow, ← map_pow, he, map_mul, map_mul]
 
 theorem denominator (T : Finset A) (s : A) (hT : IsOpen (Ideal.span (T : Set A) : Set A)) :
     IsUnit (g P (spaBasicOpen O T s) s) := by
   let S := Localization.Away s
   let d := P.hasDenominatorPower_of_isOpen_span T s S hT
-  let p : P.Presentation := ⟨T,s,d⟩
+  let p : P.Presentation := ⟨T, s, d⟩
   let := P.locUniformSpace T s S d
   have := P.isUniformAddGroup_locUniformSpace T s S d
   have := P.isTopologicalRing_locUniformSpace T s S d
@@ -77,12 +76,12 @@ theorem denominator (T : Finset A) (s : A) (hT : IsOpen (Ideal.span (T : Set A) 
 
 theorem g_of_le (U : Opens (spa O)) (a : A) (ha : ∀ v ∈ U, v.val.valuation a ≤ 1) :
     g P U a ∈ Plus P U := by
-  rw [Plus,mem_presentationLimitPlusSubring_iff]
+  rw [Plus, mem_presentationLimitPlusSubring_iff]
   intro v hv
   specialize ha v hv
-  rw [← map_one v.val.valuation,valuation_le_iff,
+  rw [← map_one v.val.valuation, valuation_le_iff,
     ← comap_presentationLimitGlobalGerm P O (fun _ h ↦ pb h) P.le_powerBoundedSubring v,
-    comap_vle,map_one,presentationLimitGlobalGerm_def] at ha
+    comap_vle, map_one, presentationLimitGlobalGerm_def] at ha
   change (presentationLimitStalkValuation (Aplus := O) (fun _ h ↦ pb h)
     P.le_powerBoundedSubring v).toValuativeRel.vle
     ((Integral.sections P O).germ U v hv (Integral.scalar P U a)) 1

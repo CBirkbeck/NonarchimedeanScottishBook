@@ -18,7 +18,6 @@ variable {A : Type} [CommRing A] [UniformSpace A] [IsTopologicalRing A] [IsUnifo
     (ρ : Aut (geometricFibre x) →* GL (Fin d) ℤ_[p])
     (hc : ∀ i j, Continuous (fun g ↦ ρ g i j))
 
-
 theorem onto_base (i : ℕ) :
     Function.Surjective ((realize S hS).obj (stage x ρ hc i)).hom.hom.base := by
   let τ := algebraic x ρ
@@ -33,11 +32,12 @@ theorem onto_base (i : ℕ) :
   let e' := ofPairHomeomorph (Frames.pair x τ hτ S i) h
   change Function.Surjective (comapOfPair (baseSheaf S hS) h φ).hom.base
   intro y
-  obtain ⟨z,hz⟩ :=
-    (Pair.finiteAlgebra.isFiniteEtale_algebraHom S (Frames.Ring x τ hτ i)).surjective_spaComap hff (e y)
-  refine ⟨e'.symm z,e.injective ?_⟩
+  obtain ⟨z, hz⟩ :=
+    (Pair.finiteAlgebra.isFiniteEtale_algebraHom S (Frames.Ring x τ hτ i)).surjective_spaComap hff
+    (e y)
+  refine ⟨e'.symm z, e.injective ?_⟩
   unfold e e'
-  rw [ofPairHomeomorph_comapOfPair_apply,Homeomorph.apply_symm_apply]
+  rw [ofPairHomeomorph_comapOfPair_apply, Homeomorph.apply_symm_apply]
   exact hz
 
 theorem transition (i j : ℕ) (hij : i ≤ j) :
@@ -50,7 +50,7 @@ theorem transition (i j : ℕ) (hij : i ≤ j) :
   have ht : φ.IsFiniteEtale := Frames.pairMap_etale x τ hτ S i j hij
   change AdicSpace.IsFiniteEtale (comapOfPair (h i) (h j) φ) ∧
     Function.Surjective (comapOfPair (h i) (h j) φ).hom.base
-  refine ⟨isFiniteEtale_comapOfPair _ _ _ ht,?_⟩
+  refine ⟨isFiniteEtale_comapOfPair _ _ _ ht, ?_⟩
   have hff : φ.toRingHom.FaithfullyFlat := by
     unfold φ
     rw [Frames.pairMap_ring]
@@ -58,17 +58,17 @@ theorem transition (i j : ℕ) (hij : i ≤ j) :
   let e := ofPairHomeomorph (Frames.pair x τ hτ S i) (h i)
   let e' := ofPairHomeomorph (Frames.pair x τ hτ S j) (h j)
   intro y
-  obtain ⟨z,hz⟩ := ht.surjective_spaComap hff (e y)
-  refine ⟨e'.symm z,e.injective ?_⟩
+  obtain ⟨z, hz⟩ := ht.surjective_spaComap hff (e y)
+  refine ⟨e'.symm z, e.injective ?_⟩
   unfold e e'
-  rw [ofPairHomeomorph_comapOfPair_apply,Homeomorph.apply_symm_apply]
+  rw [ofPairHomeomorph_comapOfPair_apply, Homeomorph.apply_symm_apply]
   exact hz
 
 /-- A system on the small analytic site whose restriction has the required
 finite fibres and epimorphic transitions. The representing property is tested
 on finite étale pairs. All displayed maps of adic spaces are actual morphisms. -/
 theorem analytic_tower (L : ℕ → Sheaf (smallSite (base S hS)) AddCommGrpCat.{0})
-    (f : ∀ n, L (n+1) ⟶ L n)
+    (f : ∀ n, L (n + 1) ⟶ L n)
     [∀ n, Epi ((restrictSheaves S hS x).map (f n))]
     (h : ∀ n, Nonempty (Frames.Vectors p d n ≃+
       Fibre (geometricFibre x) ((restrictSheaves S hS x).obj (L n)))) :
@@ -78,9 +78,9 @@ theorem analytic_tower (L : ℕ → Sheaf (smallSite (base S hS)) AddCommGrpCat.
         Frame (geometricFibre x) ((restrictSheaves S hS x).obj (L n)) p d n U),
       (∀ n (U V : Objects A) (u : V ⟶ U) (a : U ⟶ stage x ρ hc n),
         φ n V (u ≫ a) = restrictFrame u (φ n U a)) ∧
-      (∀ n U (a : U ⟶ stage x ρ hc (n+1)) j,
-        (φ n U (a ≫ project x ρ hc n (n+1) (Nat.le_succ _))).val j =
-          (f n).hom.app (op ((inclusion S hS).obj U)) ((φ (n+1) U a).val j)) ∧
+      (∀ n U (a : U ⟶ stage x ρ hc (n + 1)) j,
+        (φ n U (a ≫ project x ρ hc n (n + 1) (Nat.le_succ _))).val j =
+          (f n).hom.app (op ((inclusion S hS).obj U)) ((φ (n + 1) U a).val j)) ∧
       (∀ i, AdicSpace.IsFiniteEtale ((realize S hS).obj (stage x ρ hc i)).hom ∧
         Function.Surjective ((realize S hS).obj (stage x ρ hc i)).hom.hom.base) ∧
       (∀ i j (hij : i ≤ j),
@@ -93,10 +93,10 @@ theorem analytic_tower (L : ℕ → Sheaf (smallSite (base S hS)) AddCommGrpCat.
           TraceCriterion p (fun i ↦ ↥(Frames.Ring x τ hτ i)) (Frames.map x τ hτ)) ∧
         (Perfectoid.IsPerfectoidTateRing p (Frames.KernelTotal x τ hτ hπ) ↔
           TraceCriterion p (fun i ↦ ↥(Frames.Ring x τ hτ i)) (Frames.map x τ hτ))) := by
-  obtain ⟨ρ,hc,φ,hφ,hf,ht⟩ := frame_tower x (fun n ↦ (restrictSheaves S hS x).obj (L n))
+  obtain ⟨ρ, hc, φ, hφ, hf, ht⟩ := frame_tower x (fun n ↦ (restrictSheaves S hS x).obj (L n))
     (fun n ↦ (restrictSheaves S hS x).map (f n)) h
-  exact ⟨ρ,hc,φ,hφ,hf,fun i ↦ ⟨finite S hS _,onto_base S hS x ρ hc i⟩,
-    transition S hS x ρ hc,ht⟩
+  exact ⟨ρ, hc, φ, hφ, hf, fun i ↦ ⟨finite S hS _, onto_base S hS x ρ hc i⟩,
+    transition S hS x ρ hc, ht⟩
 
 end ScottishEighteen.PairSite
 end

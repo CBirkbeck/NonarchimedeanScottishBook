@@ -17,22 +17,22 @@ variable {K A : Type} [Field K] [CommRing A] [Algebra K A]
 
 include hi in
 theorem fixes [IsNoetherianRing A] :
-    ∃ k : ℕ, 0 < k ∧ ∀ j : minimalPrimes A, ∀ x, (f^k) x ∈ j.val ↔ x ∈ j.val := by
+    ∃ k : ℕ, 0 < k ∧ ∀ j : minimalPrimes A, ∀ x, (f ^ k) x ∈ j.val ↔ x ∈ j.val := by
   classical
   have : Finite (minimalPrimes A) := (minimalPrimes.finite_of_isNoetherianRing A).to_subtype
-  obtain ⟨τ,hτ⟩ := Generic.permutation f.toRingHom hi
+  obtain ⟨τ, hτ⟩ := Generic.permutation f.toRingHom hi
   let u : Equiv.Perm (minimalPrimes A) := τ
   have he (k : ℕ) (j : minimalPrimes A) (x : A) :
-      (f^k) x ∈ j.val ↔ x ∈ ((u^k) j).val := by
+      (f ^ k) x ∈ j.val ↔ x ∈ ((u ^ k) j).val := by
     induction k generalizing j with
     | zero => rfl
     | succ k ih =>
-      rw [pow_succ',pow_succ]
-      change (f^k) x ∈ j.val.comap f.toRingHom ↔ x ∈ ((u^k) (τ j)).val
+      rw [pow_succ', pow_succ]
+      change (f ^ k) x ∈ j.val.comap f.toRingHom ↔ x ∈ ((u ^ k) (τ j)).val
       rw [← hτ]
       exact ih _
-  refine ⟨orderOf u,orderOf_pos u,fun j x ↦ ?_⟩
-  rw [he,pow_orderOf_eq_one]
+  refine ⟨orderOf u, orderOf_pos u, fun j x ↦ ?_⟩
+  rw [he, pow_orderOf_eq_one]
   rfl
 
 variable (J : Ideal A) (hJ : ∀ x, f x ∈ J ↔ x ∈ J)
@@ -46,8 +46,8 @@ theorem component_mk (a : A) :
 
 theorem component_injective : Injective (component f J hJ) := by
   refine (injective_iff_map_eq_zero _).mpr fun x hx ↦ ?_
-  obtain ⟨a,rfl⟩ := Ideal.Quotient.mk_surjective x
-  rw [component_mk,Ideal.Quotient.eq_zero_iff_mem,hJ] at hx
+  obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
+  rw [component_mk, Ideal.Quotient.eq_zero_iff_mem, hJ] at hx
   exact Ideal.Quotient.eq_zero_iff_mem.mpr hx
 
 include hf in
@@ -56,11 +56,11 @@ theorem component_finite : (component f J hJ).Finite :=
     ((AlgHom.Finite.of_surjective _ (Ideal.Quotient.mkₐ_surjective K _)).comp hf)
 
 theorem component_iterate (m : ℕ) (a : A) :
-    (component f J hJ ^ m) (Ideal.Quotient.mk J a) = Ideal.Quotient.mk J ((f^m) a) := by
+    (component f J hJ ^ m) (Ideal.Quotient.mk J a) = Ideal.Quotient.mk J ((f ^ m) a) := by
   induction m with
   | zero => rfl
   | succ m ih =>
-    rw [pow_succ',pow_succ']
+    rw [pow_succ', pow_succ']
     exact (congrArg (component f J hJ) ih).trans (component_mk _ _ _ _)
 
 end ScottishTwentyFive.Eventual.EqualChar

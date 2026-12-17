@@ -31,30 +31,31 @@ def secondPull (m k : ℕ) : Cochains R β k →ₗ[R] Cochains R (α × β) k :
 
 theorem secondPull_apply (m : ℕ) (x : Cochains R β k) (t : Fin k → α × β) :
     secondPull f (β := β) m k x t = den f (Prod.fst ∘ t) ^ m * x (Prod.snd ∘ t) := by
-  simp only [secondPull,pull_apply,Finset.prod_pow,den,Function.comp_apply]
+  simp only [secondPull, pull_apply, Finset.prod_pow, den, Function.comp_apply]
 
 theorem secondPull_fraction (m : ℕ) (x : Cochains R β k) (t : Fin k → α × β) :
     fraction (combine f h) m (secondPull f m k x) t =
       projectSecond f h t (fraction h m x (Prod.snd ∘ t)) := by
-  apply (Away.algebraMap_pow_isUnit (S := Loc (combine f h) t) (den (combine f h) t) m).mul_left_cancel
+  apply (Away.algebraMap_pow_isUnit (S := Loc (combine f h) t)
+    (den (combine f h) t) m).mul_left_cancel
   have he := congrArg (projectSecond f h t) (spec h m x (Prod.snd ∘ t))
-  rw [map_mul,map_pow,projectSecond_map,projectSecond_map] at he
-  rw [spec,secondPull_apply,map_mul,map_pow,
+  rw [map_mul, map_pow, projectSecond_map, projectSecond_map] at he
+  rw [spec, secondPull_apply, map_mul, map_pow,
     congrArg (algebraMap R (Loc (combine f h) t)) (den_product f h t),
-    map_mul,mul_pow,mul_assoc,he]
+    map_mul, mul_pow, mul_assoc, he]
 
 theorem secondPull_cycle {x : Cochains R β k} (hx : x ∈ cycles h m k) :
     secondPull f m k x ∈ cycles (combine f h) m k := by
-  refine ⟨⟨hx.1.1.pullback _ _,?_⟩,?_⟩
+  refine ⟨⟨hx.1.1.pullback _ _, ?_⟩, ?_⟩
   · intro t
-    rw [secondPull_apply,span_combine,mul_pow]
+    rw [secondPull_apply, span_combine, mul_pow]
     refine Ideal.mul_mem_mul ?_ (hx.1.2 _)
     rw [pow_mul]
     exact Ideal.pow_mem_pow (den_mem f _) m
   · apply LinearMap.mem_ker.mpr
     unfold secondPull
     rw [differential_pull _ _ (fun j ↦ h j ^ m) _ (fun j ↦ by
-      rw [combine,mul_pow,mul_comm]),LinearMap.mem_ker.mp hx.2,map_zero]
+      rw [combine, mul_pow, mul_comm]), LinearMap.mem_ker.mp hx.2, map_zero]
 
 def secondCycle (m k : ℕ) : cycles h m k →ₗ[R] cycles (combine f h) m k :=
   ((secondPull f m k).comp (cycles h m k).subtype).codRestrict _
@@ -67,14 +68,14 @@ variable {B : Type*} [CommRing B] {A : Subring B} {ι κ : Type}
 theorem represents_second {b : B} (x : cycles u m 1)
     (hx : Represents u (realize u 1 m x) b) :
     Represents (combine g u) (realize (combine g u) 1 m (secondCycle g u m 1 x)) b := by
-  obtain ⟨l,y,hy,he⟩ := hx
-  refine ⟨l,secondPull g l 1 y,?_,fun t ↦ ?_⟩
+  obtain ⟨l, y, hy, he⟩ := hx
+  refine ⟨l, secondPull g l 1 y, ?_, fun t ↦ ?_⟩
   · funext t
     change _ = fraction (combine g u) m (secondPull g m 1 x.val) t
-    rw [secondPull_fraction,secondPull_fraction]
+    rw [secondPull_fraction, secondPull_fraction]
     exact congrArg (projectSecond g u t) (congrFun hy (Prod.snd ∘ t))
-  rw [secondPull_apply,Subring.coe_mul,Subring.coe_pow,he,den_product,Subring.coe_mul,
-    mul_pow,mul_assoc]
+  rw [secondPull_apply, Subring.coe_mul, Subring.coe_pow, he, den_product, Subring.coe_mul,
+    mul_pow, mul_assoc]
 
 end Global
 
@@ -103,15 +104,15 @@ theorem toZero_extend_one (s : H hR hP hs 0) :
     ∃ (κ : Type) (_ : Fintype κ) (_ : Nonempty κ) (u : κ → A) (hu : Admissible u π)
       (x : cycles (combine g u) 1 1), toZero hR hP hs hπ (combine g u)
         (admissible_product g u hg hu) (realize (combine g u) 1 1 x) = s := by
-  obtain ⟨κ,hκ,hne,u,hu,x,hx⟩ := toZero_surjective hR hP hs hπ s
-  exact ⟨κ,hκ,hne,u,hu,_,(toZero_second hR hP hs hπ g hg u hu x).trans hx⟩
+  obtain ⟨κ, hκ, hne, u, hu, x, hx⟩ := toZero_surjective hR hP hs hπ s
+  exact ⟨κ, hκ, hne, u, hu, _, (toZero_second hR hP hs hπ g hg u hu x).trans hx⟩
 
 theorem toZero_extend (s : H hR hP hs 0) :
     ∃ (κ : Type) (_ : Fintype κ) (_ : Nonempty κ) (u : κ → A) (hu : Admissible u π)
       (z : closed (combine g u) 1), toZero hR hP hs hπ (combine g u)
         (admissible_product g u hg hu) z = s := by
-  obtain ⟨κ,hκ,hne,u,hu,x,hx⟩ := toZero_extend_one hR hP hs hπ g hg s
-  exact ⟨κ,hκ,hne,u,hu,_,hx⟩
+  obtain ⟨κ, hκ, hne, u, hu, x, hx⟩ := toZero_extend_one hR hP hs hπ g hg s
+  exact ⟨κ, hκ, hne, u, hu, _, hx⟩
 
 end Integral
 end ScottishThirtyNine.Charts

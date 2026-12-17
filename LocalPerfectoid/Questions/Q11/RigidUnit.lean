@@ -38,7 +38,7 @@ theorem factors {D : Aff K} {E : Aff L} (α : Across D E) (x : (points A).obj D)
 theorem universal : ExtendsScalars (X := Sp A) (Y := Sp B) h.unit := by
   intro Z φ
   let y := φ.app e (𝟙 A)
-  refine ⟨yon y,Relative.ext fun {D E} α x ↦ ?_,fun τ hτ ↦ yon_ext ?_⟩
+  refine ⟨yon y, Relative.ext fun {D E} α x ↦ ?_, fun τ hτ ↦ yon_ext ?_⟩
   · change Z.presheaf.map (X := B) (Y := E) (h.unit.app α x) y = φ.app α x
     exact (φ.post e (E := E) (h.unit.app α x) (𝟙 A)).symm.trans
       ((congrArg (fun f ↦ φ.app f (𝟙 A)) (h.factors α x)).trans (φ.pre α (D := A) x (𝟙 A)))
@@ -49,7 +49,7 @@ theorem universal : ExtendsScalars (X := Sp A) (Y := Sp B) h.unit := by
     rw [map_id]
     exact hh
 
-def extension : Extended K L := ⟨Sp A,Sp B,h.unit,h.universal⟩
+def extension : Extended K L := ⟨Sp A, Sp B, h.unit, h.universal⟩
 
 end Across.Represents
 
@@ -64,7 +64,6 @@ def discChange (K L : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [C
 theorem disc_represents : (discChange K L d).Represents :=
   represents_change (A := Disc K d) (B := Disc L d)
     isAffinoidAlgebra_tate isAffinoidAlgebra_tate (Chart.baseChange_disc L)
-
 
 def chartChange (C : Chart K d) : Across (coord C) (coord (C.baseChange L)) :=
   changeQuot (K := K) (L := L) (I := laurentFractionIdeal C.f C.g)

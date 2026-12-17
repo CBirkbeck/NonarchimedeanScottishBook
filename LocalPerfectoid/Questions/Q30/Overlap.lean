@@ -35,7 +35,7 @@ theorem emptyCoeff_eq (x : ring G F) :
 theorem emptyCoeff_cont (G : Tests R) (F : Finset ℕ) : Continuous (emptyCoeff G F) := by
   apply AddMonoidHomClass.continuous_of_bound _ 1
   intro x
-  rw [one_mul,emptyCoeff_eq]
+  rw [one_mul, emptyCoeff_eq]
   exact Ambient.coeff_le x.val _
 
 theorem scalar_part (x : ring G F) (J : F.powerset) :
@@ -46,7 +46,7 @@ theorem scalar_part (x : ring G F) (J : F.powerset) :
 
 theorem coeff_embed_free (x : RingOf (mute G F)) (s : Finset ℕ) (hs : s ⊆ F)
     (hne : s ≠ ∅) : Ambient.coeff (embed G F x).val s = 0 := by
-  obtain ⟨i,hi⟩ := Finset.ne_empty_iff_nonempty.mp hne
+  obtain ⟨i, hi⟩ := Finset.ne_empty_iff_nonempty.mp hne
   have h := test x i (s.erase i) (Finset.notMem_erase _ _)
   rw [Finset.insert_erase hi] at h
   change G.res i (atSet s x) = (if i ∈ F then 0 else G.d i) (atSet (s.erase i) x) at h
@@ -87,12 +87,12 @@ theorem scalar_surjective (hf : Endpoint f) (hg : Endpoint g)
   have h : Function.Surjective T := by
     apply onto_of_terms T hT hM.le hc.le hc' S expand
     intro y hy
-    obtain ⟨b,d,hb,hd,he⟩ := step y hy
-    refine ⟨(b,d), max_le hb hd, ?_⟩
+    obtain ⟨b, d, hb, hd, he⟩ := step y hy
+    refine ⟨(b, d), max_le hb hd, ?_⟩
     change ‖y - emptyCoeff G F (f b - g d)‖ ≤ _
     rwa [emptyCoeff_eq]
   intro y
-  obtain ⟨z,hz⟩ := h y
+  obtain ⟨z, hz⟩ := h y
   exact ⟨retract G F (L z), hz⟩
 
 /-- The reduced overlap terms associated to ordinary scalar terms. -/
@@ -108,17 +108,17 @@ theorem lift_step
       ∀ s ⊆ F, s ≠ ∅ → Ambient.coeff (f b - g d).val s = 0) :
     ∀ y ∈ liftedTerms G F S, ∃ b d, ‖b‖ ≤ M * ‖y‖ ∧ ‖d‖ ≤ M * ‖y‖ ∧
       ‖y - (f b - g d)‖ ≤ c * ‖y‖ := by
-  rintro _ ⟨y,hy,rfl⟩
-  obtain ⟨b,d,hb,hd,h₀,he⟩ := step _ hy
+  rintro _ ⟨y, hy, rfl⟩
+  obtain ⟨b, d, hb, hd, h₀, he⟩ := step _ hy
   have hn : ‖embed G F y‖ = ‖scalar (mute G F) y‖ := mute_norm hcontract y
-  refine ⟨b,d, ?_,?_,?_⟩
+  refine ⟨b, d, ?_, ?_, ?_⟩
   · rwa [hn]
   · rwa [hn]
   apply norm_le_of_free hcontract
   intro s hs
   change ‖Ambient.coeff (embed G F y).val s - Ambient.coeff (f b - g d).val s‖ ≤ _
   by_cases h : s = ∅
-  · rw [h,hn]
+  · rw [h, hn]
     exact h₀
   rw [coeff_embed_free y s hs h, he s hs h, sub_zero, norm_zero]
   exact mul_nonneg hc.le (norm_nonneg _)
@@ -143,12 +143,12 @@ theorem lift_expansion
     exact Ambient.coeff_le x.val _
   have hex (J : F.powerset) : ∃ z, SumOf good z ∧
       ‖epsilon G F J * embed G F (y J) - z‖ ≤ c * ‖x‖ := by
-    obtain ⟨n,v,hv,hb,hr⟩ := expand (scalar (mute G F) (y J))
+    obtain ⟨n, v, hv, hb, hr⟩ := expand (scalar (mute G F) (y J))
     choose u hu using fun i ↦ hsurj (v i)
     let z (i : Fin n) := epsilon G F J * embed G F (u i)
-    refine ⟨∑ i, z i, ⟨n,z,fun i ↦ ⟨J,u i,?_,?_,rfl⟩,rfl⟩,?_⟩
+    refine ⟨∑ i, z i, ⟨n, z, fun i ↦ ⟨J, u i, ?_, ?_, rfl⟩, rfl⟩, ?_⟩
     · rw [hu]; exact hv i
-    · rw [mute_norm hcontract,hu]
+    · rw [mute_norm hcontract, hu]
       exact (hb i).trans (hy J)
     unfold z
     rw [← Finset.mul_sum, ← map_sum, ← mul_sub, ← map_sub,
@@ -156,10 +156,10 @@ theorem lift_expansion
     simp only [hu]
     exact hr.trans (mul_le_mul_of_nonneg_left (hy J) hc.le)
   choose z hz he using hex
-  obtain ⟨n,u,hu,h⟩ := SumOf.sum Finset.univ z (fun i _ ↦ hz i)
+  obtain ⟨n, u, hu, h⟩ := SumOf.sum Finset.univ z (fun i _ ↦ hz i)
   unfold good at hu
   choose j v hv hb hu using hu
-  refine ⟨n,j,fun i ↦ embed G F (v i), fun i ↦ ⟨⟨v i,hv i,rfl⟩,?_⟩,hb,?_⟩
+  refine ⟨n, j, fun i ↦ embed G F (v i), fun i ↦ ⟨⟨v i, hv i, rfl⟩, ?_⟩, hb, ?_⟩
   · exact (norm_epsilon_mul_embed hcontract (j i) (v i)).symm
   have hsum := norm_sum_le_of_forall_le_of_nonneg
     (s := Finset.univ) (f := fun J ↦ epsilon G F J * embed G F (y J) - z J)
@@ -182,8 +182,8 @@ theorem difference_of_step [NormOneClass R] (hf : Endpoint f) (hg : Endpoint g)
       ∀ s ⊆ F, s ≠ ∅ → Ambient.coeff (f b - g d).val s = 0) :
     ∀ y, ∃ b d, f b - g d = y := by
   have hsurj := scalar_surjective hf hg hM hc hc' S expand (fun y hy ↦ by
-    obtain ⟨b,d,hb,hd,h₀,_⟩ := step y hy
-    exact ⟨b,d,hb,hd,h₀⟩)
+    obtain ⟨b, d, hb, hd, h₀, _⟩ := step y hy
+    exact ⟨b, d, hb, hd, h₀⟩)
   exact difference_of_scalar_terms hf hg hM hc hc' (epsilon G F) (epsilon_le_one G F)
     (liftedTerms G F S) (lift_expansion hcontract hsurj hc S expand)
     (lift_step hcontract hc S step)

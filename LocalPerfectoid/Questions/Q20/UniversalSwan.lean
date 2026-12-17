@@ -24,9 +24,10 @@ theorem SwanMap.algebra_lift {A P : Type} [CommRing A] [CommRing P]
     [Algebra A C] [Algebra A B] [Algebra A P]
     {e : C →ₐ[A] B} (he : SwanMap e.toRingHom) (hs : SwanSeminormal P)
     (f : C →ₐ[A] P) : ∃ g : B →ₐ[A] P, ∀ c, g (e c) = f c := by
-  obtain ⟨g,hg⟩ := he.lift hs f.toRingHom
+  obtain ⟨g, hg⟩ := he.lift hs f.toRingHom
   have hv (c : C) : g (e c) = f c := DFunLike.congr_fun hg c
-  exact ⟨{g with commutes' := fun a ↦ by change g (algebraMap A B a) = _;rw [← e.commutes,hv,f.commutes]},hv⟩
+  exact ⟨{g with commutes' := fun a ↦ by change g (algebraMap A B a) = _; rw
+                                           [← e.commutes, hv, f.commutes]}, hv⟩
 
 end ScottishTwenty
 end

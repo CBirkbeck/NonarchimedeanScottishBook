@@ -14,7 +14,6 @@ public section
 namespace ScottishTwentySeven.Pair
 open TauCeti TauCeti.Huber
 
-
 variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
     (d : K) [hd : Fact (0 < ‖d‖ ∧ ‖d‖ < 1)]
 
@@ -28,7 +27,7 @@ theorem subdomain_reduced {B : Type} [CommRing B] [Algebra K B]
     (h.flat (affinoid d)) ?_ (diag d (sep d)) (diag_regular d _ (sep_ne_zero d))
     (fun q _ hn ↦ two_branches d φ.toRingHom q hn)
   intro q hq
-  have e := h.map_maximalSpectrumComap_asIdeal (affinoid d) ⟨q,hq⟩
+  have e := h.map_maximalSpectrumComap_asIdeal (affinoid d) ⟨q, hq⟩
   rw [IsAffinoidAlgebra.maximalSpectrumComap_asIdeal] at e
   exact e
 

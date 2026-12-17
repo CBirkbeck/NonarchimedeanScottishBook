@@ -28,7 +28,8 @@ theorem complete_action (G B : Type) [Group G] [CommRing B] [UniformSpace B]
     [IsUniformAddGroup B] [IsTopologicalRing B] [MulSemiringAction G B] [ContinuousConstSMul G B] :
     ∃ _ : MulSemiringAction G (Completion B),
       (∀ s, Continuous (MulSemiringAction.toRingHom G (Completion B) s)) ∧
-      ∀ (s : G) (x : B), MulSemiringAction.toRingHom G (Completion B) s (x : Completion B) = ↑(s • x) := by
+      ∀ (s : G) (x : B), MulSemiringAction.toRingHom G (Completion B) s (x : Completion B) =
+      ↑(s • x) := by
   let u (s : G) := Completion.mapRingHom (MulSemiringAction.toRingHom G B s)
     (continuous_const_smul s)
   have hu (s : G) (x : B) : u s (x : Completion B) = ↑(s • x) :=
@@ -74,18 +75,18 @@ theorem invariant_of_closed [Fintype G] [Algebra A D]
   have ht' (z : D) : t z ∈ Set.range (algebraMap A D) := by
     refine hi.induction_on z (h.preimage ht) ?_
     intro b
-    obtain ⟨a,ha⟩ := hf _ (trace_fixed (G := G) b)
-    refine ⟨a,ha.trans ?_⟩
+    obtain ⟨a, ha⟩ := hf _ (trace_fixed (G := G) b)
+    refine ⟨a, ha.trans ?_⟩
     rw [map_sum]
     exact sum_congr rfl fun g _ ↦ (he _ _).symm
   constructor
   intro z hz
-  obtain ⟨a,ha⟩ := ht' z
-  obtain ⟨b,hb⟩ := hu.dvd (a := a)
+  obtain ⟨a, ha⟩ := ht' z
+  obtain ⟨b, hb⟩ := hu.dvd (a := a)
   have hv : IsUnit (Fintype.card G : D) := by
     rw [← map_natCast (algebraMap A D)]
     exact hu.map _
-  refine ⟨b,hv.mul_left_cancel ?_⟩
+  refine ⟨b, hv.mul_left_cancel ?_⟩
   simpa only [t, hb, map_mul, map_natCast, hz, sum_const, card_univ, nsmul_eq_mul] using ha
 
 end ScottishTwenty.Solvable

@@ -2,6 +2,8 @@ module
 
 public import LocalPerfectoid.Questions.Q25.PointField
 
+/-! # The Gauss field of a polydisc tower -/
+
 @[expose] public section
 noncomputable section
 namespace ScottishTwentyFive.Disc
@@ -13,8 +15,8 @@ variable {I K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
 local notation "T" => Tate I K
 local instance : IsTateRing T := IsTateRing.of_normedAlgebra K T
 
-theorem normalize_denominator (b : T) (hb : b ≠ 0) : ∃ d : T, ‖d*b‖ = 1 := by
-  obtain ⟨m,hm⟩ := _root_.MvPowerSeries.exists_norm_coeff_eq_norm b
+theorem normalize_denominator (b : T) (hb : b ≠ 0) : ∃ d : T, ‖d * b‖ = 1 := by
+  obtain ⟨m, hm⟩ := _root_.MvPowerSeries.exists_norm_coeff_eq_norm b
   generalize _root_.MvPowerSeries.coeff m (b : MvPowerSeries I K) = c at hm
   refine ⟨algebraMap K T c⁻¹, ?_⟩
   rw [norm_mul, _root_.MvPowerSeries.norm_algebraMap_isRestrictedSubring, norm_inv, hm,

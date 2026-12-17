@@ -37,19 +37,19 @@ def ProRelation (v : vRep p A ⟶ Y) (w : vRep p B ⟶ Y) : Prop :=
 
 theorem ProRelation.represented {v : vRep p A ⟶ Y} {w : vRep p B ⟶ Y} (h : ProRelation v w) :
     Represented v w := by
-  obtain ⟨R,s,t,ho,hst⟩ := h
-  refine ⟨R,s,t,?_,hst⟩
+  obtain ⟨R, s, t, ho, hst⟩ := h
+  refine ⟨R, s, t, ?_, hst⟩
   intro z
-  obtain ⟨T,j,hj,hz,_⟩ := ho z
-  exact ⟨T,j,hj,hz⟩
+  obtain ⟨T, j, hj, hz, _⟩ := ho z
+  exact ⟨T, j, hj, hz⟩
 
 def ProPresentation (Y : Sheaf (vTopology p) (Type 1)) : Prop :=
   ∃ (ι : Type) (A : ι → Aff p) (v : ∀ i, vRep p (A i) ⟶ Y),
     Covers A v ∧ ∀ i j, ProRelation (v i) (v j)
 
 theorem ProPresentation.presentation (h : ProPresentation Y) : HasPresentation Y := by
-  obtain ⟨ι,U,v,hv,hr⟩ := h
-  exact ⟨ι,U,v,hv,fun i j ↦ (hr i j).represented⟩
+  obtain ⟨ι, U, v, hv, hr⟩ := h
+  exact ⟨ι, U, v, hv, fun i j ↦ (hr i j).represented⟩
 
 namespace Remainder
 
@@ -58,54 +58,54 @@ variable (p) (F : Type) [NontriviallyNormedField F] [IsUltrametricDist F]
     (J : Set ℕ) (v w : vRep p (profinite p F K) ⟶ Y)
 
 theorem in_away {A : Set ℕ} (hA : A.Finite) : Jᶜ ∪ A ∈ away J :=
-  hA.subset (by rintro n ⟨h|h,hn⟩; exact (h hn).elim; exact h)
+  hA.subset (by rintro n ⟨h | h, hn⟩; exact (h hn).elim; exact h)
 
 theorem pro_relation
     (r : Y ⟶ vRep p (profinite p F K)) (hv : v ≫ r = 𝟙 _) (hw : w ≫ r = 𝟙 _)
     (he : agrees p F v w = away J) : ProRelation v w := by
-  refine ⟨model p F J,down p F J,down p F J,?_,?_,?_⟩
+  refine ⟨model p F J, down p F J, down p F J, ?_, ?_, ?_⟩
   · intro z
-    obtain ⟨d,hd⟩ := cover J _ (basePoint_mem p F J z)
-    obtain ⟨i,hi,hπ,hr⟩ := chart_lift p F J d.finite_toSet
-    refine ⟨closed p F (Jᶜ ∪ (d : Set ℕ)),i,hi,hr _ hd,?_⟩
+    obtain ⟨d, hd⟩ := cover J _ (basePoint_mem p F J z)
+    obtain ⟨i, hi, hπ, hr⟩ := chart_lift p F J d.finite_toSet
+    refine ⟨closed p F (Jᶜ ∪ (d : Set ℕ)), i, hi, hr _ hd, ?_⟩
     suffices H : PresentedEtale (X := closed p F (Jᶜ ∪ (d : Set ℕ))) (Y := profinite p F K)
-        (show chart F p _ ⟶ chart F p K from i ≫ down p F J) from ⟨H,H⟩
+        (show chart F p _ ⟶ chart F p K from i ≫ down p F J) from ⟨H, H⟩
     erw [hπ]
     exact pro_probe p F _
   · intro X g
-    obtain ⟨A,hA,ha⟩ := bounded_range p F J g
-    obtain ⟨i,hi,hπ,hr⟩ := chart_lift p F J hA
-    obtain ⟨u,rfl⟩ := (exists_comp_eq_iff_of_isOpenImmersion i g).mpr
+    obtain ⟨A, hA, ha⟩ := bounded_range p F J g
+    obtain ⟨i, hi, hπ, hr⟩ := chart_lift p F J hA
+    obtain ⟨u, rfl⟩ := (exists_comp_eq_iff_of_isOpenImmersion i g).mpr
       (range_subset_iff.mpr fun x ↦ hr _ (ha x))
     have hm : vMap p (inc p F (Jᶜ ∪ A)) ≫ v = vMap p (inc p F (Jᶜ ∪ A)) ≫ w :=
       he.ge (in_away J hA)
     let k : X ⟶ closed p F (Jᶜ ∪ A) := u
     have hk := congrArg (vMap p k ≫ ·) hm
     unfold vMap at hk
-    rw [section_comp_assoc,section_comp_assoc] at hk
-    erw [Category.assoc,hπ]
+    rw [section_comp_assoc, section_comp_assoc] at hk
+    erw [Category.assoc, hπ]
     exact hk
   · intro X a b h
     have hdiag : a = b := by
       apply vMap_injective
       have h' := congrArg (· ≫ r) h
-      rwa [Category.assoc,Category.assoc,hv,hw,Category.comp_id,Category.comp_id] at h'
+      rwa [Category.assoc, Category.assoc, hv, hw, Category.comp_id, Category.comp_id] at h'
     subst b
     let A := principalImage p F a ∩ J
     have hA : A.Finite :=
       (show principalImage p F a ∈ away J from he.le
         (principal_mem p F v w (he.ge ((ideal_away J).fin finite_empty)) a h))
-    obtain ⟨i,hi,hπ,_⟩ := chart_lift p F J hA
-    obtain ⟨u,hu⟩ := probe_factor p F a (A := Jᶜ ∪ A) (fun z n hn ↦ by
+    obtain ⟨i, hi, hπ, _⟩ := chart_lift p F J hA
+    obtain ⟨u, hu⟩ := probe_factor p F a (A := Jᶜ ∪ A) (fun z n hn ↦ by
       by_cases hj : n ∈ J
-      · exact Or.inr ⟨⟨z,hn.symm⟩,hj⟩
+      · exact Or.inr ⟨⟨z, hn.symm⟩, hj⟩
       · exact Or.inl hj)
     let g := (Perf.forget p).map u ≫ i
     have hg : g ≫ down p F J = (Perf.forget p).map a := by
       unfold g
-      erw [Category.assoc,hπ]
+      erw [Category.assoc, hπ]
       exact congrArg (Perf.forget p).map hu
-    exact ⟨g,⟨hg,hg⟩,fun k hk ↦ unique p F J k g (hk.1.trans hg.symm)⟩
+    exact ⟨g, ⟨hg, hg⟩, fun k hk ↦ unique p F J k g (hk.1.trans hg.symm)⟩
 
 end Remainder
 end ScottishSixteen.Support.Perf

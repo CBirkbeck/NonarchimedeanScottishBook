@@ -58,17 +58,17 @@ theorem connecting_iff (s : F ⟶ F) (z : F.obj.obj (op (U ⊓ V))) :
     exact congrArg _ (AddEquiv.apply_symm_apply _ _)
   rw [h, map_eq_zero_iff _ hg, boundary_eq_zero_iff, ← ht]
   constructor
-  · rintro ⟨a,b,he⟩
+  · rintro ⟨a, b, he⟩
     refine ⟨cohomologyZeroSectionsEquiv F U a, cohomologyZeroSectionsEquiv F V b, ?_⟩
     rw [← he, map_sub]
     exact congrArg₂ (· - ·)
       (cohomologyZeroSectionsEquiv_naturality_left F (homOfLE inf_le_left) a)
       (cohomologyZeroSectionsEquiv_naturality_left F (homOfLE inf_le_right) b)
-  · rintro ⟨a,b,he⟩
-    obtain ⟨a,rfl⟩ := (cohomologyZeroSectionsEquiv F U).surjective a
-    obtain ⟨b,rfl⟩ := (cohomologyZeroSectionsEquiv F V).surjective b
-    refine ⟨a,b,(cohomologyZeroSectionsEquiv F (U ⊓ V)).injective ?_⟩
-    rw [map_sub,he]
+  · rintro ⟨a, b, he⟩
+    obtain ⟨a, rfl⟩ := (cohomologyZeroSectionsEquiv F U).surjective a
+    obtain ⟨b, rfl⟩ := (cohomologyZeroSectionsEquiv F V).surjective b
+    refine ⟨a, b, (cohomologyZeroSectionsEquiv F (U ⊓ V)).injective ?_⟩
+    rw [map_sub, he]
     exact congrArg₂ (· - ·)
       (cohomologyZeroSectionsEquiv_naturality_left F (homOfLE inf_le_left) a)
       (cohomologyZeroSectionsEquiv_naturality_left F (homOfLE inf_le_right) b)

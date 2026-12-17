@@ -43,12 +43,12 @@ theorem agree (i j : I) :
 
 theorem compatible_iff {G : Aff K ⥤ Type} {y : ∀ i, G.obj (D.U i)} :
     Compatible D.x y ↔ ∀ i j, G.map (D.left i j) (y i) = G.map (D.right i j) (y j) := by
-  refine ⟨fun h i j ↦ h _ _ _ _ _ (D.agree i j),?_⟩
+  refine ⟨fun h i j ↦ h _ _ _ _ _ (D.agree i j), ?_⟩
   intro h B i j f g e
-  obtain ⟨b,⟨hl,hr⟩,_⟩ := (D.pullback i j B f g).mp e
+  obtain ⟨b, ⟨hl, hr⟩, _⟩ := (D.pullback i j B f g).mp e
   let k : D.O i j ⟶ B := b
   rw [← show D.left i j ≫ k = f from hl, ← show D.right i j ≫ k = g from hr,
-    ← map_comp,← map_comp,h]
+    ← map_comp, ← map_comp, h]
 
 theorem glue {G : Aff K ⥤ Type} (hG : AffinoidSheaf G) (y : ∀ i, G.obj (D.U i))
     (hy : ∀ i j, G.map (D.left i j) (y i) = G.map (D.right i j) (y j)) :
@@ -68,10 +68,10 @@ theorem coequalizer (y : ∀ i, points (D.U i) ⟶ Y.presheaf)
     exact (natural (y i) (D.left i j) (𝟙 (D.U i))).symm.trans
       ((ConcreteCategory.congr_hom (NatTrans.congr_app (hy i j) (D.O i j)) (𝟙 (D.O i j))).trans
         (natural (y j) (D.right i j) (𝟙 (D.U j))))
-  obtain ⟨τ,hτ,hu⟩ := D.glue Y.space.1 z hz
-  refine ⟨τ,fun i ↦ yon_ext ?_,fun σ hσ ↦ hu σ (fun i ↦ ?_)⟩
+  obtain ⟨τ, hτ, hu⟩ := D.glue Y.space.1 z hz
+  refine ⟨τ, fun i ↦ yon_ext ?_, fun σ hσ ↦ hu σ (fun i ↦ ?_)⟩
   · change τ.app _ (X.presheaf.map (𝟙 _) (D.x i)) = z i
-    rw [map_id,hτ]
+    rw [map_id, hτ]
   · have hh := ConcreteCategory.congr_hom
       (NatTrans.congr_app (show yon (D.x i) ≫ (show X.presheaf ⟶ Y.presheaf from σ) = y i
         from hσ i) (D.U i)) (𝟙 (D.U i))

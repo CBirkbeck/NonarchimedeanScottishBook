@@ -17,7 +17,7 @@ variable {A : Type} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
 private theorem topological_aux {B : Type} [CommRing B] [Algebra A B]
     [TopologicalSpace B] [IsModuleTopology A B] (l r : B →ₗ[A] A)
-    (h : ∀ x y : B, x*y = l x • y + r y • x - algebraMap A B (l x * r y)) :
+    (h : ∀ x y : B, x * y = l x • y + r y • x - algebraMap A B (l x * r y)) :
     IsTopologicalRing B := by
   have := IsModuleTopology.isTopologicalAddGroup A B
   have hl := IsModuleTopology.continuous_of_linearMap l
@@ -41,10 +41,10 @@ theorem module_ring (J : Ideal A) :
   apply topological_aux l r
   intro x y
   apply Subtype.ext
-  change (x.val.1*y.val.1,x.val.2*y.val.2) =
-    (x.val.1*y.val.1+y.val.2*x.val.1-x.val.1*y.val.2,
-     x.val.1*y.val.2+y.val.2*x.val.2-x.val.1*y.val.2)
-  exact Prod.ext (by dsimp;ring) (by dsimp;ring)
+  change (x.val.1 * y.val.1, x.val.2 * y.val.2) =
+    (x.val.1 * y.val.1 + y.val.2 * x.val.1 - x.val.1 * y.val.2,
+     x.val.1 * y.val.2 + y.val.2 * x.val.2 - x.val.1 * y.val.2)
+  exact Prod.ext (by dsimp; ring) (by dsimp; ring)
 
 end ScottishTwenty.Ordinary.Double
 end

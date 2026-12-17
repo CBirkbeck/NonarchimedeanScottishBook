@@ -44,26 +44,27 @@ theorem fractions_completion {A : Type} [CommRing A] {S : Type} [CommRing S] [Al
     (u : A →+* Z) (he : ∀ a, v (algebraMap A S a) = u a) :
     IsUnit (u s) ∧ Dense {x : Z | ∃ n : ℕ, ∃ a, x * u s ^ n = u a} := by
   refine ⟨by rw [← he]; exact ((IsLocalization.Away.algebraMap_isUnit
-    (S := S) s).map Completion.coeRingHom).map v,?_⟩
+    (S := S) s).map Completion.coeRingHom).map v, ?_⟩
   apply (show Dense (Set.range (v ∘ Completion.coe')) from
     h.denseRange.comp Completion.denseRange_coe hv).mono
-  rintro _ ⟨x,rfl⟩
-  obtain ⟨n,a,hx⟩ := IsLocalization.Away.surj s x
-  exact ⟨n,a,by
+  rintro _ ⟨x, rfl⟩
+  obtain ⟨n, a, hx⟩ := IsLocalization.Away.surj s x
+  exact ⟨n, a, by
     change v (x : Completion S) * _ = _
-    rw [← he,← he,← map_pow,← map_mul]
+    rw [← he, ← he, ← map_pow, ← map_mul]
     have h := congrArg (Completion.coeRingHom : S →+* _) hx
-    rw [map_mul,map_pow] at h
+    rw [map_mul, map_pow] at h
     exact congrArg v h⟩
 
 theorem fractions (P : PairOfDefinition A) (T : Finset A) (s : A)
     (hT : IsOpen (Ideal.span (T : Set A) : Set A)) :
     let U := spaBasicOpen (powerBoundedSubring A) T s
-    IsUnit (scalar P U s) ∧ Dense {x : Sections P U | ∃ n : ℕ, ∃ a, x * scalar P U s ^ n = scalar P U a} := by
+    IsUnit (scalar P U s) ∧ Dense
+      {x : Sections P U | ∃ n : ℕ, ∃ a, x * scalar P U s ^ n = scalar P U a} := by
   let U := spaBasicOpen (powerBoundedSubring A) T s
   let S := Localization.Away s
   let d := P.hasDenominatorPower_of_isOpen_span T s S hT
-  let p : P.Presentation := ⟨T,s,d⟩
+  let p : P.Presentation := ⟨T, s, d⟩
   let := P.locUniformSpace T s S d
   have := P.isUniformAddGroup_locUniformSpace T s S d
   have := P.isTopologicalRing_locUniformSpace T s S d
@@ -78,7 +79,7 @@ theorem fractions (P : PairOfDefinition A) (T : Finset A) (s : A)
   have key : toPresentationLimit (P := P) (powerBoundedSubring A) U ≫ e.hom =
       p.toCompletionLocObjHom := by
     unfold e
-    rw [presentationLimitRationalIso_hom,toPresentationLimit_comp_πToPresentation]
+    rw [presentationLimitRationalIso_hom, toPresentationLimit_comp_πToPresentation]
   have eq : (⟨P.toCompletionLoc T s S d, P.continuous_toCompletionLoc T s S d⟩ :
       TopCommRingCat.of A ⟶ TopCommRingCat.of (Completion S)) ≫ v =
       eqToHom (CompleteSeparatedTopCommRingCat.of_obj A).symm ≫
@@ -86,7 +87,7 @@ theorem fractions (P : PairOfDefinition A) (T : Finset A) (s : A)
     have hk := ((Iso.comp_inv_eq e).mpr key.symm).symm
     rw [hk, ObjectProperty.FullSubcategory.comp_hom,
       Presentation.toCompletionLocObjHom_hom]
-    simp only [Category.assoc,eqToHom_trans_assoc,eqToHom_refl,Category.id_comp]
+    simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
     rfl
   intro a
   rw [← P.toCompletionLoc_apply T s S d a]
@@ -112,14 +113,14 @@ theorem pullSection_scalar (a : A) :
       (fun _ h ↦ mem_powerBoundedSubring.mp h)) V
   have key : eqToHom (CompleteSeparatedTopCommRingCat.of_obj A).symm ≫
       (toPresentationLimit (P := Q) (powerBoundedSubring A) V ≫ m ≫ presentationLimitMap h).hom =
-      (⟨φ,hφ⟩ : TopCommRingCat.of A ⟶ TopCommRingCat.of R) ≫
+      (⟨φ, hφ⟩ : TopCommRingCat.of A ⟶ TopCommRingCat.of R) ≫
       eqToHom (CompleteSeparatedTopCommRingCat.of_obj R).symm ≫
         (toPresentationLimit (P := P) (powerBoundedSubring R) U).hom := by
     unfold m
     rw [toPresentationLimit_comp_presentationLimitComap_assoc,
       toPresentationLimit_comp_presentationLimitMap]
-    simp only [ObjectProperty.FullSubcategory.comp_hom,ObjectProperty.homMk_hom,
-      Category.assoc,eqToHom_trans_assoc,eqToHom_refl,Category.id_comp]
+    simp only [ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.homMk_hom,
+      Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
   exact congrArg (fun f ↦ f.val a) key
 end Pullback
 
@@ -136,7 +137,8 @@ is exactly U, allowing all stages after a given one. -/
 def approximants (i₀ : I) (U : Opens (Space R))
     (C : ∀ j, Opens (Space (D j)) → Prop) : Set (Sections P U) :=
   {x | ∃ j, i₀ ≤ j ∧ ∃ V ∈ spaRationalOpens (powerBoundedSubring (D j)),
-    C j V ∧ ∃ h : U = (Opens.map (spaComapTopHom (ι j) (hi j).continuous (plus (hi j).continuous))).obj V,
+    C j V ∧ ∃ h : U =
+    (Opens.map (spaComapTopHom (ι j) (hi j).continuous (plus (hi j).continuous))).obj V,
     x ∈ Set.range (pullSection P (Q j) (ι j) (hi j).continuous h.le)}
 
 variable [IsDirectedOrder I]
@@ -153,9 +155,9 @@ theorem later_dense (j : I) (hd : Dense (⋃ i, Set.range (ι i))) :
     Dense (⋃ i, ⋃ _ : j ≤ i, Set.range (ι i)) := by
   apply hd.mono
   rintro _ hx
-  obtain ⟨i,a,rfl⟩ := Set.mem_iUnion.mp hx
-  obtain ⟨k,hki,hkj⟩ := exists_ge_ge i j
-  exact Set.mem_iUnion₂.mpr ⟨k,hkj,t i k hki a,DFunLike.congr_fun (hcomp i k hki) a⟩
+  obtain ⟨i, a, rfl⟩ := Set.mem_iUnion.mp hx
+  obtain ⟨k, hki, hkj⟩ := exists_ge_ge i j
+  exact Set.mem_iUnion₂.mpr ⟨k, hkj, t i k hki a, DFunLike.congr_fun (hcomp i k hki) a⟩
 
 include hcomp hd in
 theorem dense_from_stage (i₀ i : I) (T : Finset (D i)) (s : D i)
@@ -167,10 +169,10 @@ theorem dense_from_stage (i₀ i : I) (T : Finset (D i)) (s : D i)
       (spaBasicOpen (powerBoundedSubring R) (T.image (ι i)) (ι i s)) C) := by
   let U := spaBasicOpen (powerBoundedSubring R) (T.image (ι i)) (ι i s)
   have hT' := IsTateRing.isOpen_map_of_isOpen (ι i) hT
-  rw [Ideal.map_span,← Finset.coe_image] at hT'
-  obtain ⟨hu,hf⟩ := fractions P _ (ι i s) hT'
+  rw [Ideal.map_span, ← Finset.coe_image] at hT'
+  obtain ⟨hu, hf⟩ := fractions P _ (ι i s) hT'
   let u : Sections P U := ↑hu.unit⁻¹
-  obtain ⟨j,hj,hj₀⟩ := exists_ge_ge i i₀
+  obtain ⟨j, hj, hj₀⟩ := exists_ge_ge i i₀
   have hd' := later_dense ι t hcomp j hd
   apply dense_iff_closure_eq.mpr
   apply Set.eq_univ_of_forall
@@ -178,23 +180,24 @@ theorem dense_from_stage (i₀ i : I) (T : Finset (D i)) (s : D i)
   have hm : x ∈ closure {x : Sections P U | ∃ n : ℕ, ∃ a,
       x * scalar P U (ι i s) ^ n = scalar P U a} := hf x
   refine closure_minimal ?_ isClosed_closure hm
-  rintro w ⟨n,a,ha⟩
+  rintro w ⟨n, a, ha⟩
   have eq : scalar P U a * u ^ n = w := by
-    rw [← ha,mul_assoc,← mul_pow,show scalar P U (ι i s) * u = 1 from hu.mul_val_inv,
-      one_pow,mul_one]
+    rw [← ha, mul_assoc, ← mul_pow, show scalar P U (ι i s) * u = 1 from hu.mul_val_inv,
+      one_pow, mul_one]
   rw [← eq]
   refine map_mem_closure (f := fun a ↦ scalar P U a * u ^ n)
     ((scalar_cont P U).mul (continuous_const (y := u ^ n))) (hd' a) ?_
   intro y hy
-  obtain ⟨k,hk,b,rfl⟩ := Set.mem_iUnion₂.mp hy
+  obtain ⟨k, hk, b, rfl⟩ := Set.mem_iUnion₂.mp hy
   let τ := t i k (hj.trans hk)
   have he : (ι k).comp τ = ι i := hcomp i k _
   let V := spaBasicOpen (powerBoundedSubring (D k)) (T.image τ) (τ s)
   have hV := IsTateRing.isOpen_map_of_isOpen τ hT
-  rw [Ideal.map_span,← Finset.coe_image] at hV
-  have h : U = (Opens.map (spaComapTopHom (ι k) (hi k).continuous (plus (hi k).continuous))).obj V := by
+  rw [Ideal.map_span, ← Finset.coe_image] at hV
+  have h : U = (Opens.map (spaComapTopHom (ι k) (hi k).continuous
+    (plus (hi k).continuous))).obj V := by
     unfold V U
-    rw [map_spaComapTopHom_obj_spaBasicOpen,Finset.image_image]
+    rw [map_spaComapTopHom_obj_spaBasicOpen, Finset.image_image]
     change _ = spaBasicOpen _ (T.image ((ι k).comp τ)) ((ι k).comp τ s)
     rw [he]
   let f := pullSection P (Q k) (ι k) (hi k).continuous h.le
@@ -204,13 +207,13 @@ theorem dense_from_stage (i₀ i : I) (T : Finset (D i)) (s : D i)
     apply hu.mul_left_cancel
     rw [show scalar P U (ι i s) * u = 1 from hu.mul_val_inv]
     change scalar P U (ι i s) * f v = 1
-    rw [← DFunLike.congr_fun he s,RingHom.comp_apply]
+    rw [← DFunLike.congr_fun he s, RingHom.comp_apply]
     rw [← pullSection_scalar P (Q k) (ι k) (hi k).continuous h.le]
     exact (map_mul f _ _).symm.trans ((congrArg f hv.mul_val_inv).trans (map_one f))
-  refine ⟨k,hj₀.trans hk,V,spaBasicOpen_mem_spaRationalOpens hV,hC k _,h,
-    scalar (Q k) V b * v ^ n,?_⟩
+  refine ⟨k, hj₀.trans hk, V, spaBasicOpen_mem_spaRationalOpens hV, hC k _, h,
+    scalar (Q k) V b * v ^ n, ?_⟩
   change f _ = scalar P U (ι k b) * _
-  rw [map_mul,map_pow,hfv]
+  rw [map_mul, map_pow, hfv]
   exact congrArg (· * u ^ n) (pullSection_scalar P (Q k) (ι k) (hi k).continuous h.le b)
 
 /-- On every rational open the actual images of rational sections from
@@ -223,15 +226,15 @@ def DenseSections : Prop :=
 include hcomp hd in
 theorem dense_sections (hdesc : Descends ι hi) : DenseSections ι hi := by
   intro P Q i₀ U hU
-  obtain ⟨i,V,hV,he⟩ := hdesc _ (mem_spaRationalOpens.mp hU)
-  obtain ⟨T,s,hT,rfl⟩ := mem_spaRationalFamily_iff.mp hV
+  obtain ⟨i, V, hV, he⟩ := hdesc _ (mem_spaRationalOpens.mp hU)
+  obtain ⟨T, s, hT, rfl⟩ := mem_spaRationalFamily_iff.mp hV
   have eq : U = (Opens.map (spaComapTopHom (ι i) (hi i).continuous
       (plus (hi i).continuous))).obj (spaBasicOpen (powerBoundedSubring (D i)) T s) := by
     apply SetLike.ext
     intro x
-    rw [Opens.mem_map,mem_spaBasicOpen]
+    rw [Opens.mem_map, mem_spaBasicOpen]
     exact Set.ext_iff.mp he.symm x
-  rw [eq,map_spaComapTopHom_obj_spaBasicOpen]
+  rw [eq, map_spaComapTopHom_obj_spaBasicOpen]
   exact dense_from_stage P Q ι hi t hcomp hd i₀ i T s hT _ (fun _ _ ↦ trivial)
 
 /-- Preimages of one fixed rational open along the tower already
@@ -248,11 +251,11 @@ include hcomp hd in
 theorem dense_pullbacks (ht : ∀ i j h, Continuous (t i j h)) :
     DensePullbacks ι hi t ht := by
   intro P Q i₀ i V hV
-  obtain ⟨T,s,hT,rfl⟩ := mem_spaRationalOpens_iff_exists_spaBasicOpen.mp hV
+  obtain ⟨T, s, hT, rfl⟩ := mem_spaRationalOpens_iff_exists_spaBasicOpen.mp hV
   rw [map_spaComapTopHom_obj_spaBasicOpen]
   apply dense_from_stage P Q ι hi t hcomp hd i₀ i T s hT
   intro j h
-  exact ⟨h,(map_spaComapTopHom_obj_spaBasicOpen _ _ _ _ _).symm⟩
+  exact ⟨h, (map_spaComapTopHom_obj_spaBasicOpen _ _ _ _ _).symm⟩
 
 end Tower
 
@@ -265,7 +268,7 @@ open TauCeti TauCeti.Huber Tilde
 of finite-stage rational models with dense images of sections. -/
 theorem dense_limit {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
     (p : ℕ) (c : K) [Fact p.Prime] [Fact (‖c‖ < 1)] [CharP K p] [PerfectRing K p]
-    (s : K) (hs : IsPseudoUniformizer s) (he : c = s^p) :
+    (s : K) (hs : IsPseudoUniformizer s) (he : c = s ^ p) :
     letI := stable_limit p c s hs he
     DenseSections (inclA p c) (inclA_embedding p c) := by
   have := stable_limit p c s hs he
@@ -273,7 +276,7 @@ theorem dense_limit {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K]
 
 theorem dense_pullbacks_limit {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K]
     [CompleteSpace K] (p : ℕ) (c : K) [Fact p.Prime] [Fact (‖c‖ < 1)]
-    [CharP K p] [PerfectRing K p] (s : K) (hs : IsPseudoUniformizer s) (he : c = s^p) :
+    [CharP K p] [PerfectRing K p] (s : K) (hs : IsPseudoUniformizer s) (he : c = s ^ p) :
     letI := stable_limit p c s hs he
     DensePullbacks (inclA p c) (inclA_embedding p c) (incl p c) (incl_continuous p c) := by
   have := stable_limit p c s hs he

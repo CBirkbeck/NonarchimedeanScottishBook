@@ -25,7 +25,7 @@ include hA hf hi in
 theorem embedding (i j : ℕ) (h : i ≤ j) : IsEmbedding (step f.toRingHom i j h) := by
   have := hA.isNoetherianRing
   have he := (hA.isClosedEmbedding_of_finite_injective f hf hi).isEmbedding
-  rw [step,RingHom.coe_pow]
+  rw [step, RingHom.coe_pow]
   generalize j - i = n
   induction n with
   | zero => exact IsEmbedding.id
@@ -35,19 +35,19 @@ variable [Nontrivial A]
 
 include hA in
 theorem reduction_nontrivial : Nontrivial Red := by
-  refine ⟨1,0,fun h ↦ ?_⟩
+  refine ⟨1, 0, fun h ↦ ?_⟩
   have hs := hA.mem_topologicallyNilpotentIdeal_iff_supSeminorm_lt_one.mp
     (Ideal.Quotient.eq_zero_iff_mem.mp
       (show Ideal.Quotient.mk (topologicallyNilpotentIdeal A) 1 = 0 by rw [map_one]; exact h))
-  rw [Subring.coe_one,← map_one (algebraMap K A),supSeminorm_algebraMap,norm_one] at hs
+  rw [Subring.coe_one, ← map_one (algebraMap K A), supSeminorm_algebraMap, norm_one] at hs
   exact lt_irrefl _ hs
 
 include hA in
 theorem reduction_char : CharP Red p := by
   have := reduction_nontrivial hA
   have : CharP 𝓀[K] p := Disc.residue_char p
-  rw [CharP.charP_iff_prime_eq_zero hp.out,← map_natCast (algebraMap 𝓀[K] Red),
-    CharP.cast_eq_zero 𝓀[K] p,map_zero]
+  rw [CharP.charP_iff_prime_eq_zero hp.out, ← map_natCast (algebraMap 𝓀[K] Red),
+    CharP.cast_eq_zero 𝓀[K] p, map_zero]
 
 /-- The test is independent of any auxiliary presentation of the affinoid. -/
 def Condition : Prop :=
@@ -82,12 +82,12 @@ theorem presentation :
     Presentation onPB (Analytic.inclusion (A := fun _ ↦ A) t e hπ) := by
   have := hA.isUniform
   refine ⟨fun i ↦ (Analytic.closed (A := fun _ ↦ A) t e hπ i).continuous,
-    fun i ↦ pb_embedding (Analytic.closed (A := fun _ ↦ A) t e hπ i),?_,
+    fun i ↦ pb_embedding (Analytic.closed (A := fun _ ↦ A) t e hπ i), ?_,
     Analytic.dense (A := fun _ ↦ A) t e hπ⟩
   intro i a
   have h := DFunLike.congr_fun
-    (Analytic.compatible (A := fun _ ↦ A) t e hπ i (i+1) (Nat.le_succ _)) a.val
-  rw [RingHom.comp_apply,step,Nat.add_sub_cancel_left,pow_one] at h
+    (Analytic.compatible (A := fun _ ↦ A) t e hπ i (i + 1) (Nat.le_succ _)) a.val
+  rw [RingHom.comp_apply, step, Nat.add_sub_cancel_left, pow_one] at h
   rw [AlgHom.coe_powerBoundedMap]
   exact h
 

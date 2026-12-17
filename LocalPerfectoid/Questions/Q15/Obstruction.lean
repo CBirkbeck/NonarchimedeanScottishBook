@@ -20,7 +20,7 @@ structure Obstruction (p : ℕ) (V : Type) [CommRing V] where
   high : ∀ i, ∃ k : ℕ, b ∣ a i ^ k
   ub : ∀ i, a i * u i = c
   lcm : ∀ x : V, (∀ n : ℕ, (∏ i ∈ Finset.range n, a i) ∣ x) ↔ c ∣ x
-  weighted : ∀ x : V, (∀ n : ℕ, (∏ i ∈ Finset.range n, a i ^ (p^(i+1))) ∣ x) ↔ b ∣ x
+  weighted : ∀ x : V, (∀ n : ℕ, (∏ i ∈ Finset.range n, a i ^ (p ^ (i + 1))) ∣ x) ↔ b ∣ x
   empty : ¬∃ x : V, ∀ n : ℕ, (∏ i ∈ Finset.range n, a i) ∣ x + ∑ i ∈ Finset.range n, u i
 
 end ScottishFifteen

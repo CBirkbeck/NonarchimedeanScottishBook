@@ -18,15 +18,15 @@ namespace Separation
 permutation. -/
 lemma order_mem_cycleType {X : Type} [DecidableEq X] [Fintype X] (g : Perm X)
     (hg : IsPrimePow (orderOf g)) : orderOf g ∈ g.cycleType := by
-  obtain ⟨q,m,hq,hm,he⟩ := (isPrimePow_nat_iff _).mp hg
-  obtain ⟨m,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hm.ne'
+  obtain ⟨q, m, hq, hm, he⟩ := (isPrimePow_nat_iff _).mp hg
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hm.ne'
   by_contra hn
-  have hd : orderOf g ∣ q^m := by
-    rw [← lcm_cycleType,Multiset.lcm_dvd]
+  have hd : orderOf g ∣ q ^ m := by
+    rw [← lcm_cycleType, Multiset.lcm_dvd]
     intro k hk
     have hk' := dvd_of_mem_cycleType hk
     rw [← he] at hk'
-    obtain ⟨j,hj,rfl⟩ := (Nat.dvd_prime_pow hq).mp hk'
+    obtain ⟨j, hj, rfl⟩ := (Nat.dvd_prime_pow hq).mp hk'
     have hne : j ≠ m + 1 := by
       rintro rfl
       exact hn (he ▸ hk)
@@ -53,21 +53,21 @@ theorem regular_cycleType {G : Type} [Group G] [DecidableEq G] [Fintype G] (g : 
     apply Nat.dvd_antisymm
     · rw [← orderOf_injective f hf]
       exact dvd_of_mem_cycleType hk
-    obtain ⟨c,t,h,hd,hc,hk'⟩ := mem_cycleType_iff.mp hk
+    obtain ⟨c, t, h, hd, hc, hk'⟩ := mem_cycleType_iff.mp hk
     have hc' : orderOf c = k := hc.orderOf.trans hk'
-    obtain ⟨x,hx,_⟩ := hc
+    obtain ⟨x, hx, _⟩ := hc
     have htx : t x = x := (hd x).resolve_left hx
-    have hx' : (f (g^k)) x = x := by
-      rw [map_pow,h,hd.commute.mul_pow,← hc',pow_orderOf_eq_one,one_mul]
+    have hx' : (f (g ^ k)) x = x := by
+      rw [map_pow, h, hd.commute.mul_pow, ← hc', pow_orderOf_eq_one, one_mul]
       exact pow_apply_eq_self_of_apply_eq_self htx _
     apply orderOf_dvd_of_pow_eq_one
-    exact mul_right_cancel (show g^k * x = 1 * x from hx'.trans (one_mul _).symm)
+    exact mul_right_cancel (show g ^ k * x = 1 * x from hx'.trans (one_mul _).symm)
   have H : (f g).cycleType = Multiset.replicate (f g).cycleType.card (orderOf g) :=
-    Multiset.eq_replicate.mpr ⟨rfl,he⟩
+    Multiset.eq_replicate.mpr ⟨rfl, he⟩
   have hm := sum_cycleType (f g)
-  rw [hd,Finset.card_univ,H,Multiset.sum_replicate,smul_eq_mul] at hm
+  rw [hd, Finset.card_univ, H, Multiset.sum_replicate, smul_eq_mul] at hm
   change (f g).cycleType = _
-  rw [← hm,Nat.mul_div_cancel _ (orderOf_pos g)]
+  rw [← hm, Nat.mul_div_cancel _ (orderOf_pos g)]
   exact H
 
 end Separation
@@ -78,7 +78,7 @@ namespace SwanObject
 variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A] [T2Space A]
     {p : ℕ} [hp : Fact p.Prime] [IsPerfectoidTateRing p A]
-    {w : powerBoundedSubring A} {hw : IsPseudoUniformizer (w:A)}
+    {w : powerBoundedSubring A} {hw : IsPseudoUniformizer (w : A)}
 
 /-- At level n it suffices to check, for each prime power k ≤ n, one
 permutation of n! letters consisting entirely of k-cycles. The larger
@@ -89,15 +89,15 @@ theorem finite_iff_regular :
         OperatorCase p w s := by
   constructor
   · intro h n k _ hk
-    obtain ⟨s,hs⟩ := (exists_with_cycleType_iff (Perm (Fin n))
+    obtain ⟨s, hs⟩ := (exists_with_cycleType_iff (Perm (Fin n))
       (m := Multiset.replicate (n.factorial / k) k)).mpr (by
-        refine ⟨?_,?_⟩
-        · rw [Fintype.card_perm,Fintype.card_fin,Multiset.sum_replicate,smul_eq_mul]
+        refine ⟨?_, ?_⟩
+        · rw [Fintype.card_perm, Fintype.card_fin, Multiset.sum_replicate, smul_eq_mul]
           exact Nat.div_mul_le_self _ _
         · intro a ha
           rw [(Multiset.mem_replicate.mp ha).2]
           exact hk.one_lt)
-    refine ⟨s,hs,?_⟩
+    refine ⟨s, hs, ?_⟩
     intro B _ _ _ _ _ _ hi hB
     have h' := (Ordered.finite_group_iff.mp
       (Ordered.symmetric_iff.mpr (finite_iff_symmetric.mp h))) (Perm (Perm (Fin n)))
@@ -110,11 +110,11 @@ theorem finite_iff_regular :
     simpa only [Fintype.card_fin] using
       (le_card_supportFinset_of_mem_cycleType (order_mem_cycleType g hg)).trans
         (Finset.card_le_univ _)
-  obtain ⟨s,hs,ht⟩ := H n _ hn hg
+  obtain ⟨s, hs, ht⟩ := H n _ hn hg
   apply OperatorCase.of_embedding (MulAction.toPermHom (Perm (Fin n)) (Perm (Fin n)))
     MulAction.toPerm_injective
   apply ht.of_conj
-  rw [isConj_iff_cycleType_eq,hs,regular_cycleType g,Fintype.card_perm,Fintype.card_fin]
+  rw [isConj_iff_cycleType_eq, hs, regular_cycleType g, Fintype.card_perm, Fintype.card_fin]
   exact fun he ↦ hg.one_lt.ne (orderOf_eq_one_iff.mpr he).symm
 
 end SwanObject

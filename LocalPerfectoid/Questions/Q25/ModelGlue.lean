@@ -26,7 +26,6 @@ variable {B C : Type} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
 local notation "F" => spaComapTopHom θ hθ hθp
 local notation "V⁻" => Functor.obj (Opens.map F)
 
-
 theorem restrict_coeff {U V : Opens (spa S.plus)} (h : U ≤ V) (b : B) :
     (presentationLimitMap (P := Q) h).hom.val (coeff S Q V b) = coeff S Q U b := by
   have eq := congrArg (fun f ↦ eqToHom (CompleteSeparatedTopCommRingCat.of_obj B).symm ≫ f.hom)
@@ -34,7 +33,8 @@ theorem restrict_coeff {U V : Opens (spa S.plus)} (h : U ≤ V) (b : B) :
   exact congrArg (fun f ↦ f.val b) eq
 
 theorem coeff_bijective : Bijective (coeff S Q ⊤) := by
-  have := isIso_toPresentationLimit_top (P := Q) S.plus S.isRingOfIntegralElements.isPowerBounded_of_mem
+  have := isIso_toPresentationLimit_top
+    (P := Q) S.plus S.isRingOfIntegralElements.isPowerBounded_of_mem
   exact (ConcreteCategory.bijective_of_isIso (toPresentationLimit (P := Q) S.plus ⊤)).comp
     (ConcreteCategory.bijective_of_isIso (eqToHom (CompleteSeparatedTopCommRingCat.of_obj B).symm))
 
@@ -53,11 +53,11 @@ theorem glue {I : Type} (U : I → Opens (spa S.plus)) (hc : ∀ x, ∃ i, x ∈
         forget _root_.TopCommRingCat) := by
     apply h₀.isSheafFor
     intro x _
-    obtain ⟨i,hi⟩ := hc x
-    exact ⟨U i,homOfLE le_top,Sieve.ofArrows_mk _ _ i,hi⟩
-  obtain ⟨a,ha,hu⟩ := (isSheafFor_ofArrows_iff_existsUnique_presentationLimitMap Q _).mp h₁ s h
-  obtain ⟨b,rfl⟩ := (coeff_bijective S Q).2 a
-  refine ⟨b,fun i ↦ ?_,fun c h' ↦ (coeff_bijective S Q).1 (hu _ fun i ↦ ?_)⟩
+    obtain ⟨i, hi⟩ := hc x
+    exact ⟨U i, homOfLE le_top, Sieve.ofArrows_mk _ _ i, hi⟩
+  obtain ⟨a, ha, hu⟩ := (isSheafFor_ofArrows_iff_existsUnique_presentationLimitMap Q _).mp h₁ s h
+  obtain ⟨b, rfl⟩ := (coeff_bijective S Q).2 a
+  refine ⟨b, fun i ↦ ?_, fun c h' ↦ (coeff_bijective S Q).1 (hu _ fun i ↦ ?_)⟩
   · exact (restrict_coeff S Q le_top b).symm.trans (ha i)
   · exact (restrict_coeff S Q le_top c).trans (h' i)
 
@@ -86,17 +86,17 @@ theorem global_lift [IsStablyUniform C] (hr : IsSheafyForEveryPresentation R.plu
     have hi : V⁻ (V i ⊓ V j) ≤ V⁻ (V i) := fun _ hu ↦ hu.1
     have hj : V⁻ (V i ⊓ V j) ≤ V⁻ (V j) := fun _ hu ↦ hu.2
     rw [restrict_sectionMap R S hs W Q hQ θ hθ hθp inf_le_left (s i) hi,
-      restrict_sectionMap R S hs W Q hQ θ hθ hθp inf_le_right (s j) hj,h,h,
-      restrict_coeff,restrict_coeff]
-  obtain ⟨c,hc,-⟩ := glue R hr W hW V (fun i ↦ ⟨i,hx i⟩) s hh
-  refine ⟨c,?_⟩
+      restrict_sectionMap R S hs W Q hQ θ hθ hθp inf_le_right (s j) hj, h, h,
+      restrict_coeff, restrict_coeff]
+  obtain ⟨c, hc, -⟩ := glue R hr W hW V (fun i ↦ ⟨i, hx i⟩) s hh
+  refine ⟨c, ?_⟩
   let U := fun i ↦ V⁻ (V i)
-  obtain ⟨_,_,hu⟩ := glue S hs Q hQ U (fun y ↦ ⟨F y,hx (F y)⟩)
-    (fun i ↦ coeff S Q (U i) b) (by intro i j;rw [restrict_coeff,restrict_coeff])
+  obtain ⟨_, _, hu⟩ := glue S hs Q hQ U (fun y ↦ ⟨F y, hx (F y)⟩)
+    (fun i ↦ coeff S Q (U i) b) (by intro i j; rw [restrict_coeff, restrict_coeff])
   refine (hu _ ?_).trans (hu b (fun _ ↦ rfl)).symm
   intro i
   unfold U
-  rw [←sectionMap_coeff R S hs W Q hQ θ hθ hθp,hc,h]
+  rw [← sectionMap_coeff R S hs W Q hQ θ hθ hθp, hc, h]
 
 end ScottishTwentyFive.Eventual.Model
 end

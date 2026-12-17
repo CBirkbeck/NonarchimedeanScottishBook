@@ -433,7 +433,7 @@ strictness of the quotient cut.
 
 The Lean proof applies this to the simultaneous ideal $(gX_i-f_i)$ in
 restricted series. Exactness before quotienting follows from
-`StrictCut.series_cut`. In `Analytic.graph_good.descend`, closed ideals
+`StrictCut.series_cut`. In `Analytic.GraphGood.descend`, closed ideals
 and uniform quotients on the two sides, and a closed ideal with vanishing
 first Koszul homology on the overlap, imply a closed ideal and uniform
 quotient on the base.

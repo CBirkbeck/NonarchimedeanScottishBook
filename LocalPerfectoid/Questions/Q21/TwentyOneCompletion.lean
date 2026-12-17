@@ -51,11 +51,11 @@ scoped instance tate : IsTateRing (B p c) := IsTateRing.of_normedAlgebra K _
 theorem pmul : IsPowMul (‖·‖ : B p c → ℝ) := fun x {_} _ ↦ norm_pow x _
 
 scoped instance uniform : IsUniform (B p c) := by
-  obtain ⟨π,hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := B p c)
+  obtain ⟨π, hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := B p c)
   exact IsUniform.of_isPowMul hπ (pmul p c)
 
 theorem integral_iff (x : B p c) : x ∈ powerBoundedSubring (B p c) ↔ ‖x‖ ≤ 1 := by
-  obtain ⟨π,hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := B p c)
+  obtain ⟨π, hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := B p c)
   exact mem_powerBoundedSubring.trans (hπ.isPowerBounded_iff_norm_le_one (pmul p c))
 
 /-- The image of the coordinate at level i. -/
@@ -75,21 +75,20 @@ scoped instance domain : IsDomain (B p c) := by
     constructor
     intro x y h
     have he := congrArg norm h
-    rw [norm_mul,norm_zero,mul_eq_zero,norm_eq_zero,norm_eq_zero] at he
+    rw [norm_mul, norm_zero, mul_eq_zero, norm_eq_zero, norm_eq_zero] at he
     exact he
-  have : Nontrivial (B p c) := ⟨1,0,norm_ne_zero_iff.mp (norm_one.trans_ne one_ne_zero)⟩
+  have : Nontrivial (B p c) := ⟨1, 0, norm_ne_zero_iff.mp (norm_one.trans_ne one_ne_zero)⟩
   exact NoZeroDivisors.to_isDomain _
 
 scoped instance char [CharP K p] : CharP (B p c) p :=
   (CharP.charP_iff_prime_eq_zero hp.out).mpr (by
     rw [← map_natCast (scalar p c), CharP.cast_eq_zero, map_zero])
 
-
 @[simp] theorem norm_scalar (a : K) : ‖scalar p c a‖ = ‖a‖ :=
   (Completion.norm_coe _).trans (norm_const p c a)
 
 theorem transition_Z (i : ℕ) :
-    Z p c (i+1)^p - scalar p c c * Z p c (i+1) = Z p c i := by
+    Z p c (i + 1) ^ p - scalar p c c * Z p c (i + 1) = Z p c i := by
   unfold Z scalar
   rw [RingHom.comp_apply, ← map_pow, ← map_mul, ← map_sub, step_eq]
 
@@ -99,11 +98,11 @@ theorem dense_Z :
   have h : Subring.closure (Set.range (algebraMap K (B₀ p c)) ∪ Set.range (z p c)) ≤
       U.comap Completion.coeRingHom := by
     apply Subring.closure_le.mpr
-    rintro _ (⟨a,rfl⟩|⟨i,rfl⟩)
-    · exact Subring.subset_closure (Or.inl ⟨a,rfl⟩)
-    · exact Subring.subset_closure (Or.inr ⟨i,rfl⟩)
+    rintro _ (⟨a, rfl⟩ | ⟨i, rfl⟩)
+    · exact Subring.subset_closure (Or.inl ⟨a, rfl⟩)
+    · exact Subring.subset_closure (Or.inr ⟨i, rfl⟩)
   apply Completion.denseRange_coe.mono
-  rintro _ ⟨a,rfl⟩
+  rintro _ ⟨a, rfl⟩
   exact h (by rw [z_generates]; trivial)
 
 variable [CompleteSpace K]
@@ -121,7 +120,7 @@ abbrev A := Ramified p (Z p c 0)
 /-- The complete ramified algebra has perfectoid residue fields at all points
 and fails perfectoidness at the specified prime. -/
 theorem counterexample [CharP K p] [PerfectRing K p]
-    (s : K) (hs : IsPseudoUniformizer s) (he : c = s^p) :
+    (s : K) (hs : IsPseudoUniformizer s) (he : c = s ^ p) :
     (¬ IsPerfectoidTateRing p (A p c)) ∧
     ∀ v : spa (powerBoundedSubring (A p c)),
       letI := (isAnalyticPoint_of_isTateRing v.val).isTateRing_residueFieldCompletion

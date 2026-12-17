@@ -41,7 +41,7 @@ theorem sum_lift {D S K I J : Type} [CommRing D] [CommRing S] [Field K]
     simp only [Finset.sum_apply]
     exact h d
   have hx := congrArg (Finsupp.linearCombination K (fun a : S →+* K ↦ a x)) hw
-  simpa only [map_sum,Finsupp.linearCombination_single,one_smul] using hx
+  simpa only [map_sum, Finsupp.linearCombination_single, one_smul] using hx
 
 open TensorProduct
 
@@ -62,13 +62,13 @@ theorem enumerate_trace (K T : Type) [Field K] [IsAlgClosed K] [CommRing T]
   let I := Σ q : PrimeSpectrum T, Fin (n q)
   have hcard : Fintype.card I = Module.finrank K T := by
     rw [e.toLinearEquiv.finrank_eq, Module.finrank_pi_fintype]
-    simp [I,n,E,Fintype.card_sigma]
+    simp [I, n, E, Fintype.card_sigma]
   let b := Fintype.equivFinOfCardEq hcard
   let a (q : PrimeSpectrum T) : K ≃ₐ[K] (T ⧸ q.asIdeal) :=
     AlgEquiv.ofBijective (Algebra.ofId K _) IsAlgClosed.algebraMap_bijective_of_isIntegral
   let c (q : PrimeSpectrum T) : T →ₐ[K] K :=
     (a q).symm.toAlgHom.comp (Ideal.Quotient.mkₐ K q.asIdeal)
-  refine ⟨fun i ↦ c (b.symm i).1,fun x ↦ ?_⟩
+  refine ⟨fun i ↦ c (b.symm i).1, fun x ↦ ?_⟩
   have hc (q : PrimeSpectrum T) : x - algebraMap K T (c q x) ∈ q.asIdeal := by
     apply Ideal.Quotient.eq.mp
     change Ideal.Quotient.mkₐ K q.asIdeal x =
@@ -77,7 +77,7 @@ theorem enumerate_trace (K T : Type) [Field K] [IsAlgClosed K] [CommRing T]
     exact ((a q).apply_symm_apply (Ideal.Quotient.mkₐ K q.asIdeal x)).symm
   rw [IsArtinianRing.trace_eq_sum_of_sub_mem x _ hc,
     ← Equiv.sum_comp b (fun i ↦ c (b.symm i).1 x)]
-  simp [I,Fintype.sum_sigma,n,E]
+  simp [I, Fintype.sum_sigma, n, E]
 
 theorem enumerate_over (hS : Subintegral (algebraMap D S))
     {K : Type} [Field K] [IsAlgClosed K] (f : A →+* K) :
@@ -86,7 +86,7 @@ theorem enumerate_over (hS : Subintegral (algebraMap D S))
       (∀ x, f (Algebra.trace A D x) = ∑ i, u i (algebraMap D S x)) := by
   have : Nontrivial A := f.domain_nontrivial
   let _ := f.toAlgebra
-  obtain ⟨v,hv⟩ : ∃ v : Fin (Module.finrank A D) → K ⊗[A] D →ₐ[K] K,
+  obtain ⟨v, hv⟩ : ∃ v : Fin (Module.finrank A D) → K ⊗[A] D →ₐ[K] K,
       ∀ x, Algebra.trace K (K ⊗[A] D) x = ∑ i, v i x := by
     have he : Module.finrank K (K ⊗[A] D) = Module.finrank A D := Module.finrank_baseChange
     rw [← he]
@@ -94,17 +94,16 @@ theorem enumerate_over (hS : Subintegral (algebraMap D S))
   let r (i : Fin (Module.finrank A D)) := (v i).toRingHom.comp
     (Algebra.TensorProduct.includeRight : D →ₐ[A] K ⊗[A] D).toRingHom
   choose u hu using fun i ↦ (hS.lift (fun x y h ↦ SwanAscent.field_root x y h) (r i)).exists
-  refine ⟨u,fun i ↦ RingHom.ext fun a ↦ ?_,fun x ↦ ?_⟩
+  refine ⟨u, fun i ↦ RingHom.ext fun a ↦ ?_, fun x ↦ ?_⟩
   · rw [RingHom.comp_apply, IsScalarTower.algebraMap_apply A D S]
     rw [show u i (algebraMap D S (algebraMap A D a)) = r i (algebraMap A D a) from
       DFunLike.congr_fun (hu i) _]
     change v i (Algebra.TensorProduct.includeRight (algebraMap A D a)) = _
-    rw [AlgHom.commutes,IsScalarTower.algebraMap_apply A K,AlgHom.commutes]
+    rw [AlgHom.commutes, IsScalarTower.algebraMap_apply A K, AlgHom.commutes]
     rfl
   · change algebraMap A K _ = _
     rw [← TauCeti.Algebra.trace_baseChange_tmul, hv]
     exact Finset.sum_congr rfl fun i _ ↦ (DFunLike.congr_fun (hu i) x).symm
-
 
 omit [Module.Finite A D] [Module.Free A D] [IsScalarTower A D S] in
 /-- Trace descent from a single simultaneous collection of characters over
@@ -125,19 +124,19 @@ theorem trace_descend (hS : Subintegral (algebraMap D S))
   have ht (x : S) : ∃ a, algebraMap A C a = ∑ i, u i x := by
     apply Descent.geometric hi ha hf
     intro K _ _ f g h
-    rw [map_sum,map_sum]
+    rw [map_sum, map_sum]
     apply sum_lift hS (fun i ↦ f.comp (u i).toRingHom) (fun i ↦ g.comp (u i).toRingHom)
     intro y
-    simpa only [RingHom.comp_apply,hu,map_sum,AlgHom.toRingHom_eq_coe,AlgHom.coe_toRingHom]
+    simpa only [RingHom.comp_apply, hu, map_sum, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
       using DFunLike.congr_fun h (Algebra.trace A D y)
   choose t ht using ht
   let L : S →ₗ[A] A :=
     { toFun := t
-      map_add' := fun x y ↦ hi (by simp only [ht,map_add,Finset.sum_add_distrib])
+      map_add' := fun x y ↦ hi (by simp only [ht, map_add, Finset.sum_add_distrib])
       map_smul' := fun a x ↦ hi (by
         change algebraMap A C (t (a • x)) = algebraMap A C (a * t x)
-        simp only [ht,map_mul,AlgHom.commutes,Algebra.smul_def,Finset.mul_sum]) }
-  refine ⟨L,fun x ↦ hi ((ht _).trans (hu x).symm),?_,?_⟩
+        simp only [ht, map_mul, AlgHom.commutes, Algebra.smul_def, Finset.mul_sum]) }
+  refine ⟨L, fun x ↦ hi ((ht _).trans (hu x).symm), ?_, ?_⟩
   · intro O _ _ _ _ x hx
     let _ := ((algebraMap A C).comp (algebraMap O A)).toAlgebra
     have : IsScalarTower O A C := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
@@ -146,17 +145,17 @@ theorem trace_descend (hS : Subintegral (algebraMap D S))
     rw [ht]
     exact IsIntegral.sum _ fun i _ ↦ hx.map (u i)
   · intro K _ _ f
-    obtain ⟨v,hv⟩ := (algebraMap A C).exists_ringHom_comp_eq_of_isIntegral f
+    obtain ⟨v, hv⟩ := (algebraMap A C).exists_ringHom_comp_eq_of_isIntegral f
       (fun x ↦ Algebra.IsIntegral.isIntegral x) (by
         intro a ha
         have he := hi ((RingHom.mem_ker.mp ha).trans (map_zero _).symm)
         rw [he]
         exact Ideal.zero_mem _)
-    refine ⟨fun i ↦ v.comp (u i).toRingHom,fun i ↦ RingHom.ext fun a ↦ ?_,fun x ↦ ?_⟩
+    refine ⟨fun i ↦ v.comp (u i).toRingHom, fun i ↦ RingHom.ext fun a ↦ ?_, fun x ↦ ?_⟩
     · change v (u i (algebraMap A S a)) = f a
       rw [AlgHom.commutes]
       exact DFunLike.congr_fun hv a
-    · rw [← hv,RingHom.comp_apply,show algebraMap A C (L x) = _ from ht x,map_sum]
+    · rw [← hv, RingHom.comp_apply, show algebraMap A C (L x) = _ from ht x, map_sum]
       rfl
 
 /-- The ordinary trace extends through every subintegral enlargement of
@@ -179,7 +178,7 @@ theorem trace_lift (hS : Subintegral (algebraMap D S))
     intro x y h
     apply SwanAscent.faithful
     funext Q
-    let q : PrimeSpectrum A := ⟨Q.val,Q.property⟩
+    let q : PrimeSpectrum A := ⟨Q.val, Q.property⟩
     have : q.asIdeal.IsPrime := q.isPrime
     exact (algebraMap q.asIdeal.ResidueField (K q)).injective
       (congrArg (fun z : C ↦ z.val q) h)

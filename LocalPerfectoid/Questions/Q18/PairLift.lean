@@ -26,21 +26,21 @@ theorem continuous_of_levels (g : Col σ hi hπ →+* B)
   have hn : IsTopologicallyNilpotent (g (unit σ hi hπ)) :=
     hπ.isTopologicallyNilpotent.map (hg 0)
   have hb (x : lattice σ hi hπ) : g x ∈ powerBoundedSubring B := by
-    obtain ⟨i,a,ha,he⟩ := (lattice_iff σ hi hπ _).mp x.property
-    rw [←he]
+    obtain ⟨i, a, ha, he⟩ := (lattice_iff σ hi hπ _).mp x.property
+    rw [← he]
     exact mem_powerBoundedSubring.mpr
       ((mem_powerBoundedSubring.mp ha).map_of_isTateRing (hg i).continuousAt)
   apply continuous_of_continuousAt_zero
-  rw [ContinuousAt,map_zero]
+  rw [ContinuousAt, map_zero]
   intro U hU
-  obtain ⟨n,hn'⟩ := IsUniform.isBounded_powerBoundedSubring.exists_pow_mul_subset hn hU
+  obtain ⟨n, hn'⟩ := IsUniform.isBounded_powerBoundedSubring.exists_pow_mul_subset hn hU
   rw [Filter.mem_map]
-  refine (basis σ hi hπ).mem_iff.mpr ⟨n,trivial,?_⟩
+  refine (basis σ hi hπ).mem_iff.mpr ⟨n, trivial, ?_⟩
   intro y hy
-  obtain ⟨x,hx⟩ := mem_awayNhd.mp hy
-  change (unit σ hi hπ : Col σ hi hπ)^n * x.val = y at hx
+  obtain ⟨x, hx⟩ := mem_awayNhd.mp hy
+  change (unit σ hi hπ : Col σ hi hπ) ^ n * x.val = y at hx
   change g y ∈ U
-  rw [←hx,map_mul,map_pow]
+  rw [← hx, map_mul, map_pow]
   exact hn' (Set.mul_mem_mul (Set.mem_singleton _) (hb x))
 
 variable (S : ∀ i, Pair (A i))
@@ -62,9 +62,9 @@ theorem limitPair_lift (f : ∀ i, (S i).Hom D)
         (f i).continuous_toRingHom
       map_mem_plus := by
         intro x hx
-        obtain ⟨i,a,ha,rfl⟩ := plus_repr σ hi hπ S hs x hx
+        obtain ⟨i, a, ha, rfl⟩ := plus_repr σ hi hπ S hs x hx
         exact (f i).map_mem_plus a ha }
-  refine ⟨G.extension,?_,?_⟩
+  refine ⟨G.extension, ?_, ?_⟩
   · intro i
     apply Pair.Hom.ext
     erw [Pair.Hom.toRingHom_comp]
@@ -75,10 +75,10 @@ theorem limitPair_lift (f : ∀ i, (S i).Hom D)
     apply Pair.Hom.ext
     apply RingHom.ext
     intro x
-    obtain ⟨i,a,rfl⟩ := repr σ hi hπ x
+    obtain ⟨i, a, rfl⟩ := repr σ hi hπ x
     have hl := congrArg Pair.Hom.toRingHom (hF i)
     erw [Pair.Hom.toRingHom_comp] at hl
-    erw [Pair.Hom.toRingHom_comp,Pair.Hom.toRingHom_completionHom]
+    erw [Pair.Hom.toRingHom_comp, Pair.Hom.toRingHom_completionHom]
     exact DFunLike.congr_fun hl a
 
 end ScottishEighteen.Analytic

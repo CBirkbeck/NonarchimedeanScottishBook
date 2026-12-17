@@ -40,7 +40,7 @@ theorem right_bc [Algebra A D] [Algebra A B] (l : D →ₐ[A] B) :
   apply RingHom.ext
   intro x
   change bc R l ((1 : D) ⊗ₜ[A] x) = (1 : B) ⊗ₜ[A] x
-  rw [bc_tmul,map_one]
+  rw [bc_tmul, map_one]
 
 theorem descend (σ : A →+* D) (g : R) (fs : List R)
     {l : D →+* B} {r : D →+* C} {p : B →+* E} {q : C →+* E}
@@ -89,7 +89,6 @@ theorem descend (σ : A →+* D) (g : R) (fs : List R)
       (continuous_bc R H.cp) (continuous_bc R H.cq)
   exact Steps.descend g fs ht (rightIn A R D) (rightIn A R B) (rightIn A R C) (rightIn A R E)
     (right_bc L) (right_bc S) (right_bc P) (right_bc Q) hB hC hE
-
 
 end ScottishTwentyOne.TameRoot
 end

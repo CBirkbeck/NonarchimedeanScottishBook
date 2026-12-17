@@ -81,7 +81,7 @@ theorem lift_comp (f : B ⟶ C) : (lift S f).comp (baseMap S B) = baseMap S C :=
 
 def adicMap (f : B ⟶ C) : adic S C ⟶ adic S B :=
   Over.homMk (comapOfPair (sheafy S B) (sheafy S C) (lift S f)) (by
-    rw [adic_hom,adic_hom,← comapOfPair_comp,lift_comp])
+    rw [adic_hom, adic_hom, ← comapOfPair_comp, lift_comp])
 
 theorem adicMap_left (f : B ⟶ C) :
     (adicMap S f).left = comapOfPair (sheafy S B) (sheafy S C) (lift S f) :=
@@ -94,30 +94,30 @@ def realize : (CommAlgCat.FiniteEtale.{0} A)ᵒᵖ ⥤ Over (overBase S) where
     apply Over.OverMorphism.ext
     have e : lift S (𝟙 X.unop) = Pair.Hom.id (pair S X.unop) := by
       apply Pair.Hom.ext
-      rw [lift,Pair.finiteAlgebra.lift_toRingHom,Pair.Hom.toRingHom_id]
+      rw [lift, Pair.finiteAlgebra.lift_toRingHom, Pair.Hom.toRingHom_id]
       rfl
-    rw [adicMap_left,Over.id_left]
+    rw [adicMap_left, Over.id_left]
     change comapOfPair _ _ (lift S (𝟙 X.unop)) = _
-    rw [e,comapOfPair_id]
+    rw [e, comapOfPair_id]
     rfl
   map_comp {X Y Z} f g := by
     apply Over.OverMorphism.ext
     have e : lift S (g.unop ≫ f.unop) = (lift S f.unop).comp (lift S g.unop) := by
       apply Pair.Hom.ext
-      simp only [lift,Pair.Hom.toRingHom_comp,Pair.finiteAlgebra.lift_toRingHom]
+      simp only [lift, Pair.Hom.toRingHom_comp, Pair.finiteAlgebra.lift_toRingHom]
       rfl
-    rw [adicMap_left,Over.comp_left,adicMap_left,adicMap_left,← comapOfPair_comp]
-    rw [unop_comp,e]
+    rw [adicMap_left, Over.comp_left, adicMap_left, adicMap_left, ← comapOfPair_comp]
+    rw [unop_comp, e]
 
 instance : (realize S).Faithful where
   map_injective {X Y} f g he := by
     have h : (adicMap S f.unop).left = (adicMap S g.unop).left :=
       congrArg Over.Hom.left he
-    rw [adicMap_left,adicMap_left] at h
+    rw [adicMap_left, adicMap_left] at h
     have he' := congrArg (ofPairHomEquiv (sheafy S Y.unop) (sheafy S X.unop)) h
-    rw [ofPairHomEquiv_comapOfPair,ofPairHomEquiv_comapOfPair] at he'
+    rw [ofPairHomEquiv_comapOfPair, ofPairHomEquiv_comapOfPair] at he'
     have hφ := congrArg Pair.Hom.toRingHom he'
-    simp only [lift,Pair.finiteAlgebra.lift_toRingHom] at hφ
+    simp only [lift, Pair.finiteAlgebra.lift_toRingHom] at hφ
     apply Quiver.Hom.unop_inj
     apply InducedCategory.hom_ext
     apply CommAlgCat.hom_ext
@@ -130,20 +130,20 @@ instance : (realize S).Full where
     have hw : ψ.comp (baseMap S Y.unop) = baseMap S X.unop := by
       let h := isSheafyForEveryPresentation_of_isStablyUniform S.isRingOfIntegralElements
       have e := congrArg (ofPairHomEquiv h (sheafy S X.unop)) (Over.w f)
-      rw [adic_hom,adic_hom,ofPairHomEquiv_comp,ofPairHomEquiv_comapOfPair,
+      rw [adic_hom, adic_hom, ofPairHomEquiv_comp, ofPairHomEquiv_comapOfPair,
         ofPairHomEquiv_comapOfPair] at e
       exact e
     let χ := baseMap S X.unop
     let e := Pair.finiteAlgebra.homEquiv (B := Y.unop.obj) χ
       (Pair.finiteAlgebra.algebraHom_toRingHom _ _)
-    let g : Y.unop ⟶ X.unop := ObjectProperty.homMk (CommAlgCat.ofHom (e ⟨ψ,hw⟩))
+    let g : Y.unop ⟶ X.unop := ObjectProperty.homMk (CommAlgCat.ofHom (e ⟨ψ, hw⟩))
     have h : lift S g = ψ := by
-      change Pair.finiteAlgebra.lift χ _ (e ⟨ψ,hw⟩) = ψ
+      change Pair.finiteAlgebra.lift χ _ (e ⟨ψ, hw⟩) = ψ
       rw [← Pair.finiteAlgebra.homEquiv_symm_apply]
-      exact congrArg Subtype.val (e.symm_apply_apply ⟨ψ,hw⟩)
-    refine ⟨g.op,Over.OverMorphism.ext ?_⟩
+      exact congrArg Subtype.val (e.symm_apply_apply ⟨ψ, hw⟩)
+    refine ⟨g.op, Over.OverMorphism.ext ?_⟩
     change (adicMap S g).left = f.left
-    rw [adicMap_left,h]
+    rw [adicMap_left, h]
     exact comapOfPair_ofPairHomEquiv _ _ _
 
 /-- The full subcategory of the over category, including isomorphic objects. -/
@@ -153,12 +153,13 @@ def equivalence : (CommAlgCat.FiniteEtale.{0} A)ᵒᵖ ≌ Covers S :=
   (realize S).toEssImage.asEquivalence
 
 theorem etale_cover (Y : Covers S) : AdicSpace.IsFiniteEtale Y.obj.hom := by
-  obtain ⟨X,⟨e⟩⟩ := Y.property
+  obtain ⟨X, ⟨e⟩⟩ := Y.property
   rw [← Over.w e.inv]
   exact (MorphismProperty.cancel_left_of_respectsIso
     (@AdicSpace.IsFiniteEtale) _ _).mpr (etale S X.unop)
 
-theorem includes_aux (C : CommAlgCat.FiniteEtale A) {D : Type} [CommRing D] [TopologicalSpace D] [IsTopologicalRing D]
+theorem includes_aux (C : CommAlgCat.FiniteEtale A) {D : Type} [CommRing D] [TopologicalSpace D]
+    [IsTopologicalRing D]
     [IsHuberRing D] {T : Pair D} (hT : IsSheafyForEveryPresentation T.plus)
     (φ : S.Hom T) (hφ : φ.IsFiniteEtale)
     (i : C.obj →+* D) (j : D →+* C.obj)
@@ -167,28 +168,28 @@ theorem includes_aux (C : CommAlgCat.FiniteEtale A) {D : Type} [CommRing D] [Top
     (hij : i.comp j = RingHom.id D) (hji : j.comp i = RingHom.id C.obj) :
     (realize S).essImage (Over.mk (comapOfPair
       (isSheafyForEveryPresentation_of_isStablyUniform S.isRingOfIntegralElements) hT φ)) := by
-  obtain ⟨u,hu⟩ := (Pair.finiteAlgebra.isFiniteEtale_algebraHom S C.obj).exists_hom φ i hi
-  obtain ⟨v,hv⟩ := hφ.exists_hom (baseMap S C) j hj
+  obtain ⟨u, hu⟩ := (Pair.finiteAlgebra.isFiniteEtale_algebraHom S C.obj).exists_hom φ i hi
+  obtain ⟨v, hv⟩ := hφ.exists_hom (baseMap S C) j hj
   have huv : u.comp v = Pair.Hom.id T := by
     apply Pair.Hom.ext
-    rw [Pair.Hom.toRingHom_comp,hu,hv,Pair.Hom.toRingHom_id]
+    rw [Pair.Hom.toRingHom_comp, hu, hv, Pair.Hom.toRingHom_id]
     exact hij
   have hvu : v.comp u = Pair.Hom.id (pair S C) := by
     apply Pair.Hom.ext
-    rw [Pair.Hom.toRingHom_comp,hu,hv,Pair.Hom.toRingHom_id]
+    rw [Pair.Hom.toRingHom_comp, hu, hv, Pair.Hom.toRingHom_id]
     exact hji
   have hc : v.comp φ = baseMap S C := by
     apply Pair.Hom.ext
-    rw [Pair.Hom.toRingHom_comp,hv,hj]
+    rw [Pair.Hom.toRingHom_comp, hv, hj]
   let e : ofPair (pair S C) (sheafy S C) ≅ ofPair T hT :=
     { hom := comapOfPair hT (sheafy S C) v
       inv := comapOfPair (sheafy S C) hT u
-      hom_inv_id := by rw [← comapOfPair_comp,hvu,comapOfPair_id]
-      inv_hom_id := by rw [← comapOfPair_comp,huv,comapOfPair_id] }
-  refine ⟨op C,⟨Over.isoMk e ?_⟩⟩
+      hom_inv_id := by rw [← comapOfPair_comp, hvu, comapOfPair_id]
+      inv_hom_id := by rw [← comapOfPair_comp, huv, comapOfPair_id] }
+  refine ⟨op C, ⟨Over.isoMk e ?_⟩⟩
   change comapOfPair hT (sheafy S C) v ≫ comapOfPair
     (isSheafyForEveryPresentation_of_isStablyUniform S.isRingOfIntegralElements) hT φ = _
-  rw [← comapOfPair_comp,hc]
+  rw [← comapOfPair_comp, hc]
   rfl
 
 /-- This category contains the spectrum of *every* finite étale Huber
@@ -201,11 +202,11 @@ theorem includes {D : Type} [CommRing D] [TopologicalSpace D] [IsTopologicalRing
   let := φ.toRingHom.toAlgebra
   have hf : Module.Finite A D := hφ.finite
   have he : Algebra.Etale A D := RingHom.etale_algebraMap.mp hφ.etale
-  let C : CommAlgCat.FiniteEtale A := ⟨CommAlgCat.of A D,hf,he⟩
+  let C : CommAlgCat.FiniteEtale A := ⟨CommAlgCat.of A D, hf, he⟩
   apply includes_aux S C hT φ hφ (RingHom.id D) (RingHom.id D)
-  · rw [baseMap,Pair.finiteAlgebra.algebraHom_toRingHom]
+  · rw [baseMap, Pair.finiteAlgebra.algebraHom_toRingHom]
     rfl
-  · rw [baseMap,Pair.finiteAlgebra.algebraHom_toRingHom]
+  · rw [baseMap, Pair.finiteAlgebra.algebraHom_toRingHom]
     rfl
   · rfl
   · rfl
@@ -225,7 +226,8 @@ theorem cont_aut {C D : Type*} [Category* C] [Category* D]
 def autEquiv {C D : Type*} [Category* C] [Category* D]
     (G : C ⥤ D) [G.IsEquivalence] (F : D ⥤ FintypeCat.{0}) :
     Aut F ≃ₜ* Aut (G ⋙ F) where
-  __ := (Functor.FullyFaithful.ofFullyFaithful ((Functor.whiskeringLeft _ _ _).obj G)).autMulEquivOfFullyFaithful F
+  __ := (Functor.FullyFaithful.ofFullyFaithful
+    ((Functor.whiskeringLeft _ _ _).obj G)).autMulEquivOfFullyFaithful F
   continuous_toFun := cont_aut G F
   continuous_invFun := Continuous.continuous_symm_of_equiv_compact_to_t2
     (f := ((Functor.FullyFaithful.ofFullyFaithful
@@ -260,7 +262,7 @@ def classification : Covers S ≌ ContAction FintypeCat.{0} (Aut (geometricFibre
 automorphisms of the geometric fibre functor. -/
 theorem classification_action (Y : Covers S) (g : Aut (geometricFibre S x)) :
     (((classification S x).functor.obj Y).obj.ρ g).asHom = g.asIso.hom.app Y := by
-  obtain ⟨h,rfl⟩ := (monodromy S x).surjective g
+  obtain ⟨h, rfl⟩ := (monodromy S x).surjective g
   change (((Frames.equiv x).functor.obj ((equivalence S).inverse.obj Y)).obj.ρ
       ((monodromy S x).symm (monodromy S x h))).asHom = _
   rw [ContinuousMulEquiv.symm_apply_apply]

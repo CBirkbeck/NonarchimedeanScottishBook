@@ -51,9 +51,9 @@ theorem descends :
   let := restrictNorm hL
   have hB : IsAffinoidAlgebra K B := hA.of_algHom_finite (embed L) (finite L)
   have := hB.isNoetherianRing
-  have : @ContinuousConstSMul Gal(L/K) B _ (action (K := K) (A := A) L).toSMul :=
+  have : @ContinuousConstSMul Gal(L / K) B _ (action (K := K) (A := A) L).toSMul :=
     ⟨fun s ↦ hB.continuous_algHom (Algebra.TensorProduct.map s.toAlgHom (AlgHom.id K A))⟩
-  exact descent hA hB f ((extend L f).restrictScalars K) (embed L) p Gal(L/K)
+  exact descent hA hB f ((extend L f).restrictScalars K) (embed L) p Gal(L / K)
     hf (extend_finite L f hf) (finite L).to_isIntegral (injective L)
     (commutes L f) (fixed L) (invariants L)
 

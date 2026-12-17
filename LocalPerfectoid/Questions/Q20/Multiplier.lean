@@ -18,7 +18,6 @@ namespace ScottishTwenty.Ordinary
 
 open Function TauCeti.Huber TauCeti.Perfectoid TensorProduct Polynomial
 
-
 theorem multiplier_of_perfect_residue {R C : Type}
     [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [IsTateRing R] [Nontrivial R]
     [CommRing C] [Algebra R C] [Module.Finite R C] [IsReduced C]
@@ -27,12 +26,12 @@ theorem multiplier_of_perfect_residue {R C : Type}
     ∃ s : R, s ≠ 0 ∧ ∃ I : Submodule (powerBoundedSubring R) C, I.FG ∧
       ∀ x : C, IsIntegral (powerBoundedSubring R) x → s • x ∈ I := by
   have : IsReduced R := isReduced_of_injective (algebraMap R C) hi
-  obtain ⟨m,b,f,hb,hf⟩ := Purity.integral_generators (A := R) (B := C)
+  obtain ⟨m, b, f, hb, hf⟩ := Purity.integral_generators (A := R) (B := C)
   have hh (i : Fin m) : IsIntegral (powerBoundedSubring R) (b i) := by
     have h := (hf i).2
-    rw [aeval_def,eval₂_map] at h
-    exact ⟨f i,(hf i).1,h⟩
-  obtain ⟨d,hd,n,u,e,he,h⟩ := generic_etale (R := R) hperf b hb
+    rw [aeval_def, eval₂_map] at h
+    exact ⟨f i, (hf i).1, h⟩
+  obtain ⟨d, hd, n, u, e, he, h⟩ := generic_etale (R := R) hperf b hb
   exact away_bound hd b hb hh u e he h
 
 theorem multiplier (p : ℕ) [Fact p.Prime] {R C : Type}

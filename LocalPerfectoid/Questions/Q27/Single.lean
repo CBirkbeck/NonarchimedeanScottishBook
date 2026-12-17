@@ -9,7 +9,6 @@ noncomputable section
 namespace ScottishTwentySeven
 open ScottishTwenty.Shell Filter Topology
 
-
 variable (K : Type) [NontriviallyNormedField K]
   (E : ℕ → Type) [∀ i, NormedCommRing (E i)] [∀ i, NormOneClass (E i)]
   [∀ i, NormedAlgebra K (E i)]
@@ -19,11 +18,11 @@ def single (i : ℕ) (a : E i) : Seq K E :=
     by_cases h : j = i
     · subst j; simp
     · simp [Pi.single_eq_of_ne h]
-  ⟨(v,0),by
+  ⟨(v, 0), by
     apply Corona.red_eq.mpr
     refine tendsto_const_nhds.congr' ?_
     filter_upwards [eventually_gt_atTop i] with j hj
-    simp [v,Pi.single_eq_of_ne hj.ne']⟩
+    simp [v, Pi.single_eq_of_ne hj.ne']⟩
 
 @[simp] theorem eval_single (i : ℕ) (a : E i) :
     eval K E i (single K E i a) = a := Pi.single_eq_same _ _
@@ -45,23 +44,23 @@ def singleAdd (i : ℕ) : E i →+ Seq K E where
   map_zero' := by
     apply ext K E _ (by simp)
     intro j
-    rcases eq_or_ne j i with rfl|h <;> simp_all
+    rcases eq_or_ne j i with rfl | h <;> simp_all
   map_add' _ _ := by
     apply ext K E _ (by simp)
     intro j
-    rcases eq_or_ne j i with rfl|h <;> simp_all
+    rcases eq_or_ne j i with rfl | h <;> simp_all
 
 theorem single_continuous (i : ℕ) : Continuous (single K E i) := by
   change Continuous (singleAdd K E i)
   apply LipschitzWith.continuous (K := 1)
   refine LipschitzWith.mk_one fun (x y : E i) ↦ ?_
-  rw [dist_eq_norm,dist_eq_norm,←map_sub]
-  exact (norm_single K E i (x-y)).le
+  rw [dist_eq_norm, dist_eq_norm, ← map_sub]
+  exact (norm_single K E i (x - y)).le
 
 theorem single_mul (i : ℕ) (x : Seq K E) (a : E i) :
     single K E i (eval K E i x * a) = x * single K E i a := by
   apply ext K E _ (by simp)
   intro j
-  rcases eq_or_ne j i with rfl|h <;> simp_all
+  rcases eq_or_ne j i with rfl | h <;> simp_all
 
 end ScottishTwentySeven

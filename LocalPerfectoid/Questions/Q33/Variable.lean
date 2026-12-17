@@ -22,33 +22,33 @@ def T (r : ℝ) : B A := Z A (⟨-r, trivial⟩ : I)
 def t : B A := T A 1
 
 @[simp] theorem T_zero : T A 0 = 1 := by
-  have he : (⟨-(0 : ℝ),trivial⟩ : I) = 0 := Subtype.ext (neg_zero)
-  rw [T,he]
+  have he : (⟨-(0 : ℝ), trivial⟩ : I) = 0 := Subtype.ext (neg_zero)
+  rw [T, he]
   exact Completion.coe_one (D A)
 
-theorem T_mul (r s : ℝ) : T A r * T A s = T A (r+s) := by
-  have he : (⟨-r,trivial⟩ : I) + ⟨-s,trivial⟩ = ⟨-(r+s),trivial⟩ :=
+theorem T_mul (r s : ℝ) : T A r * T A s = T A (r + s) := by
+  have he : (⟨-r, trivial⟩ : I) + ⟨-s, trivial⟩ = ⟨-(r + s), trivial⟩ :=
     Subtype.ext (neg_add r s).symm
   unfold T Z
-  rw [term_mul,he,mul_one]
+  rw [term_mul, he, mul_one]
 
 theorem T_pow (r : ℝ) (n : ℕ) : T A r ^ n = T A (n * r) := by
   induction n with
   | zero => simp
-  | succ n ih => rw [pow_succ,ih,T_mul,Nat.cast_succ,add_mul,one_mul]
+  | succ n ih => rw [pow_succ, ih, T_mul, Nat.cast_succ, add_mul, one_mul]
 
 def unit (r : ℝ) : (B A)ˣ :=
-  ⟨T A r,T A (-r),by rw [T_mul,add_neg_cancel,T_zero],by rw [T_mul,neg_add_cancel,T_zero]⟩
+  ⟨T A r, T A (-r), by rw [T_mul, add_neg_cancel, T_zero], by rw [T_mul, neg_add_cancel, T_zero]⟩
 
 variable [NormOneClass A]
 
 theorem norm_T (r : ℝ) : ‖T A r‖ = Real.exp (-r) := by
-  rw [T,Z,norm_term,norm_one,one_mul]
+  rw [T, Z, norm_term, norm_one, one_mul]
 
 theorem norm_T_mul (r : ℝ) (x : B A) : ‖T A r * x‖ = Real.exp (-r) * ‖x‖ := by
   refine le_antisymm ((norm_mul_le _ _).trans_eq (by rw [norm_T])) ?_
   have h := norm_mul_le (T A (-r)) (T A r * x)
-  rw [← mul_assoc,T_mul,neg_add_cancel,T_zero,one_mul,norm_T,neg_neg] at h
+  rw [← mul_assoc, T_mul, neg_add_cancel, T_zero, one_mul, norm_T, neg_neg] at h
   rw [Real.exp_neg, inv_mul_le_iff₀ (Real.exp_pos _)]
   exact h
 

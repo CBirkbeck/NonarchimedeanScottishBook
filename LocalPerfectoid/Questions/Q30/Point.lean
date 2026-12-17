@@ -20,7 +20,7 @@ theorem sheaf_stalk {X : TopCat.{0}} (G : X.Presheaf CommRingCat.{0}) (x : X)
   intro hn
   apply h
   refine isNoetherianRing_of_surjective _ _ (inv f).hom
-    (fun z ↦ ⟨f z,(asIso f).hom_inv_id_apply z⟩) (H := ?_)
+    (fun z ↦ ⟨f z, (asIso f).hom_inv_id_apply z⟩) (H := ?_)
   exact hn
 
 variable (F : Type) [Field F]

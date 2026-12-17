@@ -14,7 +14,6 @@ open TauCeti TauCeti.Huber TauCeti.Perfectoid TauCeti.ValuationSpectrum Function
 open Topology TopologicalSpace UniformSpace CategoryTheory Filter
 open ScottishTwentyOne.Tilde ScottishTwentyFive.Eventual.Local
 
-
 section Fractions
 
 variable {A H : Type} [CommRing A] [Field H] (σ : ℕ → A →+* H)
@@ -23,45 +22,46 @@ variable {A H : Type} [CommRing A] [Field H] (σ : ℕ → A →+* H)
 def ratioField : Subfield H := Subfield.closure (⋃ n, Set.range (σ n))
 
 theorem level_mem (n : ℕ) (a : A) : σ n a ∈ ratioField σ :=
-  Subfield.subset_closure (Set.mem_iUnion.mpr ⟨n,a,rfl⟩)
+  Subfield.subset_closure (Set.mem_iUnion.mpr ⟨n, a, rfl⟩)
 
-theorem ratio_repr (f : A →+* A) (ht : ∀ i a, σ (i+1) (f a) = σ i a)
+theorem ratio_repr (f : A →+* A) (ht : ∀ i a, σ (i + 1) (f a) = σ i a)
     {x : H} (hx : x ∈ ratioField σ) : ∃ n a b, σ n b ≠ 0 ∧ x = σ n a / σ n b := by
   let S := ⨆ i, (σ i).range
   have hm : Monotone fun i ↦ (σ i).range := by
     apply monotone_nat_of_le_succ
-    rintro i _ ⟨a,rfl⟩
-    exact ⟨f a,ht i a⟩
+    rintro i _ ⟨a, rfl⟩
+    exact ⟨f a, ht i a⟩
   have hrepr : ∃ a ∈ S, ∃ b ∈ S, b ≠ (0 : H) ∧ x = a / b := by
     unfold ratioField at hx
     induction hx using Subfield.closure_induction with
     | mem x hx =>
-      refine ⟨x,?_,1,one_mem _,one_ne_zero,(div_one _).symm⟩
+      refine ⟨x, ?_, 1, one_mem _, one_ne_zero, (div_one _).symm⟩
       exact (Subring.mem_iSup_of_directed hm.directed_le).mpr (Set.mem_iUnion.mp hx)
-    | one => exact ⟨1,one_mem _,1,one_mem _,one_ne_zero,(div_one _).symm⟩
+    | one => exact ⟨1, one_mem _, 1, one_mem _, one_ne_zero, (div_one _).symm⟩
     | add x y _ _ hx hy =>
-      obtain ⟨a,ha,b,hb,hb',rfl⟩ := hx
-      obtain ⟨c,hc,d,hd,hd',rfl⟩ := hy
-      exact ⟨a*d+b*c,add_mem (mul_mem ha hd) (mul_mem hb hc),b*d,mul_mem hb hd,
-        mul_ne_zero hb' hd',div_add_div _ _ hb' hd'⟩
+      obtain ⟨a, ha, b, hb, hb', rfl⟩ := hx
+      obtain ⟨c, hc, d, hd, hd', rfl⟩ := hy
+      exact ⟨a * d + b * c, add_mem (mul_mem ha hd) (mul_mem hb hc), b * d, mul_mem hb hd,
+        mul_ne_zero hb' hd', div_add_div _ _ hb' hd'⟩
     | neg x _ hx =>
-      obtain ⟨a,ha,b,hb,hb',rfl⟩ := hx
-      exact ⟨-a,neg_mem ha,b,hb,hb',(neg_div _ _).symm⟩
+      obtain ⟨a, ha, b, hb, hb', rfl⟩ := hx
+      exact ⟨-a, neg_mem ha, b, hb, hb', (neg_div _ _).symm⟩
     | inv x _ hx =>
-      obtain ⟨a,ha,b,hb,hb',rfl⟩ := hx
+      obtain ⟨a, ha, b, hb, hb', rfl⟩ := hx
       by_cases h : a = 0
-      · exact ⟨0,zero_mem _,1,one_mem _,one_ne_zero,by simp [h]⟩
-      exact ⟨b,hb,a,ha,h,inv_div _ _⟩
+      · exact ⟨0, zero_mem _, 1, one_mem _, one_ne_zero, by simp [h]⟩
+      exact ⟨b, hb, a, ha, h, inv_div _ _⟩
     | mul x y _ _ hx hy =>
-      obtain ⟨a,ha,b,hb,hb',rfl⟩ := hx
-      obtain ⟨c,hc,d,hd,hd',rfl⟩ := hy
-      exact ⟨a*c,mul_mem ha hc,b*d,mul_mem hb hd,mul_ne_zero hb' hd',div_mul_div_comm _ _ _ _⟩
-  obtain ⟨a,ha,b,hb,hb',rfl⟩ := hrepr
-  obtain ⟨i,hi⟩ := (Subring.mem_iSup_of_directed hm.directed_le).mp ha
-  obtain ⟨j,hj⟩ := (Subring.mem_iSup_of_directed hm.directed_le).mp hb
-  obtain ⟨u,rfl⟩ := hm (le_max_left i j) hi
-  obtain ⟨v,rfl⟩ := hm (le_max_right i j) hj
-  exact ⟨max i j,u,v,hb',rfl⟩
+      obtain ⟨a, ha, b, hb, hb', rfl⟩ := hx
+      obtain ⟨c, hc, d, hd, hd', rfl⟩ := hy
+      exact ⟨a * c, mul_mem ha hc, b * d, mul_mem hb hd, mul_ne_zero hb' hd',
+        div_mul_div_comm _ _ _ _⟩
+  obtain ⟨a, ha, b, hb, hb', rfl⟩ := hrepr
+  obtain ⟨i, hi⟩ := (Subring.mem_iSup_of_directed hm.directed_le).mp ha
+  obtain ⟨j, hj⟩ := (Subring.mem_iSup_of_directed hm.directed_le).mp hb
+  obtain ⟨u, rfl⟩ := hm (le_max_left i j) hi
+  obtain ⟨v, rfl⟩ := hm (le_max_right i j) hj
+  exact ⟨max i j, u, v, hb', rfl⟩
 
 end Fractions
 
@@ -78,25 +78,25 @@ theorem dense_ratios :
   let g := residueFieldCompletionMap y
   refine (show Dense (Set.range (Completion.coe' (α := WithVal (residueFieldValuation y)))) from
     Completion.denseRange_coe).mono ?_
-  rintro _ ⟨x,rfl⟩
-  obtain ⟨b,c,hc,hbc⟩ := IsFractionRing.div_surjective (B ⧸ y.supp)
+  rintro _ ⟨x, rfl⟩
+  obtain ⟨b, c, hc, hbc⟩ := IsFractionRing.div_surjective (B ⧸ y.supp)
     (WithVal.equiv (residueFieldValuation y) x)
-  obtain ⟨b,rfl⟩ := Ideal.Quotient.mk_surjective b
-  obtain ⟨c,rfl⟩ := Ideal.Quotient.mk_surjective c
+  obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective b
+  obtain ⟨c, rfl⟩ := Ideal.Quotient.mk_surjective c
   have he : algebraMap B (WithVal (residueFieldValuation y)) b /
       algebraMap B (WithVal (residueFieldValuation y)) c = x := by
     apply (WithVal.equiv (residueFieldValuation y)).injective
-    rw [map_div₀,WithVal.algebraMap_right_apply,WithVal.algebraMap_right_apply]
+    rw [map_div₀, WithVal.algebraMap_right_apply, WithVal.algebraMap_right_apply]
     rw [IsScalarTower.algebraMap_eq B (B ⧸ y.supp) y.supp.ResidueField]
     exact hbc
-  refine ⟨b,c,?_,?_⟩
+  refine ⟨b, c, ?_, ?_⟩
   · intro h
     apply nonZeroDivisors.ne_zero hc
-    rw [Ideal.Quotient.eq_zero_iff_mem,←ker_residueFieldCompletionMap]
+    rw [Ideal.Quotient.eq_zero_iff_mem, ← ker_residueFieldCompletionMap]
     exact h
-  · rw [←he]
+  · rw [← he]
     change UniformSpace.Completion.coeRingHom (_ / _) = _
-    rw [map_div₀,residueFieldCompletionMap_apply,residueFieldCompletionMap_apply]
+    rw [map_div₀, residueFieldCompletionMap_apply, residueFieldCompletionMap_apply]
     rfl
 
 end Residue

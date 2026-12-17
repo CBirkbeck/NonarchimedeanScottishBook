@@ -19,7 +19,7 @@ variable (K A : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [Complet
 
 theorem separated : Presieve.IsSeparated (weak K A) (coordinates K A ⋙ forget CommRingCat) := by
   intro V R hR
-  obtain ⟨S,hf,he,hsub⟩ := mem_weakGTopology_grothendieckTopology_iff.mp hR
+  obtain ⟨S, hf, he, hsub⟩ := mem_weakGTopology_grothendieckTopology_iff.mp hR
   have hm := (weakGTopology_covers_iff_of_finite hf).mpr he
   have hs := (weakGTopology_covers_iff.mp hm).1
   let : Finite S := hf
@@ -29,8 +29,8 @@ theorem separated : Presieve.IsSeparated (weak K A) (coordinates K A ⋙ forget 
   intro x hx
   have h : x ∈ ⋃₀ ((fun W : AffinoidSubdomain K A ↦ (W : Set (MaximalSpectrum A))) '' S) :=
     he.symm ▸ hx
-  obtain ⟨_,⟨W,hw,rfl⟩,hxw⟩ := h
-  exact ⟨⟨W,hw⟩,hxw⟩
+  obtain ⟨_, ⟨W, hw, rfl⟩, hxw⟩ := h
+  exact ⟨⟨W, hw⟩, hxw⟩
 
 /-- Each original coordinate ring embeds into the ring on the corresponding
 strong open, including nilpotent functions. -/
@@ -56,14 +56,14 @@ theorem finite_representatives (V : AffinoidSubdomain K A)
   have hl : Presheaf.IsLocallySurjective (weak K A) (fromCoordinates K A) := by
     unfold fromCoordinates
     infer_instance
-  obtain ⟨S,hf,he,hsub⟩ := mem_weakGTopology_grothendieckTopology_iff.mp
+  obtain ⟨S, hf, he, hsub⟩ := mem_weakGTopology_grothendieckTopology_iff.mp
     (Presheaf.imageSieve_mem (weak K A) (fromCoordinates K A) (U := op V) s)
   have hm := (weakGTopology_covers_iff_of_finite hf).mpr he
-  refine ⟨S,hf,hm,?_⟩
+  refine ⟨S, hf, hm, ?_⟩
   intro W hw
   have h := (weakGTopology_covers_iff.mp hm).1 W hw
-  obtain ⟨t,ht⟩ := hsub W (homOfLE h) ((GTopology.coverPresieve_apply _ _).mpr hw)
-  exact ⟨h,t,ht,fun y hy ↦ injective_fromCoordinates K A W (hy.trans ht.symm)⟩
+  obtain ⟨t, ht⟩ := hsub W (homOfLE h) ((GTopology.coverPresieve_apply _ _).mpr hw)
+  exact ⟨h, t, ht, fun y hy ↦ injective_fromCoordinates K A W (hy.trans ht.symm)⟩
 
 end ScottishEleven.Analytic
 end

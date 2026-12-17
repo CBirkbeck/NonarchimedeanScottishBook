@@ -54,29 +54,29 @@ theorem covers_iff {ι : Type} (U : ι → Aff p) (v : ∀ i, Sections Y (U i)) 
     Covers Y U v ↔ Orbit.Lifts U (fun i ↦ arrow Y (v i)) := by
   constructor
   · intro h T z
-    obtain ⟨S,hS,H⟩ := h ((affine p).obj T) (value (J := J) z)
-    refine ⟨_,hS T (𝟙 _),?_⟩
+    obtain ⟨S, hS, H⟩ := h ((affine p).obj T) (value (J := J) z)
+    refine ⟨_, hS T (𝟙 _), ?_⟩
     intro Z k hk
-    obtain ⟨i,a,ha⟩ := H ((affine p).obj Z) ((affine p).map k ≫ 𝟙 _) hk
-    refine ⟨i,a,value.injective ?_⟩
+    obtain ⟨i, a, ha⟩ := H ((affine p).obj Z) ((affine p).map k ≫ 𝟙 _) hk
+    refine ⟨i, a, value.injective ?_⟩
     rw [Category.comp_id] at ha
     exact (value_comp k z).trans (ha.trans (value_pull Y (v i) (show Z ⟶ U i from a)).symm)
   intro h T z
   let S : Sieve T := {
     arrows := fun Z k ↦ ∃ i, ∃ a : Z ⟶ (affine p).obj (U i), Y.obj.map k.op z = Y.obj.map a.op (v i)
     downward_closed := by
-      rintro Z W k ⟨i,a,ha⟩ f
-      exact ⟨i,f ≫ a,by rw [op_comp,op_comp,Functor.map_comp,Functor.map_comp,
-        ConcreteCategory.comp_apply,ConcreteCategory.comp_apply,ha]⟩ }
-  refine ⟨S,?_,fun _ _ h' ↦ h'⟩
+      rintro Z W k ⟨i, a, ha⟩ f
+      exact ⟨i, f ≫ a, by rw [op_comp, op_comp, Functor.map_comp, Functor.map_comp,
+        ConcreteCategory.comp_apply, ConcreteCategory.comp_apply, ha]⟩ }
+  refine ⟨S, ?_, fun _ _ h' ↦ h'⟩
   intro X b
-  obtain ⟨R,hR,H⟩ := h X (arrow Y (A := X) (Y.obj.map b.op z))
+  obtain ⟨R, hR, H⟩ := h X (arrow Y (A := X) (Y.obj.map b.op z))
   refine J.superset_covering ?_ hR
   intro Z k hk
-  obtain ⟨i,a,ha⟩ := H Z k hk
+  obtain ⟨i, a, ha⟩ := H Z k hk
   have e := congrArg value ha
-  refine ⟨i,(affine p).map a,?_⟩
-  rw [op_comp,Functor.map_comp,ConcreteCategory.comp_apply]
+  refine ⟨i, (affine p).map a, ?_⟩
+  rw [op_comp, Functor.map_comp, ConcreteCategory.comp_apply]
   exact (value_pull Y (Y.obj.map b.op z) k).symm.trans (e.trans (value_pull Y (v i) a))
 
 end ScottishSixteen.Support.Perf.Space

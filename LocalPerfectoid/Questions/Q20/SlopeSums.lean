@@ -36,8 +36,8 @@ private theorem series_lower {f : ℕ → A} (hs : Summable f) {m : ℕ} (hp : 0
   apply le_of_eq
   symm
   apply h.add_eq_right_of_lt (map_neg_eq_map v)
-  rcases (Finset.range n |>.erase m).eq_empty_or_nonempty with hem|hne
-  · rw [hem,Finset.sum_empty,map_zero]
+  rcases (Finset.range n |>.erase m).eq_empty_or_nonempty with hem | hne
+  · rw [hem, Finset.sum_empty, map_zero]
     exact hp
   refine (h.apply_sum_le_sup hne).trans_lt ((Finset.sup'_lt_iff _).mpr ?_)
   exact fun i hi ↦ hb i (Finset.mem_erase.mp hi).1
@@ -48,17 +48,17 @@ theorem two_series {C D : ℝ} (hC : 0 < C) (hD : 8 ≤ D)
     {r X : ℝ} (hr : 0 < r) (hr' : r < 1) (hX : 0 ≤ X) (hX' : X ≤ 1)
     (f : ℕ → A) (s : ℕ → ℕ → A) (hs : ∀ j, Summable (s j))
     (hs' : ∀ j i, s j i = if i%2 = j then f i else 0)
-    (hu : ∀ i : ℕ, v (f i) ≤ r^i * X ^ (C⁻¹ + (2 * (C * D^i))⁻¹))
-    (he : ∀ i : ℕ, r^(C * D^i) ≤ X → v (f i) = r^i * X ^ (C⁻¹ + (C * D^i)⁻¹)) :
-    r * X^(2 / C) ≤ max (v (∑' i, s 0 i)) (v (∑' i, s 1 i)) ∧
+    (hu : ∀ i : ℕ, v (f i) ≤ r ^ i * X ^ (C⁻¹ + (2 * (C * D ^ i))⁻¹))
+    (he : ∀ i : ℕ, r ^ (C * D ^ i) ≤ X → v (f i) = r ^ i * X ^ (C⁻¹ + (C * D ^ i)⁻¹)) :
+    r * X ^ (2 / C) ≤ max (v (∑' i, s 0 i)) (v (∑' i, s 1 i)) ∧
     max (v (∑' i, s 0 i)) (v (∑' i, s 1 i)) ≤ X ^ C⁻¹ := by
   have hd : 0 < D := by linarith
   constructor
-  · rcases hX.eq_or_lt with h0|hx
-    · rw [← h0,Real.zero_rpow (by positivity : (2:ℝ)/C ≠ 0),mul_zero]
+  · rcases hX.eq_or_lt with h0 | hx
+    · rw [← h0, Real.zero_rpow (by positivity : (2 : ℝ) / C ≠ 0), mul_zero]
       exact (apply_nonneg v _).trans (le_max_left _ _)
-    obtain ⟨m,hm,hlt⟩ := slope_dominant hC hD hr hr' hx hX' (fun i ↦ v (f i)) hu he
-    have heq : s (m%2) m = f m := by rw [hs',ite_eq_left rfl]
+    obtain ⟨m, hm, hlt⟩ := slope_dominant hC hD hr hr' hx hX' (fun i ↦ v (f i)) hu he
+    have heq : s (m%2) m = f m := by rw [hs', ite_eq_left rfl]
     have hp : 0 < v (s (m%2) m) := by
       rw [heq]
       exact lt_of_lt_of_le (by positivity) hm
@@ -72,7 +72,7 @@ theorem two_series {C D : ℝ} (hC : 0 < C) (hD : 8 ≤ D)
         exact hp
     rw [← heq] at hm
     apply (hm.trans (series_lower v h hc (hs _) hp hlt')).trans
-    rcases show m%2=0 ∨ m%2=1 by omega with a|a
+    rcases show m%2 = 0 ∨ m%2 = 1 by omega with a | a
     · rw [a]; exact le_max_left _ _
     · rw [a]; exact le_max_right _ _
   · have hb (j i : ℕ) : v (s j i) ≤ X ^ C⁻¹ := by

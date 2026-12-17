@@ -30,7 +30,7 @@ def equations : Ideal A := (nilradical A).comap (f ^ n).toRingHom
 theorem mem (x : A) : x ∈ equations f n ↔ IsNilpotent ((f ^ n) x) :=
   mem_nilradical
 
-theorem mem_succ (x : A) : x ∈ equations f (n+1) ↔ f x ∈ equations f n := by
+theorem mem_succ (x : A) : x ∈ equations f (n + 1) ↔ f x ∈ equations f n := by
   rw [mem, mem, pow_succ]
   rfl
 
@@ -42,7 +42,7 @@ theorem increasing : Monotone (equations f) := by
 
 /-- One equality in the ascending chain suffices. -/
 theorem stabilizes [IsNoetherianRing A] :
-    ∃ n : ℕ, equations f n = equations f (n+1) := by
+    ∃ n : ℕ, equations f n = equations f (n + 1) := by
   obtain ⟨m, hm⟩ := monotone_stabilizes_iff_noetherian.mpr
     (inferInstance : IsNoetherian A A) ⟨equations f, increasing f⟩
   exact ⟨m, hm _ (Nat.le_succ _)⟩
@@ -57,11 +57,11 @@ theorem reduced : IsReduced (Q f n) := by
   rw [← map_pow, Ideal.Quotient.eq_zero_iff_mem, mem, map_pow] at he
   obtain ⟨d, hd⟩ := he
   rw [Ideal.Quotient.eq_zero_iff_mem, mem]
-  exact ⟨e*d, by rw [pow_mul, hd]⟩
+  exact ⟨e * d, by rw [pow_mul, hd]⟩
 
 theorem nontrivial [Nontrivial A] : Nontrivial (Q f n) := by
   refine ⟨1, 0, fun h ↦ ?_⟩
-  have hm : (1:A) ∈ equations f n := Ideal.Quotient.eq_zero_iff_mem.mp
+  have hm : (1 : A) ∈ equations f n := Ideal.Quotient.eq_zero_iff_mem.mp
     (show Ideal.Quotient.mk (equations f n) 1 = 0 by rw [map_one]; exact h)
   rw [mem, map_one] at hm
   obtain ⟨e, he⟩ := hm
@@ -81,7 +81,7 @@ theorem finite (hf : f.Finite) : (next f n).Finite :=
   AlgHom.Finite.of_comp_finite (f := Ideal.Quotient.mkₐ K (equations f n))
     ((AlgHom.Finite.of_surjective _ (Ideal.Quotient.mkₐ_surjective K _)).comp hf)
 
-theorem injective (hn : equations f n = equations f (n+1)) :
+theorem injective (hn : equations f n = equations f (n + 1)) :
     Injective (next f n) := by
   refine (injective_iff_map_eq_zero _).mpr fun x hx ↦ ?_
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x

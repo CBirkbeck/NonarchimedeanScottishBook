@@ -31,8 +31,8 @@ abbrev subg (X : (Etale S)ᵒᵖ) := (f.hom.app X).hom.range
 def arrow {X Y : (Etale S)ᵒᵖ} (a : X ⟶ Y) :
     (K.obj.obj X ⧸ subg f X) →+ (K.obj.obj Y ⧸ subg f Y) :=
   QuotientAddGroup.map _ _ (K.obj.map a).hom (by
-    rintro _ ⟨x,rfl⟩
-    exact ⟨L.obj.map a x,NatTrans.naturality_apply f.hom a x⟩)
+    rintro _ ⟨x, rfl⟩
+    exact ⟨L.obj.map a x, NatTrans.naturality_apply f.hom a x⟩)
 
 def presheaf : (Etale S)ᵒᵖ ⥤ AddCommGrpCat.{0} where
   obj X := AddCommGrpCat.of (K.obj.obj X ⧸ subg f X)
@@ -40,18 +40,18 @@ def presheaf : (Etale S)ᵒᵖ ⥤ AddCommGrpCat.{0} where
   map_id X := by
     ext x
     change QuotientAddGroup.mk' (subg f X) (K.obj.map (𝟙 X) x) = QuotientAddGroup.mk' (subg f X) x
-    rw [K.obj.map_id,AddCommGrpCat.id_apply]
+    rw [K.obj.map_id, AddCommGrpCat.id_apply]
   map_comp {X Y Z} a b := by
     ext x
     change QuotientAddGroup.mk' (subg f Z) (K.obj.map (a ≫ b) x) =
       QuotientAddGroup.mk' (subg f Z) (K.obj.map b (K.obj.map a x))
-    rw [K.obj.map_comp,AddCommGrpCat.comp_apply]
+    rw [K.obj.map_comp, AddCommGrpCat.comp_apply]
 
 def pro : K.obj ⟶ presheaf f where
   app X := AddCommGrpCat.ofHom (QuotientAddGroup.mk' (subg f X))
   naturality _ _ _ := rfl
 
-abbrev up := AddCommGrpCat.uliftFunctor.{1,0}
+abbrev up := AddCommGrpCat.uliftFunctor.{1, 0}
 
 abbrev big : Sheaf (etaleSite S) AddCommGrpCat.{1} :=
   (presheafToSheaf (etaleSite S) _).obj (presheaf f ⋙ up)
@@ -72,7 +72,7 @@ theorem natural (a : V ⟶ U) (z : Sections K U) :
 
 theorem kill (w : Sections L U) : q f U (f.hom.app (op U) w) = 0 := by
   have he : (pro f).app (op U) (f.hom.app (op U) w) = 0 :=
-    (QuotientAddGroup.eq_zero_iff _).mpr ⟨w,rfl⟩
+    (QuotientAddGroup.eq_zero_iff _).mpr ⟨w, rfl⟩
   change (η f).app (op U) (ULift.up ((pro f).app (op U) (f.hom.app (op U) w))) = 0
   rw [he]
   exact map_zero _
@@ -92,16 +92,17 @@ theorem kernel (z : Sections K U) (h : q f U z = 0) :
 def repSieve {U : Etale S} (z : group f U) : Sieve U where
   arrows V a := ∃ t, q f V t = (big f).obj.map a.op z
   downward_closed := by
-    rintro V W a ⟨t,ht⟩ b
-    exact ⟨K.obj.map b.op t,by rw [natural,ht,op_comp,Functor.map_comp,AddCommGrpCat.comp_apply]⟩
+    rintro V W a ⟨t, ht⟩ b
+    exact ⟨K.obj.map b.op t, by
+      rw [natural, ht, op_comp, Functor.map_comp, AddCommGrpCat.comp_apply]⟩
 
 theorem rep_cover (z : group f U) : repSieve f z ∈ etaleSite S U := by
   have hc := Presheaf.imageSieve_mem (etaleSite S) (η f) (U := op U) z
   refine (etaleSite S).superset_covering ?_ hc
-  rintro V a ⟨v,hv⟩
-  obtain ⟨t,ht⟩ := QuotientAddGroup.mk'_surjective (subg f (op V)) v.down
+  rintro V a ⟨v, hv⟩
+  obtain ⟨t, ht⟩ := QuotientAddGroup.mk'_surjective (subg f (op V)) v.down
   have he : ULift.up ((pro f).app (op V) t) = v := ULift.ext ht
-  exact ⟨t,(congrArg ((η f).app (op V)) he).trans hv⟩
+  exact ⟨t, (congrArg ((η f).app (op V)) he).trans hv⟩
 
 end Quot
 end ScottishEighteen.Affinoid.Site

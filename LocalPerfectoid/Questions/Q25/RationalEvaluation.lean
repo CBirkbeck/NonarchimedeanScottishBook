@@ -15,12 +15,10 @@ open Function Topology TopologicalSpace CategoryTheory PreAdicSpace UniformSpace
 open ScottishBook.Question26 LocalPerfectoid.Sparse LocalPerfectoid.ScottishBook.Step
 open Huber.PairOfDefinition Model Local
 
-
 variable {B : Type} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
     [IsTopologicalRing B] [IsTateRing B] [CompleteSpace B] [T2Space B]
     (S : Pair B) (hS : IsSheafyForEveryPresentation S.plus)
     (Q : PairOfDefinition B) (hQ : Q.ringOfDefinition ≤ S.plus)
-
 
 abbrev aff := presentationLimitPreAdicSpace Q S.plus
     S.isRingOfIntegralElements.isPowerBounded_of_mem hQ
@@ -35,7 +33,7 @@ private theorem extend_y (y : spa S.plus) (c : RationalChart B)
   have hcont := ((mem_spa_iff _ _).mp y.property).1
   let _ := (isAnalyticPoint_of_isTateRing y.val).isTateRing_residueFieldCompletion hcont
   have hr : Continuous r := continuous_residueFieldCompletionMap hcont
-  obtain ⟨_,hle,hne⟩ := (mem_rationalSubset_iff _ _ _ _).mp (mem_spaBasicOpen.mp hy)
+  obtain ⟨_, hle, hne⟩ := (mem_rationalSubset_iff _ _ _ _).mp (mem_spaBasicOpen.mp hy)
   have hv : Valued.v (r c.den) ≠ 0 := by
     rw [valued_residueFieldCompletionMap]
     exact fun h ↦ hne ((valuation_le_iff _ _ _).mp (by simp [h]))
@@ -45,8 +43,8 @@ private theorem extend_y (y : spa S.plus) (c : RationalChart B)
   apply (isBounded_valuationSubring H).isPowerBounded_of_mem
   apply ((Valued.v (R := H)).mem_valuationSubring_iff _).mpr
   apply (mul_le_mul_iff_left₀ (pos_of_ne_zero hv)).mp
-  rw [one_mul,←map_mul,mul_assoc,hu.val_inv_mul,mul_one,
-    valued_residueFieldCompletionMap,valued_residueFieldCompletionMap]
+  rw [one_mul, ← map_mul, mul_assoc, hu.val_inv_mul, mul_one,
+    valued_residueFieldCompletionMap, valued_residueFieldCompletionMap]
   exact (valuation_le_iff _ _ _).mpr (hle _ hx)
 
 include hS in
@@ -63,8 +61,8 @@ theorem rational_at (y : spa S.plus) (O : Opens (spa S.plus)) (hy : y ∈ O) :
       ∃ g : C →+* (residueFieldValuation y.val).Completion, Continuous g ∧
         g.comp (presentationLimitHomPairHom Q W S R hQ hW w).toRingHom =
           residueFieldCompletionMap y.val := by
-  obtain ⟨t,ht,hy',ht'⟩ := exists_presentation_mem_spaBasicOpen_le Q hy
-  let c : RationalChart B := ⟨t.den,t.num,IsTateRing.eq_top_of_isOpen ht⟩
+  obtain ⟨t, ht, hy', ht'⟩ := exists_presentation_mem_spaBasicOpen_le Q hy
+  let c : RationalChart B := ⟨t.den, t.num, IsTateRing.eq_top_of_isOpen ht⟩
   let L := Localization.Away t.den
   let d := t.hasDenominatorPower
   let := Q.locUniformSpace t.num t.den L d
@@ -90,16 +88,16 @@ theorem rational_at (y : spa S.plus) (O : Opens (spa S.plus)) (hy : y ∈ O) :
     unfold w
     rw [presentationLimitPreAdicSpacePairComap_def]
     exact range_presentationLimitPreAdicSpaceComap_toCompletionLocHom_base Q hQ t.num t.den L d hs
-  refine ⟨Completion L,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
-    inferInstance,inferInstance,R,W,hW,w,?_,hw.symm ▸ hy',hw.symm ▸ ht',?_,?_⟩
+  refine ⟨Completion L, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+    inferInstance, inferInstance, R, W, hW, w, ?_, hw.symm ▸ hy', hw.symm ▸ ht', ?_, ?_⟩
   · unfold w
     rw [presentationLimitPreAdicSpacePairComap_def]
     exact isOpenImmersion_presentationLimitPreAdicSpaceComap_toCompletionLocHom
       Q hQ t.num t.den L d ht hs
   · intro p _ _
     exact rational p c Q
-  · obtain ⟨g,hg,he⟩ := extend_y S Q y c hy'
-    refine ⟨g,hg,?_⟩
+  · obtain ⟨g, hg, he⟩ := extend_y S Q y c hy'
+    refine ⟨g, hg, ?_⟩
     unfold w
     rw [presentationLimitHomPairHom_presentationLimitPreAdicSpacePairComap]
     unfold u

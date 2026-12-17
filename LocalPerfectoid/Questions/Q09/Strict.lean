@@ -28,7 +28,7 @@ abbrev tube (U : OpenAddSubgroup A) : AddSubgroup (Disc A) :=
 
 theorem toDisc_mem (U : OpenAddSubgroup A) (f : A[X]) :
     toDisc f ∈ tube U ↔ ∀ i, f.coeff i ∈ U := by
-  simp only [tube,mem_weightedNhd,weightMul_one_weight]
+  simp only [tube, mem_weightedNhd, weightMul_one_weight]
   have eq (n : ℕ) : MvPowerSeries.coeff (Finsupp.single 0 n) (toDisc f).val = f.coeff n :=
     coeff_eval₂_weightedC_weightedX _ _ _
   constructor
@@ -40,7 +40,7 @@ theorem toDisc_mem (U : OpenAddSubgroup A) (f : A[X]) :
     apply Finsupp.ext
     intro j
     rw [Subsingleton.elim j 0, Finsupp.single_eq_same]
-  rw [hi,eq]
+  rw [hi, eq]
   exact h _
 
 variable [IsUniform A] {k : ℕ}
@@ -50,16 +50,16 @@ theorem division_bound (P : Polynomial (powerBoundedSubring A)) (hk : P.coeff k 
     ∃ V : OpenAddSubgroup A, ∀ q : A[X],
       (∀ i, (P.map (powerBoundedSubring A).subtype * q).coeff i ∈ V) →
         ∀ i, q.coeff i ∈ U := by
-  obtain ⟨W,hW,hWU⟩ := Huber.isBounded_iff.mp (IsUniform.isBounded_powerBoundedSubring (A := A)) _
+  obtain ⟨W, hW, hWU⟩ := Huber.isBounded_iff.mp (IsUniform.isBounded_powerBoundedSubring (A := A)) _
     (U.isOpen.mem_nhds U.zero_mem)
-  obtain ⟨V,hV⟩ := NonarchimedeanAddGroup.is_nonarchimedean W hW
-  refine ⟨V,fun q hq i ↦ ?_⟩
+  obtain ⟨V, hV⟩ := NonarchimedeanAddGroup.is_nonarchimedean W hW
+  refine ⟨V, fun q hq i ↦ ?_⟩
   by_cases hi : i < q.natDegree + 1
   · let N := q.natDegree + 1
     have hdeg : q.degree < N :=
       degree_le_natDegree.trans_lt (WithBot.coe_lt_coe.mpr (Nat.lt_succ_self _))
-    obtain ⟨w,hw⟩ := weights P N hk
-    let t : Fin N := ⟨i,hi⟩
+    obtain ⟨w, hw⟩ := weights P N hk
+    let t : Fin N := ⟨i, hi⟩
     have he := inverse_coeff P N w (powerBoundedSubring A).subtype
       (P.map (powerBoundedSubring A).subtype * q) t
     rw [inverse_mul P w hw _ q hdeg] at he
@@ -70,7 +70,7 @@ theorem division_bound (P : Polynomial (powerBoundedSubring A)) (hk : P.coeff k 
     rw [Finset.mul_sum]
     apply U.sum_mem
     intro d _
-    rw [← mul_assoc,mul_comm]
+    rw [← mul_assoc, mul_comm]
     exact hWU (Set.mul_mem_mul (hV (hq _))
       ((powerBoundedSubring A).mul_mem (w j).property
         ((block P N j.val).adjugate t d).property))
@@ -88,10 +88,10 @@ theorem inducing_primitive (P : Polynomial (powerBoundedSubring A)) (hk : P.coef
     by simpa only [map_zero] using hc.tendsto 0)) ?_
   apply (hasBasis_nhds_zero_weightedTopology isWeightFamily_one_weight).ge_iff.mpr
   intro U _
-  obtain ⟨V,hV⟩ := division_bound P hk U
+  obtain ⟨V, hV⟩ := division_bound P hk U
   have ho : IsOpen (tube V : Set (Disc A)) := isOpen_weightedNhd _ V.isOpen
   have hu : IsClosed (tube U : Set (Disc A)) := isClosed_weightedNhd _ U.isOpen
-  refine mem_comap.mpr ⟨tube V,ho.mem_nhds (tube V).zero_mem,?_⟩
+  refine mem_comap.mpr ⟨tube V, ho.mem_nhds (tube V).zero_mem, ?_⟩
   intro f
   refine (denseRange_eval₂RingHom_weightedX isWeightFamily_one_weight).induction_on
     (p := fun f : Disc A ↦ L f ∈ tube V → f ∈ tube U) f ?_ ?_
@@ -99,9 +99,8 @@ theorem inducing_primitive (P : Polynomial (powerBoundedSubring A)) (hk : P.coef
     exact (ho.preimage hc).isClosed_compl.union hu
   intro q
   change toDisc (P.map (powerBoundedSubring A).subtype) * toDisc q ∈ tube V → toDisc q ∈ tube U
-  rw [← map_mul,toDisc_mem,toDisc_mem]
+  rw [← map_mul, toDisc_mem, toDisc_mem]
   exact hV q
-
 
 /-- A primitive multiple suffices for strictness. No condition on
 the derivative, separatedness or completeness is used here. -/
@@ -109,17 +108,18 @@ theorem inducing_linear (P : A[X]) (hP : ∀ i, IsPowerBounded (P.coeff i))
     (hk : P.coeff k = 1) (b : A) (hb : P.eval b = 0) :
     IsInducing (fun f : Disc A ↦ toDisc (X - C b) * f) := by
   let R := powerBoundedSubring A
-  obtain ⟨P₀,h₀⟩ := (mem_lifts P (f := R.subtype)).mp ((lifts_iff_coeff_lifts P).mpr
-    (fun i ↦ ⟨⟨_,mem_powerBoundedSubring.mpr (hP i)⟩,rfl⟩))
+  obtain ⟨P₀, h₀⟩ := (mem_lifts P (f := R.subtype)).mp ((lifts_iff_coeff_lifts P).mpr
+    (fun i ↦ ⟨⟨_, mem_powerBoundedSubring.mpr (hP i)⟩, rfl⟩))
   have hk₀ : P₀.coeff k = 1 := by
-    rw [← h₀,coeff_map] at hk
+    rw [← h₀, coeff_map] at hk
     exact Subtype.ext hk
-  obtain ⟨Q,hQ⟩ := dvd_iff_isRoot.mpr (show P.IsRoot b from hb)
+  obtain ⟨Q, hQ⟩ := dvd_iff_isRoot.mpr (show P.IsRoot b from hb)
   have hi := inducing_primitive P₀ hk₀
-  rw [h₀,hQ,map_mul,mul_comm (toDisc (X - C b))] at hi
-  apply IsInducing.of_comp (f := fun f : Disc A ↦ toDisc (X - C b) * f) (g := (toDisc Q * ·)) (continuous_const.mul continuous_id)
+  rw [h₀, hQ, map_mul, mul_comm (toDisc (X - C b))] at hi
+  apply IsInducing.of_comp (f := fun f : Disc A ↦ toDisc (X - C b) * f) (g := (toDisc Q * ·))
     (continuous_const.mul continuous_id)
-  simpa only [Function.comp_def,mul_assoc] using hi
+    (continuous_const.mul continuous_id)
+  simpa only [Function.comp_def, mul_assoc] using hi
 
 end ScottishNine.Branch
 

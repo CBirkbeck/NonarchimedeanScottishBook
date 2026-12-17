@@ -23,7 +23,7 @@ theorem strict_sum {ι R : Type*} [NormedAddCommGroup R] [IsUltrametricDist R]
   | @insert a s ha ih =>
     rw [Finset.sum_insert ha]
     exact (norm_add_le_max _ _).trans_lt (max_lt (h a (Finset.mem_insert_self _ _))
-      (ih fun i hi => h i (Finset.mem_insert_of_mem hi)))
+      (ih fun i hi ↦ h i (Finset.mem_insert_of_mem hi)))
 
 /-- The coefficient bound on finite sums survives a pointwise perturbation. -/
 theorem perturb {ι K R : Type*} [NontriviallyNormedField K] [NormedCommRing R]
@@ -34,14 +34,14 @@ theorem perturb {ι K R : Type*} [NontriviallyNormedField K] [NormedCommRing R]
     ∀ i ∈ s, ‖a i‖ ≤ ‖∑ j ∈ s, a j • y j‖ := by
   intro i hi
   by_cases h : a i = 0
-  · rw [h,norm_zero]; exact norm_nonneg _
-  obtain ⟨k,hk,hmax⟩ := s.exists_max_image (fun j => ‖a j‖) ⟨i,hi⟩
+  · rw [h, norm_zero]; exact norm_nonneg _
+  obtain ⟨k, hk, hmax⟩ := s.exists_max_image (fun j ↦ ‖a j‖) ⟨i, hi⟩
   have hp : 0 < ‖a k‖ := (norm_pos_iff.mpr h).trans_le (hmax i hi)
   have hh : ‖(∑ j ∈ s, a j • y j) - (∑ j ∈ s, a j • x j)‖ < ‖a k‖ := by
     rw [← Finset.sum_sub_distrib]
     apply strict_sum hp
     intro j hj
-    rw [← smul_sub,norm_smul]
+    rw [← smul_sub, norm_smul]
     exact (mul_le_mul_of_nonneg_right (hmax j hj) (norm_nonneg _)).trans_lt
       (mul_lt_of_lt_one_right hp (he j))
   have heq : ‖∑ j ∈ s, a j • y j‖ = ‖∑ j ∈ s, a j • x j‖ :=
@@ -60,14 +60,14 @@ theorem old_coeff (e : GaussMap K M F) (s : Finset (circle p)) (a : circle p →
   intro i hi
   have he : read e (circle p) i.val (∑ j ∈ s, a j • z e p j) = a i := by
     rw [map_sum]
-    simp only [map_smul,z,read_monomial,Subtype.val_inj,smul_eq_mul,mul_ite,mul_zero,
-      mul_one,Finset.sum_ite_eq',ite_eq_left hi]
+    simp only [map_smul, z, read_monomial, Subtype.val_inj, smul_eq_mul, mul_ite, mul_zero,
+      mul_one, Finset.sum_ite_eq', ite_eq_left hi]
   exact (congrArg norm he.symm).trans_le (read_le _ _ _ _)
 
 namespace ChangeSystem
 variable [IsAlgClosed K] [IsUltrametricDist F] (S : ChangeSystem e p)
 
-theorem coeff (hs : ‖(p:K)‖ < 1) (s : Finset (circle p)) (a : circle p → K) :
+theorem coeff (hs : ‖(p : K)‖ < 1) (s : Finset (circle p)) (a : circle p → K) :
     letI := alg e (circle p)
     ∀ i ∈ s, ‖a i‖ ≤ ‖∑ j ∈ s, a j • S.m j‖ :=
   letI := alg e (circle p)

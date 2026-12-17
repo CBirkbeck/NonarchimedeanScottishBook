@@ -13,7 +13,6 @@ open TauCeti CategoryTheory AlgebraicGeometry Opposite PreGaloisCategory
 open TauCeti.Huber FiniteEtaleScheme Affinoid Patch
 open scoped FintypeCatDiscrete
 
-
 attribute [local instance] Affinoid.topology Affinoid.tate Affinoid.uniformGroup
   Affinoid.module Affinoid.topRing Affinoid.comp Affinoid.t2 Affinoid.stable
 
@@ -27,7 +26,7 @@ theorem adicMap_of_epi [UniformSpace A] [IsTopologicalRing A] [IsUniformAddGroup
   apply (Chart.finite_surjective (S := chart S C) (T := chart S D)
     (s := Affinoid.lift S u) (lift_etale S u)).mpr
   change (Affinoid.lift S u).toRingHom.FaithfullyFlat
-  rw [Affinoid.lift,Pair.finiteAlgebra.lift_toRingHom]
+  rw [Affinoid.lift, Pair.finiteAlgebra.lift_toRingHom]
   have h := faithfully_finite (R := CommRingCat.of A) u
   let := u.hom.hom.toRingHom.toAlgebra
   exact RingHom.faithfullyFlat_algebraMap_iff.mpr h.2.2
@@ -54,8 +53,8 @@ theorem connected_of_action (X : FiniteEtaleScheme (Spec (.of A)))
     apply (ConcreteCategory.isIso_iff_bijective _).mpr
     refine ⟨ConcreteCategory.injective_of_mono_of_preservesPullback (F.map u), ?_⟩
     intro b
-    obtain ⟨g,hg⟩ := h (q (F.map u z)) (q b)
-    refine ⟨g.asIso.hom.app Z z,hq ?_⟩
+    obtain ⟨g, hg⟩ := h (q (F.map u z)) (q b)
+    refine ⟨g.asIso.hom.app Z z, hq ?_⟩
     have hnat : F.map u (g.asIso.hom.app Z z) = g.asIso.hom.app X (F.map u z) :=
       (ConcreteCategory.congr_hom (g.asIso.hom.naturality u) z).symm
     rw [hnat]

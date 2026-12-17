@@ -29,8 +29,8 @@ given rings of integral elements. The maps need only be continuous and
 preserve these rings. -/
 theorem perfectoid_iff_plus_trace :
     IsPerfectoidTateRing p (Limit S σ hc hp hπ) ↔ PlusTraceCriterion p S σ := by
-  refine ⟨fun _ ↦ ?_,perfectoid_of_plus_trace S σ hc hp hπ p⟩
-  obtain ⟨n,v,hv,hd⟩ := exists_stage_parameter S σ hc hp hπ p
+  refine ⟨fun _ ↦ ?_, perfectoid_of_plus_trace S σ hc hp hπ p⟩
+  obtain ⟨n, v, hv, hd⟩ := exists_stage_parameter S σ hc hp hπ p
   exact trace_of_level_roots p A S σ hc hp n v hv hd
     (rootsAt_of_perfectoid S σ hc hp hπ p n v hv hd)
 
@@ -44,10 +44,10 @@ include hc hp in
 plus rings are equivalent, without comparing the two spectra. -/
 theorem plus_trace_iff_trace :
     PlusTraceCriterion p S σ ↔ TraceCriterion p A σ := by
-  obtain ⟨w,hw⟩ := IsTateRing.exists_isPseudoUniformizer (A := A 0)
+  obtain ⟨w, hw⟩ := IsTateRing.exists_isPseudoUniformizer (A := A 0)
   let T i := Pair.powerBounded (A i)
   have hq : ∀ i j h, ∀ a ∈ (T i).plus, σ i j h a ∈ (T j).plus := by
-    simp only [T,Pair.powerBounded_plus]
+    simp only [T, Pair.powerBounded_plus]
     exact fun i j h ↦ ScottishTwentyOne.Tilde.plus (hc i j h)
   exact (perfectoid_iff_plus_trace S σ hc hp hw p).symm.trans
     ((change_plus S T σ hc hp hq hw p).trans

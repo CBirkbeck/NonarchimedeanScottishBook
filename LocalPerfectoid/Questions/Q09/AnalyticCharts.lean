@@ -36,10 +36,10 @@ theorem charts (P : PairOfDefinition A) (h : UniformCharts P)
   have _ := isTopologicalRing_locUniformSpace P T s S hden
   have _ := isHuberRing_completion_locTopology P T s S hden
   have hb ⦃a : A⦄ : a ∈ powerBoundedSubring A → IsPowerBounded a := mem_powerBoundedSubring.mp
-  have hi := P.isRingOfIntegralElements_completedPlusSubring _ (fun _ hj =>
+  have hi := P.isRingOfIntegralElements_completedPlusSubring _ (fun _ hj ↦
     mem_powerBoundedSubring.mpr (IsPowerBounded.of_isTopologicallyNilpotent
       (P.isTopologicallyNilpotent_of_mem_idealOfDefinition hj))) hb T s S hden
-  refine (uniform_iff _ hi).mp fun W hW => ?_
+  refine (uniform_iff _ hi).mp fun W hW ↦ ?_
   obtain ⟨V, hV, hVT, rfl⟩ := exists_mem_spaRationalOpens_locOpensComap_eq P _ T s S hden hT W hW
   have hv := (uniform_iff P (isRingOfIntegralElements_powerBoundedSubring A)).mpr h V hV
   rw [presentationLimitPresheaf_obj] at hv ⊢
@@ -58,8 +58,7 @@ theorem uniform {D : Type*} [CommRing D] [UniformSpace D] [IsUniformAddGroup D]
   let _ := P.locUniformSpace T 1 S hden
   have _ := P.isUniformAddGroup_locUniformSpace T 1 S hden
   have _ := P.isTopologicalRing_locUniformSpace T 1 S hden
-  have hloc : IsUniform (UniformSpace.Completion S) :=
-    by
+  have hloc : IsUniform (UniformSpace.Completion S) := by
       have hc : IsUniform (P.completionLocObj T 1 S hden) := h T 1 hT
       rw [P.completionLocObj_obj] at hc
       exact hc

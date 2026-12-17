@@ -26,15 +26,15 @@ theorem uniform_compatible (i j : ℕ) (h : i ≤ j) :
   refine Uniformization.ringHom_ext ((uniform_closed σ hi hπ j).continuous.comp
     (Uniformization.continuous_lift _ _)) (uniform_closed σ hi hπ i).continuous ?_
   ext x
-  simp only [RingHom.comp_apply,uniformMap,Uniformization.lift_toUniformization,
+  simp only [RingHom.comp_apply, uniformMap, Uniformization.lift_toUniformization,
     uniformInclusion_apply]
   exact DFunLike.congr_fun (compatible σ hi hπ i j h) x
 
 theorem uniform_dense : Dense (⋃ i, Set.range (uniformInclusion σ hi hπ i)) := by
   apply Dense.mono _ (dense σ hi hπ)
   intro y hy
-  obtain ⟨i,a,rfl⟩ := Set.mem_iUnion.mp hy
-  exact Set.mem_iUnion.mpr ⟨i,_,uniformInclusion_apply σ hi hπ i a⟩
+  obtain ⟨i, a, rfl⟩ := Set.mem_iUnion.mp hy
+  exact Set.mem_iUnion.mpr ⟨i, _, uniformInclusion_apply σ hi hπ i a⟩
 
 /-- No uniformity, completeness or separation hypothesis on the stages.
 The left side uses the original direct-limit topology throughout. -/

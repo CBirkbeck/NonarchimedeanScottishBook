@@ -24,7 +24,7 @@ def stage : L ⊗[K] A →ₐ[K] B :=
 
 omit [IsUltrametricDist K] [CompleteSpace K] [IsUltrametricDist C] [CompleteSpace C] in
 theorem stage_tmul (l : L) (a : A) :
-    stage q L (l ⊗ₜ[K] a) = algebraMap C B (l:C) * q a :=
+    stage q L (l ⊗ₜ[K] a) = algebraMap C B (l : C) * q a :=
   Algebra.TensorProduct.lift_tmul _ _ _ _ _
 
 omit [IsUltrametricDist K] [CompleteSpace K] [IsUltrametricDist C] [CompleteSpace C] in
@@ -64,17 +64,17 @@ theorem stage_le
   apply supSeminorm_le (supSeminorm_nonneg _)
   intro m
   have hD := hA.of_algHom_finite (embed L) (Scalar.finite L)
-  obtain ⟨x,hx⟩ := geometric_point L hD m
+  obtain ⟨x, hx⟩ := geometric_point L hD m
   let χ := (x.restrictScalars K).comp (embed L)
   have hχ (a : A) : ‖χ a‖ ≤ supSeminorm K a :=
     (hx (embed L a)).le.trans ((hD.pointNorm_le_supSeminorm m _).trans
       (hA.supSeminorm_map_le hD (embed L) _))
-  obtain ⟨y,hy⟩ := h χ hχ
+  obtain ⟨y, hy⟩ := h χ hχ
   have he (v : L ⊗[K] A) : y (stage q L v) = x v := by
     induction v using TensorProduct.inductionOn with
     | tmul l a =>
       rw [stage_tmul, map_mul, hy, y.commutes]
-      change (l:C) * x (embed L a) = _
+      change (l : C) * x (embed L a) = _
       rw [← show l • embed L a = l ⊗ₜ[K] a by
         rw [embed, Algebra.TensorProduct.includeRight_apply, smul_tmul', smul_eq_mul, mul_one],
         map_smul]

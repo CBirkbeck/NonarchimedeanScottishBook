@@ -20,19 +20,19 @@ theorem nil_le_mul (q : Ideal B) [hq : q.IsMaximal] (s t : B)
   intro x hx
   have hy : x ∈ q := hq.isPrime.isRadical (Ideal.radical_mono bot_le hx)
   have hz : s * x ∈ q * nilradical B := by
-    obtain ⟨z,hz⟩ := h x hy
+    obtain ⟨z, hz⟩ := h x hy
     rw [hz]
-    rcases hr with rfl|hr
+    rcases hr with rfl | hr
     · rw [zero_mul]
       exact zero_mem _
     refine Ideal.mul_mem_mul ht (mem_nilradical.mpr ?_)
-    obtain ⟨m,hm⟩ := mem_nilradical.mp ((nilradical B).mul_mem_left s hx)
-    rw [hz,mul_pow] at hm
-    exact ⟨m,(pow_mem hr m).1 _ hm⟩
-  obtain ⟨b,a,ha,he⟩ := hq.exists_inv hs
+    obtain ⟨m, hm⟩ := mem_nilradical.mp ((nilradical B).mul_mem_left s hx)
+    rw [hz, mul_pow] at hm
+    exact ⟨m, (pow_mem hr m).1 _ hm⟩
+  obtain ⟨b, a, ha, he⟩ := hq.exists_inv hs
   have hmul := (q * nilradical B).add_mem
     ((q * nilradical B).mul_mem_left b hz) (Ideal.mul_mem_mul ha hx)
-  rwa [← mul_assoc,← add_mul,he,one_mul] at hmul
+  rwa [← mul_assoc, ← add_mul, he, one_mul] at hmul
 
 /-- If the complementary locus is cut out by a nonzerodivisor, then
 there is no nilradical anywhere. -/
@@ -43,16 +43,16 @@ theorem reduced_of_principal_off [IsNoetherianRing B] [IsJacobsonRing B]
   have he' : e ∈ (nilradical B).annihilator.radical := by
     rw [Ideal.radical_eq_jacobson]
     apply Ideal.mem_sInf.mpr
-    rintro q ⟨hle,hq⟩
+    rintro q ⟨hle, hq⟩
     by_contra hn
-    obtain ⟨s,t,hs,ht,hr,hst⟩ := h q hq hn
-    obtain ⟨r,hrq,hrn⟩ := Submodule.exists_sub_one_mem_and_smul_eq_zero_of_fg_of_le_smul
+    obtain ⟨s, t, hs, ht, hr, hst⟩ := h q hq hn
+    obtain ⟨r, hrq, hrn⟩ := Submodule.exists_sub_one_mem_and_smul_eq_zero_of_fg_of_le_smul
       q (nilradical B) (IsNoetherian.noetherian _) (nil_le_mul q s t hs ht hr hst)
     have hr' := hle (Submodule.mem_annihilator.mpr hrn)
     have h1 := q.sub_mem hr' hrq
     rw [sub_sub_cancel] at h1
     exact hq.ne_top ((Ideal.eq_top_iff_one q).mpr h1)
-  obtain ⟨m,hm⟩ := he'
+  obtain ⟨m, hm⟩ := he'
   rw [isReduced_iff]
   intro x hx
   exact (pow_mem he m).1 x (Submodule.mem_annihilator.mp hm x (mem_nilradical.mpr hx))

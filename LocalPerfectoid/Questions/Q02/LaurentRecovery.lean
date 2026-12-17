@@ -30,7 +30,7 @@ private theorem inverse_continuous {R T : Type} [CommRing R] [UniformSpace R]
   have _ : (𝓤 T).IsCountablyGenerated := IsUniformAddGroup.uniformity_countably_generated
   let := e.toRingHom.toAlgebra
   let : ContinuousConstSMul R T :=
-    ⟨fun a => (continuous_const (y := e a)).mul continuous_id⟩
+    ⟨fun a ↦ (continuous_const (y := e a)).mul continuous_id⟩
   let L : R →ₗ[R] T := Algebra.linearMap R T
   have ho : IsOpenMap e := L.isOpenMap_of_isTateRing e.surjective he.continuousAt
   exact e.toEquiv.continuous_symm_iff.mpr ho
@@ -58,7 +58,7 @@ theorem recover [IsPerfectoidTateRing p B]
   obtain ⟨d, hd, -⟩ := laurent_presentation Q hB v w hv
   let E := e.symm.trans ((RingEquiv.ofBijective j hj').trans d)
   have hE : Continuous E := hd.comp (hj.comp he)
-  let c : RationalChart B := ⟨w,{v,w},span_pair v w hv⟩
+  let c : RationalChart B := ⟨w, {v, w}, span_pair v w hv⟩
   have _ : IsPerfectoidTateRing p (Laurent Q v w hv) :=
     LocalPerfectoid.ScottishBook.Step.rational p c Q
   exact IsPerfectoidTateRing.of_ringEquiv (p := p) E.symm (inverse_continuous E hE) hE
@@ -80,11 +80,11 @@ theorem recover_disc [IsPerfectoidTateRing p B]
     (hA : IsPowMul (norm : A → ℝ)) (hB : IsPowMul (norm : B → ℝ))
     (hD : IsPowMul (norm : D → ℝ)) (u : A) (ht : H.annulusTest u)
     (P : PairOfDefinition A) : IsPerfectoidTateRing p (Laurent P u 1 (Or.inr rfl)) := by
-  have hi := (H.exact_graph (fun x => hD x (by decide)) u 1 (Or.inr rfl)).left ht
+  have hi := (H.exact_graph (fun x ↦ hD x (by decide)) u 1 (Or.inr rfl)).left ht
   apply recover hA hB P u 1 _ (S.l u) (S.l 1) (Or.inr (map_one S.l))
   have hL : ∃ j : Mod (relation u 1) →+* Mod (extend H.cl (relation u 1)),
       Continuous j ∧ Function.Bijective j :=
-    ⟨_,continuous_reduce (continuous_extend H.cl) rfl,hi⟩
+    ⟨_, continuous_reduce (continuous_extend H.cl) rfl, hi⟩
   rwa [extend_relation] at hL
 
 omit [CompleteSpace B] [CompleteSpace D] [IsTateRing B] [IsTateRing D] in
@@ -92,11 +92,11 @@ theorem recover_annulus [IsPerfectoidTateRing p C]
     (hA : IsPowMul (norm : A → ℝ)) (hC : IsPowMul (norm : C → ℝ))
     (hD : IsPowMul (norm : D → ℝ)) (u : A) (ht : H.discTest u)
     (P : PairOfDefinition A) : IsPerfectoidTateRing p (Laurent P 1 u (Or.inl rfl)) := by
-  have hi := (H.exact_graph (fun x => hD x (by decide)) 1 u (Or.inl rfl)).right ht
+  have hi := (H.exact_graph (fun x ↦ hD x (by decide)) 1 u (Or.inl rfl)).right ht
   apply recover hA hC P 1 u _ (S.r 1) (S.r u) (Or.inl (map_one S.r))
   have hL : ∃ j : Mod (relation 1 u) →+* Mod (extend H.cr (relation 1 u)),
       Continuous j ∧ Function.Bijective j :=
-    ⟨_,continuous_reduce (continuous_extend H.cr) rfl,hi⟩
+    ⟨_, continuous_reduce (continuous_extend H.cr) rfl, hi⟩
   rwa [extend_relation] at hL
 
 omit [CompleteSpace D] [IsTateRing D] in
@@ -113,9 +113,9 @@ theorem perfectoid_cover [IsPerfectoidTateRing p B] [IsPerfectoidTateRing p C]
           IsPerfectoidTateRing p (ratLoc P (T i) (d i) hd)) ∧
       spa (powerBoundedSubring A) =
         ⋃ i, rationalSubset (powerBoundedSubring A) (T i) (d i) := by
-  let c : Bool → RationalChart A := fun i => if i then
-    ⟨1,{u,1},span_pair u 1 (Or.inr rfl)⟩ else ⟨u,{1,u},span_pair 1 u (Or.inl rfl)⟩
-  refine ⟨fun i => (c i).nums, fun i => (c i).den, fun i => (c i).span, ?_,
+  let c : Bool → RationalChart A := fun i ↦ if i then
+    ⟨1, {u, 1}, span_pair u 1 (Or.inr rfl)⟩ else ⟨u, {1, u}, span_pair 1 u (Or.inl rfl)⟩
+  refine ⟨fun i ↦ (c i).nums, fun i ↦ (c i).den, fun i ↦ (c i).span, ?_,
     RationalChart.spa_eq_iUnion c ?_ _⟩
   · intro P i
     refine ⟨(c i).hden P, ?_⟩

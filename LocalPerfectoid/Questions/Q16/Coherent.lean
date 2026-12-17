@@ -35,19 +35,19 @@ namespace Response
 
 def res (a : Response D ρ U) (u : V ⟶ U) : Response D ρ V where
   get f := f.target.obj.map u.op (a.get f)
-  coh f g h hh := by rw [h.hom.naturality_apply,a.coh f g h hh]
+  coh f g h hh := by rw [h.hom.naturality_apply, a.coh f g h hh]
 
 theorem res_comp (a : Response D ρ U) (u : V ⟶ U) (v : W ⟶ V) :
     a.res (v ≫ u) = (a.res u).res v := by
   ext f
   change f.target.obj.map _ _ = _
-  rw [op_comp,CategoryTheory.Functor.map_comp]
+  rw [op_comp, CategoryTheory.Functor.map_comp]
   rfl
 
 theorem res_id (a : Response D ρ U) : a.res (𝟙 U) = a := by
   ext f
   change f.target.obj.map _ _ = _
-  rw [op_id,CategoryTheory.Functor.map_id]
+  rw [op_id, CategoryTheory.Functor.map_id]
   rfl
 
 /-- The kernel of this assignment is the intersection of the kernels
@@ -60,7 +60,7 @@ def taut (x : X.obj.obj (op U)) : Response D ρ U where
 theorem kernel (x y : X.obj.obj (op U)) :
     taut (D := D) (ρ := ρ) x = taut y ↔
       ∀ f : Probe D ρ, f.map.hom.app _ x = f.map.hom.app _ y :=
-  ⟨fun e f ↦ congrArg (fun a ↦ a.get f) e,fun h ↦ Response.ext (funext h)⟩
+  ⟨fun e f ↦ congrArg (fun a ↦ a.get f) e, fun h ↦ Response.ext (funext h)⟩
 
 theorem sep (S : Sieve U) (hS : S ∈ J U) {x y : Response D ρ U}
     (h : ∀ (V : C) (u : V ⟶ U), S u → x.res u = y.res u) : x = y := by
@@ -82,15 +82,15 @@ theorem glue (S : Sieve U) (hS : S ∈ J U)
       rw [Presieve.compatible_iff_sieveCompatible]
       intro V W u v hu
       exact congrArg (fun s ↦ s.get f) (ha V W u v hu)
-    exact ⟨_,fun _ u hu ↦ (f.target.property.isSheafFor _ hS).valid_glue ht u hu⟩
+    exact ⟨_, fun _ u hu ↦ (f.target.property.isSheafFor _ hS).valid_glue ht u hu⟩
   choose z hz using H
   have hc (f g : Probe D ρ) (h : f.target ⟶ g.target) (e : f.map ≫ h = g.map) :
       h.hom.app (op U) (z f) = z g := by
     apply (g.target.property.isSheafFor _ hS).isSeparatedFor.ext
     intro V u hu
-    rw [← h.hom.naturality_apply,hz f V u hu,hz g V u hu]
+    rw [← h.hom.naturality_apply, hz f V u hu, hz g V u hu]
     exact (a V u hu).coh f g h e
-  exact ⟨⟨z,hc⟩,fun V u hu ↦ Response.ext (funext fun f ↦ hz f V u hu)⟩
+  exact ⟨⟨z, hc⟩, fun V u hu ↦ Response.ext (funext fun f ↦ hz f V u hu)⟩
 
 variable {ι : Type} {A : ι → C} (s : ∀ i, Response D ρ (A i))
 
@@ -102,13 +102,13 @@ def Covers : Prop :=
 theorem Covers.small (h : Covers s) (U : C) : Small.{1} (Response D ρ U) := by
   let E (x : Response D ρ U) (V : C) (u : V ⟶ U) (i : ι) (t : V ⟶ A i) :=
     x.res u = (s i).res t
-  apply small_of_injective.{1,1,2} (f := E)
+  apply small_of_injective.{1, 1, 2} (f := E)
   intro x y he
-  obtain ⟨S,hS,H⟩ := h U x
+  obtain ⟨S, hS, H⟩ := h U x
   apply sep S hS
   intro V u hu
-  obtain ⟨i,t,ht⟩ := H V u hu
-  have hy : E y V u i t := by rw [← he];exact ht
+  obtain ⟨i, t, ht⟩ := H V u hu
+  have hy : E y V u i t := by rw [← he]; exact ht
   exact ht.trans hy.symm
 
 end Response
@@ -127,14 +127,14 @@ theorem bijective (U : C) :
   constructor
   · intro a b he
     ext f
-    rw [← a.coh q f _ (hd f),← b.coh q f _ (hd f),show a.get q = b.get q from he]
+    rw [← a.coh q f _ (hd f), ← b.coh q f _ (hd f), show a.get q = b.get q from he]
   · intro x
     have hc (f g : Probe D ρ) (k : f.target ⟶ g.target) (hk : f.map ≫ k = g.map) :
         k.hom.app _ ((d f).hom.app (op U) x) = (d g).hom.app _ x := by
-      have e := hd' g (d f ≫ k) (by change q.map ≫ d f ≫ k = g.map;rw [← Category.assoc,hd,hk])
+      have e := hd' g (d f ≫ k) (by change q.map ≫ d f ≫ k = g.map; rw [← Category.assoc, hd, hk])
       exact ConcreteCategory.congr_hom (NatTrans.congr_app
         (congrArg (fun m ↦ m.hom) e) (op U)) x
-    refine ⟨⟨fun f ↦ (d f).hom.app _ x,hc⟩,?_⟩
+    refine ⟨⟨fun f ↦ (d f).hom.app _ x, hc⟩, ?_⟩
     change (d q).hom.app _ x = x
     rw [← hd' q (𝟙 _) (Category.comp_id _)]
     rfl

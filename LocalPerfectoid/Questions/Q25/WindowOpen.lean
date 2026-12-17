@@ -11,13 +11,12 @@ open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum TauCeti.Perfectoid
 open Function Topology TopologicalSpace CategoryTheory PreAdicSpace UniformSpace
 open Huber.PairOfDefinition ScottishBook.Question26 Model Local ScottishTwentyOne.Tilde
 
-
 /-- Realize a prescribed rational subdomain as an ambient affinoid open.
 Sheafiness passes to the restriction, with no uniformity assumption. -/
 theorem AffineOpen.restrict_rational {X : PreAdicSpace.{0}} (a : AffineOpen X)
     (U : Opens (spa a.S.plus)) (hU : U ∈ spaRationalOpens a.S.plus) :
     ∃ b : AffineOpen X, Set.range b.j.base = a.j.base '' (U : Set (spa a.S.plus)) := by
-  obtain ⟨T,s,ht,rfl⟩ := mem_spaRationalOpens_iff_exists_spaBasicOpen.mp hU
+  obtain ⟨T, s, ht, rfl⟩ := mem_spaRationalOpens_iff_exists_spaBasicOpen.mp hU
   let S := a.S
   let Q := a.Q
   let L := Localization.Away s
@@ -52,7 +51,7 @@ theorem AffineOpen.restrict_rational {X : PreAdicSpace.{0}} (a : AffineOpen X)
       Q a.hQ T s L d ht hs
   have hR : IsSheafyForEveryPresentation R.plus :=
     (isSheafyForEveryPresentation_iff_isRingOfIntegralElements_and_isSheaf W).mpr
-      ⟨R.isRingOfIntegralElements,hs⟩
+      ⟨R.isRingOfIntegralElements, hs⟩
   let b : AffineOpen X := {
     B := Completion L
     S := R
@@ -61,7 +60,7 @@ theorem AffineOpen.restrict_rational {X : PreAdicSpace.{0}} (a : AffineOpen X)
     hQ := hW
     j := w ≫ a.j
     hj := inferInstance }
-  refine ⟨b,?_⟩
+  refine ⟨b, ?_⟩
   exact (Set.range_comp a.j.base w.base).trans (congrArg (Set.image a.j.base) hw)
 
 end ScottishTwentyFive.Eventual.Rigid

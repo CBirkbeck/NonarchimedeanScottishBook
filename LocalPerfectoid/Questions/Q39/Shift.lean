@@ -24,52 +24,53 @@ def Raw (π w : B) (j : ℕ) :=
     ∀ (i : Fin j) (m : ℕ), 0 < m → ∀ x ∈ terms f m (i.val + 2),
       differential (fun a ↦ f a ^ m) _ x = 0 →
       ∃ (β : Type) (_ : Fintype β) (_ : Nonempty β) (h : β → B), Admissible h π ∧
-        ∃ r, m ≤ r ∧ ∃ y ∈ terms (combine f h) r (i.val+1),
+        ∃ r, m ≤ r ∧ ∃ y ∈ terms (combine f h) r (i.val + 1),
           differential (fun a ↦ combine f h a ^ r) _ y =
             w • productPull f h m r _ x
 
 theorem raw_iff (π w : B) (j : ℕ) : Raw π w j ↔ PointTest π w j := by
   constructor
   · intro ht α _ _ f hf i x
-    obtain ⟨a,rfl⟩ := (comparison_bijective f _).2 x
-    obtain ⟨m,z,rfl⟩ := Module.DirectLimit.exists_of a
-    rw [← Module.DirectLimit.of_f (hij := Nat.le_succ m), comparison,Module.DirectLimit.lift_of]
-    obtain ⟨u,hu⟩ := (LinearMap.range (boundaries f (m+1) (i.val+1))).mkQ_surjective
-      (step f (i.val+1) m (m+1) (Nat.le_succ m) z)
-    obtain ⟨β,hi,hn,h,hh,r,hr,y,hy,he⟩ := ht f hf i _ m.succ_pos u.val u.property.1 u.property.2
-    refine ⟨β,hi,hn,h,hh,?_⟩
-    rw [← hu,← map_smul,← map_smul,point_iff]
-    refine ⟨r,hr,?_⟩
-    rw [Submodule.mkQ_apply,refineClasses,Submodule.mapQ_apply,Submodule.Quotient.mk_eq_zero]
-    exact ⟨⟨y,hy⟩,Subtype.ext (he.trans (map_smul (productPull f h _ _ _) w u.val).symm)⟩
+    obtain ⟨a, rfl⟩ := (comparison_bijective f _).2 x
+    obtain ⟨m, z, rfl⟩ := Module.DirectLimit.exists_of a
+    rw [← Module.DirectLimit.of_f (hij := Nat.le_succ m), comparison, Module.DirectLimit.lift_of]
+    obtain ⟨u, hu⟩ := (LinearMap.range (boundaries f (m + 1) (i.val + 1))).mkQ_surjective
+      (step f (i.val + 1) m (m + 1) (Nat.le_succ m) z)
+    obtain ⟨β, hi, hn, h, hh, r, hr, y, hy, he⟩ :=
+      ht f hf i _ m.succ_pos u.val u.property.1 u.property.2
+    refine ⟨β, hi, hn, h, hh, ?_⟩
+    rw [← hu, ← map_smul, ← map_smul, point_iff]
+    refine ⟨r, hr, ?_⟩
+    rw [Submodule.mkQ_apply, refineClasses, Submodule.mapQ_apply, Submodule.Quotient.mk_eq_zero]
+    exact ⟨⟨y, hy⟩, Subtype.ext (he.trans (map_smul (productPull f h _ _ _) w u.val).symm)⟩
   intro ht α _ _ f hf i m _ x hx hd
-  let z : cycles f m (i.val+2) := ⟨x,hx,hd⟩
-  obtain ⟨β,hi,hn,h,hh,hz⟩ := ht f hf i (realizeClass f _ m
-    ((LinearMap.range (boundaries f m (i.val+1))).mkQ z))
-  rw [← map_smul,← map_smul,point_iff] at hz
-  obtain ⟨r,hr,he⟩ := hz
-  rw [Submodule.mkQ_apply,refineClasses,Submodule.mapQ_apply,Submodule.Quotient.mk_eq_zero] at he
-  obtain ⟨y,hy⟩ := he
-  exact ⟨β,hi,hn,h,hh,r,hr,y.val,y.property,
+  let z : cycles f m (i.val + 2) := ⟨x, hx, hd⟩
+  obtain ⟨β, hi, hn, h, hh, hz⟩ := ht f hf i (realizeClass f _ m
+    ((LinearMap.range (boundaries f m (i.val + 1))).mkQ z))
+  rw [← map_smul, ← map_smul, point_iff] at hz
+  obtain ⟨r, hr, he⟩ := hz
+  rw [Submodule.mkQ_apply, refineClasses, Submodule.mapQ_apply, Submodule.Quotient.mk_eq_zero] at he
+  obtain ⟨y, hy⟩ := he
+  exact ⟨β, hi, hn, h, hh, r, hr, y.val, y.property,
     (congrArg Subtype.val hy).trans (map_smul (productPull f h _ _ _) w x)⟩
 
 abbrev span (R : Subring B) (f : α → B) := Submodule.span R (Set.range f)
 
 def Layer (R : Subring B) (f : α → B) (m : ℕ) (x : Cochains B α k) :=
-  Alternates x ∧ ∀ t, x t ∈ (span R f) ^ (k*m)
+  Alternates x ∧ ∀ t, x t ∈ (span R f) ^ (k * m)
 
 def Test (R : Subring B) (w : B) (j : ℕ) :=
   ∀ {α : Type} [Fintype α] [Nonempty α] (f : α → B), (∀ i, f i ∈ R) → ideal f = ⊤ →
-    ∀ (i : Fin j) (m : ℕ), 0 < m → ∀ (x : Cochains B α (i.val+2)), Layer R f m x →
+    ∀ (i : Fin j) (m : ℕ), 0 < m → ∀ (x : Cochains B α (i.val + 2)), Layer R f m x →
       differential (fun a ↦ f a ^ m) _ x = 0 →
       ∃ (β : Type) (_ : Fintype β) (_ : Nonempty β) (h : β → B),
         (∀ i, h i ∈ R) ∧ ideal h = ⊤ ∧ ∃ r, m ≤ r ∧
-        ∃ y : Cochains B (α × β) (i.val+1), Layer R (combine f h) r y ∧
+        ∃ y : Cochains B (α × β) (i.val + 1), Layer R (combine f h) r y ∧
           differential (fun a ↦ combine f h a ^ r) _ y =
             w • productPull f h m r _ x
 
 theorem span_words' (R : Subring B) (f : α → B) (n : ℕ) :
-    span R (words f n) = (span R f)^n := by
+    span R (words f n) = (span R f) ^ n := by
   unfold span
   rw [Submodule.span_pow]
   congr 1
@@ -77,10 +78,10 @@ theorem span_words' (R : Subring B) (f : α → B) (n : ℕ) :
   rw [Set.mem_pow_iff_prod]
   constructor
   · rintro ⟨a, rfl⟩
-    exact ⟨fun i => f (a i), fun i => ⟨a i, rfl⟩, rfl⟩
-  · rintro ⟨g,hg,rfl⟩
+    exact ⟨fun i ↦ f (a i), fun i ↦ ⟨a i, rfl⟩, rfl⟩
+  · rintro ⟨g, hg, rfl⟩
     choose a ha using hg
-    exact ⟨a, Finset.prod_congr rfl fun i _ => ha i⟩
+    exact ⟨a, Finset.prod_congr rfl fun i _ ↦ ha i⟩
 
 theorem alt_coe (x : Cochains R α k) : Alternates (R.subtype ∘ x) ↔ Alternates x := by
   induction k with
@@ -89,14 +90,14 @@ theorem alt_coe (x : Cochains R α k) : Alternates (R.subtype ∘ x) ↔ Alterna
     cases k with
     | zero => trivial
     | succ k =>
-      rw [Alternates,Alternates]
+      rw [Alternates, Alternates]
       refine and_congr (forall_congr' fun a ↦ ih (insertFirst a x)) (and_congr ?_ ?_)
       · refine forall_congr' fun a ↦ ?_
-        rw [funext_iff,funext_iff]
-        exact forall_congr' fun t ↦ ⟨fun h ↦ Subtype.ext h,fun h ↦ congrArg Subtype.val h⟩
+        rw [funext_iff, funext_iff]
+        exact forall_congr' fun t ↦ ⟨fun h ↦ Subtype.ext h, fun h ↦ congrArg Subtype.val h⟩
       refine forall_congr' fun a ↦ forall_congr' fun b ↦ ?_
-      rw [funext_iff,funext_iff]
-      exact forall_congr' fun t ↦ ⟨fun h ↦ Subtype.ext h,fun h ↦ congrArg Subtype.val h⟩
+      rw [funext_iff, funext_iff]
+      exact forall_congr' fun t ↦ ⟨fun h ↦ Subtype.ext h, fun h ↦ congrArg Subtype.val h⟩
 
 variable [Fintype α] [Fintype β]
 
@@ -104,24 +105,25 @@ theorem span_image (f : α → R) (b : B) :
     b ∈ span R (R.subtype ∘ f) ↔ ∃ x ∈ ideal f, R.subtype x = b := by
   rw [Submodule.mem_span_range_iff_exists_fun]
   constructor
-  · rintro ⟨c,rfl⟩
-    exact ⟨_,Ideal.mem_span_range_iff_exists_fun.mpr ⟨c,rfl⟩,by
-      simp only [map_sum,map_mul,Function.comp_apply,Subring.smul_def,smul_eq_mul]; rfl⟩
-  rintro ⟨x,hx,rfl⟩
-  obtain ⟨c,rfl⟩ := Ideal.mem_span_range_iff_exists_fun.mp hx
-  exact ⟨c,by simp only [map_sum,map_mul,Function.comp_apply,Subring.smul_def,smul_eq_mul]; rfl⟩
+  · rintro ⟨c, rfl⟩
+    exact ⟨_, Ideal.mem_span_range_iff_exists_fun.mpr ⟨c, rfl⟩, by
+      simp only [map_sum, map_mul, Function.comp_apply, Subring.smul_def, smul_eq_mul]; rfl⟩
+  rintro ⟨x, hx, rfl⟩
+  obtain ⟨c, rfl⟩ := Ideal.mem_span_range_iff_exists_fun.mp hx
+  exact ⟨c, by simp only [map_sum, map_mul, Function.comp_apply, Subring.smul_def,
+                 smul_eq_mul]; rfl⟩
 
 theorem layer_image (f : α → R) (x : Cochains B α k) :
     Layer R (R.subtype ∘ f) m x ↔ ∃ z ∈ terms f m k, R.subtype ∘ z = x := by
-  have eq : words (R.subtype ∘ f) (k*m) = R.subtype ∘ words f (k*m) := by
-    funext t; simp only [words,Function.comp_apply,map_prod]
-  simp only [Layer,← span_words',eq,span_image,ideal,span_words]
+  have eq : words (R.subtype ∘ f) (k * m) = R.subtype ∘ words f (k * m) := by
+    funext t; simp only [words, Function.comp_apply, map_prod]
+  simp only [Layer, ← span_words', eq, span_image, ideal, span_words]
   constructor
-  · rintro ⟨ha,hx⟩
+  · rintro ⟨ha, hx⟩
     choose z hz he using hx
-    exact ⟨z,⟨(alt_coe z).mp (by rwa [show R.subtype ∘ z = x from funext he]),hz⟩,funext he⟩
-  rintro ⟨z,hz,rfl⟩
-  exact ⟨(alt_coe z).mpr hz.1,fun t ↦ ⟨_,hz.2 t,rfl⟩⟩
+    exact ⟨z, ⟨(alt_coe z).mp (by rwa [show R.subtype ∘ z = x from funext he]), hz⟩, funext he⟩
+  rintro ⟨z, hz, rfl⟩
+  exact ⟨(alt_coe z).mpr hz.1, fun t ↦ ⟨_, hz.2 t, rfl⟩⟩
 
 section
 omit [Fintype α] [Fintype β]
@@ -129,13 +131,15 @@ omit [Fintype α] [Fintype β]
 theorem coe_diff (f : α → R) (m : ℕ) (x : Cochains R α k) :
     R.subtype ∘ differential (fun a ↦ f a ^ m) k x =
       differential (fun a ↦ (R.subtype ∘ f) a ^ m) k (R.subtype ∘ x) := by
-  funext t; simp only [differential_apply,Function.comp_apply,map_sum,map_mul,map_pow,map_neg,map_one]
+  funext t; simp only [differential_apply, Function.comp_apply, map_sum, map_mul, map_pow, map_neg,
+    map_one]
 
 theorem coe_pull (f : α → R) (h : β → R) (m r : ℕ) (w : R) (x : Cochains R α k) :
     R.subtype ∘ (w • productPull f h m r k x) =
       w.val • productPull (R.subtype ∘ f) (R.subtype ∘ h) m r k (R.subtype ∘ x) := by
   funext t
-  simp only [Function.comp_apply,Pi.smul_apply,smul_eq_mul,productPull,pull_apply,map_mul,map_prod,map_pow]
+  simp only [Function.comp_apply, Pi.smul_apply, smul_eq_mul, productPull, pull_apply, map_mul,
+    map_prod, map_pow]
   rfl
 
 theorem coe_combine (f : α → R) (h : β → R) :
@@ -147,59 +151,60 @@ end
 variable [TopologicalSpace B] [IsTopologicalRing B] {π : R}
 
 theorem clear (ho : IsOpen (R : Set B)) {p : B} (hp : IsPseudoUniformizer p) (f : α → B) :
-    ∃ N : ℕ, ∀ i, p^N * f i ∈ R := by
-  suffices h : ∀ᶠ N : ℕ in atTop, ∀ i, p^N * f i ∈ R from h.exists
+    ∃ N : ℕ, ∀ i, p ^ N * f i ∈ R := by
+  suffices h : ∀ᶠ N : ℕ in atTop, ∀ i, p ^ N * f i ∈ R from h.exists
   rw [eventually_all]
   intro i
-  have hl : Tendsto (fun N : ℕ ↦ p^N) atTop (𝓝 0) := hp.isTopologicallyNilpotent
+  have hl : Tendsto (fun N : ℕ ↦ p ^ N) atTop (𝓝 0) := hp.isTopologicallyNilpotent
   exact (hl.mul_const (f i)).eventually (ho.mem_nhds (by rw [zero_mul]; exact R.zero_mem))
 
 theorem adm_iff (ho : IsOpen (R : Set B)) (hp : IsPseudoUniformizer (π : B)) (f : α → R) :
     Admissible f π ↔ ideal (R.subtype ∘ f) = ⊤ := by
   constructor
-  · rintro ⟨n,hn⟩
-    obtain ⟨c,hc⟩ := Ideal.mem_span_range_iff_exists_fun.mp hn
-    refine Ideal.eq_top_of_isUnit_mem _ (x := (π : B)^n) ?_ (hp.isUnit.pow n)
-    refine Ideal.mem_span_range_iff_exists_fun.mpr ⟨R.subtype ∘ c,?_⟩
-    simpa only [map_sum,map_mul,map_pow,Function.comp_apply,Subring.subtype_apply] using congrArg R.subtype hc
+  · rintro ⟨n, hn⟩
+    obtain ⟨c, hc⟩ := Ideal.mem_span_range_iff_exists_fun.mp hn
+    refine Ideal.eq_top_of_isUnit_mem _ (x := (π : B) ^ n) ?_ (hp.isUnit.pow n)
+    refine Ideal.mem_span_range_iff_exists_fun.mpr ⟨R.subtype ∘ c, ?_⟩
+    simpa only [map_sum, map_mul, map_pow, Function.comp_apply,
+      Subring.subtype_apply] using congrArg R.subtype hc
   intro h
-  obtain ⟨c,hc⟩ := Ideal.mem_span_range_iff_exists_fun.mp ((Ideal.eq_top_iff_one _).mp h)
-  obtain ⟨N,hN⟩ := clear ho hp c
-  refine ⟨N,Ideal.mem_span_range_iff_exists_fun.mpr ⟨fun i ↦ ⟨_,hN i⟩,?_⟩⟩
+  obtain ⟨c, hc⟩ := Ideal.mem_span_range_iff_exists_fun.mp ((Ideal.eq_top_iff_one _).mp h)
+  obtain ⟨N, hN⟩ := clear ho hp c
+  refine ⟨N, Ideal.mem_span_range_iff_exists_fun.mpr ⟨fun i ↦ ⟨_, hN i⟩, ?_⟩⟩
   apply R.subtype_injective
-  rw [map_sum,map_pow]
-  simpa only [Finset.mul_sum,← mul_assoc,Function.comp_apply,map_mul,Subring.subtype_apply,
-    mul_one] using congrArg ((π : B)^N * ·) hc
+  rw [map_sum, map_pow]
+  simpa only [Finset.mul_sum, ← mul_assoc, Function.comp_apply, map_mul, Subring.subtype_apply,
+    mul_one] using congrArg ((π : B) ^ N * ·) hc
 
 theorem test_iff (ho : IsOpen (R : Set B)) (hp : IsPseudoUniformizer (π : B)) (w : R) (j : ℕ) :
     Test R (w : B) j ↔ PointTest π w j := by
   rw [← raw_iff]
   constructor
   · intro ht α _ _ f hf i m hm x hx hd
-    have hx' := (layer_image f (m := m) (R.subtype ∘ x)).mpr ⟨x,hx,rfl⟩
+    have hx' := (layer_image f (m := m) (R.subtype ∘ x)).mpr ⟨x, hx, rfl⟩
     have hd' := (coe_diff f m x).symm.trans (congrArg (R.subtype ∘ ·) hd)
-    obtain ⟨β,hb,hn,h,hh,ha,r,hr,y,hy,he⟩ := ht (R.subtype ∘ f) (fun a ↦ (f a).property)
+    obtain ⟨β, hb, hn, h, hh, ha, r, hr, y, hy, he⟩ := ht (R.subtype ∘ f) (fun a ↦ (f a).property)
       ((adm_iff ho hp f).mp hf) i _ hm _ hx' hd'
-    let g : β → R := fun b ↦ ⟨_,hh b⟩
+    let g : β → R := fun b ↦ ⟨_, hh b⟩
     have eg : R.subtype ∘ g = h := rfl
-    rw [← eg,← coe_combine] at hy he
-    obtain ⟨z,hz,rfl⟩ := (layer_image _ _).mp hy
-    refine ⟨β,hb,hn,g,(adm_iff ho hp g).mpr ha,r,hr,z,hz,?_⟩
-    rw [← coe_diff,← coe_pull] at he
+    rw [← eg, ← coe_combine] at hy he
+    obtain ⟨z, hz, rfl⟩ := (layer_image _ _).mp hy
+    refine ⟨β, hb, hn, g, (adm_iff ho hp g).mpr ha, r, hr, z, hz, ?_⟩
+    rw [← coe_diff, ← coe_pull] at he
     exact funext fun t ↦ Subtype.ext (congrFun he t)
   intro ht α _ _ f hf ha i m hm x hx hd
-  let g : α → R := fun a ↦ ⟨_,hf a⟩
+  let g : α → R := fun a ↦ ⟨_, hf a⟩
   have eg : R.subtype ∘ g = f := rfl
   rw [← eg] at hx hd ⊢
-  obtain ⟨z,hz,rfl⟩ := (layer_image _ _).mp hx
+  obtain ⟨z, hz, rfl⟩ := (layer_image _ _).mp hx
   rw [← coe_diff] at hd
-  obtain ⟨β,hb,hn,h,hh,r,hr,y,hy,he⟩ := ht g ((adm_iff ho hp g).mpr ha)
+  obtain ⟨β, hb, hn, h, hh, r, hr, y, hy, he⟩ := ht g ((adm_iff ho hp g).mpr ha)
     i _ hm z hz (funext fun t ↦ Subtype.ext (congrFun hd t))
-  refine ⟨β,hb,hn,R.subtype ∘ h,fun a ↦ (h a).property,(adm_iff ho hp h).mp hh,
-    r,hr,R.subtype ∘ y,?_,?_⟩
+  refine ⟨β, hb, hn, R.subtype ∘ h, fun a ↦ (h a).property, (adm_iff ho hp h).mp hh,
+    r, hr, R.subtype ∘ y, ?_, ?_⟩
   · rw [← coe_combine]
-    exact (layer_image _ _).mpr ⟨y,hy,rfl⟩
-  rw [← coe_combine,← coe_diff,← coe_pull,he]
+    exact (layer_image _ _).mpr ⟨y, hy, rfl⟩
+  rw [← coe_combine, ← coe_diff, ← coe_pull, he]
 
 end ScottishThirtyNine.Charts.Change
 end

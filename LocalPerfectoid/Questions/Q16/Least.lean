@@ -24,7 +24,7 @@ def rel (Z : Cᵒᵖ) : Setoid (X.obj.obj Z) where
 lemma stable {Y Z : Cᵒᵖ} (u : Y ⟶ Z) {x y : X.obj.obj Y}
     (h : (rel D ρ Y).r x y) : (rel D ρ Z).r (X.obj.map u x) (X.obj.map u y) := by
   intro f
-  rw [f.map.hom.naturality_apply,f.map.hom.naturality_apply,h f]
+  rw [f.map.hom.naturality_apply, f.map.hom.naturality_apply, h f]
 
 def pre : Cᵒᵖ ⥤ Type 1 where
   obj Z := Quotient (rel D ρ Z)
@@ -33,13 +33,15 @@ def pre : Cᵒᵖ ⥤ Type 1 where
     apply ConcreteCategory.hom_ext
     intro x
     induction x using Quotient.inductionOn with
-    | _ x => exact congrArg (Quotient.mk (rel D ρ Z)) (ConcreteCategory.congr_hom (X.obj.map_id Z) x)
+    | _ x => exact congrArg (Quotient.mk (rel D ρ Z))
+               (ConcreteCategory.congr_hom (X.obj.map_id Z) x)
   map_comp := by
     intro Z Y T u v
     apply ConcreteCategory.hom_ext
     intro x
     induction x using Quotient.inductionOn with
-    | _ x => exact congrArg (Quotient.mk (rel D ρ T)) (ConcreteCategory.congr_hom (X.obj.map_comp u v) x)
+    | _ x => exact congrArg (Quotient.mk (rel D ρ T))
+               (ConcreteCategory.congr_hom (X.obj.map_comp u v) x)
 
 def proj : X.obj ⟶ pre D ρ where
   app Z := TypeCat.ofHom (Quotient.mk (rel D ρ Z))
@@ -80,7 +82,7 @@ def evaluate (f : Probe D ρ) : space D ρ ⟶ f.target :=
 theorem fac (f : Probe D ρ) : π D ρ ≫ evaluate f = f.map := by
   apply (sheafToPresheaf J (Type 1)).map_injective
   change (proj D ρ ≫ toSheafify J (pre D ρ)) ≫ sheafifyLift J (down f) f.target.property = f.map.hom
-  rw [Category.assoc,toSheafify_sheafifyLift]
+  rw [Category.assoc, toSheafify_sheafifyLift]
   rfl
 
 theorem eq_iff (D : Sheaf J (Type 1) → Prop) (ρ : G →* End X)
@@ -123,7 +125,7 @@ theorem necessary (q : Probe D ρ)
     (h : ∀ f : Probe D ρ, ∃! g : q.target ⟶ f.target, q.map ≫ g = f.map) :
     Minimal q := by
   intro Z x y e f
-  obtain ⟨g,hg,_⟩ := h f
+  obtain ⟨g, hg, _⟩ := h f
   rw [← hg]
   exact congrArg (g.hom.app Z) e
 
@@ -136,14 +138,14 @@ theorem minimal_iff (q : Probe D ρ) [Epi q.map] :
     let g := inv (evaluate q) ≫ evaluate f
     have hg : q.map ≫ g = f.map := by
       unfold g
-      rw [← fac q,Category.assoc,IsIso.hom_inv_id_assoc,fac]
-    exact ⟨g,hg,fun _ h' ↦ (cancel_epi q.map).mp (h'.trans hg.symm)⟩
+      rw [← fac q, Category.assoc, IsIso.hom_inv_id_assoc, fac]
+    exact ⟨g, hg, fun _ h' ↦ (cancel_epi q.map).mp (h'.trans hg.symm)⟩
   · exact necessary q
 
 /-- The intersection itself is enough whenever its quotient sheaf
 belongs to the class of targets. -/
 theorem quotient (h : D (space D ρ)) : HasQuotient D ρ :=
-  ⟨⟨space D ρ,h,π D ρ,invariant D ρ⟩,fun f ↦ ⟨evaluate f,fac f,fun _ hg ↦
+  ⟨⟨space D ρ, h, π D ρ, invariant D ρ⟩, fun f ↦ ⟨evaluate f, fac f, fun _ hg ↦
     (cancel_epi (π D ρ)).mp (hg.trans (fac f).symm)⟩⟩
 
 end ScottishSixteen.Support.Orbit.Least

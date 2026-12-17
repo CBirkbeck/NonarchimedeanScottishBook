@@ -11,7 +11,6 @@ open Function
 
 open TauCeti TauCeti.Huber TauCeti.Perfectoid Polynomial
 
-
 variable {p : ℕ} [hp : Fact p.Prime] {A : Type} [CommRing A]
     [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A]
     [CompleteSpace A] [T2Space A] [IsPerfectoidTateRing p A]
@@ -23,14 +22,15 @@ theorem Tower.split [IsReduced B] {x : D} (hx : Tower A x) (j : D →ₐ[A] B) :
     Split (A := A) (j x) := by
   induction hx with
   | scalar a =>
-    apply Ordered.split_quartic (p := p) (monic_X_sub_C a) ((natDegree_X_sub_C_le a).trans (by decide))
-    rw [map_sub,aeval_X,aeval_C,j.commutes,sub_self]
-  | add _ _ h k => rw [map_add];exact h.add (p := p) k
-  | mul _ _ h k => rw [map_mul];exact h.mul (p := p) k
-  | power hm x _ h => exact Split.power (p := p) hm _ (by rwa [←map_pow])
+    apply Ordered.split_quartic (p := p) (monic_X_sub_C a) ((natDegree_X_sub_C_le a).trans
+    (by decide))
+    rw [map_sub, aeval_X, aeval_C, j.commutes, sub_self]
+  | add _ _ h k => rw [map_add]; exact h.add (p := p) k
+  | mul _ _ h k => rw [map_mul]; exact h.mul (p := p) k
+  | power hm x _ h => exact Split.power (p := p) hm _ (by rwa [← map_pow])
   | quartic hn x a _ hx ih =>
     apply Split.quartic (p := p) hn (j x) (fun i ↦ j (a i)) ih
-    simpa only [map_pow,map_mul,map_sum] using congrArg j hx
+    simpa only [map_pow, map_mul, map_sum] using congrArg j hx
 
 end ScottishTwenty.Solvable
 
@@ -50,7 +50,7 @@ theorem perfectoid_tower_any [Algebra.IsIntegral A B] (hs : SwanSeminormal B)
     (j : D →ₐ[A] B) (hj : Subintegral j.toRingHom)
     (U : Set D) (hgen : Algebra.adjoin A U = ⊤)
     (hU : ∀ x ∈ U, Tower A x)
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     PerfectoidCompletion B w p hw := by
   have := reduced_of_swan hs
   exact Image.solvable_subintegral_any w hw hs j hj U hgen
@@ -62,7 +62,7 @@ namespace SwanObject
 iterated arithmetic, radical and quartic operations. The depth is allowed
 to vary with the generator. -/
 theorem tower_any (U : Set D) (hgen : Algebra.adjoin A U = ⊤) (hU : ∀ x ∈ U, Tower A x)
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     let S := ring D
     let : Algebra A S := ((algebraMap D S).comp (algebraMap A D)).toAlgebra
     let : IsScalarTower A D S := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
@@ -76,9 +76,9 @@ theorem tower_any (U : Set D) (hgen : Algebra.adjoin A U = ⊤) (hU : ∀ x ∈ 
 /-- Arbitrary successive radical and quartic adjunctions at every prime. -/
 theorem stages_any (U : ℕ → Set D) (hgen : Algebra.adjoin A (⋃ n, U n) = ⊤)
     (hU : ∀ n, ∀ x ∈ U n, let S := Algebra.adjoin A (⋃ k < n, U k)
-      (∃ m : ℕ, 0<m ∧ x^m ∈ S) ∨
-      ∃ F : (↥S)[X], F.Monic ∧ F.natDegree ≤ 4 ∧ aeval x F=0)
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+      (∃ m : ℕ, 0 < m ∧ x ^ m ∈ S) ∨
+      ∃ F : (↥S)[X], F.Monic ∧ F.natDegree ≤ 4 ∧ aeval x F = 0)
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     let S := ring D
     let : Algebra A S := ((algebraMap D S).comp (algebraMap A D)).toAlgebra
     let : IsScalarTower A D S := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl

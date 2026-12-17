@@ -17,7 +17,7 @@ theorem problem21_etale (p : ℕ) [hp : Fact p.Prime] (K : Type)
     [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
     [CharP K p] [IsPerfectoidField p K] : EtaleTowerCounterexample p K := by
   have : PerfectRing K p := isPerfectoidField_iff_perfectRing.mp inferInstance
-  obtain ⟨s,hs⟩ := IsTateRing.exists_isPseudoUniformizer (A := K)
+  obtain ⟨s, hs⟩ := IsTateRing.exists_isPseudoUniformizer (A := K)
   let c := s ^ p
   have : Fact (‖c‖ < 1) := ⟨by
     rw [show c = s ^ p from rfl, norm_pow]
@@ -25,7 +25,7 @@ theorem problem21_etale (p : ℕ) [hp : Fact p.Prime] (K : Type)
   refine ⟨A p c, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance, D p c, fun _ ↦ inferInstance, fun _ ↦ inferInstance,
     fun _ ↦ inferInstance, fun _ ↦ inferInstance, fun _ ↦ inferInstance, fun _ ↦ inferInstance,
-    fun _ ↦ inferInstance, fun _ ↦ inferInstance, fun i ↦ incl p c i (i+1) (Nat.le_succ _),
+    fun _ ↦ inferInstance, fun _ ↦ inferInstance, fun i ↦ incl p c i (i + 1) (Nat.le_succ _),
     inclA p c, fun i ↦ affinoid_D p c i, fun i ↦ topologically_finite_type p c i,
     fun i ↦ incl_continuous p c _ _ (Nat.le_succ i), transition_scalar p c, ?_,
     stablySheafy_D p c, fun i ↦ full_pairs p c i s hs.isUnit rfl,
@@ -38,19 +38,20 @@ theorem problem21_etale (p : ℕ) [hp : Fact p.Prime] (K : Type)
   · apply (dense_integral_inclA p c).mono
     intro x hx
     obtain ⟨i, y, rfl⟩ := Set.mem_iUnion.mp hx
-    exact ⟨i,y,rfl⟩
-  · obtain ⟨x,_⟩ := origin_obstructed p c
-    exact ⟨x.val,x.property⟩
+    exact ⟨i, y, rfl⟩
+  · obtain ⟨x, _⟩ := origin_obstructed p c
+    exact ⟨x.val, x.property⟩
 
 open scoped ScottishBookTame.Model in
 /-- Nonvacuity at every prime, witnessed over the completed algebraic
 closure of the Laurent series field over the prime field. -/
 theorem problem21_etale_exists (p : ℕ) [Fact p.Prime] :
     ∃ (K : Type) (_ : NontriviallyNormedField K) (_ : IsUltrametricDist K)
-      (_ : CompleteSpace K) (_ : CharP K p), IsPerfectoidField p K ∧ EtaleTowerCounterexample p K := by
+      (_ : CompleteSpace K) (_ : CharP K p), IsPerfectoidField p K ∧
+        EtaleTowerCounterexample p K := by
   let K := ScottishBookTame.Model.K p
   have : IsPerfectoidField p K :=
     isPerfectoidField_iff_perfectRing.mpr (IsAlgClosed.perfectRing K p)
-  exact ⟨K,inferInstance,inferInstance,inferInstance,inferInstance,this,problem21_etale p K⟩
+  exact ⟨K, inferInstance, inferInstance, inferInstance, inferInstance, this, problem21_etale p K⟩
 
 end LocalPerfectoid.ScottishBook

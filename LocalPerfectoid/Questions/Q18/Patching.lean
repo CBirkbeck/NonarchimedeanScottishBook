@@ -2,6 +2,8 @@ module
 
 public import LocalPerfectoid.Questions.Q18.Correct
 
+/-! # Module patching over a strict cut -/
+
 @[expose] public section
 noncomputable section
 
@@ -16,20 +18,20 @@ variable {B D : Type} [CommRing B] [CommRing D] [Algebra B D]
 
 def leg (e : D ⊗[B] M ≃ₗ[D] W) : M →ₛₗ[algebraMap B D] W where
   toFun x := e (1 ⊗ₜ[B] x)
-  map_add' x y := by rw [tmul_add,map_add]
+  map_add' x y := by rw [tmul_add, map_add]
   map_smul' b x := by
-    rw [tmul_smul,← algebraMap_smul D b (1 ⊗ₜ[B] x),map_smul]
+    rw [tmul_smul, ← algebraMap_smul D b (1 ⊗ₜ[B] x), map_smul]
 
 theorem leg_span (e : D ⊗[B] M ≃ₗ[D] W) :
     Submodule.span D (Set.range (leg e)) = ⊤ := by
   refine eq_top_iff.mpr fun w hw ↦ ?_
   clear hw
-  obtain ⟨x,rfl⟩ := e.surjective w
+  obtain ⟨x, rfl⟩ := e.surjective w
   induction x using TensorProduct.inductionOn with
   | tmul a m =>
     have hm : e (1 ⊗ₜ[B] m) ∈ Submodule.span D (Set.range (leg e)) :=
-      Submodule.subset_span ⟨m,rfl⟩
-    simpa only [← map_smul,smul_tmul',smul_eq_mul,mul_one] using
+      Submodule.subset_span ⟨m, rfl⟩
+    simpa only [← map_smul, smul_tmul', smul_eq_mul, mul_one] using
       (Submodule.span D (Set.range (leg e))).smul_mem a hm
   | add a b ha hb => rw [map_add]; exact add_mem ha hb
 
@@ -46,17 +48,17 @@ theorem exact_square (H : StrictCut (algebraMap A B) (algebraMap A C)
     (algebraMap B D) (algebraMap C D)) : ExactSquare A B C D where
   injective _ _ h := H.sep _ _ (congrArg Prod.fst h) (congrArg Prod.snd h)
   exact := by
-    rintro ⟨b,c⟩
+    rintro ⟨b, c⟩
     constructor
     · intro h
-      obtain ⟨x,h₁,h₂⟩ := H.glue b c (sub_eq_zero.mp h)
-      exact ⟨x,Prod.ext h₁ h₂⟩
-    · rintro ⟨x,h⟩
+      obtain ⟨x, h₁, h₂⟩ := H.glue b c (sub_eq_zero.mp h)
+      exact ⟨x, Prod.ext h₁ h₂⟩
+    · rintro ⟨x, h⟩
       rw [← h]
       exact sub_eq_zero.mpr (H.comm x)
   surjective x := by
-    obtain ⟨b,c,h⟩ := H.diff x
-    exact ⟨(b,c),h⟩
+    obtain ⟨b, c, h⟩ := H.diff x
+    exact ⟨(b, c), h⟩
 
 end Exact
 
@@ -78,8 +80,8 @@ theorem surjective_left (H : StrictCut (algebraMap A B) (algebraMap A C)
   refine LinearMap.range_eq_top.mp (generates H hd (leg P.transition) (leg e)
     (leg_span _) (leg_span _) _ ?_)
   intro x y h
-  let s : P.sections := ⟨(x,y),(P.mem_sections_iff _).mpr h⟩
-  exact ⟨1 ⊗ₜ[A] s,(P.compareLeft_tmul 1 s).trans (one_smul B x)⟩
+  let s : P.sections := ⟨(x, y), (P.mem_sections_iff _).mpr h⟩
+  exact ⟨1 ⊗ₜ[A] s, (P.compareLeft_tmul 1 s).trans (one_smul B x)⟩
 
 theorem universal (H : StrictCut (algebraMap A B) (algebraMap A C)
     (algebraMap B D) (algebraMap C D)) (hd : DenseRange (algebraMap C D)) :

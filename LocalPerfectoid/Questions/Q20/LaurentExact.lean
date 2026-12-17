@@ -70,17 +70,17 @@ theorem universal_cut [IsUniform D]
       exact ⟨a, congrArg Prod.fst ha, congrArg Prod.snd ha⟩
     · exact laurent_surjective P f S₁ S₂ S₁₂ h₁ h₂ h₁₂
   have hO : Overlap f (p.comp l) := by
-    have he : p.comp l = P.toCompletionLoc T₁₂ (1*f) S₁₂ h₁₂ := by
+    have he : p.comp l = P.toCompletionLoc T₁₂ (1 * f) S₁₂ h₁₂ := by
       ext x
-      simp [l,p]
+      simp [l, p]
     rw [he]
     exact canonical_overlap f P S₁₂ h₁₂
   refine strict_of_complete (cut_transfer f cut (canonical_inside f P S₁ h₁)
     (canonical_exterior f P S₂ h₂) hO ?_ ?_ hl hr ho hs ht hc) hl.1 hr.1 hs ht
-  · exact P.continuous_restrictionRingHom T₁ 1 S₁ h₁ T₁₂ (1*f) S₁₂ h₁₂ f rfl
+  · exact P.continuous_restrictionRingHom T₁ 1 S₁ h₁ T₁₂ (1 * f) S₁₂ h₁₂ f rfl
       (by simp [T₁, T₁₂])
-  · exact P.continuous_restrictionRingHom T₂ f S₂ h₂ T₁₂ (1*f) S₁₂ h₁₂ 1 (mul_comm 1 f)
-      (by simp [T₂,T₁₂])
+  · exact P.continuous_restrictionRingHom T₂ f S₂ h₂ T₁₂ (1 * f) S₁₂ h₁₂ 1 (mul_comm 1 f)
+      (by simp [T₂, T₁₂])
 
 end ScottishTwenty.Shell
 end

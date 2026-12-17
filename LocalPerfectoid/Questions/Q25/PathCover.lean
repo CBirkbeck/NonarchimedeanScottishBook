@@ -12,12 +12,10 @@ open Function Topology TopologicalSpace CategoryTheory PreAdicSpace UniformSpace
 open ScottishBook.Question26 LocalPerfectoid.Sparse LocalPerfectoid.ScottishBook.Step
 open Huber.PairOfDefinition Model Local
 
-
 variable {B : Type} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
     [IsTopologicalRing B] [IsTateRing B] [CompleteSpace B] [T2Space B]
     (S : Pair B) (hS : IsSheafyForEveryPresentation S.plus)
     (Q : PairOfDefinition B) (hQ : Q.ringOfDefinition ≤ S.plus)
-
 
 open CategoryTheory Opposite
 
@@ -40,12 +38,13 @@ def PathCover : Prop :=
 theorem path_cover_iff : PathCover T p ↔ PerfectCover T p := by
   constructor
   · intro h y
-    obtain ⟨B,_,_,_,_,_,_,_,S,hS,Q,hQ,w,hw,hy,hd,ht⟩ := h y
-    exact ⟨B,_,_,_,_,_,_,_,(path_iff_perfectoid S Q hQ T w p hd).mp ht,
-      S,hS,Q,hQ,w,hw,hy,hd⟩
+    obtain ⟨B, _, _, _, _, _, _, _, S, hS, Q, hQ, w, hw, hy, hd, ht⟩ := h y
+    exact ⟨B, _, _, _, _, _, _, _, (path_iff_perfectoid S Q hQ T w p hd).mp ht,
+      S, hS, Q, hQ, w, hw, hy, hd⟩
   intro h y
-  obtain ⟨B,_,_,_,_,_,_,_,hp,S,hS,Q,hQ,w,hw,hy,hd⟩ := h y
-  exact ⟨B,_,_,_,_,_,_,_,S,hS,Q,hQ,w,hw,hy,hd,(path_iff_perfectoid S Q hQ T w p hd).mpr hp⟩
+  obtain ⟨B, _, _, _, _, _, _, _, hp, S, hS, Q, hQ, w, hw, hy, hd⟩ := h y
+  exact ⟨B, _, _, _, _, _, _, _, S, hS, Q, hQ, w, hw, hy, hd,
+    (path_iff_perfectoid S Q hQ T w p hd).mpr hp⟩
 
 theorem tilde_path_iff (hX : isSheafy X) (hY : isSheafy Y) :
     TildeCover T ∧ IsPerfectoidSpace p Y ↔ PathCover T p :=

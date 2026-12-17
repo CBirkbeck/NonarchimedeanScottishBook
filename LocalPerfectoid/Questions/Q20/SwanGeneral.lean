@@ -31,14 +31,14 @@ variable (A : Type) [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
 
 /-- Problem 20 for the actual Swan seminormalization of a finite algebra. -/
 theorem ScottishTwenty.swan_finite [Module.Finite A B]
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     SwanObject.Statement p w hw B :=
   (Shell.finite_iff_etale p).mpr (etale_ascent p) A w hw B
 
 /-- The uniform completion assertion in all characteristics. No finiteness
 or subintegrality condition is imposed on the integral extension. -/
 theorem LocalPerfectoid.ScottishBook.problem20 [Algebra.IsIntegral A B]
-    (hs : SwanSeminormal B) (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+    (hs : SwanSeminormal B) (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     PerfectoidCompletion B w p hw :=
   Shell.perfectoid_of_etale_ascent p (etale_ascent p) w hw hs
 

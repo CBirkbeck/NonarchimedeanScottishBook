@@ -9,22 +9,21 @@ noncomputable section
 namespace ScottishTwenty.SwanObject
 open Function TauCeti TauCeti.Huber TauCeti.Perfectoid Topology UniformSpace Polynomial
 
-
 variable (p : ℕ) [hp : Fact p.Prime] {A : Type} [CommRing A] [UniformSpace A]
     [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A]
     [CompleteSpace A] [T2Space A] [IsPerfectoidTateRing p A]
 
 variable {B D : Type} [CommRing B] [Algebra A B] [Algebra.IsIntegral A B]
     [CommRing D] [Algebra A D] [Algebra.IsIntegral A D]
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A))
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A))
 
 /-- A subintegral enlargement preserves perfectoid uniform completion. -/
 theorem pass_subintegral (j : D →ₐ[A] B) (hj : Subintegral j.toRingHom)
     (h : PerfectoidCompletion D w p hw) : PerfectoidCompletion B w p hw := by
   apply Image.generated w hw (j '' Set.univ)
-  · rintro _ ⟨d,_,rfl⟩
-    exact ⟨D,_,_,_,j,h,d,rfl⟩
-  rw [Algebra.adjoin_image,Algebra.adjoin_univ,Algebra.map_top]
+  · rintro _ ⟨d, _, rfl⟩
+    exact ⟨D, _, _, _, j, h, d, rfl⟩
+  rw [Algebra.adjoin_image, Algebra.adjoin_univ, Algebra.map_top]
   intro q hq b
   exact hj.scalar_map (RingHom.id B) j.rangeRestrict.toRingHom (fun _ ↦ rfl) b q
 

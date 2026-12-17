@@ -36,7 +36,7 @@ abbrev res {U V : Opens X} (h : U ≤ V) : sec P V →+* sec P U :=
 
 omit [IsUniformAddGroup A] [CompleteSpace A] [T0Space A] in
 theorem sheaf : (sections P R).IsSheaf := by
-  rw [sections,presentationLimitPresheafInCommRingCat_def]
+  rw [sections, presentationLimitPresheafInCommRingCat_def]
   exact Presheaf.isSheaf_comp_of_isSheaf (Opens.grothendieckTopology _)
     (presentationLimitPresheaf P R ⋙ TopCommRingCat.isCompleteSeparated.ι)
     (forget₂ TopCommRingCat CommRingCat)
@@ -59,7 +59,7 @@ theorem glue (U V : Opens X) (hu : U ⊔ V = ⊤) (x : sec P U) (y : sec P V)
   obtain ⟨a, ha⟩ := (ConcreteCategory.bijective_of_isIso
     (Global.globalMap P R ≫ (sections P R).map i.op)).2 z
   rw [← ha, CommRingCat.comp_apply, ← CommRingCat.comp_apply, ← Functor.map_comp] at hx hy
-  exact ⟨a,hx,hy⟩
+  exact ⟨a, hx, hy⟩
 
 omit [IsStablyUniform A] in
 theorem scalar_plus_iff (U : Opens X) (a : A) :
@@ -77,9 +77,9 @@ theorem plus_of_cover (U V : Opens X) (hu : U ⊔ V = ⊤) (a : A)
     (hx : scalar P U a ∈ plus P U) (hy : scalar P V a ∈ plus P V) :
     a ∈ R := by
   refine (isRingOfIntegralElements_powerBoundedSubring A).mem_of_forall_vle_one fun v hv ↦ ?_
-  let w : X := ⟨v,hv⟩
+  let w : X := ⟨v, hv⟩
   have hw : w ∈ U ⊔ V := hu.symm ▸ Opens.mem_top w
-  rcases hw with hw|hw
+  rcases hw with hw | hw
   · exact (scalar_plus_iff P U a).mp hx w hw
   · exact (scalar_plus_iff P V a).mp hy w hw
 

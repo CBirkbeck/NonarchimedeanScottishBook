@@ -47,31 +47,31 @@ include p in
 /-- The conclusion holds on every sufficiently small closed subinterval,
 with the induction hypothesis only on that subinterval. -/
 theorem near_irrational {h : l ≤ r} {hlb : l < b}
-    (f : Series (n+1) ↥(piece F h hlb)) (hf : ∃ i, scalarEntry f i ≠ 0)
+    (f : Series (n + 1) ↥(piece F h hlb)) (hf : ∃ i, scalarEntry f i ≠ 0)
     (hl : l ≤ t) (hr : t ≤ r) (hi : Irrational t) :
     ∃ d e : ℝ, t ∈ Set.Ioo d e ∧
       ∀ {u v : ℝ} (hu : l ≤ u) (huv : u ≤ v) (hv : v ≤ r) (hub : u < b),
       Set.Icc u v ⊆ Set.Ioo d e → IsNoetherianRing (Series n ↥(piece F huv hub)) →
-      IsNoetherianRing (Series (n+1) ↥(piece F huv hub) ⧸
-        Ideal.span {seriesRes F (n+1) hu huv hv hub f}) := by
-  obtain ⟨m,a,d,e,ht,⟨i,hai⟩,hsmall⟩ := normalize_family hl hr hi _ (scalarEntry_null f) hf
-  refine ⟨d,e,ht,?_⟩
+      IsNoetherianRing (Series (n + 1) ↥(piece F huv hub) ⧸
+        Ideal.span {seriesRes F (n + 1) hu huv hv hub f}) := by
+  obtain ⟨m, a, d, e, ht, ⟨i, hai⟩, hsmall⟩ := normalize_family hl hr hi _ (scalarEntry_null f) hf
+  refine ⟨d, e, ht, ?_⟩
   intro u v hu huv hv hub hs hn
   have := piece_char (F := F) huv hub p
   let z := graphMonomial (F := F) huv hub m
-  let g := seriesRes F (n+1) hu huv hv hub f
-  have he (j : Fin (n+1) →₀ ℕ) :
+  let g := seriesRes F (n + 1) hu huv hv hub f
+  have he (j : Fin (n + 1) →₀ ℕ) :
       ‖z ^ p * (coeff j g.val) ^ p - constants huv hub p (a j)‖ < 1 := by
     rw [← mul_pow]
     apply frobenius_estimate
     rw [Interval.coeff_empty_mul]
     exact hsmall hu huv hv hs j
   refine Weierstrass.noetherian_of_pow p (norm_constants huv hub p) g (z ^ p)
-    (fun j ↦ ⟨a j,he j⟩) ⟨i,?_⟩
+    (fun j ↦ ⟨a j, he j⟩) ⟨i, ?_⟩
   have hc := norm_constants huv hub p (a i) hai
   have he' := he i
   rw [sub_eq_add_neg] at he'
-  have he'' : ‖-constants huv hub p (a i)‖ = 1 := (norm_neg _).trans hc
+  have he'' : ‖ - constants huv hub p (a i)‖ = 1 := (norm_neg _).trans hc
   exact (IsUltrametricDist.norm_eq_of_add_norm_lt_max
     ((he'.trans_eq he''.symm).trans_le (le_max_right _ _))).trans he''
 

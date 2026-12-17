@@ -12,17 +12,18 @@ variable {A : Type} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
 theorem entry_mul_K (a : A) (x : Series n A) (j : Fin n →₀ ℕ) :
     entry (K n a * x) j = a * entry x j := by
-  simp only [entry,K,Subring.coe_mul,coe_weightedC,MvPowerSeries.coeff_C_mul]
+  simp only [entry, K, Subring.coe_mul, coe_weightedC, MvPowerSeries.coeff_C_mul]
 
-theorem scalar_injective {a : A} (ha : Function.Injective (fun x => a * x)) :
-    Function.Injective (fun x : Series n A => K n a * x) := by
+theorem scalar_injective {a : A} (ha : Function.Injective (fun x ↦ a * x)) :
+    Function.Injective (fun x : Series n A ↦ K n a * x) := by
   intro x y h
   apply Laurent.ext
   intro i
-  exact ha (by simpa only [entry_mul_K] using congrArg (fun z => entry z i) h)
+  exact ha (by simpa only [entry_mul_K] using congrArg (fun z ↦ entry z i) h)
 
-theorem scalar_dvd {a : A} (ha : IsClosedEmbedding (fun x => a * x))
-    {x : Series n A} (h : res n (QuotientRing.isOpenQuotientMap_mk (Ideal.span {a})).continuous x = 0) :
+theorem scalar_dvd {a : A} (ha : IsClosedEmbedding (fun x ↦ a * x))
+    {x : Series n A} (h : res n (QuotientRing.isOpenQuotientMap_mk (Ideal.span {a})).continuous x =
+      0) :
     K n a ∣ x := by
   have he (i : Fin n →₀ ℕ) : a ∣ entry x i := by
     apply Ideal.mem_span_singleton.mp
@@ -34,13 +35,13 @@ theorem scalar_dvd {a : A} (ha : IsClosedEmbedding (fun x => a * x))
     apply ha.isEmbedding.tendsto_nhds_iff.mpr
     simp only [Function.comp_def, mul_zero, ← hy]
     exact null x
-  exact ⟨ofCoeff y ht, Laurent.ext fun i => by rw [entry_mul_K,entry_ofCoeff,hy]⟩
+  exact ⟨ofCoeff y ht, Laurent.ext fun i ↦ by rw [entry_mul_K, entry_ofCoeff, hy]⟩
 
 theorem res_quot (n : ℕ) (a : A) :
     IsOpenQuotientMap
       (res n (f := Laurent.π a) (QuotientRing.isOpenQuotientMap_mk _).continuous) :=
   (QuotientRing.isOpenQuotientMap_mk _).weightedMap isWeightFamily_one_weight
-    isWeightFamily_one_weight (fun _ => by simp)
+    isWeightFamily_one_weight (fun _ ↦ by simp)
 
 end ScottishNine.Analytic
 end

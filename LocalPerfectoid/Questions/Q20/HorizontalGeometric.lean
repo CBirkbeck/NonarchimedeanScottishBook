@@ -15,7 +15,6 @@ noncomputable section
 namespace ScottishTwenty.Ordinary
 open TensorProduct TauCeti TauCeti.Huber TauCeti.Perfectoid
 
-
 private theorem integral_tensor_reduced (k : Type) [Field k] [PerfectField k]
     (R : Type) [CommRing R] [Algebra k R] [Algebra.IsIntegral k R] [IsReduced R]
     (K : Type*) [Field K] [Algebra k K] : IsReduced (K ⊗[k] R) := by
@@ -67,11 +66,11 @@ theorem fields_of_reduced_fibers (h : ∀ q : Ideal A, [q.IsPrime] → IsReduced
 
 /-- Every field-valued fibre in which p is nonzero is reduced. -/
 theorem horizontal_field (hB : SwanSeminormal B) (K : Type*) [Field K] [Algebra A K]
-    (hp : (p:K) ≠ 0) : IsReduced (K ⊗[A] B) := by
+    (hp : (p : K) ≠ 0) : IsReduced (K ⊗[A] B) := by
   have := RingHom.ker_isPrime (algebraMap A K)
   apply field_of_reduced_fiber p
   apply horizontal_fiber p hB
-  rw [RingHom.mem_ker,map_natCast]
+  rw [RingHom.mem_ker, map_natCast]
   exact hp
 
 /-- In particular, reduced algebraic fibres imply geometric reducedness

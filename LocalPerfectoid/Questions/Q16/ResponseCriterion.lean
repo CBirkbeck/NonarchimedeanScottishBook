@@ -38,31 +38,31 @@ variable {X Y : Sheaf (proTopology p) (Type 1)} {ρ : G →* End X}
 theorem response_relation (r : Realization Diamond ρ Y) {U V : Aff p}
     (c : Response Diamond ρ U) (d : Response Diamond ρ V) :
     ResponseRelation c d ↔ Kernel (r.e U c) (r.e V d) := by
-  simp only [ResponseRelation,Kernel,r.pair,pMap]
+  simp only [ResponseRelation, Kernel, r.pair, pMap]
 
 theorem response_atlas (r : Realization Diamond ρ Y) :
     Diamond Y ↔ ResponseTest Diamond ρ := by
   constructor
-  · rintro ⟨I,A,v,hv,h⟩
+  · rintro ⟨I, A, v, hv, h⟩
     let s (i : I) := (r.e _).symm (v i)
     have hs (i : I) : r.e _ (s i) = v i := (r.e _).apply_symm_apply _
-    refine ⟨I,A,s,(r.covers s).mpr ?_,fun i j ↦ (response_relation r _ _).mpr ?_⟩
+    refine ⟨I, A, s, (r.covers s).mpr ?_, fun i j ↦ (response_relation r _ _).mpr ?_⟩
     · simp_rw [hs]; exact lifts v
-    · rw [hs,hs]; exact h i j
-  · rintro ⟨I,A,s,hc,h⟩
-    exact ⟨I,A,_,((r.covers s).mp hc).effective,fun i j ↦ (response_relation r _ _).mp (h i j)⟩
+    · rw [hs, hs]; exact h i j
+  · rintro ⟨I, A, s, hc, h⟩
+    exact ⟨I, A, _, ((r.covers s).mp hc).effective, fun i j ↦ (response_relation r _ _).mp (h i j)⟩
 
 /-- A categorical quotient exists in diamonds on the pro-étale site
 exactly when the coherent response test succeeds. -/
 theorem categorical_iff (ρ : G →* End X) :
     Orbit.HasQuotient Diamond ρ ↔ ResponseTest Diamond ρ := by
   constructor
-  · rintro ⟨q,hq⟩
-    exact (response_atlas (Realization.of_quotient q hq)).mp q.mem
-  · rintro ⟨I,A,s,hc,h⟩
+  · rintro ⟨q, hq⟩
+    exact (response_atlas (Realization.ofQuotient q hq)).mp q.mem
+  · rintro ⟨I, A, s, hc, h⟩
     have : ∀ U, Small.{1} (Response Diamond ρ U) := hc.small
     exact Response.universal ((response_atlas (Realization.canonical Diamond ρ)).mpr
-      ⟨I,A,s,hc,h⟩)
+      ⟨I, A, s, hc, h⟩)
 
 end Etale
 
@@ -71,19 +71,19 @@ variable {X Y : Sheaf (vTopology p) (Type 1)} {ρ : G →* End X}
 theorem response_relation (r : Realization Diamond ρ Y) {U V : Aff p}
     (c : Response Diamond ρ U) (d : Response Diamond ρ V) :
     ResponseRelation c d ↔ DiamondRelation (r.e U c) (r.e V d) := by
-  simp only [ResponseRelation,DiamondRelation,r.pair,vMap]
+  simp only [ResponseRelation, DiamondRelation, r.pair, vMap]
 
 theorem response_atlas (r : Realization Diamond ρ Y) :
     Diamond Y ↔ ResponseTest Diamond ρ := by
   constructor
-  · rintro ⟨I,A,v,hv,h⟩
+  · rintro ⟨I, A, v, hv, h⟩
     let s (i : I) := (r.e _).symm (v i)
     have hs (i : I) : r.e _ (s i) = v i := (r.e _).apply_symm_apply _
-    refine ⟨I,A,s,(r.covers s).mpr ?_,fun i j ↦ (response_relation r _ _).mpr ?_⟩
+    refine ⟨I, A, s, (r.covers s).mpr ?_, fun i j ↦ (response_relation r _ _).mpr ?_⟩
     · simp_rw [hs]; exact (covers_iff_lifts v).mp hv
-    · rw [hs,hs]; exact h i j
-  · rintro ⟨I,A,s,hc,h⟩
-    exact ⟨I,A,_,(covers_iff_lifts _).mpr ((r.covers s).mp hc),
+    · rw [hs, hs]; exact h i j
+  · rintro ⟨I, A, s, hc, h⟩
+    exact ⟨I, A, _, (covers_iff_lifts _).mpr ((r.covers s).mp hc),
       fun i j ↦ (response_relation r _ _).mp (h i j)⟩
 
 /-- A categorical quotient exists in diamonds on the v-site
@@ -91,12 +91,12 @@ exactly when the coherent response test succeeds. -/
 theorem categorical_iff (ρ : G →* End X) :
     Orbit.HasQuotient Diamond ρ ↔ ResponseTest Diamond ρ := by
   constructor
-  · rintro ⟨q,hq⟩
-    exact (response_atlas (Realization.of_quotient q hq)).mp q.mem
-  · rintro ⟨I,A,s,hc,h⟩
+  · rintro ⟨q, hq⟩
+    exact (response_atlas (Realization.ofQuotient q hq)).mp q.mem
+  · rintro ⟨I, A, s, hc, h⟩
     have : ∀ U, Small.{1} (Response Diamond ρ U) := hc.small
     exact Response.universal ((response_atlas (Realization.canonical Diamond ρ)).mpr
-      ⟨I,A,s,hc,h⟩)
+      ⟨I, A, s, hc, h⟩)
 
 end ScottishSixteen.Support.Perf
 end

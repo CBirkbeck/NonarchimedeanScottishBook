@@ -19,7 +19,7 @@ def SolvedAny (p : ℕ) [Fact p.Prime] (G : Type) [Group G] : Prop :=
     [IsPerfectoidTateRing p A] [CommRing B] [Algebra A B] [Algebra.IsIntegral A B]
     [MulSemiringAction G B] [SMulCommClass G A B] [Algebra.IsInvariant A B G],
     Injective (algebraMap A B) → SwanSeminormal B →
-    ∀ (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)),
+    ∀ (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)),
       PerfectoidCompletion B w p hw
 
 variable {p : ℕ} [hp : Fact p.Prime] {A B D K : Type}
@@ -34,17 +34,17 @@ variable {p : ℕ} [hp : Fact p.Prime] {A B D K : Type}
     [MulSemiringAction G D] [SMulCommClass G A D] [Algebra.IsInvariant A D G]
 
 theorem descent_any (G : Type) [Group G] [Fintype G]
-    [MulSemiringAction G B] [SMulCommClass G A B] [Algebra.IsInvariant A B G]
+    [MulSemiringAction G B] [Algebra.IsInvariant A B G]
     [MulSemiringAction G D] [SMulCommClass G A D] [Algebra.IsInvariant A D G]
     [Algebra.IsIntegral A D]
     (hs : SwanSeminormal B) (hi : Injective (algebraMap A D)) (j : B →ₐ[A] D)
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A))
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A))
     (hc : PerfectoidCompletion D w p hw) : PerfectoidCompletion B w p hw := by
-  obtain ⟨P,_,_,_,_,_,_,_,_,_,_,_,_,_,he,⟨ρ⟩⟩ := cover_any G hi hw hc
+  obtain ⟨P, _, _, _, _, _, _, _, _, _, _, _, _, _, he, ⟨ρ⟩⟩ := cover_any G hi hw hc
   obtain ⟨v⟩ := PseudoUniformizerRoots.nonempty (p := p) (R := A)
   apply Descent.perfectoid_of_scaled v _ w hw
   intro b
-  obtain ⟨F,hF⟩ := (mem_lifts _).mp (Algebra.IsInvariant.charpoly_mem_lifts A B G b.val)
+  obtain ⟨F, hF⟩ := (mem_lifts _).mp (Algebra.IsInvariant.charpoly_mem_lifts A B G b.val)
   have hb : aeval b.val F = 0 := by
     rw [aeval_def, ← eval_map, hF, MulSemiringAction.eval_charpoly]
   let f := ρ.comp j
@@ -55,20 +55,22 @@ theorem descent_any (G : Type) [Group G] [Fintype G]
   simpa only [Polynomial.map_prod, Polynomial.map_sub, map_X, map_C,
     AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom] using h
 
+omit [SMulCommClass G A B] in
 theorem reduce_to_subgroup_any (H : Subgroup G) [Fintype H] [IsReduced D]
     [SMulCommClass H K D] [Algebra.IsInvariant K D H]
     (hs : SwanSeminormal B) (hk : IsEmbedding (algebraMap A K))
     (ht : ∀ x : powerBoundedSubring K, IsIntegral (powerBoundedSubring A) x.val)
     (hi : Injective (algebraMap K D)) (f : B →ₐ[A] D)
-    (hH : SolvedAny p H) (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+    (hH : SolvedAny p H) (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     PerfectoidCompletion B w p hw := by
   have := Algebra.IsInvariant.isIntegral A D G
-  obtain ⟨E,_,_,_,_,_,j,hj,hE,he⟩ := enlarge_any (A := A) (p := p) H (Laurent.perfectoid_swan (p := p)) hi
+  obtain ⟨E, _, _, _, _, _, j, hj, hE, he⟩ := enlarge_any (A := A) (p := p) H
+    (Laurent.perfectoid_swan (p := p)) hi
   let _ : Algebra A E := ((algebraMap K E).comp (algebraMap A K)).toAlgebra
   have : IsScalarTower A K E := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   let i := j.restrictScalars A
   have hKE : Injective (algebraMap K E) :=
-    fun a b h ↦ hi (hj (by rw [j.commutes,j.commutes,h]))
+    fun a b h ↦ hi (hj (by rw [j.commutes, j.commutes, h]))
   have hAE : Injective (algebraMap A E) := hKE.comp hk.injective
   have : SMulCommClass G A E := comm_of_fix (fun g a ↦ by
     rw [← i.commutes]
@@ -76,15 +78,15 @@ theorem reduce_to_subgroup_any (H : Subgroup G) [Fintype H] [IsReduced D]
   have : Algebra.IsInvariant A E G := by
     constructor
     intro z hz
-    obtain ⟨k,hk⟩ := Algebra.IsInvariant.isInvariant (A := K) (G := H) z (fun h ↦ hz h.val)
+    obtain ⟨k, hk⟩ := Algebra.IsInvariant.isInvariant (A := K) (G := H) z (fun h ↦ hz h.val)
     have ht (g : G) : g • algebraMap K D k = algebraMap K D k := by
       apply hj
-      rw [← he,j.commutes,hk,hz]
-    obtain ⟨a,ha⟩ := Algebra.IsInvariant.isInvariant (A := A) _ ht
-    exact ⟨a,(i.commutes a).symm.trans ((congrArg j ha).trans ((j.commutes k).trans hk))⟩
+      rw [← he, j.commutes, hk, hz]
+    obtain ⟨a, ha⟩ := Algebra.IsInvariant.isInvariant (A := A) _ ht
+    exact ⟨a, (i.commutes a).symm.trans ((congrArg j ha).trans ((j.commutes k).trans hk))⟩
   have := Algebra.IsInvariant.isIntegral A E G
   have := Algebra.IsInvariant.isIntegral K E H
-  obtain ⟨v,hv⟩ := exists_parameter K
+  obtain ⟨v, hv⟩ := exists_parameter K
   have hE' : PerfectoidCompletion E v p hv := hH hKE hE v hv
   exact descent_any G hs hAE (i.comp f) w hw (tower_any hk.continuous ht v hv hE' w hw)
 

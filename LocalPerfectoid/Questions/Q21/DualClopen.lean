@@ -14,8 +14,8 @@ namespace ScottishTwentyOne.Clopen
 open TauCeti TauCeti.Huber Filter Topology
 
 def Dual {T : Type} [CommRing T] [TopologicalSpace T] (x : T) : Prop :=
-  ∃ e y : T, IsIdempotentElem e ∧ IsPowerBounded e ∧ IsTopologicallyNilpotent (e*x) ∧
-    y*x = 1-e ∧ e*y = 0 ∧ IsPowerBounded y
+  ∃ e y : T, IsIdempotentElem e ∧ IsPowerBounded e ∧ IsTopologicallyNilpotent (e * x) ∧
+    y * x = 1 - e ∧ e * y = 0 ∧ IsPowerBounded y
 
 end ScottishTwentyOne.Clopen
 end

@@ -28,7 +28,7 @@ def AffinoidProEtale (f : A ⟶ B) : Prop :=
     ∀ i, c.π.app i ≫ d i = e.hom ≫ f
 
 theorem PresentedEtale.pro {f : A ⟶ B} (hf : PresentedEtale f) : AffinoidProEtale f :=
-  ⟨(Finset ℕ)ᵒᵖ,inferInstance,cofiltered_stages,hf⟩
+  ⟨(Finset ℕ)ᵒᵖ, inferInstance, cofiltered_stages, hf⟩
 
 /-- Definition 7.8(ii) for a target chart. -/
 def ProEtale {R : AdicSpace.{0}} (f : R ⟶ B.space) : Prop :=
@@ -49,24 +49,24 @@ def DiamondRelation (v : vRep p A ⟶ Y) (w : vRep p B ⟶ Y) : Prop :=
 
 theorem ProRelation.diamond {v : vRep p A ⟶ Y} {w : vRep p B ⟶ Y} (h : ProRelation v w) :
     DiamondRelation v w := by
-  obtain ⟨R,s,t,hc,hst⟩ := h
-  refine ⟨R,s,t,?_,?_,hst⟩
+  obtain ⟨R, s, t, hc, hst⟩ := h
+  refine ⟨R, s, t, ?_, ?_, hst⟩
   · intro z
-    obtain ⟨U,u,hu,hz,hs,_⟩ := hc z
-    exact ⟨U,A,u,𝟙 _,show U.space ⟶ A.space from u ≫ s,hu,hz,inferInstance,
-      (Category.comp_id _).symm,hs.pro⟩
+    obtain ⟨U, u, hu, hz, hs, _⟩ := hc z
+    exact ⟨U, A, u, 𝟙 _, show U.space ⟶ A.space from u ≫ s, hu, hz, inferInstance,
+      (Category.comp_id _).symm, hs.pro⟩
   · intro z
-    obtain ⟨U,u,hu,hz,_,ht⟩ := hc z
-    exact ⟨U,B,u,𝟙 _,show U.space ⟶ B.space from u ≫ t,hu,hz,inferInstance,
-      (Category.comp_id _).symm,ht.pro⟩
+    obtain ⟨U, u, hu, hz, _, ht⟩ := hc z
+    exact ⟨U, B, u, 𝟙 _, show U.space ⟶ B.space from u ≫ t, hu, hz, inferInstance,
+      (Category.comp_id _).symm, ht.pro⟩
 
 theorem DiamondRelation.represented {v : vRep p A ⟶ Y} {w : vRep p B ⟶ Y}
     (h : DiamondRelation v w) : Represented v w := by
-  obtain ⟨R,s,t,hs,_,hst⟩ := h
-  refine ⟨R,s,t,?_,hst⟩
+  obtain ⟨R, s, t, hs, _, hst⟩ := h
+  refine ⟨R, s, t, ?_, hst⟩
   intro z
-  obtain ⟨U,_,u,_,_,hu,hz,_⟩ := hs z
-  exact ⟨U,u,hu,hz⟩
+  obtain ⟨U, _, u, _, _, hu, hz, _⟩ := hs z
+  exact ⟨U, u, hu, hz⟩
 
 /-- Diamond via a perfectoid atlas on the v-site. This is the affinoid
 form of a quotient by a pro-étale equivalence relation. -/
@@ -75,12 +75,12 @@ def Diamond (Y : Sheaf (vTopology p) (Type 1)) : Prop :=
     Covers A v ∧ ∀ i j, DiamondRelation (v i) (v j)
 
 theorem ProPresentation.diamond (h : ProPresentation Y) : Diamond Y := by
-  obtain ⟨ι,A,v,hv,hrel⟩ := h
-  exact ⟨ι,A,v,hv,fun i j ↦ (hrel i j).diamond⟩
+  obtain ⟨ι, A, v, hv, hrel⟩ := h
+  exact ⟨ι, A, v, hv, fun i j ↦ (hrel i j).diamond⟩
 
 theorem Diamond.presentation (h : Diamond Y) : HasPresentation Y := by
-  obtain ⟨ι,A,v,hv,hrel⟩ := h
-  exact ⟨ι,A,v,hv,fun i j ↦ (hrel i j).represented⟩
+  obtain ⟨ι, A, v, hv, hrel⟩ := h
+  exact ⟨ι, A, v, hv, fun i j ↦ (hrel i j).represented⟩
 
 variable (p) (F : Type) [NontriviallyNormedField F] [IsUltrametricDist F]
     [CompleteSpace F] [CharP F p] [TauCeti.Perfectoid.IsPerfectoidField p F]

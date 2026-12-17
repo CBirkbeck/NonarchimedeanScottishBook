@@ -20,7 +20,6 @@ universe v
 variable {B : Type v} [CommRing B] {R : Subring B} {π : R}
   {i : Model π}
 
-
 private theorem locEquiv {A S : Type v} [CommSemiring A] [CommSemiring S]
     (φ : A →+* S) (p : PrimeSpectrum A) (q : PrimeSpectrum S)
     (hq : PrimeSpectrum.comap φ q = p) (a : A)
@@ -34,14 +33,14 @@ private theorem locEquiv {A S : Type v} [CommSemiring A] [CommSemiring S]
     (Submonoid.powers a) (Localization.AtPrime q.asIdeal) q.asIdeal
   let E := IsLocalization.algEquiv (q.asIdeal.comap φ).primeCompl
     (Localization.AtPrime (q.asIdeal.comap φ)) (Localization.AtPrime q.asIdeal)
-  exact ⟨E.toRingEquiv,E.commutes⟩
+  exact ⟨E.toRingEquiv, E.commutes⟩
 
 private theorem localization_away (u v w : Index π) (hi : u.I = v.I)
     (hw : w = u.prod v) (φ : u.C →ₐ[R] w.C) :
     ∃ a : u.C, letI := φ.toRingHom.toAlgebra; IsLocalization.Away a ↥w.C := by
   subst w
-  obtain ⟨a,ha⟩ := divides u.mem (show v.d ∈ u.I from hi.symm ▸ v.mem)
-  exact ⟨a,u.overlap_away v hi φ ha.symm⟩
+  obtain ⟨a, ha⟩ := divides u.mem (show v.d ∈ u.I from hi.symm ▸ v.mem)
+  exact ⟨a, u.overlap_away v hi φ ha.symm⟩
 
 private theorem equiv_of_overlap {D A S : Type v} [CommSemiring D] [CommSemiring A] [CommSemiring S]
     [Algebra D A] [Algebra D S] (φ : A →ₐ[D] S)
@@ -51,22 +50,23 @@ private theorem equiv_of_overlap {D A S : Type v} [CommSemiring D] [CommSemiring
     ∃ E : Localization.AtPrime p.asIdeal ≃+* Localization.AtPrime q.asIdeal,
       ∀ a : D, E (algebraMap A _ (algebraMap D A a)) =
         algebraMap S _ (algebraMap D S a) := by
-  obtain ⟨a,ha⟩ := hw
-  obtain ⟨E,he⟩ := locEquiv φ.toRingHom p q h a ha
-  exact ⟨E,fun b ↦ (he _).trans (congrArg (algebraMap S (Localization.AtPrime q.asIdeal))
+  obtain ⟨a, ha⟩ := hw
+  obtain ⟨E, he⟩ := locEquiv φ.toRingHom p q h a ha
+  exact ⟨E, fun b ↦ (he _).trans (congrArg (algebraMap S (Localization.AtPrime q.asIdeal))
     (φ.commutes b))⟩
 
 private theorem eval_compatible {x : Fibre i} {d : i.I} (hd : (x.coord d).isSome)
     (f : C d →+* At x) (hf : ∀ a, f (algebraMap R (C d) a) = x.scalar a)
     (z : C d) : f z = eval hd z := by
-  obtain ⟨m,a,_,he⟩ := Ideal.exists_pow_mul_eq_algebraMap_affineBlowup d.property z
+  obtain ⟨m, a, _, he⟩ := Ideal.exists_pow_mul_eq_algebraMap_affineBlowup d.property z
   have h₂ := congrArg f he
-  rw [map_mul,map_pow,hf,hf] at h₂
+  rw [map_mul, map_pow, hf, hf] at h₂
   have h₃ := congrArg (eval hd) he
-  rw [map_mul,map_pow,eval_base,eval_base] at h₃
+  rw [map_mul, map_pow, eval_base, eval_base] at h₃
   exact ((active_regular hd).pow m).left (h₂.trans h₃.symm)
 
-private theorem locVia {D A B S : Type v} [CommSemiring D] [CommSemiring A] [CommSemiring B] [CommSemiring S]
+private theorem locVia {D A B S : Type v} [CommSemiring D] [CommSemiring A] [CommSemiring B]
+    [CommSemiring S]
     [Algebra D A] [Algebra D B] [Algebra D S]
     (φ : A →ₐ[D] S) (ψ : B →ₐ[D] S)
     (p : PrimeSpectrum A) (q : PrimeSpectrum B) (s : PrimeSpectrum S)
@@ -80,8 +80,8 @@ private theorem locVia {D A B S : Type v} [CommSemiring D] [CommSemiring A] [Com
       (∀ a, g (algebraMap D A a) = algebraMap B _ (algebraMap D B a)) → ∀ z, g z = f z) :
     letI := f.toAlgebra
     IsLocalization p.asIdeal.primeCompl T := by
-  obtain ⟨E,hE⟩ := equiv_of_overlap φ p s hl hu
-  obtain ⟨F,hF⟩ := equiv_of_overlap ψ q s hr hv
+  obtain ⟨E, hE⟩ := equiv_of_overlap φ p s hl hu
+  obtain ⟨F, hF⟩ := equiv_of_overlap ψ q s hr hv
   let H := IsLocalization.algEquiv q.asIdeal.primeCompl (Localization.AtPrime q.asIdeal) T
   let G := (E.trans F.symm).trans H.toRingEquiv
   have hG (a : D) : G (algebraMap A _ (algebraMap D A a)) =
@@ -91,7 +91,6 @@ private theorem locVia {D A B S : Type v} [CommSemiring D] [CommSemiring A] [Com
   refine IsLocalization.isLocalization_of_algEquiv p.asIdeal.primeCompl
     (AlgEquiv.ofCommutes G ?_)
   exact hf (G.toRingHom.comp (algebraMap A _)) hG
-
 
 private theorem chart_localization (u v w : Index π) (hi : u.I = v.I)
     (hw : w = u.prod v) (p : u.Spec) (q : v.Spec) (s : w.Spec)
@@ -103,7 +102,7 @@ private theorem chart_localization (u v w : Index π) (hi : u.I = v.I)
     (hf : ∀ g : u.C →+* T,
       (∀ a, g (algebraMap R u.C a) = algebraMap v.C T (algebraMap R v.C a)) → ∀ z, g z = f z) :
     letI := f.toAlgebra; IsLocalization p.asIdeal.primeCompl T := by
-  have h : w = v.prod u := hw.trans (by simp [Index.prod,mul_comm])
+  have h : w = v.prod u := hw.trans (by simp [Index.prod, mul_comm])
   exact locVia (A := ↥u.C) (B := ↥v.C) (S := ↥w.C) (D := ↥R)
     (T := T) φ ψ p q s hl hr
     (localization_away u v w hi hw φ)
@@ -115,7 +114,7 @@ theorem eval_localization {x : Fibre i} {d : i.I} {p : PrimeSpectrum (C d)}
     (hd : (x.coord d).isSome) (hp : x.coord d = some p) :
     letI := (eval hd).toAlgebra
     IsLocalization p.asIdeal.primeCompl (At x) := by
-  obtain ⟨s,hl,hr⟩ := x.overlap d x.pivot p x.prime hp x.coord_pivot
+  obtain ⟨s, hl, hr⟩ := x.overlap d x.pivot p x.prime hp x.coord_pivot
   obtain ⟨φ⟩ := (i.chart d).left_map (i.chart x.pivot)
   obtain ⟨ψ⟩ := (i.chart d).right_map (i.chart x.pivot)
   let alg : Algebra (↥(C x.pivot)) (At x) := inferInstance
@@ -140,10 +139,10 @@ private theorem locMod {A S D T : Type v} [CommRing A] [CommRing S] [CommRing D]
       p.asIdeal.primeCompl := by
     ext y
     constructor
-    · rintro ⟨x,hx,rfl⟩
+    · rintro ⟨x, hx, rfl⟩
       exact hx
-    obtain ⟨z,rfl⟩ := hs y
-    exact fun hz ↦ ⟨z,hz,rfl⟩
+    obtain ⟨z, rfl⟩ := hs y
+    exact fun hz ↦ ⟨z, hz, rfl⟩
   rw [← he]
   exact IsLocalization.of_surjective _ S s hs r hr hc hk
 
@@ -185,7 +184,7 @@ private theorem thickEval_ker (n : ℕ) {x : Fibre i} {d : i.I}
     RingHom.ker (quotient n x) ≤ Ideal.map (eval hd) (RingHom.ker (reduceChart n d)) := by
   rw [show (quotient n x).ker = Ideal.span {x.scalar π ^ n} from Ideal.mk_ker,
       show (reduceChart n d).ker = Ideal.span {algebraMap R (C d) π ^ n} from Ideal.mk_ker,
-      Ideal.map_span,Set.image_singleton,map_pow,eval_base]
+      Ideal.map_span, Set.image_singleton, map_pow, eval_base]
 
 private theorem thickEval_comp (n : ℕ) {x : Fibre i} {d : i.I}
     (hd : (x.coord d).isSome) :
@@ -220,7 +219,7 @@ theorem coord_thickChart (p : PrimeSpectrum (Thick n d)) :
 
 theorem thickChart_active (p : PrimeSpectrum (Thick n d)) :
     ((thickChart hπ ho d hn p).coord d).isSome :=
-  Option.isSome_iff_exists.mpr ⟨_,coord_thickChart hπ ho d hn p⟩
+  Option.isSome_iff_exists.mpr ⟨_, coord_thickChart hπ ho d hn p⟩
 
 def thickStalk (p : PrimeSpectrum (Thick n d)) :
     Localization.AtPrime p.asIdeal ≃+* Residue n (thickChart hπ ho d hn p) :=
@@ -240,20 +239,20 @@ theorem thickStalk_reduce (p : PrimeSpectrum (Thick n d)) (a : C d) :
 private theorem fraction_iff {A T : Type v} [CommRing A] [CommRing T]
     (p : PrimeSpectrum A) (E : Localization.AtPrime p.asIdeal ≃+* T)
     (z : T) (a b : A) (hb : b ∉ p.asIdeal) :
-    E.symm z = LocalizedModule.mk a (⟨b,hb⟩ : p.asIdeal.primeCompl) ↔
+    E.symm z = LocalizedModule.mk a (⟨b, hb⟩ : p.asIdeal.primeCompl) ↔
       E (algebraMap A _ b) * z = E (algebraMap A _ a) := by
-  change E.symm z = Localization.mk a (⟨b,hb⟩ : p.asIdeal.primeCompl) ↔ _
-  rw [Localization.mk_eq_mk'_apply,IsLocalization.eq_mk'_iff_mul_eq,mul_comm]
-  exact (E.injective.eq_iff.symm.trans (by rw [map_mul,E.apply_symm_apply]))
+  change E.symm z = Localization.mk a (⟨b, hb⟩ : p.asIdeal.primeCompl) ↔ _
+  rw [Localization.mk_eq_mk'_apply, IsLocalization.eq_mk'_iff_mul_eq, mul_comm]
+  exact (E.injective.eq_iff.symm.trans (by rw [map_mul, E.apply_symm_apply]))
 
 theorem thickStalk_fraction (p : PrimeSpectrum (Thick n d))
     (z : Residue n (thickChart hπ ho d hn p)) (a b : C d)
     (hb : reduceChart n d b ∉ p.asIdeal) :
     (thickStalk hπ ho d hn p).symm z = LocalizedModule.mk (reduceChart n d a)
-      (⟨reduceChart n d b,hb⟩ : p.asIdeal.primeCompl) ↔
+      (⟨reduceChart n d b, hb⟩ : p.asIdeal.primeCompl) ↔
     atMod n (thickChart_active hπ ho d hn p) b * z =
       atMod n (thickChart_active hπ ho d hn p) a := by
-  rw [fraction_iff,thickStalk_reduce,thickStalk_reduce]
+  rw [fraction_iff, thickStalk_reduce, thickStalk_reduce]
 
 abbrev thickOpen (U : Opens (PrimeSpectrum.Top (Thick n d))) : Opens (Fibre i) :=
   (thickChart_open hπ ho d hn).functor.obj U
@@ -279,25 +278,26 @@ theorem pointwise_regular (U : Opens (PrimeSpectrum.Top (Thick n d)))
   let f := thickChart hπ ho d hn
   constructor
   · intro hz p
-    have hip : f p.val ∈ thickOpen hπ ho d hn U := ⟨p.val,p.property,rfl⟩
-    obtain ⟨W,hw,j,a,b,he⟩ := loc_fraction n z hz (f p.val) hip d
+    have hip : f p.val ∈ thickOpen hπ ho d hn U := ⟨p.val, p.property, rfl⟩
+    obtain ⟨W, hw, j, a, b, he⟩ := loc_fraction n z hz (f p.val) hip d
       (thickChart_active hπ ho d hn p.val)
     let V := (Opens.map f).obj W ⊓ U
-    refine ⟨V,⟨hw,p.property⟩,homOfLE inf_le_right,reduceChart n d a,reduceChart n d b,fun q ↦ ?_⟩
-    obtain ⟨hb,hu⟩ := he ⟨f q.val,q.property.1⟩
+    refine ⟨V, ⟨hw, p.property⟩, homOfLE inf_le_right, reduceChart n d a, reduceChart n d b,
+      fun q ↦ ?_⟩
+    obtain ⟨hb, hu⟩ := he ⟨f q.val, q.property.1⟩
     have hb' : reduceChart n d b ∉ q.val.asIdeal := not_mem hb (coord_thickChart hπ ho d hn q.val)
-    exact ⟨hb',(thickStalk_fraction hπ ho d hn q.val (z ⟨_,j q.property.1⟩) a b hb').mpr hu⟩
-  rintro hz ⟨_,p,hp,rfl⟩
-  obtain ⟨V,hv,j,a,b,he⟩ := hz ⟨p,hp⟩
-  obtain ⟨a,rfl⟩ := reduce_surj n d a
-  obtain ⟨b,rfl⟩ := reduce_surj n d b
+    exact ⟨hb', (thickStalk_fraction hπ ho d hn q.val (z ⟨_, j q.property.1⟩) a b hb').mpr hu⟩
+  rintro hz ⟨_, p, hp, rfl⟩
+  obtain ⟨V, hv, j, a, b, he⟩ := hz ⟨p, hp⟩
+  obtain ⟨a, rfl⟩ := reduce_surj n d a
+  obtain ⟨b, rfl⟩ := reduce_surj n d b
   let k : thickOpen hπ ho d hn V ⟶ thickOpen hπ ho d hn U :=
     (thickChart_open hπ ho d hn).functor.map j
-  refine ⟨thickOpen hπ ho d hn V,⟨p,hv,rfl⟩,k,d,a,b,?_⟩
-  rintro ⟨_,q,hq,rfl⟩
-  obtain ⟨hb,hu⟩ := he ⟨q,hq⟩
-  have hb' : f q ∈ principal d b := ⟨_,coord_thickChart hπ ho d hn q,hb⟩
-  exact ⟨hb',(thickStalk_fraction hπ ho d hn q (z ⟨_,⟨q,j.le hq,rfl⟩⟩) a b hb).mp hu⟩
+  refine ⟨thickOpen hπ ho d hn V, ⟨p, hv, rfl⟩, k, d, a, b, ?_⟩
+  rintro ⟨_, q, hq, rfl⟩
+  obtain ⟨hb, hu⟩ := he ⟨q, hq⟩
+  have hb' : f q ∈ principal d b := ⟨_, coord_thickChart hπ ho d hn q, hb⟩
+  exact ⟨hb', (thickStalk_fraction hπ ho d hn q (z ⟨_, ⟨q, j.le hq, rfl⟩⟩) a b hb).mp hu⟩
 
 /-- The isomorphism on each open is given by evaluation at the same points. -/
 def chartComparison (U : Opens (PrimeSpectrum.Top (Thick n d))) :

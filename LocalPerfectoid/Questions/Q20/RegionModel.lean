@@ -11,7 +11,6 @@ open TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.ValuationSpect
 open ScottishNine.LaurentTree ScottishNine.Branch CategoryTheory Filter Topology
 open scoped TauCeti.TopCommRingCat
 
-
 variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
     [CompleteSpace A] [T0Space A] [IsTateRing A] {P : PairOfDefinition A}
 
@@ -63,19 +62,19 @@ theorem model (p : P.Presentation) :
         TopCommRingCat.of A ⟶ TopCommRingCat.of (UniformSpace.Completion S)) := by
     unfold e
     rw [Presentation.toCompletionLocObjHom_hom]
-    simp only [Category.assoc,eqToHom_trans_assoc,eqToHom_trans,eqToHom_refl,Category.id_comp,
+    simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_trans, eqToHom_refl, Category.id_comp,
       Category.comp_id]
     rfl
   have he : (eqToHom e).val.comp (sectionMap p) = P.toCompletionLoc p.num p.den S h :=
     congrArg Subtype.val ht
   apply transport e
   rw [he]
-  refine ⟨P.continuous_toCompletionLoc p.num p.den S h,?_,?_⟩
+  refine ⟨P.continuous_toCompletionLoc p.num p.den S h, ?_, ?_⟩
   · intro y
     have hl := P.completedPlusSubring_le_powerBoundedSubring (powerBoundedSubring A)
       (fun _ hx ↦ mem_powerBoundedSubring.mp hx) p.num p.den S h
     let y' : spa (P.completedPlusSubring (powerBoundedSubring A) p.num p.den S h) :=
-      ⟨y.val,(mem_spa_iff _ _).mpr ⟨((mem_spa_iff _ _).mp y.property).1,
+      ⟨y.val, (mem_spa_iff _ _).mpr ⟨((mem_spa_iff _ _).mp y.property).1,
         fun a ha ↦ ((mem_spa_iff _ _).mp y.property).2 a (hl ha)⟩⟩
     have hy := spaComapLoc_mem_rationalSubset P _ p.num p.den S h y'
     rw [spaComapLoc_val] at hy
@@ -83,7 +82,7 @@ theorem model (p : P.Presentation) :
   · intro R _ _ _ _ _ _ _ ρ hc hm
     exact existsUnique_continuous_ringHom_of_forall_comap_mem_rationalSubset P
       (powerBoundedSubring A) p.num p.den S h (powerBoundedSubring R)
-      (isRingOfIntegralElements_powerBoundedSubring R) hc.continuousAt (fun w hw ↦ hm ⟨w,hw⟩)
+      (isRingOfIntegralElements_powerBoundedSubring R) hc.continuousAt (fun w hw ↦ hm ⟨w, hw⟩)
 
 end ScottishTwenty.Shell.Regions
 end

@@ -45,7 +45,7 @@ theorem inner_term (hlr : l ≤ r) (z : Exp) (i : ℕ) :
   split
   · rw [probe_term]
     have h := Rational.leibniz (c l l : Residue F →+* Fibre F l)
-      (extra (unit (1,0)) (unit (0,1)) (c l l) i (s i)) 1 1
+      (extra (unit (1, 0)) (unit (0, 1)) (c l l) i (s i)) 1 1
     change tangent l l i (1 * 1 : Residue F) =
       c l l 1 * tangent l l i (1 : Residue F) + c l l 1 * tangent l l i (1 : Residue F) at h
     simp only [map_one, one_mul] at h

@@ -19,8 +19,8 @@ variable {A B : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTop
     [CompleteSpace A] [T2Space A] [IsTateRing A] [CommRing B] [Algebra A B] [Module.Finite A B]
     (p : ℕ) [Fact p.Prime] [IsPerfectoidTateRing p A]
     (P : PairOfDefinition A) (π : Aˣ) (d : A) (n : ℕ → ℕ)
-    (hπ : IsTopologicallyNilpotent (π:A)) (hn : Monotone n)
-    (hd : (p:A) ∣ d)
+    (hπ : IsTopologicallyNilpotent (π : A)) (hn : Monotone n)
+    (hd : (p : A) ∣ d)
     (he : ∀ (S : Type) [CommRing S] [Algebra A S], IsUnit (algebraMap A S d) →
       Algebra.Etale S (S ⊗[A] B))
 
@@ -40,10 +40,10 @@ theorem prefix_split (ap : EtaleAscent p) :
     letI : ∀ i, UniformSpace (H i) := fun i ↦ finiteUniform (E P π d n i) (H i)
     letI : ∀ i, UniformSpace (J i) := fun i ↦ finiteUniform (F P π d n i) (J i)
     ∀ i (y : J i), IsPowerBounded y →
-      ∃ x : ∀ j, H j, (∀ j, IsPowerBounded (x j)) ∧ (∀ j, i+1 < j → x j = 0) ∧
-        (∀ j, j < i → l j (x j) - r j (x (j+1)) = 0) ∧
-        l i (x i) - r i (x (i+1)) =
-          algebraMap (F P π d n i) (J i) (algebraMap A (F P π d n i) (π:A)) * y := by
+      ∃ x : ∀ j, H j, (∀ j, IsPowerBounded (x j)) ∧ (∀ j, i + 1 < j → x j = 0) ∧
+        (∀ j, j < i → l j (x j) - r j (x (j + 1)) = 0) ∧
+        l i (x i) - r i (x (i + 1)) =
+          algebraMap (F P π d n i) (J i) (algebraMap A (F P π d n i) (π : A)) * y := by
   let : ∀ i, Algebra A (E P π d n i) := fun i ↦ (a P π d n i).toAlgebra
   let : ∀ i, Algebra A (F P π d n i) := fun i ↦ (sectionMap (edge P π d (n i))).toAlgebra
   let : ∀ i, Algebra A (U P π d n i) := fun i ↦ (sectionMap (outer P π d (n i))).toAlgebra
@@ -57,12 +57,12 @@ theorem prefix_split (ap : EtaleAscent p) :
   let : ∀ i, UniformSpace (H i) := fun i ↦ finiteUniform (E P π d n i) (H i)
   let : ∀ i, UniformSpace (J i) := fun i ↦ finiteUniform (F P π d n i) (J i)
   let : ∀ i, UniformSpace (D i) := fun i ↦ finiteUniform (U P π d n i) (D i)
-  obtain ⟨hg,hr,hm,ht,h₂,hc,hu⟩ :=
+  obtain ⟨hg, hr, hm, ht, h₂, hc, hu⟩ :=
     open_uniform_family he (E P π d n) (annulus_unit P π d n)
-  obtain ⟨jg,jr,jm,jt,j₂,jc,ju⟩ :=
+  obtain ⟨jg, jr, jm, jt, j₂, jc, ju⟩ :=
     open_uniform_family he (F P π d n) (fun i ↦ edge_unit P π d (n i))
   have hud (i : ℕ) : IsUnit (algebraMap A (U P π d n i) d) := outer_unit P π d (n i)
-  obtain ⟨dg,dr,dm,dt,d₂,dc,du⟩ := open_uniform_family he (U P π d n) hud
+  obtain ⟨dg, dr, dm, dt, d₂, dc, du⟩ := open_uniform_family he (U P π d n) hud
   have : ∀ i, IsPerfectoidTateRing p (D i) :=
     fun i ↦ ap.tensor p hd (hud i) (he _ (hud i))
   intro l r i y hy
@@ -72,18 +72,18 @@ theorem prefix_split (ap : EtaleAscent p) :
     (i := i) (fromPrefix P π d n hπ hn i)
     (fun j h ↦ res_apply (part P π d n hπ hn h))
     (fun j h ↦ res_cont (part P π d n hπ hn h)) ?_
-    (l := res (annulus_outer P π d n (i+1)))
+    (l := res (annulus_outer P π d n (i + 1)))
     (r := res (outer_mono P π d n hπ hn (Nat.le_succ i)))
     (res_apply _) (res_apply _) (nextRatio P π d n i) (step_inside ..)
     (step_exterior P π d n hπ hn i) (step_overlap P π d n hπ hn i)
-    (res_cont _) (res_cont _) ?_ (sectionMap_continuous _) (π:A) hπ y hy
+    (res_cont _) (res_cont _) ?_ (sectionMap_continuous _) (π : A) hπ y hy
   · intro j h x
     unfold L R fromPrefix
-    rw [← RingHom.comp_apply,← RingHom.comp_apply,res_comp,res_comp]
+    rw [← RingHom.comp_apply, ← RingHom.comp_apply, res_comp, res_comp]
   · intro x
     unfold L R fromPrefix
-    rw [← RingHom.comp_apply,res_comp,← RingHom.comp_apply,res_comp,
-      ← RingHom.comp_apply,res_comp]
+    rw [← RingHom.comp_apply, res_comp, ← RingHom.comp_apply, res_comp,
+      ← RingHom.comp_apply, res_comp]
 
 end ScottishTwenty.Shell.Regions
 end

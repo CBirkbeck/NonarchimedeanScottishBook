@@ -24,11 +24,11 @@ variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K]
     (p : ℕ) (c : K) [hp : Fact p.Prime] [hc : Fact (‖c‖ < 1)]
 
 theorem transition_scalar (i : ℕ) (a : K) :
-    incl p c i (i+1) (Nat.le_succ i) (algebraMap K (D p c i) a) =
-      algebraMap K (D p c (i+1)) a := by
+    incl p c i (i + 1) (Nat.le_succ i) (algebraMap K (D p c i) a) =
+      algebraMap K (D p c (i + 1)) a := by
   rw [IsScalarTower.algebraMap_apply K (L p c i) (D p c i),
-      IsScalarTower.algebraMap_apply K (L p c (i+1)) (D p c (i+1))]
-  exact change_of p (first p c i) (first p c (i+1))
+      IsScalarTower.algebraMap_apply K (L p c (i + 1)) (D p c (i + 1))]
+  exact change_of p (first p c i) (first p c (i + 1))
     (Subring.inclusion (L_mono p c (Nat.le_succ i))) rfl (algebraMap K (L p c i) a)
 
 variable [CompleteSpace K]
@@ -43,14 +43,14 @@ theorem origin_obstructed : ObstructedPoint (A p c) := by
     fun _ ha ↦ mem_powerBoundedSubring.mp ha
   have ht : (f (parameter p (Z p c 0))).snd ≠ 0 := by
     unfold f
-    rw [branchTangent_parameter,TrivSqZeroExt.snd_inr]
+    rw [branchTangent_parameter, TrivSqZeroExt.snd_inr]
     exact one_ne_zero
   refine ⟨ScottishThirty.point hb e he, ?_⟩
   intro P q hx l hl F _ _ _ _ _ _ _ _ u
   exact no_local_factor hb e he f hf (fun _ ↦ rfl) _ ht q hx l u
 
 theorem not_at_any_prime : ¬ ∃ q : ℕ, q.Prime ∧ IsPerfectoidTateRing q (A p c) := by
-  rintro ⟨q,hq,hperf⟩
+  rintro ⟨q, hq, hperf⟩
   have : Fact q.Prime := ⟨hq⟩
   let f := branchTangent p _ (origin p c) (origin_Z p c 0) hp.out.pos
   have hf : Continuous f := continuous_branchTangent p _ (origin p c) (origin_Z p c 0)
@@ -58,7 +58,7 @@ theorem not_at_any_prime : ¬ ∃ q : ℕ, q.Prime ∧ IsPerfectoidTateRing q (A
   have h := derivation_vanishes q f (TrivSqZeroExt.continuous_fst.comp hf)
     (TrivSqZeroExt.continuous_snd.comp hf) (parameter p (Z p c 0))
   unfold f at h
-  rw [branchTangent_parameter,TrivSqZeroExt.snd_inr] at h
+  rw [branchTangent_parameter, TrivSqZeroExt.snd_inr] at h
   exact one_ne_zero h
 
 theorem ramified_char [CharP K p] : CharP (A p c) p := by

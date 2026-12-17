@@ -62,21 +62,21 @@ local notation "v" => (IsLocalization.Away.lift f
 of a complete Hausdorff strongly noetherian Tate ring. -/
 theorem laurent (h₁ : HasDenominatorPower P L 1 S₁)
     (h₂ : HasDenominatorPower P M f S₂)
-    (h₁₂ : HasDenominatorPower P O (1*f) S₁₂) :
+    (h₁₂ : HasDenominatorPower P O (1 * f) S₁₂) :
     letI := locUniformSpace P L 1 S₁ h₁
     letI := isUniformAddGroup_locUniformSpace P L 1 S₁ h₁
     letI := isTopologicalRing_locUniformSpace P L 1 S₁ h₁
     letI := locUniformSpace P M f S₂ h₂
     letI := isUniformAddGroup_locUniformSpace P M f S₂ h₂
     letI := isTopologicalRing_locUniformSpace P M f S₂ h₂
-    letI := locUniformSpace P O (1*f) S₁₂ h₁₂
-    letI := isUniformAddGroup_locUniformSpace P O (1*f) S₁₂ h₁₂
-    letI := isTopologicalRing_locUniformSpace P O (1*f) S₁₂ h₁₂
+    letI := locUniformSpace P O (1 * f) S₁₂ h₁₂
+    letI := isUniformAddGroup_locUniformSpace P O (1 * f) S₁₂ h₁₂
+    letI := isTopologicalRing_locUniformSpace P O (1 * f) S₁₂ h₁₂
     Effective
       (P.toCompletionLoc L 1 S₁ h₁)
       (P.toCompletionLoc M f S₂ h₂)
-      (P.restrictionRingHom L 1 S₁ h₁ O (1*f) S₁₂ h₁₂ f rfl (by simp))
-      (P.restrictionRingHom M f S₂ h₂ O (1*f) S₁₂ h₁₂ 1 (mul_comm 1 f) (by simp)) := by
+      (P.restrictionRingHom L 1 S₁ h₁ O (1 * f) S₁₂ h₁₂ f rfl (by simp))
+      (P.restrictionRingHom M f S₂ h₂ O (1 * f) S₁₂ h₁₂ 1 (mul_comm 1 f) (by simp)) := by
   let _ := P.locUniformSpace L 1 S₁ h₁
   have _ := P.isUniformAddGroup_locUniformSpace L 1 S₁ h₁
   have _ := P.isTopologicalRing_locUniformSpace L 1 S₁ h₁
@@ -85,17 +85,18 @@ theorem laurent (h₁ : HasDenominatorPower P L 1 S₁)
   have _ := P.isUniformAddGroup_locUniformSpace M f S₂ h₂
   have _ := P.isTopologicalRing_locUniformSpace M f S₂ h₂
   have _ := P.isTateRing_completion_locTopology_of_isTateRing M f S₂ h₂
-  let _ := P.locUniformSpace O (1*f) S₁₂ h₁₂
-  have _ := P.isUniformAddGroup_locUniformSpace O (1*f) S₁₂ h₁₂
-  have _ := P.isTopologicalRing_locUniformSpace O (1*f) S₁₂ h₁₂
-  have _ := P.isTateRing_completion_locTopology_of_isTateRing O (1*f) S₁₂ h₁₂
-  have _ := P.isStronglyNoetherian_completion L 1 S₁ h₁ (by exact Ideal.eq_top_of_isUnit_mem _ (Ideal.subset_span (by simp)) isUnit_one)
+  let _ := P.locUniformSpace O (1 * f) S₁₂ h₁₂
+  have _ := P.isUniformAddGroup_locUniformSpace O (1 * f) S₁₂ h₁₂
+  have _ := P.isTopologicalRing_locUniformSpace O (1 * f) S₁₂ h₁₂
+  have _ := P.isTateRing_completion_locTopology_of_isTateRing O (1 * f) S₁₂ h₁₂
+  have _ := P.isStronglyNoetherian_completion L 1 S₁ h₁
+    (by exact Ideal.eq_top_of_isUnit_mem _ (Ideal.subset_span (by simp)) isUnit_one)
   have : IsNoetherianRing (Completion S₁) := isNoetherianRing_of_isStronglyNoetherian
     (by rw [IsUniformAddGroup.rightUniformSpace_eq]; infer_instance)
   let l := P.toCompletionLoc L 1 S₁ h₁
   let r := P.toCompletionLoc M f S₂ h₂
-  let p := P.restrictionRingHom L 1 S₁ h₁ O (1*f) S₁₂ h₁₂ f rfl (by simp)
-  let q := P.restrictionRingHom M f S₂ h₂ O (1*f) S₁₂ h₁₂ 1 (mul_comm 1 f) (by simp)
+  let p := P.restrictionRingHom L 1 S₁ h₁ O (1 * f) S₁₂ h₁₂ f rfl (by simp)
+  let q := P.restrictionRingHom M f S₂ h₂ O (1 * f) S₁₂ h₁₂ 1 (mul_comm 1 f) (by simp)
   have hd : DenseRange q := by
     have : IsLocalization.Away f S₁₂ := by
       simpa only [one_mul] using (inferInstance : IsLocalization.Away (1 * f) S₁₂)
@@ -107,34 +108,36 @@ theorem laurent (h₁ : HasDenominatorPower P L 1 S₁)
         (S := S₁₂) (1 * f) ⟨1, mul_comm 1 f⟩) a).trans (e.commutes a).symm
     intro z
     refine closure_mono ?_ (Completion.denseRange_coe z)
-    rintro _ ⟨x,rfl⟩
-    obtain ⟨y,rfl⟩ := e.surjective x
-    refine ⟨↑y,?_⟩
+    rintro _ ⟨x, rfl⟩
+    obtain ⟨y, rfl⟩ := e.surjective x
+    refine ⟨↑y, ?_⟩
     unfold q
-    rw [restrictionRingHom_coe,h]
+    rw [restrictionRingHom_coe, h]
     rfl
   have hex : Function.Exact (l.prod r) (delta p q) :=
     laurentCover_exact P f S₁ S₂ S₁₂ h₂
   have cut : Cut l r p q := by
     constructor
     · intro x
-      exact sub_eq_zero.mp ((hex (l x,r x)).mpr ⟨x,rfl⟩)
+      exact sub_eq_zero.mp ((hex (l x, r x)).mpr ⟨x, rfl⟩)
     · intro x y hx hy
       exact laurentCover_injective P f S₁ S₂ h₂ (Prod.ext hx hy)
     · intro x y h
-      obtain ⟨a,ha⟩ := (hex (x,y)).mp (sub_eq_zero.mpr h)
-      exact ⟨a,congrArg Prod.fst ha,congrArg Prod.snd ha⟩
+      obtain ⟨a, ha⟩ := (hex (x, y)).mp (sub_eq_zero.mpr h)
+      exact ⟨a, congrArg Prod.fst ha, congrArg Prod.snd ha⟩
     · intro z
-      obtain ⟨w,hw⟩ := laurentCover_surjective P f S₁ S₂ S₁₂ h₂ z
-      exact ⟨w.1,w.2,hw⟩
+      obtain ⟨w, hw⟩ := laurentCover_surjective P f S₁ S₂ S₁₂ h₂ z
+      exact ⟨w.1, w.2, hw⟩
   have H : StrictCut l r p q := strict_of_complete cut
     (P.continuous_toCompletionLoc L 1 S₁ h₁)
     (P.continuous_toCompletionLoc M f S₂ h₂)
-    (P.continuous_restrictionRingHom L 1 S₁ h₁ O (1*f) S₁₂ h₁₂ f rfl (by simp))
-    (P.continuous_restrictionRingHom M f S₂ h₂ O (1*f) S₁₂ h₁₂ 1 (mul_comm 1 f) (by simp))
+    (P.continuous_restrictionRingHom L 1 S₁ h₁ O (1 * f) S₁₂ h₁₂ f rfl (by simp))
+    (P.continuous_restrictionRingHom M f S₂ h₂ O (1 * f) S₁₂ h₁₂ 1 (mul_comm 1 f) (by simp))
   exact effective H hd
-    (P.flat_restrictionRingHom L 1 S₁ h₁ O (1*f) S₁₂ h₁₂ f rfl (by simp) (by exact Ideal.eq_top_of_isUnit_mem _ (Ideal.subset_span (by simp)) isUnit_one))
-    (P.flat_restrictionRingHom M f S₂ h₂ O (1*f) S₁₂ h₁₂ 1 (mul_comm 1 f) (by simp) (by exact Ideal.eq_top_of_isUnit_mem _ (Ideal.subset_span (by simp)) isUnit_one))
+    (P.flat_restrictionRingHom L 1 S₁ h₁ O (1 * f) S₁₂ h₁₂ f rfl (by simp)
+      (by exact Ideal.eq_top_of_isUnit_mem _ (Ideal.subset_span (by simp)) isUnit_one))
+    (P.flat_restrictionRingHom M f S₂ h₂ O (1 * f) S₁₂ h₁₂ 1 (mul_comm 1 f) (by simp)
+      (by exact Ideal.eq_top_of_isUnit_mem _ (Ideal.subset_span (by simp)) isUnit_one))
 
 end ScottishTwentyFive.Eventual.Descent
 end

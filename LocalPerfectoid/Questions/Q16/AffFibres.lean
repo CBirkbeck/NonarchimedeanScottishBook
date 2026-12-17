@@ -33,10 +33,10 @@ theorem fibre (A B C : Aff p) (f : B ⟶ A) (g : C ⟶ A) :
   have : IsAdicHom (algebraMap A.R C.R) := IsAdicHom.of_isTateRing ψ.continuous_toRingHom
   let R := CompletedTensor A.R B.R C.R
   let hI := B.integral.completedTensor A.R C.integral
-  have hzero : (p : R) = 0 := by rw [← map_natCast (algebraMap A.R R),A.zero,map_zero]
+  have hzero : (p : R) = 0 := by rw [← map_natCast (algebraMap A.R R), A.zero, map_zero]
   have hp := perfect_tensor A B C
   have ht : IsPerfectoidTateRing p R := by
-    rcases subsingleton_or_nontrivial R with hs|hn
+    rcases subsingleton_or_nontrivial R with hs | hn
     · exact isPerfectoidTateRing_of_subsingleton p _
     have : CharP R p := (CharP.charP_iff_prime_eq_zero Fact.out).mpr hzero
     exact isPerfectoidTateRing_iff_perfectRing.mpr hp
@@ -49,29 +49,29 @@ theorem fibre (A B C : Aff p) (f : B ⟶ A) (g : C ⟶ A) :
     comapOfPair_ofPairHomEquiv _ _ _
   have hg : comapOfPair A.sheafy C.sheafy ψ = (Perf.forget p).map g :=
     comapOfPair_ofPairHomEquiv _ _ _
-  refine ⟨D,i,j,?_,?_⟩
-  · rw [← hf,← hg]
+  refine ⟨D, i, j, ?_, ?_⟩
+  · rw [← hf, ← hg]
     exact affinoid_isPullback A.sheafy B.sheafy C.sheafy hS φ ψ rfl rfl
   · intro x y hxy
     apply exists_ofPair_completedTensor_point A.sheafy B.sheafy C.sheafy hS φ ψ rfl rfl
-    erw [hf,hg]
+    erw [hf, hg]
     exact hxy
 
 theorem cover_iff (X : Aff p) (s : Sieve X) :
     s ∈ vTopology p X ↔ Site.finiteCover (underlying p) s := by
-  refine ⟨Site.finite_of_mem _ ,?_⟩
-  rintro ⟨ι,hι,Y,f,hf,hs⟩ Z g
+  refine ⟨Site.finite_of_mem _ , ?_⟩
+  rintro ⟨ι, hι, Y, f, hf, hs⟩ Z g
   choose W i j h hl using fun a ↦ fibre X (Y a) Z (f a) g
-  refine ⟨ι,hι,W,j,?_,?_⟩
+  refine ⟨ι, hι, W, j, ?_, ?_⟩
   · intro a
     have e : i a ≫ f a = j a ≫ g := (h a).w
     change s (j a ≫ g)
     rw [← e]
     exact s.downward_closed (hf a) _
   · intro z
-    obtain ⟨a,y,hy⟩ := hs (ptMap g z)
-    obtain ⟨w,_,hw⟩ := hl a y z hy
-    exact ⟨a,w,hw⟩
+    obtain ⟨a, y, hy⟩ := hs (ptMap g z)
+    obtain ⟨w, _, hw⟩ := hl a y z hy
+    exact ⟨a, w, hw⟩
 
 end ScottishSixteen.Support.Perf
 end

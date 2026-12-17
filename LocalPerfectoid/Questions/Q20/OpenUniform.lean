@@ -31,7 +31,7 @@ variable (p : ℕ) [hp : Fact p.Prime] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A] [T2Space A]
     [IsPerfectoidTateRing p A] (G : Type) [Group G] [Fintype G]
     [MulSemiringAction G B] [SMulCommClass G A B] [Algebra.IsInvariant A B G]
-    (hi : Injective (algebraMap A B)) (hd : (p:A) ∣ d)
+    (hi : Injective (algebraMap A B)) (hd : (p : A) ∣ d)
 
 include hp hi hd he hu in
 /-- The open family with its topology, fixed subrings and continuous actions.
@@ -47,9 +47,9 @@ theorem open_topological_family :
       (∀ i (g : G), Continuous (MulSemiringAction.toRingHom G (T i) g)) ∧
       ∀ i (g : G) (s : S i) (b : B), g • (s ⊗ₜ[A] b) = s ⊗ₜ[A] (g • b) := by
   let : ∀ i, UniformSpace (T i) := fun i ↦ finiteUniform (S i) (T i)
-  obtain ⟨hg,hr,hm,ht,h₂,hc,hw⟩ := open_uniform_family he S hu
-  obtain ⟨ha,hk,hv,hj,heq⟩ := open_family p G hi hd S hu
-  refine ⟨hg,hr,hm,ht,h₂,hc,hw,ha,hk,hv,?_,?_,heq⟩
+  obtain ⟨hg, hr, hm, ht, h₂, hc, hw⟩ := open_uniform_family he S hu
+  obtain ⟨ha, hk, hv, hj, heq⟩ := open_family p G hi hd S hu
+  refine ⟨hg, hr, hm, ht, h₂, hc, hw, ha, hk, hv, ?_, ?_, heq⟩
   · exact fun i ↦ open_embedding G (hj i) (open_nat_unit p (S i) hd (hu i) Fintype.card_pos)
   · exact fun i ↦ continuous_smul (S := S i) G
 

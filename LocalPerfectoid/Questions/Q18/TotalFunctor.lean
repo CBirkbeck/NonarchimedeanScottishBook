@@ -11,10 +11,9 @@ namespace ScottishEighteen.Affinoid
 open CategoryTheory Opposite TauCeti TauCeti.Huber TauCeti.AdicSpace
 open Site Successive
 
-
 variable {R : Type} [CommRing R] [UniformSpace R] [IsUniformAddGroup R]
     [IsTopologicalRing R] [IsTateRing R] [CompleteSpace R] [T2Space R] [IsStablyUniform R]
-    (S : Pair R) {B : ℕ → CommAlgCat.FiniteEtale.{0} R} (t : ∀ n, B n ⟶ B (n+1))
+    (S : Pair R) {B : ℕ → CommAlgCat.FiniteEtale.{0} R} (t : ∀ n, B n ⟶ B (n + 1))
     (hs : ∀ n, Function.Surjective (adicMap S (t n)).left.hom.base)
     {π : R} (hπ : IsPseudoUniformizer π)
     (hT : IsSheafyForEveryPresentation (totalPair t S hs hπ).plus)

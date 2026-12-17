@@ -2,6 +2,8 @@ module
 
 public import LocalPerfectoid.Questions.Q18.Locus
 
+/-! # Comparing two local representations over their intersection -/
+
 @[expose] public section
 noncomputable section
 
@@ -19,15 +21,15 @@ variable {R : Type} [CommRing R] [UniformSpace R] [IsTopologicalRing R]
 theorem Universal.on_target {l : U ⟶ T} [Imm l] {a : L ⟶ U}
     (h : Universal a P x) : On (a ≫ l) P x (Set.range (base l)) := by
   intro Z t ht z
-  obtain ⟨k,hk⟩ := factor t ht
-  obtain ⟨b,⟨hb,hb'⟩,hu⟩ := h k z
+  obtain ⟨k, hk⟩ := factor t ht
+  obtain ⟨b, ⟨hb, hb'⟩, hu⟩ := h k z
   have := mono l
-  exact ⟨b,⟨by rw [← Category.assoc,hb,hk],hb'⟩,fun j hj ↦
-    hu j ⟨(cancel_mono l).mp (by rw [Category.assoc,hj.1,hk]),hj.2⟩⟩
+  exact ⟨b, ⟨by rw [← Category.assoc, hb, hk], hb'⟩, fun j hj ↦
+    hu j ⟨(cancel_mono l).mp (by rw [Category.assoc, hj.1, hk]), hj.2⟩⟩
 
 theorem range_comp {u : Z ⟶ L} (he : Set.range (base u) = base f ⁻¹' B) :
     Set.range (base (u ≫ f)) ⊆ B := by
-  rintro _ ⟨z,rfl⟩
+  rintro _ ⟨z, rfl⟩
   rw [base_apply]
   exact show base u z ∈ base f ⁻¹' B from he ▸ Set.mem_range_self _
 
@@ -36,14 +38,14 @@ theorem cross_arrow (h : On g P y B) (hf : Set.range (base f) ⊆ A)
     (hu : Set.range (base u) = base f ⁻¹' B) (hv : Set.range (base v) = base g ⁻¹' A)
     (x : P.obj (op L)) :
     ∃ j : Z ⟶ W, (j ≫ v) ≫ g = u ≫ f ∧ P.map (j ≫ v).op y = P.map u.op x := by
-  obtain ⟨k,⟨hk,hk'⟩,-⟩ := h (u ≫ f) (range_comp hu) (P.map u.op x)
+  obtain ⟨k, ⟨hk, hk'⟩, -⟩ := h (u ≫ f) (range_comp hu) (P.map u.op x)
   have hr : Set.range (base k) ⊆ Set.range (base v) := by
     rw [hv]
-    rintro _ ⟨z,rfl⟩
-    rw [Set.mem_preimage,← base_apply,hk,base_apply]
+    rintro _ ⟨z, rfl⟩
+    rw [Set.mem_preimage, ← base_apply, hk, base_apply]
     exact hf (Set.mem_range_self _)
-  obtain ⟨j,hj⟩ := factor k hr
-  exact ⟨j,by rw [hj,hk],by rw [hj,hk']⟩
+  obtain ⟨j, hj⟩ := factor k hr
+  exact ⟨j, by rw [hj, hk], by rw [hj, hk']⟩
 
 theorem cross_triangle (h : On f P x A) (hf : Set.range (base f) ⊆ A)
     {u : Z ⟶ L} {v : W ⟶ D} [Imm u] {i : Z ⟶ W} {j : W ⟶ Z}
@@ -52,14 +54,14 @@ theorem cross_triangle (h : On f P x A) (hf : Set.range (base f) ⊆ A)
     i ≫ j = 𝟙 Z := by
   have := mono u
   apply (cancel_mono u).mp
-  rw [Category.id_comp,Category.assoc]
+  rw [Category.id_comp, Category.assoc]
   have hu : Set.range (base (u ≫ f)) ⊆ A := by
-    rintro _ ⟨z,rfl⟩
+    rintro _ ⟨z, rfl⟩
     rw [base_apply]
     exact hf (Set.mem_range_self _)
-  refine (h _ hu _).unique ⟨?_,?_⟩ ⟨rfl,rfl⟩
-  · rw [Category.assoc,hj,← Category.assoc,hi]
-  · rw [op_comp,P.map_comp,types_comp_apply,hj',← hi',op_comp,P.map_comp,types_comp_apply]
+  refine (h _ hu _).unique ⟨?_, ?_⟩ ⟨rfl, rfl⟩
+  · rw [Category.assoc, hj, ← Category.assoc, hi]
+  · rw [op_comp, P.map_comp, types_comp_apply, hj', ← hi', op_comp, P.map_comp, types_comp_apply]
 
 theorem cross (h : On f P x A) (k : On g P y B)
     (hf : Set.range (base f) ⊆ A) (hg : Set.range (base g) ⊆ B)
@@ -67,23 +69,23 @@ theorem cross (h : On f P x A) (k : On g P y B)
     (hu : Set.range (base u) = base f ⁻¹' B) (hv : Set.range (base v) = base g ⁻¹' A) :
     ∃ w : Z ⟶ D, Imm w ∧ Set.range (base w) = base g ⁻¹' A ∧
       w ≫ g = u ≫ f ∧ P.map w.op y = P.map u.op x := by
-  obtain ⟨i,hi,hi'⟩ := cross_arrow k hf hu hv x
-  obtain ⟨j,hj,hj'⟩ := cross_arrow h hg hv hu y
+  obtain ⟨i, hi, hi'⟩ := cross_arrow k hf hu hv x
+  obtain ⟨j, hj, hj'⟩ := cross_arrow h hg hv hu y
   have h₁ : i ≫ j = 𝟙 Z := cross_triangle h hf hi hi' hj hj'
   have h₂ : j ≫ i = 𝟙 W := cross_triangle k hg hj hj' hi hi'
   have : IsIso (adic i).hom :=
-    ⟨(adic j).hom,congrArg (fun t ↦ (adic t).hom) h₁,congrArg (fun t ↦ (adic t).hom) h₂⟩
-  refine ⟨i ≫ v,?_,?_,hi,hi'⟩
+    ⟨(adic j).hom, congrArg (fun t ↦ (adic t).hom) h₁, congrArg (fun t ↦ (adic t).hom) h₂⟩
+  refine ⟨i ≫ v, ?_, ?_, hi, hi'⟩
   · change PreAdicSpace.IsOpenImmersion ((adic i).hom ≫ (adic v).hom)
     infer_instance
   · rw [← hv]
     ext y
     constructor
-    · rintro ⟨z,rfl⟩
-      exact ⟨base i z,(base_apply _ _ _).symm⟩
-    · rintro ⟨z,rfl⟩
-      refine ⟨base j z,?_⟩
-      rw [base_apply,← base_apply j i,h₂]
+    · rintro ⟨z, rfl⟩
+      exact ⟨base i z, (base_apply _ _ _).symm⟩
+    · rintro ⟨z, rfl⟩
+      refine ⟨base j z, ?_⟩
+      rw [base_apply, ← base_apply j i, h₂]
       exact congrArg (base v) (PreAdicSpace.id_base_apply _ z)
 
 theorem glue_sections (h : Presieve.IsSheaf (etaleSite S) P) {i : L ⟶ V} {j : D ⟶ V}
@@ -98,16 +100,16 @@ theorem glue_sections (h : Presieve.IsSheaf (etaleSite S) P) {i : L ⟶ V} {j : 
       P.map a.op x = P.map b.op y := by
     have hr : Set.range (base (a ≫ i)) ⊆ Set.range (base (u ≫ i)) := by
       rw [show Set.range (base (u ≫ i)) = Set.range (base i) ∩ Set.range (base j) from H.image]
-      rintro _ ⟨w,rfl⟩
-      exact ⟨⟨base a w,(base_apply _ _ _).symm⟩,⟨base b w,by rw [e,base_apply]⟩⟩
+      rintro _ ⟨w, rfl⟩
+      exact ⟨⟨base a w, (base_apply _ _ _).symm⟩, ⟨base b w, by rw [e, base_apply]⟩⟩
     have : Imm (u ≫ i) := inferInstanceAs
       (PreAdicSpace.IsOpenImmersion ((adic u).hom ≫ (adic i).hom))
-    obtain ⟨t,ht⟩ := factor (a ≫ i) hr
-    have hu : t ≫ u = a := (cancel_mono i).mp (by rw [Category.assoc,ht])
+    obtain ⟨t, ht⟩ := factor (a ≫ i) hr
+    have hu : t ≫ u = a := (cancel_mono i).mp (by rw [Category.assoc, ht])
     have hv : t ≫ v = b := (cancel_mono j).mp (by
-      rw [Category.assoc,← show u ≫ i = v ≫ j from over_ext H.comm,ht,e])
-    rw [← hu,← hv,op_comp,op_comp,P.map_comp,P.map_comp,
-      types_comp_apply,types_comp_apply,he]
+      rw [Category.assoc, ← show u ≫ i = v ≫ j from over_ext H.comm, ht, e])
+    rw [← hu, ← hv, op_comp, op_comp, P.map_comp, P.map_comp,
+      types_comp_apply, types_comp_apply, he]
   let O : Bool → Etale S := fun b ↦ cond b L D
   let t : ∀ b, O b ⟶ V := Bool.rec j i
   let s : ∀ b, P.obj (op (O b)) := Bool.rec y x
@@ -116,15 +118,15 @@ theorem glue_sections (h : Presieve.IsSheaf (etaleSite S) P) {i : L ⟶ V} {j : 
     rw [Presieve.ofArrows_mem_comap_jointlySurjectivePrecoverage_iff]
     intro p
     have hp : p ∈ Set.range (base i) ∪ Set.range (base j) := by rw [hc]; trivial
-    exact hp.elim (fun a ↦ ⟨true,a⟩) (fun b ↦ ⟨false,b⟩)
-  obtain ⟨z,hz,-⟩ := (Presieve.isSheafFor_arrows_iff _ _).mp
+    exact hp.elim (fun a ↦ ⟨true, a⟩) (fun b ↦ ⟨false, b⟩)
+  obtain ⟨z, hz, -⟩ := (Presieve.isSheafFor_arrows_iff _ _).mp
     (h.isSheafFor _ hr) s (by
-      rintro (_|_) (_|_) W a b e
+      rintro (_ | _) (_ | _) W a b e
       · rw [(cancel_mono j).mp e]
       · exact (ha b a e.symm).symm
       · exact ha a b e
       · rw [(cancel_mono i).mp e])
-  exact ⟨z,hz true,hz false⟩
+  exact ⟨z, hz true, hz false⟩
 
 end ScottishEighteen.Affinoid.Site
 end

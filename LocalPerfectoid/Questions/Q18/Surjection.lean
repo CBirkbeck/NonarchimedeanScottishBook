@@ -2,6 +2,8 @@ module
 
 public import LocalPerfectoid.Questions.Q18.Trivial
 
+/-! # Surjectivity on sections over connected objects -/
+
 @[expose] public section
 noncomputable section
 
@@ -29,15 +31,15 @@ theorem Trivialization.constant_somewhere (e : Trivialization L T M)
     ∃ (V : Etale S) (b : V ⟶ U) (m : M), Nonempty V.obj.left.obj ∧
       L.obj.map b.op z = e.sectionMap (b ≫ a) m := by
   let t := e.coordinates a z
-  let W : Opens U.obj.left.obj := ⟨{v | t v = t u},(t.isLocallyConstant.isClopen_fiber _).2⟩
+  let W : Opens U.obj.left.obj := ⟨{v | t v = t u}, (t.isLocallyConstant.isClopen_fiber _).2⟩
   let i := U.obj.left.ofRestrict W
   have h : AdicSpace.IsEtaleLocalDescription U.obj.hom := U.property
-  let V : Etale S := ⟨Over.mk (i ≫ U.obj.hom),h.isOpenImmersion_comp i⟩
+  let V : Etale S := ⟨Over.mk (i ≫ U.obj.hom), h.isOpenImmersion_comp i⟩
   let b : V ⟶ U := ObjectProperty.homMk (Over.homMk i rfl)
-  refine ⟨V,b,t u,⟨⟨u,rfl⟩⟩,(e.coordinates (b ≫ a)).injective ?_⟩
+  refine ⟨V, b, t u, ⟨⟨u, rfl⟩⟩, (e.coordinates (b ≫ a)).injective ?_⟩
   apply LocallyConstant.ext
   intro v
-  rw [e.section_eq,e.natural]
+  rw [e.section_eq, e.natural]
   change t ((U.obj.left.ofRestrict W).hom.base v) = t u
   exact (congrArg t (ofRestrict_base_apply _ _ v)).trans v.property
 
@@ -45,23 +47,23 @@ theorem section_onto [ConnectedSpace T.obj.left.obj] (f : L ⟶ K) (hf : HasLoca
     (e : Trivialization L T M) (d : Trivialization K T N) :
     Function.Surjective (f.hom.app (op T)) := by
   intro z
-  obtain ⟨U,a,w,⟨u⟩,hw⟩ := hf T inferInstance z
-  obtain ⟨V,b,m,hv,hb⟩ := e.constant_somewhere a u w
+  obtain ⟨U, a, w, ⟨u⟩, hw⟩ := hf T inferInstance z
+  obtain ⟨V, b, m, hv, hb⟩ := e.constant_somewhere a u w
   let l := e.sectionMap (𝟙 T) m
   let c := b ≫ a
   have h : L.obj.map c.op l = L.obj.map b.op w := by
     unfold l
-    rw [e.section_natural,Category.comp_id,hb]
+    rw [e.section_natural, Category.comp_id, hb]
   have hh : K.obj.map c.op (f.hom.app (op T) l) = K.obj.map c.op z := by
-    rw [← AddCommGrpCat.comp_apply,← f.hom.naturality,AddCommGrpCat.comp_apply,h,
-      ← AddCommGrpCat.comp_apply,f.hom.naturality,AddCommGrpCat.comp_apply,hw]
-    rw [← AddCommGrpCat.comp_apply,← Functor.map_comp]
+    rw [← AddCommGrpCat.comp_apply, ← f.hom.naturality, AddCommGrpCat.comp_apply, h,
+      ← AddCommGrpCat.comp_apply, f.hom.naturality, AddCommGrpCat.comp_apply, hw]
+    rw [← AddCommGrpCat.comp_apply, ← Functor.map_comp]
     rfl
-  refine ⟨l,?_⟩
-  obtain ⟨r,hr⟩ := d.section_surj (𝟙 T) (f.hom.app (op T) l)
-  obtain ⟨s,hs⟩ := d.section_surj (𝟙 T) z
-  rw [← hr,← hs,d.section_natural,d.section_natural] at hh
-  rw [← hr,← hs,d.section_inj _ hh]
+  refine ⟨l, ?_⟩
+  obtain ⟨r, hr⟩ := d.section_surj (𝟙 T) (f.hom.app (op T) l)
+  obtain ⟨s, hs⟩ := d.section_surj (𝟙 T) z
+  rw [← hr, ← hs, d.section_natural, d.section_natural] at hh
+  rw [← hr, ← hs, d.section_inj _ hh]
 
 end ScottishEighteen.Affinoid
 end

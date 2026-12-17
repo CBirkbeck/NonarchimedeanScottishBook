@@ -38,8 +38,8 @@ private theorem perfectoid_mod (hB : IsPowMul (norm : B → ℝ))
     IsPerfectoidTateRing p (Mod b) := by
   subst b
   obtain ⟨P⟩ := IsHuberRing.nonempty_pairOfDefinition (A := B)
-  obtain ⟨e,he,he'⟩ := laurent_presentation P hB t s h
-  let c : RationalChart B := ⟨s,{t,s},span_pair _ _ h⟩
+  obtain ⟨e, he, he'⟩ := laurent_presentation P hB t s h
+  let c : RationalChart B := ⟨s, {t, s}, span_pair _ _ h⟩
   have : IsPerfectoidTateRing p (Laurent P t s h) :=
     LocalPerfectoid.ScottishBook.Step.rational p c P
   let b := relation t s
@@ -54,9 +54,9 @@ theorem Square.Strict.presented_laurent {S : Square A B C D} (H : S.Strict)
     (hC : IsPowMul (norm : C → ℝ)) (hD : IsPowMul (norm : D → ℝ))
     (P : PairOfDefinition A) (t s : A) (h : t = 1 ∨ s = 1) :
     Presented p (Laurent P t s h) := by
-  obtain ⟨e,-,he⟩ := laurent_presentation P hA t s h
+  obtain ⟨e, -, he⟩ := laurent_presentation P hA t s h
   apply Presented.of_equiv (e := e.symm) (he := he)
-  obtain ⟨-,hb,hc,hd⟩ := H.closed_ideals hA hB hC hD t s h
+  obtain ⟨-, hb, hc, hd⟩ := H.closed_ideals hA hB hC hD t s h
   let a := relation t s
   let b := H.adjoin.l a
   let c := H.adjoin.r a
@@ -74,16 +74,16 @@ theorem Square.Strict.presented_laurent {S : Square A B C D} (H : S.Strict)
   have : CompleteSpace (Mod c) := QuotientAddGroup.completeSpace_right _ _
   have : CompleteSpace (Mod d) := QuotientAddGroup.completeSpace_right _ _
   have : IsPerfectoidTateRing p (Mod b) :=
-    perfectoid_mod hB b (S.l t) (S.l s) (by rcases h with rfl|rfl <;> simp)
+    perfectoid_mod hB b (S.l t) (S.l s) (by rcases h with rfl | rfl <;> simp)
       (extend_relation H.cl _ _) hb
   have : IsPerfectoidTateRing p (Mod c) :=
-    perfectoid_mod hC c (S.r t) (S.r s) (by rcases h with rfl|rfl <;> simp)
+    perfectoid_mod hC c (S.r t) (S.r s) (by rcases h with rfl | rfl <;> simp)
       (extend_relation H.cr _ _) hc
   have : IsPerfectoidTateRing p (Mod d) :=
-    perfectoid_mod hD d (S.f (S.l t)) (S.f (S.l s)) (by rcases h with rfl|rfl <;> simp)
+    perfectoid_mod hD d (S.f (S.l t)) (S.f (S.l s)) (by rcases h with rfl | rfl <;> simp)
       (by change extend H.cf (extend H.cl (relation t s)) = _
           rw [extend_relation, extend_relation]) hd
-  exact ⟨H.adjoin.modOut a, H.exact_graph (fun x => hD x (by decide)) t s h,
+  exact ⟨H.adjoin.modOut a, H.exact_graph (fun x ↦ hD x (by decide)) t s h,
     continuous_reduce (continuous_extend H.cl) rfl,
     continuous_reduce (continuous_extend H.cr) rfl,
     continuous_reduce (continuous_extend H.cf) rfl,
@@ -93,10 +93,10 @@ end Normed
 
 /-- A chart for one Laurent inequality over an abstract Tate ring. -/
 def cut {R : Type} [CommRing R] (t s : R) (h : t = 1 ∨ s = 1) : RationalChart R :=
-  ⟨s,{t,s}, by
+  ⟨s, {t, s}, by
     rw [Ideal.eq_top_iff_one]
     apply Ideal.subset_span
-    rcases h with rfl|rfl <;> simp⟩
+    rcases h with rfl | rfl <;> simp⟩
 
 variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
   [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A] [T2Space A]
@@ -104,7 +104,7 @@ variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
 theorem Presented.laurent (H : Presented p A) (P : PairOfDefinition A) (t s : A)
     (h : t = 1 ∨ s = 1) : Presented p ((cut t s h).model P) := by
   have : IsUniform A := H.uniform
-  obtain ⟨S,he,hl,hr,hf,hg⟩ := H
+  obtain ⟨S, he, hl, hr, hf, hg⟩ := H
   rename_i B C D _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
   have : IsUniform B := IsPerfectoidTateRing.isUniform p
   have : IsUniform C := IsPerfectoidTateRing.isUniform p

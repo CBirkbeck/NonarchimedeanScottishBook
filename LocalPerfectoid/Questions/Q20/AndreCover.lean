@@ -24,9 +24,9 @@ theorem one_root : OneRoot p := by
   let t := algebraMap R M π
   let K := Localization.Away t
   let a (i : ℕ) : M := algebraMap R M (u i)
-  have h₁ : ∀ n, a (n+1)^p = a n := coefficient_tower (π := π) u hu
+  have h₁ : ∀ n, a (n + 1) ^ p = a n := coefficient_tower (π := π) u hu
   have h₀ : a 0 = t := congrArg (algebraMap R M) hu₀
-  obtain ⟨Q,hq,hc,h,ha⟩ := choices hr hd hf hF
+  obtain ⟨Q, hq, hc, h, ha⟩ := choices hr hd hf hF
   refine put_together (perfectPoly_regular hr) (perfectPoly_dvd hd) (perfectPoly_frob hd hf)
     a h₁ h₀ F (T π) Q hq h ha K ?_
   apply level_flat (perfectPoly_regular hr) a h₁ h₀ F (T π) Q hq h K

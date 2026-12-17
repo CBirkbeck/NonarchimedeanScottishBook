@@ -30,17 +30,17 @@ contractive for the two spectral seminorms. -/
 theorem contract (x : A) : supSeminorm C (q x) ≤ supSeminorm K x := by
   let := IsTateRing.of_normedAlgebra K A
   let := IsTateRing.of_normedAlgebra C B
-  rcases (supSeminorm_nonneg (K := K) x).eq_or_lt with hx|hx
+  rcases (supSeminorm_nonneg (K := K) x).eq_or_lt with hx | hx
   · rw [← hx]
     exact (hB.supSeminorm_eq_zero_iff.mpr ((hA.supSeminorm_eq_zero_iff.mp hx.symm).map q)).le
-  obtain ⟨m,hm,hscale⟩ := hA.exists_supSeminorm_smul_pow_eq_one
-  obtain ⟨c,hc⟩ := hscale x hx
+  obtain ⟨m, hm, hscale⟩ := hA.exists_supSeminorm_smul_pow_eq_one
+  obtain ⟨c, hc⟩ := hscale x hx
   have hm' : m ≠ 0 := by omega
   have hb := hA.isPowerBounded_iff_supSeminorm_le_one.mpr hc.le
   have he := hB.isPowerBounded_iff_supSeminorm_le_one.mp
     (hb.map_of_isTateRing (f := q.toRingHom) hq.continuousAt)
-  change supSeminorm C (q ((c:K) • x^m)) ≤ 1 at he
-  rw [map_smul, map_pow, ← IsScalarTower.algebraMap_smul C (c:K), supSeminorm_smul,
+  change supSeminorm C (q ((c : K) • x ^ m)) ≤ 1 at he
+  rw [map_smul, map_pow, ← IsScalarTower.algebraMap_smul C (c : K), supSeminorm_smul,
     norm_algebraMap', supSeminorm_pow _ hm'] at he
   rw [supSeminorm_smul, supSeminorm_pow _ hm'] at hc
   by_contra! h
@@ -65,8 +65,8 @@ theorem contract_integral [CommRing D] [Algebra K D] (hD : IsAffinoidAlgebra K D
   let := i.toRingHom.toAlgebra
   have : IsScalarTower K A D := IsScalarTower.of_algebraMap_eq fun c ↦ (i.commutes c).symm
   have : Algebra.IsIntegral A D := ⟨hi⟩
-  obtain ⟨P,hP,hx,hc⟩ := hA.exists_monic_aeval_eq_zero_supSeminorm_coeff_le hD x
-  rcases subsingleton_or_nontrivial B with _|_
+  obtain ⟨P, hP, hx, hc⟩ := hA.exists_monic_aeval_eq_zero_supSeminorm_coeff_le hD x
+  rcases subsingleton_or_nontrivial B with _ | _
   · rw [supSeminorm_eq_zero_of_subsingleton]
     exact supSeminorm_nonneg _
   have he : (P.map q.toRingHom).eval (r x) = 0 := by

@@ -44,7 +44,8 @@ theorem analytic_isSheaf : Presieve.IsSheaf (strong K A)
 
 /-- Restricting the strong extension recovers the associated sheaf, naturally
 in the affinoid subdomain. -/
-def restrictIso : sheafify (weak K A) (coordinates K A) ≅ (strongToWeak (K := K) (A := A)).comapFunctor.op ⋙
+def restrictIso : sheafify (weak K A) (coordinates K A) ≅
+    (strongToWeak (K := K) (A := A)).comapFunctor.op ⋙
     (analytic K A).obj := by
   let e := sheafEquivWeakStrong (K := K) (A := A) CommRingCat.{0}
   have h := e.unitIso.app (associated K A)
@@ -126,18 +127,18 @@ def AnalyticOpenEmbedding (C : ℕ → Chart K d) : Prop :=
 
 theorem analyticOpenEmbedding_iff (C : ℕ → Chart K d) :
     AnalyticOpenEmbedding C ↔ OpenEmbedding (gluedInclusion C) := by
-  refine ⟨And.left,fun h ↦ ⟨h,?_⟩⟩
-  obtain ⟨_,V,hV,hbij⟩ := (ringed_embedding_iff strongGTopology (chartFamily C)
+  refine ⟨And.left, fun h ↦ ⟨h, ?_⟩⟩
+  obtain ⟨_, V, hV, hbij⟩ := (ringed_embedding_iff strongGTopology (chartFamily C)
     saturated_strongGTopology _ (analytic_isSheaf K (Disc K d))).mp h
-  refine ⟨V,?_,hbij⟩
+  refine ⟨V, ?_, hbij⟩
   rw [← StrongAdmissibleOpen.setEmbedding_apply V]
   refine Eq.trans ?_ (Pasting.union_eq strongGTopology (chartFamily C) hV)
   ext x
   constructor
-  · rintro ⟨y,rfl⟩
+  · rintro ⟨y, rfl⟩
     exact y.property
   · intro hx
-    exact ⟨⟨x,hx⟩,rfl⟩
+    exact ⟨⟨x, hx⟩, rfl⟩
 
 /-- The same scalar extension diagram works for the associated analytic
 sheaves. The source sheaves on both sides are constructed by sourceSheaf. -/
@@ -148,10 +149,10 @@ theorem problem11_analytic :
       SeparatedDisc K 2 ∧ Separated C ∧ AnalyticOpenEmbedding C ∧ ScalarExtension C L ∧
       SeparatedDisc L 2 ∧ Separated (fun n ↦ (C n).baseChange L) ∧
       ¬ AnalyticOpenEmbedding (fun n ↦ (C n).baseChange L) := by
-  obtain ⟨K,_,_,_,L,_,_,_,_,C,hK,hC,ho,hb,hL,hs,hn⟩ := problem11_paste
-  exact ⟨K,inferInstance,inferInstance,inferInstance,L,inferInstance,inferInstance,
-    inferInstance,inferInstance,C,hK,hC,(analyticOpenEmbedding_iff C).mpr ho,
-    hb,hL,hs,fun h ↦ hn ((analyticOpenEmbedding_iff _).mp h)⟩
+  obtain ⟨K, _, _, _, L, _, _, _, _, C, hK, hC, ho, hb, hL, hs, hn⟩ := problem11_paste
+  exact ⟨K, inferInstance, inferInstance, inferInstance, L, inferInstance, inferInstance,
+    inferInstance, inferInstance, C, hK, hC, (analyticOpenEmbedding_iff C).mpr ho,
+    hb, hL, hs, fun h ↦ hn ((analyticOpenEmbedding_iff _).mp h)⟩
 
 end ScottishEleven
 end

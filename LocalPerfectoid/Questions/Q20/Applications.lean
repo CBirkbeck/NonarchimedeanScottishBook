@@ -63,7 +63,7 @@ theorem perfectoid_split {B : Type} [CommRing B] [Algebra A B] [Algebra.IsIntegr
     (hs : SwanSeminormal B)
     (split : ∀ b : plus A B, ∃ (n : ℕ) (x : Fin n → powerBoundedSubring A),
       (∏ i, (b.val - algebraMap A B (x i : A))) = 0)
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     PerfectoidCompletion B w p hw :=
   perfectoid_of_split_equations (perfectoid_approximation p A) hs split w hw
 

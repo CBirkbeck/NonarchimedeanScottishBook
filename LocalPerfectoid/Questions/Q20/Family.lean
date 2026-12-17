@@ -17,19 +17,19 @@ variable {A B D : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
 
 /-- Each generator can satisfy its own monic equation of degree at most four,
 or any positive power equation. Arbitrary additional relations are allowed. -/
-theorem perfectoid_family (hu : IsUnit (p:A)) (hs : SwanSeminormal B)
+theorem perfectoid_family (hu : IsUnit (p : A)) (hs : SwanSeminormal B)
     (j : D →ₐ[A] B) (hj : Subintegral j.toRingHom)
     (U : Set D) (hgen : Algebra.adjoin A U = ⊤)
     (hX : ∀ b ∈ U, (∃ F : A[X], F.Monic ∧ F.natDegree ≤ 4 ∧ aeval b F = 0) ∨
-      ∃ (m : ℕ) (a : A), 0 < m ∧ b^m = algebraMap A D a)
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+      ∃ (m : ℕ) (a : A), 0 < m ∧ b ^ m = algebraMap A D a)
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     PerfectoidCompletion B w p hw := by
   apply Image.solvable_subintegral w hw hs hu j hj U hgen
   intro b hb
-  rcases hX b hb with ⟨F,hF,hd,hb⟩ | ⟨m,a,hm,hb⟩
+  rcases hX b hb with ⟨F, hF, hd, hb⟩ | ⟨m, a, hm, hb⟩
   · exact (Ordered.split_quartic (p := p) hF hd b hb).map j
   · exact Solvable.split_of_power hu hs hm (j b) (a := a)
-      (by rw [← map_pow,hb,j.commutes])
+      (by rw [← map_pow, hb, j.commutes])
 
 namespace SwanObject
 
@@ -37,20 +37,20 @@ omit [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A]
     [CompleteSpace A] [T2Space A] in
 lemma family_integral (U : Set D) (hgen : Algebra.adjoin A U = ⊤)
     (hX : ∀ b ∈ U, (∃ F : A[X], F.Monic ∧ F.natDegree ≤ 4 ∧ aeval b F = 0) ∨
-      ∃ (m : ℕ) (a : A), 0 < m ∧ b^m = algebraMap A D a) : Algebra.IsIntegral A D := by
+      ∃ (m : ℕ) (a : A), 0 < m ∧ b ^ m = algebraMap A D a) : Algebra.IsIntegral A D := by
   have hl : Algebra.adjoin A U ≤ integralClosure A D := by
     apply Algebra.adjoin_le
     intro b hb
-    rcases hX b hb with ⟨F,hF,_,hb⟩ | ⟨m,a,hm,hb⟩
-    · exact show IsIntegral A b from ⟨F,hF,hb⟩
-    · exact IsIntegral.of_pow hm (by rw [hb];exact isIntegral_algebraMap)
-  exact ⟨fun b ↦ hl (by rw [hgen];trivial)⟩
+    rcases hX b hb with ⟨F, hF, _, hb⟩ | ⟨m, a, hm, hb⟩
+    · exact show IsIntegral A b from ⟨F, hF, hb⟩
+    · exact IsIntegral.of_pow hm (by rw [hb]; exact isIntegral_algebraMap)
+  exact ⟨fun b ↦ hl (by rw [hgen]; trivial)⟩
 
 /-- The actual seminormalization. Integrality is a consequence of the equations. -/
-theorem family (hu : IsUnit (p:A)) (U : Set D) (hgen : Algebra.adjoin A U = ⊤)
+theorem family (hu : IsUnit (p : A)) (U : Set D) (hgen : Algebra.adjoin A U = ⊤)
     (hX : ∀ b ∈ U, (∃ F : A[X], F.Monic ∧ F.natDegree ≤ 4 ∧ aeval b F = 0) ∨
-      ∃ (m : ℕ) (a : A), 0 < m ∧ b^m = algebraMap A D a)
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+      ∃ (m : ℕ) (a : A), 0 < m ∧ b ^ m = algebraMap A D a)
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     let S := ring D
     let : Algebra A S := ((algebraMap D S).comp (algebraMap A D)).toAlgebra
     let : IsScalarTower A D S := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl

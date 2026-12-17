@@ -20,126 +20,126 @@ open Algebra Polynomial Finset
 
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
     (b : PowerBasis A B) {u : A} {p : ℕ} (hd : b.dim = p)
-    (hu : b.gen^p = algebraMap A B u)
+    (hu : b.gen ^ p = algebraMap A B u)
 
 include hd hu in
 theorem trace_pow_zero {r : ℕ} (hr : 0 < r) (hrp : r < p) :
-    trace A B (b.gen^r) = 0 := by
-  rw [trace_eq_matrix_trace b.basis,Matrix.trace]
+    trace A B (b.gen ^ r) = 0 := by
+  rw [trace_eq_matrix_trace b.basis, Matrix.trace]
   apply sum_eq_zero
   intro i _
-  rw [Matrix.diag_apply,leftMulMatrix_apply,LinearMap.toMatrix_apply]
-  change b.basis.repr (b.gen^r * b.basis i) i = 0
-  rw [b.basis_eq_pow,← pow_add]
+  rw [Matrix.diag_apply, leftMulMatrix_apply, LinearMap.toMatrix_apply]
+  change b.basis.repr (b.gen ^ r * b.basis i) i = 0
+  rw [b.basis_eq_pow, ← pow_add]
   have hi : i.val < p := hd ▸ i.isLt
-  by_cases h : r+i.val < p
-  · let j : Fin b.dim := ⟨r+i.val,hd.symm ▸ h⟩
+  by_cases h : r + i.val < p
+  · let j : Fin b.dim := ⟨r + i.val, hd.symm ▸ h⟩
     have hj : j ≠ i := fun e ↦ by
-      have : r+i.val = i.val := congrArg Fin.val e
+      have : r + i.val = i.val := congrArg Fin.val e
       omega
-    rw [show b.gen^(r+i.val) = b.basis j from (b.basis_eq_pow j).symm,
-      b.basis.repr_self_apply,ite_eq_right hj]
-  let j : Fin b.dim := ⟨r+i.val-p,by omega⟩
+    rw [show b.gen ^ (r + i.val) = b.basis j from (b.basis_eq_pow j).symm,
+      b.basis.repr_self_apply, ite_eq_right hj]
+  let j : Fin b.dim := ⟨r + i.val - p, by omega⟩
   have hj : j ≠ i := fun e ↦ by
-    have : r+i.val-p = i.val := congrArg Fin.val e
+    have : r + i.val - p = i.val := congrArg Fin.val e
     omega
-  have he : b.gen^(r+i.val) = u • b.basis j := by
-    rw [b.basis_eq_pow,Algebra.smul_def,← hu,← pow_add]
+  have he : b.gen ^ (r + i.val) = u • b.basis j := by
+    rw [b.basis_eq_pow, Algebra.smul_def, ← hu, ← pow_add]
     congr 1
-    change _ = p+(r+i.val-p)
+    change _ = p + (r + i.val - p)
     omega
-  rw [he,map_smul,Finsupp.smul_apply,b.basis.repr_self_apply,ite_eq_right hj,smul_zero]
+  rw [he, map_smul, Finsupp.smul_apply, b.basis.repr_self_apply, ite_eq_right hj, smul_zero]
 
 include hd in
-theorem trace_scalar (a : A) : trace A B (algebraMap A B a) = (p:A)*a := by
-  rw [trace_eq_matrix_trace b.basis,Matrix.trace]
+theorem trace_scalar (a : A) : trace A B (algebraMap A B a) = (p : A) * a := by
+  rw [trace_eq_matrix_trace b.basis, Matrix.trace]
   have h (i : Fin b.dim) :
       (leftMulMatrix b.basis (algebraMap A B a)) i i = a := by
-    rw [leftMulMatrix_apply,LinearMap.toMatrix_apply]
+    rw [leftMulMatrix_apply, LinearMap.toMatrix_apply]
     change b.basis.repr (algebraMap A B a * b.basis i) i = a
-    rw [← Algebra.smul_def,map_smul,Finsupp.smul_apply,b.basis.repr_self_apply,ite_eq_left rfl,
-      smul_eq_mul,mul_one]
-  simp only [Matrix.diag_apply,h,sum_const,card_univ,Fintype.card_fin,hd,nsmul_eq_mul]
+    rw [← Algebra.smul_def, map_smul, Finsupp.smul_apply, b.basis.repr_self_apply, ite_eq_left rfl,
+      smul_eq_mul, mul_one]
+  simp only [Matrix.diag_apply, h, sum_const, card_univ, Fintype.card_fin, hd, nsmul_eq_mul]
 
 include hd hu in
 theorem trace_shift (hp : 0 < p) (a : A) :
-    trace A B ((b.gen - algebraMap A B a)^(p-1)*b.gen) = (p:A)*u := by
-  rw [sub_eq_add_neg,← map_neg,add_pow,sum_mul,map_sum,sum_eq_single (p-1)]
-  · rw [Nat.sub_self,pow_zero,mul_one,Nat.choose_self,Nat.cast_one,mul_one,← pow_succ,
-      Nat.sub_add_cancel hp,hu,trace_scalar b hd]
+    trace A B ((b.gen - algebraMap A B a) ^ (p - 1) * b.gen) = (p : A) * u := by
+  rw [sub_eq_add_neg, ← map_neg, add_pow, sum_mul, map_sum, sum_eq_single (p - 1)]
+  · rw [Nat.sub_self, pow_zero, mul_one, Nat.choose_self, Nat.cast_one, mul_one, ← pow_succ,
+      Nat.sub_add_cancel hp, hu, trace_scalar b hd]
   · intro i hi hi'
     have hlt := mem_range.mp hi
-    have he : b.gen ^ i * algebraMap A B (-a) ^ (p-1-i) * (↑((p-1).choose i) : B) * b.gen =
-        ((-a)^(p-1-i) * ((p-1).choose i : A)) • b.gen^(i+1) := by
-      rw [Algebra.smul_def,map_mul,map_pow,map_natCast,pow_succ]
+    have he : b.gen ^ i * algebraMap A B (-a) ^ (p - 1 - i) * (↑((p - 1).choose i) : B) * b.gen =
+        ((-a) ^ (p - 1 - i) * ((p - 1).choose i : A)) • b.gen ^ (i + 1) := by
+      rw [Algebra.smul_def, map_mul, map_pow, map_natCast, pow_succ]
       ring
-    rw [he,map_smul,trace_pow_zero b hd hu (Nat.succ_pos _) (by omega),smul_zero]
+    rw [he, map_smul, trace_pow_zero b hd hu (Nat.succ_pos _) (by omega), smul_zero]
   · simp
 
 namespace Data
 
 variable {S : Type*} [CommRing S] (D : Data p S) (hp : p.Prime)
-    (ψ : S →+* A) (s : Sˣ) (hA : IsUnit (p:A))
+    (ψ : S →+* A) (s : Sˣ) (hA : IsUnit (p : A))
 
 include hp hd hA in
-theorem trace_element (hs : b.gen^p = algebraMap A B (ψ s.val))
+theorem trace_element (hs : b.gen ^ p = algebraMap A B (ψ s.val))
     (m : ℕ) (hm : 0 < m) :
     ∃ v ∈ D.lattice ((algebraMap A B).comp ψ) s b.gen,
       trace A B v = ψ (D.t m) := by
   let φ := (algebraMap A B).comp ψ
   let T := D.lattice φ s b.gen
-  have hB : IsUnit (p:B) := by rw [← map_natCast (algebraMap A B)]; exact hA.map _
-  obtain ⟨a,z,hz,ha⟩ := D.coordinate_exists hp φ s b.gen hB m hm
+  have hB : IsUnit (p : B) := by rw [← map_natCast (algebraMap A B)]; exact hA.map _
+  obtain ⟨a, z, hz, ha⟩ := D.coordinate_exists hp φ s b.gen hB m hm
   let w := (D.e * s)
-  let v := z^(p-1)*b.gen*φ (w⁻¹).val
+  let v := z ^ (p - 1) * b.gen * φ (w⁻¹).val
   have hv : v ∈ T := T.mul_mem (T.mul_mem (T.pow_mem hz _) (D.mem_root hp φ s b.gen hB))
     (D.baseMap φ s b.gen _).property
-  refine ⟨v,hv,?_⟩
+  refine ⟨v, hv, ?_⟩
   let L := scale D.t m
-  have he : ψ (L^(p-1)*w.val) • v =
-      (b.gen - algebraMap A B (ψ a))^(p-1)*b.gen := by
+  have he : ψ (L ^ (p - 1) * w.val) • v =
+      (b.gen - algebraMap A B (ψ a)) ^ (p - 1) * b.gen := by
     rw [Algebra.smul_def]
-    change φ _ * _ = (b.gen - φ a)^(p-1)*b.gen
-    rw [sub_eq_iff_eq_add'.mpr ha,map_mul,map_pow,mul_pow]
+    change φ _ * _ = (b.gen - φ a) ^ (p - 1) * b.gen
+    rw [sub_eq_iff_eq_add'.mpr ha, map_mul, map_pow, mul_pow]
     unfold v
-    have hw : φ w.val * φ (w⁻¹).val = 1 := by rw [← map_mul,w.mul_inv,map_one]
-    linear_combination (φ L ^ (p-1)*z^(p-1)*b.gen) * hw
+    have hw : φ w.val * φ (w⁻¹).val = 1 := by rw [← map_mul, w.mul_inv, map_one]
+    linear_combination (φ L ^ (p - 1) * z ^ (p - 1) * b.gen) * hw
   have ht := congrArg (trace A B) he
-  rw [map_smul,smul_eq_mul,trace_shift b hd hs hp.pos] at ht
-  apply ((D.unit_scale hp ψ hA m).pow (p-1) |>.mul (w.isUnit.map ψ)).mul_left_cancel
-  rw [map_mul,map_pow] at ht
+  rw [map_smul, smul_eq_mul, trace_shift b hd hs hp.pos] at ht
+  apply ((D.unit_scale hp ψ hA m).pow (p - 1) |>.mul (w.isUnit.map ψ)).mul_left_cancel
+  rw [map_mul, map_pow] at ht
   rw [ht]
-  have h : (p:S)*s.val = L^(p-1)*w.val*D.t m := by
+  have h : (p : S) * s.val = L ^ (p - 1) * w.val * D.t m := by
     rw [D.relation hp m]
-    change D.e.val*(L^(p-1)*D.t m)*s.val = L^(p-1)*(D.e.val*s.val)*D.t m
+    change D.e.val * (L ^ (p - 1) * D.t m) * s.val = L ^ (p - 1) * (D.e.val * s.val) * D.t m
     ring
-  simpa only [map_mul,map_natCast,map_pow] using congrArg ψ h
+  simpa only [map_mul, map_natCast, map_pow] using congrArg ψ h
 
 include hp hd hA in
 /-- An actual trace-one element at the cost of one arbitrarily small root. -/
-theorem trace_one (hs : b.gen^p = algebraMap A B (ψ s.val))
+theorem trace_one (hs : b.gen ^ p = algebraMap A B (ψ s.val))
     (m : ℕ) (hm : 0 < m) :
     ∃ v : B, trace A B v = 1 ∧
       ψ (D.t m) • v ∈ D.lattice ((algebraMap A B).comp ψ) s b.gen := by
   have ht : IsUnit (ψ (D.t m)) := by
     have h := congrArg ψ (D.relation hp m)
-    rw [map_natCast,map_mul,map_mul] at h
+    rw [map_natCast, map_mul, map_mul] at h
     rw [h] at hA
     exact isUnit_of_mul_isUnit_right (isUnit_of_mul_isUnit_right hA)
-  obtain ⟨v,hv,he⟩ := D.trace_element b hd hp ψ s hA hs m hm
-  refine ⟨(ht.unit⁻¹).val • v,?_,?_⟩
-  · rw [map_smul,he,smul_eq_mul,mul_comm,ht.mul_val_inv]
-  · rwa [smul_smul,ht.mul_val_inv,one_smul]
+  obtain ⟨v, hv, he⟩ := D.trace_element b hd hp ψ s hA hs m hm
+  refine ⟨(ht.unit⁻¹).val • v, ?_, ?_⟩
+  · rw [map_smul, he, smul_eq_mul, mul_comm, ht.mul_val_inv]
+  · rwa [smul_smul, ht.mul_val_inv, one_smul]
 
-abbrev full (p : ℕ) (ψ : S →+* A) (s : Sˣ) := AdjoinRoot (X^p - C (ψ s.val))
+abbrev full (p : ℕ) (ψ : S →+* A) (s : Sˣ) := AdjoinRoot (X ^ p - C (ψ s.val))
 
 abbrev generator (p : ℕ) (ψ : S →+* A) (s : Sˣ) : full p ψ s :=
-  AdjoinRoot.root (X^p - C (ψ s.val))
+  AdjoinRoot.root (X ^ p - C (ψ s.val))
 
 theorem generator_pow :
     generator p ψ s ^ p = algebraMap A (full p ψ s) (ψ s.val) := by
-  have h := AdjoinRoot.mk_self (f := X^p - C (ψ s.val))
-  rw [map_sub,map_pow,AdjoinRoot.mk_X,AdjoinRoot.mk_C] at h
+  have h := AdjoinRoot.mk_self (f := X ^ p - C (ψ s.val))
+  rw [map_sub, map_pow, AdjoinRoot.mk_X, AdjoinRoot.mk_C] at h
   exact sub_eq_zero.mp h
 
 include hp hA in
@@ -181,7 +181,7 @@ theorem trace_integral {ι : Type*} [Fintype ι] (b : Module.Basis ι A B) (ψ :
 
 namespace Data
 
-variable (D : Data p S) (hp : p.Prime) (ψ : S →+* A) (s : Sˣ) (hA : IsUnit (p:A))
+variable (D : Data p S) (hp : p.Prime) (ψ : S →+* A) (s : Sˣ) (hA : IsUnit (p : A))
 
 include hp hA in
 /-- Bounded retraction for a single Kummer step. The trace sends the
@@ -194,16 +194,16 @@ theorem adjoin_retract [Nontrivial A] (m : ℕ) (hm : 0 < m) :
   let B := full p ψ s
   let φ := (algebraMap A B).comp ψ
   let X := generator p ψ s
-  obtain ⟨v,hv,ht⟩ := D.adjoin_trace_one hp ψ s hA m hm
+  obtain ⟨v, hv, ht⟩ := D.adjoin_trace_one hp ψ s hA m hm
   let T := (trace A B).comp (Algebra.lmul A B v)
-  refine ⟨T,fun x ↦ ?_,fun z hz ↦ ?_⟩
+  refine ⟨T, fun x ↦ ?_, fun z hz ↦ ?_⟩
   · change trace A B (v * algebraMap A B x) = x
-    rw [mul_comm,← Algebra.smul_def,map_smul,hv,smul_eq_mul,mul_one]
-  have hB : IsUnit (p:B) := by rw [← map_natCast (algebraMap A B)]; exact hA.map _
+    rw [mul_comm, ← Algebra.smul_def, map_smul, hv, smul_eq_mul, mul_one]
+  have hB : IsUnit (p : B) := by rw [← map_natCast (algebraMap A B)]; exact hA.map _
   have w : φ.IsIntegralElem (ψ (D.t m) • v) :=
-    (D.integral hp φ s X hB (generator_pow ψ s) ⟨_,ht⟩).map (D.lattice φ s X).subtype
+    (D.integral hp φ s X hB (generator_pow ψ s) ⟨_, ht⟩).map (D.lattice φ s X).subtype
   change ψ.IsIntegralElem (ψ (D.t m) * trace A B (v * z))
-  rw [← smul_eq_mul,← map_smul,← smul_mul_assoc]
+  rw [← smul_eq_mul, ← map_smul, ← smul_mul_assoc]
   exact trace_integral (AdjoinRoot.powerBasis' (monic_X_pow_sub_C (ψ s.val) hp.ne_zero)).basis
     ψ (w.mul φ hz)
 

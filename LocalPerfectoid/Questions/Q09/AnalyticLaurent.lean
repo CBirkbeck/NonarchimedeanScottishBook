@@ -80,17 +80,18 @@ theorem laurent (hD : Ideal.span {s : D | IsTopologicallyNilpotent s} = ⊤)
     apply inducing hD _ hρ
     refine Filter.mem_comap.mpr ⟨_, prod_mem_nhds
       ((localizationUniform P T₁ 1 S₁ h₁).hasBasis_nhds_zero_completion.mem_of_mem (i := 0) trivial)
-      ((localizationUniform P T₂ f S₂ h₂).hasBasis_nhds_zero_completion.mem_of_mem (i := 0) trivial),
-      fun a ha => ?_⟩
+      ((localizationUniform P T₂ f S₂ h₂).hasBasis_nhds_zero_completion.mem_of_mem
+        (i := 0) trivial),
+      fun a ha ↦ ?_⟩
     simp only [Set.mem_preimage, Set.mem_prod, l, r, RingHom.prod_apply, toCompletionLoc_apply,
       SetLike.mem_coe, coe_mem_completionIdealImage_iff, localizationUniform_idealImage,
       locIdealImage_zero, Subring.mem_toAddSubgroup] at ha
     exact isPowerBounded_of_algebraMap_mem_locSubring_laurentCover P f ha.1 ha.2
-  obtain ⟨hd,hk⟩ := laurent_approximation P f S₁ S₂ S₁₂ h₁ h₂ h₁₂
+  obtain ⟨hd, hk⟩ := laurent_approximation P f S₁ S₂ S₁₂ h₁ h₂ h₁₂
   have cut : Cut l r p q := by
     constructor
     · intro x
-      simp only [l,r,p,q, ← RingHom.comp_apply, restrictionRingHom_comp_toCompletionLoc]
+      simp only [l, r, p, q, ← RingHom.comp_apply, restrictionRingHom_comp_toCompletionLoc]
     · intro x y hx hy
       exact hcl.injective (Prod.ext hx hy)
     · intro x y h

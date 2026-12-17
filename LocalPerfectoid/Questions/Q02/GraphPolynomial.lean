@@ -44,27 +44,27 @@ private def ix (n : ℕ) : Fin 1 →₀ ℕ := Finsupp.single 0 n
 /-- The constant subring embeds in the boundary graph quotient. -/
 theorem constant_cancel [NormMulClass T] {v w : T} (hv : ‖v‖ ≤ 1) (hw : ‖w‖ = 1)
     {a : T} (h : gauss T (relation v w) ∣ const T a) : a = 0 := by
-  obtain ⟨q,hq⟩ := h
-  have he := congrArg (fun z : Series T => z.val) hq
+  obtain ⟨q, hq⟩ := h
+  have he := congrArg (fun z : Series T ↦ z.val) hq
   change (const T a).val = (gauss T (relation v w)).val * q.val at he
   rw [show (const T a).val = C a by
         change (restrictedMvPowerSeriesGaussEquiv (weightedC _ _ a) : Series T).val = _
         rw [coe_restrictedMvPowerSeriesGaussEquiv, coe_weightedC],
       show (gauss T (relation v w)).val = _ from relation_coe v w, sub_mul, mul_assoc] at he
-  let b := fun n => coeff (ix n) q.val
-  have hmono : Monotone (fun n => ‖b n‖) := by
+  let b := fun n ↦ coeff (ix n) q.val
+  have hmono : Monotone (fun n ↦ ‖b n‖) := by
     apply monotone_nat_of_le_succ
     intro n
-    have E := congrArg (coeff (ix (n+1))) he
-    have hn : ix (n+1) ≠ 0 := by
+    have E := congrArg (coeff (ix (n + 1))) he
+    have hn : ix (n + 1) ≠ 0 := by
       intro hn
-      have he' := congrArg (fun d : Fin 1 →₀ ℕ => d 0) hn
+      have he' := congrArg (fun d : Fin 1 →₀ ℕ ↦ d 0) hn
       simp [ix] at he'
     rw [coeff_C_of_ne_zero hn, map_sub, coeff_C_mul, coeff_C_mul,
-        show ix (n+1) = Finsupp.single 0 1 + ix n by
+        show ix (n + 1) = Finsupp.single 0 1 + ix n by
           rw [Nat.add_comm]; exact Finsupp.single_add _ _ _,
         MvPowerSeries.X, coeff_add_monomial_mul, one_mul] at E
-    have HE : v * b (n+1) = w * b n := by
+    have HE : v * b (n + 1) = w * b n := by
       simpa only [b, ix, Finsupp.single_add, add_comm] using sub_eq_zero.mp E.symm
     have H := congrArg norm HE
     rw [norm_mul, norm_mul, hw, one_mul] at H
@@ -75,8 +75,8 @@ theorem constant_cancel [NormMulClass T] {v w : T} (hv : ‖v‖ ≤ 1) (hw : �
     have hi : Function.Injective ix := Finsupp.single_injective 0
     rw [← Nat.cofinite_eq_atTop]
     exact H.comp hi.tendsto_cofinite
-  have h0 : ‖b 0‖ ≤ ‖(0:T)‖ := le_of_tendsto_of_tendsto' tendsto_const_nhds hz.norm
-    (fun n => hmono (Nat.zero_le n))
+  have h0 : ‖b 0‖ ≤ ‖(0 : T)‖ := le_of_tendsto_of_tendsto' tendsto_const_nhds hz.norm
+    (fun n ↦ hmono (Nat.zero_le n))
   have hb : coeff 0 q.val = 0 := by
     rw [norm_zero, norm_le_zero_iff] at h0
     simpa [b, ix] using h0
@@ -88,11 +88,11 @@ inductive PolynomialPart (R : Type*) [NormedCommRing R] [IsUltrametricDist R] :
     Series R → Prop where
   | constant (a : R) : PolynomialPart R (const R a)
   | shift {x} : PolynomialPart R x → PolynomialPart R (x * indet R)
-  | add {x y} : PolynomialPart R x → PolynomialPart R y → PolynomialPart R (x+y)
+  | add {x y} : PolynomialPart R x → PolynomialPart R y → PolynomialPart R (x + y)
 
 private theorem clear (t s : R) {x : Series R} (hx : PolynomialPart R x) :
     let π := Ideal.Quotient.mk (Ideal.span {gauss R (relation t s)})
-    ∃ (n : ℕ) (a : R), π x * π (const R s)^n = π (const R a) := by
+    ∃ (n : ℕ) (a : R), π x * π (const R s) ^ n = π (const R a) := by
   let π := Ideal.Quotient.mk (Ideal.span {gauss R (relation t s)})
   have eq : π (const R s) * π (indet R) = π (const R t) := by
     have h : π (gauss R (relation t s)) = 0 :=
@@ -100,18 +100,18 @@ private theorem clear (t s : R) {x : Series R} (hx : PolynomialPart R x) :
     have h' := (congrArg π (gauss_relation t s)).symm.trans h
     rw [map_sub, map_mul] at h'
     exact (sub_eq_zero.mp h').symm
-  change ∃ (n : ℕ) (a : R), π x * π (const R s)^n = π (const R a)
+  change ∃ (n : ℕ) (a : R), π x * π (const R s) ^ n = π (const R a)
   induction hx with
-  | constant a => exact ⟨0,a,by simp⟩
+  | constant a => exact ⟨0, a, by simp⟩
   | @shift x _ ih =>
-    obtain ⟨n,a,ha⟩ := ih
-    refine ⟨n+1,a*t,?_⟩
+    obtain ⟨n, a, ha⟩ := ih
+    refine ⟨n + 1, a * t, ?_⟩
     rw [map_mul, pow_succ, map_mul, map_mul, ← ha, ← eq]
     ring
   | @add x y _ _ ih ih' =>
-    obtain ⟨m,a,ha⟩ := ih
-    obtain ⟨n,b,hb⟩ := ih'
-    refine ⟨m+n,a*s^n + b*s^m,?_⟩
+    obtain ⟨m, a, ha⟩ := ih
+    obtain ⟨n, b, hb⟩ := ih'
+    refine ⟨m + n, a * s ^ n + b * s ^ m, ?_⟩
     simp only [map_add, map_mul, map_pow, pow_add, ← ha, ← hb]
     ring
 
@@ -132,18 +132,18 @@ theorem polynomial_cancel [NormMulClass T] {φ : R →+* T} (hc : Continuous φ)
     · apply IsUnit.of_mul_eq_one (π (indet R))
       have hz : π u = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr
         (Ideal.subset_span (Set.mem_singleton _))
-      have h' := (congrArg π (gauss_relation (1:R) s)).symm.trans hz
+      have h' := (congrArg π (gauss_relation (1 : R) s)).symm.trans hz
       rw [map_one, map_sub, map_one, map_mul] at h'
       exact (sub_eq_zero.mp h').symm
     · rw [map_one, map_one]
       exact isUnit_one
-  obtain ⟨n,a,ha⟩ := clear t s hx
+  obtain ⟨n, a, ha⟩ := clear t s hx
   have hτ : τ (onSeries hc x) = 0 :=
     Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton.mpr hd)
   have he' := congrArg (Square.reduce (onSeries hc) he) ha
   simp only [map_mul, map_pow] at he'
   have hz : τ (const T (φ a)) = 0 := by
-    change τ (onSeries hc x) * τ (onSeries hc (const R s))^n =
+    change τ (onSeries hc x) * τ (onSeries hc (const R s)) ^ n =
       τ (onSeries hc (const R a)) at he'
     rwa [hτ, zero_mul, onSeries_const hc a, eq_comm] at he'
   have ha0 := constant_cancel ht hs (Ideal.mem_span_singleton.mp

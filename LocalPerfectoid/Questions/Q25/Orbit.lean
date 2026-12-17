@@ -30,7 +30,7 @@ theorem deep_approx (τ : R →+* R) (t : R) (ht : τ t = t)
   | succ k ih =>
     obtain ⟨m, z, hz⟩ := ih
     obtain ⟨n, y, hy⟩ := H z
-    refine ⟨n+m, y, ?_⟩
+    refine ⟨n + m, y, ?_⟩
     have he := map_dvd (τ ^ n) hz
     rw [map_sub, map_pow, show (τ ^ n) t = t by rw [RingHom.coe_pow, iterate_fixed ht]] at he
     rw [pow_add, pow_succ' p, pow_mul]
@@ -68,7 +68,7 @@ theorem orbit (t : R) (ht : t ^ N ∣ (p : R)) (hfix : ∀ g : G, g • t = t)
     change q _ = 0
     rw [map_pow, map_sub]
     rw [← zero_dvd_iff, ← hp0, hp.out.dvd_sub_pow_iff_dvd_pow_sub_pow
-      (Commute.all _ _) (k+1), hp0, zero_dvd_iff]
+      (Commute.all _ _) (k + 1), hp0, zero_dvd_iff]
     exact hq
   obtain ⟨z, hz, hz'⟩ := invariant_approximation p G t y (htp.trans ht) hgy
   refine ⟨z, hz, ?_⟩
@@ -76,7 +76,6 @@ theorem orbit (t : R) (ht : t ^ N ∣ (p : R)) (hfix : ∀ g : G, g • t = t)
   rw [pow_succ, pow_mul] at hy'
   simpa only [sub_add_sub_cancel] using
     dvd_add hy' (hz'.trans (sub_dvd_pow_sub_pow _ z p))
-
 
 /-- No division by the group order occurs. It suffices for the transition
 to preserve the subring of invariants. -/
@@ -90,7 +89,7 @@ theorem orbit_descent {S : Type} [CommRing S] (σ : S →+* S) (τ : R →+* R)
     ∀ a, ∃ m : ℕ, ∃ b, t ∣ (σ ^ m) a - b ^ p := by
   intro a
   have ht' : τ (q t ^ N) = q t ^ N := by rw [map_pow, ← hc, he]
-  obtain ⟨m, y, hy⟩ := deep_approx p τ _ ht' H (q a) (k+1)
+  obtain ⟨m, y, hy⟩ := deep_approx p τ _ ht' H (q a) (k + 1)
   have hcomm (d : ℕ) : (τ ^ d) (q a) = q ((σ ^ d) a) := by
     induction d with
     | zero => rfl

@@ -36,9 +36,9 @@ theorem repr₂ (x y : Colim f h) : ∃ n a b, x = level f h n a ∧ y = level f
   DirectLimit.exists_eq_mk₂ (step f) x y
 
 omit [NormMulClass A] [NormOneClass A] [IsUltrametricDist A] [IsTateRing A] in
-theorem adjacent (n : ℕ) (x : A) : level f h (n+1) (f x) = level f h n x := by
-  have e : step f n (n+1) (Nat.le_succ n) = f := by simp [step]
-  have ha : level f h (n+1) (step f n (n+1) (Nat.le_succ n) x) = level f h n x :=
+theorem adjacent (n : ℕ) (x : A) : level f h (n + 1) (f x) = level f h n x := by
+  have e : step f n (n + 1) (Nat.le_succ n) = f := by simp [step]
+  have ha : level f h (n + 1) (step f n (n + 1) (Nat.le_succ n) x) = level f h n x :=
     DirectLimit.Ring.of_f (G := fun _ : ℕ ↦ A) (f := step f) (Nat.le_succ n) x
   rwa [e] at ha
 
@@ -59,21 +59,21 @@ theorem size_level (n : ℕ) (a : A) : size f h (level f h n a) = ‖a‖ := rfl
 def absValue : AbsoluteValue (Colim f h) ℝ where
   toFun := size f h
   map_mul' x y := by
-    obtain ⟨i,a,b,rfl,rfl⟩ := repr₂ f h x y
+    obtain ⟨i, a, b, rfl, rfl⟩ := repr₂ f h x y
     rw [← map_mul, size_level, size_level, size_level, norm_mul]
   nonneg' x := by
-    obtain ⟨i,a,rfl⟩ := repr f h x
+    obtain ⟨i, a, rfl⟩ := repr f h x
     exact norm_nonneg a
   eq_zero' x := by
     constructor
-    · obtain ⟨i,a,rfl⟩ := repr f h x
+    · obtain ⟨i, a, rfl⟩ := repr f h x
       rw [size_level, norm_eq_zero]
       rintro rfl
       rw [map_zero]
     · rintro rfl
       rw [← map_zero (level f h 0), size_level, norm_zero]
   add_le' x y := by
-    obtain ⟨i,a,b,rfl,rfl⟩ := repr₂ f h x y
+    obtain ⟨i, a, b, rfl, rfl⟩ := repr₂ f h x y
     rw [← map_add, size_level, size_level, size_level]
     exact norm_add_le a b
 
@@ -90,7 +90,7 @@ instance : NormOneClass (Colim f h) := ⟨by simpa using norm_level f h 0 1⟩
 instance : IsUltrametricDist (Colim f h) := by
   apply IsUltrametricDist.isUltrametricDist_of_isNonarchimedean_norm
   intro x y
-  obtain ⟨i,a,b,rfl,rfl⟩ := repr₂ f h x y
+  obtain ⟨i, a, b, rfl, rfl⟩ := repr₂ f h x y
   rw [← map_add, norm_level, norm_level, norm_level]
   exact IsUltrametricDist.norm_add_le_max _ _
 
@@ -100,17 +100,17 @@ theorem level_continuous (i : ℕ) : Continuous (level f h i) := by
   rw [dist_eq_norm, dist_eq_norm, ← map_sub, norm_level]
 
 instance : IsTateRing (Colim f h) := by
-  obtain ⟨a,ha⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
-  obtain ⟨R,ho,hb⟩ := exists_isOpen_isBounded_subring (Colim f h)
+  obtain ⟨a, ha⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+  obtain ⟨R, ho, hb⟩ := exists_isOpen_isBounded_subring (Colim f h)
   exact IsTateRing.of_isOpen_isBounded R ho hb (ha.map (level_continuous f h 0))
 
 instance : IsUniform (Colim f h) := by
-  obtain ⟨a,ha⟩ := IsTateRing.exists_isPseudoUniformizer (A := Colim f h)
+  obtain ⟨a, ha⟩ := IsTateRing.exists_isPseudoUniformizer (A := Colim f h)
   exact IsUniform.of_isPowMul ha fun x n _ ↦ norm_pow x n
 
 theorem integral_iff (n : ℕ) (x : A) :
     IsPowerBounded (level f h n x) ↔ IsPowerBounded x := by
-  obtain ⟨a,ha⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+  obtain ⟨a, ha⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
   have hb := ha.map (level_continuous f h 0)
   rw [hb.isPowerBounded_iff_norm_le_one (fun x n _ ↦ norm_pow x n),
     ha.isPowerBounded_iff_norm_le_one (fun x n _ ↦ norm_pow x n), norm_level]
@@ -118,7 +118,7 @@ theorem integral_iff (n : ℕ) (x : A) :
 /-- The stationary transition on the ring of power-bounded elements. -/
 def integral : powerBoundedSubring A →+* powerBoundedSubring A :=
   (f.comp (powerBoundedSubring A).subtype).codRestrict _ fun x ↦ by
-    obtain ⟨a,ha⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+    obtain ⟨a, ha⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
     rw [mem_powerBoundedSubring, RingHom.comp_apply]
     rw [ha.isPowerBounded_iff_norm_le_one (fun x n _ ↦ norm_pow x n), h,
       ← ha.isPowerBounded_iff_norm_le_one (fun x n _ ↦ norm_pow x n)]
@@ -136,9 +136,10 @@ theorem presentation : Presentation (integral f h) (inclusion f h) where
     exact isPowerBounded_completion_coe_iff.trans (integral_iff f h n x)
   transition n x := congrArg (Completion.coeRingHom : Colim f h →+* Limit f h) (adjacent f h n x)
   dense := by
-    apply Dense.mono _ (show Dense (Set.range (Completion.coe' (α := Colim f h))) from Completion.denseRange_coe)
-    rintro _ ⟨x,rfl⟩
-    obtain ⟨i,a,rfl⟩ := repr f h x
+    apply Dense.mono _
+      (show Dense (Set.range (Completion.coe' (α := Colim f h))) from Completion.denseRange_coe)
+    rintro _ ⟨x, rfl⟩
+    obtain ⟨i, a, rfl⟩ := repr f h x
     exact Set.mem_iUnion.mpr ⟨i, a, rfl⟩
 
 end ScottishTwentyFive.Isometric

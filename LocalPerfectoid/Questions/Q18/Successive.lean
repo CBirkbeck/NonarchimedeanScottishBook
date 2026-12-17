@@ -11,7 +11,7 @@ open CategoryTheory Opposite TauCeti TauCeti.Huber TauCeti.AdicSpace Topology
 open Site Patch
 
 variable {R : Type} [CommRing R] {B : ℕ → CommAlgCat.FiniteEtale.{0} R}
-    (f : ∀ n, B n ⟶ B (n+1))
+    (f : ∀ n, B n ⟶ B (n + 1))
 
 def seq (i j : ℕ) (h : i ≤ j) : B i ⟶ B j :=
   Nat.leRec (motive := fun k _ ↦ B i ⟶ B k) (𝟙 _) (fun {k} _ u ↦ u ≫ f k) h
@@ -19,17 +19,17 @@ def seq (i j : ℕ) (h : i ≤ j) : B i ⟶ B j :=
 theorem seq_id (i : ℕ) : seq f i i le_rfl = 𝟙 _ := Nat.leRec_self _ _
 
 theorem seq_succ {i j : ℕ} (h : i ≤ j) :
-    seq f i (j+1) (Nat.le_succ_of_le h) = seq f i j h ≫ f j :=
+    seq f i (j + 1) (Nat.le_succ_of_le h) = seq f i j h ≫ f j :=
   Nat.leRec_succ _ _ h
 
-theorem seq_step (i : ℕ) : seq f i (i+1) (Nat.le_succ _) = f i := by
-  rw [seq_succ f (le_refl _),seq_id,Category.id_comp]
+theorem seq_step (i : ℕ) : seq f i (i + 1) (Nat.le_succ _) = f i := by
+  rw [seq_succ f (le_refl _), seq_id, Category.id_comp]
 
 theorem seq_comp {i j k : ℕ} (h : i ≤ j) (h' : j ≤ k) :
     seq f i k (h.trans h') = seq f i j h ≫ seq f j k h' := by
   induction h' with
-  | refl => rw [seq_id,Category.comp_id]
-  | step he ih => rw [seq_succ f (h.trans he),ih,seq_succ f he,Category.assoc]
+  | refl => rw [seq_id, Category.comp_id]
+  | step he ih => rw [seq_succ f (h.trans he), ih, seq_succ f he, Category.assoc]
 
 def ringMap (i j : ℕ) (h : i ≤ j) : (B i).obj →+* (B j).obj :=
   (seq f i j h).hom.hom.toRingHom
@@ -56,15 +56,15 @@ theorem onto (i j : ℕ) (h : i ≤ j) : Function.Surjective (base (transition f
   induction h with
   | refl =>
     unfold transition
-    rw [seq_id,op_id,CategoryTheory.Functor.map_id]
-    exact fun x ↦ ⟨x,PreAdicSpace.id_base_apply _ _⟩
+    rw [seq_id, op_id, CategoryTheory.Functor.map_id]
+    exact fun x ↦ ⟨x, PreAdicSpace.id_base_apply _ _⟩
   | step h ih =>
     unfold transition
-    rw [seq_succ f h,op_comp,Functor.map_comp]
+    rw [seq_succ f h, op_comp, Functor.map_comp]
     intro x
-    obtain ⟨y,rfl⟩ := ih x
-    obtain ⟨z,rfl⟩ := hs _ y
-    exact ⟨z,PreAdicSpace.comp_base_apply _ _ _⟩
+    obtain ⟨y, rfl⟩ := ih x
+    obtain ⟨z, rfl⟩ := hs _ y
+    exact ⟨z, PreAdicSpace.comp_base_apply _ _ _⟩
 
 omit [IsUniformAddGroup R] [CompleteSpace R] [T2Space R] [IsStablyUniform R] in
 theorem pairMap_ring (i j : ℕ) (h : i ≤ j) :
@@ -94,11 +94,11 @@ theorem embedding (i j : ℕ) (h : i ≤ j) : IsEmbedding (ringMap f i j h) := b
   have : Module.FinitePresentation (B i).obj (B j).obj :=
     Module.FinitePresentation.of_finite_of_finitePresentation _ _
   have : Module.Projective (B i).obj (B j).obj := Module.Flat.projective_of_finitePresentation
-  obtain ⟨r,hr⟩ := ScottishNine.linear_splitting (B i).obj (B j).obj
+  obtain ⟨r, hr⟩ := ScottishNine.linear_splitting (B i).obj (B j).obj
   have hl : Function.LeftInverse r g := by
     intro a
     change r (algebraMap (B i).obj (B j).obj a) = a
-    rw [← mul_one (algebraMap _ _ a),← Algebra.smul_def,r.map_smul,hr,smul_eq_mul,mul_one]
+    rw [← mul_one (algebraMap _ _ a), ← Algebra.smul_def, r.map_smul, hr, smul_eq_mul, mul_one]
   exact IsEmbedding.of_leftInverse hl (IsModuleTopology.continuous_of_linearMap r)
     (continuous_algebraMap (B i).obj (B j).obj)
 

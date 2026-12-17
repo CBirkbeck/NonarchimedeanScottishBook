@@ -10,7 +10,6 @@ open TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.ValuationSpect
 open ScottishNine.LaurentTree ScottishNine.Branch CategoryTheory Filter Topology
 open scoped TauCeti.TopCommRingCat
 
-
 variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
     [CompleteSpace A] [T0Space A] [IsTateRing A] {P : PairOfDefinition A}
 
@@ -30,16 +29,16 @@ theorem Model.induced (m : Model U i) (n : Model V j)
     (hw : ∀ y, y ∈ W ↔ pull m.cont y ∈ V)
     (k : B →+* C) (hk : Continuous k) (e : k.comp i = j) : Model W k := by
   subst j
-  refine ⟨hk,fun y ↦ (hw _).mpr ?_,?_⟩
-  · rw [←pull_comp]; exact n.image y
+  refine ⟨hk, fun y ↦ (hw _).mpr ?_, ?_⟩
+  · rw [← pull_comp]; exact n.image y
   intro R _ _ _ _ _ _ _ ρ hc hr
-  obtain ⟨f,⟨hf,he⟩,huniq⟩ := n.extend R (ρ.comp i) (hc.comp m.cont)
+  obtain ⟨f, ⟨hf, he⟩, huniq⟩ := n.extend R (ρ.comp i) (hc.comp m.cont)
     (fun y ↦ by rw [pull_comp m.cont hc]; exact (hw _).mp (hr y))
   have hh := m.extend R (ρ.comp i) (hc.comp m.cont)
     (fun y ↦ by rw [pull_comp m.cont hc]; exact m.image _)
-  refine ⟨f,⟨hf,hh.unique ⟨hf.comp hk,by rw [RingHom.comp_assoc,he]⟩ ⟨hc,rfl⟩⟩,?_⟩
-  rintro g ⟨hg,hg'⟩
-  exact huniq g ⟨hg,by rw [←RingHom.comp_assoc,hg']⟩
+  refine ⟨f, ⟨hf, hh.unique ⟨hf.comp hk, by rw [RingHom.comp_assoc, he]⟩ ⟨hc, rfl⟩⟩, ?_⟩
+  rintro g ⟨hg, hg'⟩
+  exact huniq g ⟨hg, by rw [← RingHom.comp_assoc, hg']⟩
 
 omit [IsUniformAddGroup A] [CompleteSpace A] [T0Space A]
     [IsUniformAddGroup B] [CompleteSpace B] [T2Space B] in
@@ -71,7 +70,7 @@ theorem res_apply (h : region q ⊆ region p) (x : A) :
 theorem res_comp (h : region q ⊆ region p) (g : region r ⊆ region q) :
     (res g).comp (res h) = res (g.trans h) :=
   ((model p).comparison (model r) (g.trans h)).choose_spec.2 _
-    ⟨(res_cont g).comp (res_cont h),by rw [RingHom.comp_assoc,res_sectionMap,res_sectionMap]⟩
+    ⟨(res_cont g).comp (res_cont h), by rw [RingHom.comp_assoc, res_sectionMap, res_sectionMap]⟩
 
 theorem res_model (h : region q ⊆ region p) (W : Set (spa (powerBoundedSubring (sections p))))
     (hw : ∀ y, y ∈ W ↔ pull (sectionMap_continuous p) y ∈ region q) : Model W (res h) :=

@@ -22,20 +22,20 @@ variable {F : Type} [Field F] {l r u t : ℝ} {i : ℕ}
 
 /-- The ordinary multiplier of the mixed product. -/
 def liftPower (l r : ℝ) (d m : ℤ) (p : ℕ) (z : Residue F) : SectionRing F l r :=
-  power (unit (1,0)) (unit (0,1)) d m * c l r (z ^ p)
+  power (unit (1, 0)) (unit (0, 1)) d m * c l r (z ^ p)
 
 /-- One pair of coefficients at each index, with a correction chosen
 according to the sign of the Laurent exponent. -/
 def liftPair (F : Type) [Field F] (l r t : ℝ) (H : ℕ → ℤ) (D : ℕ → ℕ) (m : ℤ)
     (f : ℕ → Word) (i : ℕ) : SectionRing F l r × SectionRing F l r :=
-  factor (unit (1,0)) (unit (0,1)) (c l r ∘ letterVar F i)
+  factor (unit (1, 0)) (unit (0, 1)) (c l r ∘ letterVar F i)
     (decide (0 ≤ m)) (s i) t (H i) (D i) (f i)
 
 section Probe
 variable (hl : l ≤ u) (hr : u ≤ r) (hi : u ≤ s i)
 
 theorem probe_mul (x y : SectionRing F l r) :
-    probe hl hr hi (x*y) = ev hl hr x * probe hl hr hi y + ev hl hr y * probe hl hr hi x := by
+    probe hl hr hi (x * y) = ev hl hr x * probe hl hr hi y + ev hl hr y * probe hl hr hi x := by
   rw [mul_comm (ev hl hr y)]
   exact D_rule _ _ _ _ (Rational.leibniz _ _) x y
 
@@ -44,17 +44,17 @@ theorem probe_c (z : Residue F) : probe hl hr hi (c l r z) = tangent u u i z := 
   rw [probe_term, term_one, one_mul]
 
 theorem ev_power (d m : ℤ) :
-    ev hl hr (power (unit (1,0)) (unit (0,1)) d m : SectionRing F l r) =
-      power (unit (1,0)) (unit (0,1)) d m := by
+    ev hl hr (power (unit (1, 0)) (unit (0, 1)) d m : SectionRing F l r) =
+      power (unit (1, 0)) (unit (0, 1)) d m := by
   rw [power_eq, power_eq, ev_term]
 
 theorem probe_power (d m : ℤ) :
-    probe hl hr hi (power (unit (1,0)) (unit (0,1)) d m : SectionRing F l r) = 0 := by
+    probe hl hr hi (power (unit (1, 0)) (unit (0, 1)) d m : SectionRing F l r) = 0 := by
   rw [power_eq, probe_term]
   have hone : tangent u u i (1 : Residue F) = 0 := by
     unfold tangent derivative
     simpa using Rational.diff_C (c (k := Residue F) u u)
-      (extra (unit (1,0)) (unit (0,1)) (c u u) i (s i)) (1 : F)
+      (extra (unit (1, 0)) (unit (0, 1)) (c u u) i (s i)) (1 : F)
   rw [hone, mul_zero]
 
 theorem probe_liftPower (d m : ℤ) (p : ℕ) [CharP F p] (z : Residue F) :
@@ -67,16 +67,16 @@ theorem probe_liftPair (H : ℕ → ℤ) (D : ℕ → ℕ) (m : ℤ) (f : ℕ �
     (hH : s i < t → s i * D i < H i) (hm : m < 0 → t ≤ u) :
     probe hl hr hi (liftPair F l r t H D m f i).1 =
       ev hl hr (liftPair F l r t H D m f i).2 := by
-  refine factor_rule _ _ _ (unit (1,0)) (unit (0,1)) _ _ (probe_mul hl hr hi)
+  refine factor_rule _ _ _ (unit (1, 0)) (unit (0, 1)) _ _ (probe_mul hl hr hi)
     (ev_power hl hr) (probe_power hl hr hi) ?_ _ _ _ _ _ hH ?_
   · intro x
     have he : ev hl hr ∘ (c l r ∘ letterVar F i) = c u u ∘ letterVar F i :=
-      funext (fun _ => ev_c hl hr _)
+      funext (fun _ ↦ ev_c hl hr _)
     rw [he, Function.comp_apply, probe_c]
     exact derivative_symbol ..
   · intro hst
     apply decide_eq_true
-    exact le_of_not_gt fun h => hst.not_ge ((hm h).trans hi)
+    exact le_of_not_gt fun h ↦ hst.not_ge ((hm h).trans hi)
 
 theorem probe_liftPair_off (t : ℝ) (H : ℕ → ℤ) (D : ℕ → ℕ) (m : ℤ) (f : ℕ → Word)
     (j : ℕ) (hji : j ≠ i) :
@@ -146,7 +146,7 @@ theorem ev_liftPair (hu : l ≤ u) (hv : u ≤ r) (i : ℕ) :
     (ev hu hv (liftPair F l r t H D m f i).1, ev hu hv (liftPair F l r t H D m f i).2) =
       liftPair F u u t H D m f i := by
   have he : ev hu hv ∘ (c l r ∘ letterVar F i) = c u u ∘ letterVar F i :=
-    funext (fun _ => ev_c hu hv _)
+    funext (fun _ ↦ ev_c hu hv _)
   have hm := map_value (s := s i) _ _ (c l r ∘ letterVar F i) _ _
     (ev hu hv) (ev_power hu hv)
   simp only [liftPair, factor, Correction.change, Word.eval, map_sub, apply_ite (ev hu hv),
@@ -172,7 +172,7 @@ end Lift
 
 theorem raw_term (t : ℝ) (p : ℕ) (z : Residue F) (E : Finset ℕ) (f : ℕ → Word)
     (d m : ℤ) :
-    (term (d,m) (z ^ p * ∏ i ∈ E, (f i).eval (letterVar F i)) : Fibre F t) =
+    (term (d, m) (z ^ p * ∏ i ∈ E, (f i).eval (letterVar F i)) : Fibre F t) =
       liftPower t t d m p z * ∏ i ∈ E, (f i).eval (c t t ∘ letterVar F i) := by
   rw [term_const, map_mul, map_prod, liftPower, power_eq, mul_assoc]
   simp only [Word.eval, map_list_prod, List.map_map]
@@ -191,13 +191,13 @@ theorem corrected_bounds (htb : t < b) (ht : ∀ i, t ≠ s i) :
         let x := corrected hl hlb H D hH p z E f d m hm
         let w := Real.exp (t * m - d)
         ‖x‖ ≤ M * w ∧
-        ‖term (d,m) (z ^ p * ∏ i ∈ E, (f i).eval (letterVar F i)) -
+        ‖term (d, m) (z ^ p * ∏ i ∈ E, (f i).eval (letterVar F i)) -
           ev h₁ h₂ (Ambient.coeff x.val ∅)‖ ≤ δ * w := by
   obtain ⟨H, D, M, δ, hM, hδ, hδ', _, hH, _, h⟩ := uniform_term htb ht
   refine ⟨H, D, hH, M, δ, hM, hδ, hδ', ?_⟩
   intro F _ p _ l r hl hlb h₁ h₂ z E f d m hm hside x w
-  have he (u : ℝ) := h (R := Fibre F u) (unit (1,0)) (unit (0,1))
-    (fun i => c u u ∘ letterVar F i) (fun _ _ => const_le _) E f d m
+  have he (u : ℝ) := h (R := Fibre F u) (unit (1, 0)) (unit (0, 1))
+    (fun i ↦ c u u ∘ letterVar F i) (fun _ _ ↦ const_le _) E f d m
     (c u u (z ^ p)) (const_le _)
   constructor
   · apply Ambient.norm_le x.val

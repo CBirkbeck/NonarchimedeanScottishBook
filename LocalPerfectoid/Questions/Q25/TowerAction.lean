@@ -37,25 +37,25 @@ theorem baseMap_commutes (f : A →ₐ[K] A) (x : M ⊗[K] A) :
 
 attribute [local instance] action
 
-@[instance_reducible] def relative : MulSemiringAction Gal(L/M) (L ⊗[K] A) :=
+@[instance_reducible] def relative : MulSemiringAction Gal(L / M) (L ⊗[K] A) :=
   MulSemiringAction.compHom _ (AlgEquiv.restrictScalarsHom K)
 
 section Relative
-local instance relativeAction : MulSemiringAction Gal(L/M) (L ⊗[K] A) := relative M L
+local instance relativeAction : MulSemiringAction Gal(L / M) (L ⊗[K] A) := relative M L
 
-theorem relative_add (s : Gal(L/M)) (x y : L ⊗[K] A) :
-    s • (x+y) = s • x + s • y :=
+theorem relative_add (s : Gal(L / M)) (x y : L ⊗[K] A) :
+    s • (x + y) = s • x + s • y :=
   map_add (Algebra.TensorProduct.map (s.restrictScalars K).toAlgHom (AlgHom.id K A)) x y
 
-theorem relative_mul (s : Gal(L/M)) (x y : L ⊗[K] A) :
-    s • (x*y) = s • x * s • y :=
+theorem relative_mul (s : Gal(L / M)) (x y : L ⊗[K] A) :
+    s • (x * y) = s • x * s • y :=
   map_mul (Algebra.TensorProduct.map (s.restrictScalars K).toAlgHom (AlgHom.id K A)) x y
 
-theorem relative_tmul (s : Gal(L/M)) (l : L) (a : A) :
+theorem relative_tmul (s : Gal(L / M)) (l : L) (a : A) :
     s • (l ⊗ₜ[K] a) = s l ⊗ₜ[K] a :=
   smul_pure L (s.restrictScalars K) l a
 
-theorem baseMap_fixed (x : M ⊗[K] A) (s : Gal(L/M)) :
+theorem baseMap_fixed (x : M ⊗[K] A) (s : Gal(L / M)) :
     s • baseMap M L x = baseMap M L x := by
   induction x using TensorProduct.inductionOn with
   | tmul m a => rw [baseMap_tmul, relative_tmul, s.commutes]
@@ -69,19 +69,19 @@ theorem baseMap_finite : (baseMap (K := K) (A := A) M L).Finite := by
 
 variable [IsGalois M L]
 
-theorem baseMap_invariants (x : L ⊗[K] A) (hx : ∀ s : Gal(L/M), s • x = x) :
+theorem baseMap_invariants (x : L ⊗[K] A) (hx : ∀ s : Gal(L / M), s • x = x) :
     ∃ y, baseMap M L y = x := by
-  have tr (z : L ⊗[K] A) : ∃ y, baseMap M L y = ∑ s : Gal(L/M), s • z := by
+  have tr (z : L ⊗[K] A) : ∃ y, baseMap M L y = ∑ s : Gal(L / M), s • z := by
     induction z using TensorProduct.inductionOn with
     | add u v hu hv =>
       obtain ⟨a, ha⟩ := hu
       obtain ⟨b, hb⟩ := hv
-      exact ⟨a+b, by rw [map_add, ha, hb, ← Finset.sum_add_distrib]; simp only [relative_add]⟩
+      exact ⟨a + b, by rw [map_add, ha, hb, ← Finset.sum_add_distrib]; simp only [relative_add]⟩
     | tmul l a =>
       refine ⟨Algebra.trace M L l ⊗ₜ[K] a, ?_⟩
       simp only [baseMap_tmul, relative_tmul, ← sum_tmul, ← trace_eq_sum_automorphisms]
   obtain ⟨t, ht⟩ := Algebra.trace_surjective M L 1
-  obtain ⟨a, ha⟩ := tr ((t ⊗ₜ[K] (1:A)) * x)
+  obtain ⟨a, ha⟩ := tr ((t ⊗ₜ[K] (1 : A)) * x)
   refine ⟨a, ?_⟩
   simp only [relative_mul, relative_tmul, hx] at ha
   rw [← Finset.sum_mul, ← sum_tmul, ← trace_eq_sum_automorphisms, ht, map_one,

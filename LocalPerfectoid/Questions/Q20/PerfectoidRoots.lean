@@ -16,7 +16,6 @@ noncomputable section
 namespace ScottishTwenty.Ordinary
 open Function TauCeti TauCeti.Huber TauCeti.Perfectoid Polynomial
 
-
 variable {A : Type} [CommRing A]
 
 /-- The splitting only has to hold for a subfamily. The enlarged family
@@ -30,7 +29,7 @@ theorem equivariant_roots {P : Type} [CommRing P] [Algebra A P]
       ∃ j : Fin F.natDegree → Λ, F.map (algebraMap A P) = ∏ i, (X - C (t (j i))) := by
   have : Nonempty (Fin F.natDegree) := Fin.pos_iff_nonempty.mp hn
   have hroot (i : Fin F.natDegree) : aeval (x i) F = 0 := by
-    rw [aeval_def,← eval_map,hx,eval_prod]
+    rw [aeval_def, ← eval_map, hx, eval_prod]
     exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp)
   let Λ := G × Fin F.natDegree
   let act : MulAction G Λ :=
@@ -38,11 +37,11 @@ theorem equivariant_roots {P : Type} [CommRing P] [Algebra A P]
       one_smul u := Prod.ext (one_mul u.1) rfl
       mul_smul g h u := Prod.ext (mul_assoc g h u.1) rfl }
   let t (u : Λ) := u.1 • x u.2
-  refine ⟨Λ,inferInstance,inferInstance,act,t,fun g u ↦ (mul_smul g u.1 (x u.2)).symm,
-    fun u ↦ ?_,fun i ↦ (1,i),?_⟩
+  refine ⟨Λ, inferInstance, inferInstance, act, t, fun g u ↦ (mul_smul g u.1 (x u.2)).symm,
+    fun u ↦ ?_, fun i ↦ (1, i), ?_⟩
   · change aeval ((MulSemiringAction.toAlgHom A P u.1) (x u.2)) F = 0
-    rw [aeval_algHom_apply,hroot,map_zero]
-  simpa only [t,one_smul] using hx
+    rw [aeval_algHom_apply, hroot, map_zero]
+  simpa only [t, one_smul] using hx
 
 variable (p : ℕ) [Fact p.Prime] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A] [T2Space A]
@@ -62,13 +61,13 @@ theorem perfectoid_roots (F : A[X]) (hF : F.Monic) (hn : 0 < F.natDegree) :
       (∀ i, aeval (t i) F = 0) ∧
       ∃ j : Fin F.natDegree → Λ, F.map (algebraMap A P) = ∏ i, (X - C (t (j i))) := by
   have : Module.Finite A (AdjoinRoot F) := hF.finite_adjoinRoot
-  obtain ⟨w,hw⟩ := exists_parameter A
+  obtain ⟨w, hw⟩ := exists_parameter A
   let G := Equiv.Perm (Fin F.natDegree)
-  obtain ⟨P,cr,us,ag,tr,ta,co,sep,per,al,ac,sct,sm,inv,he,x,hx⟩ :=
+  obtain ⟨P, cr, us, ag, tr, ta, co, sep, per, al, ac, sct, sm, inv, he, x, hx⟩ :=
     (swan_finite p A (AdjoinRoot F) w hw).splitting hF
-  obtain ⟨Λ,ft,ne,act,t,ht⟩ := equivariant_roots G F hn x hx
-  exact ⟨P,cr,us,ag,tr,ta,co,sep,per,al,G,inferInstance,inferInstance,ac,sct,sm,inv,
-    Λ,ft,ne,act,t,he.injective,ht⟩
+  obtain ⟨Λ, ft, ne, act, t, ht⟩ := equivariant_roots G F hn x hx
+  exact ⟨P, cr, us, ag, tr, ta, co, sep, per, al, G, inferInstance, inferInstance, ac, sct, sm, inv,
+    Λ, ft, ne, act, t, he.injective, ht⟩
 
 end ScottishTwenty.Ordinary
 end

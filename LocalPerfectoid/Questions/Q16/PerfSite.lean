@@ -30,13 +30,13 @@ instance : Category.{0} (Space p) where
   assoc f g h := Category.assoc (show _ ⟶ _ from f) g h
 
 def affine : Aff p ⥤ Space p where
-  obj X := ⟨X.space,fun x ↦ ⟨X,𝟙 X.space,
-    inferInstanceAs (PreAdicSpace.IsOpenImmersion (𝟙 X.space.obj)),x,rfl⟩⟩
+  obj X := ⟨X.space, fun x ↦ ⟨X, 𝟙 X.space,
+    inferInstanceAs (PreAdicSpace.IsOpenImmersion (𝟙 X.space.obj)), x, rfl⟩⟩
   map f := f
   map_id _ := rfl
   map_comp _ _ := rfl
 
-instance : (affine p).Full where map_surjective f := ⟨f,rfl⟩
+instance : (affine p).Full where map_surjective f := ⟨f, rfl⟩
 instance : (affine p).Faithful where map_injective h := h
 
 variable {p} (J : GrothendieckTopology (Aff p))
@@ -59,7 +59,7 @@ def topology : GrothendieckTopology (Space p) where
     intro W k hk
     change R ((affine p).map k ≫ 𝟙 _ ≫ (affine p).map f ≫ g) at hk
     change R ((affine p).map (k ≫ f) ≫ g)
-    rwa [Functor.map_comp,Category.assoc,← Category.id_comp ((affine p).map f ≫ g)]
+    rwa [Functor.map_comp, Category.assoc, ← Category.id_comp ((affine p).map f ≫ g)]
 
 instance : (affine p).IsCoverDense (topology J) where
   is_cover T U g := by
@@ -75,10 +75,10 @@ theorem push_iff {U : Aff p} (S : Sieve U) :
     rw [Sieve.pullback_id] at hs
     rwa [(Sieve.fullyFaithfulFunctorGaloisCoinsertion (affine p) U).u_l_eq S] at hs
   · intro h V g
-    obtain ⟨k,rfl⟩ := (affine p).map_surjective g
+    obtain ⟨k, rfl⟩ := (affine p).map_surjective g
     refine J.superset_covering ?_ (J.pullback_stable k h)
     intro W f hf
-    exact ⟨W,f ≫ k,𝟙 _,hf,by rw [Functor.map_comp,Category.id_comp]⟩
+    exact ⟨W, f ≫ k, 𝟙 _, hf, by rw [Functor.map_comp, Category.id_comp]⟩
 
 instance : (affine p).IsDenseSubsite J (topology J) where
   functorPushforward_mem_iff := push_iff J _

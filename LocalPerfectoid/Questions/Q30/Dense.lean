@@ -48,8 +48,8 @@ theorem Coordinates.dense_not_noetherian (G : Coordinates B R K)
     rw [le]
     rfl
   refine ⟨ρ, hc, RingHom.ext he, nonnoetherian_stalk_of_derivations P hAp ρ hc d
-    (fun j => TrivSqZeroExt.continuous_snd.comp (lc j)) ?_ (fun i => ι (G.u i)) ?_
-    (fun i n => ι (G.z i n)) (fun i n => ι (G.h i n)) ?_ ?_ ?_ ?_ ?_⟩
+    (fun j ↦ TrivSqZeroExt.continuous_snd.comp (lc j)) ?_ (fun i ↦ ι (G.u i)) ?_
+    (fun i n ↦ ι (G.z i n)) (fun i n ↦ ι (G.h i n)) ?_ ?_ ?_ ?_ ?_⟩
   · intro j x y
     change (l j (x * y)).snd = _
     rw [map_mul]
@@ -109,7 +109,7 @@ abbrev Vars (I : Type) := (ℕ × ℕ) ⊕ I
 variable {F I : Type} [Field F]
 
 def weight (W : ℕ → K) (extra : ℕ → I → K) (j : ℕ) : Vars I → K
-  | .inl (i,n) => if i = j then (W i ^ n)⁻¹ else 0
+  | .inl (i, n) => if i = j then (W i ^ n)⁻¹ else 0
   | .inr a => extra j a
 
 /-- Norm estimates on the coefficient ring, with a chosen evaluation
@@ -129,18 +129,18 @@ structure Bounds (B R F I K : Type) [NormedCommRing B] [NormedCommRing R]
   ground : ∀ i, ∃ a : F, f (π * u i) =
     algebraMap _ (RatField (Vars I) F) (C a : MvPolynomial (Vars I) F)
   variable_eq : ∀ i n, f (v i n) =
-    algebraMap _ (RatField (Vars I) F) (X (.inl (i,n)) : MvPolynomial (Vars I) F)
+    algebraMap _ (RatField (Vars I) F) (X (.inl (i, n)) : MvPolynomial (Vars I) F)
   bounded : ∀ i n, ‖e (v i n)‖ ≤ 1
   scalar_le : ∀ x, ‖r (f x)‖ ≤ ‖e x‖
   ordinary_le : ∀ x, ‖e x‖ ≤ ‖x‖
-  tangent_le : ∀ j x, ‖diff r (weight (fun i => r (f (π * u i))) extra j) (f x)‖ ≤ ‖x‖
-  horizontal : ∀ x, (∀ j, diff r (weight (fun i => r (f (π * u i))) extra j) (f x) = 0) →
+  tangent_le : ∀ j x, ‖diff r (weight (fun i ↦ r (f (π * u i))) extra j) (f x)‖ ≤ ‖x‖
+  horizontal : ∀ x, (∀ j, diff r (weight (fun i ↦ r (f (π * u i))) extra j) (f x) = 0) →
     ‖x‖ ≤ ‖e x‖
 
 def Bounds.coordinates (H : Bounds B R F I K) : Coordinates B R K where
   e := H.e
   ρ := H.r.comp H.f
-  d j := (diff H.r (weight (fun i => H.r (H.f (H.π * H.u i))) H.extra j)).comp
+  d j := (diff H.r (weight (fun i ↦ H.r (H.f (H.π * H.u i))) H.extra j)).comp
     H.f.toAddMonoidHom
   leibniz j x y := by
     change diff H.r _ (H.f (x * y)) = _
@@ -162,7 +162,8 @@ def Bounds.coordinates (H : Bounds B R F I K) : Coordinates B R K where
   bounded := H.bounded
   diagonal i n := by
     change diff H.r _ (H.f (H.v i n)) * H.r (H.f (H.π * H.u i)) ^ n = _
-    rw [H.variable_eq, diff_X, weight, ite_eq_left rfl, inv_mul_cancel₀ (pow_ne_zero _ (H.nonzero i))]
+    rw [H.variable_eq, diff_X, weight, ite_eq_left rfl, inv_mul_cancel₀
+      (pow_ne_zero _ (H.nonzero i))]
   offDiag i j n hij := by
     change diff H.r _ (H.f (H.v i n)) = _
     rw [H.variable_eq, diff_X, weight, ite_eq_right hij]

@@ -17,9 +17,9 @@ variable {B : Type*} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [Is
 /-- The order on the indices is reversed so a product refines both factors. -/
 def projections : Projections (TopCat.of ↥(spa R)) (Model π)ᵒᵈ where
   Y i := TopCat.of (Fibre (OrderDual.ofDual i))
-  p i := TopCat.ofHom ⟨_,continuous_center hπ (OrderDual.ofDual i)⟩
+  p i := TopCat.ofHom ⟨_, continuous_center hπ (OrderDual.ofDual i)⟩
   t {i j} g := TopCat.ofHom
-    ⟨_,transition_continuous hπ ho (show OrderDual.ofDual j ≤ OrderDual.ofDual i from g)⟩
+    ⟨_, transition_continuous hπ ho (show OrderDual.ofDual j ≤ OrderDual.ofDual i from g)⟩
   surj i := surjective_center hπ ho _
   factor {i j} g := by
     apply TopCat.ext

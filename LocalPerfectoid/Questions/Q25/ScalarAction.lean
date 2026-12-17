@@ -34,15 +34,15 @@ theorem injective : Injective (embed L (A := A) (K := K)) :=
   Algebra.TensorProduct.includeRight_injective (algebraMap K L).injective
 
 /-- The action on the scalar factor, over the original field. -/
-@[instance_reducible] def action : MulSemiringAction Gal(L/K) (L ⊗[K] A) where
+@[instance_reducible] def action : MulSemiringAction Gal(L / K) (L ⊗[K] A) where
   smul s := Algebra.TensorProduct.map s.toAlgHom (AlgHom.id K A)
   one_smul x := by
-    change Algebra.TensorProduct.map (1 : Gal(L/K)).toAlgHom (AlgHom.id K A) x = x
+    change Algebra.TensorProduct.map (1 : Gal(L / K)).toAlgHom (AlgHom.id K A) x = x
     induction x using TensorProduct.inductionOn with
     | tmul l a => rw [Algebra.TensorProduct.map_tmul]; rfl
     | add x y hx hy => rw [map_add, hx, hy]
   mul_smul s t x := by
-    change Algebra.TensorProduct.map (s*t).toAlgHom (AlgHom.id K A) x =
+    change Algebra.TensorProduct.map (s * t).toAlgHom (AlgHom.id K A) x =
       Algebra.TensorProduct.map s.toAlgHom (AlgHom.id K A)
         (Algebra.TensorProduct.map t.toAlgHom (AlgHom.id K A) x)
     induction x using TensorProduct.inductionOn with
@@ -55,11 +55,11 @@ theorem injective : Injective (embed L (A := A) (K := K)) :=
 
 attribute [local instance] action
 
-theorem smul_pure (s : Gal(L/K)) (l : L) (a : A) :
+theorem smul_pure (s : Gal(L / K)) (l : L) (a : A) :
     s • (l ⊗ₜ[K] a) = s l ⊗ₜ[K] a :=
   Algebra.TensorProduct.map_tmul s.toAlgHom (AlgHom.id K A) l a
 
-theorem fixed (a : A) (s : Gal(L/K)) : s • embed L (K := K) a = embed L (K := K) a := by
+theorem fixed (a : A) (s : Gal(L / K)) : s • embed L (K := K) a = embed L (K := K) a := by
   rw [embed, Algebra.TensorProduct.includeRight_apply, smul_pure, map_one]
 
 variable [FiniteDimensional K L]
@@ -78,14 +78,14 @@ variable [IsGalois K L]
 
 /-- Fixed elements are defined over the original field. A trace-one
 element replaces division by the group order, even in characteristic p. -/
-theorem invariants (x : L ⊗[K] A) (hx : ∀ s : Gal(L/K), s • x = x) :
+theorem invariants (x : L ⊗[K] A) (hx : ∀ s : Gal(L / K), s • x = x) :
     ∃ a : A, embed L a = x := by
-  have tr (y : L ⊗[K] A) : ∃ a : A, embed L a = ∑ s : Gal(L/K), s • y := by
+  have tr (y : L ⊗[K] A) : ∃ a : A, embed L a = ∑ s : Gal(L / K), s • y := by
     induction y using TensorProduct.inductionOn with
     | add u v hu hv =>
       obtain ⟨a, ha⟩ := hu
       obtain ⟨b, hb⟩ := hv
-      refine ⟨a+b, ?_⟩
+      refine ⟨a + b, ?_⟩
       rw [map_add, ha, hb, ← Finset.sum_add_distrib]
       exact Finset.sum_congr rfl fun s _ ↦
         (map_add (Algebra.TensorProduct.map s.toAlgHom (AlgHom.id K A)) u v).symm
@@ -94,11 +94,11 @@ theorem invariants (x : L ⊗[K] A) (hx : ∀ s : Gal(L/K), s • x = x) :
       simp only [embed, Algebra.TensorProduct.includeRight_apply, smul_pure]
       rw [← sum_tmul, ← trace_eq_sum_automorphisms, Algebra.algebraMap_eq_smul_one, smul_tmul]
   obtain ⟨t, ht⟩ := Algebra.trace_surjective K L 1
-  obtain ⟨a, ha⟩ := tr ((t ⊗ₜ[K] (1:A)) * x)
+  obtain ⟨a, ha⟩ := tr ((t ⊗ₜ[K] (1 : A)) * x)
   refine ⟨a, ?_⟩
-  have hmul (s : Gal(L/K)) : s • ((t ⊗ₜ[K] (1:A)) * x) = (s t ⊗ₜ[K] (1:A)) * x := by
+  have hmul (s : Gal(L / K)) : s • ((t ⊗ₜ[K] (1 : A)) * x) = (s t ⊗ₜ[K] (1 : A)) * x := by
     exact (map_mul (Algebra.TensorProduct.map s.toAlgHom (AlgHom.id K A)) _ _).trans
-      (congrArg₂ (· * ·) (smul_pure L s t (1:A)) (hx s))
+      (congrArg₂ (· * ·) (smul_pure L s t (1 : A)) (hx s))
   simp only [hmul] at ha
   rw [← Finset.sum_mul, ← sum_tmul, ← trace_eq_sum_automorphisms, ht, map_one,
     ← Algebra.TensorProduct.one_def, one_mul] at ha

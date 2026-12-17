@@ -29,7 +29,8 @@ def Splits [TopologicalSpace A] (z : A) : Prop :=
 def Propagates [TopologicalSpace A] (z : A) : Prop :=
   ∀ (D : Type) [CommRing D] [UniformSpace D] [IsUniformAddGroup D] [IsTopologicalRing D]
     [CompleteSpace D] [T0Space D] [IsTateRing D] [IsStablyUniform D] (σ : A →+* D),
-    Strict z σ → Continuous σ → (∀ x : D ⧸ Ideal.span ({σ z} : Set D), Clopen.Split x ∧ Clopen.Dual x) →
+    Strict z σ → Continuous σ → (∀ x : D ⧸ Ideal.span ({σ z} : Set D), Clopen.Split x ∧
+    Clopen.Dual x) →
     ∀ (P : PairOfDefinition D) (T : Finset D) (s : D)
       (h : P.HasDenominatorPower T s (Localization.Away s)),
       ((s = 1 ∧ ∃ f, T = {f, 1}) ∨ (∃ f, s = f ∧ T = {1})) →

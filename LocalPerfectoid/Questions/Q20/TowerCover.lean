@@ -11,7 +11,6 @@ open Function
 
 open TauCeti TauCeti.Huber TauCeti.Perfectoid Polynomial
 
-
 /-- All auxiliary rings here are actual invariant perfectoid rings.
 The chosen maps of auxiliary algebras will be algebraic. -/
 structure TowerCover (p : ℕ) [Fact p.Prime] (A : Type) [CommRing A] where
@@ -35,7 +34,8 @@ structure TowerCover (p : ℕ) [Fact p.Prime] (A : Type) [CommRing A] where
   inj : Injective (algebraMap A R)
 
 namespace TowerCover
-attribute [instance] ring uniform add top tate complete sep perfectoid alg grp finite solvable action comm inv
+attribute [instance] ring uniform add top tate complete sep perfectoid alg grp finite solvable
+  action comm inv
 
 variable {p : ℕ} [hp : Fact p.Prime] {A : Type} [CommRing A]
     [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A]
@@ -46,17 +46,17 @@ theorem receive (G : Type) [Group G] [Fintype G] [Group.IsSolvable G]
     [SMulCommClass G A D] [Algebra.IsInvariant A D G] (hi : Injective (algebraMap A D)) :
     ∃ E : TowerCover p A, Nonempty (D →ₐ[A] E.R) := by
   have := Algebra.IsInvariant.isIntegral A D G
-  obtain ⟨P,_,_,_,_,_,_,_,_,_,_,_,_,_,he,h⟩ := target_any (p := p) G hi
+  obtain ⟨P, _, _, _, _, _, _, _, _, _, _, _, _, _, he, h⟩ := target_any (p := p) G hi
   exact ⟨{ R := P, G := G, inj := he.injective }, h⟩
 
 theorem pair (C D : TowerCover p A) :
     ∃ E : TowerCover p A, Nonempty (C.R →ₐ[A] E.R) ∧ Nonempty (D.R →ₐ[A] E.R) := by
-  obtain ⟨S,_,_,_,_,_,_,_,_,_,_,_,_,hi,_,_,⟨i⟩⟩ :=
+  obtain ⟨S, _, _, _, _, _, _, _, _, _, _, _, _, hi, _, _, ⟨i⟩⟩ :=
     Vertical.base_change D.G C.G (Laurent.perfectoid_swan (p := p))
       (Laurent.perfectoid_swan (p := p)) (Descent.perfect_residue p) (Descent.perfect_residue p)
       C.inj D.inj
-  obtain ⟨E,⟨j⟩⟩ := receive (p := p) (D.G × C.G) hi
-  exact ⟨E,⟨j.comp i⟩,⟨j.comp (IsScalarTower.toAlgHom A D.R S)⟩⟩
+  obtain ⟨E, ⟨j⟩⟩ := receive (p := p) (D.G × C.G) hi
+  exact ⟨E, ⟨j.comp i⟩, ⟨j.comp (IsScalarTower.toAlgHom A D.R S)⟩⟩
 
 theorem collect {I : Type} [Finite I] (D : I → TowerCover p A) :
     ∃ E : TowerCover p A, ∀ i, Nonempty ((D i).R →ₐ[A] E.R) := by
@@ -74,18 +74,18 @@ theorem collect {I : Type} [Finite I] (D : I → TowerCover p A) :
         smul_one _ := rfl
         smul_mul _ _ _ := rfl }
       have : SMulCommClass Unit A A := ⟨fun _ _ _ ↦ rfl⟩
-      have : Algebra.IsInvariant A A Unit := ⟨fun a _ ↦ ⟨a,rfl⟩⟩
-      exact ⟨{R := A,G := Unit,inj := injective_id},by simp⟩
+      have : Algebra.IsInvariant A A Unit := ⟨fun a _ ↦ ⟨a, rfl⟩⟩
+      exact ⟨{R := A, G := Unit, inj := injective_id}, by simp⟩
     | @insert i s _ ih =>
-      obtain ⟨E,hE⟩ := ih
-      obtain ⟨F,⟨f⟩,g⟩ := pair E (D i)
-      refine ⟨F,fun j hj ↦ ?_⟩
-      rcases Finset.mem_insert.mp hj with rfl|hj
+      obtain ⟨E, hE⟩ := ih
+      obtain ⟨F, ⟨f⟩, g⟩ := pair E (D i)
+      refine ⟨F, fun j hj ↦ ?_⟩
+      rcases Finset.mem_insert.mp hj with rfl | hj
       · exact g
       obtain ⟨u⟩ := hE j hj
       exact ⟨f.comp u⟩
-  obtain ⟨E,hE⟩ := h Finset.univ
-  exact ⟨E,fun i ↦ hE i (Finset.mem_univ _)⟩
+  obtain ⟨E, hE⟩ := h Finset.univ
+  exact ⟨E, fun i ↦ hE i (Finset.mem_univ _)⟩
 
 end TowerCover
 end ScottishTwenty.Solvable

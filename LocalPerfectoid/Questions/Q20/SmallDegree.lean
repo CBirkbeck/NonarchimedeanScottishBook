@@ -18,20 +18,21 @@ variable {A B D : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
 omit [Algebra.IsIntegral A B] in
 theorem Image.from_quartic (hs : SwanSeminormal B) (b : B)
     {F : A[X]} (hF : F.Monic) (hd : F.natDegree ≤ 4)
-    (hu : IsUnit (F.natDegree.factorial:A)) (hb : aeval b F = 0)
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+    (hu : IsUnit (F.natDegree.factorial : A)) (hb : aeval b F = 0)
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     Image.FromCompletion w hw p b := by
   classical
   let G := Equiv.Perm (Fin F.natDegree)
   have hG := Equiv.Perm.isSolvable (α := Fin F.natDegree) (by rwa [Nat.card_fin])
-  have hcard : IsUnit (Nat.card G:A) := by
-    rwa [Nat.card_eq_fintype_card,Fintype.card_perm,Fintype.card_fin]
-  obtain ⟨R,_,_,_,act,sm,inv,x,hi,_,hx,_⟩ :=
+  have hcard : IsUnit (Nat.card G : A) := by
+    rwa [Nat.card_eq_fintype_card, Fintype.card_perm, Fintype.card_fin]
+  obtain ⟨R, _, _, _, act, sm, inv, x, hi, _, hx, _⟩ :=
     Ordered.symmetric (Laurent.perfectoid_swan (p := p)) (perfect_residue p) hF
   have := Algebra.IsInvariant.isIntegral A R G
-  obtain ⟨P,_,_,_,_,_,_,_,_,_,_,_,_,_,hj,⟨ρ⟩⟩ := Solvable.target_order (p := p) G hcard hi
+  obtain ⟨P, _, _, _, _, _, _, _, _, _, _, _, _, _, hj, ⟨ρ⟩⟩ := Solvable.target_order
+    (p := p) G hcard hi
   have ht := Ordered.map_factor ρ.toRingHom hx
-  rw [Polynomial.map_map,show ρ.toRingHom.comp (algebraMap A R) = algebraMap A P from
+  rw [Polynomial.map_map, show ρ.toRingHom.comp (algebraMap A R) = algebraMap A P from
     RingHom.ext ρ.commutes] at ht
   exact Image.from_equation w hw hs hF b hb G hj (fun i ↦ ρ (x i)) ht
 
@@ -40,16 +41,16 @@ theorem perfectoid_small_family (hs : SwanSeminormal B)
     (j : D →ₐ[A] B) (hj : Subintegral j.toRingHom)
     (U : Set D) (hgen : Algebra.adjoin A U = ⊤)
     (hX : ∀ b ∈ U, (∃ F : A[X], F.Monic ∧ F.natDegree ≤ 4 ∧
-      IsUnit (F.natDegree.factorial:A) ∧ aeval b F = 0) ∨
-      ∃ (m : ℕ) (a : A), 0 < m ∧ m.Coprime p ∧ b^m = algebraMap A D a)
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+      IsUnit (F.natDegree.factorial : A) ∧ aeval b F = 0) ∨
+      ∃ (m : ℕ) (a : A), 0 < m ∧ m.Coprime p ∧ b ^ m = algebraMap A D a)
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     PerfectoidCompletion B w p hw := by
   apply Image.generated w hw (j '' U)
-  · rintro _ ⟨b,hb,rfl⟩
-    rcases hX b hb with ⟨F,hF,hd,hu,he⟩ | ⟨m,a,hm,hc,he⟩
-    · exact Image.from_quartic hs (j b) hF hd hu (by rw [aeval_algHom_apply,he,map_zero]) w hw
-    exact Image.from_tame hs (j b) hm hc (a := a) (by rw [← map_pow,he,j.commutes]) w hw
-  rw [Algebra.adjoin_image,hgen,Algebra.map_top]
+  · rintro _ ⟨b, hb, rfl⟩
+    rcases hX b hb with ⟨F, hF, hd, hu, he⟩ | ⟨m, a, hm, hc, he⟩
+    · exact Image.from_quartic hs (j b) hF hd hu (by rw [aeval_algHom_apply, he, map_zero]) w hw
+    exact Image.from_tame hs (j b) hm hc (a := a) (by rw [← map_pow, he, j.commutes]) w hw
+  rw [Algebra.adjoin_image, hgen, Algebra.map_top]
   intro q hq b
   exact hj.scalar_map (RingHom.id B) j.rangeRestrict.toRingHom (fun _ ↦ rfl) b q
 
@@ -58,8 +59,8 @@ variable (A D) [Module.Finite A D]
 local notation "d" => Submodule.spanFinrank (⊤ : Submodule A D)
 
 /-- Cayley–Hamilton for finite modules avoids any assumption of flatness. -/
-theorem four_generators (hd : d ≤ 4) (hu : IsUnit ((d).factorial:A))
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+theorem four_generators (hd : d ≤ 4) (hu : IsUnit ((d).factorial : A))
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     let S := ring D
     let : Algebra A S := ((algebraMap D S).comp (algebraMap A D)).toAlgebra
     let : IsScalarTower A D S := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
@@ -69,14 +70,14 @@ theorem four_generators (hd : d ≤ 4) (hu : IsUnit ((d).factorial:A))
   apply perfectoid_small_family (B := ↥S) (swan D) (IsScalarTower.toAlgHom A D S)
     (subintegral D) Set.univ (by simp) _ w hw
   intro x _
-  obtain ⟨F,hF,hdeg,he⟩ :=
+  obtain ⟨F, hF, hdeg, he⟩ :=
     LinearMap.exists_monic_and_natDegree_eq_and_aeval_eq_zero A (Algebra.lmul A D x)
-  refine Or.inl ⟨F,hF,hdeg.le.trans hd,by rwa [hdeg],?_⟩
+  refine Or.inl ⟨F, hF, hdeg.le.trans hd, by rwa [hdeg], ?_⟩
   rw [aeval_algHom_apply] at he
   exact Algebra.lmul_injective (R := A) <| by simpa using he
 
 theorem four_generators_of_lt (hd : d ≤ 4) (hlt : d < p)
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     let S := ring D
     let : Algebra A S := ((algebraMap D S).comp (algebraMap A D)).toAlgebra
     let : IsScalarTower A D S := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl

@@ -12,7 +12,6 @@ open TauCeti CategoryTheory AlgebraicGeometry Opposite PreGaloisCategory
 open TauCeti.Huber FiniteEtaleScheme Matrix Affinoid
 open scoped FintypeCatDiscrete
 
-
 variable {A Ω : Type} [CommRing A] [Field Ω] [IsSepClosed Ω]
     (x : Spec (.of Ω) ⟶ Spec (.of A))
     [ConnectedSpace (Spec (.of A))]
@@ -30,11 +29,11 @@ def orbitRestriction (i j : ℕ) (h : i ≤ j) : orbitCover x ρ hc i ⟶ orbitC
 instance orbitRestriction_epi (i j : ℕ) (h : i ≤ j) : Epi (orbitRestriction x ρ hc i j h).op :=
   (equiv x).inverse.map_epi (orbitTransition ρ hc i j h)
 
-abbrev orbitStep (n : ℕ) : orbitCover x ρ hc n ⟶ orbitCover x ρ hc (n+1) :=
-  orbitRestriction x ρ hc n (n+1) (Nat.le_succ n)
+abbrev orbitStep (n : ℕ) : orbitCover x ρ hc n ⟶ orbitCover x ρ hc (n + 1) :=
+  orbitRestriction x ρ hc n (n + 1) (Nat.le_succ n)
 
-abbrev fullStep (n : ℕ) : cover x ρ hc n ⟶ cover x ρ hc (n+1) :=
-  restriction x ρ hc n (n+1) (Nat.le_succ n)
+abbrev fullStep (n : ℕ) : cover x ρ hc n ⟶ cover x ρ hc (n + 1) :=
+  restriction x ρ hc n (n + 1) (Nat.le_succ n)
 
 /-- The actual identification with the finite geometric orbit. -/
 def orbitIso (n : ℕ) :
@@ -50,7 +49,7 @@ theorem orbitStep_seq (i j : ℕ) (h : i ≤ j) :
     Successive.seq (orbitStep x ρ hc) i j h = orbitRestriction x ρ hc i j h := by
   induction h with
   | refl =>
-    rw [Successive.seq_id,orbitRestriction,orbitTransition_id,CategoryTheory.Functor.map_id]
+    rw [Successive.seq_id, orbitRestriction, orbitTransition_id, CategoryTheory.Functor.map_id]
     rfl
   | @step j h ih =>
     rw [Successive.seq_succ _ h, ih]
@@ -62,7 +61,7 @@ theorem fullStep_seq (i j : ℕ) (h : i ≤ j) :
     Successive.seq (fullStep x ρ hc) i j h = restriction x ρ hc i j h := by
   induction h with
   | refl =>
-    rw [Successive.seq_id,restriction,transition_id,CategoryTheory.Functor.map_id]
+    rw [Successive.seq_id, restriction, transition_id, CategoryTheory.Functor.map_id]
     rfl
   | @step j h ih =>
     rw [Successive.seq_succ _ h, ih]
@@ -82,9 +81,9 @@ theorem toOrbit_natural (i j : ℕ) (h : i ≤ j) :
   exact congrArg Quiver.Hom.unop e
 
 theorem toOrbit_step (n : ℕ) :
-    fullStep x ρ hc n ≫ toOrbit x ρ hc (n+1) =
+    fullStep x ρ hc n ≫ toOrbit x ρ hc (n + 1) =
       toOrbit x ρ hc n ≫ orbitStep x ρ hc n :=
-  toOrbit_natural x ρ hc n (n+1) (Nat.le_succ n)
+  toOrbit_natural x ρ hc n (n + 1) (Nat.le_succ n)
 
 variable [UniformSpace A] [IsTopologicalRing A] [IsUniformAddGroup A]
     [IsTateRing A] [CompleteSpace A] [T2Space A] [IsStablyUniform A] (S : Pair A)

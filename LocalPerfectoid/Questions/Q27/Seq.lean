@@ -12,7 +12,6 @@ noncomputable section
 namespace ScottishTwentySeven
 open ScottishTwenty.Shell Filter Topology IsUltrametricDist TauCeti TauCeti.Huber
 
-
 variable (K : Type) [NontriviallyNormedField K]
   (E : ℕ → Type) [∀ i, NormedCommRing (E i)] [∀ i, NormOneClass (E i)]
   [∀ i, NormedAlgebra K (E i)]
@@ -39,9 +38,15 @@ def seq : Subring (Box E (ones E) × K) where
   carrier := {x | Corona.red x.1 = Corona.red (diag K E x.2)}
   zero_mem' := by simp
   one_mem' := by simp
-  add_mem' := by rintro _ _ hx hy; simp only [Set.mem_ofPred_eq] at *; simp only [Prod.fst_add,Prod.snd_add,map_add,hx,hy]
-  mul_mem' := by rintro _ _ hx hy; simp only [Set.mem_ofPred_eq] at *; simp only [Prod.fst_mul,Prod.snd_mul,map_mul,hx,hy]
-  neg_mem' := by rintro _ hx; simp only [Set.mem_ofPred_eq] at *; simp only [Prod.fst_neg,Prod.snd_neg,map_neg,hx]
+  add_mem' := by
+    rintro _ _ hx hy; simp only [Set.mem_ofPred_eq] at *; simp only [Prod.fst_add, Prod.snd_add,
+    map_add, hx, hy]
+  mul_mem' := by
+    rintro _ _ hx hy; simp only [Set.mem_ofPred_eq] at *; simp only [Prod.fst_mul, Prod.snd_mul,
+    map_mul, hx, hy]
+  neg_mem' := by
+    rintro _ hx; simp only [Set.mem_ofPred_eq] at *; simp only [Prod.fst_neg, Prod.snd_neg, map_neg,
+    hx]
 
 abbrev Seq := ↥(seq K E)
 
@@ -60,11 +65,11 @@ theorem norm_le {x : Seq K E} {r : ℝ} (h : ∀ i, ‖eval K E i x‖ ≤ r)
 
 theorem eval_continuous (i : ℕ) : Continuous (eval K E i) :=
   (LipschitzWith.mk_one fun (x y : Seq K E) ↦ by
-    rw [dist_eq_norm,dist_eq_norm,←map_sub]; exact eval_le K E _ _).continuous
+    rw [dist_eq_norm, dist_eq_norm, ← map_sub]; exact eval_le K E _ _).continuous
 
 theorem lim_continuous : Continuous (lim K E) :=
   (LipschitzWith.mk_one fun (x y : Seq K E) ↦ by
-    rw [dist_eq_norm,dist_eq_norm,←map_sub]; exact lim_le K E _).continuous
+    rw [dist_eq_norm, dist_eq_norm, ← map_sub]; exact lim_le K E _).continuous
 
 theorem converges (x : Seq K E) :
     Tendsto (fun i ↦ ‖eval K E i x - algebraMap K (E i) (lim K E x)‖) atTop (𝓝 0) :=
@@ -75,7 +80,7 @@ theorem converges (x : Seq K E) :
   Subtype.ext (Prod.ext (Box.ext h) h')
 
 def constants : K →+* Seq K E where
-  toFun c := ⟨(diag K E c,c),rfl⟩
+  toFun c := ⟨(diag K E c, c), rfl⟩
   map_zero' := Subtype.ext (Prod.ext (map_zero _) rfl)
   map_one' := Subtype.ext (Prod.ext (map_one _) rfl)
   map_add' _ _ := Subtype.ext (Prod.ext (map_add _ _ _) rfl)
@@ -91,22 +96,23 @@ def constants : K →+* Seq K E where
 
 theorem constants_continuous : Continuous (constants K E) :=
   (LipschitzWith.mk_one fun (x y : K) ↦ by
-    rw [dist_eq_norm,dist_eq_norm,←map_sub,norm_constants]).continuous
+    rw [dist_eq_norm, dist_eq_norm, ← map_sub, norm_constants]).continuous
 
 instance : NormOneClass (Seq K E) where
-  norm_one := by rw [← map_one (constants K E),norm_constants,norm_one]
+  norm_one := by rw [← map_one (constants K E), norm_constants, norm_one]
 
 theorem powMul (hp : ∀ i, IsPowMul (‖·‖ : E i → ℝ)) : IsPowMul (‖·‖ : Seq K E → ℝ) := by
   intro x n hn
   change max ‖x.val.1 ^ n‖ ‖x.val.2 ^ n‖ = (max ‖x.val.1‖ ‖x.val.2‖) ^ n
   rw [max_pow_of_nonneg (norm_nonneg _) (norm_nonneg _)]
-  exact congrArg₂ max (Box.pow_norm (fun i y _ h ↦ hp i y (Nat.one_le_iff_ne_zero.mpr h)) _ n (by omega)) (norm_pow _ _)
+  exact congrArg₂ max (Box.pow_norm (fun i y _ h ↦ hp i y (Nat.one_le_iff_ne_zero.mpr h)) _ n
+    (by omega)) (norm_pow _ _)
 
 variable [∀ i, IsUltrametricDist (E i)]
 
 instance [∀ i, CompleteSpace (E i)] [CompleteSpace K] : CompleteSpace (Seq K E) := by
   have ht : Continuous (diag K E) := (LipschitzWith.mk_one fun (x y : K) ↦ by
-    rw [dist_eq_norm,dist_eq_norm,←map_sub]; exact diag_le K E _).continuous
+    rw [dist_eq_norm, dist_eq_norm, ← map_sub]; exact diag_le K E _).continuous
   have h : IsClosed (seq K E : Set (Box E (ones E) × K)) :=
     isClosed_eq ((Corona.red_continuous (ones E)).comp continuous_fst)
       ((Corona.red_continuous (ones E)).comp (ht.comp continuous_snd))
@@ -127,14 +133,14 @@ omit [∀ i, IsUltrametricDist (E i)] in
 
 instance : NormedAlgebra K (Seq K E) where
   norm_smul_le a x := by
-    rw [Algebra.smul_def,algebraMap_eq]
+    rw [Algebra.smul_def, algebraMap_eq]
     exact (norm_mul_le _ _).trans_eq (by rw [norm_constants])
 
 instance [IsUltrametricDist K] : IsTateRing (Seq K E) := IsTateRing.of_normedAlgebra K _
 
 theorem uniform [IsUltrametricDist K] (hp : ∀ i, IsPowMul (‖·‖ : E i → ℝ)) :
     IsUniform (Seq K E) := by
-  obtain ⟨w,hw⟩ := IsTateRing.exists_isPseudoUniformizer (A := Seq K E)
+  obtain ⟨w, hw⟩ := IsTateRing.exists_isPseudoUniformizer (A := Seq K E)
   exact IsUniform.of_isPowMul hw (powMul K E hp)
 
 end ScottishTwentySeven

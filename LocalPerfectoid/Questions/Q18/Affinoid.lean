@@ -13,12 +13,12 @@ open TauCeti TauCeti.Huber TauCeti.Perfectoid Topology Filter
 
 private theorem remove_constant {a b C : ℝ} (hb : 0 ≤ b)
     (h : ∀ n : ℕ, 0 < n → a ^ n ≤ C * b ^ n) : a ≤ b := by
-  rcases hb.eq_or_lt with he|hp
+  rcases hb.eq_or_lt with he | hp
   · simpa [← he] using h 1 (by decide)
   by_contra! hlt
   have ht := tendsto_pow_atTop_atTop_of_one_lt (one_lt_div hp |>.mpr hlt)
-  obtain ⟨n,hn,hl⟩ := ((eventually_gt_atTop 0).and (ht.eventually (eventually_gt_atTop C))).exists
-  rw [div_pow,lt_div_iff₀ (pow_pos hp n)] at hl
+  obtain ⟨n, hn, hl⟩ := ((eventually_gt_atTop 0).and (ht.eventually (eventually_gt_atTop C))).exists
+  rw [div_pow, lt_div_iff₀ (pow_pos hp n)] at hl
   exact hl.not_ge (h n hn)
 
 variable {K : Type} [NontriviallyNormedField K]
@@ -28,23 +28,23 @@ theorem isometry_of_embedding {A B : Type} [NormedCommRing A] [NormedCommRing B]
     [NormedAlgebra K A] [NormedAlgebra K B]
     (hA : IsPowMul (‖·‖ : A → ℝ)) (hB : IsPowMul (‖·‖ : B → ℝ))
     (f : A →ₐ[K] B) (hf : IsEmbedding f) : Isometry f := by
-  let g : A →L[K] B := ⟨f.toLinearMap,hf.continuous⟩
-  obtain ⟨C,hC⟩ := g.antilipschitz_of_isEmbedding hf
+  let g : A →L[K] B := ⟨f.toLinearMap, hf.continuous⟩
+  obtain ⟨C, hC⟩ := g.antilipschitz_of_isEmbedding hf
   have h₁ (a : A) : ‖f a‖ ≤ ‖g‖ * ‖a‖ := g.le_opNorm a
   have h₂ (a : A) : ‖a‖ ≤ C * ‖f a‖ := by
     have h := hC.le_mul_dist a 0
-    rw [map_zero,dist_zero_right,dist_zero_right] at h
+    rw [map_zero, dist_zero_right, dist_zero_right] at h
     exact h
   refine Isometry.of_dist_eq fun x y ↦ ?_
-  rw [dist_eq_norm,dist_eq_norm,← map_sub]
+  rw [dist_eq_norm, dist_eq_norm, ← map_sub]
   apply le_antisymm
   · apply remove_constant (C := ‖g‖) (norm_nonneg _)
     intro n hn
-    rw [← hA _ hn,← hB _ hn,← map_pow]
+    rw [← hA _ hn, ← hB _ hn, ← map_pow]
     exact h₁ _
   · apply remove_constant (C := (C : ℝ)) (norm_nonneg _)
     intro n hn
-    rw [← hA _ hn,← hB _ hn,← map_pow]
+    rw [← hA _ hn, ← hB _ hn, ← map_pow]
     exact h₂ _
 
 variable [IsUltrametricDist K] [CompleteSpace K]

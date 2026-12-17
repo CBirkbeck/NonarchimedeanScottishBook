@@ -36,7 +36,7 @@ theorem polynomial_test (t : Fin n → powerBoundedSubring (Disc.Tate (Fin n) K)
   refine (polynomial_iff hA π hπ f k t ?_).mpr hr
   intro i
   apply Subtype.ext
-  rw [pb_pow,pow_apply,AlgHom.coe_powerBoundedMap,AlgHom.coe_powerBoundedMap]
+  rw [pb_pow, pow_apply, AlgHom.coe_powerBoundedMap, AlgHom.coe_powerBoundedMap]
   exact ht i
 
 include hπ hf hk in
@@ -50,7 +50,7 @@ theorem regular_test (t : Fin n → powerBoundedSubring (Disc.Tate (Fin n) K))
       MvPolynomial.aeval (fun i ↦ ρ (t i)) a ∈ Ideal.ofList (fs.map ρ)) :
     AffinoidLimit f.toRingHom p ↔ Condition hA f p := by
   apply polynomial_test hA π hπ f hf p k hk t ht
-  rw [leading_eq,he,leading_of_regular fs hs]
+  rw [leading_eq, he, leading_of_regular fs hs]
   exact hr
 
 end ScottishTwentyFive.Eventual.Formal

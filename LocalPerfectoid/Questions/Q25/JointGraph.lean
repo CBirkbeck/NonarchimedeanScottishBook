@@ -12,7 +12,6 @@ open Function Topology TopologicalSpace CategoryTheory PreAdicSpace UniformSpace
 open ScottishBook.Question26 LocalPerfectoid.Sparse LocalPerfectoid.ScottishBook.Step
 open Huber.PairOfDefinition Model Local Opposite
 
-
 variable {C : Type} [CommRing C] [UniformSpace C] [IsUniformAddGroup C]
     [IsTopologicalRing C] [IsTateRing C] [CompleteSpace C] [T2Space C]
     (R : Pair C) (hR : IsSheafyForEveryPresentation R.plus)
@@ -53,11 +52,11 @@ theorem extend_joint (J : Subring (C × B))
     have hsc : IsClosed (S.plus : Set B) :=
       S.plus.toAddSubgroup.isClosed_of_isOpen S.isRingOfIntegralElements.isOpen
     by_contra h
-    obtain ⟨_,⟨ha,hb⟩,hz⟩ := mem_closure_iff.mp
+    obtain ⟨_, ⟨ha, hb⟩, hz⟩ := mem_closure_iff.mp
       (show x.val ∈ closure (J : Set (C × B)) from x.property) _
       (R.isRingOfIntegralElements.isOpen.prod hsc.isOpen_compl)
-      ⟨hx,h⟩
-    exact hb (hplus ⟨_,hz⟩ ha)
+      ⟨hx, h⟩
+    exact hb (hplus ⟨_, hz⟩ ha)
   let w : J →+* G := Subring.inclusion J.le_topologicalClosure
   have hi : IsClosedEmbedding j := by
     apply closed_of_bounded j hj g IsInducing.subtypeVal (w π) (hu.map w) ht
@@ -70,12 +69,13 @@ theorem extend_joint (J : Subring (C × B))
     intro c
     apply closure_minimal _ hi.isClosed_range (hd c)
     intro x hx
-    obtain ⟨a,rfl⟩ := hx
-    exact ⟨w a,rfl⟩
-  let e := RingEquiv.ofBijective j ⟨hi.injective,hj'⟩
+    obtain ⟨a, rfl⟩ := hx
+    exact ⟨w a, rfl⟩
+  let e := RingEquiv.ofBijective j ⟨hi.injective, hj'⟩
   have he : Continuous e.symm := hi.isInducing.continuous_iff.mpr
-    (show Continuous (e ∘ e.symm) by simp only [Function.comp_def, RingEquiv.apply_symm_apply]; exact continuous_id)
-  refine ⟨k.comp e.symm.toRingHom,hk.comp he,fun x hx ↦ lo _ ?_,fun a ↦ ?_⟩
+    (show Continuous (e ∘ e.symm) by
+      simp only [Function.comp_def, RingEquiv.apply_symm_apply]; exact continuous_id)
+  refine ⟨k.comp e.symm.toRingHom, hk.comp he, fun x hx ↦ lo _ ?_, fun a ↦ ?_⟩
   · change e (e.symm x) ∈ R.plus
     rwa [e.apply_symm_apply]
   · change k (e.symm (e (w a))) = a.val.2

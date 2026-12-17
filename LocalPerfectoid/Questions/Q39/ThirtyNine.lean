@@ -60,8 +60,8 @@ theorem uniform_refinement (a b : R)
   obtain ⟨s, hs⟩ := hb
   obtain ⟨j, hij, hkill⟩ := kill_finset F a ha i s
   have hle : Submodule.span R (s : Set (H i)) ≤ LinearMap.ker (a • F i j hij) :=
-    Submodule.span_le.mpr fun x hx => LinearMap.mem_ker.mpr (hkill x hx)
-  refine ⟨j, hij, fun x => ?_⟩
+    Submodule.span_le.mpr fun x hx ↦ LinearMap.mem_ker.mpr (hkill x hx)
+  refine ⟨j, hij, fun x ↦ ?_⟩
   have ht := LinearMap.mem_ker.mp (hle (hs x))
   rw [LinearMap.smul_apply, map_smul, ← mul_smul] at ht
   exact ht
@@ -81,7 +81,7 @@ be handled by taking the finite direct sum as the module at each stage. -/
 theorem finite_refinement_iff [Nonempty ι] [∀ i, Module.Finite R (H i)] (a : R) :
     (∀ x : Module.DirectLimit H F, a • x = 0) ↔
       ∀ i, ∃ j, ∃ hij : i ≤ j, ∀ x, a • F i j hij x = 0 := by
-  refine ⟨fun ha i => ?_, kill_colimit F a⟩
+  refine ⟨fun ha i ↦ ?_, kill_colimit F a⟩
   obtain ⟨s, hs⟩ := Module.Finite.fg_top (R := R) (M := H i)
   simpa only [mul_one] using uniform_refinement F a 1 ha i ⟨s, by simp [hs]⟩
 
@@ -175,9 +175,9 @@ theorem single_level_iff
     (∃ a ∈ S, ∀ i, ∃ j, ∃ hij : i ≤ j, ∀ x, a • P i j hij x = 0) := by
   constructor
   · rintro ⟨a, ha, hkill⟩
-    refine ⟨c * (a * b), S.mul_mem hc (S.mul_mem ha hb), fun i => ?_⟩
+    refine ⟨c * (a * b), S.mul_mem hc (S.mul_mem ha hb), fun i ↦ ?_⟩
     obtain ⟨j, hij, hzero⟩ := uniform_refinement F a b hkill i (fin i)
-    refine ⟨j, hij, fun x => ?_⟩
+    refine ⟨j, hij, fun x ↦ ?_⟩
     rw [mul_smul]
     apply (tgt i j).1
     rw [map_smul, comm, hzero]
@@ -185,7 +185,7 @@ theorem single_level_iff
     refine ⟨a * c, S.mul_mem ha hc, kill_colimit F (a * c) ?_⟩
     intro i
     obtain ⟨j, hij, hzero⟩ := htest i
-    refine ⟨j, hij, fun x => ?_⟩
+    refine ⟨j, hij, fun x ↦ ?_⟩
     obtain ⟨z, hz⟩ := (src i).2 x
     rw [mul_smul, ← map_smul, ← hz, ← comm, ← map_smul, hzero, map_zero]
 
@@ -218,7 +218,7 @@ theorem differential_apply (w : α → R) (x : Cochains R α k) (t : Fin (k + 1)
 
 /-- Insertion in the first slot gives a homotopy for multiplication by that weight. -/
 def insertFirst (a : α) (x : Cochains R α (k + 1)) : Cochains R α k :=
-  fun t => x (Fin.cons a t)
+  fun t ↦ x (Fin.cons a t)
 
 theorem contraction (w : α → R) (a : α) (x : Cochains R α (k + 1)) :
     insertFirst a (differential w (k + 1) x) =
@@ -271,19 +271,19 @@ theorem differential_pull (p : β → α) (u : β → R) (w : α → R) (v : β 
   simp only [differential_apply, pull_apply, Finset.mul_sum, Function.comp_apply]
   apply Finset.sum_congr rfl
   intro i _
-  rw [hv, Fin.prod_univ_succAbove (fun j => u (t j)) i, Function.comp_assoc]
+  rw [hv, Fin.prod_univ_succAbove (fun j ↦ u (t j)) i, Function.comp_assoc]
   ac_rfl
 
 /-- Refinement by a product list and an increase of the common denominator
 from level `m` to level `r`, as in the finite-module criterion. -/
 def productPull (f : α → R) (h : β → R) (m r k : ℕ) :
     Cochains R α k →ₗ[R] Cochains R (α × β) k :=
-  pull Prod.fst (fun p => f p.1 ^ (r - m) * h p.2 ^ r) k
+  pull Prod.fst (fun p ↦ f p.1 ^ (r - m) * h p.2 ^ r) k
 
 theorem differential_productPull (f : α → R) (h : β → R) {m r : ℕ}
     (hmr : m ≤ r) (x : Cochains R α k) :
-    differential (fun p : α × β => (f p.1 * h p.2) ^ r) k (productPull f h m r k x) =
-      productPull f h m r (k + 1) (differential (fun i => f i ^ m) k x) := by
+    differential (fun p : α × β ↦ (f p.1 * h p.2) ^ r) k (productPull f h m r k x) =
+      productPull f h m r (k + 1) (differential (fun i ↦ f i ^ m) k x) := by
   apply differential_pull
   intro p
   rw [mul_pow, ← mul_assoc, ← pow_add, Nat.add_sub_of_le hmr]
@@ -300,7 +300,7 @@ def IntegralArray (I : Ideal R) (m : ℕ) (x : Cochains R α k) : Prop :=
 
 theorem integral_differential (I : Ideal R) (f : α → R) (hf : ∀ i, f i ∈ I)
     {x : Cochains R α k} (hx : IntegralArray I m x) :
-    IntegralArray I m (differential (fun i => f i ^ m) k x) := by
+    IntegralArray I m (differential (fun i ↦ f i ^ m) k x) := by
   intro t
   rw [differential_apply, Nat.succ_mul, add_comm, pow_add]
   apply Submodule.sum_mem
@@ -310,8 +310,8 @@ theorem integral_differential (I : Ideal R) (f : α → R) (hf : ∀ i, f i ∈ 
 
 private theorem product_mem {I : Ideal R} (z : Fin k → R) (hz : ∀ i, z i ∈ I) :
     (∏ i, z i) ∈ I ^ k := by
-  simpa using (Ideal.prod_mem_prod (s := Finset.univ) (I := fun _ => I)
-    (x := z) fun i _ => hz i)
+  simpa using (Ideal.prod_mem_prod (s := Finset.univ) (I := fun _ ↦ I)
+    (x := z) fun i _ ↦ hz i)
 
 /-- In the product refinement the numerator belongs to the required power of
 the product ideal without any cancellation hypothesis on the chart denominators. -/
@@ -324,11 +324,11 @@ theorem integral_productPull (I J : Ideal R) (f : α → R) (h : β → R)
   rw [pull_apply, Finset.prod_mul_distrib, mul_pow, mul_right_comm]
   apply Ideal.mul_mem_mul
   · have he : k * r = (r - m) * k + k * m := by
-      rw [Nat.mul_comm (r-m), ← Nat.mul_add, Nat.sub_add_cancel hmr]
+      rw [Nat.mul_comm (r - m), ← Nat.mul_add, Nat.sub_add_cancel hmr]
     rw [he, pow_add, pow_mul]
-    exact Ideal.mul_mem_mul (product_mem _ fun i => Ideal.pow_mem_pow (hf _) _) (hx _)
+    exact Ideal.mul_mem_mul (product_mem _ fun i ↦ Ideal.pow_mem_pow (hf _) _) (hx _)
   · rw [Nat.mul_comm, pow_mul]
-    exact product_mem _ fun i => Ideal.pow_mem_pow (hh _) _
+    exact product_mem _ fun i ↦ Ideal.pow_mem_pow (hh _) _
 
 end Ideals
 
@@ -365,7 +365,7 @@ theorem Alternates.sub {x y : Cochains R α k} (hx : Alternates x) (hy : Alterna
   | one => trivial
   | more n _ ih =>
     rw [Alternates] at hx hy ⊢
-    refine ⟨fun a => ih (hx.1 a) (hy.1 a), fun a => ?_, fun a b => ?_⟩
+    refine ⟨fun a ↦ ih (hx.1 a) (hy.1 a), fun a ↦ ?_, fun a b ↦ ?_⟩
     · rw [insert_sub, insert_sub, hx.2.1, hy.2.1, sub_zero]
     · rw [insert_sub, insert_sub, insert_sub, insert_sub, hx.2.2 a b, hy.2.2 a b,
         neg_sub_neg, neg_sub]
@@ -377,7 +377,7 @@ theorem Alternates.smul {x : Cochains R α k} (hx : Alternates x) (a : R) :
   | one => trivial
   | more n _ ih =>
     rw [Alternates] at hx ⊢
-    refine ⟨fun b => ih (hx.1 b), fun b => ?_, fun b c => ?_⟩
+    refine ⟨fun b ↦ ih (hx.1 b), fun b ↦ ?_, fun b c ↦ ?_⟩
     · rw [insert_smul, insert_smul, hx.2.1, smul_zero]
     · rw [insert_smul, insert_smul, insert_smul, insert_smul, hx.2.2 b c, smul_neg]
 
@@ -401,7 +401,7 @@ theorem Alternates.diff {x : Cochains R α k} (hx : Alternates x) (w : α → R)
   | zero => trivial
   | succ k ih =>
     rw [Alternates]
-    refine ⟨fun a => ?_, fun a => ?_, fun a b => ?_⟩
+    refine ⟨fun a ↦ ?_, fun a ↦ ?_, fun a b ↦ ?_⟩
     · rw [contraction]
       exact (hx.smul _).sub (ih (hx.insert a))
     · cases k with
@@ -419,7 +419,7 @@ private theorem insert_pull (p : β → α) (u : β → R) (x : Cochains R α (k
     insertFirst a (pull p u (k + 1) x) = u a • pull p u k (insertFirst (p a) x) := by
   funext t
   have eq : p ∘ Fin.cons a t = Fin.cons (p a) (p ∘ t) :=
-    funext (Fin.cases (by simp) fun i => by simp)
+    funext (Fin.cases (by simp) fun i ↦ by simp)
   simp only [insertFirst, pull_apply, Fin.prod_univ_succ, Fin.cons_zero, Fin.cons_succ,
     mul_assoc, eq, Pi.smul_apply, smul_eq_mul]
 
@@ -430,7 +430,7 @@ theorem Alternates.pullback {x : Cochains R α k} (hx : Alternates x) (p : β �
   | one => trivial
   | more n _ ih =>
     rw [Alternates] at hx ⊢
-    refine ⟨fun b => ?_, fun b => ?_, fun b c => ?_⟩
+    refine ⟨fun b ↦ ?_, fun b ↦ ?_, fun b c ↦ ?_⟩
     · rw [insert_pull]
       exact (ih (hx.1 _)).smul _
     · rw [insert_pull, insert_smul, insert_pull, hx.2.1, map_zero, smul_zero, smul_zero]
@@ -449,29 +449,29 @@ theorem alternates_zero : Alternates (0 : Cochains R α k) := by
   | one => trivial
   | more n _ ih =>
     rw [Alternates]
-    exact ⟨fun _ => ih, fun _ => rfl, fun _ _ => (neg_zero (G := Cochains R α n)).symm⟩
+    exact ⟨fun _ ↦ ih, fun _ ↦ rfl, fun _ _ ↦ (neg_zero (G := Cochains R α n)).symm⟩
 
 /-- The module of integral alternating numerator arrays. -/
 def terms (f : α → R) (m k : ℕ) : Submodule R (Cochains R α k) where
   carrier := {x | Alternates x ∧ IntegralArray (Ideal.span (Set.range f)) m x}
-  zero_mem' := ⟨alternates_zero, fun _ => Submodule.zero_mem _⟩
+  zero_mem' := ⟨alternates_zero, fun _ ↦ Submodule.zero_mem _⟩
   add_mem' := by
     intro x y hx hy
     have hn : Alternates (-y) := by simpa using hy.1.smul (-1 : R)
-    exact ⟨by simpa using hx.1.sub hn, fun t => Submodule.add_mem _ (hx.2 t) (hy.2 t)⟩
-  smul_mem' := fun a _ hx => ⟨hx.1.smul a, fun t => Submodule.smul_mem _ a (hx.2 t)⟩
+    exact ⟨by simpa using hx.1.sub hn, fun t ↦ Submodule.add_mem _ (hx.2 t) (hy.2 t)⟩
+  smul_mem' := fun a _ hx ↦ ⟨hx.1.smul a, fun t ↦ Submodule.smul_mem _ a (hx.2 t)⟩
 
 /-- Cycles in the term of index `k`. -/
 def cycles (f : α → R) (m k : ℕ) : Submodule R (Cochains R α k) :=
-  terms f m k ⊓ LinearMap.ker (differential (fun i => f i ^ m) k)
+  terms f m k ⊓ LinearMap.ker (differential (fun i ↦ f i ^ m) k)
 
 /-- Previous differential with codomain restricted to cycles. -/
 def boundaries (f : α → R) (m k : ℕ) : terms f m k →ₗ[R] cycles f m (k + 1) :=
-  ((differential (fun i => f i ^ m) k).comp (terms f m k).subtype).codRestrict
-    (cycles f m (k + 1)) fun x =>
-      ⟨⟨x.property.1.diff (fun i => f i ^ m), integral_differential (Ideal.span (Set.range f)) f
-        (fun i => Ideal.subset_span ⟨i, rfl⟩) (m := m) (x := x.val) x.property.2⟩,
-        differential_squared (fun i => f i ^ m) x.val⟩
+  ((differential (fun i ↦ f i ^ m) k).comp (terms f m k).subtype).codRestrict
+    (cycles f m (k + 1)) fun x ↦
+      ⟨⟨x.property.1.diff (fun i ↦ f i ^ m), integral_differential (Ideal.span (Set.range f)) f
+        (fun i ↦ Ideal.subset_span ⟨i, rfl⟩) (m := m) (x := x.val) x.property.2⟩,
+        differential_squared (fun i ↦ f i ^ m) x.val⟩
 
 /-- List of all pairwise products, giving the common refinement. -/
 def combine (f : α → R) (h : β → R) (p : α × β) : R := f p.1 * h p.2
@@ -483,33 +483,34 @@ theorem span_combine (f : α → R) (h : β → R) :
   congr 1
   ext z
   constructor
-  · rintro ⟨⟨i,a⟩,rfl⟩
+  · rintro ⟨⟨i, a⟩, rfl⟩
     exact ⟨_, ⟨i, rfl⟩, _, ⟨a, rfl⟩, rfl⟩
   · rintro ⟨_, ⟨i, rfl⟩, _, ⟨a, rfl⟩, rfl⟩
-    exact ⟨(i,a),rfl⟩
+    exact ⟨(i, a), rfl⟩
 
 theorem productPull_mem (f : α → R) (h : β → R) (hmr : m ≤ r)
     {x : Cochains R α k} (hx : x ∈ terms f m k) :
     productPull f h m r k x ∈ terms (combine f h) r k := by
   refine ⟨hx.1.pullback _ _, ?_⟩
   rw [span_combine]
-  exact integral_productPull (Ideal.span (Set.range f)) (Ideal.span (Set.range h)) f h (fun i => Ideal.subset_span ⟨i, rfl⟩)
-    (fun a => Ideal.subset_span ⟨a, rfl⟩) hmr hx.2
+  exact integral_productPull (Ideal.span (Set.range f)) (Ideal.span (Set.range h)) f h
+    (fun i ↦ Ideal.subset_span ⟨i, rfl⟩)
+    (fun a ↦ Ideal.subset_span ⟨a, rfl⟩) hmr hx.2
 
 /-- Refinement on the actual submodules of integral alternating cycles. -/
 def refineCycles (f : α → R) (h : β → R) (hmr : m ≤ r) (k : ℕ) :
     cycles f m k →ₗ[R] cycles (combine f h) r k :=
   ((productPull f h m r k).comp (cycles f m k).subtype).codRestrict
-    (cycles (combine f h) r k) fun x => by
+    (cycles (combine f h) r k) fun x ↦ by
       refine ⟨productPull_mem _ _ hmr x.property.1, ?_⟩
-      change differential (fun p : α × β => (f p.1 * h p.2) ^ r) k
+      change differential (fun p : α × β ↦ (f p.1 * h p.2) ^ r) k
         (productPull f h m r k x.val) = 0
       rw [differential_productPull f h hmr, LinearMap.mem_ker.mp x.property.2, map_zero]
 
 theorem refine_boundaries (f : α → R) (h : β → R) (hmr : m ≤ r) (k : ℕ) :
     LinearMap.range (boundaries f m k) ≤
-      (LinearMap.range (boundaries (combine f h) r k)).comap (refineCycles f h hmr (k+1)) := by
-  rintro _ ⟨x,rfl⟩
+      (LinearMap.range (boundaries (combine f h) r k)).comap (refineCycles f h hmr (k + 1)) := by
+  rintro _ ⟨x, rfl⟩
   exact ⟨⟨_, productPull_mem _ _ hmr x.property⟩,
     Subtype.ext (differential_productPull f h hmr x.val)⟩
 
@@ -517,24 +518,24 @@ theorem refine_boundaries (f : α → R) (h : β → R) (hmr : m ≤ r) (k : ℕ
 def refineClasses (f : α → R) (h : β → R) (hmr : m ≤ r) (k : ℕ) :=
   (LinearMap.range (boundaries f m k)).mapQ
     (LinearMap.range (boundaries (combine f h) r k))
-    (refineCycles f h hmr (k+1)) (refine_boundaries f h hmr k)
+    (refineCycles f h hmr (k + 1)) (refine_boundaries f h hmr k)
 
 /-- The test on cohomology is exactly the finite system of boundary equations.
 For `H^k` on a blowup the augmented numerator index is `k + 1`. -/
 theorem refinement_equations (w : R) (f : α → R) (h : β → R) (hmr : m ≤ r) (k : ℕ) :
     (∀ x, w • refineClasses f h hmr k x = 0) ↔
-    (∀ z ∈ terms f m (k+1), differential (fun i => f i ^ m) (k+1) z = 0 →
+    (∀ z ∈ terms f m (k + 1), differential (fun i ↦ f i ^ m) (k + 1) z = 0 →
       ∃ b ∈ terms (combine f h) r k,
-        differential (fun p => combine f h p ^ r) k b = w • productPull f h m r (k+1) z) := by
+        differential (fun p ↦ combine f h p ^ r) k b = w • productPull f h m r (k + 1) z) := by
   unfold refineClasses
   rw [quotient_test_iff]
   constructor
   · intro hs z hz hd
-    obtain ⟨b, he⟩ := hs ⟨z,hz,hd⟩
+    obtain ⟨b, he⟩ := hs ⟨z, hz, hd⟩
     exact ⟨b.val, b.property, congrArg Subtype.val he⟩
   · intro hs z
-    obtain ⟨b,hb,he⟩ := hs z.val z.property.1 z.property.2
-    exact ⟨⟨b,hb⟩, Subtype.ext he⟩
+    obtain ⟨b, hb, he⟩ := hs z.val z.property.1 z.property.2
+    exact ⟨⟨b, hb⟩, Subtype.ext he⟩
 
 end Complex
 
@@ -554,83 +555,83 @@ theorem span_words (f : α → R) (n : ℕ) :
     rw [Set.mem_pow_iff_prod]
     constructor
     · rintro ⟨a, rfl⟩
-      exact ⟨fun i => f (a i), fun i => ⟨a i, rfl⟩, rfl⟩
-    · rintro ⟨g,hg,rfl⟩
+      exact ⟨fun i ↦ f (a i), fun i ↦ ⟨a i, rfl⟩, rfl⟩
+    · rintro ⟨g, hg, rfl⟩
       choose a ha using hg
-      exact ⟨a, Finset.prod_congr rfl fun i _ => ha i⟩
+      exact ⟨a, Finset.prod_congr rfl fun i _ ↦ ha i⟩
   rw [hs]
   exact (Submodule.span_pow (R := R) (Set.range f) n).symm
 
 /-- The pigeonhole argument that allows a level-`m` source to be replaced by a
 level-one source, including when some generators are zero divisors. -/
 theorem diagonal_reduction [Fintype α] (f : α → R) (hm : m ≤ N)
-    (hN : (m-1) * Fintype.card α < N) :
-    Ideal.span (Set.range (fun i => f i ^ m)) * Ideal.span (Set.range f) ^ (N-m) =
+    (hN : (m - 1) * Fintype.card α < N) :
+    Ideal.span (Set.range (fun i ↦ f i ^ m)) * Ideal.span (Set.range f) ^ (N - m) =
       Ideal.span (Set.range f) ^ N := by
   classical
   let I := Ideal.span (Set.range f)
   have mem (i : α) : f i ∈ I := Ideal.subset_span (Set.mem_range_self i)
   apply le_antisymm
-  · have he : Ideal.span (Set.range (fun i => f i ^ m)) ≤ I ^ m := by
+  · have he : Ideal.span (Set.range (fun i ↦ f i ^ m)) ≤ I ^ m := by
       apply Ideal.span_le.mpr
       rintro _ ⟨i, rfl⟩
       exact Ideal.pow_mem_pow (mem i) m
     calc
-      _ ≤ I ^ m * I ^ (N-m) := mul_le_mul_left he _
+      _ ≤ I ^ m * I ^ (N - m) := mul_le_mul_left he _
       _ = I ^ N := by rw [← pow_add, Nat.add_sub_of_le hm]
   · rw [← span_words f N]
     apply Ideal.span_le.mpr
     rintro _ ⟨a, rfl⟩
-    have large : ∃ i, m ≤ (Finset.univ.filter fun j => a j = i).card := by
+    have large : ∃ i, m ≤ (Finset.univ.filter fun j ↦ a j = i).card := by
       by_contra hn
       have hb := Finset.card_le_mul_card_image_of_maps_to (s := Finset.univ)
-        (t := Finset.univ) (f := a) (fun _ _ => Finset.mem_univ _) (m-1)
-        (fun i _ => Nat.le_sub_one_of_lt (lt_of_not_ge (fun h => hn ⟨i,h⟩)))
+        (t := Finset.univ) (f := a) (fun _ _ ↦ Finset.mem_univ _) (m - 1)
+        (fun i _ ↦ Nat.le_sub_one_of_lt (lt_of_not_ge (fun h ↦ hn ⟨i, h⟩)))
       exact (not_le_of_gt hN) (by simpa using hb)
     obtain ⟨i, hi⟩ := large
     obtain ⟨s, hs, hcard⟩ := Finset.exists_subset_card_eq hi
     have he : (∏ j ∈ s, f (a j)) = f i ^ m := by
       rw [← hcard, ← Finset.prod_const]
-      exact Finset.prod_congr rfl fun j hj => congrArg f (Finset.mem_filter.mp (hs hj)).2
-    have hc : (∏ j ∈ Finset.univ \ s, f (a j)) ∈ I ^ (N-m) := by
+      exact Finset.prod_congr rfl fun j hj ↦ congrArg f (Finset.mem_filter.mp (hs hj)).2
+    have hc : (∏ j ∈ Finset.univ \ s, f (a j)) ∈ I ^ (N - m) := by
       simpa [Finset.card_sdiff_of_subset (Finset.subset_univ s), hcard] using
-        (Ideal.prod_mem_prod (s := Finset.univ \ s) (I := fun _ => I)
-          (x := fun j => f (a j)) fun j _ => mem (a j))
+        (Ideal.prod_mem_prod (s := Finset.univ \ s) (I := fun _ ↦ I)
+          (x := fun j ↦ f (a j)) fun j _ ↦ mem (a j))
     unfold words
     rw [← Finset.prod_sdiff (Finset.subset_univ s), he]
     exact Ideal.mul_mem_mul_rev (Ideal.subset_span (Set.mem_range_self i)) hc
 
 /-- The level-one list. -/
 def diagonal (f : α → R) (m N : ℕ) :=
-  combine (fun i => f i ^ m) (words f (N-m))
+  combine (fun i ↦ f i ^ m) (words f (N - m))
 
 theorem span_diagonal [Fintype α] (f : α → R) (hm : m ≤ N)
-    (hN : (m-1) * Fintype.card α < N) :
+    (hN : (m - 1) * Fintype.card α < N) :
     Ideal.span (Set.range (diagonal f m N)) = Ideal.span (Set.range f) ^ N := by
   rw [diagonal, span_combine, span_words, diagonal_reduction f hm hN]
 
 /-- The numerator change for the diagonal chart map. -/
 def diagonalPull (f : α → R) (m N k : ℕ) :
-    Cochains R α k →ₗ[R] Cochains R (α × (Fin (N-m) → α)) k :=
-  pull Prod.fst (fun p => words f (N-m) p.2) k
+    Cochains R α k →ₗ[R] Cochains R (α × (Fin (N - m) → α)) k :=
+  pull Prod.fst (fun p ↦ words f (N - m) p.2) k
 
 theorem diagonalPull_differential (f : α → R) (m N : ℕ) (x : Cochains R α k) :
-    differential (fun a => diagonal f m N a ^ 1) k (diagonalPull f m N k x) =
-      diagonalPull f m N (k+1) (differential (fun i => f i ^ m) k x) := by
+    differential (fun a ↦ diagonal f m N a ^ 1) k (diagonalPull f m N k x) =
+      diagonalPull f m N (k + 1) (differential (fun i ↦ f i ^ m) k x) := by
   apply differential_pull
   intro p
   rw [pow_one]
   rfl
 
 theorem diagonalPull_mem [Fintype α] (f : α → R) (hm : m ≤ N)
-    (hN : (m-1) * Fintype.card α < N)
+    (hN : (m - 1) * Fintype.card α < N)
     {x : Cochains R α k} (hx : x ∈ terms f m k) :
     diagonalPull f m N k x ∈ terms (diagonal f m N) 1 k := by
   refine ⟨hx.1.pullback _ _, ?_⟩
   intro t
   rw [span_diagonal f hm hN, Nat.mul_one, ← pow_mul, Nat.mul_comm N,
-    show k*N = (N-m)*k + k*m by
-      rw [Nat.mul_comm (N-m), ← Nat.mul_add, Nat.sub_add_cancel hm], pow_add, pow_mul]
+    show k * N = (N - m) * k + k * m by
+      rw [Nat.mul_comm (N - m), ← Nat.mul_add, Nat.sub_add_cancel hm], pow_add, pow_mul]
   apply Ideal.mul_mem_mul _ (hx.2 (Prod.fst ∘ t))
   apply product_mem
   intro i
@@ -639,7 +640,7 @@ theorem diagonalPull_mem [Fintype α] (f : α → R) (hm : m ≤ N)
 
 /-- Replacing the entire level by a generating list at level one preserves cycles. -/
 theorem diagonalPull_cycles [Fintype α] (f : α → R) (hm : m ≤ N)
-    (hN : (m-1) * Fintype.card α < N)
+    (hN : (m - 1) * Fintype.card α < N)
     {x : Cochains R α k} (hx : x ∈ cycles f m k) :
     diagonalPull f m N k x ∈ cycles (diagonal f m N) 1 k := by
   refine ⟨diagonalPull_mem _ hm hN hx.1, LinearMap.mem_ker.mpr ?_⟩
@@ -648,18 +649,18 @@ theorem diagonalPull_cycles [Fintype α] (f : α → R) (hm : m ≤ N)
 /-- The composite ratio for a product refinement out of level one followed by
 the diagonal change back to level one. -/
 def ratio (f : α → R) (h : β → R) (r N : ℕ)
-    (p : (α × β) × (Fin (N-r) → α × β)) : R :=
-  (f p.1.1 ^ (r-1) * h p.1.2 ^ r) * words (combine f h) (N-r) p.2
+    (p : (α × β) × (Fin (N - r) → α × β)) : R :=
+  (f p.1.1 ^ (r - 1) * h p.1.2 ^ r) * words (combine f h) (N - r) p.2
 
 theorem diagonal_ratio (f : α → R) (h : β → R) {r : ℕ} (hr : 1 ≤ r)
-    (p : (α × β) × (Fin (N-r) → α × β)) :
+    (p : (α × β) × (Fin (N - r) → α × β)) :
     diagonal (combine f h) r N p = f p.1.1 * ratio f h r N p := by
   change (f p.1.1 * h p.1.2) ^ r * _ = _
   rw [ratio, mul_pow, ← mul_assoc, ← mul_assoc, ← pow_succ', Nat.sub_add_cancel hr]
 
 theorem diagonal_composite (f : α → R) (h : β → R) (r N : ℕ) (x : Cochains R α k) :
     diagonalPull (combine f h) r N k (productPull f h 1 r k x) =
-    pull (fun p => p.1.1) (ratio f h r N) k x := by
+    pull (fun p ↦ p.1.1) (ratio f h r N) k x := by
   funext t
   simp only [diagonalPull, productPull, pull_apply, Function.comp_apply, ratio,
     Finset.prod_mul_distrib]
@@ -669,7 +670,7 @@ theorem diagonal_composite (f : α → R) (h : β → R) (r N : ℕ) (x : Cochai
 
 /-- The denominator-one refinement really generates the product ideal. -/
 theorem ratio_ideal [Fintype α] [Fintype β] (f : α → R) (h : β → R)
-    {r : ℕ} (hr : 1 ≤ r) (hm : r ≤ N) (hN : (r-1) * Fintype.card (α × β) < N) :
+    {r : ℕ} (hr : 1 ≤ r) (hm : r ≤ N) (hN : (r - 1) * Fintype.card (α × β) < N) :
     Ideal.span (Set.range (diagonal (combine f h) r N)) =
       Ideal.span (Set.range f) * Ideal.span (Set.range (ratio f h r N)) := by
   apply le_antisymm
@@ -680,22 +681,22 @@ theorem ratio_ideal [Fintype α] [Fintype β] (f : α → R) (h : β → R)
       (Ideal.subset_span (Set.mem_range_self _))
   · rw [span_diagonal _ hm hN, Ideal.span_mul_span]
     apply Ideal.span_le.mpr
-    rintro _ ⟨_, ⟨i,rfl⟩, _, ⟨p,rfl⟩, rfl⟩
+    rintro _ ⟨_, ⟨i, rfl⟩, _, ⟨p, rfl⟩, rfl⟩
     let I := Ideal.span (Set.range f)
     change f i * ratio f h r N p ∈ Ideal.span (Set.range (combine f h)) ^ N
     have mem (a : α) : f a ∈ I := Ideal.subset_span (Set.mem_range_self a)
-    have mw : words (combine f h) (N-r) p.2 ∈
-        Ideal.span (Set.range (combine f h)) ^ (N-r) := by
+    have mw : words (combine f h) (N - r) p.2 ∈
+        Ideal.span (Set.range (combine f h)) ^ (N - r) := by
       rw [← span_words]
       exact Ideal.subset_span (Set.mem_range_self _)
     rw [ratio, ← mul_assoc, ← mul_assoc]
-    have split (L : Ideal R) : L ^ N = L ^ r * L ^ (N-r) := by
+    have split (L : Ideal R) : L ^ N = L ^ r * L ^ (N - r) := by
       rw [← pow_add, Nat.add_sub_of_le hm]
     rw [split]
     apply Ideal.mul_mem_mul _ mw
     rw [span_combine, mul_pow]
     apply Ideal.mul_mem_mul _ (Ideal.pow_mem_pow (Ideal.subset_span (Set.mem_range_self _)) r)
-    have eqI : I ^ r = I * I ^ (r-1) := by
+    have eqI : I ^ r = I * I ^ (r - 1) := by
       rw [← pow_succ', Nat.sub_add_cancel hr]
     change f i * _ ∈ I ^ r
     rw [eqI]
@@ -705,14 +706,14 @@ theorem ratio_ideal [Fintype α] [Fintype β] (f : α → R) (h : β → R)
 explicit level-one list supplies solutions for *all* source cocycles. The list,
 the index map and the ratios are independent of the cohomological degree. -/
 theorem level_one_equations [Fintype α] [Fintype β] (w : R) (f : α → R) (h : β → R)
-    {r : ℕ} (hr : 1 ≤ r) (hm : r ≤ N) (hN : (r-1) * Fintype.card (α × β) < N)
+    {r : ℕ} (hr : 1 ≤ r) (hm : r ≤ N) (hN : (r - 1) * Fintype.card (α × β) < N)
     (k : ℕ) (htest : ∀ x, w • refineClasses f h hr k x = 0) :
-    ∀ z ∈ terms f 1 (k+1), differential f (k+1) z = 0 →
+    ∀ z ∈ terms f 1 (k + 1), differential f (k + 1) z = 0 →
       ∃ b ∈ terms (diagonal (combine f h) r N) 1 k,
         differential (diagonal (combine f h) r N) k b =
-          w • pull (fun p => p.1.1) (ratio f h r N) (k+1) z := by
+          w • pull (fun p ↦ p.1.1) (ratio f h r N) (k + 1) z := by
   intro z hz hd
-  obtain ⟨y,hy,he⟩ := (refinement_equations w f h hr k).mp htest z hz (by
+  obtain ⟨y, hy, he⟩ := (refinement_equations w f h hr k).mp htest z hz (by
     simpa only [pow_one] using hd)
   refine ⟨_, diagonalPull_mem _ hm hN hy, ?_⟩
   have eq := diagonalPull_differential (combine f h) r N y

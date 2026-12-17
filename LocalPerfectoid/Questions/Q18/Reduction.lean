@@ -25,8 +25,8 @@ theorem fibreMap_pull (f : L ⟶ K) (e : Trivialization L U M) (g : Trivializati
     fibreMap f (e.pull a) (g.pull a) x v = fibreMap f e g (base a x) v := by
   change g.coordinates (𝟙 V ≫ a) (f.hom.app (op V) (e.sectionMap (𝟙 V ≫ a) v)) x =
     g.coordinates (𝟙 U) (f.hom.app (op U) (e.sectionMap (𝟙 U) v)) (base a x)
-  rw [show 𝟙 V ≫ a = a ≫ 𝟙 U by simp,← e.section_natural,
-    ← AddCommGrpCat.comp_apply,f.hom.naturality,AddCommGrpCat.comp_apply,g.natural]
+  rw [show 𝟙 V ≫ a = a ≫ 𝟙 U by simp, ← e.section_natural,
+    ← AddCommGrpCat.comp_apply, f.hom.naturality, AddCommGrpCat.comp_apply, g.natural]
 
 theorem fibreMap_applyOn (f : L ⟶ K) (e : Trivialization L U M) (g : Trivialization K U N)
     (a : V ⟶ U) (x : (space V).obj) (w : Sections L V) :
@@ -44,10 +44,11 @@ theorem fibreMap_constant [Finite M] (f : L ⟶ K)
       ∀ z : (space Y).obj, fibreMap f (e.pull i) (g.pull i) z = fibreMap f e g x := by
   let O : Opens (space U).obj := ⟨⋂ m, {y | fibreMap f e g y m = fibreMap f e g x m},
     isOpen_iInter_of_finite fun m ↦
-      (g.coordinates (𝟙 U) (f.hom.app (op U) (e.sectionMap (𝟙 U) m))).isLocallyConstant.isOpen_fiber _⟩
+      (g.coordinates (𝟙 U)
+      (f.hom.app (op U) (e.sectionMap (𝟙 U) m))).isLocallyConstant.isOpen_fiber _⟩
   let i := inc U O
-  let y : (space (sub U O)).obj := ⟨x,Set.mem_iInter.mpr fun m ↦ rfl⟩
-  refine ⟨sub U O,i,y,ofRestrict_base_apply _ _ _,?_⟩
+  let y : (space (sub U O)).obj := ⟨x, Set.mem_iInter.mpr fun m ↦ rfl⟩
+  refine ⟨sub U O, i, y, ofRestrict_base_apply _ _ _, ?_⟩
   intro z
   apply AddMonoidHom.ext
   intro m
@@ -60,7 +61,7 @@ variable {p d n : ℕ}
 /-- The transition is coefficient reduction in suitable trivializations on U,
 in the sense of equality on all further tests. -/
 def Reduction (f : L ⟶ K) (p d n : ℕ) (U : Etale S) : Prop :=
-  ∃ (e : Trivialization L U (Vectors p d (n+1))) (g : Trivialization K U (Vectors p d n)),
+  ∃ (e : Trivialization L U (Vectors p d (n + 1))) (g : Trivialization K U (Vectors p d n)),
     ∀ ⦃V : Etale S⦄ (a : V ⟶ U) (w : Sections L V) (x : (space V).obj),
       g.coordinates a (f.hom.app (op V) w) x = modMap p n ∘ e.coordinates a w x
 
@@ -71,37 +72,37 @@ def LocalReduction (f : L ⟶ K) (p d n : ℕ) : Prop :=
 /-- Simultaneous reduction coordinates lift arbitrary sections on the test. -/
 theorem Reduction.surjective {f : L ⟶ K} (h : Reduction f p d n U) :
     Function.Surjective (f.hom.app (op U)) := by
-  obtain ⟨e,g,he⟩ := h
+  obtain ⟨e, g, he⟩ := h
   choose l hl using ZMod.ringHom_surjective (modMap p n)
   intro z
   let v := LocallyConstant.map (fun m ↦ l ∘ m) (g.coordinates (𝟙 U) z)
-  refine ⟨(e.coordinates (𝟙 U)).symm v,(g.coordinates (𝟙 U)).injective ?_⟩
+  refine ⟨(e.coordinates (𝟙 U)).symm v, (g.coordinates (𝟙 U)).injective ?_⟩
   refine LocallyConstant.ext fun x ↦ ?_
-  rw [he,AddEquiv.apply_symm_apply]
+  rw [he, AddEquiv.apply_symm_apply]
   exact funext fun _ ↦ hl _
 
 variable [IsUniformAddGroup R] [CompleteSpace R] [T2Space R] [Fact p.Prime]
 
-theorem reduction_at (h : FiniteLocal L (Vectors p d (n+1))) (h' : FiniteLocal K (Vectors p d n))
+theorem reduction_at (h : FiniteLocal L (Vectors p d (n + 1))) (h' : FiniteLocal K (Vectors p d n))
     (f : L ⟶ K) (hf : HasLocalLifts f) (U : Etale S) (u : (space U).obj) :
     ∃ (T : Etale S) (a : T ⟶ U) (x : (space T).obj), base a x = u ∧ Reduction f p d n T := by
-  obtain ⟨V,a,v,hv,⟨e⟩⟩ := trivial_at h U u
-  obtain ⟨Y,c,y,hy,⟨g⟩⟩ := trivial_at h' V v
-  obtain ⟨T,i,t,ht,hi⟩ := fibreMap_constant f (e.pull c) g y
-  obtain ⟨m,hm⟩ := matrix_of_surjection (modMap p n) (fibreMap f (e.pull c) g y)
+  obtain ⟨V, a, v, hv, ⟨e⟩⟩ := trivial_at h U u
+  obtain ⟨Y, c, y, hy, ⟨g⟩⟩ := trivial_at h' V v
+  obtain ⟨T, i, t, ht, hi⟩ := fibreMap_constant f (e.pull c) g y
+  obtain ⟨m, hm⟩ := matrix_of_surjection (modMap p n) (fibreMap f (e.pull c) g y)
     (fibreMap_surjective f hf _ _ _)
-  refine ⟨T,i ≫ c ≫ a,t,?_,(e.pull c).pull i,relabel (g.pull i) (act m).symm,?_⟩
-  · rw [base_apply,ht,base_apply,hy,hv]
+  refine ⟨T, i ≫ c ≫ a, t, ?_, (e.pull c).pull i, relabel (g.pull i) (act m).symm, ?_⟩
+  · rw [base_apply, ht, base_apply, hy, hv]
   intro Z b w z
   change (act m).symm ((g.pull i).coordinates b (f.hom.app (op Z) w) z) = _
-  rw [← fibreMap_applyOn f ((e.pull c).pull i) (g.pull i),hi,hm,AddEquiv.symm_apply_apply]
+  rw [← fibreMap_applyOn f ((e.pull c).pull i) (g.pull i), hi, hm, AddEquiv.symm_apply_apply]
 
 omit [Fact p.Prime] [IsUniformAddGroup R] [CompleteSpace R] [T2Space R] in
 /-- Reduction coordinates are preserved by arbitrary base restrictions. -/
 theorem Reduction.pull {f : L ⟶ K} (h : Reduction f p d n U) (a : V ⟶ U) :
     Reduction f p d n V := by
-  obtain ⟨e,g,he⟩ := h
-  exact ⟨e.pull a,g.pull a,fun _ b ↦ he (b ≫ a)⟩
+  obtain ⟨e, g, he⟩ := h
+  exact ⟨e.pull a, g.pull a, fun _ b ↦ he (b ≫ a)⟩
 
 omit [Fact p.Prime] [IsUniformAddGroup R] [CompleteSpace R] [T2Space R] in
 theorem LocalReduction.surjective {f : L ⟶ K} (h : LocalReduction f p d n) :
@@ -115,7 +116,7 @@ theorem LocalReduction.surjective {f : L ⟶ K} (h : LocalReduction f p d n) :
     have hc : Sieve.ofArrows Y (fun x ↦ a (Y x)) ∈ etaleSite S X := by
       apply Precoverage.generate_mem_toGrothendieck
       rw [Presieve.ofArrows_mem_comap_jointlySurjectivePrecoverage_iff]
-      exact fun u ↦ ⟨u,y u,hy u⟩
+      exact fun u ↦ ⟨u, y u, hy u⟩
     refine (etaleSite S).superset_covering ((Sieve.generate_le_iff _ _).mpr ?_) hc
     rintro W b ⟨u⟩
     exact he u
@@ -126,13 +127,13 @@ theorem LocalReduction.surjective {f : L ⟶ K} (h : LocalReduction f p d n) :
   exact (show Reduction f p d n V from hi).surjective _
 
 theorem lifts_iff_reduction
-    (h : FiniteLocal L (Vectors p d (n+1))) (h' : FiniteLocal K (Vectors p d n))
+    (h : FiniteLocal L (Vectors p d (n + 1))) (h' : FiniteLocal K (Vectors p d n))
     (f : L ⟶ K) : HasLocalLifts f ↔ LocalReduction f p d n := by
   constructor
   · intro hf x
     exact reduction_at h h' f hf (object (idEtale S)) x |>.imp fun T ht ↦ by
-      obtain ⟨a,t,he,ht⟩ := ht
-      refine ⟨t,?_,ht⟩
+      obtain ⟨a, t, he, ht⟩ := ht
+      refine ⟨t, ?_, ht⟩
       have e : adic a = T.obj.hom := (Category.comp_id _).symm.trans (Over.w a.hom)
       rw [← e]
       exact he
@@ -141,9 +142,9 @@ theorem lifts_iff_reduction
     exact hasLocalLifts f
 
 theorem lifts_iff_locallySurjective
-    (h : FiniteLocal L (Vectors p d (n+1))) (h' : FiniteLocal K (Vectors p d n))
+    (h : FiniteLocal L (Vectors p d (n + 1))) (h' : FiniteLocal K (Vectors p d n))
     (f : L ⟶ K) : HasLocalLifts f ↔ Sheaf.IsLocallySurjective f :=
-  ⟨fun hf ↦ ((lifts_iff_reduction h h' f).mp hf).surjective,fun _ ↦ hasLocalLifts f⟩
+  ⟨fun hf ↦ ((lifts_iff_reduction h h' f).mp hf).surjective, fun _ ↦ hasLocalLifts f⟩
 
 end ScottishEighteen.Affinoid.Site
 end

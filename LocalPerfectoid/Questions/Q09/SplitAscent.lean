@@ -36,7 +36,7 @@ theorem scaled_bounded [IsStablyUniform D] (e : A →+* D) (r : D →+ A)
   let M := L.image e
   have hM : (M : Set D) = e '' (L : Set A) := Finset.coe_image
   have hMo : IsOpen (Ideal.span (M : Set D) : Set D) := by
-    rw [hM,← Ideal.map_span,hL,Ideal.map_top]
+    rw [hM, ← Ideal.map_span, hL, Ideal.map_top]
     exact isOpen_univ
   let S := Localization.Away t
   let R := Localization.Away (e t)
@@ -49,7 +49,8 @@ theorem scaled_bounded [IsStablyUniform D] (e : A →+* D) (r : D →+ A)
   have _ := Q.isUniformAddGroup_locUniformSpace M (e t) R hD
   have _ := Q.isTopologicalRing_locUniformSpace M (e t) R hD
   have _ := Q.isHuberRing_locUniformSpace M (e t) R hD
-  have hRu : IsUniform (Completion R) := IsStablyUniform.isUniform_rationalLocalization Q M (e t) hMo
+  have hRu : IsUniform (Completion R) := IsStablyUniform.isUniform_rationalLocalization Q M
+    (e t) hMo
   have : IsUniform R := isUniform_completion_iff.mp hRu
   have hsc : Continuous (algebraMap A S) := by
     rw [P.locUniformSpace_toTopologicalSpace]
@@ -66,12 +67,12 @@ theorem scaled_bounded [IsStablyUniform D] (e : A →+* D) (r : D →+ A)
     · have hd : Continuous (algebraMap D R) := by
         rw [Q.locUniformSpace_toTopologicalSpace]
         exact Q.continuous_algebraMap_locTopology M (e t) R hD
-      exact (hd.comp he).congr (fun a => (hj a).symm)
+      exact (hd.comp he).congr (fun a ↦ (hj a).symm)
     · intro f hf
       rw [Summand.map_divBy e t j hj]
-      exact Q.isPowerBounded_divBy_locUniformSpace M _ R hD (by rw [hM]; exact ⟨f,hf,rfl⟩)
-  obtain ⟨w,hw⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
-  obtain ⟨l,lc,ll,n,hn⟩ := SplitNil.bounded_coords e r hl t j hj he hr P Q L M hM w hw
+      exact Q.isPowerBounded_divBy_locUniformSpace M _ R hD (by rw [hM]; exact ⟨f, hf, rfl⟩)
+  obtain ⟨w, hw⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+  obtain ⟨l, lc, ll, n, hn⟩ := SplitNil.bounded_coords e r hl t j hj he hr P Q L M hM w hw
   have ho : IsOpen (Q.locSubring M (e t) R : Set R) := by
     rw [Q.locUniformSpace_toTopologicalSpace]
     exact Q.isOpen_locSubring _ _ _ hD
@@ -79,20 +80,20 @@ theorem scaled_bounded [IsStablyUniform D] (e : A →+* D) (r : D →+ A)
     rw [P.locUniformSpace_toTopologicalSpace]
     exact P.isBounded_locSubring _ _ _ hden
   have hu := hw.map hsc
-  obtain ⟨m,hm⟩ := (IsUniform.isBounded_setOf_isPowerBounded (A := R)).exists_pow_mul_subset
+  obtain ⟨m, hm⟩ := (IsUniform.isBounded_setOf_isPowerBounded (A := R)).exists_pow_mul_subset
     (hu.map hjc).isTopologicallyNilpotent (ho.mem_nhds (Subring.zero_mem _))
-  have hunit := hu.isUnit.pow (n+m)
+  have hunit := hu.isUnit.pow (n + m)
   refine ((isBounded_singleton (↑hunit.unit⁻¹ : S)).mul hb).subset ?_
-  rintro _ ⟨x,hx,rfl⟩
+  rintro _ ⟨x, hx, rfl⟩
   have hm' : j (algebraMap A S w ^ m) * j x ∈ Q.locSubring M (e t) R := by
     rw [map_pow]
     exact hm (Set.mul_mem_mul (Set.mem_singleton _)
       ((show IsPowerBounded x from hx).map_of_isTateRing hjc.continuousAt))
   have hl₁ : l 1 = algebraMap A S (r 1) := by simpa only [map_one] using lc 1
-  have hlx : l (j x) = x * algebraMap A S (r 1) := by simpa only [mul_one,hl₁] using ll x 1
+  have hlx : l (j x) = x * algebraMap A S (r 1) := by simpa only [mul_one, hl₁] using ll x 1
   have hz := hn _ hm'
-  rw [ll,hlx,← mul_assoc,← pow_add] at hz
-  exact ⟨_,Set.mem_singleton _,_,hz,by simp only [← mul_assoc,hunit.val_inv_mul,one_mul]; rfl⟩
+  rw [ll, hlx, ← mul_assoc, ← pow_add] at hz
+  exact ⟨_, Set.mem_singleton _, _, hz, by simp only [← mul_assoc, hunit.val_inv_mul, one_mul]; rfl⟩
 
 variable {ι : Type*} [Fintype ι] {B : ι → Type*}
   [∀ i, CommRing (B i)] [∀ i, TopologicalSpace (B i)] [∀ i, IsTopologicalRing (B i)]
@@ -121,14 +122,15 @@ theorem stablyUniform_of_family
       induction s using Finset.induction_on with
       | empty =>
         apply (isBounded_singleton (0 : S)).subset
-        rintro _ ⟨x,hx,rfl⟩
+        rintro _ ⟨x, hx, rfl⟩
         simp
       | @insert i s hi ih =>
         have h := scaled_bounded (e i) (r i) (hl i) (he i) (hr i) P L t hT
         refine (h.add ih).subset ?_
-        rintro _ ⟨x,hx,rfl⟩
-        exact ⟨_,⟨x,hx,rfl⟩,_,⟨x,hx,rfl⟩,by simp only [Finset.sum_insert hi,map_add,mul_add]; rfl⟩
-    simpa [h1,U] using hb Finset.univ
+        rintro _ ⟨x, hx, rfl⟩
+        exact ⟨_, ⟨x, hx, rfl⟩, _, ⟨x, hx, rfl⟩, by
+          simp only [Finset.sum_insert hi, map_add, mul_add]; rfl⟩
+    simpa [h1, U] using hb Finset.univ
 
 /-- Any Tate ring topologically isomorphic to a finite product of stably
 uniform Tate rings is stably uniform. -/
@@ -144,7 +146,7 @@ theorem stablyUniform_of_product (φ : A ≃+* (∀ i, B i))
   refine stablyUniform_of_family e r ?_ (fun i ↦ (continuous_apply i).comp hc) ?_ ?_
   · intro i a b
     apply φ.injective
-    rw [map_mul φ,eq,eq]
+    rw [map_mul φ, eq, eq]
     funext j
     by_cases h : j = i
     · subst j; simp [e]
@@ -155,14 +157,14 @@ theorem stablyUniform_of_product (φ : A ≃+* (∀ i, B i))
     intro j
     by_cases h : j = i
     · subst j; simp only [Pi.single_eq_same]; exact continuous_id
-    · simp [Pi.single_eq_of_ne h,continuous_const]
+    · simp [Pi.single_eq_of_ne h, continuous_const]
   · apply φ.injective
-    rw [map_sum,map_one]
+    rw [map_sum, map_one]
     funext j
-    rw [Finset.sum_apply,Finset.sum_eq_single j]
+    rw [Finset.sum_apply, Finset.sum_eq_single j]
     · simp [eq]
     · intro i _ h
-      simp [eq,Pi.single_eq_of_ne (Ne.symm h)]
+      simp [eq, Pi.single_eq_of_ne (Ne.symm h)]
     · simp
 
 /-- In particular no new obstruction occurs on globally split covers. -/

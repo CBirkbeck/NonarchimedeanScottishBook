@@ -11,7 +11,7 @@ open CategoryTheory Opposite TauCeti TauCeti.Huber TauCeti.Perfectoid TauCeti.Va
 open Site Patch
 
 variable {R : Type} [CommRing R] {B : ℕ → CommAlgCat.FiniteEtale.{0} R}
-    (f : ∀ n, B n ⟶ B (n+1))
+    (f : ∀ n, B n ⟶ B (n + 1))
     [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R] [IsTateRing R]
     [CompleteSpace R] [T2Space R] [IsStablyUniform R] (S : Pair R)
     (hs : ∀ n, Function.Surjective (adicMap S (f n)).left.hom.base)
@@ -22,12 +22,11 @@ attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGro
 
 local instance (i : ℕ) : IsUniform (B i).obj := IsStablyUniform.isUniform
 
-
 variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
   [IsTopologicalRing A] [IsHuberRing A]
 
 /-- Compatible points of the finite stages over the given base point. -/
-abbrev PairFamily (t : ∀ n, B n ⟶ B (n+1)) (D : Pair A) (a : S.Hom D) :=
+abbrev PairFamily (t : ∀ n, B n ⟶ B (n + 1)) (D : Pair A) (a : S.Hom D) :=
   {v : ∀ i, (pair S (B i)).Hom D //
     (∀ i, (v i).comp (baseMap S (B i)) = a) ∧
     ∀ i j (h : i ≤ j), (v j).comp (Affinoid.lift S (Successive.seq t i j h)) = v i}

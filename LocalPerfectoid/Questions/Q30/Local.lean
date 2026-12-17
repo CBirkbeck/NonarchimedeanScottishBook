@@ -23,17 +23,17 @@ theorem map_diff {σ F B C : Type} [Field F] [CommRing B] [CommRing C]
   let g := algebraMap (MvPolynomial σ F) (Rational.RatField σ F)
   have hp (x : MvPolynomial σ F) : f (Rational.diff r w (g x)) = Rational.diff r' w' (g x) := by
     induction x using MvPolynomial.induction_on with
-    | C a => simp [g,Rational.diff_C]
-    | add x y hx hy => rw [map_add,map_add,map_add,hx,hy,map_add]
+    | C a => simp [g, Rational.diff_C]
+    | add x y hx hy => rw [map_add, map_add, map_add, hx, hy, map_add]
     | mul_X x j hx =>
-      rw [map_mul,Rational.leibniz,map_add,map_mul,map_mul,hr,hr,hx,Rational.leibniz]
-      simp only [g,Rational.diff_X,hw]
-  obtain ⟨x,y,hy,he⟩ := IsFractionRing.div_surjective (MvPolynomial σ F) a
+      rw [map_mul, Rational.leibniz, map_add, map_mul, map_mul, hr, hr, hx, Rational.leibniz]
+      simp only [g, Rational.diff_X, hw]
+  obtain ⟨x, y, hy, he⟩ := IsFractionRing.div_surjective (MvPolynomial σ F) a
   have hgy : g y ≠ 0 := (map_ne_zero_iff _ (IsFractionRing.injective _ _)).mpr
     (mem_nonZeroDivisors_iff_ne_zero.mp hy)
   have h : g x = a * g y := by rw [← he]; exact (div_mul_cancel₀ _ hgy).symm
   have hh := hp x
-  rw [h,Rational.leibniz,Rational.leibniz,map_add,map_mul,map_mul,hr,hr,hp] at hh
+  rw [h, Rational.leibniz, Rational.leibniz, map_add, map_mul, map_mul, hr, hr, hp] at hh
   exact ((isUnit_iff_ne_zero.mpr hgy).map r').mul_left_cancel (add_left_cancel hh)
 
 variable {F : Type} [Field F] {l r u v t : ℝ} {i : ℕ}
@@ -41,7 +41,7 @@ variable {F : Type} [Field F] {l r u v t : ℝ} {i : ℕ}
 abbrev SectionRing (F : Type) [Field F] (l r : ℝ) := R (Residue F) l r
 
 def tangent (l r : ℝ) (i : ℕ) : Residue F →+ SectionRing F l r :=
-  derivative (unit (1,0)) (unit (0,1)) (c l r) i (s i)
+  derivative (unit (1, 0)) (unit (0, 1)) (c l r) i (s i)
 
 theorem ev_c (hl : l ≤ t) (hr : t ≤ r) (x : Residue F) :
     ev hl hr (c l r x) = c t t x := ev_term hl hr 0 x
@@ -53,8 +53,8 @@ theorem ev_tangent (hl : l ≤ t) (hr : t ≤ r) (i : ℕ) (x : Residue F) :
   intro j
   unfold extra
   split
-  · have hp (d m : ℤ) : ev hl hr (power (unit (1,0)) (unit (0,1)) d m : SectionRing F l r) =
-        power (unit (1,0)) (unit (0,1)) d m := by rw [power_eq,power_eq,ev_term]
+  · have hp (d m : ℤ) : ev hl hr (power (unit (1, 0)) (unit (0, 1)) d m : SectionRing F l r) =
+        power (unit (1, 0)) (unit (0, 1)) d m := by rw [power_eq, power_eq, ev_term]
     rw [map_value _ _ _ _ _ _ hp]
     have h : ev hl hr ∘ (c l r ∘ letterVar F i) = c t t ∘ letterVar F i :=
       funext (fun _ ↦ ev_c hl hr _)
@@ -71,7 +71,7 @@ theorem tangent_le (hi : t ≤ s i) (x : Residue F) : ‖tangent t t i x‖ ≤ 
 
 theorem tangent_interval (hl : l ≤ r) (hi : r ≤ s i) (x : Residue F) :
     ‖tangent l r i x‖ ≤ 1 := by
-  rw [endpoints hl,ev_tangent,ev_tangent]
+  rw [endpoints hl, ev_tangent, ev_tangent]
   exact max_le (tangent_le (hl.trans hi) x) (tangent_le hi x)
 
 def probe (hl : l ≤ t) (hr : t ≤ r) (hi : t ≤ s i) :
@@ -103,13 +103,13 @@ theorem along_ev (hu : l ≤ u) (huv : u ≤ v) (hv : v ≤ r) (hi : v ≤ s i)
   intro y
   induction y using poly_induction with
   | hz => simp
-  | ha y z hy hz => rw [Completion.coe_add,map_add,map_add,map_add,hy,hz]
+  | ha y z hy hz => rw [Completion.coe_add, map_add, map_add, map_add, hy, hz]
   | hm j a =>
     change ev h h' (along hu huv hv hi (term j a)) = probe _ _ _ (term j a)
     have eq : along hu huv hv hi (term j a) = term j 1 * tangent u v i a :=
       (AddMonoidHom.extension_coe _ (extension_cont hu huv hv hi) _).trans
         (dPoly_mono (tangent u v i) j a)
-    rw [eq,map_mul,ev_term,ev_tangent,probe_term]
+    rw [eq, map_mul, ev_term, ev_tangent, probe_term]
 
 theorem probe_res (hu : l ≤ u) (huv : u ≤ v) (hv : v ≤ r) (hi : u ≤ s i)
     (x : SectionRing F l r) :
@@ -119,10 +119,10 @@ theorem probe_res (hu : l ≤ u) (huv : u ≤ v) (hv : v ≤ r) (hi : u ≤ s i)
   intro y
   induction y using poly_induction with
   | hz => simp
-  | ha y z hy hz => rw [Completion.coe_add,map_add,map_add,map_add,hy,hz]
+  | ha y z hy hz => rw [Completion.coe_add, map_add, map_add, map_add, hy, hz]
   | hm j a =>
     change probe le_rfl huv hi (res hu huv hv (term j a)) = probe _ _ _ (term j a)
-    rw [res_term,probe_term,probe_term]
+    rw [res_term, probe_term, probe_term]
 
 /-- The face equation is independent of the chosen contractive test radius. -/
 theorem equation_iff (hl : l ≤ t) (hr : t ≤ r) (hi : t ≤ s i)
@@ -134,7 +134,7 @@ theorem equation_iff (hl : l ≤ t) (hr : t ≤ r) (hi : t ≤ s i)
   have h' (z : SectionRing F l t) := (ev_inj (k := Residue F) hl le_rfl).eq_iff
     (a := res le_rfl hl hr y) (b := z)
   have e := (h (along le_rfl hl hr hi x)).trans (h' (along le_rfl hl hr hi x)).symm
-  rw [ev_res,ev_res,along_ev,along_ev] at e
+  rw [ev_res, ev_res, along_ev, along_ev] at e
   exact e
 
 abbrev inner (F : Type) [Field F] (h : l ≤ r) : Tests (SectionRing F l r) where
@@ -165,9 +165,11 @@ theorem equation_res (hu : l ≤ u) (huv : u ≤ v) (hv : v ≤ r) (hi : u ≤ s
     (inner F (hu.trans (huv.trans hv))).res i y =
         (inner F (hu.trans (huv.trans hv))).d i x ↔
       (inner F huv).res i (res hu huv hv y) = (inner F huv).d i (res hu huv hv x) := by
-  change ev le_rfl (hu.trans (huv.trans hv)) y = (if h : l ≤ s i then probe le_rfl (hu.trans (huv.trans hv)) h else 0) x ↔
-    ev le_rfl huv (res hu huv hv y) = (if h : u ≤ s i then probe le_rfl huv h else 0) (res hu huv hv x)
-  rw [dite_eq_left (hu.trans hi),dite_eq_left hi,ev_res,probe_res]
+  change ev le_rfl (hu.trans (huv.trans hv)) y = (if h : l ≤ s i then probe le_rfl
+    (hu.trans (huv.trans hv)) h else 0) x ↔
+    ev le_rfl huv (res hu huv hv y) = (if h : u ≤ s i then probe le_rfl huv h else 0)
+    (res hu huv hv x)
+  rw [dite_eq_left (hu.trans hi), dite_eq_left hi, ev_res, probe_res]
   exact equation_iff hu (huv.trans hv) hi x y
 
 theorem compatible (hu : l ≤ u) (huv : u ≤ v) (hv : v ≤ r) (hb : u < b) :
@@ -201,7 +203,8 @@ theorem global_piece :
 theorem pieces_isometry (hl : l ≤ t) (hr : t ≤ r) (ht : t < b) :
     Isometry (fun x : piece F (hl.trans hr) (hl.trans_lt ht) ↦
       (restrict le_rfl hl hr (hl.trans_lt ht) x, restrict hl hr le_rfl ht x)) :=
-  Interval.isometry (compatible le_rfl hl hr (hl.trans_lt ht)) (compatible hl hr le_rfl ht) (norm_cut hl hr)
+  Interval.isometry (compatible le_rfl hl hr (hl.trans_lt ht)) (compatible hl hr le_rfl ht)
+  (norm_cut hl hr)
 
 theorem pieces_glue (hl : l ≤ t) (hr : t ≤ r) (ht : t < b)
     (x : piece F hl (hl.trans_lt ht)) (y : piece F hr ht)

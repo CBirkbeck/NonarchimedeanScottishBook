@@ -12,21 +12,20 @@ namespace ScottishTwenty.Ordinary
 open Function TauCeti TauCeti.Huber TauCeti.Perfectoid Topology Filter
 open scoped Pointwise
 
-
 theorem fg_bounded {R C : Type} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
     [IsTateRing R] [IsUniform R] [CommRing C] [TopologicalSpace C]
     [IsTopologicalRing C] [NonarchimedeanAddGroup C] [Algebra R C]
     (hc : Continuous (algebraMap R C)) {I : Submodule (powerBoundedSubring R) C} (hI : I.FG) :
     Huber.IsBounded (I : Set C) := by
   have hb := IsUniform.isBounded_powerBoundedSubring.image_of_isTateRing hc.continuousAt
-  obtain ⟨s,rfl⟩ := hI
+  obtain ⟨s, rfl⟩ := hI
   apply (hb.mul (isBounded_finite s.finite_toSet)).addSubgroupClosure.subset
   intro x hx
-  obtain ⟨f,_,rfl⟩ := Submodule.mem_span_finset.mp hx
+  obtain ⟨f, _, rfl⟩ := Submodule.mem_span_finset.mp hx
   apply AddSubgroup.sum_mem
   intro y hy
   apply AddSubgroup.subset_closure
-  exact ⟨_,⟨_,(f y).property,rfl⟩,_,hy,(Algebra.smul_def (f y) y).symm⟩
+  exact ⟨_, ⟨_, (f y).property, rfl⟩, _, hy, (Algebra.smul_def (f y) y).symm⟩
 
 variable (p : ℕ) [hp : Fact p.Prime]
     {A B : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
@@ -44,7 +43,7 @@ theorem quotient_bounded (hc : Continuous (algebraMap A B))
   have h₀ : IsClosed (I₀ : Set A) := hj.preimage hc
   have he : I = I₀ := by
     apply SetLike.coe_injective
-    rw [Ideal.coe_closure,(hr.comap _).radical,h₀.closure_eq]
+    rw [Ideal.coe_closure, (hr.comap _).radical, h₀.closure_eq]
   let R := A ⧸ I
   let C := B ⧸ J
   have : IsClosed (I : Set A) := isClosed_closure
@@ -65,20 +64,20 @@ theorem quotient_bounded (hc : Continuous (algebraMap A B))
   let q := Ideal.Quotient.mk J
   have hi : Injective (algebraMap R C) := by
     intro a b hab
-    obtain ⟨a,rfl⟩ := Ideal.Quotient.mk_surjective a
-    obtain ⟨b,rfl⟩ := Ideal.Quotient.mk_surjective b
+    obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
+    obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective b
     apply Ideal.Quotient.eq.mpr
-    rw [he,Ideal.mem_comap,map_sub]
+    rw [he, Ideal.mem_comap, map_sub]
     exact Ideal.Quotient.eq.mp hab
   have hq := (QuotientRing.isOpenQuotientMap_mk J).continuous
   have ht := QuotientRing.isOpenQuotientMap_mk I
   have hu : Continuous (algebraMap R C) :=
     ht.isQuotientMap.continuous_iff.mpr (hq.comp hc)
-  obtain ⟨s,hs,K,hK,hk⟩ := multiplier p hi
-  obtain ⟨s,rfl⟩ := Ideal.Quotient.mk_surjective s
-  refine ⟨s,fun h ↦ hs (Ideal.Quotient.eq_zero_iff_mem.mpr (he.ge h)),?_⟩
+  obtain ⟨s, hs, K, hK, hk⟩ := multiplier p hi
+  obtain ⟨s, rfl⟩ := Ideal.Quotient.mk_surjective s
+  refine ⟨s, fun h ↦ hs (Ideal.Quotient.eq_zero_iff_mem.mpr (he.ge h)), ?_⟩
   apply (fg_bounded hu hK).subset
-  rintro _ ⟨b,hb,rfl⟩
+  rintro _ ⟨b, hb, rfl⟩
   let g := i.restrict (powerBoundedSubring A) (powerBoundedSubring R) fun _ h ↦
     mem_powerBoundedSubring.mpr ((mem_powerBoundedSubring.mp h).map_of_isTateRing
       ht.continuous.continuousAt)
@@ -96,23 +95,23 @@ include p in
 uniform topology on the source and the quotient topology on the target. -/
 theorem quotient_tendsto (hc : Continuous (algebraMap A B))
     (J : Ideal B) (hj : IsClosed (J : Set B)) (hr : J.IsRadical) (hn : J ≠ ⊤)
-    {w : powerBoundedSubring A} (hw : IsPseudoUniformizer (w:A))
+    {w : powerBoundedSubring A} (hw : IsPseudoUniformizer (w : A))
     {L : Filter B} (hb : L.HasBasis (fun _ : ℕ ↦ True)
       fun n ↦ (awayNhd (parameter B w) B n : Set B)) :
     ∃ s : A, algebraMap A B s ∉ J ∧
       Tendsto (fun b ↦ Ideal.Quotient.mk J (algebraMap A B s * b)) L (𝓝 0) := by
-  obtain ⟨s,hs,hM⟩ := quotient_bounded p hc J hj hr hn
-  refine ⟨s,hs,?_⟩
+  obtain ⟨s, hs, hM⟩ := quotient_bounded p hc J hj hr hn
+  refine ⟨s, hs, ?_⟩
   intro U hU
   have hv := (hw.map hc).map (QuotientRing.isOpenQuotientMap_mk J).continuous
-  obtain ⟨n,hn⟩ := hM.exists_pow_mul_subset hv.isTopologicallyNilpotent hU
+  obtain ⟨n, hn⟩ := hM.exists_pow_mul_subset hv.isTopologicallyNilpotent hU
   rw [Filter.mem_map]
-  refine hb.mem_iff.mpr ⟨n,trivial,?_⟩
+  refine hb.mem_iff.mpr ⟨n, trivial, ?_⟩
   intro b h
-  obtain ⟨u,rfl⟩ := (Envelope.mem_nhd (A := A) (w:=w) n b).mp h
+  obtain ⟨u, rfl⟩ := (Envelope.mem_nhd (A := A) (w := w) n b).mp h
   apply hn
-  refine ⟨_,Set.mem_singleton _,_,⟨_,u.property,rfl⟩,?_⟩
-  simp only [map_pow,map_mul,mul_left_comm]
+  refine ⟨_, Set.mem_singleton _, _, ⟨_, u.property, rfl⟩, ?_⟩
+  simp only [map_pow, map_mul, mul_left_comm]
 
 end ScottishTwenty.Ordinary
 end

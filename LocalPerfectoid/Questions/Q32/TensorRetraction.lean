@@ -52,13 +52,13 @@ theorem retract (h : Disjoint (valueSpace K) I) :
       (G.comp (c I)).comp (algebraMap K B) := by
     ext a
     change F (c I (algebraMap K A a)) = G (c I (algebraMap K B a))
-    rw [← extend_c I (baseBound K A),← extend_c I (baseBound K B)]
+    rw [← extend_c I (baseBound K A), ← extend_c I (baseBound K B)]
     exact RingHom.congr_fun (inl_comp_algebraMap L D E) (c I a)
   have hc₁ : Continuous (F.comp (c I)) := (continuous_inl L D E).comp (c_cont _)
   have hc₂ : Continuous (G.comp (c I)) := (continuous_inr L D E).comp (c_cont _)
   let i : R →+* S := lift _ _ he hc₁ hc₂
   have hi : Continuous i := continuous_lift _ _ _ _ _
-  obtain ⟨d,u,hu,hr⟩ := chooseGauge (algebraMap K R) ((continuous_inl K A B).comp
+  obtain ⟨d, u, hu, hr⟩ := chooseGauge (algebraMap K R) ((continuous_inl K A B).comp
     (continuous_algebraMap K A))
   let := tateNormedCommRing d
   have := isUltrametricDist_tateNormedCommRing d
@@ -72,25 +72,25 @@ theorem retract (h : Disjoint (valueSpace K) I) :
     intro j a
     change extend I hf (extend I (baseBound K A) (term j a)) =
       extend I hg (extend I (baseBound K B) (term j a))
-    rw [extend_term,extend_term,extend_term,extend_term]
+    rw [extend_term, extend_term, extend_term, extend_term]
     exact congrArg (term j) (RingHom.congr_fun (inl_comp_algebraMap K A B) a)
   let j : S →+* Series R I := lift _ _ hh (extend_cont _ _) (extend_cont _ _)
   have hj : Continuous j := continuous_lift _ _ _ _ _
   have hij : j.comp i = c I := by
     refine CompletedTensor.hom_ext (f := j.comp i) (hj.comp hi) (c_cont _) ?_ ?_
     · ext a
-      simp only [RingHom.comp_apply,i,lift_inl]
+      simp only [RingHom.comp_apply, i, lift_inl]
       exact (lift_inl _ _ hh _ _ (c I a)).trans (extend_c I hf a)
     · ext b
-      simp only [RingHom.comp_apply,i,lift_inr]
+      simp only [RingHom.comp_apply, i, lift_inr]
       exact (lift_inr _ _ hh _ _ (c I b)).trans (extend_c I hg b)
-  obtain ⟨_,r,hc,h1,hl⟩ := split (A := R) I
-  refine ⟨i,hi,r.comp j.toAddMonoidHom,hc.comp hj,?_,?_⟩
+  obtain ⟨_, r, hc, h1, hl⟩ := split (A := R) I
+  refine ⟨i, hi, r.comp j.toAddMonoidHom, hc.comp hj, ?_, ?_⟩
   · change r (j 1) = 1
-    rw [map_one,h1]
+    rw [map_one, h1]
   intro a b
   change r (j (i a * b)) = a * r (j b)
-  rw [map_mul,← RingHom.comp_apply,hij,hl]
+  rw [map_mul, ← RingHom.comp_apply, hij, hl]
 
 end ScottishThirtyTwo.Laurent
 end

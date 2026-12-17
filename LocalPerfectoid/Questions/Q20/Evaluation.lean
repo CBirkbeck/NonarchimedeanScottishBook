@@ -20,21 +20,22 @@ lemma eval_lift [Algebra.IsIntegral A P] (hi : Function.Injective (algebraMap A 
     {L : Type} [Field L] [IsAlgClosed L] (ψ : B →+* L) :
     ∃ e : (ι → P) →+* L, (∀ a : A, e (fun _ ↦ algebraMap A P a) = ψ (algebraMap A B a)) ∧
        e x = ψ b := by
-  obtain ⟨χ,hχ⟩ := (algebraMap A P).exists_ringHom_comp_eq_of_isIntegral
+  obtain ⟨χ, hχ⟩ := (algebraMap A P).exists_ringHom_comp_eq_of_isIntegral
     (ψ.comp (algebraMap A B)) (fun _ ↦ Algebra.IsIntegral.isIntegral _)
-    (by rw [(RingHom.injective_iff_ker_eq_bot _).mp hi];exact bot_le)
+    (by rw [(RingHom.injective_iff_ker_eq_bot _).mp hi]; exact bot_le)
   have h : (∏ i, (ψ b - χ (x i))) = 0 := by
     have he := congrArg ψ hb
-    rw [aeval_def,hom_eval₂,← hχ,← eval₂_map,hx,map_zero] at he
+    rw [aeval_def, hom_eval₂, ← hχ, ← eval₂_map, hx, map_zero] at he
     change (eval₂RingHom χ (ψ b)) _ = 0 at he
     rw [_root_.map_prod] at he
     change (∏ i, eval₂ χ (ψ b) (X - C (x i))) = 0 at he
-    simpa only [eval₂_sub,eval₂_X,eval₂_C] using he
-  obtain ⟨i,_,hi⟩ := Finset.prod_eq_zero_iff.mp h
-  exact ⟨χ.comp (Pi.evalRingHom _ i),fun a ↦ DFunLike.congr_fun hχ a,(sub_eq_zero.mp hi).symm⟩
+    simpa only [eval₂_sub, eval₂_X, eval₂_C] using he
+  obtain ⟨i, _, hi⟩ := Finset.prod_eq_zero_iff.mp h
+  exact ⟨χ.comp (Pi.evalRingHom _ i), fun a ↦ DFunLike.congr_fun hχ a, (sub_eq_zero.mp hi).symm⟩
 
 include hx hb in
-theorem evaluation [IsReduced B] [Algebra.IsIntegral A P] (hi : Function.Injective (algebraMap A P)) :
+theorem evaluation [IsReduced B] [Algebra.IsIntegral A P]
+    (hi : Function.Injective (algebraMap A P)) :
     ∃ (R : Type) (_ : CommRing R) (_ : Algebra B R) (_ : IsReduced R) (_ : Algebra.IsIntegral B R),
       Function.Injective (algebraMap B R) ∧
       ∃ e : (ι → P) →+* R, (∀ a : A, e (fun _ ↦ algebraMap A P a) =
@@ -52,25 +53,26 @@ theorem evaluation [IsReduced B] [Algebra.IsIntegral A P] (hi : Function.Injecti
       j.comp (algebraMap A B) := RingHom.ext fun a ↦ funext fun q ↦ he q a
   have hmem (a : ι → P) : g a ∈ R := by
     have h : ((algebraMap P (ι → P)).comp (algebraMap A P)).IsIntegral :=
-      RingHom.IsIntegral.trans _ _ (fun _ ↦ Algebra.IsIntegral.isIntegral _) (IsIntegral.of_finite P)
+      RingHom.IsIntegral.trans _ _ (fun _ ↦ Algebra.IsIntegral.isIntegral _)
+      (IsIntegral.of_finite P)
     have h' := (h a).map g
     rw [hbase] at h'
     exact RingHom.IsIntegralElem.of_comp h'
   have hinj : Function.Injective j := by
     rw [RingHom.injective_iff_ker_eq_bot]
     apply le_bot_iff.mp
-    rw [← show nilradical B = ⊥ from nilradical_eq_zero B,nilradical_eq_sInf]
+    rw [← show nilradical B = ⊥ from nilradical_eq_zero B, nilradical_eq_sInf]
     intro a ha
     apply Ideal.mem_sInf.mpr
     intro q hq
     have : q.IsPrime := hq
-    let t : PrimeSpectrum B := ⟨q,hq⟩
+    let t : PrimeSpectrum B := ⟨q, hq⟩
     have h : ψ t a = 0 := congrFun (RingHom.mem_ker.mp ha) t
     exact Ideal.algebraMap_residueField_eq_zero.mp
       ((algebraMap q.ResidueField (L t)).injective (h.trans (map_zero _).symm))
   have : IsReduced R := isReduced_of_injective R.val Subtype.val_injective
-  refine ⟨R,inferInstance,inferInstance,inferInstance,inferInstance,fun _ _ h ↦
-    hinj (congrArg Subtype.val h),g.codRestrict R hmem,?_,?_⟩
+  refine ⟨R, inferInstance, inferInstance, inferInstance, inferInstance, fun _ _ h ↦
+    hinj (congrArg Subtype.val h), g.codRestrict R hmem, ?_, ?_⟩
   · exact fun a ↦ Subtype.ext (DFunLike.congr_fun hbase a)
   · exact Subtype.ext (funext he')
 

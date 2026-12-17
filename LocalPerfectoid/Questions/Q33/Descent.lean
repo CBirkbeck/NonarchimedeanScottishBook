@@ -20,7 +20,6 @@ variable {A C : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     {P : PairOfDefinition A} {Q : PairOfDefinition C} {e : A →+* C} {r : C →+ A}
     {U W : Opens (spa Ap)} {V Z : Opens (spa Cp)}
 
-
 /-- No adicity assumption on the map to the Tate ring is needed.
 An additive shift of the filtration on the projection is allowed. -/
 theorem sheafy_of_filtered_retraction
@@ -29,16 +28,16 @@ theorem sheafy_of_filtered_retraction
     {t : C} (ht : IsPseudoUniformizer t) (hQ : t ∈ Q.idealImage 1)
     (h1 : r 1 = 1) (hl : ∀ a b, r (e a * b) = a * r b)
     (hP : P.ringOfDefinition = ⊤) {B : ℕ}
-    (hr : ∀ n b, b ∈ Q.idealImage (n+B) → r b ∈ P.idealImage n) :
+    (hr : ∀ n b, b ∈ Q.idealImage (n + B) → r b ∈ P.idealImage n) :
     IsSheafyForEveryPresentation Ap := by
   apply sheafy_of_lifts P Q ha hc
   intro W ι U hW hU hcov
-  obtain ⟨Z,V,hV,⟨c⟩,d⟩ := chart_cover P Q e he hp ht hQ hW hU hcov
+  obtain ⟨Z, V, hV, ⟨c⟩, d⟩ := chart_cover P Q e he hp ht hQ hW hU hcov
   have hC := hc.isRingOfIntegralElements
   let D i := (d i).some
   obtain ⟨m⟩ := chart_comparison ha hC he h1 hl hP hr c
   let n i := (chart_comparison ha hC he h1 hl hP hr (D i)).some
-  refine ⟨Z,V,hV,⟨⟨m.toSplit,fun i ↦ (n i).toSplit,?_,?_,?_⟩⟩⟩
+  refine ⟨Z, V, hV, ⟨⟨m.toSplit, fun i ↦ (n i).toSplit, ?_, ?_, ?_⟩⟩⟩
   · exact fun i ↦ push_res ha hC c m (n i) ((le_iSup U i).trans_eq hcov) ((le_iSup V i).trans_eq hV)
   · exact fun i ↦ pull_res ha hC c m (n i) ((le_iSup U i).trans_eq hcov) ((le_iSup V i).trans_eq hV)
   · intro i j x y hxy

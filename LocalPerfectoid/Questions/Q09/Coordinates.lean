@@ -22,8 +22,10 @@ open Polynomial TauCeti TauCeti.Huber Topology
 variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A] [T0Space A]
 
-abbrev c {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A] : A →+* Disc A := weightedC _ isWeightFamily_one_weight
-abbrev t {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A] : Disc A := weightedX _ isWeightFamily_one_weight 0
+abbrev c {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A] : A →+* Disc A :=
+    weightedC _ isWeightFamily_one_weight
+abbrev t {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A] : Disc A :=
+    weightedX _ isWeightFamily_one_weight 0
 
 omit [IsUniformAddGroup A] [CompleteSpace A] [T0Space A] in
 theorem pt : IsPowerBounded (t : Disc A) := isPowerBounded_weightedX_one_weight 0
@@ -37,7 +39,7 @@ theorem small_unit {d : A} (hd : IsTopologicallyNilpotent d) :
     ∃ u : Aˣ, ↑u = 1 + d ∧ IsPowerBounded (↑u⁻¹ : A) := by
   let H := hd.neg.summable_pow
   have he : 1 - -d = 1 + d := sub_neg_eq_add _ _
-  refine ⟨⟨1 - -d, ∑' n : ℕ, (-d)^n, H.one_sub_mul_tsum_pow,
+  refine ⟨⟨1 - -d, ∑' n : ℕ, (-d) ^ n, H.one_sub_mul_tsum_pow,
     H.tsum_pow_mul_one_sub⟩, he, ?_⟩
   apply mem_powerBoundedSubring.mp
   refine (show IsClosed (powerBoundedSubring A : Set A) from
@@ -63,7 +65,8 @@ theorem substDisc_c (a : A) : substDisc hx (c a) = c a :=
 theorem substDisc_t : substDisc hx t = x :=
   weightedEvalHom_weightedX _ _ _ _
 
-theorem substDisc_inv (h : substDisc hx y = t) : Function.LeftInverse (substDisc hx) (substDisc hy) := by
+theorem substDisc_inv (h : substDisc hx y = t) : Function.LeftInverse (substDisc hx)
+    (substDisc hy) := by
   have he : (substDisc hx).comp (substDisc hy) = RingHom.id _ := by
     apply weightedRestrictedSubring_ringHom_ext_of_continuous isWeightFamily_one_weight
       (f := (substDisc hx).comp (substDisc hy)) (g := RingHom.id _)
@@ -82,7 +85,7 @@ theorem change_of_variable (hxy : substDisc hx y = t) (hyx : substDisc hy x = t)
       (∀ a, e (c a) = c a) ∧ e t = x :=
   ⟨RingEquiv.ofRingHom (substDisc hx) (substDisc hy)
     (RingHom.ext (substDisc_inv hx hy hxy)) (RingHom.ext (substDisc_inv hy hx hyx)),
-    substDisc_cont hx,substDisc_cont hy,substDisc_c hx,substDisc_t hx⟩
+    substDisc_cont hx, substDisc_cont hy, substDisc_c hx, substDisc_t hx⟩
 
 omit [IsUniformAddGroup A] [CompleteSpace A] [T0Space A] in
 /-- Transport strictness and uniformity under a continuous change of coordinates
@@ -93,8 +96,8 @@ theorem transport (f g : Disc A) (e : Disc A ≃+* Disc A)
     (hf : IsClosedEmbedding (fun z ↦ f * z))
     (hU : IsUniform (Disc A ⧸ Ideal.span {f})) :
     IsClosedEmbedding (fun z ↦ g * z) ∧ IsUniform (Disc A ⧸ Ideal.span {g}) := by
-  let E : Disc A ≃ₜ Disc A := ⟨e.toEquiv,he,hi⟩
-  let M : Disc A ≃ₜ Disc A := ⟨hu.unit.mulLeft,continuous_const.mul continuous_id,
+  let E : Disc A ≃ₜ Disc A := ⟨e.toEquiv, he, hi⟩
+  let M : Disc A ≃ₜ Disc A := ⟨hu.unit.mulLeft, continuous_const.mul continuous_id,
     continuous_const.mul continuous_id⟩
   constructor
   · have h := M.isClosedEmbedding.comp (E.isClosedEmbedding.comp
@@ -126,8 +129,8 @@ theorem mobius {δ : A} (hδ : IsTopologicallyNilpotent δ) :
   have hs : IsTopologicallyNilpotent (c δ * t) := by
     rw [mul_comm]
     exact pt.isTopologicallyNilpotent_mul (hδ.map (continuous_weightedC _))
-  obtain ⟨u,hu,hu'⟩ := small_unit hs
-  obtain ⟨v,hv,hv'⟩ := small_unit hs.neg
+  obtain ⟨u, hu, hu'⟩ := small_unit hs
+  obtain ⟨v, hv, hv'⟩ := small_unit hs.neg
   have hx := pt.mul hu'
   have hy := pt.mul hv'
   have he : substDisc hx (t * (↑v⁻¹ : Disc A)) = t := by
@@ -146,8 +149,8 @@ theorem mobius {δ : A} (hδ : IsTopologicallyNilpotent δ) :
     simp only [mul_assoc, Units.inv_mul, mul_one, add_mul, one_mul]
     rw [hv]
     ring
-  obtain ⟨e,hc,hi,hc',ht⟩ := change_of_variable hx hy he he'
-  exact ⟨e,hc,hi,hc',by rw [ht,← hu,mul_assoc,Units.inv_mul,mul_one]⟩
+  obtain ⟨e, hc, hi, hc', ht⟩ := change_of_variable hx hy he he'
+  exact ⟨e, hc, hi, hc', by rw [ht, ← hu, mul_assoc, Units.inv_mul, mul_one]⟩
 
 /-- The affine map T ↦ a T + d, with bounded inverse. -/
 theorem affine (a : Aˣ) (ha : IsPowerBounded (a : A)) (ha' : IsPowerBounded (↑a⁻¹ : A))
@@ -159,10 +162,10 @@ theorem affine (a : Aˣ) (ha : IsPowerBounded (a : A)) (ha' : IsPowerBounded (�
     mem_powerBoundedSubring.mp ((powerBoundedSubring _).sub_mem
       (mem_powerBoundedSubring.mpr pt) (mem_powerBoundedSubring.mpr (pc hd))))
   apply change_of_variable hx hy
-  · rw [map_mul,map_sub,substDisc_t,substDisc_c,substDisc_c,add_sub_cancel_right,
-      ← mul_assoc,← map_mul,Units.inv_mul,map_one,one_mul]
-  rw [map_add,map_mul,substDisc_t,substDisc_c,substDisc_c,← mul_assoc,← map_mul,
-    Units.mul_inv,map_one,one_mul,sub_add_cancel]
+  · rw [map_mul, map_sub, substDisc_t, substDisc_c, substDisc_c, add_sub_cancel_right,
+      ← mul_assoc, ← map_mul, Units.inv_mul, map_one, one_mul]
+  rw [map_add, map_mul, substDisc_t, substDisc_c, substDisc_c, ← mul_assoc, ← map_mul,
+    Units.mul_inv, map_one, one_mul, sub_add_cancel]
 
 variable [IsUniform A] {k : ℕ}
 
@@ -173,17 +176,17 @@ theorem denominator_cut (g q δ b : A) (hδ : IsTopologicallyNilpotent δ)
     (he : F.eval b = 0) (hd : IsUnit (F.derivative.eval b)) :
     IsClosedEmbedding (fun z : Disc A ↦ (c g * t - c q) * z) ∧
       IsUniform (Disc A ⧸ Ideal.span {c g * t - c q}) := by
-  obtain ⟨e,hc,hi,hc',ht⟩ := mobius hδ
+  obtain ⟨e, hc, hi, hc', ht⟩ := mobius hδ
   have hs : IsTopologicallyNilpotent (c δ * t) := by
     rw [mul_comm]
     exact pt.isTopologicallyNilpotent_mul (hδ.map (continuous_weightedC _))
-  obtain ⟨h1,h2⟩ := branch_cut F hF hk b he hd
+  obtain ⟨h1, h2⟩ := branch_cut F hF hk b he hd
   refine transport _ _ e hc hi _ (hs.isUnit_one_add.mul (hu.map c)) ?_ h1 h2
   have eq : toDisc (X - C b) = t - c b := by simp [toDisc, t, c]
   rw [eq]
   change e (t - c b) * ((1 + c δ * t) * c (g + q * δ)) = _
-  rw [map_sub,hc',← mul_assoc,sub_mul,ht,sub_mul,mul_right_comm (c b),← map_mul,hb,
-    map_add,map_mul]
+  rw [map_sub, hc', ← mul_assoc, sub_mul, ht, sub_mul, mul_right_comm (c b), ← map_mul, hb,
+    map_add, map_mul]
   ring
 
 /-- After adjoining the first fraction y = q/g, the remaining graph
@@ -196,18 +199,18 @@ theorem numerator_cut (g q δ y f d b : A) (hδ : IsTopologicallyNilpotent δ)
     IsClosedEmbedding (fun z : Disc A ↦ (c g * t - c f) * z) ∧
       IsUniform (Disc A ⧸ Ideal.span {c g * t - c f}) := by
   have hs := hp.isTopologicallyNilpotent_mul hδ
-  obtain ⟨v,hv,hv'⟩ := small_unit hs
+  obtain ⟨v, hv, hv'⟩ := small_unit hs
   have hpb : IsPowerBounded (↑v : A) := hv.symm ▸
     isPowerBounded_one.add (IsPowerBounded.of_isTopologicallyNilpotent hs)
   have heq : (↑v⁻¹ : A) * (g + q * δ) = g := by
     rw [Units.inv_mul_eq_iff_eq_mul, hv, ← hy]
     ring
-  obtain ⟨e,hc,hi,hc',ht⟩ := affine v⁻¹ hv' (by simpa using hpb) hshift
-  obtain ⟨h1,h2⟩ := branch_cut F hF hk b he hd
+  obtain ⟨e, hc, hi, hc', ht⟩ := affine v⁻¹ hv' (by simpa using hpb) hshift
+  obtain ⟨h1, h2⟩ := branch_cut F hF hk b he hd
   refine transport _ _ e hc hi _ (hu.map c) ?_ h1 h2
   have eq : toDisc (X - C b) = t - c b := by simp [toDisc, t, c]
-  rw [eq,map_sub,hc',ht,← sub_sub_eq_add_sub,← map_sub,sub_mul,
-    mul_right_comm (c (↑v⁻¹ : A)),← map_mul,heq,← map_mul,hb]
+  rw [eq, map_sub, hc', ht, ← sub_sub_eq_add_sub, ← map_sub, sub_mul,
+    mul_right_comm (c (↑v⁻¹ : A)), ← map_mul, heq, ← map_mul, hb]
 
 end ScottishNine.Branch
 end

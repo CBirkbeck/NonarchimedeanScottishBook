@@ -46,12 +46,12 @@ theorem onto_of_approx (L : E →+ F) (hL : Continuous L)
     | succ n ih =>
       rw [Finset.sum_range_succ, map_add, ih, iterate_succ_apply']
       exact (sub_add _ _ _)
-  have ht : Tendsto (fun n => L (∑ i ∈ Finset.range n, u i)) atTop (𝓝 (L (∑' i, u i))) :=
+  have ht : Tendsto (fun n ↦ L (∑ i ∈ Finset.range n, u i)) atTop (𝓝 (L (∑' i, u i))) :=
     (hL.tendsto _).comp hs.hasSum.tendsto_sum_nat
   simp only [hsum] at ht
   have hlim := (tendsto_pow_atTop_nhds_zero_of_lt_one hc hc').mul_const ‖y‖
   rw [zero_mul] at hlim
-  have hz : Tendsto (fun n => f^[n] y) atTop (𝓝 0) := squeeze_zero_norm hn hlim
+  have hz : Tendsto (fun n ↦ f^[n] y) atTop (𝓝 0) := squeeze_zero_norm hn hlim
   refine ⟨∑' i, u i, ?_⟩
   exact (tendsto_nhds_unique ht (tendsto_const_nhds.sub hz)).trans (sub_zero _)
 
@@ -73,14 +73,14 @@ theorem onto_of_terms (L : E →+ F) (hL : Continuous L)
   apply onto_of_approx L hL hM hc hc'
   intro y
   obtain ⟨n, v, hv, hv', h⟩ := expand y
-  choose x hx hx' using fun i => step (v i) (hv i)
+  choose x hx hx' using fun i ↦ step (v i) (hv i)
   refine ⟨∑ i, x i, ?_, ?_⟩
   · exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg
-      (mul_nonneg hM (norm_nonneg _)) fun i _ =>
+      (mul_nonneg hM (norm_nonneg _)) fun i _ ↦
         (hx i).trans (mul_le_mul_of_nonneg_left (hv' i) hM)
   have herr : ‖∑ i, (v i - L (x i))‖ ≤ c * ‖y‖ :=
     IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (mul_nonneg hc (norm_nonneg _))
-      fun i _ => (hx' i).trans (mul_le_mul_of_nonneg_left (hv' i) hc)
+      fun i _ ↦ (hx' i).trans (mul_le_mul_of_nonneg_left (hv' i) hc)
   rw [Finset.sum_sub_distrib] at herr
   rw [map_sum, ← sub_add_sub_cancel y (∑ i, v i)]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le h herr)
@@ -104,9 +104,9 @@ theorem difference_of_scalar_terms {p : B →+* D} {q : C →+* D}
     (step : ∀ y ∈ G, ∃ b d, ‖b‖ ≤ M * ‖y‖ ∧ ‖d‖ ≤ M * ‖y‖ ∧
       ‖y - (p b - q d)‖ ≤ c * ‖y‖) :
     ∀ y, ∃ b d, p b - q d = y := by
-  choose u hu using fun i => hp.dense.exists_dist_lt (e i) (div_pos hc hM)
-  choose v hv using fun i => hq.dense.exists_dist_lt (e i) (div_pos hc hM)
-  obtain ⟨K, hK⟩ := (Set.finite_range (fun i => max ‖u i‖ ‖v i‖)).bddAbove
+  choose u hu using fun i ↦ hp.dense.exists_dist_lt (e i) (div_pos hc hM)
+  choose v hv using fun i ↦ hq.dense.exists_dist_lt (e i) (div_pos hc hM)
+  obtain ⟨K, hK⟩ := (Set.finite_range (fun i ↦ max ‖u i‖ ‖v i‖)).bddAbove
   let L : B × C →+ D :=
     p.toAddMonoidHom.comp (.fst B C) - q.toAddMonoidHom.comp (.snd B C)
   have hL : Continuous L :=
@@ -118,7 +118,7 @@ theorem difference_of_scalar_terms {p : B →+* D} {q : C →+* D}
     obtain ⟨n, j, a, ha, ha', hy⟩ := expand y
     have hl (i : Fin n) : ‖e (j i) * a i‖ ≤ ‖a i‖ :=
       (norm_mul_le_of_le (he (j i)) le_rfl).trans (one_mul _).le
-    refine ⟨n, fun i => e (j i) * a i, ?_, fun i => (hl i).trans (ha' i), hy⟩
+    refine ⟨n, fun i ↦ e (j i) * a i, ?_, fun i ↦ (hl i).trans (ha' i), hy⟩
     intro i
     exact ⟨j i, a i, (ha i).1, rfl, (ha i).2.le⟩
   let K' := max K 0
@@ -132,8 +132,10 @@ theorem difference_of_scalar_terms {p : B →+* D} {q : C →+* D}
     intro a b
     simp only [Prod.norm_def, Prod.fst_add, Prod.snd_add]
     exact max_le
-      ((IsUltrametricDist.norm_add_le_max _ _).trans (max_le_max (le_max_left _ _) (le_max_left _ _)))
-      ((IsUltrametricDist.norm_add_le_max _ _).trans (max_le_max (le_max_right _ _) (le_max_right _ _)))
+      ((IsUltrametricDist.norm_add_le_max _ _).trans
+        (max_le_max (le_max_left _ _) (le_max_left _ _)))
+      ((IsUltrametricDist.norm_add_le_max _ _).trans
+        (max_le_max (le_max_right _ _) (le_max_right _ _)))
   apply onto_of_terms L hL (mul_nonneg hk' hM.le) hc.le hc' S hex
   rintro _ ⟨i, y, hy, rfl, hnorm⟩
   obtain ⟨b, d, hb, hd, hres⟩ := step y hy

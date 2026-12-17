@@ -25,12 +25,12 @@ theorem incomplete_of_dense (p : ℕ) [Fact p.Prime] {K : Type}
     (L : Subfield K) [CharP L p] [PerfectRing L p]
     (hd : Dense (L : Set K)) (hne : L ≠ ⊤) : IncompleteExample p := by
   have hf := full_of_dense L hd hK
-  obtain ⟨x,hx⟩ := hf 2 zero_lt_two
+  obtain ⟨x, hx⟩ := hf 2 zero_lt_two
   let : NontriviallyNormedField L := { non_trivial := ⟨x, hx.symm ▸ one_lt_two⟩ }
-  obtain ⟨hi,hs⟩ := dense_transfer L hd hne
-  obtain ⟨hc,hp,hn⟩ := integral_perfect p L
-  exact ⟨L,inferInstance,inferInstance,inferInstance,inferInstance,hc,hp,
-    hi,hs,hf,hn,witt_integer L hf p⟩
+  obtain ⟨hi, hs⟩ := dense_transfer L hd hne
+  obtain ⟨hc, hp, hn⟩ := integral_perfect p L
+  exact ⟨L, inferInstance, inferInstance, inferInstance, inferInstance, hc, hp,
+    hi, hs, hf, hn, witt_integer L hf p⟩
 
 end ScottishFifteen
 end

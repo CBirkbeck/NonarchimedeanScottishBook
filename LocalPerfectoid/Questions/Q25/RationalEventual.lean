@@ -12,7 +12,6 @@ open Function Topology TopologicalSpace CategoryTheory PreAdicSpace UniformSpace
 open ScottishBook.Question26 LocalPerfectoid.Sparse LocalPerfectoid.ScottishBook.Step
 open Huber.PairOfDefinition Model Local Opposite Varying
 
-
 variable {X : PreAdicSpace.{0}} {F : X ⟶ X} {p : ℕ}
 
 variable (F : X ⟶ X) (p : ℕ) [Fact p.Prime]
@@ -26,8 +25,8 @@ def rationalLocus (F : X ⟶ X) (p : ℕ) (a : AffineOpen X) : Opens X :=
 omit [Fact p.Prime] in
 theorem mem_rationalLocus (a : AffineOpen X) (x : X) :
     x ∈ rationalLocus F p a ↔ ∃ W : Opens X, x ∈ W ∧ RationalInChart a W ∧ LateWindow F p W := by
-  rw [rationalLocus,Opens.mem_iSup]
-  exact ⟨fun ⟨W,h⟩ ↦ ⟨W.val,h,W.property⟩,fun ⟨W,h,hW⟩ ↦ ⟨⟨W,hW⟩,h⟩⟩
+  rw [rationalLocus, Opens.mem_iSup]
+  exact ⟨fun ⟨W, h⟩ ↦ ⟨W.val, h, W.property⟩, fun ⟨W, h, hW⟩ ↦ ⟨⟨W, hW⟩, h⟩⟩
 
 variable (V : Opens X) (a : ℕ → AffineOpen X)
     (ha : ∀ n, Set.range (a n).j.base = {x | F.base^[n] x ∈ V})
@@ -35,32 +34,32 @@ variable (V : Opens X) (a : ℕ → AffineOpen X)
 include ha in
 theorem rational_locus_step (n : ℕ) (x : X)
     (hx : F.base x ∈ rationalLocus F p (a n)) :
-    x ∈ rationalLocus F p (a (n+1)) := by
-  obtain ⟨W,hx,⟨U,hU,he⟩,hw⟩ := (mem_rationalLocus F p _ _).mp hx
-  have h : Set.range (a (n+1)).j.base = F.base ⁻¹' Set.range (a n).j.base := by
-    rw [ha,ha]
+    x ∈ rationalLocus F p (a (n + 1)) := by
+  obtain ⟨W, hx, ⟨U, hU, he⟩, hw⟩ := (mem_rationalLocus F p _ _).mp hx
+  have h : Set.range (a (n + 1)).j.base = F.base ⁻¹' Set.range (a n).j.base := by
+    rw [ha, ha]
     ext y
-    simp only [Set.mem_preimage,Set.mem_ofPred_eq,Function.iterate_succ_apply]
-  obtain ⟨D,hD,hD'⟩ := AffineOpen.rational_image_pull F _ _ h U hU
-  refine (mem_rationalLocus F p _ _).mpr ⟨_,hx,⟨D,hD,?_⟩,LateWindow.pull F p W hw⟩
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq, Function.iterate_succ_apply]
+  obtain ⟨D, hD, hD'⟩ := AffineOpen.rational_image_pull F _ _ h U hU
+  refine (mem_rationalLocus F p _ _).mpr ⟨_, hx, ⟨D, hD, ?_⟩, LateWindow.pull F p W hw⟩
   change F.base ⁻¹' (W : Set X) = _
-  rw [he,hD']
+  rw [he, hD']
 
 include ha in
 theorem rational_locus_iterate (n m : ℕ) (x : X)
     (hx : F.base^[m] x ∈ rationalLocus F p (a n)) :
-    x ∈ rationalLocus F p (a (n+m)) := by
+    x ∈ rationalLocus F p (a (n + m)) := by
   induction m generalizing x with
   | zero => exact hx
   | succ m ih =>
     rw [Function.iterate_succ_apply] at hx
-    exact rational_locus_step F p V a ha (n+m) x (ih _ hx)
+    exact rational_locus_step F p V a ha (n + m) x (ih _ hx)
 
 include ha in
 theorem rational_locus_eventually (hX : isSheafy X) (hf : TowerCover F) (hw : LateTest F p) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ x : X, F.base^[n] x ∈ V → x ∈ rationalLocus F p (a n) := by
-  have hV := (affine_preimages_iff F V).mpr ⟨a,ha⟩
-  obtain ⟨Y,T,ht,hY⟩ := (late_iff p hX hf).mpr hw
+  have hV := (affine_preimages_iff F V).mpr ⟨a, ha⟩
+  obtain ⟨Y, T, ht, hY⟩ := (late_iff p hX hf).mpr hw
   let U : ℕ → Set (Paths F.base) := fun n ↦ {z | z.val n ∈ rationalLocus F p (a n)}
   have hU (n) : IsOpen (U n) := (rationalLocus F p (a n)).isOpen.preimage
     ((continuous_apply n).comp (show Continuous (fun z : Paths F.base ↦ z.val)
@@ -73,22 +72,22 @@ theorem rational_locus_eventually (hX : isSheafy X) (hf : TowerCover F) (hw : La
     exact hz
   have hc : {z : Paths F.base | z.val 0 ∈ V} ⊆ ⋃ n, U n := by
     intro z hz
-    obtain ⟨n,hn⟩ := window_eventually p hX (local_basis_of_tilde p T hX ht hY)
+    obtain ⟨n, hn⟩ := window_eventually p hX (local_basis_of_tilde p T hX ht hY)
       V z hz ⊤ (Opens.mem_top _)
-    obtain ⟨D,hD,c,hc,_,hr⟩ := hn n le_rfl _ (a n).S (a n).Q (a n).hQ (a n).j (ha n)
-    obtain ⟨W,hW,hW'⟩ := rational_preimages F V hV n (a n) (ha n) D hD
+    obtain ⟨D, hD, c, hc, _, hr⟩ := hn n le_rfl _ (a n).S (a n).Q (a n).hQ (a n).j (ha n)
+    obtain ⟨W, hW, hW'⟩ := rational_preimages F V hV n (a n) (ha n) D hD
     rw [← hW] at hr
     rw [hr] at hc
-    exact Set.mem_iUnion.mpr ⟨n,(mem_rationalLocus F p _ _).mpr
-      ⟨W,hc,⟨D,hD,hW⟩,late_of_chart p hW' n ⟨c,hr⟩⟩⟩
-  obtain ⟨n,hn⟩ := (compact_affine_cylinder F V hV).elim_directed_cover U hU hc hm.directed_le
-  obtain ⟨k,hk⟩ := affine_cofinal F V a ha n (rationalLocus F p (a n)) (fun _ hz ↦ hn hz)
-  refine ⟨n+k,fun m h x hx ↦ ?_⟩
-  have he : n + (k + (m - (n+k))) = m := by omega
-  have hy : F.base^[k + (m - (n+k))] x ∈ rationalLocus F p (a n) := by
+    exact Set.mem_iUnion.mpr ⟨n, (mem_rationalLocus F p _ _).mpr
+      ⟨W, hc, ⟨D, hD, hW⟩, late_of_chart p hW' n ⟨c, hr⟩⟩⟩
+  obtain ⟨n, hn⟩ := (compact_affine_cylinder F V hV).elim_directed_cover U hU hc hm.directed_le
+  obtain ⟨k, hk⟩ := affine_cofinal F V a ha n (rationalLocus F p (a n)) (fun _ hz ↦ hn hz)
+  refine ⟨n + k, fun m h x hx ↦ ?_⟩
+  have he : n + (k + (m - (n + k))) = m := by omega
+  have hy : F.base^[k + (m - (n + k))] x ∈ rationalLocus F p (a n) := by
     rw [Function.iterate_add_apply]
     apply hk
-    rwa [← Function.iterate_add_apply,Nat.add_sub_of_le h]
+    rwa [← Function.iterate_add_apply, Nat.add_sub_of_le h]
   simpa only [he] using rational_locus_iterate F p V a ha n _ x hy
 
 /-- Every sufficiently late inverse image has a finite rational cover
@@ -102,8 +101,8 @@ theorem rational_cover_at (hX : isSheafy X) (hf : TowerCover F) (hw : LateTest F
     RationalCoverAt F (LateWindow F p) V := by
   classical
   intro b hb
-  obtain ⟨N,hN⟩ := rational_locus_eventually F p V b hb hX hf hw
-  refine ⟨N,fun n hn ↦ ?_⟩
+  obtain ⟨N, hN⟩ := rational_locus_eventually F p V b hb hX hf hw
+  refine ⟨N, fun n hn ↦ ?_⟩
   let I := {W : Opens X // RationalInChart (b n) W ∧ LateWindow F p W}
   let C := {x : X | F.base^[n] x ∈ V}
   have hc : IsCompact C := by
@@ -113,27 +112,27 @@ theorem rational_cover_at (hX : isSheafy X) (hf : TowerCover F) (hw : LateTest F
     rwa [show C = Set.range j from (hb n).symm]
   have h : C ⊆ ⋃ W : I, (W.val : Set X) := by
     intro x hx
-    obtain ⟨W,hx,hw⟩ := (mem_rationalLocus F p _ _).mp (hN n hn x hx)
-    exact Set.mem_iUnion.mpr ⟨⟨W,hw⟩,hx⟩
-  obtain ⟨s,hs⟩ := hc.elim_finite_subcover _ (fun W ↦ W.val.isOpen) h
-  refine ⟨s.image Subtype.val,?_,fun x hx ↦ ?_⟩
+    obtain ⟨W, hx, hw⟩ := (mem_rationalLocus F p _ _).mp (hN n hn x hx)
+    exact Set.mem_iUnion.mpr ⟨⟨W, hw⟩, hx⟩
+  obtain ⟨s, hs⟩ := hc.elim_finite_subcover _ (fun W ↦ W.val.isOpen) h
+  refine ⟨s.image Subtype.val, ?_, fun x hx ↦ ?_⟩
   · intro W hW
-    obtain ⟨U,_,rfl⟩ := Finset.mem_image.mp hW
+    obtain ⟨U, _, rfl⟩ := Finset.mem_image.mp hW
     exact U.property
-  obtain ⟨U,hU,hx⟩ := Set.mem_iUnion₂.mp (hs hx)
-  exact ⟨U.val,Finset.mem_image.mpr ⟨U,hU,rfl⟩,hx⟩
+  obtain ⟨U, hU, hx⟩ := Set.mem_iUnion₂.mp (hs hx)
+  exact ⟨U.val, Finset.mem_image.mpr ⟨U, hU, rfl⟩, hx⟩
 
 omit [Fact p.Prime] in
 theorem late_of_rational_cover
     (hc : ∀ x : X, ∃ U : Opens X, x ∈ U ∧ AffinePreimages F U ∧
       RationalCoverAt F (LateWindow F p) U) : LateTest F p := by
   intro z
-  obtain ⟨U,hz,hU,h⟩ := hc (z.val 0)
-  obtain ⟨b,hb⟩ := (affine_preimages_iff F U).mp hU
-  obtain ⟨n,hn⟩ := h b hb
-  obtain ⟨s,hs,hs'⟩ := hn n le_rfl
-  obtain ⟨W,hW,hw⟩ := hs' (z.val n) (by rwa [path_at_zero (F := F)])
-  exact ⟨n,W,hw,(hs _ hW).2⟩
+  obtain ⟨U, hz, hU, h⟩ := hc (z.val 0)
+  obtain ⟨b, hb⟩ := (affine_preimages_iff F U).mp hU
+  obtain ⟨n, hn⟩ := h b hb
+  obtain ⟨s, hs, hs'⟩ := hn n le_rfl
+  obtain ⟨W, hW, hw⟩ := hs' (z.val n) (by rwa [path_at_zero (F := F)])
+  exact ⟨n, W, hw, (hs _ hW).2⟩
 
 variable {Z : AdicSpace.{0}} (f : Z ⟶ Z) (hx : Z.IsLocallyNoetherianAnalytic)
     (hf : AdicSpace.IsFinite f)
@@ -155,10 +154,10 @@ theorem problem25_rational_on (𝒱 : Set (AffineOpen Z.obj))
   intro h
   apply late_of_rational_cover
   intro x
-  obtain ⟨b,hb,hx⟩ := hc x
+  obtain ⟨b, hb, hx⟩ := hc x
   have := hs b hb
-  obtain ⟨a,_,_,ha,_⟩ := FiniteOn.tower f.hom (fun c _ ↦ finite_on_strong f hf c) b
-  exact ⟨b.U,hx,(affine_preimages_iff f.hom b.U).mpr ⟨a,ha⟩,h b hb⟩
+  obtain ⟨a, _, _, ha, _⟩ := FiniteOn.tower f.hom (fun c _ ↦ finite_on_strong f hf c) b
+  exact ⟨b.U, hx, (affine_preimages_iff f.hom b.U).mpr ⟨a, ha⟩, h b hb⟩
 
 theorem problem25_rational :
     (∃ (Y : PreAdicSpace.{0}) (T : PathCone f.hom Y),
@@ -172,7 +171,7 @@ theorem problem25_rational_trace :
       ScholzeWeinsteinCover T ∧ IsPerfectoidSpace p Y) ↔
       ∀ b : AffineOpen Z.obj, IsStronglyNoetherian b.B →
         RationalCoverAt f.hom (TraceWindow f.hom p) b.U := by
-  simp only [problem25_rational p f hx hf,RationalCoverAt,late_iff_trace_window]
+  simp only [problem25_rational p f hx hf, RationalCoverAt, late_iff_trace_window]
 
 end ScottishTwentyFive.Eventual.Rigid
 end

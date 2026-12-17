@@ -31,25 +31,26 @@ def toQuotient : A →+ S ⧸ Ideal.span {p} :=
 
 theorem toQuotient_surjective : Function.Surjective (toQuotient e p) := by
   intro z
-  obtain ⟨u,rfl⟩ := Ideal.Quotient.mk_surjective z
-  obtain ⟨a,rfl⟩ := (ConcreteCategory.bijective_of_isIso e.hom).2 u
-  exact ⟨a,rfl⟩
+  obtain ⟨u, rfl⟩ := Ideal.Quotient.mk_surjective z
+  obtain ⟨a, rfl⟩ := (ConcreteCategory.bijective_of_isIso e.hom).2 u
+  exact ⟨a, rfl⟩
 
 include he in
 theorem range_eq_kernel : f.hom.range = (toQuotient e p).ker := by
   ext a
   change (∃ b, f b = a) ↔ Ideal.Quotient.mk (Ideal.span {p}) (e.hom a) = 0
-  rw [Ideal.Quotient.eq_zero_iff_mem,Ideal.mem_span_singleton]
+  rw [Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton]
   constructor
-  · rintro ⟨b,rfl⟩
-    exact ⟨_,he b⟩
-  rintro ⟨b,hb⟩
-  obtain ⟨c,rfl⟩ := (ConcreteCategory.bijective_of_isIso e.hom).2 b
-  exact ⟨c,(ConcreteCategory.bijective_of_isIso e.hom).1 ((he c).trans hb.symm)⟩
+  · rintro ⟨b, rfl⟩
+    exact ⟨_, he b⟩
+  rintro ⟨b, hb⟩
+  obtain ⟨c, rfl⟩ := (ConcreteCategory.bijective_of_isIso e.hom).2 b
+  exact ⟨c, (ConcreteCategory.bijective_of_isIso e.hom).1 ((he c).trans hb.symm)⟩
 
 def cokernelIso : cokernel f ≅ AddCommGrpCat.of (S ⧸ Ideal.span {p}) :=
   AddCommGrpCat.cokernelIsoQuotient f ≪≫
-    AddEquiv.toAddCommGrpIso ((QuotientAddGroup.quotientAddEquivOfEq (range_eq_kernel e f p he)).trans
+    AddEquiv.toAddCommGrpIso
+    ((QuotientAddGroup.quotientAddEquivOfEq (range_eq_kernel e f p he)).trans
       (QuotientAddGroup.quotientKerEquivOfSurjective (toQuotient e p) (toQuotient_surjective e p)))
 
 theorem cokernelIso_apply (a : A) :
@@ -57,7 +58,7 @@ theorem cokernelIso_apply (a : A) :
       Ideal.Quotient.mk (Ideal.span {p}) (e.hom a) := by
   have h : (AddCommGrpCat.cokernelIsoQuotient f).hom (cokernel.π f a) =
       QuotientAddGroup.mk' f.hom.range a := cokernel.π_desc_apply f _ _ a
-  rw [cokernelIso,Iso.trans_hom,ConcreteCategory.comp_apply,h]
+  rw [cokernelIso, Iso.trans_hom, ConcreteCategory.comp_apply, h]
   rfl
 
 end Quotient
@@ -84,7 +85,7 @@ theorem mult_mono {a : R} (ha : IsUnit (a : B)) : Mono (mult hR hP hs a) := by
         ((sections P R).map (homOfLE (le_top : U ≤ ⊤)).op).hom
     apply incl_inj hR hP U
     apply hu.mul_right_inj.mp
-    rw [← mult_apply hR hP hs,← mult_apply hR hP hs,he]
+    rw [← mult_apply hR hP hs, ← mult_apply hR hP hs, he]
   exact NatTrans.mono_of_mono_app _
 
 /-- The multiplication sequence used in the passage to integral cohomology. -/
@@ -114,7 +115,7 @@ theorem additiveStalk_germ (U : Opens ↥(spa R)) (hx : x ∈ U) (z : Plus hR hP
       (presentationLimitPlusPresheaf hR hP).germ U x hx z := by
   exact ConcreteCategory.congr_hom
     (ι_preservesColimitIso_inv forgetAdd ((OpenNhds.inclusion (X := TopCat.of ↥(spa R)) x).op ⋙
-      presentationLimitPlusPresheaf hR hP) (op ⟨U,hx⟩)) z
+      presentationLimitPlusPresheaf hR hP) (op ⟨U, hx⟩)) z
 
 include hR in
 theorem germ_scalar (P : PairOfDefinition B) (U : Opens ↥(spa R)) (hx : x ∈ U) (b : B) :
@@ -126,12 +127,12 @@ theorem germ_scalar (P : PairOfDefinition B) (U : Opens ↥(spa R)) (hx : x ∈ 
   have _ := P.isUniformAddGroup_locUniformSpace p.num p.den _ p.hasDenominatorPower
   have _ := P.isTopologicalRing_locUniformSpace p.num p.den _ p.hasDenominatorPower
   have e := DFunLike.congr_fun (Center.germ_base hR x p hp hx') b
-  rw [RingHom.comp_apply,Center.germ,presentationLimitRationalGerm_def,← Category.assoc] at e
+  rw [RingHom.comp_apply, Center.germ, presentationLimitRationalGerm_def, ← Category.assoc] at e
   change (sections P R).germ _ x hx' ((p.completionLocObjCommRingCatIso.inv ≫
     (presentationLimitRationalIsoInCommRingCat hR p hp).inv)
       (P.toCompletionLoc p.num p.den _ p.hasDenominatorPower b)) = _ at e
   rw [scalar_rational hR p hp] at e
-  rw [scalar,TopCat.Presheaf.germ_res_apply] at e ⊢
+  rw [scalar, TopCat.Presheaf.germ_res_apply] at e ⊢
   exact e
 
 variable {π : R} (hπ : IsPseudoUniformizer (π : B))
@@ -145,19 +146,19 @@ theorem plusGerm_scalar (U : Opens ↥(spa R)) (hx : x ∈ U) (a : R) :
   rw [Center.ambient_plusBase]
   refine h.trans ?_
   change (sections P R).germ U x hx (incl hR hP U _) = _
-  rw [incl_intoPlus,germ_scalar hR]
+  rw [incl_intoPlus, germ_scalar hR]
 
 theorem additiveStalk_mult (a : R) (z : (stalkAt x).obj (plusSheaf hR hP hs)) :
     (additiveStalk hR hP hs x).hom ((stalkAt x).map (mult hR hP hs a) z) =
       Center.plusBase hR hP x hπ a * (additiveStalk hR hP hs x).hom z := by
-  obtain ⟨U,hx,y,rfl⟩ := (plusSections hR hP hs).exists_germ_eq z
+  obtain ⟨U, hx, y, rfl⟩ := (plusSections hR hP hs).exists_germ_eq z
   have h := TopCat.Presheaf.stalkFunctor_map_germ_apply U x hx (mult hR hP hs a).hom y
   change (stalkAt x).map (mult hR hP hs a) _ = _ at h
   rw [h]
   change Plus hR hP U at y
   change (additiveStalk hR hP hs x).hom ((plusSections hR hP hs).germ U x hx
     (intoPlus hR hP U _ (scalar_mem hR hP U a) * y)) = _
-  rw [additiveStalk_germ,additiveStalk_germ,map_mul,plusGerm_scalar hR hP x hπ]
+  rw [additiveStalk_germ, additiveStalk_germ, map_mul, plusGerm_scalar hR hP x hπ]
 
 /-- The quotient in abelian sheaves, with no presheaf quotient assumption. -/
 abbrev quotientSheaf (π : R) (n : ℕ) := cokernel (mult hR hP hs (π ^ n))
@@ -198,7 +199,7 @@ theorem quotientStalkIso_apply (n : ℕ) (z : (stalkAt x).obj (plusSheaf hR hP h
       ((stalkAt x).map (cokernel.π (mult hR hP hs (π ^ n))) z) =
     Ideal.Quotient.mk (Ideal.span {Center.plusBase hR hP x hπ π ^ n})
       ((additiveStalk hR hP hs x).hom z) := by
-  erw [quotientStalkIso,Iso.trans_hom,ConcreteCategory.comp_apply,stalkCokernel_apply,
+  erw [quotientStalkIso, Iso.trans_hom, ConcreteCategory.comp_apply, stalkCokernel_apply,
     cokernelIso_apply]
 
 theorem quotientStalkIso_germ (n : ℕ) (U : Opens ↥(spa R)) (hx : x ∈ U) (z : Plus hR hP U) :

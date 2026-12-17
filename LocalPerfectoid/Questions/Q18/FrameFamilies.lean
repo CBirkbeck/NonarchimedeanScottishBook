@@ -18,10 +18,9 @@ open Site Successive
 variable {R : Type} [CommRing R] [UniformSpace R] [IsTopologicalRing R]
     [IsTateRing R] [IsStablyUniform R] (S : Pair R)
     [IsUniformAddGroup R] [CompleteSpace R] [T2Space R]
-    {B : ℕ → CommAlgCat.FiniteEtale.{0} R} (t : ∀ n, B n ⟶ B (n+1))
+    {B : ℕ → CommAlgCat.FiniteEtale.{0} R} (t : ∀ n, B n ⟶ B (n + 1))
 attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGroup
   Affinoid.topRing Affinoid.tate Affinoid.comp Affinoid.t2 Affinoid.stable
-
 
 /-- A cone of morphisms from a test object into the finite étale tower. -/
 def MorphismFamily (U : Etale S) :=
@@ -39,7 +38,7 @@ theorem transition_chain {i j k : ℕ} (h : i ≤ j) (h' : j ≤ k) :
 
 /-- Successive compatibility implies compatibility with all transitions. -/
 theorem family_of_steps {U : Etale S} (a : ∀ n, U ⟶ obj (standard S (B n)))
-    (ha : ∀ i, a (i+1) ≫ transition t S i (i+1) (Nat.le_succ i) = a i) :
+    (ha : ∀ i, a (i + 1) ≫ transition t S i (i + 1) (Nat.le_succ i) = a i) :
     ∀ i j (h : i ≤ j), a j ≫ transition t S i j h = a i := by
   intro i j h
   induction h with
@@ -54,25 +53,25 @@ def MorphismFamily.pull (u : V ⟶ U) (a : MorphismFamily S t U) : MorphismFamil
   ⟨fun n ↦ u ≫ a.val n, fun i j h ↦ by rw [Category.assoc, a.property i j h]⟩
 
 /-- A compatible system of full frames with locally varying finite rank. -/
-def FrameFamily (L : ℕ → AbSheaf (S := S)) (f : ∀ n, L (n+1) ⟶ L n) (p : ℕ) (U : Etale S) :=
+def FrameFamily (L : ℕ → AbSheaf (S := S)) (f : ∀ n, L (n + 1) ⟶ L n) (p : ℕ) (U : Etale S) :=
   {a : ∀ n, RankFrame (L n) p n U //
-    ∀ n j, (f n).hom.app (op U) ((a (n+1)).val j) = (a n).val j}
+    ∀ n j, (f n).hom.app (op U) ((a (n + 1)).val j) = (a n).val j}
 
-def FrameFamily.pull {L : ℕ → AbSheaf (S := S)} {f : ∀ n, L (n+1) ⟶ L n}
+def FrameFamily.pull {L : ℕ → AbSheaf (S := S)} {f : ∀ n, L (n + 1) ⟶ L n}
     {p : ℕ} (u : V ⟶ U) (a : FrameFamily L f p U) : FrameFamily L f p V := by
   refine ⟨fun n ↦ rankPull u (a.val n), ?_⟩
   intro n j
-  change (f n).hom.app (op V) ((L (n+1)).obj.map u.op ((a.val (n+1)).val j)) =
+  change (f n).hom.app (op V) ((L (n + 1)).obj.map u.op ((a.val (n + 1)).val j)) =
     (L n).obj.map u.op ((a.val n).val j)
   rw [← AddCommGrpCat.comp_apply, (f n).hom.naturality, AddCommGrpCat.comp_apply, a.property n j]
 
 end
 
-variable (L : ℕ → AbSheaf (S := S)) (f : ∀ n, L (n+1) ⟶ L n) {p : ℕ}
+variable (L : ℕ → AbSheaf (S := S)) (f : ∀ n, L (n + 1) ⟶ L n) {p : ℕ}
     (φ : ∀ n U, (U ⟶ obj (standard S (B n))) ≃ RankFrame (L n) p n U)
-    (hc : ∀ n U (a : U ⟶ obj (standard S (B (n+1)))) j,
-      (φ n U (a ≫ transition t S n (n+1) (Nat.le_succ _))).val j =
-        (f n).hom.app (op U) ((φ (n+1) U a).val j))
+    (hc : ∀ n U (a : U ⟶ obj (standard S (B (n + 1)))) j,
+      (φ n U (a ≫ transition t S n (n + 1) (Nat.le_succ _))).val j =
+        (f n).hom.app (op U) ((φ (n + 1) U a).val j))
 
 /-- Compatible morphisms to the finite levels classify compatible frames. -/
 def frameFamilies (U : Etale S) : MorphismFamily S t U ≃ FrameFamily L f p U where

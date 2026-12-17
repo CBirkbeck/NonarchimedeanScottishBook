@@ -15,7 +15,7 @@ variable {A : Type} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsT
 /-- At a fixed base and parameter, test only injective extensions with
 a specified group action whose fixed ring is precisely the base. -/
 def groupCase (p : ℕ) [Fact p.Prime] (w : powerBoundedSubring A)
-    (hw : IsPseudoUniformizer (w:A)) (G : Type) [Group G] : Prop :=
+    (hw : IsPseudoUniformizer (w : A)) (G : Type) [Group G] : Prop :=
   ∀ (D : Type) [CommRing D] [Algebra A D] [Algebra.IsIntegral A D]
     [MulSemiringAction G D] [SMulCommClass G A D] [Algebra.IsInvariant A D G],
     Injective (algebraMap A D) → SwanSeminormal D → PerfectoidCompletion D w p hw
@@ -25,7 +25,7 @@ variable {A B : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A] [T2Space A]
     [CommRing B] [Algebra A B] [Algebra.IsIntegral A B]
     {p : ℕ} [hp : Fact p.Prime] [IsPerfectoidTateRing p A]
-    {w : powerBoundedSubring A} {hw : IsPseudoUniformizer (w:A)}
+    {w : powerBoundedSubring A} {hw : IsPseudoUniformizer (w : A)}
 
 /-- One can prescribe a different monic equation for each integral
 element. Only symmetric groups of the indicated degrees are needed. -/
@@ -36,13 +36,13 @@ theorem reduction_of_equations (hs : SwanSeminormal B)
   obtain ⟨v⟩ := (inferInstance : Nonempty (PseudoUniformizerRoots p A))
   apply perfectoid_of_scaled v _ w hw
   intro b
-  obtain ⟨F,hF,hb,hG⟩ := h b
-  obtain ⟨D,_,_,_,_,_,_,x,hi,hD,hx,_⟩ :=
+  obtain ⟨F, hF, hb, hG⟩ := h b
+  obtain ⟨D, _, _, _, _, _, _, x, hi, hD, hx, _⟩ :=
     symmetric (Laurent.perfectoid_swan (p := p)) (perfect_residue p) hF
   let G := Equiv.Perm (Fin F.natDegree)
-  obtain ⟨P,_,_,_,_,_,_,_,_,_,_,_,_,_,he,⟨ρ⟩⟩ := cover G hi (hG D hi hD)
+  obtain ⟨P, _, _, _, _, _, _, _, _, _, _, _, _, _, he, ⟨ρ⟩⟩ := cover G hi (hG D hi hD)
   have hρ := map_factor ρ.toRingHom hx
-  rw [Polynomial.map_map,show ρ.toRingHom.comp (algebraMap A D) = algebraMap A P from
+  rw [Polynomial.map_map, show ρ.toRingHom.comp (algebraMap A D) = algebraMap A P from
     RingHom.ext ρ.commutes] at hρ
   exact scaled_of_splitting G he v b hs _ F hb hρ
 
@@ -50,8 +50,8 @@ theorem reduction (h : ∀ n : ℕ, groupCase p w hw (Equiv.Perm (Fin n))) (hs :
     PerfectoidCompletion B w p hw := by
   apply reduction_of_equations hs
   intro b
-  obtain ⟨F,hF,hb⟩ := Algebra.IsIntegral.isIntegral (R := A) b.val
-  exact ⟨F,hF,hb,h _⟩
+  obtain ⟨F, hF, hb⟩ := Algebra.IsIntegral.isIntegral (R := A) b.val
+  exact ⟨F, hF, hb, h _⟩
 
 /-- The reduction involves no assumption on the residue characteristic,
 the order of the group, separability of the equation, or injectivity

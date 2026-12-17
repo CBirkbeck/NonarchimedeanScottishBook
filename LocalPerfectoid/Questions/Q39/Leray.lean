@@ -26,7 +26,7 @@ variable {X Y : TopCat.{u}} {α β : Type u} {U : α → Opens X} {V : β → Op
   {F : Ab X} {G : Ab Y}
 
 abbrev acyclic (U : α → Opens X) (F : Ab X) : Prop :=
-  ∀ s : Finset α, s.Nonempty → ∀ k, Subsingleton (F.H' (k+1) (s.inf U))
+  ∀ s : Finset α, s.Nonempty → ∀ k, Subsingleton (F.H' (k + 1) (s.inf U))
 
 def cech (a : F ⟶ (push p).obj G) :
     (cechComplexFunctor U).obj F.obj ⟶ (cechComplexFunctor V).obj G.obj :=
@@ -50,7 +50,7 @@ theorem cech_zero (hU : ⨆ i, U i = ⊤) (hV : ⨆ i, V i = ⊤)
       (TauCeti.Topology.homologyZeroCechIso U hU F).hom ≫ AddCommGrpCat.ofHom (whole p a 0) := by
   have := TauCeti.Topology.quasiIsoAt_cechAugmentation_zero_of_iSup_eq_top U hU F
   rw [← cancel_epi (homologyMap (cechAugmentation U isTerminalTop F.obj) 0),
-    ← homologyMap_comp_assoc,cech_aug,homologyMap_comp_assoc,
+    ← homologyMap_comp_assoc, cech_aug, homologyMap_comp_assoc,
     TauCeti.Topology.homologyMap_cechAugmentation_comp_homologyZeroCechIso_hom,
     TauCeti.Topology.homologyMap_cechAugmentation_comp_homologyZeroCechIso_hom_assoc]
   erw [singleObjHomologySelfIso_hom_naturality_assoc]
@@ -61,7 +61,7 @@ theorem cech_zero (hU : ⨆ i, U i = ⊤) (hV : ⨆ i, V i = ⊤)
   change Sheaf.H.equiv₀ G isTerminalTop
     ((Sheaf.H.equiv₀ G isTerminalTop).symm (a.hom.app (op ⊤) x)) =
     Sheaf.H.equiv₀ G isTerminalTop (whole p a 0 ((Sheaf.H.equiv₀ F isTerminalTop).symm x))
-  erw [AddEquiv.apply_symm_apply,whole_sections,AddEquiv.apply_symm_apply]
+  erw [AddEquiv.apply_symm_apply, whole_sections, AddEquiv.apply_symm_apply]
 
 abbrev adjoint (a : (pb p).obj F ⟶ G) := ((adj p).homEquiv F G) a
 
@@ -91,15 +91,15 @@ abbrev Q (F : Ab X) := cokernel (Injective.ι F)
 
 theorem acyclic_Q (hF : acyclic U F) : acyclic U (Q F) :=
   fun s hs k ↦ Sheaf.H'.subsingleton_X₃ (injectiveCokernelSequence_shortExact F)
-    _ (k+1) (Abelian.Ext.subsingleton_of_injective _ _ _) (hF s hs (k+1))
+    _ (k + 1) (Abelian.Ext.subsingleton_of_injective _ _ _) (hF s hs (k + 1))
 
 theorem exact (hF : acyclic U F) : (cechInjectiveCokernelSequence U F).ShortExact :=
   cechInjectiveCokernelSequence_shortExact U fun _ t ↦
     CompleteLattice.finite_product_of_forall_finset_inf
       (p := fun W ↦ Subsingleton (F.H' 1 W)) U (fun s hs ↦ hF s hs 0) t
 
-theorem epi (hF : acyclic U F) (n : ℕ) : Epi ((exact hF).δ n (n+1) rfl) :=
-  (exact hF).epi_δ n (n+1) _
+theorem epi (hF : acyclic U F) (n : ℕ) : Epi ((exact hF).δ n (n + 1) rfl) :=
+  (exact hF).epi_δ n (n + 1) _
     (exactAt_cechComplexFunctor_obj_obj_of_injective U (Injective.under F) n).isZero_homology
 
 variable (w : (injectiveCokernelSequence F).map (pb p) ⟶ injectiveCokernelSequence G)
@@ -111,24 +111,24 @@ def comparison : cechInjectiveCokernelSequence U F ⟶ cechInjectiveCokernelSequ
     (cech_comm p φ _ _ (cokernel.π (Injective.ι F)) (cokernel.π (Injective.ι G)) w.comm₂₃)
 
 theorem cech_delta (hF : acyclic U F) (hG : acyclic V G) (n : ℕ) :
-    (exact hF).δ n (n+1) rfl ≫ homologyMap (cech p φ (adjoint p w.τ₁)) (n+1) =
-      homologyMap (cech p φ (adjoint p w.τ₃)) n ≫ (exact hG).δ n (n+1) rfl :=
-  HomologySequence.δ_naturality (comparison p φ w) _ _ n (n+1) rfl
+    (exact hF).δ n (n + 1) rfl ≫ homologyMap (cech p φ (adjoint p w.τ₁)) (n + 1) =
+      homologyMap (cech p φ (adjoint p w.τ₃)) n ≫ (exact hG).δ n (n + 1) rfl :=
+  HomologySequence.δ_naturality (comparison p φ w) _ _ n (n + 1) rfl
 
 theorem whole_delta (n : ℕ) :
     AddCommGrpCat.ofHom (whole p (adjoint p w.τ₃) n) ≫
-        AddCommGrpCat.ofHom (Sheaf.H.δ (injectiveCokernelSequence_shortExact G) n (n+1) rfl) =
-      AddCommGrpCat.ofHom (Sheaf.H.δ (injectiveCokernelSequence_shortExact F) n (n+1) rfl) ≫
-        AddCommGrpCat.ofHom (whole p (adjoint p w.τ₁) (n+1)) := by
+        AddCommGrpCat.ofHom (Sheaf.H.δ (injectiveCokernelSequence_shortExact G) n (n + 1) rfl) =
+      AddCommGrpCat.ofHom (Sheaf.H.δ (injectiveCokernelSequence_shortExact F) n (n + 1) rfl) ≫
+        AddCommGrpCat.ofHom (whole p (adjoint p w.τ₁) (n + 1)) := by
   have e (F : Ab X) (G : Ab Y) (f : (pb p).obj F ⟶ G) :
       mate p (adjoint p f) = f := ((adj p).homEquiv _ _).symm_apply_apply f
   unfold whole
-  erw [e,e]
+  erw [e, e]
   apply AddCommGrpCat.ext
   intro z
   exact (Sheaf.H.map_pullback_δ (pb p) (constantMap p)
     (injectiveCokernelSequence_shortExact F) (injectiveCokernelSequence_shortExact G)
-      w n (n+1) rfl z).symm
+      w n (n + 1) rfl z).symm
 
 /-- Comparison of pullback along a continuous map followed by an arbitrary
 refinement with pullback on global sheaf cohomology. Only the two end
@@ -141,7 +141,8 @@ theorem natural (hU : ⨆ i, U i = ⊤) (hV : ⨆ i, V i = ⊤) (n : ℕ)
         AddCommGrpCat.ofHom (whole p a n) := by
   induction n generalizing F G with
   | zero =>
-    rw [TauCeti.Topology.homologyCechComplexIsoH_zero,TauCeti.Topology.homologyCechComplexIsoH_zero]
+    rw [TauCeti.Topology.homologyCechComplexIsoH_zero,
+    TauCeti.Topology.homologyCechComplexIsoH_zero]
     exact cech_zero p φ hU hV a
   | succ n ih =>
     let w : (injectiveCokernelSequence F).map (pb p) ⟶ injectiveCokernelSequence G :=
@@ -159,8 +160,8 @@ theorem natural (hU : ⨆ i, U i = ⊤) (hV : ⨆ i, V i = ⊤) (n : ℕ)
       U hU F hF (acyclic_Q hF) (exact hF) n
     have hVδ := TauCeti.Topology.δ_comp_homologyCechComplexIsoH_succ_hom
       V hV G hG (acyclic_Q hG) (exact hG) n
-    rw [← cancel_epi ((exact hF).δ n (n+1) rfl),reassoc_of% hδC,hVδ,
-      reassoc_of% hi,hδH,← reassoc_of% hUδ]
+    rw [← cancel_epi ((exact hF).δ n (n + 1) rfl), reassoc_of% hδC, hVδ,
+      reassoc_of% hi, hδH, ← reassoc_of% hUδ]
 
 end ScottishThirtyNine.Inverse.Leray
 
@@ -179,16 +180,16 @@ theorem sheafEquiv_restrict (E : SectionsIso f U F) (E' : SectionsIso (combine f
     (hF : Leray.acyclic U F) (hG : Leray.acyclic W G)
     (p : Y ⟶ X) (a : F ⟶ (push p).obj G) (hp : ∀ i, W i ≤ (Opens.map p).obj (U i.1))
     (n : ℕ)
-    (hc : ∀ (t : Fin (n+2) → α × β) (x : chart f (Prod.fst ∘ t))
+    (hc : ∀ (t : Fin (n + 2) → α × β) (x : chart f (Prod.fst ∘ t))
       (y : chart (combine f h) t), y.val = project f h t x.val →
       tupleMap p a.hom hp t (E.component (Prod.fst ∘ t) x) = E'.component t y)
-    (z : H f (n+1)) :
-    E'.sheafEquiv hW hG n (restrictClasses f h (n+1) z) =
-      whole p a (n+1) (E.sheafEquiv hU hF n z) := by
-  let T := TauCeti.Topology.homologyCechComplexIsoH W hW G hG (n+1)
+    (z : H f (n + 1)) :
+    E'.sheafEquiv hW hG n (restrictClasses f h (n + 1) z) =
+      whole p a (n + 1) (E.sheafEquiv hU hF n z) := by
+  let T := TauCeti.Topology.homologyCechComplexIsoH W hW G hG (n + 1)
   refine (congrArg T.hom (E.change_classes E' p a.hom hp n hc z).symm).trans ?_
   exact ConcreteCategory.congr_hom
-    (Leray.natural p (projectionCover p hp) hU hW (n+1) hF hG a) (E.cechEquiv n z)
+    (Leray.natural p (projectionCover p hp) hU hW (n + 1) hF hG a) (E.cechEquiv n z)
 
 end ScottishThirtyNine.Charts.Ordered.SectionsIso
 end

@@ -33,22 +33,22 @@ theorem continuous_of_levels {B : Type*} [CommRing B] [TopologicalSpace B]
   have hn : IsTopologicallyNilpotent (g (unit S σ hc hp hπ)) :=
     hπ.isTopologicallyNilpotent.map (hg 0)
   have hb (x : lattice S σ hc hp hπ) : g x ∈ powerBoundedSubring B := by
-    obtain ⟨i,a,ha,he⟩ := (lattice_iff S σ hc hp hπ _).mp x.property
+    obtain ⟨i, a, ha, he⟩ := (lattice_iff S σ hc hp hπ _).mp x.property
     rw [← he]
     exact mem_powerBoundedSubring.mpr
       (((S i).isRingOfIntegralElements.isPowerBounded_of_mem ha).map_of_isTateRing
         (hg i).continuousAt)
   apply continuous_of_continuousAt_zero
-  rw [ContinuousAt,map_zero]
+  rw [ContinuousAt, map_zero]
   intro U hU
-  obtain ⟨n,hn'⟩ := IsUniform.isBounded_powerBoundedSubring.exists_pow_mul_subset hn hU
+  obtain ⟨n, hn'⟩ := IsUniform.isBounded_powerBoundedSubring.exists_pow_mul_subset hn hU
   rw [Filter.mem_map]
-  refine (basis S σ hc hp hπ).mem_iff.mpr ⟨n,trivial,?_⟩
+  refine (basis S σ hc hp hπ).mem_iff.mpr ⟨n, trivial, ?_⟩
   intro y hy
-  obtain ⟨x,hx⟩ := mem_awayNhd.mp hy
-  change (unit S σ hc hp hπ : Col S σ hc hp hπ)^n * x.val = y at hx
+  obtain ⟨x, hx⟩ := mem_awayNhd.mp hy
+  change (unit S σ hc hp hπ : Col S σ hc hp hπ) ^ n * x.val = y at hx
   change g y ∈ U
-  rw [← hx,map_mul,map_pow]
+  rw [← hx, map_mul, map_pow]
   exact hn' (Set.mul_mem_mul (Set.mem_singleton _) (hb x))
 
 /-- A compatible continuous family into a complete Hausdorff uniform Huber
@@ -66,13 +66,13 @@ theorem limit_lift {B : Type*} [CommRing B] [UniformSpace B] [IsUniformAddGroup 
   have hF : Continuous F := Completion.continuous_extension
   have hfi (i : ℕ) : F.comp (inclusion S σ hc hp hπ i) = f i :=
     RingHom.ext fun a ↦ Completion.extensionHom_coe g hg (level S σ hc hp hπ i a)
-  refine ⟨F,⟨hF,hfi⟩,?_⟩
-  rintro G ⟨hG,hgi⟩
+  refine ⟨F, ⟨hF, hfi⟩, ?_⟩
+  rintro G ⟨hG, hgi⟩
   apply RingHom.ext
   intro x
   refine Completion.induction_on x (isClosed_eq hG hF) ?_
   intro y
-  obtain ⟨i,a,rfl⟩ := repr S σ hc hp hπ y
+  obtain ⟨i, a, rfl⟩ := repr S σ hc hp hπ y
   exact DFunLike.congr_fun ((hgi i).trans (hfi i).symm) a
 
 /-- The identity on the algebraic direct limit compares the two topologies. -/
@@ -101,7 +101,8 @@ theorem limitChange_symm_continuous : Continuous (limitChange S T σ hc hp hq h�
       inclusion T σ hc hq hτ i a := by
   let f := colChange S T σ hc hp hq hπ hτ
   have h : UniformContinuous f :=
-    uniformContinuous_of_continuousAt_zero f (colChange_continuous S T σ hc hp hq hπ hτ).continuousAt
+    uniformContinuous_of_continuousAt_zero f
+    (colChange_continuous S T σ hc hp hq hπ hτ).continuousAt
   exact (Completion.mapRingEquiv_apply f (colChange_continuous S T σ hc hp hq hπ hτ)
     (colChange_continuous T S σ hc hq hp hτ hπ) _).trans
     (Completion.map_coe h (level S σ hc hp hπ i a))

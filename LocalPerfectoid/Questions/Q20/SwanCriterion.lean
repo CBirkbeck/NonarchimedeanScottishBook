@@ -35,7 +35,7 @@ theorem integral_etale_iff_projective_swan [Module.Finite A B] :
       Module.FinitePresentation.of_finite_of_finitePresentation A B
     exact ⟨Module.Flat.projective_of_finitePresentation,
       etale_swan (A := A) (integral_perfectoid_swan p)⟩
-  rintro ⟨_,hs⟩
+  rintro ⟨_, hs⟩
   exact swan_etale p hs
 
 end Integral
@@ -57,7 +57,7 @@ theorem etale_iff_projective_swan [Module.Finite A B] :
       Module.FinitePresentation.of_finite_of_finitePresentation A B
     exact ⟨Module.Flat.projective_of_finitePresentation,
       etale_swan (Laurent.perfectoid_swan (A := A) (p := p))⟩
-  rintro ⟨_,hs⟩
+  rintro ⟨_, hs⟩
   exact swan_etale_tate p hs
 
 variable {p}
@@ -67,7 +67,7 @@ lattice, without identifying its image with the integral closure. -/
 theorem perfectoid_of_swan_model [Algebra.IsIntegral A B] {C : Type}
     [CommRing C] [Algebra (S) C] [Module.Finite (S) C] [Module.Projective (S) C]
     (hs : SwanSeminormal C) (e : (C ⊗[↥(S)] A) ≃ₐ[↥(S)] B)
-    (w : S) (hw : IsPseudoUniformizer (w:A)) : PerfectoidCompletion B w p hw := by
+    (w : S) (hw : IsPseudoUniformizer (w : A)) : PerfectoidCompletion B w p hw := by
   have : Algebra.Etale (S) C := swan_etale p hs
   exact perfectoid_of_etale_model e w hw
 
@@ -77,7 +77,7 @@ ordinary module topology. -/
 theorem projective_swan_iff [Module.Finite A B] [Module.Projective A B]
     [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B] [IsTateRing B]
     [CompleteSpace B] [T2Space B] [IsModuleTopology A B]
-    (hs : SwanSeminormal B) (w : S) (hw : IsPseudoUniformizer (w:A)) :
+    (hs : SwanSeminormal B) (w : S) (hw : IsPseudoUniformizer (w : A)) :
     PerfectoidCompletion B w p hw ↔ IsPerfectoidTateRing p B := by
   have : Algebra.Etale A B := swan_etale_tate p hs
   exact etale_iff w hw

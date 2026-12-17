@@ -23,7 +23,7 @@ theorem same_rank [hp : Fact p.Prime] {r : ℕ}
     (e : Trivialization L U (Vectors p d n)) (g : Trivialization L V (Vectors p r n))
     (a : W ⟶ U) (b : W ⟶ V) (x : (space W).obj) : d = r := by
   have h := Fintype.card_congr (compare e g a b x).toEquiv
-  simp only [Vectors,Fintype.card_fun,ZMod.card,Fintype.card_fin] at h
+  simp only [Vectors, Fintype.card_fun, ZMod.card, Fintype.card_fin] at h
   exact (pow_right_strictMono₀ (one_lt_pow₀ hp.out.one_lt (Nat.succ_ne_zero n))).injective h
 
 /-- Tuples indexed by the naturals encode frames of variable finite rank.
@@ -38,11 +38,11 @@ def RankFrame (L : AbSheaf (S := S)) (p n : ℕ) (U : Etale S) :=
   {w : ℕ → Sections L U // RankTest L p n U w}
 
 def rankPull (a : V ⟶ U) (w : RankFrame L p n U) : RankFrame L p n V := by
-  refine ⟨fun j ↦ L.obj.map a.op (w.val j),fun d ↦
-    (pullFrame a (⟨_,w.property.1 d⟩ : FullFrame L p d n U)).property,?_⟩
+  refine ⟨fun j ↦ L.obj.map a.op (w.val j), fun d ↦
+    (pullFrame a (⟨_, w.property.1 d⟩ : FullFrame L p d n U)).property, ?_⟩
   intro W b d e j hj
   have he := w.property.2 (b ≫ a) e j hj
-  rwa [op_comp,L.obj.map_comp,AddCommGrpCat.comp_apply] at he
+  rwa [op_comp, L.obj.map_comp, AddCommGrpCat.comp_apply] at he
 
 def rankFrames (L : AbSheaf (S := S)) (p n : ℕ) : (Etale S)ᵒᵖ ⥤ Type where
   obj U := RankFrame L p n U.unop
@@ -56,32 +56,32 @@ def rankFrames (L : AbSheaf (S := S)) (p n : ℕ) : (Etale S)ᵒᵖ ⥤ Type whe
     ext w : 3
     refine Subtype.ext <| funext fun j ↦ ?_
     change L.obj.map (a ≫ b) (w.val j) = L.obj.map b (L.obj.map a (w.val j))
-    rw [L.obj.map_comp,AddCommGrpCat.comp_apply]
+    rw [L.obj.map_comp, AddCommGrpCat.comp_apply]
 
 def truncateFrame (d : ℕ) (w : RankFrame L p n U) : FullFrame L p d n U :=
-  ⟨_,w.property.1 d⟩
+  ⟨_, w.property.1 d⟩
 
 theorem frame_tail (e : Trivialization L U (Vectors p d n)) (w : RankFrame L p n U)
     (j : ℕ) (hj : d ≤ j) : w.val j = 0 := by
   have he := w.property.2 (𝟙 U) e j hj
-  rwa [op_id,L.obj.map_id,AddCommGrpCat.id_apply] at he
+  rwa [op_id, L.obj.map_id, AddCommGrpCat.id_apply] at he
 
 def padFrame [Fact p.Prime] (e : Trivialization L U (Vectors p d n))
     (w : FullFrame L p d n U) : RankFrame L p n U := by
-  let v : ℕ → Sections L U := fun j ↦ if h : j < d then w.val ⟨j,h⟩ else 0
-  refine ⟨v,?_,?_⟩
+  let v : ℕ → Sections L U := fun j ↦ if h : j < d then w.val ⟨j, h⟩ else 0
+  refine ⟨v, ?_, ?_⟩
   · intro k V a g m hv h
     obtain ⟨x⟩ := hv
     have hk := same_rank e g a (𝟙 V) x
     subst k
     apply w.property a g m ⟨x⟩
     intro j
-    simpa only [v,dite_eq_left j.isLt] using h j
+    simpa only [v, dite_eq_left j.isLt] using h j
   · intro V a k g j hj
     rcases isEmpty_or_nonempty (space V).obj with hv | hv
     · exact (empty_section (forget_sheaf L) V).unique True.intro True.intro
     have hk := same_rank e g a (𝟙 V) hv.some
-    rw [show v j = 0 from dite_eq_right (by omega),map_zero]
+    rw [show v j = 0 from dite_eq_right (by omega), map_zero]
 
 def rankEquiv [Fact p.Prime] (e : Trivialization L U (Vectors p d n)) :
     RankFrame L p n U ≃ FullFrame L p d n U where
@@ -95,7 +95,7 @@ def rankEquiv [Fact p.Prime] (e : Trivialization L U (Vectors p d n)) :
     · exact (frame_tail e w _ (by omega)).symm
   right_inv w := by
     refine Subtype.ext <| funext fun j ↦ ?_
-    change (if h : j.val < d then w.val ⟨j.val,h⟩ else 0) = _
+    change (if h : j.val < d then w.val ⟨j.val, h⟩ else 0) = _
     rw [dite_eq_left j.isLt]
 
 def rankLabels [Fact p.Prime] (e : Trivialization L U (Vectors p d n)) :
@@ -125,8 +125,8 @@ theorem rank_sheaf (L : AbSheaf (S := S)) (p n : ℕ) :
       apply (show RankFrame L p n Z from x (b ≫ f) h').property.1 d (𝟙 _) (e.pull b) m hz
       intro j
       change L.obj.map (𝟙 Z).op ((show RankFrame L p n Z from x (b ≫ f) h').val j) = _
-      rw [← h j (b ≫ f) h',op_id,L.obj.map_id,AddCommGrpCat.id_apply,op_comp,L.obj.map_comp,
-        AddCommGrpCat.comp_apply,hm j,e.section_natural,Category.comp_id]
+      rw [← h j (b ≫ f) h', op_id, L.obj.map_id, AddCommGrpCat.id_apply, op_comp, L.obj.map_comp,
+        AddCommGrpCat.comp_apply, hm j, e.section_natural, Category.comp_id]
       change e.sectionMap b _ = e.sectionMap (𝟙 Z ≫ b) _
       rw [Category.id_comp]
     · intro V f d e j hj
@@ -134,14 +134,13 @@ theorem rank_sheaf (L : AbSheaf (S := S)) (p n : ℕ) :
       intro Z b hb
       have h' : D (b ≫ f) := hb
       change L.obj.map b.op (L.obj.map f.op (w j)) = L.obj.map b.op 0
-      rw [map_zero,← AddCommGrpCat.comp_apply,← Functor.map_comp,← op_comp,h j _ h']
+      rw [map_zero, ← AddCommGrpCat.comp_apply, ← Functor.map_comp, ← op_comp, h j _ h']
       exact frame_tail (e.pull b) (show RankFrame L p n Z from x (b ≫ f) h') j hj
-  refine ⟨⟨w,he⟩,fun V f hf ↦ Subtype.ext (funext fun j ↦ h j f hf),?_⟩
+  refine ⟨⟨w, he⟩, fun V f hf ↦ Subtype.ext (funext fun j ↦ h j f hf), ?_⟩
   intro t ht
   refine Subtype.ext <| funext fun j ↦ ((forget_sheaf L) D hd).isSeparatedFor.ext ?_
   intro V f hf
   exact (congrArg (fun w : RankFrame L p n V ↦ w.val j) (ht f hf)).trans (h j f hf).symm
-
 
 end ScottishEighteen.Affinoid.Site
 end

@@ -38,49 +38,49 @@ omit [IsUniformAddGroup A] [CompleteSpace A] [T2Space A] in
 theorem strict_over_cuts {z : A} (hs' : Splits z) (hp' : Propagates z) (g : R) (fs : List R) :
     Cuts (P := P) (powerBoundedSubring A) (StrictOver z g fs) := by
   intro U c a b _ hdiv hbound left right both D _ _ _ _ _ _ _ _ σ hc ht hx
-  obtain ⟨hs,_⟩ := realize (σ := σ) (T := U.num) (s := U.den) hx
+  obtain ⟨hs, _⟩ := realize (σ := σ) (T := U.num) (s := U.den) hx
   have hb := isUnit_of_dvd_unit (map_dvd σ hdiv) hs
   let f := σ a * (↑hb.unit⁻¹ : D)
   have he : σ a = σ b * f := by
     unfold f
-    rw [mul_left_comm,hb.mul_val_inv,mul_one]
-  obtain ⟨B,C,E,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,
-    l,r,p,q,H,htl,htr,htp,hl,⟨y,hy,hy'⟩,hp,⟨z,hz,hz'⟩⟩ := strict_laurent hs' hp' σ hc ht f
-  obtain ⟨el,er,eo⟩ := domains (powerBoundedSubring A) hbound a
+    rw [mul_left_comm, hb.mul_val_inv, mul_one]
+  obtain ⟨B, C, E, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+    l, r, p, q, H, htl, htr, htp, hl, ⟨y, hy, hy'⟩, hp, ⟨z, hz, hz'⟩⟩ :=
+    strict_laurent hs' hp' σ hc ht f
+  obtain ⟨el, er, eo⟩ := domains (powerBoundedSubring A) hbound a
   have low {Z : Type} [CommRing Z] [TopologicalSpace Z] [IsTopologicalRing Z] [IsTateRing Z]
       {τ : D →+* Z} (ht : Continuous τ) (h : IsPowerBounded (τ f)) (x) :
       let v := pull (σ := τ.comp σ) (ht.comp hc) x
       v.val.valuation a ≤ v.val.valuation b :=
     pull_le (σ := τ.comp σ) (ht.comp hc)
-      ⟨τ f,h,by simp only [RingHom.comp_apply,he,map_mul]⟩ x
+      ⟨τ f, h, by simp only [RingHom.comp_apply, he, map_mul]⟩ x
   have high {Z : Type} [CommRing Z] [TopologicalSpace Z] [IsTopologicalRing Z] [IsTateRing Z]
       {τ : D →+* Z} (ht : Continuous τ) {w : Z} (hu : τ f * w = 1)
       (h : IsPowerBounded w) (x) :
       let v := pull (σ := τ.comp σ) (ht.comp hc) x
       v.val.valuation b ≤ v.val.valuation a :=
     pull_le (σ := τ.comp σ) (ht.comp hc)
-      ⟨w,h,by simp only [RingHom.comp_apply,he,map_mul,mul_assoc,hu,mul_one]⟩ x
+      ⟨w, h, by simp only [RingHom.comp_apply, he, map_mul, mul_assoc, hu, mul_one]⟩ x
   apply descend σ g fs H
   · apply left B (l.comp σ) (H.cl.comp hc) htl
     intro x
     rw [el]
-    exact ⟨comap_mem_comp H.cl hx x,low H.cl hl x⟩
+    exact ⟨comap_mem_comp H.cl hx x, low H.cl hl x⟩
   · apply right C (r.comp σ) (H.cr.comp hc) htr
     intro x
     rw [er]
-    exact ⟨comap_mem_comp H.cr hx x,high H.cr hy hy' x⟩
+    exact ⟨comap_mem_comp H.cr hx x, high H.cr hy hy' x⟩
   apply both E (p.comp (l.comp σ)) (H.cp.comp (H.cl.comp hc)) htp
   intro x
   rw [eo]
   have hpl : Continuous (p.comp l) := H.cp.comp H.cl
-  exact ⟨comap_mem_comp hpl hx x,le_antisymm (low hpl hp x) (high hpl hz hz' x)⟩
+  exact ⟨comap_mem_comp hpl hx x, le_antisymm (low hpl hp x) (high hpl hz hz' x)⟩
 
 variable [TopologicalSpace R] [IsTopologicalRing R] [IsTateRing R] [IsModuleTopology A R]
 
-
 variable {z : A} {d : ℕ} {t : R} (b : Module.Basis (Fin d) A R)
     (hb : ∀ i, b i = t ^ i.val) (ht : t ^ d = algebraMap A R z)
-    (hdec : ∀ f : R, ∃ a b, f = algebraMap A R a + t*b)
+    (hdec : ∀ f : R, ∃ a b, f = algebraMap A R a + t * b)
     (hd : IsUnit (d : A)) (hd' : d ≠ 0)
 
 include hb ht hdec hd hd' in
@@ -100,11 +100,11 @@ theorem strict_local (P : PairOfDefinition A) {q : A} (hq : IsUnit q)
         (∀ y, pull (σ := φ.comp (algebraMap A R)) (hφ.comp hA) y ∈ U) →
         Steps g (algebraMap A R q :: fs) φ) := by
     by_cases hx : x.val.valuation z = 0
-    · obtain ⟨U,ho,hu,hU⟩ := branch_steps hA hd' ht hx hdec hq g fs
-      exact ⟨U,ho,hu,.inr hU⟩
-    · exact ⟨_,disc_open z z,disc_mem hx le_rfl,.inl rfl⟩
-  obtain ⟨U,ho,hu,hU⟩ := h
-  refine ⟨U,ho,hu,?_⟩
+    · obtain ⟨U, ho, hu, hU⟩ := branch_steps hA hd' ht hx hdec hq g fs
+      exact ⟨U, ho, hu, .inr hU⟩
+    · exact ⟨_, disc_open z z, disc_mem hx le_rfl, .inl rfl⟩
+  obtain ⟨U, ho, hu, hU⟩ := h
+  refine ⟨U, ho, hu, ?_⟩
   intro V hv D _ _ _ _ _ _ _ _ σ hc hs him
   let := σ.toAlgebra
   let := moduleTopology D (D ⊗[A] R)
@@ -127,21 +127,21 @@ theorem strict_local (P : PairOfDefinition A) {q : A} (hq : IsUnit q)
     apply IsModuleTopology.continuous_of_ringHom (R := A)
     rw [hcomm]
     exact (continuous_algebraMap D _).comp hc
-  rcases hU with rfl|hU
+  rcases hU with rfl | hU
   · have hu := (disc_realize (a := z) (c := z) σ hc (fun y ↦ hv (him y))).1
     have : Algebra.Etale D (D ⊗[A] R) := etale_tensor b hb ht D hd hu
     have he := etale_steps (hq.map σ) (φ g) (fs.map φ)
     have eq : φ (algebraMap A R q) = algebraMap D (D ⊗[A] R) (σ q) :=
       DFunLike.congr_fun hcomm q
     apply (Graph.steps_map_iff φ (RingHom.id _) g (algebraMap A R q :: fs)).mp
-    rw [List.map_cons,eq]
+    rw [List.map_cons, eq]
     exact he
   · apply hU _ φ hφ
     intro y
     have he : pull (σ := φ.comp (algebraMap A R)) (hφ.comp hA) y =
         pull hc (pull (continuous_algebraMap D _) y) := by
       apply Subtype.ext
-      rw [pull_val,hcomm,comap_comp,pull_val,pull_val,Function.comp_apply]
+      rw [pull_val, hcomm, comap_comp, pull_val, pull_val, Function.comp_apply]
     rw [he]
     exact hv (him _)
 
@@ -155,13 +155,13 @@ theorem strict_global [Nontrivial A] [IsStablyUniform A] (hs : Splits z) (hp : P
     by_contra hn
     have hm (y : spa Ap) : comap (RingHom.id A) y.val ∈ rationalSubset Ap ∅ 0 :=
       (hn ⟨y⟩).elim
-    obtain ⟨hz,_⟩ := realize hm
+    obtain ⟨hz, _⟩ := realize hm
     exact hz.ne_zero rfl
   choose V ho hu h using strict_local b hb ht hdec hd hd' P hq g fs
-  have hc : ⋃ i, V i = Set.univ := Set.eq_univ_of_forall fun x ↦ Set.mem_iUnion.mpr ⟨x,hu x⟩
+  have hc : ⋃ i, V i = Set.univ := Set.eq_univ_of_forall fun x ↦ Set.mem_iUnion.mpr ⟨x, hu x⟩
   have h' := LaurentTree.global (P := P) Ap V ho hc (StrictOver z g (algebraMap A R q :: fs))
     (strict_over_cuts hs hp _ _) (fun W _ i ↦ h i W)
-  apply h' A (RingHom.id A) continuous_id ⟨hi,Ideal.Quotient.mk_surjective.denseRange⟩
+  apply h' A (RingHom.id A) continuous_id ⟨hi, Ideal.Quotient.mk_surjective.denseRange⟩
   intro x
   rw [domain_trivial]
   exact Set.mem_univ _
@@ -176,11 +176,11 @@ theorem stable_basis {R : Type} [CommRing R] [Algebra A R] [Module.Finite A R]
     [Module.Projective A R] [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R]
     [IsTateRing R] [IsModuleTopology A R] {d : ℕ} {t : R} (b : Module.Basis (Fin d) A R)
     (hb : ∀ i, b i = t ^ i.val) (ht : t ^ d = algebraMap A R z)
-    (hdec : ∀ f : R, ∃ a b, f = algebraMap A R a + t*b)
+    (hdec : ∀ f : R, ∃ a b, f = algebraMap A R a + t * b)
     (hd : IsUnit (d : A)) (hd' : d ≠ 0) (hs : Splits z) (hp : Propagates z)
     (hz : IsInducing (fun a : A ↦ z * a)) : IsStablyUniform R := by
   have : ContinuousSMul A R := IsModuleTopology.toContinuousSMul A R
-  obtain ⟨ϖ,hϖ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
+  obtain ⟨ϖ, hϖ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
   let := moduleTopology A (A ⊗[A] R)
   have : IsModuleTopology A (A ⊗[A] R) := ⟨rfl⟩
   have := IsModuleTopology.isTopologicalRing A (A ⊗[A] R)
@@ -193,7 +193,7 @@ theorem stable_basis {R : Type} [CommRing R] [Algebra A R] [Module.Finite A R]
     have hm : Continuous e := IsModuleTopology.continuous_of_linearMap e.toLinearMap
     have hn : Continuous e.symm := IsModuleTopology.continuous_of_linearMap e.symm.toLinearMap
     have he : IsInducing e.symm := (show R ≃ₜ A ⊗[A] R from
-      ⟨e.symm.toEquiv,hn,hm⟩).isInducing
+      ⟨e.symm.toEquiv, hn, hm⟩).isInducing
     exact AddMonoidHom.isUniformInducing_of_isInducing (f := rightIn A R A) he
   have hden : DenseRange (rightIn A R A) := e.symm.surjective.denseRange
   apply Graph.stable_of_steps _ hi hden (hϖ.map (continuous_algebraMap A R))
@@ -204,19 +204,19 @@ theorem stable_basis {R : Type} [CommRing R] [Algebra A R] [Module.Finite A R]
 open Polynomial in
 /-- Stable uniformity for the actual root extension, assuming the two
 divisor properties and strictness of multiplication on the base. -/
-theorem stable (p : ℕ) (hd : IsUnit ((p+1 : ℕ) : A))
+theorem stable (p : ℕ) (hd : IsUnit ((p + 1 : ℕ) : A))
     (hz : IsInducing (fun a : A ↦ z * a)) (hs : Splits z) (hp : Propagates z) :
     IsStablyUniform (Ramified p z) := by
-  refine stable_basis (AdjoinRoot.basisXPowSubC (p+1) z)
-    (AdjoinRoot.basisXPowSubC_apply (p+1) z) (relation p z) ?_ hd
+  refine stable_basis (AdjoinRoot.basisXPowSubC (p + 1) z)
+    (AdjoinRoot.basisXPowSubC_apply (p + 1) z) (relation p z) ?_ hd
     (Nat.succ_ne_zero p) hs hp hz
   intro f
-  obtain ⟨F,rfl⟩ := AdjoinRoot.mk_surjective f
-  refine ⟨F.coeff 0,AdjoinRoot.mk _ F.divX,?_⟩
-  let m := AdjoinRoot.mk (X^(p+1) - C z)
+  obtain ⟨F, rfl⟩ := AdjoinRoot.mk_surjective f
+  refine ⟨F.coeff 0, AdjoinRoot.mk _ F.divX, ?_⟩
+  let m := AdjoinRoot.mk (X ^ (p + 1) - C z)
   calc
-    m F = m (X*F.divX + C (F.coeff 0)) := congrArg m F.X_mul_divX_add.symm
-    _ = _ := by rw [map_add,map_mul]; exact add_comm _ _
+    m F = m (X * F.divX + C (F.coeff 0)) := congrArg m F.X_mul_divX_add.symm
+    _ = _ := by rw [map_add, map_mul]; exact add_comm _ _
 
 end ScottishTwentyOne.TameRoot
 end

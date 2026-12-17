@@ -52,13 +52,13 @@ def scalarModel (hφ : ∀ a ≠ 0, ‖φ a‖ = 1) : Subring R where
     exact ⟨-a, by rwa [map_neg, neg_sub_neg, norm_sub_rev]⟩
   add_mem' := by
     rintro x y ⟨a, ha⟩ ⟨b, hb⟩
-    refine ⟨a+b, ?_⟩
+    refine ⟨a + b, ?_⟩
     rw [map_add, add_sub_add_comm]
     exact (norm_add_le_max _ _).trans_lt (max_lt ha hb)
   mul_mem' := by
     rintro x y ⟨a, ha⟩ ⟨b, hb⟩
-    refine ⟨a*b, ?_⟩
-    rw [map_mul, ← sub_add_sub_cancel (x*y) (x*φ b) (φ a * φ b), ← mul_sub, ← sub_mul]
+    refine ⟨a * b, ?_⟩
+    rw [map_mul, ← sub_add_sub_cancel (x * y) (x * φ b) (φ a * φ b), ← mul_sub, ← sub_mul]
     have hx := coeff_le hφ (x := x) ⟨a, ha⟩
     have hy := coeff_le hφ (x := φ b) ⟨b, by simp⟩
     exact (norm_add_le_max _ _).trans_lt (max_lt
@@ -87,15 +87,16 @@ theorem coeff_triangular [Finite σ] [NormOneClass R] (S : Subring R) (f : Extra
     (hf : ∀ i, coeff i f.val ∈ S) (α : σ → ℕ) (hα : ∀ i, α i ≠ 0)
     (i : Option σ →₀ ℕ) :
     coeff i (restrictedTriangularEquiv α hα f).val ∈ S := by
-  have ht := hasSubst_coe (constantCoeff_triangularFamily hα (1:R))
-  rw [coe_restrictedTriangularEquiv, coeff_subst ht, finsum_eq_sum _ (coeff_subst_finite ht f.val i)]
+  have ht := hasSubst_coe (constantCoeff_triangularFamily hα (1 : R))
+  rw [coe_restrictedTriangularEquiv, coeff_subst ht, finsum_eq_sum _
+    (coeff_subst_finite ht f.val i)]
   refine S.sum_mem fun j _ ↦ S.mul_mem (hf j) ?_
   rw [← MvPolynomial.coe_finsuppProd_pow, MvPolynomial.coeff_coe]
-  have hm (x : Option σ) : MvPolynomial.map S.subtype (triangularFamily α (1:S) x) =
-      triangularFamily α (1:R) x := by
+  have hm (x : Option σ) : MvPolynomial.map S.subtype (triangularFamily α (1 : S) x) =
+      triangularFamily α (1 : R) x := by
     cases x <;> simp
-  have he : MvPolynomial.map S.subtype (j.prod fun x n ↦ triangularFamily α (1:S) x ^ n) =
-      (j.prod fun x n ↦ triangularFamily α (1:R) x ^ n) := by
+  have he : MvPolynomial.map S.subtype (j.prod fun x n ↦ triangularFamily α (1 : S) x ^ n) =
+      (j.prod fun x n ↦ triangularFamily α (1 : R) x ^ n) := by
     simp only [Finsupp.prod, map_prod, map_pow, hm]
   rw [← he, MvPolynomial.coeff_map]
   exact Subtype.property _
@@ -124,7 +125,8 @@ theorem distinguish [Finite σ] [NormOneClass R] (hφ : ∀ a ≠ 0, ‖φ a‖ 
       PowerSeries.IsMulDistinguished 1 s (restrictedOptionEquiv
         (restrictedTriangularEquiv α hα f) : PowerSeries Tate) := by
   obtain ⟨α, hα, s, a, ha, hd, he⟩ :=
-    exists_restrictedTriangularEquiv_isDistinguished f (norm_ne_zero_iff.mp (hn.trans_ne one_ne_zero))
+    exists_restrictedTriangularEquiv_isDistinguished f
+    (norm_ne_zero_iff.mp (hn.trans_ne one_ne_zero))
   rw [hn] at ha he
   have hmem : a ∈ scalarModel hφ := by
     refine constant_model hφ _ ?_ he
@@ -180,7 +182,8 @@ theorem noetherian_one [IsNoetherianRing R]
     (R := R) (c := 1) (s := s) (g := Huber.restrictedMvPowerSeriesSubringOneEquiv f) h zero_lt_one
   have hfin := finite_algebra hf
   apply noetherian (A := R)
-  exact transfer (RingEquiv.refl R) (Huber.restrictedMvPowerSeriesSubringOneEquiv (R := R)) f (Ideal.span {f})
+  exact transfer (RingEquiv.refl R) (Huber.restrictedMvPowerSeriesSubringOneEquiv (R := R)) f
+    (Ideal.span {f})
     (Ideal.subset_span (Set.mem_singleton _)) hfin
 
 omit [CompleteSpace R] in
@@ -230,23 +233,23 @@ variable {n : ℕ}
 
 /-- Renumber the first variable as the separated variable. -/
 def split (R : Type*) [NormedCommRing R] [IsUltrametricDist R] (n : ℕ) :
-    restrictedMvPowerSeriesSubring (n+1) R ≃+*
+    restrictedMvPowerSeriesSubring (n + 1) R ≃+*
       IsRestricted.subring (R := R) (fun _ : Option (Fin n) ↦ 1) :=
-  (gauss R (n+1)).trans (IsRestricted.renameAlgEquiv (finSuccEquiv n) (fun _ ↦ 1)).toRingEquiv
+  (gauss R (n + 1)).trans (IsRestricted.renameAlgEquiv (finSuccEquiv n) (fun _ ↦ 1)).toRingEquiv
 
 omit [CompleteSpace R] in
-theorem coeff_split (f : restrictedMvPowerSeriesSubring (n+1) R)
+theorem coeff_split (f : restrictedMvPowerSeriesSubring (n + 1) R)
     (i : Option (Fin n) →₀ ℕ) :
     coeff i (split R n f).val = coeff (i.equivMapDomain (finSuccEquiv n).symm) f.val :=
-  IsRestricted.coeff_renameAlgEquiv (finSuccEquiv n) (fun _ ↦ 1) (gauss R (n+1) f) i
+  IsRestricted.coeff_renameAlgEquiv (finSuccEquiv n) (fun _ ↦ 1) (gauss R (n + 1) f) i
 
 /-- Finiteness over one fewer variable in the Huber restricted series ring.
 The normalized element may be any member of the ideal. In particular the
 argument applies to a normalized multiple of a power of a generator. -/
 theorem finite (hφ : ∀ a ≠ 0, ‖φ a‖ = 1)
-    (f : restrictedMvPowerSeriesSubring (n+1) R)
+    (f : restrictedMvPowerSeriesSubring (n + 1) R)
     (hc : ∀ i, ∃ a : k, ‖coeff i f.val - φ a‖ < 1) (hu : ∃ i, ‖coeff i f.val‖ = 1)
-    (I : Ideal ↥(restrictedMvPowerSeriesSubring (n+1) R)) (hf : f ∈ I) :
+    (I : Ideal ↥(restrictedMvPowerSeriesSubring (n + 1) R)) (hf : f ∈ I) :
     ∃ h : restrictedMvPowerSeriesSubring n R →+* (_ ⧸ I), h.Finite := by
   have : NormOneClass R := ⟨by simpa using hφ 1 one_ne_zero⟩
   apply transfer (gauss R n) (split R n) f I hf
@@ -260,9 +263,9 @@ theorem finite (hφ : ∀ a ≠ 0, ‖φ a‖ = 1)
     Finsupp.equivMapDomain_refl] using hi
 
 theorem noetherian_quotient [IsNoetherianRing ↥(restrictedMvPowerSeriesSubring n R)]
-    (hφ : ∀ a ≠ 0, ‖φ a‖ = 1) (f : restrictedMvPowerSeriesSubring (n+1) R)
+    (hφ : ∀ a ≠ 0, ‖φ a‖ = 1) (f : restrictedMvPowerSeriesSubring (n + 1) R)
     (hc : ∀ i, ∃ a : k, ‖coeff i f.val - φ a‖ < 1) (hu : ∃ i, ‖coeff i f.val‖ = 1)
-    (I : Ideal ↥(restrictedMvPowerSeriesSubring (n+1) R)) (hf : f ∈ I) :
+    (I : Ideal ↥(restrictedMvPowerSeriesSubring (n + 1) R)) (hf : f ∈ I) :
     IsNoetherianRing (_ ⧸ I) :=
   noetherian (finite hφ f hc hu I hf)
 
@@ -275,29 +278,29 @@ omit [CompleteSpace R] in
 coefficients to their p-th powers. -/
 theorem coeff_dilate (u : R) (g : restrictedMvPowerSeriesSubring n R)
     (d : Fin n →₀ ℕ) :
-    coeff (p • d) (algebraMap R _ u * g^p : restrictedMvPowerSeriesSubring n R).val =
-      u * (coeff d g.val)^p := by
-  change coeff _ (C u * g.val^p) = _
+    coeff (p • d) (algebraMap R _ u * g ^ p : restrictedMvPowerSeriesSubring n R).val =
+      u * (coeff d g.val) ^ p := by
+  change coeff _ (C u * g.val ^ p) = _
   rw [coeff_C_mul, ← map_frobenius_expand p (Fact.out : p.Prime).ne_zero, coeff_map,
     coeff_expand_smul, frobenius_def]
 
 omit [CompleteSpace R] in
 theorem coeff_dilate_zero (u : R) (g : restrictedMvPowerSeriesSubring n R)
     (d : Fin n →₀ ℕ) {i : Fin n} (hi : ¬ p ∣ d i) :
-    coeff d (algebraMap R _ u * g^p : restrictedMvPowerSeriesSubring n R).val = 0 := by
-  change coeff _ (C u * g.val^p) = _
+    coeff d (algebraMap R _ u * g ^ p : restrictedMvPowerSeriesSubring n R).val = 0 := by
+  change coeff _ (C u * g.val ^ p) = _
   rw [coeff_C_mul, ← map_frobenius_expand p (Fact.out : p.Prime).ne_zero, coeff_map,
     coeff_expand_of_not_dvd _ _ _ hi, map_zero, mul_zero]
 
 /-- In characteristic p it suffices to normalize the p-th powers of the
 individual coefficients. The multiplier need not be invertible. -/
 theorem finite_of_pow (hφ : ∀ a ≠ 0, ‖φ a‖ = 1)
-    (g : restrictedMvPowerSeriesSubring (n+1) R) (u : R)
-    (hc : ∀ i, ∃ a : k, ‖u * (coeff i g.val)^p - φ a‖ < 1)
-    (hu : ∃ i, ‖u * (coeff i g.val)^p‖ = 1) :
+    (g : restrictedMvPowerSeriesSubring (n + 1) R) (u : R)
+    (hc : ∀ i, ∃ a : k, ‖u * (coeff i g.val) ^ p - φ a‖ < 1)
+    (hu : ∃ i, ‖u * (coeff i g.val) ^ p‖ = 1) :
     ∃ h : restrictedMvPowerSeriesSubring n R →+*
-      (↥(restrictedMvPowerSeriesSubring (n+1) R) ⧸ Ideal.span {g}), h.Finite := by
-  apply finite hφ (algebraMap R _ u * g^p)
+      (↥(restrictedMvPowerSeriesSubring (n + 1) R) ⧸ Ideal.span {g}), h.Finite := by
+  apply finite hφ (algebraMap R _ u * g ^ p)
   · intro d
     by_cases hd : ∀ i, p ∣ d i
     · let m := d.mapRange (fun n ↦ n / p) (Nat.zero_div p)
@@ -305,7 +308,8 @@ theorem finite_of_pow (hφ : ∀ a ≠ 0, ‖φ a‖ = 1)
       rw [← he, coeff_dilate]
       exact hc _
     obtain ⟨i, hi⟩ := not_forall.mp hd
-    exact ⟨0, by rw [coeff_dilate_zero _ _ _ _ hi, map_zero, sub_zero, norm_zero]; exact zero_lt_one⟩
+    exact ⟨0, by rw [coeff_dilate_zero _ _ _ _ hi, map_zero, sub_zero,
+                   norm_zero]; exact zero_lt_one⟩
   · obtain ⟨i, hi⟩ := hu
     exact ⟨p • i, by rwa [coeff_dilate]⟩
   · apply Ideal.mul_mem_left
@@ -313,10 +317,10 @@ theorem finite_of_pow (hφ : ∀ a ≠ 0, ‖φ a‖ = 1)
       (Fact.out : p.Prime).pos
 
 theorem noetherian_of_pow [IsNoetherianRing ↥(restrictedMvPowerSeriesSubring n R)]
-    (hφ : ∀ a ≠ 0, ‖φ a‖ = 1) (g : restrictedMvPowerSeriesSubring (n+1) R) (u : R)
-    (hc : ∀ i, ∃ a : k, ‖u * (coeff i g.val)^p - φ a‖ < 1)
-    (hu : ∃ i, ‖u * (coeff i g.val)^p‖ = 1) :
-    IsNoetherianRing (↥(restrictedMvPowerSeriesSubring (n+1) R) ⧸ Ideal.span {g}) :=
+    (hφ : ∀ a ≠ 0, ‖φ a‖ = 1) (g : restrictedMvPowerSeriesSubring (n + 1) R) (u : R)
+    (hc : ∀ i, ∃ a : k, ‖u * (coeff i g.val) ^ p - φ a‖ < 1)
+    (hu : ∃ i, ‖u * (coeff i g.val) ^ p‖ = 1) :
+    IsNoetherianRing (↥(restrictedMvPowerSeriesSubring (n + 1) R) ⧸ Ideal.span {g}) :=
   noetherian (finite_of_pow p hφ g u hc hu)
 
 end Frobenius

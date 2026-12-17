@@ -65,10 +65,10 @@ variable (F : Type) [NontriviallyNormedField F] [IsUltrametricDist F] [CompleteS
     [CharP F p] [IsPerfectoidField p F]
 
 def profinite (T : Type) [TopologicalSpace T] [CompactSpace T] : Aff p where
-  R := C(T,F)
+  R := C(T, F)
   perf := perfectoid F T p
-  zero := by rw [← map_natCast (algebraMap F C(T,F)), CharP.cast_eq_zero F p,map_zero]
-  integral := pair C(T,F)
+  zero := by rw [← map_natCast (algebraMap F C(T, F)), CharP.cast_eq_zero F p, map_zero]
+  integral := pair C(T, F)
   sheafy := ProfiniteChart.sheafy F p T
 
 abbrev closed (S : Set ℕ) := profinite p F (piece S)
@@ -78,11 +78,11 @@ def inc (S : Set ℕ) : closed p F S ⟶ profinite p F K := probe F p S
 theorem range_principal (S : Set ℕ) (n : ℕ) :
     points F p K (pt n) ∈ Set.range ((underlying p).map (inc p F S)) ↔ n ∈ S := by
   constructor
-  · rintro ⟨x,hx⟩
-    obtain ⟨t,rfl⟩ := (points F p (piece S)).surjective x
+  · rintro ⟨x, hx⟩
+    obtain ⟨t, rfl⟩ := (points F p (piece S)).surjective x
     exact pt_piece.mp (show pt n ∈ piece S from
       (points F p K).injective ((probe_points F p S t).symm.trans hx) ▸ t.property)
-  · exact fun h ↦ ⟨_,probe_points F p S ⟨pt n,pt_piece.mpr h⟩⟩
+  · exact fun h ↦ ⟨_, probe_points F p S ⟨pt n, pt_piece.mpr h⟩⟩
 
 variable {J : GrothendieckTopology (Aff p)} (hJ : J ≤ vTopology p)
     (I : Sys) (hI : SupportIdeal I)

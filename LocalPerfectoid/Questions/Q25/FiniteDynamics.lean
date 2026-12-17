@@ -15,7 +15,6 @@ open Function Topology TopologicalSpace CategoryTheory PreAdicSpace UniformSpace
 open ScottishBook.Question26 LocalPerfectoid.Sparse LocalPerfectoid.ScottishBook.Step
 open Huber.PairOfDefinition Model Local Opposite Varying
 
-
 variable {Z : AdicSpace.{0}} (f : Z ⟶ Z) (hx : Z.IsLocallyNoetherianAnalytic)
     (hf : AdicSpace.IsFinite f)
 
@@ -42,15 +41,15 @@ involve elements of finite stages only. -/
 theorem problem25_compact [CompactSpace Z.obj] :
     (∃ (Y : PreAdicSpace.{0}) (T : PathCone f.hom Y), TildeCover T ∧ IsPerfectoidSpace p Y) ↔
       FiniteWindowCover f.hom p :=
-  finite_windows_iff f.hom p Z.property.isSheafy (HasParameters.of_field p S Q hQ g) (finite_towerCover f hx hf)
-
+  finite_windows_iff f.hom p Z.property.isSheafy (HasParameters.of_field p S Q hQ g)
+  (finite_towerCover f hx hf)
 
 include hx hf g
 
 theorem problem25_universal :
     (∃ (Y : PreAdicSpace.{0}) (T : PathCone f.hom Y), TildeCover T ∧ IsPerfectoidSpace p Y ∧
       ∀ (W : PreAdicSpace.{0}), IsPerfectoidSpace p W → ∀ L : ℕ → (W ⟶ Z.obj),
-        (∀ n, L (n+1) ≫ f.hom = L n) → ∃! k : W ⟶ Y, ∀ n, k ≫ T.level n = L n) ↔
+        (∀ n, L (n + 1) ≫ f.hom = L n) → ∃! k : W ⟶ Y, ∀ n, k ≫ T.level n = L n) ↔
       WindowTest f.hom p :=
   (universal_uniform_iff p f hx.isAnalytic).trans
     ((analytic_uniform_iff p f hx.isAnalytic).symm.trans (problem25 f hx hf p S Q hQ g))

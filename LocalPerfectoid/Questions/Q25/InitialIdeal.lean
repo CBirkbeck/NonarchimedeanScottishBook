@@ -33,18 +33,18 @@ omit [CompleteSpace K] [Fintype I] in
 /-- The reduction of a series is a relation just when its value has
 a representative strictly inside the unit ball. -/
 theorem mem_initialIdeal (x : T°) :
-    Disc.red x ∈ initialIdeal π ↔ ∃ y : T, ‖y‖ < 1 ∧ π y = π (x:T) := by
+    Disc.red x ∈ initialIdeal π ↔ ∃ y : T, ‖y‖ < 1 ∧ π y = π (x : T) := by
   rw [initialIdeal, Ideal.mem_map_iff_of_surjective _ Disc.red_surj]
   constructor
-  · rintro ⟨z,hz,he⟩
-    have hz' : π (z:T) = 0 := RingHom.mem_ker.mp hz
-    refine ⟨((x-z : T°):T), (Disc.red_zero_iff _).mp (by rw [map_sub, he, sub_self]), ?_⟩
-    change π ((x:T) - (z:T)) = _
+  · rintro ⟨z, hz, he⟩
+    have hz' : π (z : T) = 0 := RingHom.mem_ker.mp hz
+    refine ⟨((x - z : T°) : T), (Disc.red_zero_iff _).mp (by rw [map_sub, he, sub_self]), ?_⟩
+    change π ((x : T) - (z : T)) = _
     rw [map_sub, hz', sub_zero]
-  · rintro ⟨y,hy,h⟩
+  · rintro ⟨y, hy, h⟩
     let z : T° := ⟨y, mem_powerBoundedSubring.mpr (IsPowerBounded.of_norm_le_one hy.le)⟩
-    refine ⟨x-z, RingHom.mem_ker.mpr ?_, ?_⟩
-    · change π ((x:T)-y) = 0
+    refine ⟨x - z, RingHom.mem_ker.mpr ?_, ?_⟩
+    · change π ((x : T) - y) = 0
       rw [map_sub, h, sub_self]
     · rw [map_sub, (Disc.red_zero_iff z).mpr hy, sub_zero]
 
@@ -52,12 +52,12 @@ theorem mem_initialIdeal (x : T°) :
 that of a scalar of the ground field. -/
 theorem minimal_lift (hs : Surjective π) (x : A) :
     ∃ (y : T) (c : K), π y = x ∧ ‖c‖ = ‖y‖ ∧ ∀ z : T, π z = x → ‖y‖ ≤ ‖z‖ := by
-  obtain ⟨a,rfl⟩ := hs x
+  obtain ⟨a, rfl⟩ := hs x
   let J := RingHom.ker π.toRingHom
   let q := Ideal.Quotient.mk J a
-  obtain ⟨y,hy,hn⟩ := J.exists_mk_eq_and_norm_eq_isRestricted_subring q
-  obtain ⟨c,hc⟩ := J.exists_norm_eq_norm_quotient_isRestricted_subring q
-  refine ⟨y,c,?_,hc.trans hn.symm,?_⟩
+  obtain ⟨y, hy, hn⟩ := J.exists_mk_eq_and_norm_eq_isRestricted_subring q
+  obtain ⟨c, hc⟩ := J.exists_norm_eq_norm_quotient_isRestricted_subring q
+  refine ⟨y, c, ?_, hc.trans hn.symm, ?_⟩
   · apply sub_eq_zero.mp
     rw [← map_sub]
     exact RingHom.mem_ker.mp (Ideal.Quotient.eq.mp hy)
@@ -70,28 +70,29 @@ theorem minimal_lift (hs : Surjective π) (x : A) :
 section Normed
 
 variable {B : Type} [NormedCommRing B] [NormedAlgebra K B] [IsUltrametricDist B]
-    [CompleteSpace B] (hB : IsAffinoidAlgebra K B) (q : ↥(Disc.Tate I K) →ₐ[K] B) (hs : Surjective q)
+    [CompleteSpace B] (hB : IsAffinoidAlgebra K B) (q : ↥(Disc.Tate I K) →ₐ[K] B)
+      (hs : Surjective q)
 
 include hB hs in
-theorem image_nilpotent (x : T°) (hx : IsTopologicallyNilpotent (q (x:T))) :
+theorem image_nilpotent (x : T°) (hx : IsTopologicallyNilpotent (q (x : T))) :
     Disc.red x ∈ (initialIdeal q).radical := by
   have := (isAffinoidAlgebra_tate (K := K) (σ := I)).isNoetherianRing
   have hopen := (hB.isOpenQuotientMap q hs).isOpenMap
-  have hU : q '' {z : T | ‖z‖ < 1} ∈ 𝓝 (0:B) :=
+  have hU : q '' {z : T | ‖z‖ < 1} ∈ 𝓝 (0 : B) :=
     (hopen _ (isOpen_lt continuous_norm continuous_const)).mem_nhds
       ⟨0, by simp, map_zero q⟩
-  obtain ⟨n,z,hz,he⟩ := (show Tendsto (q (x:T) ^ · : ℕ → B) atTop (𝓝 0) from hx).eventually
+  obtain ⟨n, z, hz, he⟩ := (show Tendsto (q (x : T) ^ · : ℕ → B) atTop (𝓝 0) from hx).eventually
     (eventually_mem_set.mpr hU) |>.exists
   refine ⟨n, ?_⟩
   rw [← map_pow]
-  exact (mem_initialIdeal q _).mpr ⟨z,hz, by rw [Subring.coe_pow, map_pow, he]⟩
+  exact (mem_initialIdeal q _).mpr ⟨z, hz, by rw [Subring.coe_pow, map_pow, he]⟩
 
 include hB hs in
 /-- If the polynomial initial ideal is radical, the quotient map
 lifts every power-bounded element to a series of norm at most one. -/
 theorem distinguished (h : (initialIdeal q).IsRadical) (x : B)
     (hx : supSeminorm K x ≤ 1) : ∃ y : T, ‖y‖ ≤ 1 ∧ q y = x := by
-  obtain ⟨y,c,hy,hc,hmin⟩ := minimal_lift q hs x
+  obtain ⟨y, c, hy, hc, hmin⟩ := minimal_lift q hs x
   refine ⟨y, ?_, hy⟩
   by_contra! hn
   have hc' : 1 < ‖c‖ := hn.trans_eq hc.symm
@@ -99,11 +100,11 @@ theorem distinguished (h : (initialIdeal q).IsRadical) (x : B)
   have hcy : ‖c⁻¹ • y‖ ≤ 1 := by
     rw [norm_smul, norm_inv, ← hc, inv_mul_cancel₀ (norm_ne_zero_iff.mpr hc0)]
   let z : T° := ⟨c⁻¹ • y, mem_powerBoundedSubring.mpr (IsPowerBounded.of_norm_le_one hcy)⟩
-  have he : q (z:T) = c⁻¹ • x := (map_smul q c⁻¹ y).trans (congrArg _ hy)
-  have hz : IsTopologicallyNilpotent (q (z:T)) := by
+  have he : q (z : T) = c⁻¹ • x := (map_smul q c⁻¹ y).trans (congrArg _ hy)
+  have hz : IsTopologicallyNilpotent (q (z : T)) := by
     rw [hB.isTopologicallyNilpotent_iff_supSeminorm_lt_one, he, supSeminorm_smul, norm_inv]
     exact (mul_le_of_le_one_right (by positivity) hx).trans_lt (inv_lt_one_of_one_lt₀ hc')
-  obtain ⟨a,ha,ha'⟩ := (mem_initialIdeal q z).mp (h (image_nilpotent hB q hs z hz))
+  obtain ⟨a, ha, ha'⟩ := (mem_initialIdeal q z).mp (h (image_nilpotent hB q hs z hz))
   have hle := hmin (c • a) (by rw [map_smul, ha', he, smul_inv_smul₀ hc0])
   rw [norm_smul, ← hc] at hle
   exact (mul_lt_of_lt_one_right (zero_lt_one.trans hc') ha).not_ge hle

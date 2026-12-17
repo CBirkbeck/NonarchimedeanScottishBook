@@ -1682,7 +1682,7 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishNine.Analytic.tate_induction
 #print axioms ScottishNine.Analytic.strict_quotient
 #print axioms ScottishNine.Analytic.Syzygy.step
-#print axioms ScottishNine.Analytic.graph_good.descend
+#print axioms ScottishNine.Analytic.GraphGood.descend
 #print axioms ScottishNine.Analytic.split_variable
 #print axioms ScottishNine.Analytic.scalar_dvd
 #print axioms ScottishNine.Analytic.eliminate
@@ -2187,7 +2187,7 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 
 #print axioms ScottishEighteen.Frames.kernel_iff_frames
 #print axioms ScottishSixteen.Support.Orbit.involution_colimit
-#print axioms ScottishSixteen.Support.Orbit.involution_iso
+#print axioms ScottishSixteen.Support.Orbit.involutionIso
 #print axioms ScottishSixteen.Support.Orbit.Outcomes.transfer
 #print axioms ScottishSixteen.Support.Orbit.involution_outcomes
 #print axioms ScottishSixteen.Support.Orbit.cyclic_faithful
@@ -2230,9 +2230,9 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishForty.GoodReduction.fibre
 #print axioms ScottishForty.GoodReduction.smooth_tower
 #print axioms ScottishThirty.Annulus.graph_pow_norm
-#print axioms ScottishThirty.Annulus.uniformization_equiv
-#print axioms ScottishThirty.Annulus.uniformization_equiv_homeomorph
-#print axioms ScottishThirty.Annulus.uniformization_equiv_apply
+#print axioms ScottishThirty.Annulus.uniformizationEquiv
+#print axioms ScottishThirty.Annulus.uniformizationEquiv_homeomorph
+#print axioms ScottishThirty.Annulus.uniformizationEquiv_apply
 #print axioms ScottishThirty.Annulus.ordinary_model
 #print axioms ScottishThirty.Annulus.ordinary_stalk_field
 #print axioms ScottishForty.GoodReduction.stage_split

@@ -27,16 +27,16 @@ theorem perfectoid_quotient (hs : SwanSeminormal B)
     {F : A[X]} {u : AdjoinRoot F →ₐ[A] S} (hu : SwanMap u.toRingHom)
     (σ : S →ₐ[A] B) (hσ : Surjective σ) (x : ι → P)
     (hx : F.map (algebraMap A P) = ∏ i, (X - C (x i)))
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     PerfectoidCompletion B w p hw := by
   have := Algebra.IsInvariant.isIntegral A P G
   have := reduced_of_swan hs
   let j := σ.comp u
   let b := j (AdjoinRoot.root F)
   have hb : aeval b F = 0 := AdjoinRoot.aeval_algHom_eq_zero F j
-  obtain ⟨R,_,_,_,_,hi,e,he,he'⟩ := evaluation b x F hb hx h.injective
+  obtain ⟨R, _, _, _, _, hi, e, he, he'⟩ := evaluation b x F hb hx h.injective
   have hz (i : ι) : aeval (x i) F = 0 := by
-    rw [aeval_def,← eval_map,hx,eval_prod]
+    rw [aeval_def, ← eval_map, hx, eval_prod]
     exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp)
   let g (i : ι) := AdjoinRoot.liftAlgHom F (Algebra.ofId A P) (x i) (hz i)
   choose v hv using fun i ↦ hu.algebra_lift (Laurent.perfectoid_swan (p := p)) (g i)
@@ -46,7 +46,7 @@ theorem perfectoid_quotient (hs : SwanSeminormal B)
   have hagree : l.comp (algebraMap A S) = r.comp (algebraMap A S) := by
     ext a
     change e (m (algebraMap A S a)) = algebraMap B R (σ (algebraMap A S a))
-    rw [m.commutes,σ.commutes]
+    rw [m.commutes, σ.commutes]
     exact he a
   have hroot : m (u (AdjoinRoot.root F)) = x := by
     funext i
@@ -59,7 +59,7 @@ theorem perfectoid_quotient (hs : SwanSeminormal B)
     induction c using AdjoinRoot.induction_on with
     | ih z =>
       change l (u (AdjoinRoot.mk F z)) = r (u (AdjoinRoot.mk F z))
-      rw [← AdjoinRoot.aeval_eq,← aeval_algHom_apply,aeval_def,hom_eval₂,hom_eval₂,hagree]
+      rw [← AdjoinRoot.aeval_eq, ← aeval_algHom_apply, aeval_def, hom_eval₂, hom_eval₂, hagree]
       have heq : l (u (AdjoinRoot.root F)) = r (u (AdjoinRoot.root F)) := by
         change e (m (u _)) = _
         rw [hroot]
@@ -68,12 +68,12 @@ theorem perfectoid_quotient (hs : SwanSeminormal B)
   obtain ⟨v⟩ := (inferInstance : Nonempty (PseudoUniformizerRoots p A))
   apply perfectoid_of_scaled v _ w hw
   intro c
-  obtain ⟨y,hy⟩ := hσ c.val
+  obtain ⟨y, hy⟩ := hσ c.val
   apply scaled_of_evaluation G h v c hs (m y) hi e he
   exact (DFunLike.congr_fun hl y).trans (congrArg (algebraMap B R) hy)
 
 variable {F : A[X]} (hF : F.Monic) {w : powerBoundedSubring A}
-    {hw : IsPseudoUniformizer (w:A)}
+    {hw : IsPseudoUniformizer (w : A)}
     (hG : groupCase p w hw (Equiv.Perm (Fin F.natDegree)))
 
 include hF hG in
@@ -84,27 +84,28 @@ theorem split_target :
       (_ : IsPerfectoidTateRing p P) (_ : Algebra A P) (_ : MulSemiringAction G P)
       (_ : ContinuousConstSMul G P) (_ : SMulCommClass G A P) (_ : Algebra.IsInvariant A P G),
       IsEmbedding (algebraMap A P) ∧
-      ∃ x : Fin F.natDegree → P, F.map (algebraMap A P) = ∏ i : Fin F.natDegree, ((X : P[X]) - C (x i)) := by
+      ∃ x : Fin F.natDegree → P, F.map (algebraMap A P) = ∏ i : Fin F.natDegree,
+      ((X : P[X]) - C (x i)) := by
   intro G
-  obtain ⟨D,_,_,_,_,_,_,x,hi,hD,hx,_⟩ :=
+  obtain ⟨D, _, _, _, _, _, _, x, hi, hD, hx, _⟩ :=
     symmetric (Laurent.perfectoid_swan (p := p)) (perfect_residue p) hF
-  obtain ⟨Q,c,u,t,t',tt,cp,sep,pf,a,m,k,l,i,he,⟨ρ⟩⟩ := cover G hi (hG D hi hD)
+  obtain ⟨Q, c, u, t, t', tt, cp, sep, pf, a, m, k, l, i, he, ⟨ρ⟩⟩ := cover G hi (hG D hi hD)
   have hρ := map_factor ρ.toRingHom hx
-  rw [Polynomial.map_map,show ρ.toRingHom.comp (algebraMap A D) = algebraMap A Q from
+  rw [Polynomial.map_map, show ρ.toRingHom.comp (algebraMap A D) = algebraMap A Q from
     RingHom.ext ρ.commutes] at hρ
-  exact ⟨Q,c,u,t,t',tt,cp,sep,pf,a,m,k,l,i,he,_,hρ⟩
+  exact ⟨Q, c, u, t, t', tt, cp, sep, pf, a, m, k, l, i, he, _, hρ⟩
 
 include hF hG in
 theorem monogenic (hs : SwanSeminormal B) (b : B) (hg : Surjective (aeval (R := A) b))
     (hb : aeval b F = 0) : PerfectoidCompletion B w p hw := by
-  obtain ⟨Q,_,_,_,_,_,_,_,_,_,_,_,_,_,he,x,hx⟩ := split_target hF hG
+  obtain ⟨Q, _, _, _, _, _, _, _, _, _, _, _, _, _, he, x, hx⟩ := split_target hF hG
   exact perfectoid_monogenic (Equiv.Perm (Fin F.natDegree)) he hs b hg F hb x hx w hw
 
 include hF hG in
 theorem swan_quotient (hs : SwanSeminormal B) {u : AdjoinRoot F →ₐ[A] S}
     (hu : SwanMap u.toRingHom) (σ : S →ₐ[A] B) (hσ : Surjective σ) :
     PerfectoidCompletion B w p hw := by
-  obtain ⟨Q,_,_,_,_,_,_,_,_,_,_,_,_,_,he,x,hx⟩ := split_target hF hG
+  obtain ⟨Q, _, _, _, _, _, _, _, _, _, _, _, _, _, he, x, hx⟩ := split_target hF hG
   exact perfectoid_quotient (Equiv.Perm (Fin F.natDegree)) he hs hu σ hσ x hx w hw
 
 end ScottishTwenty.Ordered

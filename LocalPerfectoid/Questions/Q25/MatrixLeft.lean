@@ -25,18 +25,18 @@ theorem extend_row (s : Finset I) (e : I → J → F) (he : ∀ i, ‖e i‖ ≤
   have sub_le (x y : F) : ‖x - y‖ ≤ max ‖x‖ ‖y‖ := by
     simpa [sub_eq_add_neg] using norm_add_le_max x (-y)
   induction s using Finset.induction_on generalizing e y with
-  | empty => exact ⟨0,by simp,by simp⟩
+  | empty => exact ⟨0, by simp, by simp⟩
   | @insert k s hk ih =>
     have hk1 : 1 ≤ ‖e k‖ := by
       simpa [ite_smul] using h (fun i ↦ if i = k then 1 else 0) k (Finset.mem_insert_self _ _)
-    obtain ⟨j,hj⟩ : ∃ j, 1 ≤ ‖e k j‖ := by
+    obtain ⟨j, hj⟩ : ∃ j, 1 ≤ ‖e k j‖ := by
       by_contra! ht
       exact (not_lt.mpr hk1) ((pi_norm_lt_iff zero_lt_one).mpr ht)
     have hkj : ‖e k j‖ = 1 := le_antisymm ((norm_le_pi_norm _ _).trans (he k)) hj
     let u : (J → F) →ₗ[F] F := (e k j)⁻¹ • LinearMap.proj j
     have hu (x : J → F) : ‖u x‖ ≤ ‖x‖ := by
       change ‖(e k j)⁻¹ * x j‖ ≤ _
-      rw [norm_mul,norm_inv,hkj,inv_one,one_mul]
+      rw [norm_mul, norm_inv, hkj, inv_one, one_mul]
       exact norm_le_pi_norm _ _
     have huk : u (e k) = 1 :=
       inv_mul_cancel₀ (norm_pos_iff.mp (hkj ▸ zero_lt_one : 0 < ‖e k j‖))
@@ -45,7 +45,7 @@ theorem extend_row (s : Finset I) (e : I → J → F) (he : ∀ i, ‖e i‖ ≤
     have hP (x : J → F) : ‖P x‖ ≤ ‖x‖ := by
       rw [hPx]
       refine (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr fun t ↦ ?_
-      rw [Pi.sub_apply,Pi.smul_apply]
+      rw [Pi.sub_apply, Pi.smul_apply]
       refine (sub_le _ _).trans (max_le (norm_le_pi_norm _ _) ?_)
       rw [norm_smul]
       exact (mul_le_of_le_one_right (norm_nonneg _) ((norm_le_pi_norm _ _).trans (he k))).trans
@@ -57,26 +57,26 @@ theorem extend_row (s : Finset I) (e : I → J → F) (he : ∀ i, ‖e i‖ ≤
       have hb (t) (ht : t ∈ s) : b t = a t :=
         Function.update_of_ne (fun eq : t = k ↦ hk (eq ▸ ht)) _ _
       have H := h b i (Finset.mem_insert_of_mem hi)
-      rw [hb i hi,Finset.sum_insert hk,
+      rw [hb i hi, Finset.sum_insert hk,
         Finset.sum_congr (s₁ := s) (s₂ := s) (f := fun j ↦ b j • e j)
           (g := fun j ↦ a j • e j) rfl (fun t ht ↦ by rw [hb t ht])] at H
-      have hv : ∑ j ∈ s, a j • P (e j) = P v := by simp [v,map_sum]
-      rw [hv,hPx,sub_eq_neg_add,← neg_smul]
+      have hv : ∑ j ∈ s, a j • P (e j) = P v := by simp [v, map_sum]
+      rw [hv, hPx, sub_eq_neg_add, ← neg_smul]
       exact (show b k = -u v by simp [b]) ▸ H
     let z (i : I) := y i - u (e i) * y k
     have hz (i : I) : ‖z i‖ ≤ 1 := by
       refine (sub_le _ _).trans (max_le (hy i) ?_)
       rw [norm_mul]
       exact (mul_le_of_le_one_right (norm_nonneg _) (hy k)).trans ((hu _).trans (he i))
-    obtain ⟨l,hl,hl'⟩ := ih (fun i ↦ P (e i)) (fun i ↦ (hP _).trans (he i)) h' z hz
+    obtain ⟨l, hl, hl'⟩ := ih (fun i ↦ P (e i)) (fun i ↦ (hP _).trans (he i)) h' z hz
     refine ⟨l.comp P + u.smulRight (y k), fun x ↦ ?_, fun i hi ↦ ?_⟩
     · change ‖l (P x) + u x * y k‖ ≤ _
       refine (norm_add_le_max _ _).trans (max_le ((hl _).trans (hP _)) ?_)
       rw [norm_mul]
       exact (mul_le_of_le_one_right (norm_nonneg _) (hy k)).trans (hu x)
     · change l (P (e i)) + u (e i) * y k = _
-      rcases Finset.mem_insert.mp hi with rfl|hi
-      · simp [hPx,huk]
+      rcases Finset.mem_insert.mp hi with rfl | hi
+      · simp [hPx, huk]
       · rw [hl' i hi]
         exact sub_add_cancel _ _
 
@@ -93,11 +93,11 @@ theorem matrix_left [Fintype I] (e : I → J → F) (he : ∀ i j, ‖e i j‖ �
   · simp [Pi.norm_single]
   · have H : ∑ j, e k j • (Pi.single j 1 : J → F) = e k := by
       ext t
-      simp [Finset.sum_apply,Pi.single_apply]
+      simp [Finset.sum_apply, Pi.single_apply]
     have hL := congrArg (l i) H
-    rw [map_sum,hl' i k (Finset.mem_univ _)] at hL
+    rw [map_sum, hl' i k (Finset.mem_univ _)] at hL
     refine Eq.trans ?_ hL
-    exact Finset.sum_congr rfl fun j _ ↦ by rw [map_smul,smul_eq_mul,mul_comm]
+    exact Finset.sum_congr rfl fun j _ ↦ by rw [map_smul, smul_eq_mul, mul_comm]
 
 end ScottishTwentyFive.Eventual.Stable
 end

@@ -24,9 +24,9 @@ private theorem of_reduced_any (G : Type) [Group G] [Fintype G] [Group.IsSolvabl
   classical
   let H : Subgroup G := ⊤
   have : Algebra.IsInvariant A D H := ⟨fun x hx ↦ Algebra.IsInvariant.isInvariant
-    (A := A) (G := G) x (fun g ↦ hx ⟨g,Subgroup.mem_top _⟩)⟩
+    (A := A) (G := G) x (fun g ↦ hx ⟨g, Subgroup.mem_top _⟩)⟩
   have := Algebra.IsInvariant.isIntegral A D G
-  obtain ⟨E,_,_,_,hc,hInv,i,hj,hE,he⟩ := enlarge_any (p := p) (A := A) H
+  obtain ⟨E, _, _, _, hc, hInv, i, hj, hE, he⟩ := enlarge_any (p := p) (A := A) H
     (Laurent.perfectoid_swan (p := p)) hi
   have : SMulCommClass G A E := comm_of_fix (fun g a ↦ by
     rw [← i.commutes]
@@ -34,12 +34,12 @@ private theorem of_reduced_any (G : Type) [Group G] [Fintype G] [Group.IsSolvabl
   have : Algebra.IsInvariant A E G := ⟨fun x hx ↦ hInv.isInvariant x (fun g ↦ hx g.val)⟩
   have := Algebra.IsInvariant.isIntegral A E G
   have hi' : Injective (algebraMap A E) :=
-    fun a b h ↦ hi (hj (by rw [i.commutes,i.commutes,h]))
-  obtain ⟨w,hw⟩ := exists_parameter A
-  obtain ⟨P,_,_,_,_,_,_,_,ht,_,act,hc,hcomm,hInv,he,⟨ρ⟩⟩ :=
+    fun a b h ↦ hi (hj (by rw [i.commutes, i.commutes, h]))
+  obtain ⟨w, hw⟩ := exists_parameter A
+  obtain ⟨P, _, _, _, _, _, _, _, ht, _, act, hc, hcomm, hInv, he, ⟨ρ⟩⟩ :=
     cover_any G hi' hw (perfectoid_any (p := p) G hi' hE w hw)
-  exact ⟨P,_,_,inferInstance,inferInstance,inferInstance,inferInstance,
-    inferInstance,ht,_,act,hc,hcomm,hInv,he,⟨ρ.comp (i.comp j)⟩⟩
+  exact ⟨P, _, _, inferInstance, inferInstance, inferInstance, inferInstance,
+    inferInstance, ht, _, act, hc, hcomm, hInv, he, ⟨ρ.comp (i.comp j)⟩⟩
 
 /-- No Swan condition on the source. The target receives an algebra map,
 with injectivity required only on the base. -/
@@ -47,7 +47,7 @@ theorem target_any (G : Type) [Group G] [Fintype G] [Group.IsSolvable G]
     [MulSemiringAction G B] [SMulCommClass G A B] [Algebra.IsInvariant A B G]
     (hi : Injective (algebraMap A B)) :
     HasTarget p G A B := by
-  obtain ⟨w,hw⟩ := exists_parameter A
+  obtain ⟨w, hw⟩ := exists_parameter A
   have : IsUniform A := IsPerfectoidTateRing.isUniform p
   let := localize B w hw
   let : UniformSpace B := awayUniformSpace (parameter B w) B
@@ -57,27 +57,27 @@ theorem target_any (G : Type) [Group G] [Fintype G] [Group.IsSolvable G]
   let : IsTateRing B := isTateRing_of_hasBasis hb
   have : IsUniform B := uniform hb
   have : IsReduced (Completion B) := IsUniform.isReduced
-  obtain ⟨a,act,hc,hcomm,hInv,he,hej,_⟩ := completed_any (p := p) (G := G) hw hb hi
+  obtain ⟨a, act, hc, hcomm, hInv, he, hej, _⟩ := completed_any (p := p) (G := G) hw hb hi
   let f : B →ₐ[A] Completion B :=
     { Completion.coeRingHom with commutes' := fun a ↦ (hej a).symm }
   exact of_reduced_any G he.injective f
 
 theorem of_splitting_any (hs : SwanSeminormal B)
     (h : ∀ b : plus A B, Split (A := A) b.val)
-    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
+    (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)) :
     PerfectoidCompletion B w p hw := by
   obtain ⟨v⟩ := PseudoUniformizerRoots.nonempty (p := p) (R := A)
   apply Descent.perfectoid_of_scaled v _ w hw
   intro b
-  obtain ⟨G,_,_,_,R,_,_,_,_,_,n,x,F,hi,hb,hx⟩ := h b
+  obtain ⟨G, _, _, _, R, _, _, _, _, _, n, x, F, hi, hb, hx⟩ := h b
   have := Algebra.IsInvariant.isIntegral A R G
-  obtain ⟨P,_,_,_,_,_,_,_,_,_,_,_,_,_,he,⟨ρ⟩⟩ := target_any (p := p) G hi
+  obtain ⟨P, _, _, _, _, _, _, _, _, _, _, _, _, _, he, ⟨ρ⟩⟩ := target_any (p := p) G hi
   apply Descent.scaled_of_splitting G he v b hs (fun i ↦ ρ (x i)) F hb
   have ht := congrArg (Polynomial.map ρ.toRingHom) hx
-  rw [Polynomial.map_map,show ρ.toRingHom.comp (algebraMap A R) = algebraMap A P from
+  rw [Polynomial.map_map, show ρ.toRingHom.comp (algebraMap A R) = algebraMap A P from
     RingHom.ext ρ.commutes] at ht
-  simpa only [Polynomial.map_prod,Polynomial.map_sub,map_X,map_C,
-    AlgHom.toRingHom_eq_coe,AlgHom.coe_toRingHom] using ht
+  simpa only [Polynomial.map_prod, Polynomial.map_sub, map_X, map_C,
+    AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom] using ht
 
 end ScottishTwenty.Solvable
 end

@@ -11,14 +11,14 @@ namespace ScottishEighteen.Affinoid.Successive
 open CategoryTheory Opposite TauCeti TauCeti.Huber TauCeti.Perfectoid Topology
 
 variable {R : Type} [CommRing R] {B : ℕ → CommAlgCat.FiniteEtale.{0} R}
-    (f : ∀ n, B n ⟶ B (n+1)) (ef : ∀ n, Epi (f n).op)
+    (f : ∀ n, B n ⟶ B (n + 1)) (ef : ∀ n, Epi (f n).op)
 
 include ef in
 theorem seq_epi (i j : ℕ) (h : i ≤ j) : Epi (seq f i j h).op := by
   induction h with
-  | refl => rw [seq_id,op_id]; infer_instance
+  | refl => rw [seq_id, op_id]; infer_instance
   | @step j h ih =>
-    rw [seq_succ _ h,op_comp]
+    rw [seq_succ _ h, op_comp]
     have := ef j
     infer_instance
 
@@ -30,9 +30,9 @@ attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGro
 
 include ef in
 theorem embedding_epi (i j : ℕ) (h : i ≤ j) : IsEmbedding (ringMap f i j h) := by
-  let S : Pair R := ⟨_,isRingOfIntegralElements_powerBoundedSubring R⟩
+  let S : Pair R := ⟨_, isRingOfIntegralElements_powerBoundedSubring R⟩
   have := seq_epi f ef i j h
-  obtain ⟨hf,he,hff⟩ := Frames.faithfully_finite (R := CommRingCat.of R) (seq f i j h)
+  obtain ⟨hf, he, hff⟩ := Frames.faithfully_finite (R := CommRingCat.of R) (seq f i j h)
   let g := ringMap f i j h
   let := g.toAlgebra
   have hm := (lift_etale S (seq f i j h)).isModuleTopology
@@ -44,11 +44,11 @@ theorem embedding_epi (i j : ℕ) (h : i ≤ j) : IsEmbedding (ringMap f i j h) 
   have : Module.FinitePresentation (B i).obj (B j).obj :=
     Module.FinitePresentation.of_finite_of_finitePresentation _ _
   have : Module.Projective (B i).obj (B j).obj := Module.Flat.projective_of_finitePresentation
-  obtain ⟨r,hr⟩ := ScottishNine.linear_splitting (B i).obj (B j).obj
+  obtain ⟨r, hr⟩ := ScottishNine.linear_splitting (B i).obj (B j).obj
   have hl : Function.LeftInverse r g := by
     intro a
     change r (algebraMap (B i).obj (B j).obj a) = a
-    rw [← mul_one (algebraMap _ _ a),← Algebra.smul_def,r.map_smul,hr,smul_eq_mul,mul_one]
+    rw [← mul_one (algebraMap _ _ a), ← Algebra.smul_def, r.map_smul, hr, smul_eq_mul, mul_one]
   exact IsEmbedding.of_leftInverse hl (IsModuleTopology.continuous_of_linearMap r)
     (continuous_algebraMap (B i).obj (B j).obj)
 
@@ -67,7 +67,7 @@ theorem spectralProjection_comp (i j : ℕ) (h : i ≤ j) :
     (spectralProjection f ef S hπ j).comp (Affinoid.lift S (seq f i j h)) =
       spectralProjection f ef S hπ i := by
   apply Pair.Hom.ext
-  rw [Pair.Hom.toRingHom_comp,pairMap_ring]
+  rw [Pair.Hom.toRingHom_comp, pairMap_ring]
   exact Analytic.compatible (ringMap f) (embedding_epi f ef) (first_unit (B := B) hπ) i j h
 
 end ScottishEighteen.Affinoid.Successive

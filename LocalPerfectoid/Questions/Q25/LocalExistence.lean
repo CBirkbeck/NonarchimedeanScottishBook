@@ -22,14 +22,14 @@ theorem analytic_uniform_iff (ha : X.IsAnalytic) :
 theorem universal_uniform_iff (ha : X.IsAnalytic) :
     (∃ (Y : PreAdicSpace.{0}) (T : PathCone f.hom Y), TildeCover T ∧ IsPerfectoidSpace p Y ∧
       ∀ (Z : PreAdicSpace.{0}), IsPerfectoidSpace p Z → ∀ L : ℕ → (Z ⟶ X.obj),
-        (∀ n, L (n+1) ≫ f.hom = L n) → ∃! g : Z ⟶ Y, ∀ n, g ≫ T.level n = L n) ↔
+        (∀ n, L (n + 1) ≫ f.hom = L n) → ∃! g : Z ⟶ Y, ∀ n, g ≫ T.level n = L n) ↔
       UniformLocalPaths f.hom p := by
   rw [← analytic_uniform_iff p f ha]
   constructor
-  · rintro ⟨Y,T,ht,hy,_⟩
-    exact ⟨Y,T,ht,hy⟩
-  rintro ⟨Y,T,ht,hy⟩
-  exact ⟨Y,T,ht,hy,fun _ hz ↦ perfect_tilde_universal p T X.property.isSheafy
+  · rintro ⟨Y, T, ht, hy, _⟩
+    exact ⟨Y, T, ht, hy⟩
+  rintro ⟨Y, T, ht, hy⟩
+  exact ⟨Y, T, ht, hy, fun _ hz ↦ perfect_tilde_universal p T X.property.isSheafy
     (affine_charts_iff.mpr ha) ht hy hz⟩
 
 end ScottishTwentyFive.Eventual.Rigid

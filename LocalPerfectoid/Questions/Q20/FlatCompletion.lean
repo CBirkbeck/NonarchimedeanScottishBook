@@ -13,15 +13,15 @@ open TensorProduct
 variable {R S : Type} [CommRing R] [CommRing S] [Algebra R S] {π : R}
 
 /-- It suffices to test the canonical nilpotent thickenings. -/
-theorem of_mod (h : ∀ n : ℕ, let Q := R ⧸ (Ideal.span {π})^n
+theorem of_mod (h : ∀ n : ℕ, let Q := R ⧸ (Ideal.span {π}) ^ n
     Module.FaithfullyFlat Q (Q ⊗[R] S)) : FlatAt π S := by
   intro D _ _ hd
-  obtain ⟨n,hn⟩ := hd
-  let I := (Ideal.span {π})^n
+  obtain ⟨n, hn⟩ := hd
+  let I := (Ideal.span {π}) ^ n
   let Q := R ⧸ I
   have hk : I ≤ RingHom.ker (algebraMap R D) := by
-    rw [show I = _ from (Ideal.span_singleton_pow π n),Ideal.span_singleton_le_iff_mem,
-      RingHom.mem_ker,map_pow,hn]
+    rw [show I = _ from (Ideal.span_singleton_pow π n), Ideal.span_singleton_le_iff_mem,
+      RingHom.mem_ker, map_pow, hn]
   let : Algebra Q D := (Ideal.Quotient.lift I (algebraMap R D) fun _ hx ↦ hk hx).toAlgebra
   have : IsScalarTower R Q D := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   have : Module.FaithfullyFlat Q (Q ⊗[R] S) := h n
@@ -32,13 +32,13 @@ theorem adic (π : R) : FlatAt π (AdicCompletion (Ideal.span {π}) R) := by
   apply of_mod
   intro n
   let I := Ideal.span {π}
-  let Q := R ⧸ I^n
+  let Q := R ⧸ I ^ n
   let T := AdicCompletion I R
   let e := AdicCompletion.quotientMapPowAlgEquiv (I := I) (Submodule.fg_span_singleton π) n
-  let f : (T ⧸ (I^n).map (algebraMap R T)) ≃ₐ[Q] Q :=
+  let f : (T ⧸ (I ^ n).map (algebraMap R T)) ≃ₐ[Q] Q :=
     AlgEquiv.extendScalarsOfSurjective Ideal.Quotient.mk_surjective e
   exact Module.FaithfullyFlat.of_linearEquiv _ _
-    (((Algebra.TensorProduct.quotIdealMapEquivQuotTensor T (I^n)).symm.trans f).toLinearEquiv)
+    (((Algebra.TensorProduct.quotIdealMapEquivQuotTensor T (I ^ n)).symm.trans f).toLinearEquiv)
 
 /-- Completion of a cover in the extended ideal remains a cover. -/
 theorem completion (hf : FlatAt π S) :

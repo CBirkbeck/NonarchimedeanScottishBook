@@ -22,16 +22,16 @@ theorem scalar_of_reduced (q : Ideal S) [q.IsPrime] [IsReduced (q.Fiber T)]
     intro a ha
     change f (algebraMap S T a) = 0
     rw [AlgHom.commutes,
-      IsScalarTower.algebraMap_apply S q.ResidueField,Ideal.algebraMap_residueField_eq_zero.mpr ha,
+      IsScalarTower.algebraMap_apply S q.ResidueField, Ideal.algebraMap_residueField_eq_zero.mpr ha,
       map_zero]
   have hz : f v = 0 := by
     apply IsReduced.eq_zero
-    obtain ⟨n,hn⟩ := hv
-    exact ⟨n,by rw [← map_pow]; exact hq hn⟩
+    obtain ⟨n, hn⟩ := hv
+    exact ⟨n, by rw [← map_pow]; exact hq hn⟩
   let L := (Algebra.linearMap S q.ResidueField).comp l
   change (1 : q.ResidueField) ⊗ₜ[S] v = 0 at hz
   have he := congrArg (L.liftBaseChange q.ResidueField) hz
-  rw [LinearMap.liftBaseChange_tmul,one_smul,map_zero] at he
+  rw [LinearMap.liftBaseChange_tmul, one_smul, map_zero] at he
   exact Ideal.algebraMap_residueField_eq_zero.mp he
 
 /-- Every étale algebra satisfies principal radical descent, without

@@ -21,17 +21,17 @@ theorem perfectoid_iff_spectral_any (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
     IsPerfectoidTateRing p B ↔ TraceCriterion p A σ := by
   have hpm : IsPowMul (‖·‖ : B → ℝ) := by
     intro x n hn
-    let S := {b : B | ‖b^n‖ = ‖b‖^n}
+    let S := {b : B | ‖b ^ n‖ = ‖b‖ ^ n}
     have hc : IsClosed S :=
       isClosed_eq (continuous_id.pow n).norm (continuous_id.norm.pow n)
     apply closure_minimal _ hc (hd x)
     intro b hb
-    obtain ⟨i,a,rfl⟩ := Set.mem_iUnion.mp hb
+    obtain ⟨i, a, rfl⟩ := Set.mem_iUnion.mp hb
     change ‖ι i a ^ n‖ = ‖ι i a‖ ^ n
-    rw [← map_pow,(hι i).norm_map_of_map_zero (map_zero _),
+    rw [← map_pow, (hι i).norm_map_of_map_zero (map_zero _),
       (hι i).norm_map_of_map_zero (map_zero _)]
     exact hA i a hn
-  obtain ⟨w,hw⟩ := IsTateRing.exists_isPseudoUniformizer (A := B)
+  obtain ⟨w, hw⟩ := IsTateRing.exists_isPseudoUniformizer (A := B)
   have : IsUniform B := IsUniform.of_isPowMul hw hpm
   exact perfectoid_iff_traceCriterion_any p A σ ι (fun i ↦ (hι i).isClosedEmbedding) hσ hd
 

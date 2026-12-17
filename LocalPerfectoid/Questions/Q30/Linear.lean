@@ -17,7 +17,8 @@ variable [IsTateRing (RingOf G)] {Ap : Subring (RingOf G)}
     (H : Inputs G K) (P : PairOfDefinition (RingOf G)) (hP : P.ringOfDefinition ≤ Ap)
     (hAp : ∀ ⦃a⦄, a ∈ Ap → IsPowerBounded a)
 
-def Inputs.scalarEvaluator : Evaluator (point hAp H.coordinates.ρ H.coordinates.continuous_scalar) K where
+def Inputs.scalarEvaluator : Evaluator
+    (point hAp H.coordinates.ρ H.coordinates.continuous_scalar) K where
   f := H.coordinates.ρ
   cont := H.coordinates.continuous_scalar
   unit a ha := isUnit_iff_ne_zero.mpr (point_ne hAp _ H.coordinates.continuous_scalar a ha)
@@ -29,7 +30,7 @@ def Inputs.scalarEvaluator : Evaluator (point hAp H.coordinates.ρ H.coordinates
     refine (mul_le_mul_of_nonneg_right hle (norm_nonneg _)).trans ?_
     rw [← norm_mul]
     rw [(show IsUnit (H.coordinates.ρ s) from isUnit_iff_ne_zero.mpr
-      (point_ne hAp _ H.coordinates.continuous_scalar s hs)).mul_val_inv,norm_one]
+      (point_ne hAp _ H.coordinates.continuous_scalar s hs)).mul_val_inv, norm_one]
 
 variable (p : ℕ) [Fact p.Prime] [CharP K p]
 omit [NormOneClass R] in
@@ -56,18 +57,18 @@ theorem Inputs.large_stalk
     [IsLocalRing (Stalk P (point hAp H.coordinates.ρ H.coordinates.continuous_scalar))] :
     let S := Stalk P (point hAp H.coordinates.ρ H.coordinates.continuous_scalar)
     ¬IsNilpotent (maximalIdeal S) ∧ ℵ₀ ≤ Module.rank (ResidueField S) (CotangentSpace S) := by
-  obtain ⟨f,z,hf,hz,hd⟩ := H.germs hAp p P
-  refine ⟨Ambient.products f z hz hd,?_⟩
+  obtain ⟨f, z, hf, hz, hd⟩ := H.germs hAp p P
+  refine ⟨Ambient.products f z hz hd, ?_⟩
   have : IsLocalHom (base.comp f) := by
     apply Evaluator.isLocalHom P hP hAp _ H.coordinates.continuous_scalar
       (H.scalarEvaluator hAp) rfl
     intro i a
-    rw [RingHom.comp_apply,hf]
+    rw [RingHom.comp_apply, hf]
     exact H.scalar_projection P hAp p i a
   refine aleph0_le_cotangentRank (base.comp f) (fun i ↦ (linear i).comp f.toAddMonoidHom)
     ?_ z ?_ hz ?_
   · intro i x y
-    change linear i (f (x*y)) = _
+    change linear i (f (x * y)) = _
     rw [map_mul]
     exact linear_mul i _ _
   · intro x

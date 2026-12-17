@@ -20,13 +20,13 @@ theorem factor (hI : SupportIdeal I) (g : chart F p Double ⟶ Y)
     ProfiniteChart.map F p coord ≫ ProfiniteChart.map F p left ≫ g = g := by
   apply test_ext F p
   intro z
-  rw [← Category.assoc,test_comp,← Category.assoc,test_comp]
-  rcases covering z with hz|hz
+  rw [← Category.assoc, test_comp, ← Category.assoc, test_comp]
+  rcases covering z with hz | hz
   · rw [hz]
   have ht : test F p (left (coord z)) ≫ g = test F p (right (coord z)) ≫ g := by
     by_cases hm : coord z ∈ piece ∅
     · rw [(left_eq_right_iff _).mpr hm]
-    obtain ⟨n,hn⟩ : ∃ n, pt n = coord z := by
+    obtain ⟨n, hn⟩ : ∃ n, pt n = coord z := by
       by_contra! ha
       exact hm fun n h ↦ (ha n h).elim
     rw [← hn, ← test_comp, ← test_comp, Category.assoc, Category.assoc]
@@ -76,9 +76,9 @@ theorem adic_result (hI : SupportIdeal I) (hp : Set.univ ∉ I) :
       σ ≫ σ = 𝟙 _ ∧ σ ≠ 𝟙 _ ∧ sheet F p I false ≫ σ = sheet F p I true ∧
       sheet F p I true ≫ σ = sheet F p I false ∧
       UniversalQuotient (fun _ ↦ True) σ (project F p I) := by
-  obtain ⟨σ,hσ,hl,hr⟩ := involution F p I
+  obtain ⟨σ, hσ, hl, hr⟩ := involution F p I
   exact ⟨action_analytic F p I, action_compact F p I, action_not_quasiSeparated F p I hI hp,
-    σ,hσ,action_nontrivial F p I hp hI σ hl,hl,hr,quotient_adic F p I hI σ hl hr⟩
+    σ, hσ, action_nontrivial F p I hp hI σ hl, hl, hr, quotient_adic F p I hI σ hl hr⟩
 
 end ScottishSixteen.Twisted
 end

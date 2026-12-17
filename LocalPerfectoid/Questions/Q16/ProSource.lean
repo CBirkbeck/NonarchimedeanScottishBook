@@ -36,7 +36,7 @@ theorem source_diamond : Diamond ((pSpace p).obj (actionSpace F p I)) := by
   let X := profinite p F Double
   let v (b : Bool) : pRep p X ⟶ (pSpace p).obj (actionSpace F p I) :=
     (pSpace p).map (sheet F p I b)
-  refine ⟨Bool,fun _ ↦ X,v,pushout_effective (pro_action_pushout p F I),?_⟩
+  refine ⟨Bool, fun _ ↦ X, v, pushout_effective (pro_action_pushout p F I), ?_⟩
   have hs (b : Bool) : PreAdicSpace.IsOpenImmersion (sheet F p I b).hom := by
     unfold sheet; infer_instance
   intro l r
@@ -44,7 +44,8 @@ theorem source_diamond : Diamond ((pSpace p).obj (actionSpace F p I)) := by
   apply ProRelation.diamond
   have h (b : Bool) := open_relation (X := profinite p F Double) (sheet F p I b) (sheet F p I b)
     (hs b) (𝟙 _) (𝟙 _) inferInstance inferInstance
-    (IsKernelPair.id_of_mono (sheet F p I b)) (fun z ↦ ⟨profinite p F Double,𝟙 _,inferInstance,z,rfl⟩)
+    (IsKernelPair.id_of_mono (sheet F p I b)) (fun z ↦ ⟨profinite p F Double, 𝟙 _, inferInstance, z,
+      rfl⟩)
   have hj : PreAdicSpace.IsOpenImmersion (j F p I).hom := inferInstance
   have hk : PreAdicSpace.IsOpenImmersion (k F p I).hom := inferInstance
   cases l <;> cases r
@@ -58,7 +59,7 @@ theorem source_diamond : Diamond ((pSpace p).obj (actionSpace F p I)) := by
 abbrev diamonds : ObjectProperty (Sheaf (proTopology p) (Type 1)) := Diamond
 
 def source : (diamonds p).FullSubcategory :=
-  ⟨(pSpace p).obj (actionSpace F p I),source_diamond p F I⟩
+  ⟨(pSpace p).obj (actionSpace F p I), source_diamond p F I⟩
 
 variable {I} in
 def actionMap (σ : actionSpace F p I ⟶ actionSpace F p I) :

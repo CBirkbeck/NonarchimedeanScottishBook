@@ -12,14 +12,13 @@ open TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.ValuationSpect
 open ScottishNine.LaurentTree TauCeti.Perfectoid ScottishNine.Laurent
 open scoped TauCeti.TopCommRingCat
 
-
 variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
     [CompleteSpace A] [T2Space A] [IsTateRing A] {P : PairOfDefinition A}
     (p : ℕ) [Fact p.Prime] [IsPerfectoidTateRing p A]
     {c : ℝ} (hc : 0 < c) (hc' : c < 1)
 
 variable (P : PairOfDefinition A) (π : Aˣ) (d : A) (n : ℕ → ℕ)
-    (hπ : IsTopologicallyNilpotent (π:A)) (hn : Monotone n)
+    (hπ : IsTopologicallyNilpotent (π : A)) (hn : Monotone n)
 
 abbrev U (i : ℕ) := sections (outer P π d (n i))
 abbrev V (i : ℕ) := sections (inner P π d (n i))
@@ -28,7 +27,7 @@ abbrev F (i : ℕ) := sections (edge P π d (n i))
 
 abbrev a (i : ℕ) : A →+* E P π d n i := sectionMap _
 abbrev L (i : ℕ) : E P π d n i →+* F P π d n i := res (left P π d n hπ hn i)
-abbrev R (i : ℕ) : E P π d n (i+1) →+* F P π d n i := res (right P π d n hπ hn i)
+abbrev R (i : ℕ) : E P π d n (i + 1) →+* F P π d n i := res (right P π d n hπ hn i)
 abbrev fromPrefix (i j : ℕ) (h : j ≤ i) : U P π d n i →+* E P π d n j :=
   res (part P π d n hπ hn h)
 abbrev fromTail (i j : ℕ) (h : i < j) : V P π d n i →+* E P π d n j :=
@@ -47,7 +46,7 @@ omit [Fact p.Prime] [IsPerfectoidTateRing p A] in
 lemma res_self (M : P.Presentation) : res (Set.Subset.refl (region M)) =
     RingHom.id (sections M) :=
   ((model M).comparison (model M) (Set.Subset.refl (region M))).unique
-    ⟨res_cont _,res_sectionMap _⟩ ⟨continuous_id,RingHom.id_comp _⟩
+    ⟨res_cont _, res_sectionMap _⟩ ⟨continuous_id, RingHom.id_comp _⟩
 
 omit [Fact p.Prime] [IsPerfectoidTateRing p A] in
 lemma start : Function.Surjective (fromPrefix P π d n hπ hn 0 0 le_rfl) := by
@@ -67,9 +66,9 @@ def finitePrefix :
     (fun i ↦ res (outer_mono P π d n hπ hn (Nat.le_succ i)))
   · intro i j h x
     unfold fromPrefix
-    rw [←RingHom.comp_apply,res_comp]
+    rw [← RingHom.comp_apply, res_comp]
   · intro i
-    have := sections_uniform p _ (outer_open P π d (n (i+1)))
+    have := sections_uniform p _ (outer_open P π d (n (i + 1)))
     unfold L fromPrefix
     rw [res_comp]
     exact step_cut P π d n hπ hn i

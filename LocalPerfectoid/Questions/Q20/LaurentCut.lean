@@ -18,9 +18,9 @@ variable {D : Type} [CommRing D] [UniformSpace D] [IsUniformAddGroup D]
 
 theorem exists_cut (f : D) (a b : ℕ → powerBoundedSubring D)
     (ha : IsUnit (a 0 : D)) (hfg : f * (a 0 : D) = b 0)
-    (ha' : ∀ n, a (n+1)^m = a n) (hb' : ∀ n, b (n+1)^m = b n)
-    (w : powerBoundedSubring D) (hw : IsPseudoUniformizer (w:D))
-    (hd : (w^2)^m ∣ (m:powerBoundedSubring D)) :
+    (ha' : ∀ n, a (n + 1) ^ m = a n) (hb' : ∀ n, b (n + 1) ^ m = b n)
+    (w : powerBoundedSubring D) (hw : IsPseudoUniformizer (w : D))
+    (hd : (w ^ 2) ^ m ∣ (m : powerBoundedSubring D)) :
     ∃ (B C E : Type) (_ : CommRing B) (_ : CommRing C) (_ : CommRing E)
       (_ : UniformSpace B) (_ : UniformSpace C) (_ : UniformSpace E)
       (_ : IsUniformAddGroup B) (_ : IsUniformAddGroup C) (_ : IsUniformAddGroup E)
@@ -32,7 +32,7 @@ theorem exists_cut (f : D) (a b : ℕ → powerBoundedSubring D)
       (l : D →+* B) (r : D →+* C) (p : B →+* E) (q : C →+* E),
       StrictCut l r p q ∧ IsPowerBounded (l f) ∧
       (∃ y : C, r f * y = 1 ∧ IsPowerBounded y) ∧
-      ∀ z : E, IsPowerBounded z → p (l (w:D))^3*z ∈ image p q := by
+      ∀ z : E, IsPowerBounded z → p (l (w : D)) ^ 3 * z ∈ image p q := by
   have : IsStablyUniform D := stable m D
   obtain ⟨P⟩ := IsHuberRing.nonempty_pairOfDefinition (A := D)
   have : IsUniform D := IsStablyUniform.isUniform
@@ -106,15 +106,15 @@ theorem exists_cut (f : D) (a b : ℕ → powerBoundedSubring D)
     inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance, inferInstance, inferInstance,
-    l, r, p, q, H, hl, ⟨y, he, hy⟩,?_⟩
+    l, r, p, q, H, hl, ⟨y, he, hy⟩, ?_⟩
   have : IsTateRing S₁₂ := by
-    have _ := P.isHuberRing_locUniformSpace T₁₂ (1*f) S₁₂ h₁₂
+    have _ := P.isHuberRing_locUniformSpace T₁₂ (1 * f) S₁₂ h₁₂
     apply IsTateRing.of_continuous (φ := algebraMap D S₁₂)
-    have hh := P.continuous_algebraMap_locTopology T₁₂ (1*f) S₁₂ h₁₂
+    have hh := P.continuous_algebraMap_locTopology T₁₂ (1 * f) S₁₂ h₁₂
     rwa [← P.locUniformSpace_toTopologicalSpace T₁₂ _ S₁₂ h₁₂] at hh
   exact lift H f hl y he hy P h₁₂ a b ha hfg ha' hb' w hw hd Completion.coeRingHom
     (Completion.continuous_coe _) Completion.denseRange_coe
-    (fun z ↦ by simp [l,p, toCompletionLoc_apply]) (fun _ ↦ isPowerBounded_completion_coe_iff.mp)
+    (fun z ↦ by simp [l, p, toCompletionLoc_apply]) (fun _ ↦ isPowerBounded_completion_coe_iff.mp)
 
 end ScottishTwenty.Laurent
 end

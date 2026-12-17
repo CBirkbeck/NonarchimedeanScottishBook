@@ -24,18 +24,17 @@ private theorem unique_on_fractions {D E F : Type}
     (hd : Dense {x : E | ∃ n : ℕ, ∃ a, x * b s ^ n = b a})
     (u v : E → F) (hu : Continuous u) (hv : Continuous v)
     (hb : ∀ a, u (b a) = v (b a))
-    (h₁ : ∀ x, u (x*b s) = u x * t) (h₂ : ∀ x, v (x*b s) = v x * t) :
+    (h₁ : ∀ x, u (x * b s) = u x * t) (h₂ : ∀ x, v (x * b s) = v x * t) :
     ∀ x, u x = v x := by
   intro x
   apply (isClosed_eq hu hv).closure_subset_iff.mpr _ (hd x)
-  rintro z ⟨n,a,ha⟩
+  rintro z ⟨n, a, ha⟩
   change u z = v z
   induction n generalizing z with
-  | zero => rw [pow_zero,mul_one] at ha;rw [ha,hb]
+  | zero => rw [pow_zero, mul_one] at ha; rw [ha, hb]
   | succ n ih =>
-    rw [pow_succ',← mul_assoc] at ha
-    exact ht.mul_right_cancel (by rw [← h₁,← h₂];exact ih ha)
-
+    rw [pow_succ', ← mul_assoc] at ha
+    exact ht.mul_right_cancel (by rw [← h₁, ← h₂]; exact ih ha)
 
 theorem push_res (ha : IsRingOfIntegralElements Ap) (hc : IsRingOfIntegralElements Cp)
     (c : Chart P Q e W Z)
@@ -56,9 +55,9 @@ theorem push_res (ha : IsRingOfIntegralElements Ap) (hc : IsRingOfIntegralElemen
     (fun x ↦ res Q hv (m.push x)) (fun x ↦ n.push (res P hu x))
     ((presentationLimitMap (P := Q) hv).hom.property.comp m.cpush)
     (n.cpush.comp (presentationLimitMap (P := P) hu).hom.property) ?_ ?_ ?_
-  · intro a; rw [m.push_base,res_base,res_base,n.push_base]
-  · intro x; rw [m.push_mul,map_mul,res_base]
-  · intro x; rw [map_mul,res_base,n.push_mul]
+  · intro a; rw [m.push_base, res_base, res_base, n.push_base]
+  · intro x; rw [m.push_mul, map_mul, res_base]
+  · intro x; rw [map_mul, res_base, n.push_mul]
 
 theorem pull_res (ha : IsRingOfIntegralElements Ap) (hc : IsRingOfIntegralElements Cp)
     (c : Chart P Q e W Z)
@@ -79,9 +78,9 @@ theorem pull_res (ha : IsRingOfIntegralElements Ap) (hc : IsRingOfIntegralElemen
     (fun x ↦ res P hu (m.pull x)) (fun x ↦ n.pull (res Q hv x))
     ((presentationLimitMap (P := P) hu).hom.property.comp m.cpull)
     (n.cpull.comp (presentationLimitMap (P := Q) hv).hom.property) ?_ ?_ ?_
-  · intro a; rw [m.pull_base,res_base,res_base,n.pull_base]
-  · intro x; rw [m.pull_mul,map_mul,res_base]
-  · intro x; rw [map_mul,res_base,n.pull_mul]
+  · intro a; rw [m.pull_base, res_base, res_base, n.pull_base]
+  · intro x; rw [m.pull_mul, map_mul, res_base]
+  · intro x; rw [map_mul, res_base, n.pull_mul]
 
 end ScottishThirtyThree
 end

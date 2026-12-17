@@ -34,15 +34,15 @@ theorem iter (t : Fin n → T°)
     ∃ y : T°, (σ ^ m) (Φ x) = Φ y ∧
       ρ y = (substitution t ^ m) (ρ x) := by
   induction m with
-  | zero => exact ⟨x,rfl,rfl⟩
+  | zero => exact ⟨x, rfl, rfl⟩
   | succ m ih =>
-    obtain ⟨a,ha,ha'⟩ := ih
-    obtain ⟨b,hb,hb'⟩ := subst hA π f 1 t (by rw [pow_one]; exact ht) a
+    obtain ⟨a, ha, ha'⟩ := ih
+    obtain ⟨b, hb, hb'⟩ := subst hA π f 1 t (by rw [pow_one]; exact ht) a
     rw [pow_one] at hb
-    refine ⟨b,?_,?_⟩
+    refine ⟨b, ?_, ?_⟩
     · rw [pow_succ']
       change σ ((σ ^ m) (Φ x)) = _
-      rw [ha,hb]
+      rw [ha, hb]
     · rw [pow_succ']
       change ρ b = substitution t ((substitution t ^ m) (ρ x))
       rw [← ha']
@@ -55,16 +55,16 @@ theorem stable_ideal (t : Fin n → T°)
     ∀ a ∈ initialIdeal π, substitution t a ∈ initialIdeal π := by
   intro a ha
   unfold initialIdeal at ha
-  obtain ⟨x,hx,rfl⟩ := (Ideal.mem_map_iff_of_surjective ρ Disc.red_surj).mp ha
-  obtain ⟨y,hy,he⟩ := iter hA π f t ht 1 x
+  obtain ⟨x, hx, rfl⟩ := (Ideal.mem_map_iff_of_surjective ρ Disc.red_surj).mp ha
+  obtain ⟨y, hy, he⟩ := iter hA π f t ht 1 x
   rw [pow_one] at he
   rw [← he]
   have hx' : Φ x = 0 := Subtype.ext (by
-    rw [AlgHom.coe_powerBoundedMap,Subring.coe_zero]
+    rw [AlgHom.coe_powerBoundedMap, Subring.coe_zero]
     exact RingHom.mem_ker.mp hx)
-  rw [hx',map_zero] at hy
+  rw [hx', map_zero] at hy
   apply (mem_initialIdeal π _).mpr
-  exact ⟨0,by simp,by rw [map_zero,← π.coe_powerBoundedMap isAffinoidAlgebra_tate hA,← hy,
+  exact ⟨0, by simp, by rw [map_zero, ← π.coe_powerBoundedMap isAffinoidAlgebra_tate hA, ← hy,
     Subring.coe_zero]⟩
 
 include hπ in
@@ -99,8 +99,8 @@ theorem stopping (t : Fin n → T°)
     (ht : ∀ i, σ (Φ (Disc.coord (K := K) i)) = Φ (t i)) :
     let J := initialIdeal π
     let L := pull (substitution t) J
-    (∃ m, L m = L (m+1)) ∧
-    ∀ m, L m = L (m+1) →
+    (∃ m, L m = L (m + 1)) ∧
+    ∀ m, L m = L (m + 1) →
       (J.radical ≤ L m ↔ ∃ k : ℕ, 0 < k ∧ Kills hA π f k) ∧
       (J.radical ≤ L m → (AffinoidLimit f.toRingHom p ↔ Condition hA f p)) := by
   have hu := stable_ideal hA π f t ht
@@ -109,8 +109,8 @@ theorem stopping (t : Fin n → T°)
       ∃ k : ℕ, 0 < k ∧ Kills hA π f k := by
     rw [pull_iff _ _ hu m hm]
     exact exists_congr fun k ↦ and_congr_right fun _ ↦ (dynamic hA π hπ f (m := k) t ht).symm
-  refine ⟨he,fun h ↦ ?_⟩
-  obtain ⟨k,hk,hkill⟩ := he.mp h
+  refine ⟨he, fun h ↦ ?_⟩
+  obtain ⟨k, hk, hkill⟩ := he.mp h
   exact bounded hA π hπ f hf p hk hkill
 
 end ScottishTwentyFive.Eventual.Formal

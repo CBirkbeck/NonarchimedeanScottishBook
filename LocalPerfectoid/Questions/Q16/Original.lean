@@ -46,7 +46,7 @@ theorem separated (X : Aff p) :
   apply send_injective w
   unfold w
   intro T i j a b
-  rw [send_leg,send_leg]
+  rw [send_leg, send_leg]
   exact (legs_iff p F I hI i j a b).mpr
 
 theorem vleg_relation (ht : HasTop I) (i j : Bool) :
@@ -60,7 +60,7 @@ theorem vleg_relation (ht : HasTop I) (i j : Bool) :
     exact iff_of_true rfl (finite_empty.inter_of_right S)
   have hx : agrees p F Q.right Q.left = I :=
     by refine Eq.trans ?_ Q.kernel; exact Set.ext fun _ ↦ eq_comm
-  obtain ⟨J,hJ⟩ := realized_iff.mp ((realized_iff_top hI).mpr ht)
+  obtain ⟨J, hJ⟩ := realized_iff.mp ((realized_iff_top hI).mpr ht)
   cases i <;> cases j
   · exact (Remainder.pro_relation p F ∅ _ _ r hl hl (hd Q.left)).diamond
   · exact (Remainder.pro_relation p F J _ _ r hl hr (Q.kernel.trans hJ)).diamond
@@ -75,7 +75,7 @@ theorem diamond_iff :
       Diamond.to_v (P := quotientPre p F I) h (separated p F I hI)
     exact (atlas_iff p F I hI).mp hv.presentation.atlas
   · intro h
-    refine ⟨Bool,fun _ ↦ profinite p F K,leg p F I hI,legs_effective p F I hI,?_⟩
+    refine ⟨Bool, fun _ ↦ profinite p F K, leg p F I hI, legs_effective p F I hI, ?_⟩
     intro i j
     exact Kernel.of_v (fun X a b ↦ legs_iff p F I hI i j a b) (vleg_relation p F I hI h i j)
 
@@ -88,10 +88,10 @@ theorem simultaneous :
       (Diamond (pGluing p F I hI).Q ↔ HasTop I) ∧
       (Perf.Diamond (vGluing p F I hI).Q ↔ HasTop I) ∧
       (HasCoequalizer (actionMap p F σ) (𝟙 _) ↔ HasTop (orth I)) := by
-  obtain ⟨σ,hσ,hl,hr⟩ := involution F p I
-  obtain ⟨a,ha,_⟩ := pro_quotient p F I hI σ hl hr
-  obtain ⟨b,hb,_⟩ := v_quotient p F I hI σ hl hr
-  exact ⟨σ,hσ,⟨a,ha⟩,⟨b,hb⟩,diamond_iff p F I hI,(diamond_criteria p F I hI σ hl hr).1,
+  obtain ⟨σ, hσ, hl, hr⟩ := involution F p I
+  obtain ⟨a, ha, _⟩ := pro_quotient p F I hI σ hl hr
+  obtain ⟨b, hb, _⟩ := v_quotient p F I hI σ hl hr
+  exact ⟨σ, hσ, ⟨a, ha⟩, ⟨b, hb⟩, diamond_iff p F I hI, (diamond_criteria p F I hI σ hl hr).1,
     hasCoequalizer_iff p F I hI σ hl hr⟩
 
 end ScottishSixteen.Support.Perf.Etale

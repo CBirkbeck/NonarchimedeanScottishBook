@@ -90,7 +90,7 @@ theorem exists_chart (a : represent J U ⟶ space ρ) : ∃ s : Chart ρ U, s.ar
       intro V W f g hf
       rw [← eq_iff, hx, (π ρ).hom.naturality_apply, hx, op_comp, Functor.map_comp,
         ConcreteCategory.comp_apply] }
-  refine ⟨s,value.injective ?_⟩
+  refine ⟨s, value.injective ?_⟩
   rw [value_arrow]
   apply ((space ρ).property.isSheafFor _ s.cover).isSeparatedFor.ext
   intro V f hf

@@ -36,7 +36,7 @@ theorem subst (t : Fin n → powerBoundedSubring (Disc.Tate (Fin n) K))
   have hb (i : Fin n) : IsPowerBounded (t i : T) := mem_powerBoundedSubring.mp (t i).property
   let u := restrictedLift (φ := algebraMap K T) (continuous_algebraMap K T) hb
   let v : ↥T →ₐ[K] T := { u with commutes' := restrictedLift_algebraMap _ _ }
-  have hX (i : Fin n) : v (Disc.coord (K := K) i : T) = (t i:T) := by
+  have hX (i : Fin n) : v (Disc.coord (K := K) i : T) = (t i : T) := by
     rw [Disc.coord_coe]
     exact restrictedLift_X _ _ _
   have he : (g.comp π).toRingHom = (π.comp v).toRingHom := by
@@ -46,18 +46,20 @@ theorem subst (t : Fin n → powerBoundedSubring (Disc.Tate (Fin n) K))
       exact ((g.comp π).commutes a).trans ((π.comp v).commutes a).symm
     · intro i
       have h := congrArg Subtype.val (ht i)
-      rw [pb_pow,pow_apply,AlgHom.coe_powerBoundedMap,AlgHom.coe_powerBoundedMap,← hX i,Disc.coord_coe] at h
+      rw [pb_pow, pow_apply, AlgHom.coe_powerBoundedMap, AlgHom.coe_powerBoundedMap, ← hX i,
+        Disc.coord_coe] at h
       exact h
   let γ := v.powerBoundedMap hT hT
   have hC (c : 𝒪[K]) : γ (Disc.constant c) = Disc.constant c :=
-    Subtype.ext (by unfold γ; rw [AlgHom.coe_powerBoundedMap,Disc.constant_coe,v.commutes])
+    Subtype.ext (by unfold γ; rw [AlgHom.coe_powerBoundedMap, Disc.constant_coe, v.commutes])
   have hγ : (fun i ↦ γ (Disc.coord (K := K) i)) = t :=
     funext fun i ↦ Subtype.ext ((v.coe_powerBoundedMap hT hT (Disc.coord (K := K) i)).trans (hX i))
-  refine ⟨γ x,Subtype.ext ?_,?_⟩
+  refine ⟨γ x, Subtype.ext ?_, ?_⟩
   · unfold γ
-    rw [pb_pow,pow_apply,AlgHom.coe_powerBoundedMap,AlgHom.coe_powerBoundedMap,AlgHom.coe_powerBoundedMap]
-    exact DFunLike.congr_fun he (x:T)
-  · rw [Disc.red_compat γ hC,Disc.reductionMap,← hγ]
+    rw [pb_pow, pow_apply, AlgHom.coe_powerBoundedMap, AlgHom.coe_powerBoundedMap,
+      AlgHom.coe_powerBoundedMap]
+    exact DFunLike.congr_fun he (x : T)
+  · rw [Disc.red_compat γ hC, Disc.reductionMap, ← hγ]
 
 include hπ in
 /-- For a coordinate lift of the iterate, the required condition is exactly
@@ -68,15 +70,15 @@ theorem polynomial_iff (t : Fin n → powerBoundedSubring (Disc.Tate (Fin n) K))
       MvPolynomial.aeval (fun i ↦ Disc.red (t i)) P ∈ initialIdeal π := by
   constructor
   · intro hk P hP
-    obtain ⟨x,rfl⟩ := Disc.red_surj P
-    obtain ⟨m,hm⟩ := hP
+    obtain ⟨x, rfl⟩ := Disc.red_surj P
+    obtain ⟨m, hm⟩ := hP
     rw [← map_pow] at hm
-    obtain ⟨z,hz,he⟩ := (mem_initialIdeal π _).mp hm
+    obtain ⟨z, hz, he⟩ := (mem_initialIdeal π _).mp hm
     have hnil : r (Φ x) = 0 := by
       let Z : T° := ⟨z, mem_powerBoundedSubring.mpr (IsPowerBounded.of_norm_le_one hz.le)⟩
-      have hZ : Φ Z = (Φ x)^m := by
+      have hZ : Φ Z = (Φ x) ^ m := by
         rw [← map_pow]
-        exact Subtype.ext (by rw [AlgHom.coe_powerBoundedMap,AlgHom.coe_powerBoundedMap]; exact he)
+        exact Subtype.ext (by rw [AlgHom.coe_powerBoundedMap, AlgHom.coe_powerBoundedMap]; exact he)
       let hT : IsAffinoidAlgebra K T := isAffinoidAlgebra_tate
       have hrz : r (Φ Z) = 0 :=
         Ideal.Quotient.eq_zero_iff_mem.mpr
@@ -84,22 +86,23 @@ theorem polynomial_iff (t : Fin n → powerBoundedSubring (Disc.Tate (Fin n) K))
             rw [AlgHom.coe_powerBoundedMap]
             exact (hT.supSeminorm_map_le hA π _).trans_lt
               ((hT.supSeminorm_le_norm _).trans_lt hz)))
-      exact IsNilpotent.eq_zero ⟨m,by rw [← map_pow,← hZ,hrz]⟩
-    obtain ⟨y,hy,hy'⟩ := subst hA π f k t ht x
-    obtain ⟨w,hw,hw'⟩ := hk x hnil
+      exact IsNilpotent.eq_zero ⟨m, by rw [← map_pow, ← hZ, hrz]⟩
+    obtain ⟨y, hy, hy'⟩ := subst hA π f k t ht x
+    obtain ⟨w, hw, hw'⟩ := hk x hnil
     rw [← hy', mem_initialIdeal]
-    exact ⟨w,hw,(π.coe_powerBoundedMap _ hA w).symm.trans
+    exact ⟨w, hw, (π.coe_powerBoundedMap _ hA w).symm.trans
       ((congrArg Subtype.val (hw'.symm.trans hy)).trans (π.coe_powerBoundedMap _ hA y))⟩
   · intro h x hx
-    have hnil : IsTopologicallyNilpotent (π (x:T)) := by
+    have hnil : IsTopologicallyNilpotent (π (x : T)) := by
       rw [← π.coe_powerBoundedMap isAffinoidAlgebra_tate hA]
       exact mem_topologicallyNilpotentIdeal.mp (Ideal.Quotient.eq_zero_iff_mem.mp hx)
-    obtain ⟨y,hy,hy'⟩ := subst hA π f k t ht x
+    obtain ⟨y, hy, hy'⟩ := subst hA π f k t ht x
     have hr := h _ (image_nilpotent hA π hπ x hnil)
-    rw [← hy',mem_initialIdeal] at hr
-    obtain ⟨z,hz,he⟩ := hr
-    refine ⟨⟨z,mem_powerBoundedSubring.mpr (IsPowerBounded.of_norm_le_one hz.le)⟩,hz,hy.trans ?_⟩
-    exact Subtype.ext (by rw [AlgHom.coe_powerBoundedMap,AlgHom.coe_powerBoundedMap]; exact he.symm)
+    rw [← hy', mem_initialIdeal] at hr
+    obtain ⟨z, hz, he⟩ := hr
+    refine ⟨⟨z, mem_powerBoundedSubring.mpr (IsPowerBounded.of_norm_le_one hz.le)⟩, hz, hy.trans ?_⟩
+    exact Subtype.ext
+      (by rw [AlgHom.coe_powerBoundedMap, AlgHom.coe_powerBoundedMap]; exact he.symm)
 
 end ScottishTwentyFive.Eventual.Formal
 end

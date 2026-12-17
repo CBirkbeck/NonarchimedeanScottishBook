@@ -11,7 +11,6 @@ namespace ScottishTwenty.Purity
 open TauCeti TauCeti.Perfectoid Function AddMonoidAlgebra
 open scoped nonZeroDivisors
 
-
 variable {R : Type} [CommRing R]
 
 abbrev rootPoly (R : Type) [CommRing R] := AddMonoidAlgebra R ℚ≥0
@@ -32,18 +31,19 @@ lemma rootPoly_regular (hr : π ∈ R⁰) :
   apply mem_nonZeroDivisors_iff_left.mp hr
   have he := congrArg (fun z : rootPoly R ↦ z.coeff m) hx
   change (single 0 π * x).coeff m = (0 : rootPoly R).coeff m at he
-  simpa only [coeff_single_zero_mul,coeff_zero,Finsupp.zero_apply] using he
+  simpa only [coeff_single_zero_mul, coeff_zero, Finsupp.zero_apply] using he
 
 omit hp in
-lemma rootPoly_dvd (hd : π^p ∣ (p:R)) : (algebraMap R (rootPoly R) π)^p ∣ (p:rootPoly R) := by
-  simpa only [map_pow,map_natCast] using map_dvd (algebraMap R (rootPoly R)) hd
+lemma rootPoly_dvd (hd : π ^ p ∣ (p : R)) : (algebraMap R (rootPoly R) π) ^ p ∣
+    (p : rootPoly R) := by
+  simpa only [map_pow, map_natCast] using map_dvd (algebraMap R (rootPoly R)) hd
 
 lemma rational_nsmul (p : ℕ) [hp : Fact p.Prime] : Bijective (fun q : ℚ≥0 ↦ p • q) := by
-  have h : (p:ℚ≥0) ≠ 0 := Nat.cast_ne_zero.mpr hp.out.ne_zero
+  have h : (p : ℚ≥0) ≠ 0 := Nat.cast_ne_zero.mpr hp.out.ne_zero
   simp only [nsmul_eq_mul]
-  exact ⟨fun _ _ he ↦ mul_left_cancel₀ h he,fun q ↦ ⟨q/p,mul_div_cancel₀ _ h⟩⟩
+  exact ⟨fun _ _ he ↦ mul_left_cancel₀ h he, fun q ↦ ⟨q / p, mul_div_cancel₀ _ h⟩⟩
 
-theorem rootPoly_frob (hd : π^p ∣ (p:R)) (hf : Bijective (frobeniusModPow p hd)) :
+theorem rootPoly_frob (hd : π ^ p ∣ (p : R)) (hf : Bijective (frobeniusModPow p hd)) :
     Bijective (frobeniusModPow p (rootPoly_dvd hd)) := by
   exact ⟨(frobeniusModPow_injective_iff _).mpr
     (LocalPerfectoid.PerfectPoly.poly_inj (rational_nsmul p).1 hd
@@ -58,13 +58,12 @@ lemma perfectPoly_regular (hr : π ∈ R⁰) :
     (isRegular_iff_mem_nonZeroDivisors.mpr (rootPoly_regular hr)).adicCompletion
 
 omit hp in
-lemma perfectPoly_dvd (hd : π^p ∣ (p:R)) :
-    algebraMap R (perfectPoly π) π ^ p ∣ (p:perfectPoly π) := by
-  simpa only [map_pow,map_natCast] using map_dvd (algebraMap R (perfectPoly π)) hd
+lemma perfectPoly_dvd (hd : π ^ p ∣ (p : R)) :
+    algebraMap R (perfectPoly π) π ^ p ∣ (p : perfectPoly π) := by
+  simpa only [map_pow, map_natCast] using map_dvd (algebraMap R (perfectPoly π)) hd
 
-theorem perfectPoly_frob (hd : π^p ∣ (p:R)) (hf : Bijective (frobeniusModPow p hd)) :
-    Bijective (frobeniusModPow p (perfectPoly_dvd hd)) :=
-by
+theorem perfectPoly_frob (hd : π ^ p ∣ (p : R)) (hf : Bijective (frobeniusModPow p hd)) :
+    Bijective (frobeniusModPow p (perfectPoly_dvd hd)) := by
   generalize_proofs h'
   revert h'
   rw [IsScalarTower.algebraMap_apply R (rootPoly R) (perfectPoly π)]
@@ -76,10 +75,10 @@ theorem perfectPoly_complete (π : R) :
     IsAdicComplete (Ideal.span {algebraMap R (perfectPoly π) π}) (perfectPoly π) := by
   rw [IsScalarTower.algebraMap_apply R (rootPoly R) (perfectPoly π)]
   let w := algebraMap R (rootPoly R) π
-  simpa only [Ideal.map_span,Set.image_singleton] using
+  simpa only [Ideal.map_span, Set.image_singleton] using
     AdicCompletion.isAdicComplete_self (Ideal.span {w}) (Submodule.fg_span_singleton w)
 
-theorem perfectPoly_perfectoid (hr : π ∈ R⁰) (hd : π^p ∣ (p:R))
+theorem perfectPoly_perfectoid (hr : π ∈ R⁰) (hd : π ^ p ∣ (p : R))
     (hf : Bijective (frobeniusModPow p hd)) :
     IsIntegralPerfectoid p (perfectPoly π) :=
   isIntegralPerfectoid_adicCompletion_of_bijective_frobeniusModPow (rootPoly_regular hr)

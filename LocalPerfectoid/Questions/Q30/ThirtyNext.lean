@@ -53,7 +53,7 @@ theorem finite_family_mod (l : A →+* B) (I : Ideal A) (g : A) (hg : g ∈ I)
   have hf : (Submodule.span B (l '' (I : Set A))).FG :=
     (noetherian_quotient_iff _).mp hn (Ideal.map l I) (Ideal.mem_map_of_mem l hg)
   obtain ⟨T, hT, heq⟩ := (Submodule.fg_span_iff_fg_span_finset_subset _).mp hf
-  choose f hf hf' using fun t : T => hT t.property
+  choose f hf hf' using fun t : T ↦ hT t.property
   refine ⟨Set.range f, Set.finite_range f, ?_, ?_⟩
   · rintro _ ⟨i, rfl⟩
     exact hf i
@@ -119,21 +119,20 @@ theorem bounded_coefficients (a : ι → B) (g : B) (hg : g ∈ Ideal.span (Set.
   have : CompleteSpace I := (closed_above g h I hg).completeSpace_coe
   let L := Fintype.linearCombination B a
   have hL (v : ι → B) : L v = ∑ i, v i * a i := Fintype.linearCombination_apply B a v
-  let T : (ι → B) →ₗ[B] I := L.codRestrict I (fun v =>
+  let T : (ι → B) →ₗ[B] I := L.codRestrict I (fun v ↦
     Ideal.mem_span_range_iff_exists_fun.mpr ⟨v, (hL v).symm⟩)
   let U : (ι → B) →L[𝕜] I := ⟨T.restrictScalars 𝕜, by
     apply Continuous.subtype_mk
-    rw [show ⇑L = fun v => ∑ i, v i * a i from funext hL]
-    exact continuous_finsetSum _ fun i _ => (continuous_apply i).mul continuous_const⟩
+    rw [show ⇑L = fun v ↦ ∑ i, v i * a i from funext hL]
+    exact continuous_finsetSum _ fun i _ ↦ (continuous_apply i).mul continuous_const⟩
   have hu : Function.Surjective U := by
     intro y
     obtain ⟨v, hv⟩ := Ideal.mem_span_range_iff_exists_fun.mp y.property
     exact ⟨v, Subtype.ext ((hL v).trans hv)⟩
   obtain ⟨C, hc, hC⟩ := U.exists_preimage_norm_le hu
-  refine ⟨C, hc, fun y hy => ?_⟩
+  refine ⟨C, hc, fun y hy ↦ ?_⟩
   obtain ⟨v, hv, hv'⟩ := hC ⟨y, hy⟩
   exact ⟨v, (hL v).symm.trans (congrArg Subtype.val hv), hv'⟩
-
 
 include 𝕜 in
 /-- Approximate a relation on the overlap, shift its error until small,
@@ -151,15 +150,15 @@ theorem Endpoint.dense_liftable {p : B →+* D} (H : Endpoint p)
   let F (y : ι → D) := ∑ i, y i * w i
   have hz : F z.val = 0 := mem_relations.mp z.property
   have hf : Continuous F :=
-    continuous_finsetSum _ (fun i _ => (continuous_apply i).mul continuous_const)
+    continuous_finsetSum _ (fun i _ ↦ (continuous_apply i).mul continuous_const)
   have hopen : IsOpen {y : ι → D | dist z.val y < ε / 2 ∧ ‖F y‖ < (ε / 2) / C} :=
     (isOpen_lt (continuous_const.dist continuous_id) continuous_const).inter
       (isOpen_lt hf.norm continuous_const)
-  have hd : Dense (Set.univ.pi fun _ : ι => Set.range p) :=
-    dense_pi _ (fun _ _ => H.dense)
+  have hd : Dense (Set.univ.pi fun _ : ι ↦ Set.range p) :=
+    dense_pi _ (fun _ _ ↦ H.dense)
   obtain ⟨y, hy, hy₁, hy₂⟩ := hd.exists_mem_open hopen
     ⟨z.val, by rw [dist_self]; exact hε', by rw [hz, norm_zero]; exact div_pos hε' hc⟩
-  choose v hv using fun i => hy i trivial
+  choose v hv using fun i ↦ hy i trivial
   let e := ∑ i, v i * a i
   have he : e ∈ Ideal.span (Set.range a) := Ideal.mem_span_range_iff_exists_fun.mpr ⟨v, rfl⟩
   have hp : p e = F y := by simp only [e, map_sum, map_mul, hv, hw, F]
@@ -176,7 +175,7 @@ theorem Endpoint.dense_liftable {p : B →+* D} (H : Endpoint p)
     rw [mem_relations, Relation]
     simp only [Function.comp_apply, ← hw, ← map_mul, ← map_sum]
     exact (congrArg p (show ∑ i, v' i * a i = 0 from hv')).trans (map_zero p)⟩
-  refine ⟨z', ⟨v', hv', fun i => rfl⟩, ?_⟩
+  refine ⟨z', ⟨v', hv', fun i ↦ rfl⟩, ?_⟩
   change dist z.val z'.val < ε
   have hdist : dist y z'.val < ε / 2 := by
     rw [dist_eq_norm, pi_norm_lt_iff hε']
@@ -218,7 +217,7 @@ theorem Cut.descend_tuple
     x ∈ Ideal.span (Set.range g) := by
   obtain ⟨a, ha⟩ := Ideal.mem_span_range_iff_exists_fun.mp hl
   obtain ⟨b, hb⟩ := Ideal.mem_span_range_iff_exists_fun.mp hr
-  have rel : Relation (p ∘ l ∘ g) (fun i => p (a i) - q (b i)) := by
+  have rel : Relation (p ∘ l ∘ g) (fun i ↦ p (a i) - q (b i)) := by
     have ea := congrArg p ha
     have eb := congrArg q hb
     simp only [map_sum, map_mul, Function.comp_apply, H.comm] at ea eb
@@ -228,7 +227,7 @@ theorem Cut.descend_tuple
   have match' (i : ι) : p (a i - u i) = q (b i - v i) := by
     rw [map_sub, map_sub]
     exact sub_eq_sub_iff_sub_eq_sub.mpr (huv i).symm
-  choose c hc hc' using fun i => H.glue _ _ (match' i)
+  choose c hc hc' using fun i ↦ H.glue _ _ (match' i)
   refine Ideal.mem_span_range_iff_exists_fun.mpr ⟨c, H.sep _ _ ?_ ?_⟩
   · unfold Relation at hu
     simp only [Function.comp_apply] at ha hu
@@ -263,7 +262,7 @@ theorem split_tuple {l : A →+* B} {r : A →+* C}
       ext v
       exact mem_relations
     rw [he]
-    exact isClosed_eq (continuous_finsetSum _ (fun i _ =>
+    exact isClosed_eq (continuous_finsetSum _ (fun i _ ↦
       (continuous_apply i).mul continuous_const)) continuous_const
   have : CompleteSpace (relations w) := hc.completeSpace_coe
   have : IsBoundedSMul D (relations w) := by
@@ -274,9 +273,9 @@ theorem split_tuple {l : A →+* B} {r : A →+* C}
     intro i
     exact norm_mul_le_of_le le_rfl (norm_le_pi_norm x.val i)
   obtain ⟨i, rfl⟩ := he
-  have hX := hp.dense_liftable (𝕜 := 𝕜) (l ∘ g) w (fun _ => rfl) (l (g i))
+  have hX := hp.dense_liftable (𝕜 := 𝕜) (l ∘ g) w (fun _ ↦ rfl) (l (g i))
     (Ideal.subset_span (Set.mem_range_self (f := l ∘ g) i)) hB
-  have hY := hq.dense_liftable (𝕜 := 𝕜) (r ∘ g) w (fun j => (H.comm (g j)).symm) (r (g i))
+  have hY := hq.dense_liftable (𝕜 := 𝕜) (r ∘ g) w (fun j ↦ (H.comm (g j)).symm) (r (g i))
     (Ideal.subset_span (Set.mem_range_self (f := r ∘ g) i)) hC
   let P : B →L[𝕜] D := ⟨p.toLinearMap, hp.continuous⟩
   let Q : C →L[𝕜] D := ⟨q.toLinearMap, hq.continuous⟩
@@ -284,11 +283,11 @@ theorem split_tuple {l : A →+* B} {r : A →+* C}
   obtain ⟨n, x, y, b, c, hx, hy, he⟩ := dense_generators P Q H.diff _ _ hX hY t
   obtain ⟨u, hu, hu'⟩ := liftable_sum p.toRingHom (l ∘ g) w x hx b
   obtain ⟨v, hv, hv'⟩ := liftable_sum q.toRingHom (r ∘ g) w y hy c
-  refine ⟨u, v, hu, hv, fun i => ?_⟩
+  refine ⟨u, v, hu, hv, fun i ↦ ?_⟩
   change p.toRingHom (u i) - q.toRingHom (v i) = z i
   rw [hu', hv']
   rw [Finset.sum_sub_distrib] at he
-  exact congrArg (fun a : relations w => a.val i) he
+  exact congrArg (fun a : relations w ↦ a.val i) he
 
 /-- Noetherianity modulo one element glues by the endpoint estimate.
 There are no flatness, regularity or closed ideal assumptions. -/
@@ -313,7 +312,8 @@ theorem noetherian_modulo_cut {l : A →+* B} {r : A →+* C}
   refine Submodule.fg_def.mpr ⟨E, hE, le_antisymm (Ideal.span_le.mpr hE') ?_⟩
   intro x hx
   rw [← heq]
-  apply H.descend_tuple _ (split_tuple p q H hp hq e hB hC _ (by rw [heq]; exact Set.mem_insert _ _))
+  apply H.descend_tuple _ (split_tuple p q H hp hq e hB hC _
+    (by rw [heq]; exact Set.mem_insert _ _))
   · rw [Set.range_comp, heq]
     exact Ideal.span_mono (Set.image_mono hS') (hS (Ideal.mem_map_of_mem l hx))
   · rw [Set.range_comp, heq]

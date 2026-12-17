@@ -40,8 +40,8 @@ private theorem complete_kernel (f : X × Y →+ Z) (hf : Continuous f)
     (hp : Continuous p) (hq : Continuous q)
     (he : ∀ (x : X) (y : Y), p x - q y = ((f (x, y) : Z) : Completion Z))
     (C : Set (Completion X × Completion Y)) (hc : IsClosed C)
-    (hC : ∀ x y, f (x,y) = 0 → ((x : Completion X), (y : Completion Y)) ∈ C)
-    (x : Completion X) (y : Completion Y) (h : p x = q y) : (x,y) ∈ C := by
+    (hC : ∀ x y, f (x, y) = 0 → ((x : Completion X), (y : Completion Y)) ∈ C)
+    (x : Completion X) (y : Completion Y) (h : p x = q y) : (x, y) ∈ C := by
   let a := AddMonoidHom.fst X Y
   let b := AddMonoidHom.snd X Y
   have ha : Continuous a := continuous_fst
@@ -51,14 +51,14 @@ private theorem complete_kernel (f : X × Y →+ Z) (hf : Continuous f)
   have hu : Continuous u := continuous_id.prodMk continuous_const
   have hv : Continuous v := continuous_const.prodMk continuous_id
   let j : Completion (X × Y) → Completion X × Completion Y :=
-    fun z => (a.completion ha z, b.completion hb z)
+    fun z ↦ (a.completion ha z, b.completion hb z)
   have hj : Continuous j := (a.continuous_completion ha).prodMk (b.continuous_completion hb)
   have e (z : Completion (X × Y)) : p (j z).1 - q (j z).2 = f.completion hf z := by
     induction z using Completion.induction_on with
     | hp => exact isClosed_eq ((hp.comp hj.fst).sub (hq.comp hj.snd)) (f.continuous_completion hf)
     | ih z => simp only [j, a.completion_coe, b.completion_coe, f.completion_coe]; exact he z.1 z.2
   let w := u.completion hu x + v.completion hv y
-  have hw : j w = (x,y) := by
+  have hw : j w = (x, y) := by
     unfold w
     clear h
     induction x, y using Completion.induction_on₂ with
@@ -76,8 +76,8 @@ private theorem complete_kernel (f : X × Y →+ Z) (hf : Continuous f)
     AddSubgroup.topologicalClosure_coe] at hw'
   rw [← hw]
   refine closure_minimal ?_ (hc.preimage hj) hw'
-  rintro _ ⟨⟨x,y⟩,hxy,rfl⟩
-  change j ((↑(x,y)) : Completion (X × Y)) ∈ C
+  rintro _ ⟨⟨x, y⟩, hxy, rfl⟩
+  change j ((↑(x, y)) : Completion (X × Y)) ∈ C
   simp only [j, a.completion_coe, b.completion_coe]
   exact hC x y hxy
 
@@ -162,7 +162,7 @@ private theorem split_ideal (n : ℕ) {z : S₁₂} (hz : z ∈ locIdealImage P 
     · rw [Algebra.smul_def, RingHom.algebraMap_toAlgebra, MulMemClass.coe_mul,
         toLocSubring_apply, map_mul, map_mul, IsLocalization.Away.lift_eq,
         IsLocalization.Away.lift_eq, ← mul_sub, he]
-  · exact ⟨x+x', add_mem hx hx', y+y', add_mem hy hy', by
+  · exact ⟨x + x', add_mem hx hx', y + y', add_mem hy hy', by
       rw [map_add, map_add, add_sub_add_comm, h, h', AddMemClass.coe_add]⟩
 
 variable [IsTopologicalRing D]
@@ -186,7 +186,7 @@ theorem laurent_approximation (hden₁ : HasDenominatorPower P L 1 S₁)
       restrictionRingHom P M f S₂ hden₂ O (1 * f) S₁₂ hden₁₂ 1 (mul_comm 1 f) (by simp) y = z) ∧
     ∀ x y, restrictionRingHom P L 1 S₁ hden₁ O (1 * f) S₁₂ hden₁₂ f rfl (by simp) x =
       restrictionRingHom P M f S₂ hden₂ O (1 * f) S₁₂ hden₁₂ 1 (mul_comm 1 f) (by simp) y →
-      (x,y) ∈ closure (Set.range ((toCompletionLoc P L 1 S₁ hden₁).prod
+      (x, y) ∈ closure (Set.range ((toCompletionLoc P L 1 S₁ hden₁).prod
         (toCompletionLoc P M f S₂ hden₂))) := by
   let _ := locUniformSpace P L 1 S₁ hden₁
   have _ := isUniformAddGroup_locUniformSpace P L 1 S₁ hden₁
@@ -234,12 +234,12 @@ theorem laurent_approximation (hden₁ : HasDenominatorPower P L 1 S₁)
   have ho : IsOpenMap d := by
     apply IsTopologicalAddGroup.isOpenMap_iff_nhds_zero.mpr
     intro W hW
-    obtain ⟨U,hU,V,hV,hUV⟩ := mem_nhds_prod_iff.mp hW
+    obtain ⟨U, hU, V, hV, hUV⟩ := mem_nhds_prod_iff.mp hW
     obtain ⟨i, -, hi⟩ := hb₁.mem_iff.mp hU
     obtain ⟨j, -, hj⟩ := hb₂.mem_iff.mp hV
     refine hb₁₂.mem_iff.mpr
-      ⟨max i j, trivial, fun z hz => ?_⟩
-    obtain ⟨x,hx,y,hy,h⟩ := split_ideal P f S₁ S₂ S₁₂ (max i j) hz
+      ⟨max i j, trivial, fun z hz ↦ ?_⟩
+    obtain ⟨x, hx, y, hy, h⟩ := split_ideal P f S₁ S₂ S₁₂ (max i j) hz
     rw [← h]
     exact hUV (a := (x, y)) ⟨hi (locIdealImage_antitone _ _ _ _ (le_max_left i j) hx),
       hj (locIdealImage_antitone _ _ _ _ (le_max_right i j) hy)⟩
@@ -249,14 +249,14 @@ theorem laurent_approximation (hden₁ : HasDenominatorPower P L 1 S₁)
     continuous_restrictionRingHom P L 1 S₁ hden₁ O (1 * f) S₁₂ hden₁₂ f rfl (by simp)
   have hq : Continuous q :=
     continuous_restrictionRingHom P M f S₂ hden₂ O (1 * f) S₁₂ hden₁₂ 1 (mul_comm 1 f) (by simp)
-  have he (x : S₁) (y : S₂) : p x - q y = (↑(d (x,y)) : Completion S₁₂) := by
+  have he (x : S₁) (y : S₂) : p x - q y = (↑(d (x, y)) : Completion S₁₂) := by
     unfold p q
     rw [restrictionRingHom_coe, restrictionRingHom_coe]
     exact (Completion.coe_sub (u x) (v y)).symm
   refine ⟨complete_diff d hd ho hs p q hp hq he,
     complete_kernel d hd ho p q hp hq he _ isClosed_closure ?_⟩
   intro x y h
-  obtain ⟨a,rfl⟩ := IsLocalization.Away.algebraMap_surjective_of_isIdempotentElem (1 : D) .one x
+  obtain ⟨a, rfl⟩ := IsLocalization.Away.algebraMap_surjective_of_isIdempotentElem (1 : D) .one x
   have : IsLocalization.Away f S₁₂ := .of_associated (.of_eq (one_mul f))
   have hy : algebraMap D S₂ a = y := by
     apply (IsLocalization.bijective (.powers f) _ (IsLocalization.Away.lift_comp f
@@ -265,7 +265,7 @@ theorem laurent_approximation (hden₁ : HasDenominatorPower P L 1 S₁)
     rw [IsLocalization.Away.lift_eq] at h ⊢
     exact sub_eq_zero.mp h
   subst y
-  exact subset_closure ⟨a,by simp only [RingHom.prod_apply, toCompletionLoc_apply]⟩
+  exact subset_closure ⟨a, by simp only [RingHom.prod_apply, toCompletionLoc_apply]⟩
 
 /-- The difference of the two completed Laurent restrictions is surjective, even
 before assuming that the base is complete or uniform. -/

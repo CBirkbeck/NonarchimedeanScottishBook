@@ -27,7 +27,7 @@ variable {I : Type} [Fintype I]
 
 omit [Fintype I] [CompleteSpace K] [Algebra K A] in
 theorem sum_related (R : (I → T) → A → Prop) (h0 : R 0 0)
-    (ha : ∀ v w x y, R v x → R w y → R (v+w) (x+y))
+    (ha : ∀ v w x y, R v x → R w y → R (v + w) (x + y))
     {J : Type} [Fintype J] (a : J → I → T) (b : J → A) (h : ∀ i, R (a i) (b i)) :
     R (∑ i, a i) (∑ i, b i) := by
   classical
@@ -36,13 +36,13 @@ theorem sum_related (R : (I → T) → A → Prop) (h0 : R 0 0)
   induction u using Finset.induction_on with
   | empty => simpa only [Finset.sum_empty] using h0
   | insert k u hk ih =>
-    rw [Finset.sum_insert hk,Finset.sum_insert hk]
+    rw [Finset.sum_insert hk, Finset.sum_insert hk]
     exact ha _ _ _ _ (h k) ih
 
 /-- A linear relation identifies the spectral unit ball with a quotient
 of the unit ball in a submodule of a finite free Tate module. -/
 theorem pullback (R : (I → T) → A → Prop) (h0 : R 0 0)
-    (ha : ∀ v w x y, R v x → R w y → R (v+w) (x+y))
+    (ha : ∀ v w x y, R v x → R w y → R (v + w) (x + y))
     (hm : ∀ c : T, ∀ v x, R v x → R (c • v) (π c * x))
     (hu : ∀ v x y, R v x → R v y → x = y)
     (hb : ∀ v x, R v x → ‖v‖ ≤ 1 → s x ≤ 1)
@@ -51,18 +51,18 @@ theorem pullback (R : (I → T) → A → Prop) (h0 : R 0 0)
   classical
   let S : Submodule T (I → T) := {
     carrier := {v | ∃ x, R v x}
-    zero_mem' := ⟨0,h0⟩
-    add_mem' := fun ⟨_,hx⟩ ⟨_,hy⟩ ↦ ⟨_,ha _ _ _ _ hx hy⟩
-    smul_mem' := fun c _ ⟨_,hx⟩ ↦ ⟨_,hm c _ _ hx⟩ }
-  obtain ⟨F,hF,hspan⟩ := S.exists_finset_norm_eq_one_isRestricted_subring
+    zero_mem' := ⟨0, h0⟩
+    add_mem' := fun ⟨_, hx⟩ ⟨_, hy⟩ ↦ ⟨_, ha _ _ _ _ hx hy⟩
+    smul_mem' := fun c _ ⟨_, hx⟩ ↦ ⟨_, hm c _ _ hx⟩ }
+  obtain ⟨F, hF, hspan⟩ := S.exists_finset_norm_eq_one_isRestricted_subring
   have hex (i : F) : ∃ x, R i.val x := (hF _ i.property).1
   choose v hv using hex
-  refine ⟨F,inferInstance,v,fun i ↦ hb _ _ (hv i) (hF _ i.property).2.le,fun x hx ↦ ?_⟩
-  obtain ⟨w,hw,hb'⟩ := hs x hx
-  obtain ⟨a,he,ha'⟩ := hspan w ⟨x,hw⟩
+  refine ⟨F, inferInstance, v, fun i ↦ hb _ _ (hv i) (hF _ i.property).2.le, fun x hx ↦ ?_⟩
+  obtain ⟨w, hw, hb'⟩ := hs x hx
+  obtain ⟨a, he, ha'⟩ := hspan w ⟨x, hw⟩
   have he' : (∑ i : F, a i • i.val) = w :=
     (Finset.sum_coe_sort F (fun i ↦ a i • i)).trans he.symm
-  refine ⟨fun i ↦ a i,fun i ↦ (ha' _ i.property).trans hb',hu w _ _ ?_ hw⟩
+  refine ⟨fun i ↦ a i, fun i ↦ (ha' _ i.property).trans hb', hu w _ _ ?_ hw⟩
   rw [← he']
   exact sum_related R h0 ha _ _ (fun i ↦ hm _ _ _ (hv i))
 

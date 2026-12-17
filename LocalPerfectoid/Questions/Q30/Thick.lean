@@ -36,8 +36,8 @@ def linear (i : ℕ) : Ambient K →+ K where
   map_add' _ _ := rfl
 
 theorem linear_mul (i : ℕ) (x y : Ambient K) :
-    linear i (x*y) = base x * linear i y + base y * linear i x := by
-  change coeff (x*y) {i} = coeff x ∅ * coeff y {i} + coeff y ∅ * coeff x {i}
+    linear i (x * y) = base x * linear i y + base y * linear i x := by
+  change coeff (x * y) {i} = coeff x ∅ * coeff y {i} + coeff y ∅ * coeff x {i}
   rw [coeff_mul]
   rw [show ({i} : Finset ℕ).powerset = {∅, {i}} by
     simpa using Finset.powerset_insert (∅ : Finset ℕ) i]
@@ -48,7 +48,7 @@ theorem continuous_coeff (s : Finset ℕ) : Continuous (fun x : Ambient K ↦ co
   apply LipschitzWith.of_dist_le_mul
   intro x y
   rw [dist_eq_norm, dist_eq_norm, NNReal.coe_one, one_mul]
-  exact coeff_le (x-y) s
+  exact coeff_le (x - y) s
 
 variable (p : ℕ) [Fact p.Prime] [CharP K p]
 include p
@@ -93,15 +93,15 @@ def Inputs.lift : RingOf G →+* Ambient K :=
     suffices LipschitzWith 1 H.ev from this.continuous
     apply LipschitzWith.of_dist_le_mul
     intro x y
-    rw [dist_eq_norm,dist_eq_norm,← map_sub,NNReal.coe_one,one_mul]
+    rw [dist_eq_norm, dist_eq_norm, ← map_sub, NNReal.coe_one, one_mul]
     exact H.norm _)).comp (ambientMap G)
 
 theorem Inputs.cont_lift : Continuous H.lift := by
   suffices LipschitzWith 1 H.lift from this.continuous
   apply LipschitzWith.of_dist_le_mul
   intro x y
-  rw [dist_eq_norm,dist_eq_norm,← map_sub,NNReal.coe_one,one_mul]
-  exact Ambient.norm_le _ fun s ↦ (H.norm (atSet s (x-y))).trans (at_le s (x-y))
+  rw [dist_eq_norm, dist_eq_norm, ← map_sub, NNReal.coe_one, one_mul]
+  exact Ambient.norm_le _ fun s ↦ (H.norm (atSet s (x - y))).trans (at_le s (x - y))
 
 variable [IsTateRing (RingOf G)] {Ap : Subring (RingOf G)}
     (hAp : ∀ ⦃a⦄, a ∈ Ap → IsPowerBounded a)
@@ -116,10 +116,10 @@ def Inputs.evaluator : Evaluator (point hAp H.coordinates.ρ H.coordinates.conti
     intro t s hs h
     apply bounded_of_base p
     have hle := (point_le hAp _ H.coordinates.continuous_scalar t s).mp h
-    rw [map_mul,norm_mul]
+    rw [map_mul, norm_mul]
     refine (mul_le_mul_of_nonneg_right hle (norm_nonneg _)).trans ?_
     change ‖base (H.lift s)‖ * _ ≤ _
-    rw [← norm_mul,← map_mul]
+    rw [← norm_mul, ← map_mul]
     simp
 
 variable [CompleteSpace K] [NormOneClass R]
@@ -134,14 +134,14 @@ theorem Inputs.germs (P : PairOfDefinition (RingOf G)) :
   let x := point hAp H.coordinates.ρ H.coordinates.continuous_scalar
   let v := H.evaluator hAp p
   let C := H.coordinates
-  obtain ⟨f,hf⟩ := v.exists_stalk P hAp
+  obtain ⟨f, hf⟩ := v.exists_stalk P hAp
   have hu (i : ℕ) : x.val.valuation (C.u i) ≤ 1 := by
     rw [← map_one x.val.valuation, point_le, map_one, norm_one]
     exact C.unitDisc i
   choose c hc hc' using fun i ↦ presentation_le_one P (hu i)
   choose a ha using fun i ↦ eval_limit (B := Ambient K) (c i) (hc i) (hc' i)
     (C.z i) (C.h i) (C.null i) (C.difference_chart i)
-  refine ⟨f,fun i ↦ germ hAp (c i) (a i),hf,?_,?_⟩
+  refine ⟨f, fun i ↦ germ hAp (c i) (a i), hf, ?_, ?_⟩
   · intro i
     rw [hf]
     exact tendsto_nhds_unique (((continuous_coeff ∅).tendsto _).comp (ha i v)) (C.scalar_limit i)
@@ -160,7 +160,7 @@ theorem Ambient.products {S : Type} [CommRing S] [IsLocalRing S]
   have hm (i : ℕ) : z i ∈ IsLocalRing.maximalIdeal S := by
     intro hi
     exact ((hi.map f).map base).ne_zero (hz i)
-  rintro ⟨n,hn⟩
+  rintro ⟨n, hn⟩
   let s := Finset.range n
   have h := Ideal.prod_mem_prod (s := s) (I := fun _ ↦ IsLocalRing.maximalIdeal S)
     (x := z) (fun i _ ↦ hm i)

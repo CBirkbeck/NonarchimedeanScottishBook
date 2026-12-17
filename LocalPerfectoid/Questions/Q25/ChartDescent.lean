@@ -34,12 +34,12 @@ theorem chart_descent (C : AffineOpen Y → Prop) (b : AffineOpen Y)
     Set.range d.j.base = b.j.base '' domain b.S.plus p → C d
   have hcut : Cuts b.S.plus F := by
     intro p c u v _ _ hv hl hr ho a _ ha
-    obtain ⟨x,h₁,h₂,h₃⟩ := chart_ratio b a p ha c u v hv
+    obtain ⟨x, h₁, h₂, h₃⟩ := chart_ratio b a p ha c u v hv
     exact h a x (fun d _ hd ↦ hl d (hd.trans h₁))
       (fun d _ hd ↦ hr d (hd.trans h₂)) (fun d _ hd ↦ ho d (hd.trans h₃))
   choose V hopen hz hh using hloc
   have hc : ⋃ i, V i = Set.univ :=
-    Set.eq_univ_of_forall fun z ↦ Set.mem_iUnion.mpr ⟨z,hz z⟩
+    Set.eq_univ_of_forall fun z ↦ Set.mem_iUnion.mpr ⟨z, hz z⟩
   have hall := ScottishNine.LaurentTree.global b.S.plus V hopen hc F hcut
     (fun q hq i ↦ hh i q hq)
   exact hall b (by rw [domain_trivial]; exact Set.image_univ.symm)

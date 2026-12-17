@@ -61,7 +61,8 @@ lemma square_mem (f : Series) : f ^ 2 ∈ small := by
   apply Eventually.of_forall
   intro i
   have htwo : (2 : Series) = 0 := by
-    simpa only [map_ofNat, map_zero] using congrArg PowerSeries.C (CharTwo.two_eq_zero : (2 : CoordField) = 0)
+    simpa only [map_ofNat, map_zero] using congrArg PowerSeries.C
+      (CharTwo.two_eq_zero : (2 : CoordField) = 0)
   rw [sq, D_mul, mul_comm (D i f), ← two_mul, htwo, zero_mul]
 
 /-- Divisibility in the larger DVR reflects down to the subring. -/

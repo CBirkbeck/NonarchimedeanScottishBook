@@ -29,7 +29,7 @@ private theorem nontrivial_of_le {D : Type} [CommRing D] [Algebra K D] [Nontrivi
     Nontrivial B := by
   have h := hl (algebraMap K D 1)
   rw [supSeminorm_algebraMap, norm_one] at h
-  refine ⟨r (algebraMap K D 1),0,fun heq ↦ ?_⟩
+  refine ⟨r (algebraMap K D 1), 0, fun heq ↦ ?_⟩
   rw [heq, supSeminorm_zero] at h
   exact one_pos.not_ge h
 
@@ -47,10 +47,10 @@ omit [IsUltrametricDist B] [CompleteSpace B] [CompleteSpace K] [IsUltrametricDis
 include hc in
 theorem red_char (x : A →ₐ[K] C) (hx : ∀ a, ‖x a‖ ≤ supSeminorm K a) :
     ∃ y : R →ₐ[C] C, ∀ a, y (π (q a)) = x a := by
-  obtain ⟨y,hy⟩ := hc x hx
+  obtain ⟨y, hy⟩ := hc x hx
   have h : ∀ b ∈ nilradical B, y b = 0 := fun b hb ↦
     isNilpotent_iff_eq_zero.mp ((mem_nilradical.mp hb).map y)
-  exact ⟨Ideal.Quotient.liftₐ _ y h,hy⟩
+  exact ⟨Ideal.Quotient.liftₐ _ y h, hy⟩
 
 omit [IsUltrametricDist B] [CompleteSpace B] [CompleteSpace K] [IsUltrametricDist K]
     [IsUltrametricDist C] [CompleteSpace C] [NormedAlgebra K C] [IsScalarTower K C B] in
@@ -59,7 +59,7 @@ theorem red_dynamics :
     ∃ u : R →ₐ[C] R, ∀ a, π (q (f a)) = u (π (q a)) := by
   have h : ∀ b ∈ nilradical B, ((π).comp g) b = 0 := fun b hb ↦
     Ideal.Quotient.eq_zero_iff_mem.mpr (mem_nilradical.mpr ((mem_nilradical.mp hb).map g))
-  refine ⟨Ideal.Quotient.liftₐ _ ((π).comp g) h,fun a ↦ ?_⟩
+  refine ⟨Ideal.Quotient.liftₐ _ ((π).comp g) h, fun a ↦ ?_⟩
   rw [he]
   rfl
 
@@ -67,11 +67,11 @@ omit [IsUltrametricDist B] [CompleteSpace B] [CompleteSpace K] [IsUltrametricDis
     [IsUltrametricDist C] [CompleteSpace C] in
 theorem red_dense (hd : Dense (finitePart (C := C) q : Set B)) :
     Dense (finitePart (C := C) (((π).restrictScalars K).comp q) : Set R) := by
-  have h : Set.range (fun x : finitePart (C := C) q ↦ π (x:B)) ⊆
+  have h : Set.range (fun x : finitePart (C := C) q ↦ π (x : B)) ⊆
       (finitePart (C := C) (((π).restrictScalars K).comp q) : Set R) := by
-    rintro _ ⟨⟨b,hb⟩,rfl⟩
-    obtain ⟨L,hL,u,rfl⟩ := (mem_finitePart (C := C) q b).mp hb
-    refine (mem_finitePart (C := C) _ _).mpr ⟨L,hL,u,?_⟩
+    rintro _ ⟨⟨b, hb⟩, rfl⟩
+    obtain ⟨L, hL, u, rfl⟩ := (mem_finitePart (C := C) q b).mp hb
+    refine (mem_finitePart (C := C) _ _).mpr ⟨L, hL, u, ?_⟩
     change stage _ L u = π (stage q L u)
     clear hb
     induction u using TensorProduct.inductionOn with
@@ -103,7 +103,7 @@ theorem reduced_comparison (j : A' →ₐ[K] B)
   have hci := red_char j hc'
   have hdi := red_dense j hd
   have hi : Continuous i := continuous_quot_mk.comp hj
-  obtain ⟨u,hu⟩ := red_dynamics F g j he'
+  obtain ⟨u, hu⟩ := red_dynamics F g j he'
   exact ⟨target_nontrivial i hci hA' (hB.quotient _), u,
     geometric_iff hA' F hF p (hB.quotient _) u i hdi hci hu hi,
     geometric_test hA' F p (hB.quotient _) u i hdi hci hu hi⟩

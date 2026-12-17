@@ -33,11 +33,11 @@ theorem presented_data :
       (∀ x : A →ₐ[K] C, (∀ a, ‖x a‖ ≤ supSeminorm K a) →
         ∃ y : B →ₐ[C] C, ∀ a, y (q a) = x a) ∧
       (∀ a, q (f a) = g (q a)) ∧ Continuous q := by
-  obtain ⟨q,hq,he⟩ := structure_map π hπ τ hτ hj
-  have hA : IsAffinoidAlgebra K A := (isAffinoidAlgebra_iff _ _).mpr ⟨n,π,hπ⟩
+  obtain ⟨q, hq, he⟩ := structure_map π hπ τ hτ hj
+  have hA : IsAffinoidAlgebra K A := (isAffinoidAlgebra_iff _ _).mpr ⟨n, π, hπ⟩
   have := hA.isNoetherianRing
-  obtain ⟨g,hg⟩ := scalar_lift π hπ τ hτ hj q he (q.comp f) (hq.comp (hA.continuous_algHom f))
-  refine ⟨q,g,dense_finitePart q hC (generated π τ hτ q he),?_,fun a ↦ (hg a).symm,hq⟩
+  obtain ⟨g, hg⟩ := scalar_lift π hπ τ hτ hj q he (q.comp f) (hq.comp (hA.continuous_algHom f))
+  refine ⟨q, g, dense_finitePart q hC (generated π τ hτ q he), ?_, fun a ↦ (hg a).symm, hq⟩
   intro x hx
   have hx' : Continuous x := by
     let y := x.toLinearMap.mkContinuous 1 (fun a ↦ by
@@ -57,13 +57,13 @@ ideal of relations. The same lifted endomorphism tests both properties. -/
 theorem presented :
     ∃ g : B →ₐ[C] B,
       (AffinoidLimit f.toRingHom p ↔ ∃ δ : ℝ, δ < 1 ∧ Approx g p (· ≤ δ)) ∧
-      (Condition ((isAffinoidAlgebra_iff _ _).mpr ⟨n,π,hπ⟩) f p ↔ Approx g p (· < 1)) := by
+      (Condition ((isAffinoidAlgebra_iff _ _).mpr ⟨n, π, hπ⟩) f p ↔ Approx g p (· < 1)) := by
   let := NormedAlgebra.restrictScalars K C B
   have : IsScalarTower K C B := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
-  have hA : IsAffinoidAlgebra K A := (isAffinoidAlgebra_iff _ _).mpr ⟨n,π,hπ⟩
-  have hB : IsAffinoidAlgebra C B := (isAffinoidAlgebra_iff _ _).mpr ⟨n,τ,hτ⟩
-  obtain ⟨q,g,hd,hc,he,hq⟩ := presented_data π hπ τ hτ hj hC f
-  exact ⟨g,geometric_iff hA f hf p hB g q hd hc he hq,
+  have hA : IsAffinoidAlgebra K A := (isAffinoidAlgebra_iff _ _).mpr ⟨n, π, hπ⟩
+  have hB : IsAffinoidAlgebra C B := (isAffinoidAlgebra_iff _ _).mpr ⟨n, τ, hτ⟩
+  obtain ⟨q, g, hd, hc, he, hq⟩ := presented_data π hπ τ hτ hj hC f
+  exact ⟨g, geometric_iff hA f hf p hB g q hd hc he hq,
     geometric_test hA f p hB g q hd hc he hq⟩
 
 include hπ hτ hj hC hf in
@@ -72,11 +72,11 @@ sufficiency of the bounded test on the original canonical reduction. -/
 theorem presented_test [Nontrivial B] [IsPerfectoidField p C] (hB : IsAffinoidAlgebra C B)
     {I : Type} [Fintype I] (u : ↥(Disc.Tate I C) →ₐ[C] B)
     (hu : Surjective (u.powerBoundedMap (isAffinoidAlgebra_tate (K := C) (σ := I)) hB)) :
-    AffinoidLimit f.toRingHom p ↔ Condition ((isAffinoidAlgebra_iff _ _).mpr ⟨n,π,hπ⟩) f p := by
+    AffinoidLimit f.toRingHom p ↔ Condition ((isAffinoidAlgebra_iff _ _).mpr ⟨n, π, hπ⟩) f p := by
   let := NormedAlgebra.restrictScalars K C B
   have : IsScalarTower K C B := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
-  have hA : IsAffinoidAlgebra K A := (isAffinoidAlgebra_iff _ _).mpr ⟨n,π,hπ⟩
-  obtain ⟨q,g,hd,hc,he,hq⟩ := presented_data π hπ τ hτ hj hC f
+  have hA : IsAffinoidAlgebra K A := (isAffinoidAlgebra_iff _ _).mpr ⟨n, π, hπ⟩
+  obtain ⟨q, g, hd, hc, he, hq⟩ := presented_data π hπ τ hτ hj hC f
   exact via_geometric hA f hf p hB g q hd hc he hq u hu
 
 end ScottishTwentyFive.Eventual.Geometric

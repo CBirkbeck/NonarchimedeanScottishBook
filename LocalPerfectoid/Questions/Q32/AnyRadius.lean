@@ -28,8 +28,8 @@ private theorem zero_sheafy (R : Type) [CommRing R] [UniformSpace R] [IsUniformA
   exact isSheafyRing_of_isStablyUniform
 
 set_option maxRecDepth 4500 in
-/-- Continuous Banach presentations at arbitrary positive real radii. The
-kernel is unrestricted. In particular B need not be reduced. There is no norm among the hypotheses on A. -/
+/-- Continuous Banach presentations at arbitrary positive real radii. The kernel is unrestricted.
+In particular B need not be reduced. There is no norm among the hypotheses on A. -/
 theorem problem32_any_radius
     (K A : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
     [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
@@ -47,10 +47,10 @@ theorem problem32_any_radius
   let := IsAdicHom.of_isTateRing hA
   let := IsTateRing.of_normedAlgebra K B
   let := tensorDiscAdic K B
-  rcases subsingleton_or_nontrivial A with h|h
+  rcases subsingleton_or_nontrivial A with h | h
   · apply zero_sheafy
-    simpa using congrArg (inl K A B) (Subsingleton.elim (0:A) 1)
-  obtain ⟨d,u,hu,hd⟩ := chooseGauge (algebraMap K A) hA
+    simpa using congrArg (inl K A B) (Subsingleton.elim (0 : A) 1)
+  obtain ⟨d, u, hu, hd⟩ := chooseGauge (algebraMap K A) hA
   have : IsUniform A := IsPerfectoidTateRing.isUniform p
   let := spectralModel d
   have := ultra_spectral d
@@ -61,7 +61,7 @@ theorem problem32_any_radius
         rw [Algebra.smul_def]
         exact (norm_mul_le _ _).trans
           (mul_le_mul_of_nonneg_right (spectral_bound _ hA d u hu hd a) (norm_nonneg x)) }
-  obtain ⟨I,hI⟩ := (valueSpace K).exists_isCompl
+  obtain ⟨I, hI⟩ := (valueSpace K).exists_isCompl
   let := field hI.disjoint
   let := over hI.disjoint A
   let := over hI.disjoint B

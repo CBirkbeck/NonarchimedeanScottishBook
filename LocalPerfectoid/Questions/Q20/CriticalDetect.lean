@@ -28,8 +28,8 @@ lemma constant_at {u : D.Model} {b : B} (h : f b = j u) :
   intro i K _ _ _ _ _ g k hg hk
   have he' : (D.tensor g).comp f = (D.tensor k).comp f := by
     apply D.ext_root he
-    rw [AlgHom.comp_apply,AlgHom.comp_apply,hf,D.tensor_val,D.tensor_val,hg,hk]
-  rw [←D.tensor_val (A := A) g,←D.tensor_val (A := A) k,←h]
+    rw [AlgHom.comp_apply, AlgHom.comp_apply, hf, D.tensor_val, D.tensor_val, hg, hk]
+  rw [← D.tensor_val (A := A) g, ← D.tensor_val (A := A) k, ← h]
   exact DFunLike.congr_fun he' b
 
 end
@@ -51,7 +51,7 @@ lemma constant_on_points {u : D.Model} (hu : ∀ i, D.At A i u)
   let H : M →ₐ[A] K := {k with commutes' := h'}
   apply D.all_at hu K ((G.restrictScalars S).comp φ) ((H.restrictScalars S).comp φ)
   change g (φ D.x) = k (φ D.x)
-  rw [←hj]
+  rw [← hj]
   exact DFunLike.congr_fun h b
 
 include hj hi in

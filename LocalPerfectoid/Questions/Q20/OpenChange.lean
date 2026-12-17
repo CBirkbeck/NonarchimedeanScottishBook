@@ -37,12 +37,12 @@ lemma change_scalar (s : S) :
 
 @[simp] lemma change_incl (b : B) :
     change A B φ hφ (incl A B S b) = incl A B T b := by
-  rw [incl_apply,change_tmul,map_one,incl_apply]
+  rw [incl_apply, change_tmul, map_one, incl_apply]
 
 include hφ in
 lemma transfer_unit {a : A} (ha : IsUnit (algebraMap A S a)) :
     IsUnit (algebraMap A T a) := by
-  rw [←hφ]
+  rw [← hφ]
   exact ha.map φ
 
 variable {A B}
@@ -50,7 +50,7 @@ variable {A B}
 lemma agree {U : Type} [CommRing U] [Algebra A U]
     (ψ : U →+* T) (hψ : ∀ a, ψ (algebraMap A U a) = algebraMap A T a) (b : B) :
     change A B φ hφ (incl A B S b) = change A B ψ hψ (incl A B U b) := by
-  rw [change_incl,change_incl]
+  rw [change_incl, change_incl]
 
 variable {G : Type} [Group G] [MulSemiringAction G B]
     [MulSemiringAction G (S ⊗[A] B)] [MulSemiringAction G (T ⊗[A] B)]
@@ -68,8 +68,8 @@ with scalar extension. No relationship between their constructions is assumed. -
 lemma change_smul (g : G) (x : S ⊗[A] B) :
     change A B φ hφ (g • x) = g • change A B φ hφ x := by
   induction x with
-  | tmul s b => rw [hs,change_tmul,change_tmul,ht]
-  | add x y hx hy => rw [smul_add,map_add,map_add,hx,hy,smul_add]
+  | tmul s b => rw [hs, change_tmul, change_tmul, ht]
+  | add x y hx hy => rw [smul_add, map_add, map_add, hx, hy, smul_add]
 
 end ScottishTwenty.Shell.OpenTensor
 end

@@ -13,7 +13,7 @@ open CategoryTheory Opposite TauCeti TauCeti.Huber TauCeti.Perfectoid TauCeti.Va
 open Site Patch
 
 variable {R : Type} [CommRing R] {B : ℕ → CommAlgCat.FiniteEtale.{0} R}
-    (f : ∀ n, B n ⟶ B (n+1))
+    (f : ∀ n, B n ⟶ B (n + 1))
     [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R] [IsTateRing R]
     [CompleteSpace R] [T2Space R] [IsStablyUniform R] (S : Pair R)
     (hs : ∀ n, Function.Surjective (adicMap S (f n)).left.hom.base)
@@ -23,7 +23,6 @@ attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGro
   Affinoid.topRing Affinoid.tate Affinoid.comp Affinoid.t2 Affinoid.stable
 
 local instance (i : ℕ) : IsUniform (B i).obj := IsStablyUniform.isUniform
-
 
 open TauCeti.AdicSpace ScottishTwentyFive.Eventual.Rigid ScottishBook.Question26
 
@@ -40,7 +39,7 @@ theorem glue_adic
           w ≫ (L i).hom) :
     ∃! F : Z ⟶ ofPair (totalPair f S hs hπ) hT, ∀ i,
       F ≫ comapOfPair (sheafy S (B i)) hT (projection f S hs hπ i) = L i := by
-  obtain ⟨g,hg,hu⟩ := glue_cone
+  obtain ⟨g, hg, hu⟩ := glue_cone
     (X := fun i ↦ (ofPair (pair S (B i)) (sheafy S (B i))).obj)
     (fun i ↦ (comapOfPair (sheafy S (B i)) hT (projection f S hs hπ i)).hom)
     (fun h ↦ cone_ext f S hs hπ hT h) Z.property.isSheafy (fun i ↦ (L i).hom) hl

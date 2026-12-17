@@ -16,28 +16,27 @@ noncomputable section
 
 namespace ScottishThirtyNine.Charts
 
-
 variable {R α : Type*} [CommRing R] [Finite α] {f : α → R} {k : ℕ} {π : R} {x y : Charts.H f k}
 
 theorem Vanishes.add (hx : Vanishes f π x) (hy : Vanishes f π y) : Vanishes f π (x + y) := by
   let z : Bool → Charts.H f k := fun i ↦ if i then y else x
   have hz : ∀ i, Vanishes f π (z i) := by
-    rintro (_|_)
+    rintro (_ | _)
     · exact hx
     · exact hy
-  obtain ⟨κ,hκ,hne,h,hh,he⟩ := collect f (fun _ ↦ k) z hz
-  refine ⟨κ,hκ,hne,h,hh,?_⟩
+  obtain ⟨κ, hκ, hne, h, hh, he⟩ := collect f (fun _ ↦ k) z hz
+  refine ⟨κ, hκ, hne, h, hh, ?_⟩
   rw [map_add]
   exact (congrArg₂ (· + ·) (he false) (he true)).trans (zero_add _)
 
 theorem Vanishes.smul (hx : Vanishes f π x) (a : R) : Vanishes f π (a • x) := by
-  obtain ⟨κ,hκ,hne,h,hh,he⟩ := hx
-  refine ⟨κ,hκ,hne,h,hh,?_⟩
+  obtain ⟨κ, hκ, hne, h, hh, he⟩ := hx
+  refine ⟨κ, hκ, hne, h, hh, ?_⟩
   rw [map_smul, he, smul_zero]
 
 theorem vanishes_iff_parts (e : R) :
     Vanishes f π x ↔ Vanishes f π (e • x) ∧ Vanishes f π ((1 - e) • x) := by
-  refine ⟨fun h ↦ ⟨h.smul _, h.smul _⟩, fun ⟨h,h'⟩ ↦ ?_⟩
+  refine ⟨fun h ↦ ⟨h.smul _, h.smul _⟩, fun ⟨h, h'⟩ ↦ ?_⟩
   simpa only [← add_smul, add_sub_cancel, one_smul] using h.add h'
 
 namespace Affinoid
@@ -54,14 +53,14 @@ theorem exists_isolated_idempotent (B : Type*) [CommRing B] [IsNoetherianRing B]
   have hs (p : Ideal B) : p ∈ s ↔ p ∈ minimalPrimes B :=
     (minimalPrimes.finite_of_isNoetherianRing B).mem_toFinset
   have hI (p) (hp : p ∈ minimalPrimes B) (hm : p.IsMaximal) : I ≤ p :=
-    iInf₂_le p (Finset.mem_filter.mpr ⟨(hs p).mpr hp,hm⟩)
+    iInf₂_le p (Finset.mem_filter.mpr ⟨(hs p).mpr hp, hm⟩)
   have hJ (p) (hp : p ∈ minimalPrimes B) (hm : ¬ p.IsMaximal) : J ≤ p :=
-    iInf₂_le p (Finset.mem_filter.mpr ⟨(hs p).mpr hp,hm⟩)
+    iInf₂_le p (Finset.mem_filter.mpr ⟨(hs p).mpr hp, hm⟩)
   have hc : I ⊔ J = ⊤ := by
     refine Ideal.iInf_sup_eq_top (J := fun p ↦ p) fun p hp ↦ ?_
     refine Ideal.sup_iInf_eq_top (J := fun q ↦ q) fun q hq ↦ ?_
-    obtain ⟨hp,hm⟩ := Finset.mem_filter.mp hp
-    obtain ⟨hq,hn⟩ := Finset.mem_filter.mp hq
+    obtain ⟨hp, hm⟩ := Finset.mem_filter.mp hp
+    obtain ⟨hq, hn⟩ := Finset.mem_filter.mp hq
     by_contra h
     have hqp : q ≤ p := (hm.eq_of_le h le_sup_left).symm ▸ le_sup_right
     have hpq : p ≤ q := ((hs p).mp hp).2 ((hs q).mp hq).1 hqp
@@ -73,14 +72,14 @@ theorem exists_isolated_idempotent (B : Type*) [CommRing B] [IsNoetherianRing B]
     by_cases hm : p.IsMaximal
     · exact inf_le_left.trans (hI p hp hm)
     · exact inf_le_right.trans (hJ p hp hm)
-  obtain ⟨n,hn⟩ := IsNoetherianRing.isNilpotent_nilradical B
-  have htop : I^(n+1) ⊔ J^(n+1) = ⊤ := Ideal.pow_sup_pow_eq_top hc
-  have h1 : (1 : B) ∈ I^(n+1) ⊔ J^(n+1) := by rw [htop]; exact Submodule.mem_top
-  obtain ⟨x,hx,e,he,hxe⟩ := Submodule.mem_sup.mp h1
+  obtain ⟨n, hn⟩ := IsNoetherianRing.isNilpotent_nilradical B
+  have htop : I ^ (n + 1) ⊔ J ^ (n + 1) = ⊤ := Ideal.pow_sup_pow_eq_top hc
+  have h1 : (1 : B) ∈ I ^ (n + 1) ⊔ J ^ (n + 1) := by rw [htop]; exact Submodule.mem_top
+  obtain ⟨x, hx, e, he, hxe⟩ := Submodule.mem_sup.mp h1
   have hz : x * e = 0 := by
     have hm := Ideal.mul_mem_mul hx he
     rw [← mul_pow] at hm
-    have hpow : (I * J)^(n+1) ≤ nilradical B ^ (n+1) := pow_le_pow_left hr _
+    have hpow : (I * J) ^ (n + 1) ≤ nilradical B ^ (n + 1) := pow_le_pow_left hr _
     have ht := hpow hm
     rw [pow_succ, hn, zero_mul, Ideal.zero_eq_bot] at ht
     exact Ideal.mem_bot.mp ht
@@ -91,7 +90,6 @@ theorem exists_isolated_idempotent (B : Type*) [CommRing B] [IsNoetherianRing B]
   · rw [← hxe, add_sub_cancel_right]
     exact hI p hp hm (Ideal.pow_le_self (Nat.succ_ne_zero n) hx)
   · exact hJ p hp hm (Ideal.pow_le_self (Nat.succ_ne_zero n) he)
-
 
 open TauCeti.Huber
 
@@ -104,11 +102,11 @@ theorem exists_isolated_powerBounded (B : Type*) [CommRing B] [IsNoetherianRing 
   have hb : e ∈ powerBoundedSubring B := by
     refine mem_powerBoundedSubring.mpr (isPowerBounded_iff.mpr
       ((isBounded_finite ((Set.finite_singleton e).insert 1)).subset ?_))
-    rintro _ ⟨n,rfl⟩
+    rintro _ ⟨n, rfl⟩
     cases n with
     | zero => simp
     | succ n => simp [he.pow_succ_eq n]
-  exact ⟨⟨e,hb⟩, isIdempotentElem_iff.mpr (Subtype.ext he.eq), hp⟩
+  exact ⟨⟨e, hb⟩, isIdempotentElem_iff.mpr (Subtype.ext he.eq), hp⟩
 
 end Affinoid
 

@@ -27,7 +27,7 @@ theorem fp_unramified (hs : SwanSeminormal B) : Algebra.FormallyUnramified A B :
   let := IsTopologicalAddGroup.rightUniformSpace B
   have : IsUniformAddGroup B := isUniformAddGroup_of_addCommGroup
   have : IsTateRing B := IsTateRing.of_isModuleTopology (A := A)
-  obtain ⟨_,_⟩ := (isNaturallyComplete_iff (A := A) (M := B)).mp (naturally_complete A B)
+  obtain ⟨_, _⟩ := (isNaturallyComplete_iff (A := A) (M := B)).mp (naturally_complete A B)
   exact unramified_of_swan p A B hs
 
 include A in

@@ -24,13 +24,13 @@ theorem transfer (σ : R →+* R) (τ : S →+* S) (q : R →+* S) (w : R) (n p 
     (hc : ∀ (m : ℕ) x, q ((σ ^ m) x) = (τ ^ m) (q x))
     (hs : ∀ y, ∃ x, q x = (τ ^ n) y)
     (hr : ∀ x, q w ∣ q x → w ∣ (σ ^ n) x) :
-    (∀ a, ∃ m : ℕ, ∃ b, w ∣ (σ ^ m) a - b^p) ↔
-      ∀ a, ∃ m : ℕ, ∃ b, q w ∣ (τ ^ m) a - b^p := by
+    (∀ a, ∃ m : ℕ, ∃ b, w ∣ (σ ^ m) a - b ^ p) ↔
+      ∀ a, ∃ m : ℕ, ∃ b, q w ∣ (τ ^ m) a - b ^ p := by
   constructor
   · intro a y
     obtain ⟨x, hx⟩ := hs y
     obtain ⟨m, b, hb⟩ := a x
-    refine ⟨m+n, q b, ?_⟩
+    refine ⟨m + n, q b, ?_⟩
     have h := map_dvd q hb
     rw [map_sub, map_pow, hc, hx] at h
     rw [pow_add]
@@ -39,14 +39,14 @@ theorem transfer (σ : R →+* R) (τ : S →+* S) (q : R →+* S) (w : R) (n p 
     obtain ⟨m, y, hy⟩ := a (q x)
     obtain ⟨b, hb⟩ := hs y
     have hw : (τ ^ n) (q w) ∣ (τ ^ n) ((τ ^ m) (q x) - y ^ p) := map_dvd _ hy
-    have hv : q w ∣ q ((σ ^ (n+m)) x - b ^ p) := by
+    have hv : q w ∣ q ((σ ^ (n + m)) x - b ^ p) := by
       rw [map_sub, map_pow, hc, hb, pow_add]
       rw [map_sub, map_pow] at hw
       rw [← hc, show (σ ^ n) w = w from by rw [RingHom.coe_pow, iterate_fixed hf]] at hw
       exact hw
     have h := hr _ hv
     rw [map_sub, map_pow] at h
-    refine ⟨n+(n+m), (σ ^ n) b, ?_⟩
+    refine ⟨n + (n + m), (σ ^ n) b, ?_⟩
     rw [pow_add]
     exact h
 
@@ -98,7 +98,8 @@ theorem pb_reflect (w : powerBoundedSubring A) (hw : IsUnit (w : A))
   have hc : α c = (b : Q f n) := by
     apply (hw.map α).mul_left_cancel
     rw [← map_mul, he]
-    simpa only [Subring.coe_mul, AlgHom.coe_powerBoundedMap, Ideal.Quotient.mkₐ_eq_mk] using congrArg Subtype.val hb
+    simpa only [Subring.coe_mul, AlgHom.coe_powerBoundedMap,
+      Ideal.Quotient.mkₐ_eq_mk] using congrArg Subtype.val hb
   have hm := bounded_iterate hA f n c (hc.symm ▸ b.property)
   refine ⟨⟨_, hm⟩, Subtype.ext ?_⟩
   have hf' : (f.toRingHom ^ n) w = (w : A) := by
@@ -107,16 +108,15 @@ theorem pb_reflect (w : powerBoundedSubring A) (hw : IsUnit (w : A))
   change _ = (w : A) * (f.toRingHom ^ n) c
   exact (congrArg (f.toRingHom ^ n) he.symm).trans (by rw [map_mul, hf'])
 
-
 /-- The test on the original power-bounded subring is invariant under
 passage to any reduced iterate image. -/
 theorem precision_iff (p : ℕ) (w : powerBoundedSubring A) (hw : IsUnit (w : A))
     (hf : σ w = w) :
-    (∀ a, ∃ m : ℕ, ∃ b, w^p ∣ (σ ^ m) a - b^p) ↔
-      ∀ a, ∃ m : ℕ, ∃ b, (q w)^p ∣ (τ ^ m) a - b^p := by
+    (∀ a, ∃ m : ℕ, ∃ b, w ^ p ∣ (σ ^ m) a - b ^ p) ↔
+      ∀ a, ∃ m : ℕ, ∃ b, (q w) ^ p ∣ (τ ^ m) a - b ^ p := by
   rw [← map_pow]
   have h : σ (w ^ p) = w ^ p := by rw [map_pow, hf]
-  exact transfer σ τ q (w^p) n p h (pb_comm hA f n) (pb_surjective hA f n)
+  exact transfer σ τ q (w ^ p) n p h (pb_comm hA f n) (pb_surjective hA f n)
     (pb_reflect hA f n _ (hw.pow p) h)
 
 variable (hf : f.Finite) (p : ℕ) [Fact p.Prime]
@@ -125,10 +125,10 @@ include hf in
 /-- A fixed-precision criterion for every finite endomorphism of a strict
 affinoid, including nilpotents and components lost under iteration. -/
 theorem affinoid_iff_precision (w : powerBoundedSubring A)
-    (hw : IsPseudoUniformizer (w:A)) (hf₀ : f (w:A) = (w:A))
-    (hd : w^p ∣ (p:powerBoundedSubring A)) :
+    (hw : IsPseudoUniformizer (w : A)) (hf₀ : f (w : A) = (w : A))
+    (hd : w ^ p ∣ (p : powerBoundedSubring A)) :
     AffinoidLimit f.toRingHom p ↔
-      ∀ a, ∃ m : ℕ, ∃ b, w^p ∣ (σ ^ m) a - b^p := by
+      ∀ a, ∃ m : ℕ, ∃ b, w ^ p ∣ (σ ^ m) a - b ^ p := by
   have := hA.isNoetherianRing
   obtain ⟨m, hm⟩ := stabilizes f
   let := hA.isClosed_ideal (equations f m)
@@ -144,7 +144,7 @@ theorem affinoid_iff_precision (w : powerBoundedSubring A)
     exact hw.map continuous_quotient_mk'
   have hf' : next f m (φ w) = (φ w : Q f m) := by
     rw [he, next_mk, hf₀]
-  have hd' : (φ w)^p ∣ (p:powerBoundedSubring (Q f m)) := by
+  have hd' : (φ w) ^ p ∣ (p : powerBoundedSubring (Q f m)) := by
     simpa only [map_pow, map_natCast] using map_dvd φ hd
   exact (image_iff hA f m p).trans
     ((Affinoid.affinoid_iff_precision (hA.quotient _) (next f m)

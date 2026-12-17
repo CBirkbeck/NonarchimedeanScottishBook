@@ -40,46 +40,48 @@ theorem chart_ratio (d : AffineOpen X) (p : a.Q.Presentation)
     exact (congrArg a.j.base ev.symm).trans (congrArg (fun g ↦ g.base y) hl)
   have ht (y : spa d.S.plus) : t.spaComap y ∈ domain a.S.plus p := by
     have hx : d.j.base y ∈ a.j.base '' domain a.S.plus p := hd ▸ Set.mem_range_self y
-    obtain ⟨x,hx,hxe⟩ := hx
+    obtain ⟨x, hx, hxe⟩ := hx
     exact a.j.isOpenEmbedding.injective (hxe.trans (he y).symm) ▸ hx
   have hb : IsUnit (t.toRingHom b) := by
     apply (isUnit_iff_forall_mem_spa_notMem_supp d.S.plus d.S.isRingOfIntegralElements _).mpr
     intro v hv
-    let x := t.spaComap ⟨v,hv⟩
+    let x := t.spaComap ⟨v, hv⟩
     have hx : 0 < x.val.valuation b :=
       (pos_iff_ne_zero.mpr (c.isUnit.map x.val.valuation).ne_zero).trans_le (h x (ht _))
     have hn : b ∉ x.val.supp := (mem_supp_iff_valuation_eq_zero ..).not.mpr hx.ne'
     unfold x at hn
-    rw [Pair.Hom.spaComap_val,supp_comap,Ideal.mem_comap] at hn
+    rw [Pair.Hom.spaComap_val, supp_comap, Ideal.mem_comap] at hn
     exact hn
   let z := (↑hb.unit⁻¹ : d.B) * t.toRingHom u
   have hz : t.toRingHom b * z = t.toRingHom u := by
     unfold z
-    rw [←mul_assoc,hb.mul_val_inv,one_mul]
+    rw [← mul_assoc, hb.mul_val_inv, one_mul]
   have him (C : spa d.S.plus → Prop) (D : spa a.S.plus → Prop)
       (hh : ∀ y, C y ↔ D (t.spaComap y)) :
       d.j.base '' {y | C y} = a.j.base '' {x ∈ domain a.S.plus p | D x} := by
     ext x
     constructor
-    · rintro ⟨y,hy,rfl⟩
-      exact ⟨t.spaComap y,⟨ht y,(hh y).mp hy⟩,he y⟩
-    · rintro ⟨y,⟨hy,hy'⟩,rfl⟩
-      obtain ⟨w,hw⟩ : a.j.base y ∈ Set.range d.j.base := by
+    · rintro ⟨y, hy, rfl⟩
+      exact ⟨t.spaComap y, ⟨ht y, (hh y).mp hy⟩, he y⟩
+    · rintro ⟨y, ⟨hy, hy'⟩, rfl⟩
+      obtain ⟨w, hw⟩ : a.j.base y ∈ Set.range d.j.base := by
         rw [hd]; exact Set.mem_image_of_mem _ hy
       have e := a.j.isOpenEmbedding.injective ((he w).trans hw)
-      exact ⟨w,(hh w).mpr (by rwa [e]),hw⟩
+      exact ⟨w, (hh w).mpr (by rwa [e]), hw⟩
   have hp (y : spa d.S.plus) : 0 < y.val.valuation (t.toRingHom b) :=
     pos_iff_ne_zero.mpr (hb.map y.val.valuation).ne_zero
   have h₁ (y : spa d.S.plus) : y.val.valuation z ≤ 1 ↔
       (t.spaComap y).val.valuation u ≤ (t.spaComap y).val.valuation b := by
-    rw [Pair.Hom.spaComap_val,valuation_le_iff,comap_vle,←valuation_le_iff,←hz,map_mul _ (t.toRingHom b) z,
-      ←mul_le_mul_iff_right₀ (hp y),mul_one]
+    rw [Pair.Hom.spaComap_val, valuation_le_iff, comap_vle, ← valuation_le_iff, ← hz,
+      map_mul _ (t.toRingHom b) z,
+      ← mul_le_mul_iff_right₀ (hp y), mul_one]
   have h₂ (y : spa d.S.plus) : 1 ≤ y.val.valuation z ↔
       (t.spaComap y).val.valuation b ≤ (t.spaComap y).val.valuation u := by
-    rw [Pair.Hom.spaComap_val,valuation_le_iff,comap_vle,←valuation_le_iff,←hz,map_mul _ (t.toRingHom b) z,
-      ←mul_le_mul_iff_right₀ (hp y),mul_one]
-  obtain ⟨h₃,h₄,h₅⟩ := domains a.S.plus h u
-  refine ⟨z,?_,?_,?_⟩
+    rw [Pair.Hom.spaComap_val, valuation_le_iff, comap_vle, ← valuation_le_iff, ← hz,
+      map_mul _ (t.toRingHom b) z,
+      ← mul_le_mul_iff_right₀ (hp y), mul_one]
+  obtain ⟨h₃, h₄, h₅⟩ := domains a.S.plus h u
+  refine ⟨z, ?_, ?_, ?_⟩
   · rw [h₃]
     exact him _ _ h₁
   · rw [h₄]
@@ -87,7 +89,7 @@ theorem chart_ratio (d : AffineOpen X) (p : a.Q.Presentation)
   · rw [h₅]
     apply him
     intro y
-    rw [le_antisymm_iff,h₁,h₂,←le_antisymm_iff]
+    rw [le_antisymm_iff, h₁, h₂, ← le_antisymm_iff]
 
 end AffineOpen
 end ScottishTwentyFive.Eventual.Rigid

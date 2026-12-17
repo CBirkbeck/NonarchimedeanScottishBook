@@ -17,7 +17,7 @@ variable {p : ℕ} [Fact p.Prime] {X : Aff p} {Y W : Sheaf (vTopology p) (Type 1
 theorem value_post (a : vRep p X ⟶ Y) (m : Y ⟶ W) :
     value (a ≫ m) = m.hom.app (op X) (value a) := by
   unfold value
-  rw [Equiv.trans_apply,Equiv.trans_apply,Adjunction.homEquiv_naturality_right]
+  rw [Equiv.trans_apply, Equiv.trans_apply, Adjunction.homEquiv_naturality_right]
   rfl
 
 theorem Covers.lift_test (c : Covers A v) (e : ∀ i, vRep p (A i) ⟶ W)
@@ -25,34 +25,34 @@ theorem Covers.lift_test (c : Covers A v) (e : ∀ i, vRep p (A i) ⟶ W)
       u ≫ v i = w ≫ v j → u ≫ e i = w ≫ e j) (x : vRep p X ⟶ Y) :
     ∃! y : vRep p X ⟶ W, ∀ (T : Aff p) (t : T ⟶ X) i (g : T ⟶ A i),
       vMap p t ≫ x = vMap p g ≫ v i → vMap p t ≫ y = vMap p g ≫ e i := by
-  obtain ⟨J,hJ,Z,q,hq,hc⟩ := c X x
+  obtain ⟨J, hJ, Z, q, hq, hc⟩ := c X x
   choose l g hg using hq
   have cover : Sieve.ofArrows _ q ∈ vTopology p X :=
-    (cover_iff _ _).mpr ⟨J,hJ,Z,q,fun i ↦ ⟨_,𝟙 _,q i,Presieve.ofArrows.mk i,
-      Category.id_comp _⟩,hc⟩
+    (cover_iff _ _).mpr ⟨J, hJ, Z, q, fun i ↦ ⟨_, 𝟙 _, q i, Presieve.ofArrows.mk i,
+      Category.id_comp _⟩, hc⟩
   have hh : ∀ i j (U : Aff p) (a : U ⟶ Z i) (b : U ⟶ Z j), a ≫ q i = b ≫ q j →
       vMap p a ≫ vMap p (g i) ≫ e (l i) = vMap p b ≫ vMap p (g j) ≫ e (l j) := by
     intro i j U a b hab
-    rw [← Category.assoc,← Category.assoc]
+    rw [← Category.assoc, ← Category.assoc]
     apply h
     unfold vMap at hg ⊢
-    rw [Category.assoc,Category.assoc,← hg i,← hg j,section_comp_assoc,section_comp_assoc,hab]
-  obtain ⟨y,hy,hy'⟩ := Site.extend q cover (fun i ↦ vMap p (g i) ≫ e (l i)) hh
-  refine ⟨y,?_,fun z hz ↦ hy' z (fun i ↦ hz (Z i) (q i) (l i) (g i) (hg i))⟩
+    rw [Category.assoc, Category.assoc, ← hg i, ← hg j, section_comp_assoc, section_comp_assoc, hab]
+  obtain ⟨y, hy, hy'⟩ := Site.extend q cover (fun i ↦ vMap p (g i) ≫ e (l i)) hh
+  refine ⟨y, ?_, fun z hz ↦ hy' z (fun i ↦ hz (Z i) (q i) (l i) (g i) (hg i))⟩
   intro T t i a ha
-  obtain ⟨K,hK,B,f,hf,hc'⟩ := Site.finite_of_mem (underlying p)
+  obtain ⟨K, hK, B, f, hf, hc'⟩ := Site.finite_of_mem (underlying p)
     ((vTopology p).pullback_stable t cover)
   have cov : Sieve.ofArrows _ f ∈ vTopology p T :=
-    (cover_iff _ _).mpr ⟨K,hK,B,f,fun k ↦ ⟨_,𝟙 _,f k,Presieve.ofArrows.mk k,
-      Category.id_comp _⟩,hc'⟩
+    (cover_iff _ _).mpr ⟨K, hK, B, f, fun k ↦ ⟨_, 𝟙 _, f k, Presieve.ofArrows.mk k,
+      Category.id_comp _⟩, hc'⟩
   apply Site.cover_ext f cov
   intro k
-  obtain ⟨U,b,u,hu,hb⟩ := hf k
+  obtain ⟨U, b, u, hu, hb⟩ := hf k
   obtain ⟨j⟩ := hu
   unfold vMap at ha hg ⊢
-  rw [section_comp_assoc,← hb,← section_comp_assoc,hy j,← Category.assoc,← Category.assoc]
+  rw [section_comp_assoc, ← hb, ← section_comp_assoc, hy j, ← Category.assoc, ← Category.assoc]
   apply h
-  rw [Category.assoc,Category.assoc,← hg j,← ha,section_comp_assoc,section_comp_assoc,hb]
+  rw [Category.assoc, Category.assoc, ← hg j, ← ha, section_comp_assoc, section_comp_assoc, hb]
 
 theorem Covers.descend (c : Covers A v) (e : ∀ i, vRep p (A i) ⟶ W)
     (h : ∀ {Z : Sheaf (vTopology p) (Type 1)} i j (u : Z ⟶ vRep p (A i)) (w : Z ⟶ vRep p (A j)),
@@ -78,9 +78,9 @@ theorem Covers.descend (c : Covers A v) (e : ∀ i, vRep p (A i) ⟶ W)
         W.obj.map f (value (y X.unop (value.symm x)))
       have he : value.symm (Y.obj.map f x) = vMap p f.unop ≫ value.symm x := by
         apply value.injective
-        rw [Equiv.apply_symm_apply,value_comp,Equiv.apply_symm_apply]
+        rw [Equiv.apply_symm_apply, value_comp, Equiv.apply_symm_apply]
         rfl
-      rw [he,← hn,value_comp]
+      rw [he, ← hn, value_comp]
       rfl }
   let m : Y ⟶ W := ⟨d⟩
   have hm (X : Aff p) (x : vRep p X ⟶ Y) : x ≫ m = y X x := by
@@ -88,11 +88,11 @@ theorem Covers.descend (c : Covers A v) (e : ∀ i, vRep p (A i) ⟶ W)
     rw [value_post]
     change value (y X (value.symm (value x))) = _
     rw [Equiv.symm_apply_apply]
-  refine ⟨m,?_,?_⟩
+  refine ⟨m, ?_, ?_⟩
   · intro i
     have he := hy _ (v i) _ (𝟙 _) i (𝟙 _) rfl
     unfold vMap at he
-    rw [section_id,Category.id_comp,Category.id_comp] at he
+    rw [section_id, Category.id_comp, Category.id_comp] at he
     exact (hm _ _).trans he
   · intro b hb
     ext X x
@@ -101,9 +101,9 @@ theorem Covers.descend (c : Covers A v) (e : ∀ i, vRep p (A i) ⟶ W)
       rw [hm]
       apply hy'
       intro T t i g hg
-      rw [← Category.assoc,hg,Category.assoc,hb]
+      rw [← Category.assoc, hg, Category.assoc, hb]
     have he := congrArg value h'
-    rw [value_post,value_post] at he
+    rw [value_post, value_post] at he
     unfold a at he
     rwa [Equiv.apply_symm_apply] at he
 
@@ -124,8 +124,8 @@ theorem Diamond.effective (h : Diamond Y) :
       ∀ i j, ∃ (R : AdicSpace.{0}) (s : R ⟶ (A i).space) (t : R ⟶ (A j).space),
         ProEtale (B := A i) s ∧ ProEtale (B := A j) t ∧
         IsPullback ((space p).map s) ((space p).map t) (v i) (v j) := by
-  obtain ⟨ι,A,v,c,hv⟩ := h
-  exact ⟨ι,A,v,c.effective,fun i j ↦ (hv i j).pullback⟩
+  obtain ⟨ι, A, v, c, hv⟩ := h
+  exact ⟨ι, A, v, c.effective, fun i j ↦ (hv i j).pullback⟩
 
 end ScottishSixteen.Support.Perf
 end

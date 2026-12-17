@@ -47,16 +47,16 @@ theorem norm_eq_of_inducing (hf : Topology.IsInducing f) (x : T) :
       inv_mul_lt_one₀ (norm_pos_iff.mpr hu)] at H
     exact H
   have match_norm (y : T) (hy : y ≠ 0) : ∃ a : K, a ≠ 0 ∧ ‖a‖ = ‖y‖ := by
-    obtain ⟨m,hm⟩ := _root_.MvPowerSeries.exists_norm_coeff_eq_norm y
+    obtain ⟨m, hm⟩ := _root_.MvPowerSeries.exists_norm_coeff_eq_norm y
     exact ⟨_, norm_pos_iff.mp (hm.symm ▸ (norm_pos_iff.mpr hy)), hm⟩
   by_cases hx : x = 0
   · rw [hx, map_zero]
-  obtain ⟨a,ha,ea⟩ := match_norm x hx
+  obtain ⟨a, ha, ea⟩ := match_norm x hx
   have hy : f x ≠ 0 := by
     intro e
-    exact (lt_irrefl ‖x‖) ((hc a ha).mpr (by rw [e,norm_zero,ea]; exact norm_pos_iff.mpr hx)
+    exact (lt_irrefl ‖x‖) ((hc a ha).mpr (by rw [e, norm_zero, ea]; exact norm_pos_iff.mpr hx)
       |>.trans_eq ea)
-  obtain ⟨b,hb,eb⟩ := match_norm (f x) hy
+  obtain ⟨b, hb, eb⟩ := match_norm (f x) hy
   exact le_antisymm
     (not_lt.mp fun h ↦ (lt_irrefl ‖f x‖) (((hc b hb).mp (h.trans_eq eb.symm)).trans_eq eb))
     (not_lt.mp fun h ↦ (lt_irrefl ‖x‖) (((hc a ha).mpr (h.trans_eq ea.symm)).trans_eq ea))

@@ -75,7 +75,8 @@ theorem strict_tensor (hD : Ideal.span {x : D | IsTopologicallyNilpotent x} = �
   have : IsUniformAddGroup (E ⊗[A] R) := isUniformAddGroup_of_addCommGroup
   have : IsHuberRing (E ⊗[A] R) := IsHuberRing.of_isModuleTopology (A := E)
   obtain ⟨_, _⟩ := complete_tensor (A := A) (D := E) R
-  have : Module.FinitePresentation A R := Module.FinitePresentation.of_finite_of_finitePresentation A R
+  have : Module.FinitePresentation A R :=
+    Module.FinitePresentation.of_finite_of_finitePresentation A R
   have : Module.Projective A R := Module.Flat.projective_of_finitePresentation
   have := IsModuleTopology.toContinuousSMul D (D ⊗[A] R)
   have hDR := span_map hD (continuous_algebraMap D (D ⊗[A] R))

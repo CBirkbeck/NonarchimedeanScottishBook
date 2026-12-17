@@ -41,14 +41,14 @@ theorem comap_onSection (i : Chart P (point hAp ρ hρ)) :
     rw [he]
     exact mem_spaBasicOpen.mp i.property
   let e := spaCompletedLocalizationHomeomorph P Ap hP p.num p.den _ p.hasDenominatorPower
-  have heq : (⟨_,hm⟩ : spa (completedPlusSubring P Ap p.num p.den _ p.hasDenominatorPower)) =
-      e.symm ⟨x,mem_spaBasicOpen.mp i.property⟩ := by
+  have heq : (⟨_, hm⟩ : spa (completedPlusSubring P Ap p.num p.den _ p.hasDenominatorPower)) =
+      e.symm ⟨x, mem_spaBasicOpen.mp i.property⟩ := by
     rw [Homeomorph.eq_symm_apply]
     refine Subtype.ext (Subtype.ext ?_)
-    simp only [e,spaCompletedLocalizationHomeomorph_apply,
-      spaLocToRationalSubset_val,spaComapLoc_val,comap_comap,he]
+    simp only [e, spaCompletedLocalizationHomeomorph_apply,
+      spaLocToRationalSubset_val, spaComapLoc_val, comap_comap, he]
     rfl
-  rw [rationalLocalizationPoint_def,onSection,comap_comp,Function.comp_apply]
+  rw [rationalLocalizationPoint_def, onSection, comap_comp, Function.comp_apply]
   exact congrArg (comap p.completionLocObjCommRingCatIso.hom.hom) (congrArg Subtype.val heq)
 
 variable (f : Stalk P (point hAp ρ hρ) →+* K)
@@ -59,25 +59,25 @@ theorem stalk_valuation :
     comap f (normSpaPoint K).val = presentationLimitStalkValuation hAp hP (point hAp ρ hρ) := by
   apply eq_presentationLimitStalkValuation
   intro p hp hx
-  let i : Chart P (point hAp ρ hρ) := ⟨⟨p,hp,le_top⟩,hx⟩
+  let i : Chart P (point hAp ρ hρ) := ⟨⟨p, hp, le_top⟩, hx⟩
   have he : f.comp (germ hAp i) = v.onSection i := RingHom.ext (hf i)
   change comap (germ hAp i) (comap f (normSpaPoint K).val) = _
-  rw [comap_comap,he]
+  rw [comap_comap, he]
   exact comap_onSection P hP hAp ρ hρ v hv i
 
 include hv hf in
 theorem ker_eq_supp : RingHom.ker f =
     (presentationLimitStalkValuation hAp hP (point hAp ρ hρ)).supp := by
-  rw [← stalk_valuation P hP hAp ρ hρ v hv f hf,supp_comap,supp_eq_valuation_supp]
+  rw [← stalk_valuation P hP hAp ρ hρ v hv f hf, supp_comap, supp_eq_valuation_supp]
   ext z
-  rw [RingHom.mem_ker,Ideal.mem_comap,Valuation.mem_supp_iff]
+  rw [RingHom.mem_ker, Ideal.mem_comap, Valuation.mem_supp_iff]
   exact (map_eq_zero _).symm
 
 include hP hv hf in
 theorem isLocalHom : IsLocalHom f := by
   refine ⟨fun z hz ↦ ?_⟩
   rw [isUnit_iff_notMem_supp_presentationLimitStalkValuation hAp hP,
-    ← ker_eq_supp P hP hAp ρ hρ v hv f hf,RingHom.mem_ker]
+    ← ker_eq_supp P hP hAp ρ hρ v hv f hf, RingHom.mem_ker]
   exact hz.ne_zero
 
 end ScottishThirty.Evaluator

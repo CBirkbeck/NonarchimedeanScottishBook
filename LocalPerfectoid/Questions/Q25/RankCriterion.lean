@@ -23,10 +23,10 @@ over the completed algebraic closure suffices for all finite endomorphisms,
 including on nonreduced algebras. -/
 theorem criterion_of_ranks (H : Ranks (CompletedAlgClosure K)) :
     AffinoidLimit f.toRingHom p ↔ Condition hA f p := by
-  obtain ⟨n,π,hπ⟩ := (isAffinoidAlgebra_iff K A).mp hA
+  obtain ⟨n, π, hπ⟩ := (isAffinoidAlgebra_iff K A).mp hA
   have := (closure_reduction π hπ f hf p).1
   have := y_reduced π
-  obtain ⟨I,hI,v,hv⟩ := integral_lifts (y_affinoid π) H
+  obtain ⟨I, hI, v, hv⟩ := integral_lifts (y_affinoid π) H
   exact closure_test π hπ f hf p v hv
 
 end ScottishTwentyFive.Eventual.Stable

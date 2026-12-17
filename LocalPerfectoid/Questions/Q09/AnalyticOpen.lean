@@ -74,11 +74,11 @@ theorem closure_image_mem_nhds_zero [BaireSpace N]
       refine Filter.eventually_all.mpr fun i ↦ ?_
       have hn : Tendsto (fun n : ℕ ↦ i.val ^ n) atTop (𝓝 0) := hT i.property
       exact ((hc x).tendsto.comp hn).eventually (by simpa using hW i)
-    obtain ⟨n,hn⟩ := hev.exists
+    obtain ⟨n, hn⟩ := hev.exists
     refine Set.mem_iUnion.mpr ⟨n, Set.mem_iInter.mpr fun i ↦ ?_⟩
-    exact subset_closure ⟨_,hn i,map_smul f _ _⟩
-  obtain ⟨n,y,hy⟩ := nonempty_interior_of_iUnion_of_closed hclosed hcov
-  obtain ⟨c,hc'⟩ := (Submodule.mem_span_range_iff_exists_fun A).mp <|
+    exact subset_closure ⟨_, hn i, map_smul f _ _⟩
+  obtain ⟨n, y, hy⟩ := nonempty_interior_of_iUnion_of_closed hclosed hcov
+  obtain ⟨c, hc'⟩ := (Submodule.mem_span_range_iff_exists_fun A).mp <|
     (Ideal.eq_top_iff_one _).mp (Set.image_eq_range _ _ ▸ Ideal.span_pow_eq_top _ hgen n)
   have he : ∑ i : T, c i * i.val ^ n = 1 := hc'
   have he' : ∀ᶠ z : N in 𝓝 0, ∀ i : T, c i • z + y ∈ H n := by
@@ -94,8 +94,8 @@ theorem closure_image_mem_nhds_zero [BaireSpace N]
   apply hadd
   intro i
   have ht : u i ∈ closure (f '' W i) - closure (f '' W i) :=
-    ⟨_,Set.mem_iInter.mp (hz i) i,_,Set.mem_iInter.mp (interior_subset hy) i,
-      by simp [u,smul_add]⟩
+    ⟨_, Set.mem_iInter.mp (hz i) i, _, Set.mem_iInter.mp (interior_subset hy) i,
+      by simp [u, smul_add]⟩
   apply closure_mono _ (closure_sub_closure_subset _ _ ht)
   rw [← Set.image_sub]
   apply Set.image_mono

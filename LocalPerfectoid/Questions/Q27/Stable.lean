@@ -11,7 +11,6 @@ noncomputable section
 namespace ScottishTwentySeven
 open TauCeti TauCeti.Huber TauCeti.Localization Topology Pointwise UniformSpace
 
-
 variable (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   (E : ℕ → Type) [∀ i, NormedCommRing (E i)] [∀ i, NormOneClass (E i)]
   [∀ i, NormedAlgebra K (E i)] [∀ i, IsUltrametricDist (E i)] [∀ i, CompleteSpace (E i)]
@@ -23,7 +22,7 @@ at which the estimates start depends on the rational datum. -/
 theorem stable (hp : ∀ i, IsPowMul (‖·‖ : E i → ℝ)) : IsStablyUniform (Seq K E) where
   isUniform_rationalLocalization P T g hT := by
     have _ := uniform K E hp
-    obtain ⟨n,hn⟩ := dominant K E T g hT
+    obtain ⟨n, hn⟩ := dominant K E T g hT
     let S := Localization.Away g
     let d := P.hasDenominatorPower_of_isOpen_span T g S hT
     let _ := P.locUniformSpace T g S d
@@ -39,20 +38,21 @@ theorem stable (hp : ∀ i, IsPowMul (‖·‖ : E i → ℝ)) : IsStablyUniform
       induction s using Finset.induction_on with
       | empty =>
         apply (isBounded_singleton (0 : S)).subset
-        rintro _ ⟨x,_,rfl⟩
+        rintro _ ⟨x, _, rfl⟩
         simp
       | @insert i s hi ih =>
         have h := ScottishNine.scaled_bounded (eval K E i) (singleAdd K E i)
           (single_mul K E i) (eval_continuous K E i) (single_continuous K E i) P T g hT
         refine (h.add ih).subset ?_
-        rintro _ ⟨x,hx,rfl⟩
-        exact ⟨_,⟨x,hx,rfl⟩,_,⟨x,hx,rfl⟩,by simp only [Finset.sum_insert hi,map_add,mul_add]; rfl⟩
+        rintro _ ⟨x, hx, rfl⟩
+        exact ⟨_, ⟨x, hx, rfl⟩, _, ⟨x, hx, rfl⟩, by
+          simp only [Finset.sum_insert hi, map_add, mul_add]; rfl⟩
     have ht := chart_bound (mask K E n) (cut K E n) (mask_cut K E n)
       (cut_continuous K E n) P T g hT hn
     refine (ht.add (hb (Finset.range n))).subset ?_
     intro x hx
-    refine ⟨_,⟨x,hx,rfl⟩,_,⟨x,hx,rfl⟩,?_⟩
+    refine ⟨_, ⟨x, hx, rfl⟩, _, ⟨x, hx, rfl⟩, ?_⟩
     change x * σ (mask K E n) + x * σ (∑ i ∈ Finset.range n, single K E i 1) = x
-    rw [←mul_add,←map_add,mask,sub_add_cancel,map_one,mul_one]
+    rw [← mul_add, ← map_add, mask, sub_add_cancel, map_one, mul_one]
 
 end ScottishTwentySeven

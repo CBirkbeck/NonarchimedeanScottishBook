@@ -27,35 +27,35 @@ structure Stage (π : R) (x : spa R) where
 namespace Stage
 
 def one (π : R) (x : spa R) : Stage π x where
-  i := ⟨⊤,Ideal.fg_top R,⟨0,by simp⟩,1,by simp⟩
-  mem := ⟨by simp,fun a _ ↦ by
-    simpa only [Subring.coe_one,map_one] using valuation_le_one_of_mem_spa x.property a.property⟩
+  i := ⟨⊤, Ideal.fg_top R, ⟨0, by simp⟩, 1, by simp⟩
+  mem := ⟨by simp, fun a _ ↦ by
+    simpa only [Subring.coe_one, map_one] using valuation_le_one_of_mem_spa x.property a.property⟩
 
 instance : Nonempty (Stage π x) := ⟨one π x⟩
 
 theorem prod_one (i : Index π) (x : spa R) : i.prod (one π x).i = i := by
   cases i
-  simp [Index.prod,one]
+  simp [Index.prod, one]
 
 omit [TopologicalSpace B] in
 theorem prod_assoc (i j k : Index π) : (i.prod j).prod k = i.prod (j.prod k) := by
-  simp [Index.prod,mul_assoc]
+  simp [Index.prod, mul_assoc]
 
 omit [TopologicalSpace B] in
 theorem prod_comm (i j : Index π) : i.prod j = j.prod i := by
-  simp [Index.prod,mul_comm]
+  simp [Index.prod, mul_comm]
 
 instance : Preorder (Stage π x) where
   le a b := ∃ j : Index π, b.i = a.i.prod j
-  le_refl a := ⟨(one π x).i,(prod_one a.i x).symm⟩
+  le_refl a := ⟨(one π x).i, (prod_one a.i x).symm⟩
   le_trans a b c hab hbc := by
-    obtain ⟨j,hj⟩ := hab
-    obtain ⟨k,hk⟩ := hbc
-    exact ⟨j.prod k,by rw [hk,hj,prod_assoc]⟩
+    obtain ⟨j, hj⟩ := hab
+    obtain ⟨k, hk⟩ := hbc
+    exact ⟨j.prod k, by rw [hk, hj, prod_assoc]⟩
 
 instance : IsDirectedOrder (Stage π x) where
-  directed a b := ⟨⟨a.i.prod b.i,by rw [Index.U_prod]; exact ⟨a.mem,b.mem⟩⟩,
-    ⟨b.i,rfl⟩,⟨a.i,prod_comm ..⟩⟩
+  directed a b := ⟨⟨a.i.prod b.i, by rw [Index.U_prod]; exact ⟨a.mem, b.mem⟩⟩,
+    ⟨b.i, rfl⟩, ⟨a.i, prod_comm ..⟩⟩
 
 variable {a b c : Stage π x}
 
@@ -71,7 +71,7 @@ theorem unique (h : a ≤ b) (φ ψ : a.i.C →ₐ[R] b.i.C) : φ = ψ := by
 abbrev L (a : Stage π x) := Local x a.i.mem a.mem
 
 instance instCommRingL (a : Stage π x) : CommRing a.L :=
-  OreLocalization.instCommRing (R := ↥a.i.C) (S := (point a.i.mem ⟨x,a.mem⟩).asIdeal.primeCompl)
+  OreLocalization.instCommRing (R := ↥a.i.C) (S := (point a.i.mem ⟨x, a.mem⟩).asIdeal.primeCompl)
 
 def transition (h : a ≤ b) : a.L →+* b.L :=
   localMap x a.i.mem b.i.mem a.mem b.mem (restriction h)
@@ -81,33 +81,33 @@ theorem transition_chart (h : a ≤ b) (z : a.i.C) :
   localMap_chart _ _ _ _ _ _ _
 
 theorem transition_self (a : Stage π x) : transition (le_refl a) = RingHom.id a.L := by
-  apply IsLocalization.ringHom_ext (point a.i.mem ⟨x,a.mem⟩).asIdeal.primeCompl
+  apply IsLocalization.ringHom_ext (point a.i.mem ⟨x, a.mem⟩).asIdeal.primeCompl
   apply RingHom.ext
   intro z
-  rw [RingHom.comp_apply,RingHom.comp_apply,transition_chart,
+  rw [RingHom.comp_apply, RingHom.comp_apply, transition_chart,
     unique le_rfl (restriction (le_refl a)) (AlgHom.id R a.i.C)]
   rfl
 
 theorem transition_trans (h : a ≤ b) (g : b ≤ c) :
     (transition g).comp (transition h) = transition (h.trans g) := by
-  apply IsLocalization.ringHom_ext (point a.i.mem ⟨x,a.mem⟩).asIdeal.primeCompl
+  apply IsLocalization.ringHom_ext (point a.i.mem ⟨x, a.mem⟩).asIdeal.primeCompl
   apply RingHom.ext
   intro z
-  simp only [RingHom.comp_apply,transition_chart]
-  rw [← AlgHom.comp_apply,unique (h.trans g) ((restriction g).comp (restriction h))
+  simp only [RingHom.comp_apply, transition_chart]
+  rw [← AlgHom.comp_apply, unique (h.trans g) ((restriction g).comp (restriction h))
     (restriction (h.trans g))]
 
 def scalar (a : Stage π x) : a.L := localBase x a.i.mem a.mem π
 
 theorem transition_scalar (h : a ≤ b) : transition h a.scalar = b.scalar := by
   unfold scalar localBase
-  rw [RingHom.comp_apply,RingHom.comp_apply,transition_chart,(restriction h).commutes]
+  rw [RingHom.comp_apply, RingHom.comp_apply, transition_chart, (restriction h).commutes]
 
 abbrev Q (n : ℕ) (a : Stage π x) := a.L ⧸ Ideal.span {a.scalar ^ n}
 
 def reduce (n : ℕ) (a b : Stage π x) (h : a ≤ b) : Q n a →+* Q n b :=
   Ideal.quotientMap _ (transition h) (by
-    rw [Ideal.span_singleton_le_iff_mem,Ideal.mem_comap,map_pow,transition_scalar]
+    rw [Ideal.span_singleton_le_iff_mem, Ideal.mem_comap, map_pow, transition_scalar]
     exact Ideal.subset_span (Set.mem_singleton _))
 
 theorem reduce_mk (n : ℕ) (h : a ≤ b) (z : a.L) :
@@ -117,12 +117,12 @@ instance directed (n : ℕ) :
     DirectedSystem (Q (π := π) (x := x) n) (reduce n · · ·) where
   map_self := by
     intro a y
-    obtain ⟨z,rfl⟩ := Ideal.Quotient.mk_surjective y
-    rw [reduce_mk,transition_self,RingHom.id_apply]
+    obtain ⟨z, rfl⟩ := Ideal.Quotient.mk_surjective y
+    rw [reduce_mk, transition_self, RingHom.id_apply]
   map_map := by
     intro c b a h g y
-    obtain ⟨z,rfl⟩ := Ideal.Quotient.mk_surjective y
-    rw [reduce_mk,reduce_mk,reduce_mk,← RingHom.comp_apply (transition g) (transition h),
+    obtain ⟨z, rfl⟩ := Ideal.Quotient.mk_surjective y
+    rw [reduce_mk, reduce_mk, reduce_mk, ← RingHom.comp_apply (transition g) (transition h),
       transition_trans]
 
 variable [IsTopologicalRing B] {P : PairOfDefinition B}
@@ -133,7 +133,7 @@ abbrev Target (n : ℕ) := PlusStalk hR hP x ⧸ Ideal.span {plusBase hR hP x h�
 
 def evaluate (n : ℕ) (a : Stage π x) : Q n a →+* Target hR hP x hπ n :=
   Ideal.quotientMap _ (localPlus hR hP x hπ a.i.mem a.mem) (by
-    rw [Ideal.span_singleton_le_iff_mem,Ideal.mem_comap,map_pow,scalar,localPlus_base]
+    rw [Ideal.span_singleton_le_iff_mem, Ideal.mem_comap, map_pow, scalar, localPlus_base]
     exact Ideal.subset_span (Set.mem_singleton _))
 
 theorem evaluate_mk (n : ℕ) (a : Stage π x) (z : a.L) :
@@ -142,40 +142,41 @@ theorem evaluate_mk (n : ℕ) (a : Stage π x) (z : a.L) :
 
 theorem evaluate_reduce (n : ℕ) (a b : Stage π x) (h : a ≤ b) (z : Q n a) :
     evaluate hR hP x hπ n b (reduce n a b h z) = evaluate hR hP x hπ n a z := by
-  obtain ⟨y,rfl⟩ := Ideal.Quotient.mk_surjective z
-  rw [reduce_mk,evaluate_mk,evaluate_mk,transition,
-    ← RingHom.comp_apply (localPlus hR hP x hπ b.i.mem b.mem),localPlus_natural]
+  obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective z
+  rw [reduce_mk, evaluate_mk, evaluate_mk, transition,
+    ← RingHom.comp_apply (localPlus hR hP x hπ b.i.mem b.mem), localPlus_natural]
 
 def triple (f : Fin 3 → R) (hf : Admissible f π) : Index π :=
-  ⟨ideal f,Submodule.fg_span (Set.finite_range f),hf,f 0,Ideal.subset_span (Set.mem_range_self _)⟩
+  ⟨ideal f, Submodule.fg_span (Set.finite_range f), hf, f 0, Ideal.subset_span
+  (Set.mem_range_self _)⟩
 
 def residue (n : ℕ) (a : Stage π x) : a.L →+* Q n a := Ideal.Quotient.mk _
 
 theorem compare_surjective (ho : IsOpen (R : Set B)) (n : ℕ) (u : Target hR hP x hπ n) :
     ∃ a : Stage π x, ∃ z, u = evaluate hR hP x hπ n a z := by
-  obtain ⟨f,hf,hx,z,hz⟩ := local_mod_surjective hR hP x hπ ho n u
-  let a : Stage π x := ⟨triple f hf,hx⟩
-  exact ⟨a,residue x n a z,hz⟩
+  obtain ⟨f, hf, hx, z, hz⟩ := local_mod_surjective hR hP x hπ ho n u
+  let a : Stage π x := ⟨triple f hf, hx⟩
+  exact ⟨a, residue x n a z, hz⟩
 
 omit [IsTopologicalRing B] in
 theorem reduce_zero (n : ℕ) (a b : Stage π x) (h : a ≤ b) (z : a.L)
     (φ : a.i.C →ₐ[R] b.i.C)
     (hφ : b.scalar ^ n ∣ localMap x a.i.mem b.i.mem a.mem b.mem φ z) :
     reduce n a b h (Ideal.Quotient.mk _ z) = 0 := by
-  rw [reduce_mk,Ideal.Quotient.eq_zero_iff_mem,Ideal.mem_span_singleton,
-    transition,unique h (restriction h) φ]
+  rw [reduce_mk, Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton,
+    transition, unique h (restriction h) φ]
   exact hφ
 
 theorem compare_zero (n : ℕ) (a : Stage π x) (y : Q n a)
     (h : evaluate hR hP x hπ n a y = 0) :
     ∃ (b : Stage π x) (hab : a ≤ b), reduce n a b hab y = 0 := by
-  obtain ⟨z,rfl⟩ := Ideal.Quotient.mk_surjective y
-  rw [evaluate_mk,Ideal.Quotient.eq_zero_iff_mem,
-    Ideal.mem_span_singleton,local_dvd_iff] at h
-  obtain ⟨f,hf,hy,hz⟩ := h
-  let b : Stage π x := ⟨a.i.prod (triple f hf),hy⟩
-  have hab : a ≤ b := ⟨triple f hf,rfl⟩
-  exact ⟨b,hab,reduce_zero x n a b hab z (left a.i.mem (triple f hf).mem) hz⟩
+  obtain ⟨z, rfl⟩ := Ideal.Quotient.mk_surjective y
+  rw [evaluate_mk, Ideal.Quotient.eq_zero_iff_mem,
+    Ideal.mem_span_singleton, local_dvd_iff] at h
+  obtain ⟨f, hf, hy, hz⟩ := h
+  let b : Stage π x := ⟨a.i.prod (triple f hf), hy⟩
+  have hab : a ≤ b := ⟨triple f hf, rfl⟩
+  exact ⟨b, hab, reduce_zero x n a b hab z (left a.i.mem (triple f hf).mem) hz⟩
 
 open CategoryTheory CategoryTheory.Limits
 
@@ -222,9 +223,9 @@ def systemColimit
   intro i y z hy
   change A i at y z
   change e i y = e i z at hy
-  obtain ⟨j,h,hj⟩ := hker i (y-z) (by rw [map_sub,hy,sub_self])
-  rw [map_sub,sub_eq_zero] at hj
-  exact ⟨j,homOfLE h,hj⟩
+  obtain ⟨j, h, hj⟩ := hker i (y - z) (by rw [map_sub, hy, sub_self])
+  rw [map_sub, sub_eq_zero] at hj
+  exact ⟨j, homOfLE h, hj⟩
 
 end System
 

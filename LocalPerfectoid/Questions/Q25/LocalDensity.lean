@@ -10,7 +10,6 @@ namespace ScottishTwentyFive.Eventual.Local
 
 open TauCeti TauCeti.Huber TauCeti.Perfectoid TauCeti.ValuationSpectrum Function
 
-
 open CategoryTheory Topology TopologicalSpace
 open ScottishTwentyOne.Tilde
 
@@ -52,14 +51,14 @@ theorem pull_scalar (a : A) :
     S.isRingOfIntegralElements.isPowerBounded_of_mem (hs.isSheaf Q hQ) V
   have key : eqToHom (CompleteSeparatedTopCommRingCat.of_obj A).symm ≫
       (toPresentationLimit (P := P) (powerBoundedSubring A) V ≫ m ≫ presentationLimitMap h).hom =
-      (⟨φ,hc⟩ : TopCommRingCat.of A ⟶ TopCommRingCat.of B) ≫
+      (⟨φ, hc⟩ : TopCommRingCat.of A ⟶ TopCommRingCat.of B) ≫
       eqToHom (CompleteSeparatedTopCommRingCat.of_obj B).symm ≫
         (toPresentationLimit (P := Q) S.plus U).hom := by
     unfold m
     rw [toPresentationLimit_comp_presentationLimitComap_assoc,
       toPresentationLimit_comp_presentationLimitMap]
-    simp only [ObjectProperty.FullSubcategory.comp_hom,ObjectProperty.homMk_hom,
-      Category.assoc,eqToHom_trans_assoc,eqToHom_refl,Category.id_comp]
+    simp only [ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.homMk_hom,
+      Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
   exact congrArg (fun f ↦ f.val a) key
 end Pull
 
@@ -82,7 +81,7 @@ def LocallyDense (f : A →+* A) (p : ℕ) [Fact p.Prime] : Prop :=
       (Q : PairOfDefinition B) (hQ : Q.ringOfDefinition ≤ S.plus)
       (P : ℕ → PairOfDefinition A) (ι : ℕ → A →+* B) (hc : ∀ i, Continuous (ι i))
       (hp : ∀ i, ∀ a ∈ powerBoundedSubring A, ι i a ∈ S.plus) (y : spa S.plus),
-      IsPerfectoidTateRing p B ∧ (∀ i a, ι (i+1) (f a) = ι i a) ∧
+      IsPerfectoidTateRing p B ∧ (∀ i a, ι (i + 1) (f a) = ι i a) ∧
       (∀ i, (x.val i).val = comap (ι i) y.val) ∧ DenseLocal S hs Q hQ P ι hc hp
 
 end ScottishTwentyFive.Eventual.Local

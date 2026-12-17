@@ -17,7 +17,6 @@ namespace ScottishSixteen.Support.Perf.Space
 open CategoryTheory Limits TauCeti TauCeti.Perfectoid ScottishSixteen.Twisted
 open Orbit
 
-
 local notation "G" => Multiplicative (ZMod 2)
 variable (p : ℕ) [Fact p.Prime]
 
@@ -28,10 +27,10 @@ theorem actual_action (I : Sys) (hI : SupportIdeal I) :
       (σ : actionSpace F p I ⟶ actionSpace F p I) (hσ : σ ≫ σ = 𝟙 _),
       Outcomes Diamond (cyclic (pSpace p) σ hσ) (HasTop I) (HasTop (orth I)) ∧
       Outcomes Diamond (cyclic (space p) σ hσ) (HasTop I) (HasTop (orth I)) := by
-  obtain ⟨F,_,_,_,_,_,-⟩ := ScottishFifteen.positive_field p
+  obtain ⟨F, _, _, _, _, _, -⟩ := ScottishFifteen.positive_field p
   have := SphericallyCompleteSpace.completeSpace F
   have : IsPerfectoidField p F := isPerfectoidField_iff_perfectRing.mpr inferInstance
-  exact ⟨F,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
+  exact ⟨F, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     cyclic_both p F I hI⟩
 
 variable {p} (J : GrothendieckTopology (Aff p))
@@ -55,21 +54,21 @@ private theorem faithful_failure
     {X : Sheaf (topology J) (Type 1)} {ρ : G →* End X}
     {a b : Prop} (ho : Outcomes Diamond ρ a b) (ha : ¬ a) :
     (¬ b → Nonexistence J) ∧ (b → StrictSeparation J) := by
-  obtain ⟨hX,h,k⟩ := ho
+  obtain ⟨hX, h, k⟩ := ho
   have hf := mt h.mp ha
   have hi' := cyclic_faithful Diamond (fun e ↦ hi e) hX ρ hf
-  exact ⟨fun hn ↦ ⟨X,hX,ρ,hi',hf,mt k.mp hn⟩,fun hb ↦ ⟨X,hX,ρ,hi',hf,k.mpr hb⟩⟩
+  exact ⟨fun hn ↦ ⟨X, hX, ρ, hi', hf, mt k.mp hn⟩, fun hb ↦ ⟨X, hX, ρ, hi', hf, k.mpr hb⟩⟩
 
 private theorem both_failures {I : Sys} (hI : SupportIdeal I) (ha : ¬ HasTop I) (p : ℕ)
     [Fact p.Prime] :
     (¬ HasTop (orth I) → Nonexistence (proTopology p) ∧ Nonexistence (vTopology p)) ∧
     (HasTop (orth I) → StrictSeparation (proTopology p) ∧ StrictSeparation (vTopology p)) := by
-  obtain ⟨F,_,_,_,_,_,σ,hσ,h,k⟩ := actual_action p I hI
+  obtain ⟨F, _, _, _, _, _, σ, hσ, h, k⟩ := actual_action p I hI
   have hp := faithful_failure _ (fun e hz ↦ (pro_iff _).mpr
     (Etale.diamond_iso ((basisEquiv _).inverse.mapIso e) ((pro_iff _).mp hz))) h ha
   have hv := faithful_failure _ (fun e hz ↦ (v_iff _).mpr
     (diamond_iso ((basisEquiv _).inverse.mapIso e) ((v_iff _).mp hz))) k ha
-  exact ⟨fun hn ↦ ⟨hp.1 hn,hv.1 hn⟩, fun hh ↦ ⟨hp.2 hh,hv.2 hh⟩⟩
+  exact ⟨fun hn ↦ ⟨hp.1 hn, hv.1 hn⟩, fun hh ↦ ⟨hp.2 hh, hv.2 hh⟩⟩
 
 variable (p)
 
@@ -85,7 +84,7 @@ theorem categorical_only :
     StrictSeparation (proTopology p) ∧ StrictSeparation (vTopology p) :=
   (both_failures omitted_ideal (fun h ↦ strict_separation.1
     ((realized_iff_top omitted_ideal).mpr h)) p).2
-    (least_iff_orth_top.mp ⟨_,strict_separation.2⟩)
+    (least_iff_orth_top.mp ⟨_, strict_separation.2⟩)
 
 end ScottishSixteen.Support.Perf.Space
 end

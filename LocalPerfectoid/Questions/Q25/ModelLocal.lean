@@ -27,14 +27,14 @@ local notation "V⁻" => Functor.obj (Opens.map F)
 
 variable {A : Type} [NormedCommRing A] [IsUltrametricDist A] [CompleteSpace A] [IsTateRing A]
 
-
 section Composition
 variable (hr : IsSheafyForEveryPresentation R.plus) (P : PairOfDefinition A)
     (φ : A →+* C) (hc : Continuous φ) (hp : ∀ a ∈ powerBoundedSubring A, φ a ∈ R.plus)
     (ψ : A →+* B) (hd : Continuous ψ) (hq : ∀ a ∈ powerBoundedSubring A, ψ a ∈ S.plus)
     (he : θ.comp φ = ψ) (hsur : Surjective (spaComapTopHom θ hθ hθp))
     {U : Opens (spa S.plus)} {V : Opens (spa R.plus)} {Z : Opens (Space A)}
-    (h : U ≤ (Opens.map (spaComapTopHom ψ hd hq)).obj Z) (hU : (Opens.map (spaComapTopHom θ hθ hθp)).obj V ≤ U)
+    (h : U ≤ (Opens.map (spaComapTopHom ψ hd hq)).obj Z)
+      (hU : (Opens.map (spaComapTopHom θ hθ hθp)).obj V ≤ U)
 
 omit [IsUniformAddGroup B] [CompleteSpace B] [T2Space B]
     [IsUniformAddGroup C] [CompleteSpace C] [T2Space C] [CompleteSpace A] in
@@ -45,11 +45,11 @@ theorem factor (z : Sections P Z) :
   subst ψ
   have hV : V ≤ (Opens.map (spaComapTopHom φ hc hp)).obj Z := by
     intro x hx
-    obtain ⟨y,rfl⟩ := hsur x
+    obtain ⟨y, rfl⟩ := hsur x
     have hy := h (hU hx)
     rw [map_spaComapTopHom_comp_obj φ hc hp hθ hθp] at hy
     exact hy
-  refine ⟨pull R hr W hW P φ hc hp hV z,?_⟩
+  refine ⟨pull R hr W hW P φ hc hp hV z, ?_⟩
   let l := presentationLimitComap (P := P) (P' := W) φ hc hp
     R.isRingOfIntegralElements.isPowerBounded_of_mem (hr.isSheaf W hW)
   let m := presentationLimitComap (P := W) (P' := Q) θ hθ hθp
@@ -59,10 +59,10 @@ theorem factor (z : Sections P Z) :
   have hn : (l Z ≫ presentationLimitMap hV) ≫ m V =
       (n Z ≫ presentationLimitMap h) ≫ presentationLimitMap hU := by
     unfold l m n
-    rw [Category.assoc,presentationLimitMap_comp_presentationLimitComap,
+    rw [Category.assoc, presentationLimitMap_comp_presentationLimitComap,
       presentationLimitComap_comp (P := P) (P' := W) φ hc hp
         R.isRingOfIntegralElements.isPowerBounded_of_mem (hr.isSheaf W hW) Z θ hθ hθp]
-    simp only [Category.assoc,presentationLimitMap_comp]
+    simp only [Category.assoc, presentationLimitMap_comp]
   exact congrArg (fun f ↦ f.hom.val z) hn
 
 end Composition
@@ -82,13 +82,13 @@ def LocallyApproximable : Prop :=
 theorem locallyApproximable_of_dense (hd : Dense (⋃ i, Set.range (v i))) :
     LocallyApproximable S hs Q hQ P v hc hp := by
   intro y b
-  refine ⟨⊤,Opens.mem_top y,?_⟩
+  refine ⟨⊤, Opens.mem_top y, ?_⟩
   apply closure_minimal _ (isClosed_closure.preimage (coeff_cont S Q ⊤)) (hd b)
   intro x hx
   apply subset_closure
-  obtain ⟨i,a,rfl⟩ := Set.mem_iUnion.mp hx
+  obtain ⟨i, a, rfl⟩ := Set.mem_iUnion.mp hx
   have h : ⊤ ≤ (Opens.map (spaComapTopHom (v i) (hc i) (hp i))).obj ⊤ := fun _ _ ↦ trivial
-  exact ⟨i,⊤,h,scalar (P i) ⊤ a,pull_scalar S hs Q hQ (P i) (v i) (hc i) (hp i) h a⟩
+  exact ⟨i, ⊤, h, scalar (P i) ⊤ a, pull_scalar S hs Q hQ (P i) (v i) (hc i) (hp i) h a⟩
 
 omit [CompleteSpace A] in
 include hW in
@@ -102,22 +102,22 @@ theorem surjective_of_local [IsStablyUniform C] (hr : IsSheafyForEveryPresentati
   intro b
   apply global_lift R S hs W hW Q hQ θ hθ hθp hr hsur b
   intro x
-  obtain ⟨y,rfl⟩ := hsur x
-  obtain ⟨U,hy,hd⟩ := hl y b
-  obtain ⟨V',hV',hU⟩ := Filter.mem_comap.mp
+  obtain ⟨y, rfl⟩ := hsur x
+  obtain ⟨U, hy, hd⟩ := hl y b
+  obtain ⟨V', hV', hU⟩ := Filter.mem_comap.mp
     (show (U : Set _) ∈ Filter.comap F (𝓝 (F y)) from hi.nhds_eq_comap y ▸ U.isOpen.mem_nhds hy)
-  obtain ⟨O,hO,hO',hyO⟩ := mem_nhds_iff.mp hV'
-  obtain ⟨q,hq,hyq,hq'⟩ := exists_presentation_mem_spaBasicOpen_le W
-    (show F y ∈ (⟨O,hO'⟩ : Opens (spa R.plus)) from hyO)
+  obtain ⟨O, hO, hO', hyO⟩ := mem_nhds_iff.mp hV'
+  obtain ⟨q, hq, hyq, hq'⟩ := exists_presentation_mem_spaBasicOpen_le W
+    (show F y ∈ (⟨O, hO'⟩ : Opens (spa R.plus)) from hyO)
   let V := spaBasicOpen R.plus q.num q.den
   have hV : V ∈ spaRationalOpens R.plus := spaBasicOpen_mem_spaRationalOpens hq
   have h : V⁻ V ≤ U := fun _ hz ↦ hU (hO (hq' hz))
-  refine ⟨V,hV,hyq,?_⟩
-  rw [←restrict_coeff S Q h b]
+  refine ⟨V, hV, hyq, ?_⟩
+  rw [← restrict_coeff S Q h b]
   apply closure_minimal _
     ((sectionMap_closed R S hs W hW Q hQ θ hθ hθp hsur hV).isClosed_range.preimage
       (presentationLimitMap (P := Q) h).hom.property) hd
-  rintro _ ⟨n,Z,hn,z,rfl⟩
+  rintro _ ⟨n, Z, hn, z, rfl⟩
   exact factor R S hs W hW Q hQ θ hθ hθp hr (P n) (u n) (huc n) (hup n)
     (v n) (hc n) (hp n) (he n) hsur hn h z
 

@@ -11,8 +11,6 @@ noncomputable section
 namespace ScottishTwenty.Shell
 open SwanObject Function TauCeti TauCeti.Huber TauCeti.Perfectoid Topology UniformSpace Polynomial
 
-
-
 variable {p : ℕ} [hp : Fact p.Prime]
     {A B D P : Type} [CommRing A] [UniformSpace A] [IsTopologicalRing A]
     [CommRing B] [Algebra A B] [CommRing D] [CommRing P] [UniformSpace P]
@@ -25,7 +23,7 @@ def BoundaryExtends (p : ℕ) [Fact p.Prime] (d : A) (b : B →+* P) : Prop :=
     ∃! k : P →+* E, Continuous k ∧ ∀ y, k (b y) = f y
 
 variable (d : A)
-local notation "I" => Ideal.closure (Ideal.radical (Ideal.span {(d:A)}))
+local notation "I" => Ideal.closure (Ideal.radical (Ideal.span {(d : A)}))
 local notation "R" => A ⧸ (I)
 
 def ClosedTarget (p : ℕ) [Fact p.Prime] (G : Type) [Group G]
@@ -41,16 +39,18 @@ def ClosedTarget (p : ℕ) [Fact p.Prime] (G : Type) [Group G]
 theorem induced_extension [Algebra (R) D] (j : B →+* D) (hj : Surjective j)
     (hc : ∀ a : A, j (algebraMap A B a) = algebraMap (R) D (Ideal.Quotient.mk (I) a))
     (hk : RingHom.ker j = ((I).map (algebraMap A B)).radical)
-    (u : D →+* P) (hu : let _ : UniformSpace (R) := IsTopologicalAddGroup.rightUniformSpace _; Extends p (R) u) : BoundaryExtends p d (u.comp j) := by
+    (u : D →+* P) (hu : let _ : UniformSpace (R) :=
+      IsTopologicalAddGroup.rightUniformSpace _; Extends p (R) u) : BoundaryExtends p d
+      (u.comp j) := by
   intro E _ _ _ _ _ _ _ _ f hf hd
   have : IsReduced E := reduced_of_swan (Laurent.perfectoid_swan (p := p))
-  obtain ⟨k,⟨he,hcont⟩,_⟩ := boundary d j hj hc hk f hf hd
-  obtain ⟨l,⟨hl,hl'⟩,huniq⟩ := hu E k hcont
-  refine ⟨l,⟨hl,fun b ↦ (hl' (j b)).trans (he b)⟩,?_⟩
-  rintro m ⟨hm,hm'⟩
+  obtain ⟨k, ⟨he, hcont⟩, _⟩ := boundary d j hj hc hk f hf hd
+  obtain ⟨l, ⟨hl, hl'⟩, huniq⟩ := hu E k hcont
+  refine ⟨l, ⟨hl, fun b ↦ (hl' (j b)).trans (he b)⟩, ?_⟩
+  rintro m ⟨hm, hm'⟩
   apply huniq
-  refine ⟨hm,fun y ↦ ?_⟩
-  obtain ⟨b,rfl⟩ := hj y
+  refine ⟨hm, fun y ↦ ?_⟩
+  obtain ⟨b, rfl⟩ := hj y
   exact (hm' b).trans (he b).symm
 
 variable [IsUniformAddGroup A] [IsTateRing A] [CompleteSpace A] [T2Space A]
@@ -70,12 +70,12 @@ theorem closed_target [Algebra (R) D] [Module.Finite (R) D]
   have : IsUniformAddGroup (R) := isUniformAddGroup_of_addCommGroup
   have : CompleteSpace (R) := QuotientAddGroup.completeSpace_right A (I).toAddSubgroup
   have : IsPerfectoidTateRing p (R) := perfectoid_radical_quotient p (Ideal.span {d})
-  obtain ⟨act,sm,inv,_,hi',heq⟩ :=
+  obtain ⟨act, sm, inv, _, hi', heq⟩ :=
     closed_action G (I) j hj hc hk hi (Laurent.perfectoid_swan (p := p)) (Descent.perfect_residue p)
-  obtain ⟨w,hw⟩ := exists_parameter (R)
-  obtain ⟨P,r,u,ua,t,tr,c,s,pf,a,m,mc,sm',inv',he,b,hb,hu⟩ :=
+  obtain ⟨w, hw⟩ := exists_parameter (R)
+  obtain ⟨P, r, u, ua, t, tr, c, s, pf, a, m, mc, sm', inv', he, b, hb, hu⟩ :=
     (statement_iff_universal p G hi' w hw).mp (h w hw)
-  refine ⟨P,r,u,ua,t,tr,c,s,pf,a,m,mc,sm',inv',he,b.toRingHom.comp j,?_,?_,
+  refine ⟨P, r, u, ua, t, tr, c, s, pf, a, m, mc, sm', inv', he, b.toRingHom.comp j, ?_, ?_,
     induced_extension d j hj hc hk b.toRingHom hu⟩
   · intro g y
     exact (congrArg b (heq g y)).trans (hb g _)

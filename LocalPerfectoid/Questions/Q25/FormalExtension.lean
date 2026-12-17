@@ -40,7 +40,7 @@ theorem via [IsUltrametricDist L] [CompleteSpace L]
   let := hL.isUltrametricDist_residueNormedCommRing
   let := hL.completeSpace_residueNormedCommRing
   let := Scalar.restrictNorm hL
-  refine fun h ↦ ⟨necessary hA f p hf,fun H ↦ ?_⟩
+  refine fun h ↦ ⟨necessary hA f p hf, fun H ↦ ?_⟩
   have hc := condition_ascent hA hB hL f e (Scalar.embed L) p
     (Scalar.finite L).to_isIntegral (Scalar.commutes L f) H
   have hu := h hc
@@ -64,7 +64,8 @@ theorem polynomial_extension (m : ℕ) :
       ∀ (k : ℕ), 0 < k → ∀ t : Fin n → powerBoundedSubring (Disc.Tate (Fin n) L),
       (∀ i, (Scalar.extend L (next f m) ^ k) (π (Disc.coord (K := L) i)) = π (t i)) →
       (∀ a ∈ (initialIdeal (K := L) (A := L ⊗[K] Q f m) (I := Fin n) π).radical,
-        MvPolynomial.aeval (fun i ↦ Disc.red (t i)) a ∈ initialIdeal (K := L) (A := L ⊗[K] Q f m) (I := Fin n) π) →
+        MvPolynomial.aeval (fun i ↦ Disc.red (t i)) a ∈ initialIdeal (K := L) (A := L ⊗[K] Q f m)
+        (I := Fin n) π) →
       (AffinoidLimit f.toRingHom p ↔ Condition hA f p) := by
   have : IsUltrametricDist L := IsUltrametricDist.of_normedAlgebra K
   have : CompleteSpace L := FiniteDimensional.completeSpace K L

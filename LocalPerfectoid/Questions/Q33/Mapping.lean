@@ -37,14 +37,15 @@ theorem compare_completion :
     Nonempty (Comparison e r (Completion.coeRingHom.comp f) (Completion.coeRingHom.comp g)) := by
   have ul := uniformContinuous_of_continuousAt_zero l cl.continuousAt
   have uj := uniformContinuous_of_continuousAt_zero j cj.continuousAt
-  refine ⟨⟨⟨Completion.map j,Completion.map l,Completion.continuous_map,
-    Completion.continuous_map,?_⟩,?_,?_,?_,?_⟩⟩
+  refine ⟨⟨⟨Completion.map j, Completion.map l, Completion.continuous_map,
+    Completion.continuous_map, ?_⟩, ?_, ?_, ?_, ?_⟩⟩
   · intro x
     have h1 : l 1 = 1 := by simpa [hr] using hl 1
     induction x using Completion.induction_on with
-    | hp => exact isClosed_eq (Completion.continuous_map.comp Completion.continuous_map) continuous_id
+    | hp => exact isClosed_eq
+              (Completion.continuous_map.comp Completion.continuous_map) continuous_id
     | ih a =>
-      rw [Completion.map_coe uj,Completion.map_coe ul]
+      rw [Completion.map_coe uj, Completion.map_coe ul]
       exact congrArg (fun z : D ↦ (z : Completion D)) (by simpa [h1] using ll a 1)
   · intro a
     exact (Completion.map_coe uj _).trans (congrArg (fun z : E ↦ (z : Completion E)) (hj a))
@@ -56,9 +57,10 @@ theorem compare_completion :
     induction x using Completion.induction_on with
     | hp =>
       exact isClosed_eq (Completion.continuous_map.comp (continuous_id.mul continuous_const))
-        ((Completion.continuous_map (f := (j:D → E))).mul (continuous_const (y := (g (e a) : Completion E))))
+        ((Completion.continuous_map (f := (j : D → E))).mul
+          (continuous_const (y := (g (e a) : Completion E))))
     | ih x =>
-      rw [← Completion.coe_mul,Completion.map_coe uj,Completion.map_coe uj,map_mul,hj,
+      rw [← Completion.coe_mul, Completion.map_coe uj, Completion.map_coe uj, map_mul, hj,
         Completion.coe_mul]
   · intro a y
     change Completion.map l (y * (g (e a) : Completion E)) =
@@ -66,10 +68,11 @@ theorem compare_completion :
     induction y using Completion.induction_on with
     | hp =>
       exact isClosed_eq (Completion.continuous_map.comp (continuous_id.mul continuous_const))
-        ((Completion.continuous_map (f := (l:E → D))).mul (continuous_const (y := (f a : Completion D))))
+        ((Completion.continuous_map (f := (l : E → D))).mul
+          (continuous_const (y := (f a : Completion D))))
     | ih y =>
-      rw [← Completion.coe_mul,Completion.map_coe ul,Completion.map_coe ul,← hj,
-        mul_comm y,ll,Completion.coe_mul,mul_comm]
+      rw [← Completion.coe_mul, Completion.map_coe ul, Completion.map_coe ul, ← hj,
+        mul_comm y, ll, Completion.coe_mul, mul_comm]
 
 end Complete
 
@@ -81,21 +84,21 @@ theorem transport {X Y : Type} [CommRing X] [CommRing Y] [TopologicalSpace X]
     (dc : Function.LeftInverse d c) (cd : Function.LeftInverse c d)
     (m : Comparison e r (a.comp f) (c.comp g)) :
     Nonempty (Comparison e r f g) := by
-  refine ⟨⟨⟨fun x ↦ d (m.push (a x)),fun y ↦ b (m.pull (c y)),
-    hd.comp (m.cpush.comp ha), hb.comp (m.cpull.comp hc),?_⟩,?_,?_,?_,?_⟩⟩
+  refine ⟨⟨⟨fun x ↦ d (m.push (a x)), fun y ↦ b (m.pull (c y)),
+    hd.comp (m.cpush.comp ha), hb.comp (m.cpull.comp hc), ?_⟩, ?_, ?_, ?_, ?_⟩⟩
   · intro x
     change b (m.pull (c (d (m.push (a x))))) = x
-    rw [cd,m.split,ba]
+    rw [cd, m.split, ba]
   · intro x
     exact (congrArg d (m.push_base x)).trans (dc _)
   · intro y
     exact (congrArg b (m.pull_base y)).trans (ba _)
   · intro u v
-    change d (m.push (a (v*f u))) = d (m.push (a v)) * g (e u)
-    rw [map_mul,← RingHom.comp_apply a f,m.push_mul,map_mul,RingHom.comp_apply,dc]
+    change d (m.push (a (v * f u))) = d (m.push (a v)) * g (e u)
+    rw [map_mul, ← RingHom.comp_apply a f, m.push_mul, map_mul, RingHom.comp_apply, dc]
   · intro u v
-    change b (m.pull (c (v*g (e u)))) = b (m.pull (c v)) * f u
-    rw [map_mul,← RingHom.comp_apply c g,m.pull_mul,map_mul,RingHom.comp_apply,ba]
+    change b (m.pull (c (v * g (e u)))) = b (m.pull (c v)) * f u
+    rw [map_mul, ← RingHom.comp_apply c g, m.pull_mul, map_mul, RingHom.comp_apply, ba]
 
 end ScottishThirtyThree
 end

@@ -33,11 +33,11 @@ theorem comm (m : ℕ) :
 omit [IsUltrametricDist K] [CompleteSpace K] [CompleteSpace A] in
 theorem support (v : Isometric.compatible f.toRingHom) (i : ℕ) :
     J ≤ (v.val i).val.supp := by
-  have he := v.property i (i+n) (Nat.le_add_right _ _)
+  have he := v.property i (i + n) (Nat.le_add_right _ _)
   rw [step, Nat.add_sub_cancel_left] at he
   rw [← he, supp_comap]
   intro x hx
-  change (f.toRingHom ^ n) x ∈ (v.val (i+n)).val.supp
+  change (f.toRingHom ^ n) x ∈ (v.val (i + n)).val.supp
   rw [pow_apply]
   exact nilradical_le_prime _ hx
 
@@ -53,10 +53,10 @@ theorem lift_point (v : Isometric.compatible f.toRingHom) (i : ℕ) :
   · exact ((mem_spa_iff _ _).mp (v.val i).property).1.quotientLift J h
   intro y hy
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective y
-  have he := v.property i (i+n) (Nat.le_add_right _ _)
+  have he := v.property i (i + n) (Nat.le_add_right _ _)
   rw [step, Nat.add_sub_cancel_left] at he
   rw [← map_one α, ← comap_vle, comap_quotientLift, ← he, comap_vle, map_one]
-  exact ((mem_spa_iff _ _).mp (v.val (i+n)).property).2 _ (bounded_iterate hA f n x hy)
+  exact ((mem_spa_iff _ _).mp (v.val (i + n)).property).2 _ (bounded_iterate hA f n x hy)
 
 variable [IsTateRing A]
 

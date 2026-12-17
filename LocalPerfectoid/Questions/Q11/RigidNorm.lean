@@ -26,16 +26,16 @@ theorem from_aff : Continuous (fun a : of hA ↦ (show A from a)) :=
 /-- When a Banach model of an affinoid algebra is in use, the canonical
 affinoid topology is the topology of this model. -/
 def change {e : A →+* B} (h : IsBaseChange K L e) : Across (of hA) (of hB) :=
-  ⟨e,(into_aff hB).comp (h.continuous.comp (from_aff hA)),h.commutes⟩
+  ⟨e, (into_aff hB).comp (h.continuous.comp (from_aff hA)), h.commutes⟩
 
 theorem represents_change {e : A →+* B} (h : IsBaseChange K L e) :
     (change hA hB h).Represents := by
   intro E φ
-  obtain ⟨f,⟨_,hf,he⟩,hu⟩ := h.universal E φ.hom (φ.cont.comp (into_aff hA)) φ.scalar
+  obtain ⟨f, ⟨_, hf, he⟩, hu⟩ := h.universal E φ.hom (φ.cont.comp (into_aff hA)) φ.scalar
   let g : B →ₐ[L] E := { f with commutes' := hf }
-  refine ⟨g,Across.ext fun x ↦ DFunLike.congr_fun he x,fun g' e' ↦ ?_⟩
+  refine ⟨g, Across.ext fun x ↦ DFunLike.congr_fun he x, fun g' e' ↦ ?_⟩
   have h' := hu g'.toRingHom ⟨(Aff.continuous g').comp (into_aff hB),
-    g'.commutes,congrArg Across.hom e'⟩
+    g'.commutes, congrArg Across.hom e'⟩
   exact AlgHom.ext fun x ↦ DFunLike.congr_fun h' x
 
 theorem into_quot (I : Ideal A) :
@@ -50,7 +50,7 @@ theorem from_quot (I : Ideal A) :
 
 def changeQuot {I : Ideal A} {J : Ideal B} {e : A ⧸ I →+* B ⧸ J} (h : IsBaseChange K L e) :
     Across (of (hA.quotient I)) (of (hB.quotient J)) :=
-  ⟨e,(into_quot hB J).comp (h.continuous.comp (from_quot hA I)),h.commutes⟩
+  ⟨e, (into_quot hB J).comp (h.continuous.comp (from_quot hA I)), h.commutes⟩
 
 theorem represents_changeQuot {I : Ideal A} {J : Ideal B} {e : A ⧸ I →+* B ⧸ J}
     (h : IsBaseChange K L e) : (changeQuot hA hB h).Represents := by

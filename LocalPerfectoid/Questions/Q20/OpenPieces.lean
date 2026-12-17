@@ -15,7 +15,7 @@ variable (p : ℕ) [hp : Fact p.Prime] {A : Type} [CommRing A] [UniformSpace A]
     {B : Type} [CommRing B] [Algebra A B]
     (G : Type) [Group G] [Fintype G] [MulSemiringAction G B]
     [SMulCommClass G A B] [Algebra.IsInvariant A B G]
-    (hi : Injective (algebraMap A B)) {d : A} (hd : (p:A) ∣ d)
+    (hi : Injective (algebraMap A B)) {d : A} (hd : (p : A) ∣ d)
 
 include hp hi hd G
 
@@ -41,7 +41,7 @@ theorem open_family :
       (∀ i, Injective (algebraMap (E i) (E i ⊗[A] B))) ∧
       ∀ i (g : G) (s : E i) (b : B), g • (s ⊗ₜ[A] b) = s ⊗ₜ[A] (g • b) := by
   choose act hc hv he using fun i ↦ open_action p (E i) G hi hd (hu i)
-  exact ⟨act,hc,hv,fun i ↦ (he i).1,fun i ↦ (he i).2⟩
+  exact ⟨act, hc, hv, fun i ↦ (he i).1, fun i ↦ (he i).2⟩
 
 end ScottishTwenty.Shell
 end

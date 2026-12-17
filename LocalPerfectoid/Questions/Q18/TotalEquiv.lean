@@ -12,7 +12,7 @@ open CategoryTheory Opposite TauCeti TauCeti.Huber TauCeti.Perfectoid TauCeti.Va
 open Site Patch
 
 variable {R : Type} [CommRing R] {B : ℕ → CommAlgCat.FiniteEtale.{0} R}
-    (f : ∀ n, B n ⟶ B (n+1))
+    (f : ∀ n, B n ⟶ B (n + 1))
     [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R] [IsTateRing R]
     [CompleteSpace R] [T2Space R] [IsStablyUniform R] (S : Pair R)
     (hs : ∀ n, Function.Surjective (adicMap S (f n)).left.hom.base)
@@ -22,7 +22,6 @@ attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGro
   Affinoid.topRing Affinoid.tate Affinoid.comp Affinoid.t2 Affinoid.stable
 
 local instance (i : ℕ) : IsUniform (B i).obj := IsStablyUniform.isUniform
-
 
 variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
   [IsTopologicalRing A] [IsHuberRing A] [IsUniform A] [CompleteSpace A] [T2Space A]
@@ -35,12 +34,12 @@ theorem unique_total (v : PairFamily S f D a) :
   have hv (i j : ℕ) (h : i ≤ j) :
       (v.val j).toRingHom.comp (ringMap f i j h) = (v.val i).toRingHom := by
     rw [← pairMap_ring f S, ← Pair.Hom.toRingHom_comp, v.property.2]
-  obtain ⟨F,hF,hu⟩ := Analytic.limitPair_lift (ringMap f) (embedding f S hs)
+  obtain ⟨F, hF, hu⟩ := Analytic.limitPair_lift (ringMap f) (embedding f S hs)
     (first_unit (B := B) hπ) (pairs (B := B) S) (transition_plus f S) D v.val hv
   have he (i : ℕ) : F.comp (projection f S hs hπ i) = v.val i := hF i
   have hb : F.comp (totalBase f S hs hπ) = a := by
     rw [totalBase, ← Pair.Hom.comp_assoc, he, v.property.1]
-  refine ⟨⟨F,hb⟩, Subtype.ext (funext he), ?_⟩
+  refine ⟨⟨F, hb⟩, Subtype.ext (funext he), ?_⟩
   intro g hg
   exact Subtype.ext (hu g.val (fun i ↦ congrArg (fun y : PairFamily S f D a ↦ y.val i) hg))
 

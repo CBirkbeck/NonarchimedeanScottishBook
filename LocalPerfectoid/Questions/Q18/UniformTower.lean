@@ -22,14 +22,14 @@ theorem spectral_basis {R : Type} [CommRing R] [TopologicalSpace R]
     (𝓝 (0 : SpectralTop R)).HasBasis (fun _ : ℕ ↦ True)
       fun n ↦ toSpectralTop R '' (u ^ n • (powerBoundedSubring R : Set R)) := by
   refine (SpectralTop.hasBasis_nhds_zero hu).to_hasBasis (fun n _ ↦ ?_) (fun n _ ↦ ?_)
-  · refine ⟨n+1, trivial, Set.image_mono ?_⟩
-    rintro _ ⟨x,hx,rfl⟩
-    refine ⟨x*u, (mem_powerBoundedSubring.mp hx).isTopologicallyNilpotent_mul
+  · refine ⟨n + 1, trivial, Set.image_mono ?_⟩
+    rintro _ ⟨x, hx, rfl⟩
+    refine ⟨x * u, (mem_powerBoundedSubring.mp hx).isTopologicallyNilpotent_mul
       hu.isTopologicallyNilpotent, ?_⟩
-    change u ^ n * (x * u) = u ^ (n+1) * x
+    change u ^ n * (x * u) = u ^ (n + 1) * x
     rw [pow_succ, mul_comm x, mul_assoc]
   · refine ⟨n, trivial, Set.image_mono ?_⟩
-    rintro _ ⟨x,hx,rfl⟩
+    rintro _ ⟨x, hx, rfl⟩
     exact ⟨x, mem_powerBoundedSubring.mpr (.of_isTopologicallyNilpotent hx), rfl⟩
 
 variable {A : ℕ → Type} [∀ i, CommRing (A i)] [∀ i, UniformSpace (A i)]
@@ -53,7 +53,7 @@ theorem spectral_preimage (i n : ℕ) :
   rw [← preimage σ hi hπ i n]
   ext x
   obtain ⟨a, rfl⟩ := (toSpectralTop (A i)).surjective x
-  rw [(toSpectralTop (A i)).injective.mem_set_image,Set.mem_preimage,Set.mem_preimage,
+  rw [(toSpectralTop (A i)).injective.mem_set_image, Set.mem_preimage, Set.mem_preimage,
     spectralLevel_apply]
 
 theorem spectral_embedding (i : ℕ) : IsEmbedding (spectralLevel σ hi hπ i) := by
@@ -62,14 +62,14 @@ theorem spectral_embedding (i : ℕ) : IsEmbedding (spectralLevel σ hi hπ i) :
   have h₁ := spectral_basis (hπ.map (hi 0 i (Nat.zero_le _)).continuous)
   have h₂ := (basis σ hi hπ).comap (spectralLevel σ hi hπ i)
   ext s
-  rw [h₁.mem_iff,h₂.mem_iff]
+  rw [h₁.mem_iff, h₂.mem_iff]
   simp only [spectral_preimage]
 
 /-- A fixed multiple of every power-bounded element of the colimit belongs
 to the original lattice. Uniformity of the stages is unnecessary. -/
 theorem unit_mul_mem (x : Col σ hi hπ) (hx : IsPowerBounded x) :
     (unit σ hi hπ : Col σ hi hπ) * x ∈ lattice σ hi hπ := by
-  obtain ⟨i,a,rfl⟩ := repr σ hi hπ x
+  obtain ⟨i, a, rfl⟩ := repr σ hi hπ x
   have ha : IsPowerBounded (toSpectralTop (A i) a) := by
     apply ScottishTwentyOne.Gauss.reflects_power_bounded _ (spectral_embedding σ hi hπ i)
     rwa [spectralLevel_apply]
@@ -81,7 +81,7 @@ theorem unit_mul_mem (x : Col σ hi hπ) (hx : IsPowerBounded x) :
       (SpectralTop.isTopologicallyNilpotent_toSpectralTop_iff.mpr hu.isTopologicallyNilpotent)
   have hm := level_mem σ hi hπ i _ (mem_powerBoundedSubring.mpr
     (IsPowerBounded.of_isTopologicallyNilpotent ht))
-  rw [map_mul,compat,mul_comm] at hm
+  rw [map_mul, compat, mul_comm] at hm
   exact hm
 
 theorem uniform_col : IsUniform (Col σ hi hπ) := by
@@ -90,7 +90,7 @@ theorem uniform_col : IsUniform (Col σ hi hπ) := by
   apply ((isBounded_singleton (↑hu.unit⁻¹ : Col σ hi hπ)).mul
     (isBounded_subring_of_hasBasis (basis σ hi hπ))).subset
   intro x hx
-  refine ⟨_,rfl,_,unit_mul_mem σ hi hπ x hx,?_⟩
+  refine ⟨_, rfl, _, unit_mul_mem σ hi hπ x hx, ?_⟩
   change (↑hu.unit⁻¹ : Col σ hi hπ) * (↑(unit σ hi hπ) * x) = x
   rw [← mul_assoc, hu.val_inv_mul, one_mul]
 

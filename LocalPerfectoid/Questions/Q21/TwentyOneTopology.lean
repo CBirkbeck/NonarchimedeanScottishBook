@@ -20,7 +20,7 @@ noncomputable section
 
 /-- Adjoin a root of degree p + 1, including over the branch locus. -/
 abbrev Ramified (p : ℕ) {B : Type*} [CommRing B] (z : B) :=
-  AdjoinRoot (X^(p+1) - C z)
+  AdjoinRoot (X ^ (p + 1) - C z)
 
 variable {B : Type*} [CommRing B] (p : ℕ) (z : B)
 

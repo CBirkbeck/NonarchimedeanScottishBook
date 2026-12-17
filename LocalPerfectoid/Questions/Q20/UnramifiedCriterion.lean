@@ -21,19 +21,19 @@ variable (p : ℕ) [Fact p.Prime] (A : Type) [CommRing A] [UniformSpace A]
 lemma presented_nilpotents (h : Presented p B)
     (hn : ∀ x : B, IsNilpotent x → x ∈ closure ({0} : Set B)) :
     IsPerfectoidTateRing p (Completion B) := by
-  obtain ⟨P,_,_,_,_,_,_,_,_,f,hf⟩ := h
+  obtain ⟨P, _, _, _, _, _, _, _, _, f, hf⟩ := h
   apply (quotient_iff f hf p).mpr
   have he : (RingHom.ker f).radical.closure = (RingHom.ker f).closure := by
     apply SetLike.coe_injective
-    rw [Ideal.coe_closure,Ideal.coe_closure]
+    rw [Ideal.coe_closure, Ideal.coe_closure]
     refine le_antisymm (closure_minimal ?_ isClosed_closure)
       (closure_mono (Ideal.le_radical (I := RingHom.ker f)))
-    rintro x ⟨m,hm⟩
-    have hx := hn (f x) ⟨m,by rw [←map_pow];exact hm⟩
+    rintro x ⟨m, hm⟩
+    have hx := hn (f x) ⟨m, by rw [← map_pow]; exact hm⟩
     have hx' : x ∈ f ⁻¹' closure ({0} : Set B) := hx
     rw [hf.isOpenMap.preimage_closure_eq_closure_preimage hf.continuous] at hx'
     exact hx'
-  rw [←he]
+  rw [← he]
   exact ((perfectoid_lattice p P).closed (RingHom.ker f)).2
 
 /-- This tests the original finite algebra even if it is nonreduced and
@@ -43,19 +43,20 @@ theorem completion_iff : IsPerfectoidTateRing p (Completion B) ↔
   constructor
   · intro h
     have : IsReduced (Completion B) := IsPerfectoidTateRing.isReduced p
-    refine ⟨unramified_of_completion p A B,fun x hx ↦ ?_⟩
+    refine ⟨unramified_of_completion p A B, fun x hx ↦ ?_⟩
     rw [(Completion.isUniformInducing_coe B).isInducing.closure_eq_preimage_closure_image,
-      Set.image_singleton,closure_singleton]
+      Set.image_singleton, closure_singleton]
     exact (IsReduced.eq_zero _ (hx.map (Completion.coeRingHom : B →+* Completion B))).trans
       Completion.coe_zero.symm
-  · rintro ⟨hu,hn⟩
-    exact presented_nilpotents p B (unramified_presentation p (A:=A)) hn
+  · rintro ⟨hu, hn⟩
+    exact presented_nilpotents p B (unramified_presentation p (A := A)) hn
 
 /-- Reduced finite algebras need only the algebraic condition. -/
 theorem reduced_iff [IsReduced B] :
     IsPerfectoidTateRing p (Completion B) ↔ Algebra.FormallyUnramified A B := by
   rw [completion_iff p A B]
-  exact and_iff_left (fun x hx ↦ subset_closure (Set.mem_singleton_iff.mpr (IsReduced.eq_zero x hx)))
+  exact and_iff_left
+    (fun x hx ↦ subset_closure (Set.mem_singleton_iff.mpr (IsReduced.eq_zero x hx)))
 
 private theorem fiber_unramified {K R : Type} [Field K] [PerfectField K] [CommRing R]
     [Algebra K R] [Module.Finite K R] [IsReduced R] : Algebra.FormallyUnramified K R := by

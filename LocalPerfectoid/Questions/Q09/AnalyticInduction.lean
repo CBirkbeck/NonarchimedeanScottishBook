@@ -52,7 +52,7 @@ theorem tate_induction
     F φ := by
   induction T using Finset.induction_on generalizing D with
   | empty =>
-    obtain ⟨s,hss⟩ := hne
+    obtain ⟨s, hss⟩ := hne
     have : Subsingleton D := subsingleton_of_zero_eq_one (by
       have h1 := (Ideal.eq_top_iff_one _).mp h
       exact (show (1 : D) = 0 by simpa using h1).symm)
@@ -63,13 +63,13 @@ theorem tate_induction
       apply top_unique
       rw [← h]
       apply Ideal.span_mono
-      rintro _ ⟨x,hx,rfl⟩
+      rintro _ ⟨x, hx, rfl⟩
       exact (hs x (ht hx)).map hc
     have hss := ht (Finset.mem_insert_self s T)
     rw [Finset.coe_insert, Set.image_insert_eq, Ideal.eq_top_iff_one, Ideal.mem_span_insert] at h
-    obtain ⟨c,z,hz,he⟩ := h
-    obtain ⟨B,C,E,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,
-      PB,PC,PE,l,r,p,q,hB,hC,hE,H,hl,y,hy,_⟩ := laurent hD hP (c ^ 2 * φ s)
+    obtain ⟨c, z, hz, he⟩ := h
+    obtain ⟨B, C, E, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
+      PB, PC, PE, l, r, p, q, hB, hC, hE, H, hl, y, hy, _⟩ := laurent hD hP (c ^ 2 * φ s)
     have hr : IsPseudoUniformizer (r (φ s)) := by
       refine isPseudoUniformizer_iff.mpr ⟨IsUnit.of_mul_eq_one (r (c ^ 2) * y) ?_,
         ((hs s hss).map hc).map H.cr⟩
@@ -81,7 +81,7 @@ theorem tate_induction
         convert hl.isTopologicallyNilpotent_mul (((hs s hss).map hc).map H.cl) using 1
         rw [← map_pow, ← map_mul, mul_pow, pow_two (φ s), mul_assoc]
       have hu : IsUnit (l z) := by
-        rw [show z = 1 - c * φ s by rw [he, add_sub_cancel_left],map_sub,map_one]
+        rw [show z = 1 - c * φ s by rw [he, add_sub_cancel_left], map_sub, map_one]
         exact hnil.isUnit_one_sub
       rw [RingHom.coe_comp, Set.image_comp, ← Ideal.map_span]
       exact Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem l hz) hu

@@ -16,7 +16,7 @@ variable {K C A B : Type} [NontriviallyNormedField K] [NontriviallyNormedField C
 
 theorem stage_mono {L M : IntermediateField K C} (h : L ≤ M) :
     (stage q L).range ≤ (stage q M).range := by
-  rintro _ ⟨u,rfl⟩
+  rintro _ ⟨u, rfl⟩
   refine ⟨Algebra.TensorProduct.map (IntermediateField.inclusion h) (AlgHom.id K A) u, ?_⟩
   simp only [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
   induction u using TensorProduct.inductionOn with
@@ -28,11 +28,11 @@ def finitePart : Subalgebra K B where
   carrier := { b | ∃ L : IntermediateField K C, FiniteDimensional K L ∧ b ∈ (stage q L).range }
   algebraMap_mem' r := ⟨⊥, inferInstance, Subalgebra.algebraMap_mem _ _⟩
   add_mem' := by
-    rintro _ _ ⟨L,hL,ha⟩ ⟨M,hM,hb⟩
+    rintro _ _ ⟨L, hL, ha⟩ ⟨M, hM, hb⟩
     exact ⟨L ⊔ M, inferInstance, Subalgebra.add_mem _
       (stage_mono q le_sup_left ha) (stage_mono q le_sup_right hb)⟩
   mul_mem' := by
-    rintro _ _ ⟨L,hL,ha⟩ ⟨M,hM,hb⟩
+    rintro _ _ ⟨L, hL, ha⟩ ⟨M, hM, hb⟩
     exact ⟨L ⊔ M, inferInstance, Subalgebra.mul_mem _
       (stage_mono q le_sup_left ha) (stage_mono q le_sup_right hb)⟩
 
@@ -45,9 +45,9 @@ theorem map_mem_finitePart (x : A) : q x ∈ finitePart (C := C) q :=
 theorem coeff_mem_finitePart {x : C} (hx : IsIntegral K x) :
     algebraMap C B x ∈ finitePart (C := C) q := by
   let L := K⟮x⟯
-  let y : L := ⟨x,IntermediateField.mem_adjoin_simple_self K x⟩
-  refine (mem_finitePart (C := C) q _).mpr ⟨L,IntermediateField.adjoin.finiteDimensional hx,
-    y ⊗ₜ[K] (1:A), ?_⟩
+  let y : L := ⟨x, IntermediateField.mem_adjoin_simple_self K x⟩
+  refine (mem_finitePart (C := C) q _).mpr ⟨L, IntermediateField.adjoin.finiteDimensional hx,
+    y ⊗ₜ[K] (1 : A), ?_⟩
   rw [stage_tmul, map_one, mul_one]
 
 variable [TopologicalSpace B] [IsTopologicalRing B] [ContinuousSMul C B]

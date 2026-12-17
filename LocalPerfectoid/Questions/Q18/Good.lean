@@ -2,6 +2,8 @@ module
 
 public import LocalPerfectoid.Questions.Q18.LocalModel
 
+/-! # Affinoid étale test charts over an open base -/
+
 @[expose] public section
 noncomputable section
 
@@ -31,8 +33,8 @@ theorem pull_open {U V X Y : AdicSpace.{0}} {p : U ⟶ V} {q : U ⟶ X} {i : V �
     rw [ofRestrict_hom]
     infer_instance
   have hr : Set.range j.hom.base = g.hom.base ⁻¹' Set.range i.hom.base := range_ofRestrict _ _
-  obtain ⟨t,ht⟩ := (exists_comp_eq_iff_of_isOpenImmersion i (j ≫ g)).mpr (by
-    rintro _ ⟨x,rfl⟩
+  obtain ⟨t, ht⟩ := (exists_comp_eq_iff_of_isOpenImmersion i (j ≫ g)).mpr (by
+    rintro _ ⟨x, rfl⟩
     change (j.hom ≫ g.hom).base x ∈ _
     rw [PreAdicSpace.comp_base_apply]
     exact hr.le (Set.mem_range_self x))
@@ -54,24 +56,24 @@ def Good (l : Hom (std S) A) (a : D.XSpace ⟶ A.XSpace) : Prop :=
 variable {l : Hom (std S) A} {a : D.XSpace ⟶ A.XSpace}
 
 theorem Good.et (h : Good l a) : IsEtaleLocalDescription (a ≫ morphism l) := by
-  obtain ⟨V,F,v,s,q,i,_,hv,hs,hi,he,rfl⟩ := h
-  rw [Category.assoc,he]
+  obtain ⟨V, F, v, s, q, i, _, hv, hs, hi, he, rfl⟩ := h
+  rw [Category.assoc, he]
   have : PreAdicSpace.IsOpenImmersion (morphism v).hom := hv
-  exact ((IsEtaleLocalDescription.of_isFiniteEtale (isFiniteEtale_comapOfPair _ _ _ hs)).comp_isOpenImmersion
+  exact ((IsEtaleLocalDescription.of_isFiniteEtale
+    (isFiniteEtale_comapOfPair _ _ _ hs)).comp_isOpenImmersion
     (morphism v) (IsAnalytic.ofPair _ _)).isOpenImmersion_comp i
 
 theorem Good.pull {s : Hom A B} (h : Good l a) (hs : s.IsFiniteEtale)
     {p : C.XSpace ⟶ D.XSpace} {j : C.XSpace ⟶ B.XSpace}
     (sq : IsPullback p j a (morphism s)) : Good l (p ≫ a) := by
-  obtain ⟨V,F,v,t,q,i,_,hv,ht,hi,he,rfl⟩ := h
-  obtain ⟨W,u,k,hu,hp⟩ := Chart.pull q s hs
-  let f := hp.lift (p ≫ i) j (by rw [Category.assoc,sq.w])
+  obtain ⟨V, F, v, t, q, i, _, hv, ht, hi, he, rfl⟩ := h
+  obtain ⟨W, u, k, hu, hp⟩ := Chart.pull q s hs
+  let f := hp.lift (p ≫ i) j (by rw [Category.assoc, sq.w])
   have hf : PreAdicSpace.IsOpenImmersion f.hom := pull_open (sq.of_bot' hp)
   have ef : f ≫ morphism u = p ≫ i := hp.lift_fst _ _ _
-  exact ⟨V,W,v,u.comp t,u.comp q,f,stable hu,hv,hu.comp ht,hf,
-    by rw [morphism_comp,morphism_comp,Category.assoc,he,Category.assoc],
-    by rw [morphism_comp,← Category.assoc f,ef,Category.assoc]⟩
-
+  exact ⟨V, W, v, u.comp t, u.comp q, f, stable hu, hv, hu.comp ht, hf,
+    by rw [morphism_comp, morphism_comp, Category.assoc, he, Category.assoc],
+    by rw [morphism_comp, ← Category.assoc f, ef, Category.assoc]⟩
 
 end ScottishEighteen.Affinoid.Site
 end

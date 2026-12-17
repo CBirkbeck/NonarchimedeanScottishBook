@@ -9,7 +9,6 @@ noncomputable section
 namespace ScottishTwenty.Ordinary
 open Polynomial Matrix
 
-
 variable {R S O : Type} [CommRing O] [CommRing R] [CommRing S]
     [Algebra O R] [Algebra R S] [Algebra O S] [IsScalarTower O R S]
     {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -21,8 +20,8 @@ theorem integral_coordinates [IsReduced R] (b : Module.Basis ι R S)
   let N := Algebra.traceMatrix R b
   have hh : IsUnit N.det := h
   have he : b.equivFun x = N⁻¹ *ᵥ (fun j ↦ Algebra.trace R S (x * b j)) := by
-    rw [← Algebra.traceMatrix_of_basis_mulVec,mulVec_mulVec,N.nonsing_inv_mul hh,one_mulVec]
-  rw [he,mulVec,dotProduct,Finset.mul_sum]
+    rw [← Algebra.traceMatrix_of_basis_mulVec, mulVec_mulVec, N.nonsing_inv_mul hh, one_mulVec]
+  rw [he, mulVec, dotProduct, Finset.mul_sum]
   apply IsIntegral.sum
   intro j _
   rw [← mul_assoc]

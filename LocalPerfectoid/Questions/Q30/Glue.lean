@@ -45,8 +45,8 @@ def map (f : A →+* B) (hf : Continuous f) : Ambient A →+* Ambient B where
   map_add' x y := by ext s; exact map_add f (coeff x s) (coeff y s)
   map_mul' x y := by
     ext s
-    change f (coeff (x*y) s) = ∑ t ∈ s.powerset, f (coeff x t) * f (coeff y (s \ t))
-    rw [coeff_mul,map_sum]
+    change f (coeff (x * y) s) = ∑ t ∈ s.powerset, f (coeff x t) * f (coeff y (s \ t))
+    rw [coeff_mul, map_sum]
     simp only [map_mul]
 
 @[simp] theorem coeff_map (f : A →+* B) (hf : Continuous f) (x : Ambient A)
@@ -76,7 +76,7 @@ theorem map_injective {f : A →+* B} {hf : Continuous f} (hi : Function.Injecti
 theorem continuous_map (f : A →+* B) (hf : Continuous f) : Continuous (map f hf) := by
   apply Metric.continuous_iff.mpr
   intro x ε he
-  obtain ⟨δ,hd,h⟩ := Metric.continuous_iff.mp hf 0 (ε / 2) (half_pos he)
+  obtain ⟨δ, hd, h⟩ := Metric.continuous_iff.mp hf 0 (ε / 2) (half_pos he)
   refine ⟨δ, hd, fun y hy ↦ ?_⟩
   rw [dist_eq_norm] at hy
   rw [dist_eq_norm, ← map_sub]
@@ -84,7 +84,7 @@ theorem continuous_map (f : A →+* B) (hf : Continuous f) : Continuous (map f h
   apply norm_le
   intro s
   rw [coeff_map]
-  have hs := h _ (show dist (coeff (y-x) s) 0 < δ by
+  have hs := h _ (show dist (coeff (y - x) s) 0 < δ by
     rw [dist_zero_right]; exact (coeff_le _ _).trans_lt hy)
   rw [map_zero, dist_zero_right] at hs
   exact hs.le
@@ -130,7 +130,7 @@ theorem glue (hn : ∀ a, ‖a‖ = max ‖l a‖ ‖r a‖)
         intro s hs
         by_contra hn'
         apply hs
-        rw [dist_zero_right,hn,h₁,h₂]
+        rw [dist_zero_right, hn, h₁, h₂]
         exact max_lt (not_not.mp (fun h ↦ hn' (.inl h))) (not_not.mp (fun h ↦ hn' (.inr h))) }
   exact ⟨x, ext h₁, ext h₂⟩
 
@@ -303,7 +303,7 @@ theorem Respects.endpoint {f : A →+* B} (hf : Respects G F H E f)
     intro s
     rw [coeff_horizontal_mul, coeff_horizontal]
     change _ = Ambient.coeff (1 : Ambient A) s
-    by_cases h : s = ∅ <;> simp [h,he]
+    by_cases h : s = ∅ <;> simp [h, he]
   · apply Ambient.norm_le (hf.restrict (horizontal G F v hv)).val
     intro s
     by_cases h : s = ∅
@@ -317,7 +317,7 @@ theorem Respects.endpoint {f : A →+* B} (hf : Respects G F H E f)
     (s : Finset ℕ) : Ambient.coeff (epsilon G F J).val s = if s = J.val then 1 else 0 := rfl
 
 def emptyIndex (F : Finset ℕ) : F.powerset :=
-  ⟨∅,Finset.mem_powerset.mpr (Finset.empty_subset _)⟩
+  ⟨∅, Finset.mem_powerset.mpr (Finset.empty_subset _)⟩
 
 @[simp] theorem epsilon_empty (G : Tests A) (F : Finset ℕ) :
     epsilon G F (emptyIndex F) = 1 := by
@@ -387,7 +387,7 @@ theorem mute_norm (hc : ∀ i ∉ F, ∀ a b, G.res i b = G.d i a → ‖b‖ �
     · rw [ite_eq_left he] at h
       have hz : atSet (insert i s) x = 0 :=
         G.inj i (h.trans (map_zero _).symm)
-      rw [hz,norm_zero]
+      rw [hz, norm_zero]
       exact norm_nonneg _
     rw [ite_eq_right he] at h
     exact (hc i he _ _ h).trans ih
@@ -431,7 +431,7 @@ theorem mem_of_dense_scalar (S : Subring ↥(ring G F)) (hS : IsClosed (S : Set 
         have h := Finset.sum_erase_add Finset.univ v (Finset.mem_univ (emptyIndex F))
         have hv : v (emptyIndex F) = embed G F (retract G F y) := by
           unfold v
-          rw [epsilon_empty,one_mul]
+          rw [epsilon_empty, one_mul]
           rfl
         rw [hv] at h
         exact h.trans (expansion y)
@@ -457,7 +457,7 @@ theorem mem_of_dense_scalar (S : Subring ↥(ring G F)) (hS : IsClosed (S : Set 
       rw [← hS.closure_eq]
       apply Metric.mem_closure_iff.mpr
       intro δ hδ
-      obtain ⟨z,hz,hclose⟩ := hd (Ambient.coeff y.val ∅) δ hδ
+      obtain ⟨z, hz, hclose⟩ := hd (Ambient.coeff y.val ∅) δ hδ
       refine ⟨epsilon G F J * embed G F (retract G F z), ?_, ?_⟩
       · have hm := S.sub_mem (S.mul_mem (he J) hz) (tail z)
         rw [sub_sub_cancel] at hm
@@ -479,20 +479,20 @@ theorem dense_of_scalar {T : Type} [CommRing T] (f : T →+* ring G F)
   refine mem_of_dense_scalar f.range.topologicalClosure f.range.isClosed_topologicalClosure
     hc he ?_ x
   intro a δ hδ
-  obtain ⟨t,ht⟩ := hd.exists_dist_lt a hδ
-  exact ⟨f t, f.range.le_topologicalClosure ⟨t,rfl⟩, ht⟩
+  obtain ⟨t, ht⟩ := hd.exists_dist_lt a hδ
+  exact ⟨f t, f.range.le_topologicalClosure ⟨t, rfl⟩, ht⟩
 
 /-- The individual square-zero variables generate all free monomials
 in the closed image. -/
 theorem dense_of_singletons {T : Type} [CommRing T] (f : T →+* ring G F)
     (hc : ∀ i ∉ F, ∀ a b, G.res i b = G.d i a → ‖b‖ ≤ ‖a‖)
-    (he : ∀ i, ∀ hi : i ∈ F, epsilon G F ⟨{i},Finset.mem_powerset.mpr
+    (he : ∀ i, ∀ hi : i ∈ F, epsilon G F ⟨{i}, Finset.mem_powerset.mpr
       (Finset.singleton_subset_iff.mpr hi)⟩ ∈ closure (Set.range f))
     (hd : DenseRange (fun t ↦ Ambient.coeff (f t).val ∅)) : DenseRange f := by
   let S := f.range.topologicalClosure
   refine dense_of_scalar f hc ?_ hd
-  rintro ⟨J,hJ⟩
-  change epsilon G F ⟨J,hJ⟩ ∈ S
+  rintro ⟨J, hJ⟩
+  change epsilon G F ⟨J, hJ⟩ ∈ S
   induction J using Finset.induction_on with
   | empty =>
     change epsilon G F (emptyIndex F) ∈ S
@@ -503,18 +503,17 @@ theorem dense_of_singletons {T : Type} [CommRing T] (f : T →+* ring G F)
     have hi' := h (Finset.mem_insert_self i J)
     have hJ' := Finset.mem_powerset.mpr ((Finset.subset_insert i J).trans h)
     let u : F.powerset :=
-      ⟨{i},Finset.mem_powerset.mpr (Finset.singleton_subset_iff.mpr hi')⟩
-    let v : F.powerset := ⟨J,hJ'⟩
+      ⟨{i}, Finset.mem_powerset.mpr (Finset.singleton_subset_iff.mpr hi')⟩
+    let v : F.powerset := ⟨J, hJ'⟩
     have hdj : Disjoint u.val v.val := Finset.disjoint_singleton_left.mpr hi
     have hm := S.mul_mem (show epsilon G F u ∈ S from he i hi') (ih hJ')
     rw [mul_epsilon, ite_eq_left hdj] at hm
-    have hv : joinIndex u v = ⟨insert i J,hJ⟩ := by
+    have hv : joinIndex u v = ⟨insert i J, hJ⟩ := by
       apply Subtype.ext
       change {i} ∪ J = insert i J
       simp
     rw [← hv]
     exact hm
-
 
 /-- With contractive active derivatives, the norm can be tested on
 just the finitely many free coefficients. -/
@@ -527,7 +526,7 @@ theorem norm_le_of_free
   | _ s ih =>
     by_cases hs : s ⊆ F
     · exact h s hs
-    obtain ⟨i,hi,hi'⟩ := Finset.not_subset.mp hs
+    obtain ⟨i, hi, hi'⟩ := Finset.not_subset.mp hs
     have he := x.property i hi' (s.erase i) (Finset.notMem_erase _ _)
     rw [Finset.insert_erase hi] at he
     exact (hc i hi' _ _ he).trans (ih _ (Finset.erase_ssubset hi))
@@ -540,7 +539,7 @@ theorem norm_epsilon_mul_embed
     ‖epsilon G F J * embed G F x‖ = ‖x‖ := by
   apply le_antisymm (epsilon_mul_le J (embed G F x))
   refine le_trans ?_ (Ambient.coeff_le (epsilon G F J * embed G F x).val J.val)
-  rw [epsilon_mul,ite_eq_left (Finset.Subset.refl _), Finset.sdiff_self]
+  rw [epsilon_mul, ite_eq_left (Finset.Subset.refl _), Finset.sdiff_self]
   exact (mute_norm hc x).le
 
 /-- Sufficient estimates for density. For each free index one needs
@@ -554,12 +553,12 @@ theorem dense_of_jets {T : Type} [CommRing T] (f : T →+* ring G F)
     DenseRange f := by
   refine dense_of_singletons f hc ?_ hd
   intro i hi
-  let J : F.powerset := ⟨{i},Finset.mem_powerset.mpr (Finset.singleton_subset_iff.mpr hi)⟩
+  let J : F.powerset := ⟨{i}, Finset.mem_powerset.mpr (Finset.singleton_subset_iff.mpr hi)⟩
   apply Metric.mem_closure_iff.mpr
   intro δ hδ
-  obtain ⟨t,ht,ht'⟩ := he i hi δ hδ
-  refine ⟨f t,Set.mem_range_self t,?_⟩
-  rw [dist_comm,dist_eq_norm]
+  obtain ⟨t, ht, ht'⟩ := he i hi δ hδ
+  refine ⟨f t, Set.mem_range_self t, ?_⟩
+  rw [dist_comm, dist_eq_norm]
   refine lt_of_le_of_lt (norm_le_of_free hc (f t - epsilon G F J) ?_) ht
   intro s hs
   change ‖Ambient.coeff (f t).val s - Ambient.coeff (epsilon G F J).val s‖ ≤ _
@@ -569,7 +568,7 @@ theorem dense_of_jets {T : Type} [CommRing T] (f : T →+* ring G F)
       fun hh ↦ Finset.notMem_empty i (hh.symm ▸ (show i ∈ J.val from Finset.mem_singleton_self i))
     rw [h, ite_eq_right hJ, sub_zero]
   rw [ht' s hs h]
-  change ‖(if s = {i} then (1:A) else 0) - (if s = {i} then 1 else 0)‖ ≤ _
+  change ‖(if s = {i} then (1 : A) else 0) - (if s = {i} then 1 else 0)‖ ≤ _
   rw [sub_self, norm_zero]
   exact norm_nonneg _
 

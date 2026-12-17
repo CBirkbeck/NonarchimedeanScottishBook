@@ -35,7 +35,7 @@ local notation "L" => Affinoid.Limit hA f hf hi hπ
 
 /-- The residue criterion for the separated completion of the dynamical tower. -/
 theorem residues_iff : Residues p L ↔ IsPerfectoidTateRing p L := by
-  refine ⟨fun H ↦ ?_,fun h ↦ perfectoid_residue p⟩
+  refine ⟨fun H ↦ ?_, fun h ↦ perfectoid_residue p⟩
   apply (Affinoid.affinoid_iff_limit hA f hf hi p hπ).mp
   apply (Stable.affinoid_iff p hA f hf).mpr
   exact (path_iff hA f hf p).mp (pathPowers_of_residues hA f hf hi hπ p H)
@@ -44,7 +44,7 @@ end Reduced
 
 /-- Even if some components disappear and nilpotents are present, test
 the separated completion of any stabilized reduced image. -/
-theorem image_residues_iff (n : ℕ) (hn : equations f n = equations f (n+1)) :
+theorem image_residues_iff (n : ℕ) (hn : equations f n = equations f (n + 1)) :
     letI := hA.isClosed_ideal (equations f n)
     letI := reduced f n
     letI := IsTateRing.of_normedAlgebra K (Q f n)

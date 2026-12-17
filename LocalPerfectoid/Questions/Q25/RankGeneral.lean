@@ -31,15 +31,15 @@ local notation "T" => Disc.Tate (Fin n) K
 
 include H hπ hA in
 theorem over_presentation [IsDomain A] : IntegralGenerators π := by
-  obtain ⟨d,ι,hι,hi,hf⟩ := π.exists_norm_eq_finite_injective_comp hπ
+  obtain ⟨d, ι, hι, hi, hf⟩ := π.exists_norm_eq_finite_injective_comp hπ
   let := hA.residueNormedCommRing
   let := hA.residueNormedAlgebra
   let := hA.isUltrametricDist_residueNormedCommRing
   let := hA.completeSpace_residueNormedCommRing
-  obtain ⟨I,hI,v,hv,hs⟩ := domain hA (π.comp ι) hi hf (H A hA d _ hi hf)
-  refine ⟨I,hI,v,hv,fun x hx ↦ ?_⟩
-  obtain ⟨a,ha,he⟩ := hs x hx
-  exact ⟨fun i ↦ ι (a i),fun i ↦ (hι _).trans_le (ha i),he⟩
+  obtain ⟨I, hI, v, hv, hs⟩ := domain hA (π.comp ι) hi hf (H A hA d _ hi hf)
+  refine ⟨I, hI, v, hv, fun x hx ↦ ?_⟩
+  obtain ⟨a, ha, he⟩ := hs x hx
+  exact ⟨fun i ↦ ι (a i), fun i ↦ (hι _).trans_le (ha i), he⟩
 
 include H hπ hA in
 theorem reduced [IsReduced A] [Nontrivial A] : IntegralGenerators π := by
@@ -53,7 +53,7 @@ include H hA in
 theorem integral_lifts [IsReduced A] [Nontrivial A] :
     ∃ (J : Type) (_ : Fintype J) (v : ↥(Disc.Tate J K) →ₐ[K] A),
       ∀ x, s x ≤ 1 → ∃ t, s t ≤ 1 ∧ v t = x := by
-  obtain ⟨d,u,hu⟩ := (isAffinoidAlgebra_iff _ _).mp hA
+  obtain ⟨d, u, hu⟩ := (isAffinoidAlgebra_iff _ _).mp hA
   let := hA.residueNormedCommRing
   let := hA.residueNormedAlgebra
   let := hA.isUltrametricDist_residueNormedCommRing

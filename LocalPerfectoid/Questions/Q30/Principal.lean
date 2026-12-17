@@ -87,20 +87,20 @@ theorem assoc (x y z : Ambient R) : x * y * z = x * (y * z) := by
   rw [Finset.sum_sigma', Finset.sum_sigma']
   refine Finset.sum_nbij' (fun p ↦ ⟨p.2, p.1 \ p.2⟩) (fun p ↦ ⟨p.1 ∪ p.2, p.1⟩)
     ?_ ?_ ?_ ?_ ?_
-  · rintro ⟨u,v⟩ h
+  · rintro ⟨u, v⟩ h
     simp only [Finset.mem_sigma, Finset.mem_powerset] at h ⊢
     exact ⟨h.2.trans h.1, Finset.sdiff_subset_sdiff h.1 (Finset.Subset.refl _)⟩
-  · rintro ⟨u,v⟩ h
+  · rintro ⟨u, v⟩ h
     simp only [Finset.mem_sigma, Finset.mem_powerset] at h ⊢
     exact ⟨Finset.union_subset h.1 (h.2.trans Finset.sdiff_subset),
       Finset.subset_union_left⟩
-  · rintro ⟨u,v⟩ h
+  · rintro ⟨u, v⟩ h
     simp only [Finset.mem_sigma, Finset.mem_powerset] at h
     simp [Finset.union_sdiff_of_subset h.2]
-  · rintro ⟨u,v⟩ h
+  · rintro ⟨u, v⟩ h
     simp only [Finset.mem_sigma, Finset.mem_powerset] at h
     simp [Finset.union_sdiff_cancel_left (Finset.subset_sdiff.mp h.2).2.symm]
-  · rintro ⟨u,v⟩ h
+  · rintro ⟨u, v⟩ h
     simp only [Finset.mem_sigma, Finset.mem_powerset] at h
     have he : (s \ v) \ (u \ v) = s \ u := by
       ext a
@@ -200,8 +200,8 @@ theorem coeff_pow (p : ℕ) [Fact p.Prime] [CharP R p] (x : Ambient R) (s : Fins
     rw [ite_eq_left rfl]
     exact coeff_pow_empty x p
   rw [ite_eq_right hs]
-  obtain ⟨i,hi⟩ := Finset.ne_empty_iff_nonempty.mp hs
-  let f : Ambient R →+ R := ⟨⟨fun y ↦ coeff y s,rfl⟩,fun _ _ ↦ rfl⟩
+  obtain ⟨i, hi⟩ := Finset.ne_empty_iff_nonempty.mp hs
+  let f : Ambient R →+ R := ⟨⟨fun y ↦ coeff y s, rfl⟩, fun _ _ ↦ rfl⟩
   obtain ⟨n, hn⟩ := Nat.exists_eq_succ_of_ne_zero (Fact.out : p.Prime).ne_zero
   have h := euler_pow_succ i x n
   change p = n + 1 at hn
@@ -275,7 +275,7 @@ def ambientMap (G : Tests R) : RingOf G →+* Ambient R where
   map_one' := by
     apply Ambient.ext
     intro s
-    change (if s = ∅ then 1 else if s = {0} then (0:R) else 0) = _
+    change (if s = ∅ then 1 else if s = {0} then (0 : R) else 0) = _
     simp
 
 theorem atSet_pow (p : ℕ) [Fact p.Prime] [CharP R p] (x : RingOf G) (s : Finset ℕ) :
@@ -302,7 +302,7 @@ def ring (G : Tests R) (F : Finset ℕ) : Subring (Ambient R) where
   zero_mem' := by intro i _ s _; simp
   one_mem' := by
     intro i _ s _
-    by_cases hs : s = ∅ <;> simp [hs,d_one]
+    by_cases hs : s = ∅ <;> simp [hs, d_one]
   add_mem' := by
     intro x y hx hy i hF s hi
     rw [Ambient.coeff_add, Ambient.coeff_add, map_add, map_add, hx i hF s hi, hy i hF s hi]
@@ -325,7 +325,7 @@ variable {F : Finset ℕ}
 
 theorem closed (G : Tests R) (F : Finset ℕ) : IsClosed (ring G F : Set (Ambient R)) := by
   have he (s : Finset ℕ) : Continuous (fun x : Ambient R ↦ Ambient.coeff x s) := by
-    let ev : Ambient R →+ R := ⟨⟨fun x ↦ Ambient.coeff x s,rfl⟩, fun _ _ ↦ rfl⟩
+    let ev : Ambient R →+ R := ⟨⟨fun x ↦ Ambient.coeff x s, rfl⟩, fun _ _ ↦ rfl⟩
     exact AddMonoidHomClass.continuous_of_bound ev 1
       (fun x ↦ by rw [one_mul]; exact Ambient.coeff_le x s)
   change IsClosed {x : Ambient R | ∀ i ∉ F, ∀ s, i ∉ s →
@@ -387,7 +387,7 @@ def part (x : ring G F) (J : Finset ℕ) (hJ : J ⊆ F) : RingOf (mute G F) := b
   have hij : i ∉ J := fun hh ↦ h (hJ hh)
   by_cases hd : Disjoint s F
   · simpa [y, h, hd, Finset.disjoint_insert_left, Finset.insert_union] using
-      x.property i h (s ∪ J) (by simp [hi,hij])
+      x.property i h (s ∪ J) (by simp [hi, hij])
   simp [y, h, hd, Finset.disjoint_insert_left]
 
 theorem part_empty (x : ring G F) :
@@ -396,8 +396,8 @@ theorem part_empty (x : ring G F) :
   simp
 
 theorem coeff_empty_mul (x y : ring G F) :
-    Ambient.coeff (x*y).val ∅ = Ambient.coeff x.val ∅ * Ambient.coeff y.val ∅ := by
-  change Ambient.coeff (x.val*y.val) ∅ = _
+    Ambient.coeff (x * y).val ∅ = Ambient.coeff x.val ∅ * Ambient.coeff y.val ∅ := by
+  change Ambient.coeff (x.val * y.val) ∅ = _
   simp [Ambient.coeff_mul]
 
 /-- Forget all free variables. -/
@@ -406,7 +406,7 @@ def retract (G : Tests R) (F : Finset ℕ) : ring G F →+* RingOf (mute G F) wh
   map_one' := by
     apply (show Function.Injective (scalar (mute G F)) from scalar_inj)
     rw [part_empty, map_one]
-    change Ambient.coeff 1 ∅ = (1:R)
+    change Ambient.coeff 1 ∅ = (1 : R)
     simp
   map_zero' := by
     apply (show Function.Injective (scalar (mute G F)) from scalar_inj)
@@ -438,7 +438,7 @@ def epsilon (G : Tests R) (F : Finset ℕ) (J : F.powerset) : ring G F := by
   intro i hi s _
   have h : insert i s ≠ J.val := fun he ↦
     hi (Finset.mem_powerset.mp J.property (he ▸ Finset.mem_insert_self i s))
-  change G.res i (if insert i s = J.val then (1:R) else 0) =
+  change G.res i (if insert i s = J.val then (1 : R) else 0) =
     G.d i (if s = J.val then 1 else 0)
   rw [ite_eq_right h, map_zero]
   split <;> simp [d_one]
@@ -458,7 +458,7 @@ theorem expansion (x : ring G F) :
   apply Subtype.ext
   apply Ambient.ext
   intro s
-  let ev : ring G F →+ R := ⟨⟨fun z ↦ Ambient.coeff z.val s,rfl⟩, fun _ _ ↦ rfl⟩
+  let ev : ring G F →+ R := ⟨⟨fun z ↦ Ambient.coeff z.val s, rfl⟩, fun _ _ ↦ rfl⟩
   change ev _ = ev x
   rw [map_sum]
   let j : F.powerset := ⟨s ∩ F, Finset.mem_powerset.mpr Finset.inter_subset_right⟩
@@ -486,9 +486,9 @@ theorem expansion (x : ring G F) :
       apply Subtype.ext
       apply Finset.Subset.antisymm (Finset.subset_inter h (Finset.mem_powerset.mp J.property))
       intro a ha
-      obtain ⟨hs,hF⟩ := Finset.mem_inter.mp ha
+      obtain ⟨hs, hF⟩ := Finset.mem_inter.mp ha
       by_contra hh
-      exact Finset.disjoint_left.mp hd (Finset.mem_sdiff.mpr ⟨hs,hh⟩) hF
+      exact Finset.disjoint_left.mp hd (Finset.mem_sdiff.mpr ⟨hs, hh⟩) hF
     · rfl
   · simp
 
@@ -537,7 +537,7 @@ def globalEquiv (G : Tests R) : RingOf G ≃+* ring G ∅ where
 
 theorem pure_unit {a : R} (h : ∀ j, G.d j a = 0) (hu : IsUnit a) :
     IsUnit (pure a h) := by
-  obtain ⟨b,hb⟩ := hu.exists_left_inv
+  obtain ⟨b, hb⟩ := hu.exists_left_inv
   apply isUnit_of_dvd_one
   refine ⟨pure b (horiz_inverse hb h), scalar_inj ?_⟩
   rw [base_mul]
@@ -641,7 +641,8 @@ theorem norm_product_all (x y : R k s s) : ‖x * y‖ = ‖x‖ * ‖y‖ := by
   have hd : Dense {t : ℝ | Irrational t} :=
     dense_of_exists_between fun _ _ h ↦ exists_irrational_btwn h
   have he : IsClosed {t : ℝ | ‖evalPoly t (a * b)‖ = ‖evalPoly t a‖ * ‖evalPoly t b‖} :=
-    isClosed_eq (continuous_poly_radius _) ((continuous_poly_radius _).mul (continuous_poly_radius _))
+    isClosed_eq (continuous_poly_radius _) ((continuous_poly_radius _).mul
+    (continuous_poly_radius _))
   refine closure_minimal (s := {t : ℝ | Irrational t}) ?_ he (hd s)
   intro t ht
   have h := norm_product ht (↑(evalPoly t a) : R k t t) (↑(evalPoly t b))
@@ -655,9 +656,9 @@ def gaussNorm (hl : l ≤ s) (hr : s ≤ r) : MulRingNorm (R k l r) where
   toFun x := ‖ev hl hr x‖
   map_zero' := by simp
   map_one' := by simp
-  map_mul' x y := by rw [map_mul,norm_product_all]
+  map_mul' x y := by rw [map_mul, norm_product_all]
   add_le' x y := by rw [map_add]; exact norm_add_le _ _
-  neg' x := by rw [map_neg,norm_neg]
+  neg' x := by rw [map_neg, norm_neg]
   eq_zero_of_map_eq_zero' x hx := ev_inj hl hr ((norm_eq_zero.mp hx).trans (map_zero _).symm)
 
 /-- Closed multiplication on the annulus with finitely many free

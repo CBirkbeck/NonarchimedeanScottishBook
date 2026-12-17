@@ -15,7 +15,7 @@ open CategoryTheory TauCeti TauCeti.Huber TauCeti.AdicSpace
 open Site
 
 variable {R : Type} [CommRing R] {B : ℕ → CommAlgCat.FiniteEtale.{0} R}
-    (f : ∀ n, B n ⟶ B (n+1))
+    (f : ∀ n, B n ⟶ B (n + 1))
     [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R] [IsTateRing R]
     [CompleteSpace R] [T2Space R] [IsStablyUniform R] (S : Pair R)
     (hs : ∀ n, Function.Surjective (adicMap S (f n)).left.hom.base)
@@ -25,7 +25,6 @@ attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGro
   Affinoid.topRing Affinoid.tate Affinoid.comp Affinoid.t2 Affinoid.stable
 
 local instance (i : ℕ) : IsUniform (B i).obj := IsStablyUniform.isUniform
-
 
 variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [IsHuberRing A] [IsUniform A] [CompleteSpace A] [T2Space A]
@@ -46,7 +45,7 @@ theorem cone_adic
     rw [ofPairHomEquiv_comp, ofPairHomEquiv_comapOfPair] at e
     rw [← pairMap_ring f S, ← Pair.Hom.toRingHom_comp]
     exact congrArg Pair.Hom.toRingHom e
-  obtain ⟨F,hF,hu⟩ := Analytic.limitPair_lift (ringMap f) (embedding f S hs)
+  obtain ⟨F, hF, hu⟩ := Analytic.limitPair_lift (ringMap f) (embedding f S hs)
     (first_unit (B := B) hπ) (pairs (B := B) S) (transition_plus f S) D v hv
   refine ⟨comapOfPair hT hD F, ?_, ?_⟩
   · intro i

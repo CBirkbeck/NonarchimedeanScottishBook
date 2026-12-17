@@ -40,7 +40,7 @@ structure PerfectPathChart (F : X ⟶ X) (p : ℕ) where
   Q : PairOfDefinition B
   hQ : Q.ringOfDefinition ≤ S.plus
   L : ℕ → (aff S Q hQ ⟶ X)
-  hc : ∀ n, L (n+1) ≫ F = L n
+  hc : ∀ n, L (n + 1) ≫ F = L n
   u : aff S Q hQ → Paths F.base
   hu : IsOpenEmbedding u
   hl : ∀ x n, (u x).val n = (L n).base x
@@ -76,17 +76,17 @@ def LocalPathBasis (F : X ⟶ X) (p : ℕ) : Prop :=
 
 theorem LocalPathBasis.localPaths {p : ℕ} (h : LocalPathBasis F p) : LocalPaths F p := by
   intro z
-  obtain ⟨c,hc,_⟩ := h z ⊤ trivial
-  exact ⟨c,hc⟩
+  obtain ⟨c, hc, _⟩ := h z ⊤ trivial
+  exact ⟨c, hc⟩
 
 variable (p : ℕ) [Fact p.Prime]
 
 theorem local_basis_of_tilde (T : PathCone F Y) (hX : isSheafy X)
     (h : TildeCover T) (hY : IsPerfectoidSpace p Y) : LocalPathBasis F p := by
   intro z O hz
-  obtain ⟨y,rfl⟩ := T.points.surjective z
-  let U : Opens Y := ⟨T.points ⁻¹' (O : Set (Paths F.base)),O.isOpen.preimage T.points.continuous⟩
-  obtain ⟨B,_,_,_,_,_,_,_,hp,S,hS,Q,hQ,w,hw,⟨b,hb⟩,ho,hd⟩ :=
+  obtain ⟨y, rfl⟩ := T.points.surjective z
+  let U : Opens Y := ⟨T.points ⁻¹' (O : Set (Paths F.base)), O.isOpen.preimage T.points.continuous⟩
+  obtain ⟨B, _, _, _, _, _, _, _, hp, S, hS, Q, hQ, w, hw, ⟨b, hb⟩, ho, hd⟩ :=
     perfect_basis T p hX hY h y U hz
   let c : PerfectPathChart F p := {
     B := B
@@ -95,13 +95,13 @@ theorem local_basis_of_tilde (T : PathCone F Y) (hX : isSheafy X)
     Q := Q
     hQ := hQ
     L := fun n ↦ w ≫ T.level n
-    hc := fun n ↦ by rw [Category.assoc,T.compat]
+    hc := fun n ↦ by rw [Category.assoc, T.compat]
     u := T.points ∘ w.base
     hu := T.points.isOpenEmbedding.comp w.isOpenEmbedding
     hl := fun x n ↦ T.at_level (w.base x) n
     hd := hd }
-  refine ⟨c,⟨b,congrArg T.points hb⟩,?_⟩
-  rintro _ ⟨x,rfl⟩
+  refine ⟨c, ⟨b, congrArg T.points hb⟩, ?_⟩
+  rintro _ ⟨x, rfl⟩
   exact ho (Set.mem_range_self x)
 
 theorem local_paths_of_tilde (T : PathCone F Y) (hX : isSheafy X)

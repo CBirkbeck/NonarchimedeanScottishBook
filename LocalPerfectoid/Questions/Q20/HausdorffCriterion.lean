@@ -21,10 +21,10 @@ theorem complete_criterion [CompleteSpace B] :
   have h := Completion.isUniformInducing_coe B
   have hs : Surjective i := by
     intro y
-    have hy := (Completion.denseRange_coe (α:=B)) y
+    have hy := (Completion.denseRange_coe (α := B)) y
     rwa [h.isComplete_range.isClosed.closure_eq] at hy
   have hi : Injective i := Completion.coe_injective B
-  let e := RingEquiv.ofBijective i ⟨hi,hs⟩
+  let e := RingEquiv.ofBijective i ⟨hi, hs⟩
   have hc : Continuous e := Completion.continuous_coe B
   have hc' : Continuous e.symm := by
     apply h.isInducing.continuous_iff.mpr
@@ -41,10 +41,10 @@ include p in
 theorem swan_iff_reduced_unramified :
     SwanSeminormal B ↔ IsReduced B ∧ Algebra.FormallyUnramified A B := by
   let := module_complete (A := A) (B := B)
-  have h : IsPerfectoidTateRing p B ↔ SwanSeminormal B := perfectoid_iff p (A:=A) (B:=B)
-  rw [←h,complete_criterion,completion_iff p A B]
-  simp only [closure_singleton,Set.mem_singleton_iff]
-  exact ⟨fun h ↦ ⟨⟨h.2⟩,h.1⟩,fun h ↦ ⟨h.2,h.1.eq_zero⟩⟩
+  have h : IsPerfectoidTateRing p B ↔ SwanSeminormal B := perfectoid_iff p (A := A) (B := B)
+  rw [← h, complete_criterion, completion_iff p A B]
+  simp only [closure_singleton, Set.mem_singleton_iff]
+  exact ⟨fun h ↦ ⟨⟨h.2⟩, h.1⟩, fun h ↦ ⟨h.2, h.1.eq_zero⟩⟩
 
 include p in
 /-- Every finite Hausdorff Swan algebra is unramified, including

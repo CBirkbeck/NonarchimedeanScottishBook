@@ -23,14 +23,14 @@ variable {T : Type} [TopologicalSpace T] [CompactSpace T] [T2Space T] [TotallyDi
 theorem pro_joint {ι : Type} [Finite ι] (S : ι → Type)
     [∀ i, TopologicalSpace (S i)] [∀ i, CompactSpace (S i)]
     [∀ i, T2Space (S i)] [∀ i, TotallyDisconnectedSpace (S i)]
-    (u : ∀ i, C(S i,T)) (hu : ∀ i, Function.Injective (u i))
+    (u : ∀ i, C(S i, T)) (hu : ∀ i, Function.Injective (u i))
     (hs : ∀ t, ∃ i, t ∈ Set.range (u i)) :
     Sieve.ofArrows _ (fun i ↦ embed p F (u i)) ∈ proTopology p (profinite p F T) := by
   refine pro_cover _ (fun i ↦ pro_embed p F _ (hu i)) ?_
   intro x
-  obtain ⟨t,rfl⟩ := (points F p T).surjective x
-  obtain ⟨i,y,rfl⟩ := hs t
-  exact ⟨i,points F p (S i) y,map_points F p (u i) y⟩
+  obtain ⟨t, rfl⟩ := (points F p T).surjective x
+  obtain ⟨i, y, rfl⟩ := hs t
+  exact ⟨i, points F p (S i) y, map_points F p (u i) y⟩
 
 theorem pro_closed_ext {X : Aff p} {Y : Sheaf (proTopology p) (Type 1)}
     (g : X ⟶ profinite p F T) {ι : Type} [Finite ι] (D : ι → Set T)
@@ -39,17 +39,17 @@ theorem pro_closed_ext {X : Aff p} {Y : Sheaf (proTopology p) (Type 1)}
     (h : ∀ (W : Aff p) (f : W ⟶ X) (i : ι), (∀ z, coord p F (f ≫ g) z ∈ D i) →
       pMap p f ≫ a = pMap p f ≫ b) : a = b := by
   have hcmp (i) : CompactSpace (D i) := isCompact_iff_compactSpace.mp (hd i).isCompact
-  let j (i) : C(D i,T) := ⟨Subtype.val,continuous_subtypeVal⟩
+  let j (i) : C(D i, T) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hs := pro_joint p F (fun i ↦ D i) j (fun _ ↦ Subtype.val_injective)
-    (fun t ↦ by obtain ⟨i,hi⟩ := hg t; exact ⟨i,⟨_,hi⟩,rfl⟩)
+    (fun t ↦ by obtain ⟨i, hi⟩ := hg t; exact ⟨i, ⟨_, hi⟩, rfl⟩)
   apply value.injective
   apply (Y.property.isSheafFor _ ((proTopology p).pullback_stable g hs)).isSeparatedFor.ext
-  rintro W f ⟨U,k,m,⟨i⟩,he⟩
-  rw [← value_comp,← value_comp]
+  rintro W f ⟨U, k, m, ⟨i⟩, he⟩
+  rw [← value_comp, ← value_comp]
   apply congrArg value
   apply h W f i
   intro z
-  rw [← he,coord_embed]
+  rw [← he, coord_embed]
   exact (coord p F k z).property
 
 theorem pro_branch_cover : Sieve.ofArrows _ (fun b ↦ embed p F (branch b)) ∈
@@ -59,8 +59,8 @@ theorem pro_branch_cover : Sieve.ofArrows _ (fun b ↦ embed p F (branch b)) ∈
     cases b <;> exact congrArg Twisted.coord h
   · intro t
     rcases covering t with ht | ht
-    · exact ⟨false,_,ht⟩
-    · exact ⟨true,_,ht⟩
+    · exact ⟨false, _, ht⟩
+    · exact ⟨true, _, ht⟩
 
 variable {Y : Sheaf (proTopology p) (Type 1)}
 
@@ -77,9 +77,9 @@ theorem pro_compatible {X : Aff p} (g : X ⟶ profinite p F K)
   have hx (z) : coord p F g z ∈ piece ∅ := (left_eq_right_iff _).mp
     ((coord_embed p F g left z).symm.trans ((congrArg (fun e ↦ coord p F e z) h).trans
       (coord_embed p F g right z)))
-  obtain ⟨k,rfl⟩ := probe_factor p F g hx
+  obtain ⟨k, rfl⟩ := probe_factor p F g hx
   unfold pMap at *
-  rw [← section_comp,Category.assoc,Category.assoc,ha]
+  rw [← section_comp, Category.assoc, Category.assoc, ha]
 
 theorem pro_double_extend (a b : pRep p (profinite p F K) ⟶ Y)
     (ha : pMap p (inc p F ∅) ≫ a = pMap p (inc p F ∅) ≫ b) :
@@ -90,16 +90,17 @@ theorem pro_double_extend (a b : pRep p (profinite p F K) ⟶ Y)
       (h : g ≫ embed p F (branch i) = k ≫ embed p F (branch j)) :
       pMap p g ≫ x i = pMap p k ≫ x j := by
     have h' := congrArg (· ≫ embed p F Twisted.coord) h
-    rw [Category.assoc,Category.assoc,branch_coord,branch_coord,Category.comp_id,Category.comp_id] at h'
+    rw [Category.assoc, Category.assoc, branch_coord, branch_coord, Category.comp_id,
+      Category.comp_id] at h'
     subst k
     cases i <;> cases j
     · rfl
     · exact pro_compatible p F g h a b ha
     · exact (pro_compatible p F g h.symm a b ha).symm
     · rfl
-  obtain ⟨u,hu,_⟩ := Site.extend _ (pro_branch_cover p F) x he
-  refine ⟨u,⟨hu false,hu true⟩,?_⟩
-  rintro v ⟨hl,hr⟩
+  obtain ⟨u, hu, _⟩ := Site.extend _ (pro_branch_cover p F) x he
+  refine ⟨u, ⟨hu false, hu true⟩, ?_⟩
+  rintro v ⟨hl, hr⟩
   exact pro_double_ext p F v u (hl.trans (hu false).symm) (hr.trans (hu true).symm)
 
 end ScottishSixteen.Support.Perf

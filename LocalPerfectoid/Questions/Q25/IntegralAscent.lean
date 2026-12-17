@@ -67,11 +67,11 @@ theorem integral_ascent (hq : q.IsIntegral)
   obtain ⟨e, he⟩ := Components.uniform_height (D := E) (S := Generic.Total E) p
   rw [surjective_power_iff]
   intro x
-  obtain ⟨n, hn⟩ := integral_roots σ τ q hc p H x (hq x) (e+1)
+  obtain ⟨n, hn⟩ := integral_roots σ τ q hc p H x (hq x) (e + 1)
   choose z hz using fun i : minimalPrimes E ↦ hn (Generic.L i) (algebraMap E (Generic.L i))
-  have hpow : algebraMap E (Generic.Total E) ((τ ^ n) x) = z ^ (p ^ (e+1)) :=
+  have hpow : algebraMap E (Generic.Total E) ((τ ^ n) x) = z ^ (p ^ (e + 1)) :=
     funext hz
-  obtain ⟨y, hy⟩ := he z (e+1) ⟨_, hpow⟩
+  obtain ⟨y, hy⟩ := he z (e + 1) ⟨_, hpow⟩
   refine ⟨n, y, Generic.faithful ?_⟩
   rw [hpow, map_pow, hy, ← pow_mul, pow_succ]
 

@@ -23,10 +23,10 @@ theorem MissingRoot.sheafify (h : MissingRoot F x p) :
   let α := toSheafify (Opens.grothendieckTopology X) F
   let f := (TopCat.Presheaf.stalkFunctor CommRingCat x).map α
   have : IsIso f := TopCat.Presheaf.stalkFunctor_map_unit_toSheafify_isIso x CommRingCat F
-  obtain ⟨t,ht⟩ := h
-  refine ⟨α.app (op ⊤) t,fun b hb ↦ ?_⟩
+  obtain ⟨t, ht⟩ := h
+  refine ⟨α.app (op ⊤) t, fun b hb ↦ ?_⟩
   apply ht ((inv f).hom b)
-  rw [← map_pow,hb,← TopCat.Presheaf.stalkFunctor_map_germ_apply]
+  rw [← map_pow, hb, ← TopCat.Presheaf.stalkFunctor_map_germ_apply]
   exact (asIso f).hom_inv_id_apply _
 
 /-- In characteristic p even an abstract ring isomorphism with the
@@ -39,10 +39,10 @@ theorem MissingRoot.no_model [hp : Fact p.Prime] (h : MissingRoot F x p)
     [IsPerfectoidTateRing q B] : ¬ Nonempty (B ≃+* F.obj (op U)) := by
   rintro ⟨e⟩
   have hf : (p : B) = 0 := by
-    simpa only [map_natCast,map_zero] using
+    simpa only [map_natCast, map_zero] using
       congrArg (e.symm.toRingHom.comp f) (CharP.cast_eq_zero R p)
   have hB : PerfectRing B p := by
-    rcases subsingleton_or_nontrivial B with hb|hb
+    rcases subsingleton_or_nontrivial B with hb | hb
     · exact ⟨Function.bijective_of_subsingleton _⟩
     have : CharP B p := (CharP.charP_iff_prime_eq_zero hp.out).mpr hf
     have eq := perfectoid_prime_eq B p hq.out
@@ -65,8 +65,8 @@ including after ordinary ring sheafification. -/
 theorem imperfect_after_sheafification :
     ∃ x : spa (powerBoundedSubring (A p c)), ∀ P : PairOfDefinition (A p c),
       MissingRoot (associated p c P) x p := by
-  obtain ⟨x,hx⟩ := missing_root p c
-  exact ⟨x,fun P ↦ (hx P).sheafify⟩
+  obtain ⟨x, hx⟩ := missing_root p c
+  exact ⟨x, fun P ↦ (hx P).sheafify⟩
 
 /-- No neighbourhood of this point, for any choice of pair of definition,
 has sheafified sections isomorphic to a perfectoid Tate ring at any prime. -/
@@ -77,8 +77,8 @@ theorem no_model_after_sheafification :
         [IsTopologicalRing B] [IsTateRing B] [CompleteSpace B] [T2Space B]
         (q : ℕ) [Fact q.Prime] [IsPerfectoidTateRing q B],
         ¬ Nonempty (B ≃+* (associated p c P).obj (op U)) := by
-  obtain ⟨x,hx⟩ := imperfect_after_sheafification p c
-  refine ⟨x,?_⟩
+  obtain ⟨x, hx⟩ := imperfect_after_sheafification p c
+  refine ⟨x, ?_⟩
   intro P U hu
   let R := A p c
   let S := powerBoundedSubring R

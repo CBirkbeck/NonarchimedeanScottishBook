@@ -25,22 +25,22 @@ theorem onto (g : B →+* Series A I) (hg : Continuous g) {C : ℝ}
   have ht := (hasSum_proj x).summable.tendsto_cofinite_zero
   have hs : Summable b := by
     apply NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero
-    exact squeeze_zero_norm hle (by simpa only [norm_zero,mul_zero] using! ht.norm.const_mul C)
-  refine ⟨∑' i, b i,(hs.hasSum.map g hg).unique ?_⟩
+    exact squeeze_zero_norm hle (by simpa only [norm_zero, mul_zero] using! ht.norm.const_mul C)
+  refine ⟨∑' i, b i, (hs.hasSum.map g hg).unique ?_⟩
   exact (hasSum_proj x).congr_fun (fun i ↦ hb i)
 
 omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem lift_onto [NormedAlgebra K A] [NormedAlgebra K B]
     (π : A →ₐ[K] B) (hc : Continuous π) (hs : Function.Surjective π)
     (I : Submodule ℚ ℝ) (hb : Bdd π.toRingHom) : Function.Surjective (extend I hb) := by
-  let u : A →L[K] B := ⟨π.toLinearMap,hc⟩
-  obtain ⟨C,_,h⟩ := u.exists_preimage_norm_le hs
+  let u : A →L[K] B := ⟨π.toLinearMap, hc⟩
+  obtain ⟨C, _, h⟩ := u.exists_preimage_norm_le hs
   apply onto _ (extend_cont I hb) (C := C)
   intro i b
-  obtain ⟨a,ha,hl⟩ := h b
-  refine ⟨term i a,?_,?_⟩
+  obtain ⟨a, ha, hl⟩ := h b
+  refine ⟨term i a, ?_, ?_⟩
   · rw [extend_term]; exact congrArg (term i) ha
-  rw [norm_term,norm_term,← mul_assoc]
+  rw [norm_term, norm_term, ← mul_assoc]
   exact mul_le_mul_of_nonneg_right hl (Real.exp_pos _).le
 
 abbrev Disc (K : Type) [NormedCommRing K] [IsUltrametricDist K] {n : ℕ} (r : Fin n → ℝ) :=
@@ -49,11 +49,11 @@ abbrev Disc (K : Type) [NormedCommRing K] [IsUltrametricDist K] {n : ℕ} (r : F
 omit [CompleteSpace K] in
 theorem real_powers (h : IsCompl (valueSpace K) I) {r : ℝ} (hr : 0 < r) :
     letI := field h.disjoint
-    ∃ n : ℕ, 0 < n ∧ ∃ a : (Series K I)ˣ, r^n = ‖(a : Series K I)‖ := by
+    ∃ n : ℕ, 0 < n ∧ ∃ a : (Series K I)ˣ, r ^ n = ‖(a : Series K I)‖ := by
   let := field h.disjoint
-  obtain ⟨n,hn,i,a,ha⟩ := represents h hr
+  obtain ⟨n, hn, i, a, ha⟩ := represents h hr
   rw [← norm_term] at ha
-  exact ⟨n,hn,Units.mk0 _ (norm_pos_iff.mp (ha ▸ pow_pos hr n : 0 < ‖term i a‖)),ha⟩
+  exact ⟨n, hn, Units.mk0 _ (norm_pos_iff.mp (ha ▸ pow_pos hr n : 0 < ‖term i a‖)), ha⟩
 
 variable {n : ℕ} (r : Fin n → ℝ) [hr : ∀ i, Fact (0 < r i)]
 theorem strict_disc (h : IsCompl (valueSpace K) I) :
@@ -65,10 +65,10 @@ theorem strict_disc (h : IsCompl (valueSpace K) I) :
   let L := Series K I
   let P := Disc K r
   let D := Series (Disc K r) I
-  let X₀ (i : Fin n) : P := ⟨X i,isRestricted_X r i⟩
+  let X₀ (i : Fin n) : P := ⟨X i, isRestricted_X r i⟩
   let X₁ (i : Fin n) : D := c I (X₀ i)
   have hx (i : Fin n) : ‖X₁ i‖ ≤ r i := by
-    rw [show X₁ i = c I (X₀ i) from rfl,norm_c]
+    rw [show X₁ i = c I (X₀ i) from rfl, norm_c]
     exact (norm_X (R := K) (c := r) i).le
   let φ := algebraMap L D
   have hφ (a : L) : ‖φ a‖ ≤ ‖a‖ := (norm_algebraMap' D a).le
@@ -83,32 +83,32 @@ theorem strict_disc (h : IsCompl (valueSpace K) I) :
   let j : P →+* Disc L r := restrictedMap (c I) hb
   have hj : Continuous j := continuous_restrictedMap _ _
   let φ₀ := (c I).comp (algebraMap K P)
-  have hφ₀ (a) : ‖φ₀ a‖ ≤ ‖a‖ := by simp [φ₀,norm_c,norm_algebraMap']
+  have hφ₀ (a) : ‖φ₀ a‖ ≤ ‖a‖ := by simp [φ₀, norm_c, norm_algebraMap']
   have eq : e.comp j = c I := by
     refine (eq_restrictedEval₂ φ₀ X₁ hφ₀ hx _ (he.comp hj) ?_ ?_).trans
       (eq_restrictedEval₂ φ₀ X₁ hφ₀ hx _ (c_cont _) (fun _ ↦ rfl) (fun _ ↦ rfl)).symm
     · intro a
       have hjc : j (algebraMap K P a) = algebraMap L (Disc L r) (c I a) :=
         Subtype.ext ((coe_restrictedMap (c I) hb (algebraMap K P a)).trans (map_C (c I) a))
-      rw [RingHom.comp_apply,hjc]
+      rw [RingHom.comp_apply, hjc]
       exact (hec _).trans (extend_c I (baseBound K P) a)
     intro i
-    have hjx : j (X₀ i) = (⟨X i,isRestricted_X r i⟩ : Disc L r) := by
+    have hjx : j (X₀ i) = (⟨X i, isRestricted_X r i⟩ : Disc L r) := by
       exact Subtype.ext ((coe_restrictedMap (c I) hb (X₀ i)).trans (map_X (c I) i))
     change e (j (X₀ i)) = _
     rw [hjx]
     exact restrictedEval₂_X φ X₁ hφ hx i
   apply onto e he (C := 1)
   intro i a
-  refine ⟨j a * algebraMap L (Disc L r) (Z K i),?_,?_⟩
+  refine ⟨j a * algebraMap L (Disc L r) (Z K i), ?_, ?_⟩
   · have hc : e (j a) = c I a := RingHom.congr_fun eq a
-    rw [map_mul,hc,show e (algebraMap L (Disc L r) (Z K i)) = φ (Z K i) from hec _]
+    rw [map_mul, hc, show e (algebraMap L (Disc L r) (Z K i)) = φ (Z K i) from hec _]
     exact (congrArg (c I a * ·) (extend_Z (baseBound K P) i)).trans (c_Z i a)
   refine (norm_mul_le _ _).trans ?_
   have hja : ‖j a‖ = ‖a‖ := norm_restrictedMap _ hb (norm_c I) a
-  rw [hja,norm_algebraMap',norm_term,one_mul,Z,norm_term,norm_one,one_mul]
+  rw [hja, norm_algebraMap', norm_term, one_mul, Z, norm_term, norm_one, one_mul]
 
-theorem extend_unique {D : Type} [NormedCommRing D] [IsUltrametricDist D]
+theorem extend_unique {D : Type} [NormedCommRing D]
     (f g : Series A I →+* D) (hf : Continuous f) (hg : Continuous g)
     (he : ∀ i : I, ∀ a, f (term i a) = g (term i a)) : f = g := by
   ext x
@@ -124,14 +124,14 @@ theorem strict_quotient [NormedAlgebra K B]
   let := field h.disjoint
   let := over h.disjoint (Disc K r)
   let := over h.disjoint B
-  let u : Disc K r →L[K] B := ⟨π.toLinearMap,hc⟩
-  have hb : Bdd π.toRingHom := ⟨‖u‖,norm_nonneg _,u.le_opNorm⟩
+  let u : Disc K r →L[K] B := ⟨π.toLinearMap, hc⟩
+  have hb : Bdd π.toRingHom := ⟨‖u‖, norm_nonneg _, u.le_opNorm⟩
   have eq : (extend I hb).comp (extend I (baseBound K (Disc K r))) =
       extend I (baseBound K B) := by
     refine extend_unique _ _ ?_ (extend_cont _ _) ?_
     · exact (extend_cont I hb).comp (extend_cont I (baseBound K (Disc K r)))
     intro i a
-    rw [RingHom.comp_apply,extend_term,extend_term,extend_term]
+    rw [RingHom.comp_apply, extend_term, extend_term, extend_term]
     exact congrArg (term i) (π.commutes a)
   let f : Series (Disc K r) I →ₐ[Series K I] Series B I :=
     { extend I hb with commutes' := RingHom.congr_fun eq }

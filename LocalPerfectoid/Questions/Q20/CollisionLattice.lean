@@ -62,7 +62,7 @@ theorem LatticeProperties.cross (h : LatticeProperties R) (u v : Finset ι) :
 
 theorem LatticeProperties.triangle (h : LatticeProperties R) {I J L : Ideal R} (he : I ≤ J ⊔ L) :
     I.radical.closure ≤ J.radical.closure ⊔ L.radical.closure := by
-  obtain ⟨hc,hr⟩ := h.sums _ _ (h.closed J).1 (h.closed J).2 (h.closed L).1 (h.closed L).2
+  obtain ⟨hc, hr⟩ := h.sums _ _ (h.closed J).1 (h.closed J).2 (h.closed L).1 (h.closed L).2
   have hs (A : Ideal R) : A ≤ A.radical.closure := Ideal.le_radical.trans
     (show A.radical ≤ A.radical.closure from subset_closure)
   have hi := Ideal.radical_mono (he.trans (sup_le_sup (hs J) (hs L)))
@@ -95,7 +95,7 @@ theorem density_of_lattice (H : LatticeProperties R) (hsymm : ∀ i j, K i j = K
       intro i hi j hj
       exact ha i hi j (Finset.mem_sdiff.mp hj).1 (Finset.mem_sdiff.mp hj).2
     exact map_mem_closure (piece_continuous u) h (exact_piece K hsymm u)
-  obtain ⟨w,hw,he⟩ := on_finset L hsymm' htri hrad z hz Finset.univ
+  obtain ⟨w, hw, he⟩ := on_finset L hsymm' htri hrad z hz Finset.univ
     (fun y ↦ y ∈ M) M.zero_mem (fun _ _ ↦ M.add_mem) hc
   have he' : w = z := funext fun i ↦ he i (Finset.mem_univ i)
   exact he' ▸ hw
@@ -113,8 +113,8 @@ theorem root_approximation_of_lattice (H : LatticeProperties R) (x : ι → α �
   have ho : IsOpen V := isOpen_iInter_of_finite fun i ↦ hU.preimage
     ((continuous_apply i).sub continuous_const)
   have hv : z ∈ V := mem_iInter.mpr fun i ↦ by simpa using h0
-  obtain ⟨y,hy,hh⟩ := mem_closure_iff.mp h V ho hv
-  exact ⟨y,hh,mem_iInter.mp hy⟩
+  obtain ⟨y, hy, hh⟩ := mem_closure_iff.mp h V ho hv
+  exact ⟨y, hh, mem_iInter.mp hy⟩
 
 end Collision
 end

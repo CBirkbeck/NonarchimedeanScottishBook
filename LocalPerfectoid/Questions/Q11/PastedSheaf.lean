@@ -20,8 +20,8 @@ private theorem overlap_le (i j : I) {W V : Opens G U} :
     patch G U i V ⊓ patch G U j W ≤ patch G U j V := by
   apply ι.le_iff_le.mp
   unfold patch
-  rw [G.map_inf, image_trace,image_trace,image_trace]
-  exact fun _ h ↦ ⟨h.1.1,h.2.2⟩
+  rw [G.map_inf, image_trace, image_trace, image_trace]
+  exact fun _ h ↦ ⟨h.1.1, h.2.2⟩
 
 variable {W : Opens G U} {S : Set (Opens G U)}
   (hc : (glued G U hG).Covers W S)
@@ -50,13 +50,13 @@ private theorem glue_patches (x : ∀ V : S, sections G U P V.val)
         exact le_inf hV hZ
       have eq := congrArg (fun a : sections G U P (V.val ⊓ Z.val) ↦ res P hd (a.val i)) (hx V Z)
       dsimp only [restrictSections, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk] at eq
-      rw [res_res,res_res] at eq
+      rw [res_res, res_res] at eq
       exact eq
     have hb := bijective_comparison G P hp _ (L' i) (patch_cover G U hG hc i)
-    obtain ⟨y,hy⟩ := hb.surjective ⟨_,hm⟩
-    refine ⟨y,fun V ↦ congrFun (congrArg Subtype.val hy) V,?_⟩
+    obtain ⟨y, hy⟩ := hb.surjective ⟨_, hm⟩
+    refine ⟨y, fun V ↦ congrFun (congrArg Subtype.val hy) V, ?_⟩
     intro z hz
-    exact hb.injective ((show comparison P _ (L' i) z = ⟨_,hm⟩ from
+    exact hb.injective ((show comparison P _ (L' i) z = ⟨_, hm⟩ from
       Subtype.ext (funext hz)).trans hy.symm)
   choose y hy hu using fun i ↦ show ∃ y, (∀ V : S, res P (L' i V) y = (x V).val i) ∧
     ∀ z, (∀ V : S, res P (L' i V) z = (x V).val i) → z = y from hi i
@@ -64,7 +64,8 @@ private theorem glue_patches (x : ∀ V : S, sections G U P V.val)
     intro i j D di dj
     let A (V : S) := patch G U i V.val ⊓ D
     have ha : G.Covers D (range A) := by
-      simpa only [← range_comp, Function.comp_def,A] using G.restriction (patch_cover G U hG hc i) D di
+      simpa only [← range_comp, Function.comp_def, A] using G.restriction
+        (patch_cover G U hG hc i) D di
     apply (bijective_comparison G P hp A (fun _ ↦ inf_le_right) ha).injective
     apply Subtype.ext
     funext V
@@ -74,9 +75,9 @@ private theorem glue_patches (x : ∀ V : S, sections G U P V.val)
     rw [← hy i V, ← hy j V, res_res, res_res] at e
     change res P (show A V ≤ D from inf_le_right) (res P di (y i)) =
       res P (show A V ≤ D from inf_le_right) (res P dj (y j))
-    rw [res_res,res_res]
+    rw [res_res, res_res]
     exact e
-  refine ⟨⟨y,hm⟩,fun V ↦ Subtype.ext (funext fun i ↦ hy i V),?_⟩
+  refine ⟨⟨y, hm⟩, fun V ↦ Subtype.ext (funext fun i ↦ hy i V), ?_⟩
   intro z hz
   exact Subtype.ext (funext fun i ↦ hu i (z.val i)
     (fun V ↦ congrFun (congrArg Subtype.val (hz V)) i))
@@ -95,7 +96,7 @@ theorem pasted_isSheaf :
     rw [coverPresieve_apply]
     constructor
     · intro hz
-      rw [Subsingleton.elim f (π ⟨Z,hz⟩)]
+      rw [Subsingleton.elim f (π ⟨Z, hz⟩)]
       exact Presieve.ofArrows.mk _
     · rintro ⟨V⟩
       exact V.property
@@ -113,7 +114,7 @@ theorem local_open {i : I} (h : W ≤ traceOpen G U (U i)) :
   intro x
   change x ∈ W ↔ x.val ∈ ι (toPiece i W).val
   rw [image_trace]
-  exact ⟨fun hx ↦ ⟨⟨x,hx,rfl⟩,h hx⟩,fun ⟨⟨y,hy,he⟩,_⟩ ↦
+  exact ⟨fun hx ↦ ⟨⟨x, hx, rfl⟩, h hx⟩, fun ⟨⟨y, hy, he⟩, _⟩ ↦
     (show y = x from Subtype.ext he) ▸ hy⟩
 
 include hp hG in
@@ -123,8 +124,8 @@ theorem local_bijective {i : I} {V : B} (h : V ≤ U i) :
     Function.Bijective (pullSections G U P V) := by
   apply bijective_comparison G P hp
   apply hG.covers_of_superset (G.identity V)
-  · exact singleton_subset_iff.mpr ⟨i,(toPiece_trace G U i V).trans (inf_eq_left.mpr h)⟩
-  · rintro _ ⟨j,rfl⟩
+  · exact singleton_subset_iff.mpr ⟨i, (toPiece_trace G U i V).trans (inf_eq_left.mpr h)⟩
+  · rintro _ ⟨j, rfl⟩
     exact (toPiece_trace G U j V).le.trans inf_le_left
 
 include hp in
@@ -139,10 +140,10 @@ theorem ringed_embedding_iff :
         ∀ W ≤ V, Function.Bijective (pullSections G U P W) := by
   rw [embedding_iff]
   constructor
-  · rintro ⟨V,hV⟩
-    exact ⟨pasted_isSheaf G U hG P hp,V,hV,fun _ hw ↦ pull_bijective G U P hp hV hw⟩
-  · rintro ⟨_,V,hV,_⟩
-    exact ⟨V,hV⟩
+  · rintro ⟨V, hV⟩
+    exact ⟨pasted_isSheaf G U hG P hp, V, hV, fun _ hw ↦ pull_bijective G U P hp hV hw⟩
+  · rintro ⟨_, V, hV, _⟩
+    exact ⟨V, hV⟩
 
 end ScottishEleven.Pasting
 end

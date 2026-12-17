@@ -154,10 +154,10 @@ theorem problem11_union :
       SeparatedDisc K 2 ∧ Separated C ∧ HasOpenUnion C ∧ ScalarExtension C L ∧
       SeparatedDisc L 2 ∧ Separated (fun n ↦ (C n).baseChange L) ∧
       ¬ HasOpenUnion (fun n ↦ (C n).baseChange L) := by
-  obtain ⟨K,_,_,_,L,_,_,_,_,C,hK,hC,ho,hb,hL,hs,hn⟩ := problem11
-  exact ⟨K,inferInstance,inferInstance,inferInstance,L,inferInstance,inferInstance,
-    inferInstance,inferInstance,C,hK,hC,(isOpenImmersion_iff_openUnion C).mp ho,
-    hb,hL,hs,fun h ↦ hn ((isOpenImmersion_iff_openUnion _).mpr h)⟩
+  obtain ⟨K, _, _, _, L, _, _, _, _, C, hK, hC, ho, hb, hL, hs, hn⟩ := problem11
+  exact ⟨K, inferInstance, inferInstance, inferInstance, L, inferInstance, inferInstance,
+    inferInstance, inferInstance, C, hK, hC, (isOpenImmersion_iff_openUnion C).mp ho,
+    hb, hL, hs, fun h ↦ hn ((isOpenImmersion_iff_openUnion _).mpr h)⟩
 
 end ScottishEleven
 end

@@ -59,17 +59,17 @@ theorem map_productPull (f : α → B) (g : β → B) (m r : ℕ) (w : B) (x : C
 variable [Fintype α]
 
 theorem map_ideal_top {f : α → B} (hf : ideal f = ⊤) : ideal (σ ∘ f) = ⊤ := by
-  obtain ⟨c,hc⟩ := Ideal.mem_span_range_iff_exists_fun.mp ((Ideal.eq_top_iff_one _).mp hf)
+  obtain ⟨c, hc⟩ := Ideal.mem_span_range_iff_exists_fun.mp ((Ideal.eq_top_iff_one _).mp hf)
   apply (Ideal.eq_top_iff_one _).mpr
   refine Ideal.mem_span_range_iff_exists_fun.mpr ⟨σ ∘ c, ?_⟩
   simpa only [Function.comp_apply, map_sum, map_mul, map_one] using congrArg σ hc
 
 theorem map_span_pow (hσ : ∀ a ∈ R, σ a ∈ S) {f : α → B} {x : B}
-    (hx : x ∈ (span R f)^m) : σ x ∈ (span S (σ ∘ f))^m := by
+    (hx : x ∈ (span R f) ^ m) : σ x ∈ (span S (σ ∘ f)) ^ m := by
   classical
   rw [← span_words'] at hx ⊢
   rw [Submodule.mem_span_range_iff_exists_fun] at hx ⊢
-  obtain ⟨c,rfl⟩ := hx
+  obtain ⟨c, rfl⟩ := hx
   refine ⟨fun t ↦ ⟨_, hσ _ (c t).property⟩, ?_⟩
   simp only [Subring.smul_def, smul_eq_mul, words, map_sum, map_mul,
     map_prod, Function.comp_apply]
@@ -89,15 +89,15 @@ theorem Test.iso (e : B ≃+* C) (he : ∀ a ∈ R, e a ∈ S) (hi : ∀ a ∈ S
     rw [← map_differential, hd]
     funext t
     exact map_zero e.symm.toRingHom
-  obtain ⟨β,hβ,hn,g,hg,hg',r,hr,y,hy,hy'⟩ :=
+  obtain ⟨β, hβ, hn, g, hg, hg', r, hr, y, hy, hy'⟩ :=
     ht (e.symm.toRingHom ∘ f) (fun a ↦ hi _ (hf a)) (map_ideal_top e.symm.toRingHom htop) i m hm _
       (hx.map e.symm.toRingHom hi) hd'
   have ef : e.toRingHom ∘ (e.symm.toRingHom ∘ f) = f :=
     funext fun a ↦ e.apply_symm_apply (f a)
   have ex : e.toRingHom ∘ (e.symm.toRingHom ∘ x) = x :=
     funext fun t ↦ e.apply_symm_apply (x t)
-  refine ⟨β,hβ,hn,e.toRingHom ∘ g,fun a ↦ he _ (hg a),map_ideal_top e.toRingHom hg',
-    r,hr,e.toRingHom ∘ y,?_,?_⟩
+  refine ⟨β, hβ, hn, e.toRingHom ∘ g, fun a ↦ he _ (hg a), map_ideal_top e.toRingHom hg',
+    r, hr, e.toRingHom ∘ y, ?_, ?_⟩
   · have h := hy.map e.toRingHom he
     rwa [map_combine, ef] at h
   · have h := congrArg (e.toRingHom ∘ ·) hy'
@@ -106,15 +106,15 @@ theorem Test.iso (e : B ≃+* C) (he : ∀ a ∈ R, e a ∈ S) (hi : ∀ a ∈ S
 
 theorem unitTest_iso (e : B ≃+* C) (R : Subring B) (j : ℕ) :
     UnitTest R j ↔ UnitTest (R.map e.toRingHom) j := by
-  have he : ∀ a ∈ R, e a ∈ R.map e.toRingHom := fun a ha ↦ ⟨a,ha,rfl⟩
+  have he : ∀ a ∈ R, e a ∈ R.map e.toRingHom := fun a ha ↦ ⟨a, ha, rfl⟩
   have hi : ∀ a ∈ R.map e.toRingHom, e.symm a ∈ R := by
-    rintro _ ⟨a,ha,rfl⟩
+    rintro _ ⟨a, ha, rfl⟩
     exact (e.symm_apply_apply a).symm ▸ ha
   constructor
-  · rintro ⟨w,hw,ht⟩
-    exact ⟨⟨_,he _ w.property⟩,hw.map e.toRingHom,ht.iso e he hi⟩
-  · rintro ⟨w,hw,ht⟩
-    exact ⟨⟨_,hi _ w.property⟩,hw.map e.symm.toRingHom,ht.iso e.symm hi he⟩
+  · rintro ⟨w, hw, ht⟩
+    exact ⟨⟨_, he _ w.property⟩, hw.map e.toRingHom, ht.iso e he hi⟩
+  · rintro ⟨w, hw, ht⟩
+    exact ⟨⟨_, hi _ w.property⟩, hw.map e.symm.toRingHom, ht.iso e.symm hi he⟩
 
 end ScottishThirtyNine.Charts.Change
 end

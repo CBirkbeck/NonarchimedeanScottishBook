@@ -40,14 +40,14 @@ theorem comp {i j k : ι} (e : i ≤ j) (g : j ≤ k) :
     D.t g ≫ D.t e = D.t (e.trans g) := by
   apply TopCat.ext
   intro y
-  obtain ⟨x,rfl⟩ := D.surj k y
+  obtain ⟨x, rfl⟩ := D.surj k y
   change D.t e (D.t g (D.p k x)) = _
-  rw [D.fac,D.fac,D.fac]
+  rw [D.fac, D.fac, D.fac]
 
 theorem id (i : ι) : D.t (le_refl i) = 𝟙 (D.Y i) := by
   apply TopCat.ext
   intro y
-  obtain ⟨x,rfl⟩ := D.surj i y
+  obtain ⟨x, rfl⟩ := D.surj i y
   exact D.fac _ x
 
 abbrev W (U : CompactOpens X) (i : ι) := stageOpen (D.p i) U.toOpens
@@ -82,7 +82,7 @@ namespace Coefficients
 
 variable {D} (C : Coefficients D)
 
-def family (q : ℕ) (U : CompactOpens X) : Family.{u,v} ι where
+def family (q : ℕ) (U : CompactOpens X) : Family.{u, v} ι where
   G i := (C.F i).H' q (D.W U i)
   tr _ _ e := Inverse.pull _ (C.a e) q (D.tr e U)
   id i z := by
@@ -90,7 +90,6 @@ def family (q : ℕ) (U : CompactOpens X) : Family.{u,v} ι where
       (D.tr (le_refl i) U) le_rfl) z).trans (pull_id _ _ _ _)
   comp i j k e g z := pull_comp_of_eq _ _ (C.a e) (C.a g) (D.comp e g)
     (C.comp e g) q (D.tr e U) (D.tr g U) (D.tr (e.trans g) U) z
-
 
 end Coefficients
 end ScottishThirtyNine.Continuity

@@ -63,18 +63,18 @@ def EtaleTowerCounterexample : Prop :=
     (_ : ∀ i, UniformSpace (D i)) (_ : ∀ i, IsUniformAddGroup (D i))
     (_ : ∀ i, IsTopologicalRing (D i)) (_ : ∀ i, IsTateRing (D i))
     (_ : ∀ i, CompleteSpace (D i)) (_ : ∀ i, T2Space (D i))
-    (t : ∀ i, D i →+* D (i+1)) (ι : ∀ i, D i →+* R),
+    (t : ∀ i, D i →+* D (i + 1)) (ι : ∀ i, D i →+* R),
     (∀ i, IsAffinoidAlgebra K (D i)) ∧
     (∀ i, IsTopologicallyFiniteType (algebraMap K (D i))) ∧
     (∀ i, Continuous (t i)) ∧
-    (∀ i a, t i (algebraMap K (D i) a) = algebraMap K (D (i+1)) a) ∧
+    (∀ i a, t i (algebraMap K (D i) a) = algebraMap K (D (i + 1)) a) ∧
     (∀ i, letI := (t i).toAlgebra
-          Module.Finite (D i) (D (i+1)) ∧ Module.Free (D i) (D (i+1)) ∧
-          Algebra.Etale (D i) (D (i+1))) ∧
-    (∀ i, IsStablySheafyRing.{0,0} (D i)) ∧
-    (∀ i, ∃ f : (Pair.powerBounded (D i)).Hom (Pair.powerBounded (D (i+1))),
+          Module.Finite (D i) (D (i + 1)) ∧ Module.Free (D i) (D (i + 1)) ∧
+          Algebra.Etale (D i) (D (i + 1))) ∧
+    (∀ i, IsStablySheafyRing.{0, 0} (D i)) ∧
+    (∀ i, ∃ f : (Pair.powerBounded (D i)).Hom (Pair.powerBounded (D (i + 1))),
       f.toRingHom = t i ∧ f.IsFiniteEtale) ∧
-    (∀ i, IsEmbedding (ι i)) ∧ (∀ i, (ι (i+1)).comp (t i) = ι i) ∧
+    (∀ i, IsEmbedding (ι i)) ∧ (∀ i, (ι (i + 1)).comp (t i) = ι i) ∧
     (∀ i a, IsPowerBounded (ι i a) ↔ IsPowerBounded a) ∧
     Dense (⋃ i, Set.range (ι i)) ∧
     Dense {x : powerBoundedSubring R | ∃ i, ∃ y : powerBoundedSubring (D i), ι i y = x} ∧

@@ -32,7 +32,7 @@ theorem level_dense (w : aff S Q hQ ⟶ Y) (hd : Dense (T.images w)) :
   rw [← he]
   apply closure_minimal _ (isClosed_closure.preimage I.hom.property) (hd _)
   intro x hx
-  exact subset_closure ⟨x,hx,rfl⟩
+  exact subset_closure ⟨x, hx, rfl⟩
 
 variable (p : ℕ) [Fact p.Prime]
 
@@ -49,12 +49,13 @@ def PowerCover : Prop :=
 theorem power_cover_iff : PowerCover T p ↔ PerfectCover T p := by
   constructor
   · intro h y
-    obtain ⟨B,_,_,_,_,_,_,_,S,hS,Q,hQ,w,hw,hy,hd,ht⟩ := h y
-    exact ⟨B,_,_,_,_,_,_,_,(rank_iff S (level_dense T S Q hQ w hd)).mpr ht,
-      S,hS,Q,hQ,w,hw,hy,hd⟩
+    obtain ⟨B, _, _, _, _, _, _, _, S, hS, Q, hQ, w, hw, hy, hd, ht⟩ := h y
+    exact ⟨B, _, _, _, _, _, _, _, (rank_iff S (level_dense T S Q hQ w hd)).mpr ht,
+      S, hS, Q, hQ, w, hw, hy, hd⟩
   intro h y
-  obtain ⟨B,_,_,_,_,_,_,_,hp,S,hS,Q,hQ,w,hw,hy,hd⟩ := h y
-  exact ⟨B,_,_,_,_,_,_,_,S,hS,Q,hQ,w,hw,hy,hd,(rank_iff S (level_dense T S Q hQ w hd)).mp hp⟩
+  obtain ⟨B, _, _, _, _, _, _, _, hp, S, hS, Q, hQ, w, hw, hy, hd⟩ := h y
+  exact ⟨B, _, _, _, _, _, _, _, S, hS, Q, hQ, w, hw, hy, hd,
+    (rank_iff S (level_dense T S Q hQ w hd)).mp hp⟩
 
 /-- The cone may have arbitrary nonaffinoid levels and arbitrary dynamics.
 No stable uniformity or periodic open cover is required. -/

@@ -35,7 +35,7 @@ private theorem denominators (x : K) (s : Finset ℕ)
       · rw [← he, h, div_zero, mul_zero]
         exact R.zero_mem
       · exact ha j hj
-    · refine ⟨d*z, mul_ne_zero hd h, R.mul_mem hdR hz, ?_⟩
+    · refine ⟨d * z, mul_ne_zero hd h, R.mul_mem hdR hz, ?_⟩
       intro j hj
       rcases Finset.mem_insert.mp hj with rfl | hj
       · rw [mul_assoc, ← he, mul_div_cancel₀ _ h]
@@ -81,7 +81,7 @@ theorem passes_near (t x : K) {r : ℝ} (hr : 0 < r) {n : ℕ} (h : Passes p t x
     ∃ b : K, IsAlgebraic (Subfield.closure ({x} : Set K)) b ∧ dist t b < r := by
   obtain ⟨A, i, hi⟩ := h
   let E := Subfield.closure ({x} : Set K)
-  let a : ℕ → E := fun j ↦ if h : j < n then ⟨row p A ⟨j,h⟩ x, row_mem p A _ x⟩ else 0
+  let a : ℕ → E := fun j ↦ if h : j < n then ⟨row p A ⟨j, h⟩ x, row_mem p A _ x⟩ else 0
   refine (near_algebraic_iff_additive p E t hr).mpr
     ⟨Finset.range n, a, i.val, Finset.mem_range.mpr i.isLt, ?_⟩
   rw [← Fin.sum_univ_eq_sum_range]
@@ -119,7 +119,8 @@ theorem eventually_passes (t x : K) {r : ℝ} (hr : 0 < r)
   have heq : (∑ j : Fin n, row p A j x * t ^ (p ^ (j : ℕ))) =
       d * ∑ j ∈ s, (a j : K) * t ^ (p ^ j) := by
     simp_rw [he, ite_mul, zero_mul, mul_assoc]
-    rw [Fin.sum_univ_eq_sum_range (fun j ↦ if j ∈ s then d * ((a j : K) * t ^ (p ^ j)) else 0), ← Finset.sum_filter, Finset.filter_mem_eq_inter,
+    rw [Fin.sum_univ_eq_sum_range (fun j ↦ if j ∈ s then d * ((a j : K) * t ^ (p ^ j)) else 0),
+      ← Finset.sum_filter, Finset.filter_mem_eq_inter,
       Finset.inter_eq_right.mpr hs, Finset.mul_sum]
   rw [heq, he, ite_eq_left (show k.val ∈ s from hi), norm_mul, norm_mul, mul_assoc]
   exact mul_lt_mul_of_pos_left hlt (norm_pos_iff.mpr hd)

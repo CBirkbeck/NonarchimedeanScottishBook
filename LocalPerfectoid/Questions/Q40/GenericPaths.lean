@@ -42,16 +42,16 @@ theorem genericMap_algebraMap (f : A →+* D) (a : A) :
 
 theorem genericMap_plus (f : A →+* D) :
     ∀ x ∈ genericPlus p A, genericMap p f x ∈ genericPlus p D := by
-  rintro _ ⟨a,rfl⟩
+  rintro _ ⟨a, rfl⟩
   exact ⟨f a, (genericMap_algebraMap p f a).symm⟩
 
 theorem genericMap_continuous (f : A →+* D) : Continuous (genericMap p f) := by
   apply continuous_of_continuousAt_zero
   rw [ContinuousAt, map_zero]
   refine ((TateModel.range_basis p A).tendsto_iff (TateModel.range_basis p D)).mpr
-    fun n _ ↦ ⟨n,trivial,fun x hx ↦ ?_⟩
-  obtain ⟨a,ha,rfl⟩ := hx
-  exact ⟨_,genericMap_plus p f a ha,by rw [map_mul,map_pow,map_natCast]⟩
+    fun n _ ↦ ⟨n, trivial, fun x hx ↦ ?_⟩
+  obtain ⟨a, ha, rfl⟩ := hx
+  exact ⟨_, genericMap_plus p f a ha, by rw [map_mul, map_pow, map_natCast]⟩
 
 theorem generic_ext {f g : TateModel p A →+* D}
     (h : ∀ a : A, f (algebraMap A (TateModel p A) a) =
@@ -94,59 +94,59 @@ theorem generic_compat (i j : ℕ) (h : i ≤ j) (x : TateModel p (B i)) :
 
 theorem generic_cover (x : TateModel p L) :
     ∃ i a, genericMap p (ι i) a = x := by
-  obtain ⟨n,a,ha⟩ := IsLocalization.Away.surj (p : L) x
+  obtain ⟨n, a, ha⟩ := IsLocalization.Away.surj (p : L) x
   rw [map_natCast] at ha
-  obtain ⟨i,b,hb⟩ := DirectLimit.exists_eq_mk σ a
+  obtain ⟨i, b, hb⟩ := DirectLimit.exists_eq_mk σ a
   change a = ι i b at hb
   let u := (unit_p p (B i)).unit
-  refine ⟨i,algebraMap _ _ b * (↑u⁻¹ : TateModel p (B i))^n,?_⟩
+  refine ⟨i, algebraMap _ _ b * (↑u⁻¹ : TateModel p (B i)) ^ n, ?_⟩
   apply ((unit_p p L).pow n).mul_right_cancel
-  rw [ha,hb,← genericMap_algebraMap,← map_natCast (genericMap p (ι i)),
-    ← map_pow,← map_mul,mul_assoc,← mul_pow,show (↑u⁻¹ : TateModel p (B i)) * p = 1 from
-    u.inv_val,one_pow,mul_one]
+  rw [ha, hb, ← genericMap_algebraMap, ← map_natCast (genericMap p (ι i)),
+    ← map_pow, ← map_mul, mul_assoc, ← mul_pow, show (↑u⁻¹ : TateModel p (B i)) * p = 1 from
+    u.inv_val, one_pow, mul_one]
 
 theorem generic_kernel (i : ℕ) (x y : TateModel p (B i))
     (hxy : genericMap p (ι i) x = genericMap p (ι i) y) :
     ∃ j, ∃ h : i ≤ j, genericMap p (σ i j h) x = genericMap p (σ i j h) y := by
-  obtain ⟨n,a,ha⟩ := IsLocalization.Away.surj (p : B i) (x-y)
+  obtain ⟨n, a, ha⟩ := IsLocalization.Away.surj (p : B i) (x - y)
   rw [map_natCast] at ha
   have hz : algebraMap L (TateModel p L) (ι i a) = 0 := by
-    rw [← genericMap_algebraMap,← ha,map_mul,map_sub,hxy,sub_self,zero_mul]
-  obtain ⟨⟨_,m,rfl⟩,hm⟩ := (IsLocalization.map_eq_zero_iff
+    rw [← genericMap_algebraMap, ← ha, map_mul, map_sub, hxy, sub_self, zero_mul]
+  obtain ⟨⟨_, m, rfl⟩, hm⟩ := (IsLocalization.map_eq_zero_iff
     (Submonoid.powers (p : L)) _ _).mp hz
-  have he : ι i ((p : B i)^m * a) = ι i 0 := by
-    rw [map_mul,map_pow,map_natCast,map_zero]
+  have he : ι i ((p : B i) ^ m * a) = ι i 0 := by
+    rw [map_mul, map_pow, map_natCast, map_zero]
     exact hm
-  change (⟦⟨i,(p : B i)^m * a⟩⟧ : L) = ⟦⟨i,0⟩⟧ at he
-  obtain ⟨j,h,_,hj⟩ := Quotient.eq.mp he
-  change σ i j h ((p : B i)^m * a) = σ i j h 0 at hj
-  refine ⟨j,h,sub_eq_zero.mp ?_⟩
+  change (⟦⟨i, (p : B i) ^ m * a⟩⟧ : L) = ⟦⟨i, 0⟩⟧ at he
+  obtain ⟨j, h, _, hj⟩ := Quotient.eq.mp he
+  change σ i j h ((p : B i) ^ m * a) = σ i j h 0 at hj
+  refine ⟨j, h, sub_eq_zero.mp ?_⟩
   have hz' := congrArg (genericMap p (σ i j h)) (show
-    algebraMap _ (TateModel p (B i)) ((p : B i)^m * a) =
-      (p : TateModel p (B i))^m * ((x-y) * p^n) by
-        rw [ha,map_mul,map_pow,map_natCast])
-  rw [genericMap_algebraMap,hj,map_zero,map_zero,map_mul,map_mul,map_pow,map_pow,
-    map_natCast,map_sub] at hz'
+    algebraMap _ (TateModel p (B i)) ((p : B i) ^ m * a) =
+      (p : TateModel p (B i)) ^ m * ((x - y) * p ^ n) by
+        rw [ha, map_mul, map_pow, map_natCast])
+  rw [genericMap_algebraMap, hj, map_zero, map_zero, map_mul, map_mul, map_pow, map_pow,
+    map_natCast, map_sub] at hz'
   apply ((unit_p p (B j)).pow n).mul_right_cancel
   apply ((unit_p p (B j)).pow m).mul_left_cancel
-  rw [zero_mul,mul_zero]
+  rw [zero_mul, mul_zero]
   exact hz'.symm
 
 theorem generic_plus_cover (x : TateModel p L) (hx : x ∈ genericPlus p L) :
     ∃ i, ∃ a ∈ genericPlus p (B i), genericMap p (ι i) a = x := by
-  obtain ⟨b,rfl⟩ := hx
-  obtain ⟨i,a,ha⟩ := DirectLimit.exists_eq_mk σ b
+  obtain ⟨b, rfl⟩ := hx
+  obtain ⟨i, a, ha⟩ := DirectLimit.exists_eq_mk σ b
   change b = ι i a at ha
-  exact ⟨i,_,⟨a,rfl⟩,by rw [ha,genericMap_algebraMap]⟩
+  exact ⟨i, _, ⟨a, rfl⟩, by rw [ha, genericMap_algebraMap]⟩
 
 theorem generic_ideal :
     ∀ a ∈ (TateModel.pair p L).idealOfDefinition, ∃ i, ∃ y : TateModel p (B i),
       IsTopologicallyNilpotent y ∧ genericMap p (ι i) y = a := by
   rw [TateModel.pair_ideal]
   intro a ha
-  obtain ⟨b,rfl⟩ := Ideal.mem_span_singleton.mp ha
+  obtain ⟨b, rfl⟩ := Ideal.mem_span_singleton.mp ha
   have hb : b.val ∈ genericPlus p L := (TateModel.pair_ring p L).le b.property
-  obtain ⟨i,y,hy,hby⟩ := generic_plus_cover p σ b hb
+  obtain ⟨i, y, hy, hby⟩ := generic_plus_cover p σ b hb
   have hu : IsPowerBounded y := by
     apply mem_powerBoundedSubring.mp
     apply (TateModel.pair p (B i)).le_powerBoundedSubring
@@ -155,8 +155,8 @@ theorem generic_ideal :
   have hp := (isPseudoUniformizer_algebraMap_of_hasBasis
     (TateModel.basis p (B i))).isTopologicallyNilpotent
   rw [map_natCast] at hp
-  exact ⟨i,_,hu.isTopologicallyNilpotent_mul hp, by
-    rw [map_mul,map_natCast,hby,mul_comm,Subring.coe_mul,Subring.coe_natCast]⟩
+  exact ⟨i, _, hu.isTopologicallyNilpotent_mul hp, by
+    rw [map_mul, map_natCast, hby, mul_comm, Subring.coe_mul, Subring.coe_natCast]⟩
 
 /-- The stage map into the completed generic fibre of the integral colimit. -/
 def genericLevel (i : ℕ) : TateModel p (B i) →+* Completion (TateModel p L) :=
@@ -176,9 +176,9 @@ theorem genericLevel_comp (i j : ℕ) (h : i ≤ j) :
 /-- The ring maps from the stages have dense union of images. -/
 theorem generic_dense : Dense (⋃ i, Set.range (genericLevel p σ i)) := by
   apply Completion.denseRange_coe.mono
-  rintro _ ⟨x,rfl⟩
-  obtain ⟨i,a,rfl⟩ := generic_cover p σ x
-  exact Set.mem_iUnion.mpr ⟨i,a,rfl⟩
+  rintro _ ⟨x, rfl⟩
+  obtain ⟨i, a, rfl⟩ := generic_cover p σ x
+  exact Set.mem_iUnion.mpr ⟨i, a, rfl⟩
 
 /-- Transition on adic spectra by restriction of valuations. -/
 abbrev genericTransition (i j : ℕ) (h : i ≤ j) :
@@ -208,8 +208,8 @@ theorem genericPaths_apply (x : spa (completionPlus (genericPlus p L))) (i : ℕ
       (genericLevel_continuous p σ i) _ _ (genericLevel_plus p σ i) x := by
   apply Subtype.ext
   unfold genericPaths
-  erw [Homeomorph.trans_apply,spaDirectLimitHomeomorph_apply_coe,spaCompletionHomeomorph_apply,
-    spaComap_val,spaComap_val,ValuationSpectrum.comap_comap,spaComap_val]
+  erw [Homeomorph.trans_apply, spaDirectLimitHomeomorph_apply_coe, spaCompletionHomeomorph_apply,
+    spaComap_val, spaComap_val, ValuationSpectrum.comap_comap, spaComap_val]
   rfl
 
 /-- Rational opens on the completed generic fibre already occur at
@@ -218,21 +218,21 @@ theorem generic_rational {U : Set (spa (completionPlus (genericPlus p L)))}
     (hU : U ∈ spaRationalFamily (completionPlus (genericPlus p L))) :
     ∃ i, ∃ V ∈ spaRationalFamily (genericPlus p (B i)),
       U = (fun x ↦ (genericPaths p σ x).val i) ⁻¹' V := by
-  obtain ⟨T,s,hT,he⟩ := mem_spaRationalFamily_iff.mp
+  obtain ⟨T, s, hT, he⟩ := mem_spaRationalFamily_iff.mp
     (spaCompletionHomeomorph_image_mem_spaRationalFamily (genericPlus p L) hU)
-  obtain ⟨i,T',s',hT',he'⟩ := exists_spaComap_preimage_rationalSubset
+  obtain ⟨i, T', s', hT', he'⟩ := exists_spaComap_preimage_rationalSubset
     (generic_compat p σ) (generic_cover p σ) (generic_kernel p σ)
     (fun i ↦ genericPlus p (B i)) (genericPlus p L)
     (fun i ↦ genericMap_continuous p (ι i)) (fun i ↦ genericMap_plus p (ι i)) T s
-  refine ⟨i,_,mem_spaRationalFamily_iff.mpr ⟨T',s',
-    (IsTateRing.isOpen_iff_eq_top _).mpr (hT' (IsTateRing.eq_top_of_isOpen hT)),rfl⟩,?_⟩
+  refine ⟨i, _, mem_spaRationalFamily_iff.mpr ⟨T', s',
+    (IsTateRing.isOpen_iff_eq_top _).mpr (hT' (IsTateRing.eq_top_of_isOpen hT)), rfl⟩, ?_⟩
   have H := (spaCompletionHomeomorph (genericPlus p L)).preimage_image U
-  rw [he,he'] at H
+  rw [he, he'] at H
   refine H.symm.trans ?_
   ext x
   simp only [Set.mem_preimage]
   unfold genericPaths
-  erw [Homeomorph.trans_apply,spaDirectLimitHomeomorph_apply_coe]
+  erw [Homeomorph.trans_apply, spaDirectLimitHomeomorph_apply_coe]
 
 end ScottishForty.GoodReduction
 end

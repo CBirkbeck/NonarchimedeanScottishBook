@@ -36,16 +36,16 @@ theorem strict_square (hf : Continuous f) (hg : Continuous g) {M : ℝ}
     · intro a ha ha'
       exact Subtype.ext (Prod.ext ha ha')
     · intro b c h
-      exact ⟨⟨(b,c), h⟩, rfl, rfl⟩
+      exact ⟨⟨(b, c), h⟩, rfl, rfl⟩
     · intro d
       obtain ⟨y, he, -⟩ := lift d
       exact ⟨y.1, y.2, he⟩
   · intro d hd
-    choose y he hn using fun i => lift (d i)
+    choose y he hn using fun i ↦ lift (d i)
     refine ⟨y, he, ?_⟩
     rw [tendsto_zero_iff_norm_tendsto_zero]
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds _
-      (fun _ => norm_nonneg _) hn
+      (fun _ ↦ norm_nonneg _) hn
     simpa only [norm_zero, mul_zero] using hd.norm.const_mul M
 
 variable [IsUltrametricDist B] [IsUltrametricDist C] [IsUltrametricDist D]
@@ -59,10 +59,10 @@ variable [IsUltrametricDist B] [IsUltrametricDist C] [IsUltrametricDist D]
 /-- Both Laurent localisations of the signed equaliser at an arbitrary cut
 are uniform. Here the only perfectoidness inputs are B and C. -/
 theorem signed_laurent (hp3 : 3 ≤ p)
-    (hub : IsUnit (p:B)) (huc : IsUnit (p:C))
-    (hb : ‖(p:B)‖ < 1) (hc : ‖(p:C)‖ < 1)
+    (hub : IsUnit (p : B)) (huc : IsUnit (p : C))
+    (hb : ‖(p : B)‖ < 1) (hc : ‖(p : C)‖ < 1)
     (hB : IsPowMul (norm : B → ℝ)) (hC : IsPowMul (norm : C → ℝ))
-    {δ : ℝ} (hρ : ‖(p:D)‖ ≤ δ) (hs : δ < 1)
+    {δ : ℝ} (hρ : ‖(p : D)‖ ≤ δ) (hs : δ < 1)
     (hf : Continuous f) (hg : Continuous g)
     (hfK : ∀ (a : K) (x : B), f (a • x) = a • f x)
     (hgK : ∀ (a : K) (x : C), g (a • x) = a • g x)
@@ -73,12 +73,12 @@ theorem signed_laurent (hp3 : 3 ≤ p)
   let := ultra_prod (B := B) (C := C)
   let := tate_equaliser f g hub huc hb hc
   let := complete_equaliser hf hg
-  have hu : IsUnit (p:D) := by simpa only [map_natCast] using hub.map f
+  have hu : IsUnit (p : D) := by simpa only [map_natCast] using hub.map f
   have H := strict_square hf hg (split Fact.out hp3 hu hρ hs hf hg hfK hgK hz T)
   have _ := LocalPerfectoid.ScottishBook.Step.stable p B
   have _ := LocalPerfectoid.ScottishBook.Step.stable p C
   exact H.uniform_laurent (pow_equaliser f g hB hC) hB hC
-    (fun x _ _ => norm_pow x _) P t s h
+    (fun x _ _ ↦ norm_pow x _) P t s h
 
 end ScottishBook.Question02.Carry
 end

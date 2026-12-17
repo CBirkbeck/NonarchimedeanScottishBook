@@ -51,7 +51,7 @@ def ofCoeff (v : (Fin n →₀ ℕ) → A) (hv : Tendsto v cofinite (𝓝 0)) : 
 /-- Restriction to the subring of series whose coefficients tend to zero. -/
 def map (n : ℕ) (f : A →+* B) (hf : Continuous f) : Series n A →+* Series n B :=
   ((MvPowerSeries.map f).comp (restrictedMvPowerSeriesSubring n A).subtype).codRestrict
-    (restrictedMvPowerSeriesSubring n B) fun x =>
+    (restrictedMvPowerSeriesSubring n B) fun x ↦
       mem_restrictedMvPowerSeriesSubring.mpr
         (IsRestricted.map hf.continuousAt (map_zero f)
           (mem_restrictedMvPowerSeriesSubring.mp x.property))
@@ -62,7 +62,7 @@ def map (n : ℕ) (f : A →+* B) (hf : Continuous f) : Series n A →+* Series 
 variable {l : A →+* B} {r : A →+* C} {p : B →+* D} {q : C →+* D} {M : ℝ}
 
 omit [IsUltrametricDist A] [IsUltrametricDist B] [IsUltrametricDist C] in
-theorem diag_norm (hi : Isometry (fun a => (l a, r a))) (x : A) :
+theorem diag_norm (hi : Isometry (fun a ↦ (l a, r a))) (x : A) :
     ‖x‖ = max ‖l x‖ ‖r x‖ := by
   simpa [Prod.dist_eq] using (hi.dist_eq x 0).symm
 
@@ -72,11 +72,11 @@ theorem lift (hp : Continuous p) (hq : Continuous q)
     (d : Series n D) :
     ∃ b c, map n p hp b - map n q hq c = d ∧
       (∀ i, ‖entry b i‖ ≤ M * ‖entry d i‖) ∧ (∀ i, ‖entry c i‖ ≤ M * ‖entry d i‖) := by
-  choose v w hv hv' hw' using fun i => hd (entry d i)
-  have ht : Tendsto (fun i => M * ‖entry d i‖) cofinite (𝓝 0) := by
+  choose v w hv hv' hw' using fun i ↦ hd (entry d i)
+  have ht : Tendsto (fun i ↦ M * ‖entry d i‖) cofinite (𝓝 0) := by
     simpa using ((null d).norm.const_mul M)
   refine ⟨ofCoeff v (squeeze_zero_norm hv' ht), ofCoeff w (squeeze_zero_norm hw' ht),
-    ext fun i => ?_, hv', hw'⟩
+    ext fun i ↦ ?_, hv', hw'⟩
   simpa using hv i
 
 end Restricted
@@ -87,16 +87,16 @@ open Restricted
 theorem Cut.restricted {l : A →+* B} {r : A →+* C} {p : B →+* D} {q : C →+* D}
     (H : Cut l r p q) (n : ℕ)
     (hl : Continuous l) (hr : Continuous r) (hp : Continuous p) (hq : Continuous q)
-    (hi : Isometry (fun a => (l a, r a))) {M : ℝ}
+    (hi : Isometry (fun a ↦ (l a, r a))) {M : ℝ}
     (hd : ∀ d, ∃ b c, p b - q c = d ∧ ‖b‖ ≤ M * ‖d‖ ∧ ‖c‖ ≤ M * ‖d‖) :
     Cut (map n l hl) (map n r hr) (map n p hp) (map n q hq) where
-  comm x := Restricted.ext fun i => by simp [H.comm]
-  sep x y hx hy := Restricted.ext fun i => H.sep _ _
-    (by simpa using congrArg (fun z => entry z i) hx)
-    (by simpa using congrArg (fun z => entry z i) hy)
+  comm x := Restricted.ext fun i ↦ by simp [H.comm]
+  sep x y hx hy := Restricted.ext fun i ↦ H.sep _ _
+    (by simpa using congrArg (fun z ↦ entry z i) hx)
+    (by simpa using congrArg (fun z ↦ entry z i) hy)
   glue b c h := by
-    choose v hv hv' using fun i => H.glue (entry b i) (entry c i)
-      (by simpa using congrArg (fun z => entry z i) h)
+    choose v hv hv' using fun i ↦ H.glue (entry b i) (entry c i)
+      (by simpa using congrArg (fun z ↦ entry z i) h)
     have ht : Tendsto v cofinite (𝓝 0) := by
       apply tendsto_zero_iff_norm_tendsto_zero.mpr
       simp_rw [diag_norm hi, hv, hv']
@@ -140,12 +140,12 @@ theorem Cut.congr {A₀ B₀ C₀ D₀ A₁ B₁ C₁ D₁ : Type}
 namespace Restricted
 
 abbrev Gauss (n : ℕ) (A : Type) [NormedCommRing A] [IsUltrametricDist A] :=
-  ↥(MvPowerSeries.IsRestricted.subring (R := A) (fun _ : Fin n => 1))
+  ↥(MvPowerSeries.IsRestricted.subring (R := A) (fun _ : Fin n ↦ 1))
 
 variable {n : ℕ}
 
 theorem eq_gauss : restrictedMvPowerSeriesSubring n A =
-    MvPowerSeries.IsRestricted.subring (R := A) (fun _ : Fin n => 1) := by
+    MvPowerSeries.IsRestricted.subring (R := A) (fun _ : Fin n ↦ 1) := by
   rw [← weightedRestrictedSubring_eq_isRestricted_subring, weightedRestrictedSubring_one_weight]
 
 /-- Use the standard Gauss norm, with the original Huber subring as source. -/
@@ -174,15 +174,15 @@ variable {l : A →+* B} {r : A →+* C} {p : B →+* D} {q : C →+* D} {M : �
 
 /-- The isometric embedding persists for the Gauss norm. -/
 theorem gauss_isometry (n : ℕ) (hl : Continuous l) (hr : Continuous r)
-    (hi : Isometry (fun a => (l a, r a))) :
-    Isometry (fun x => (gaussMap n l hl x, gaussMap n r hr x)) := by
+    (hi : Isometry (fun a ↦ (l a, r a))) :
+    Isometry (fun x ↦ (gaussMap n l hl x, gaussMap n r hr x)) := by
   apply (AddMonoidHomClass.isometry_iff_norm ((gaussMap n l hl).prod (gaussMap n r hr))).mpr
   intro x
   obtain ⟨x, rfl⟩ := gaussEquiv.surjective x
   change ‖(gaussMap n l hl (gaussEquiv x), gaussMap n r hr (gaussEquiv x))‖ = ‖gaussEquiv x‖
   rw [Prod.norm_def, gaussMap_apply, gaussMap_apply]
-  refine le_antisymm (max_le (gauss_le fun i => ?_) (gauss_le fun i => ?_))
-    (gauss_le fun i => ?_)
+  refine le_antisymm (max_le (gauss_le fun i ↦ ?_) (gauss_le fun i ↦ ?_))
+    (gauss_le fun i ↦ ?_)
   · rw [entry_map]
     exact (le_max_left _ _).trans ((diag_norm hi _).symm.le.trans (entry_le x i))
   · rw [entry_map]
@@ -198,15 +198,15 @@ theorem gauss_lift (n : ℕ) (hp : Continuous p) (hq : Continuous q) (hM : 0 ≤
   obtain ⟨d, rfl⟩ := gaussEquiv.surjective d
   obtain ⟨b, c, h, hb, hc⟩ := lift hp hq hd d
   exact ⟨gaussEquiv b, gaussEquiv c, by rw [gaussMap_apply, gaussMap_apply, ← map_sub, h],
-    gauss_le fun i => (hb i).trans (mul_le_mul_of_nonneg_left (entry_le d i) hM),
-    gauss_le fun i => (hc i).trans (mul_le_mul_of_nonneg_left (entry_le d i) hM)⟩
+    gauss_le fun i ↦ (hb i).trans (mul_le_mul_of_nonneg_left (entry_le d i) hM),
+    gauss_le fun i ↦ (hc i).trans (mul_le_mul_of_nonneg_left (entry_le d i) hM)⟩
 
 end Restricted
 
 theorem Cut.gauss {l : A →+* B} {r : A →+* C} {p : B →+* D} {q : C →+* D}
     (H : Cut l r p q) (n : ℕ)
     (hl : Continuous l) (hr : Continuous r) (hp : Continuous p) (hq : Continuous q)
-    (hi : Isometry (fun a => (l a, r a))) {M : ℝ}
+    (hi : Isometry (fun a ↦ (l a, r a))) {M : ℝ}
     (hd : ∀ d, ∃ b c, p b - q c = d ∧ ‖b‖ ≤ M * ‖d‖ ∧ ‖c‖ ≤ M * ‖d‖) :
     Cut (gaussMap n l hl) (gaussMap n r hr) (gaussMap n p hp) (gaussMap n q hq) :=
   (H.restricted n hl hr hp hq hi hd).congr gaussEquiv gaussEquiv gaussEquiv gaussEquiv
@@ -215,7 +215,7 @@ theorem Cut.gauss {l : A →+* B} {r : A →+* C} {p : B →+* D} {q : C →+* D
 namespace Restricted
 
 abbrev HuberSeries (n : ℕ) (A : Type) [NormedCommRing A] [IsUltrametricDist A] :=
-  ↥(weightedRestrictedSubring (fun _ : Fin n => ({1} : Set A)) isWeightFamily_one_weight)
+  ↥(weightedRestrictedSubring (fun _ : Fin n ↦ ({1} : Set A)) isWeightFamily_one_weight)
 
 variable {n : ℕ}
 
@@ -229,7 +229,7 @@ def huberEquiv : Series n A ≃+* HuberSeries n A :=
 /-- Tau Ceti's map in the trivial-weight topology. -/
 abbrev huberMap (n : ℕ) (f : A →+* B) (hf : Continuous f) :
     HuberSeries n A →+* HuberSeries n B :=
-  weightedMap hf isWeightFamily_one_weight isWeightFamily_one_weight (fun _ => by simp)
+  weightedMap hf isWeightFamily_one_weight isWeightFamily_one_weight (fun _ ↦ by simp)
 
 theorem huberMap_apply (f : A →+* B) (hf : Continuous f) (x : Series n A) :
     huberMap n f hf (huberEquiv x) = huberEquiv (map n f hf x) := by
@@ -265,7 +265,7 @@ theorem continuous_gaussMap (n : ℕ) (f : A →+* B) (hf : Continuous f) :
 /-- The induced map on the completion used in strong noetherianity. -/
 abbrev completedMap (n : ℕ) (f : A →+* B) (hf : Continuous f) :
     restrictedMvPowerSeriesCompletion n A →+* restrictedMvPowerSeriesCompletion n B :=
-  weightedMapCompletion hf isWeightFamily_one_weight isWeightFamily_one_weight (fun _ => by simp)
+  weightedMapCompletion hf isWeightFamily_one_weight isWeightFamily_one_weight (fun _ ↦ by simp)
 
 theorem completedMap_apply [CompleteSpace A] [CompleteSpace B]
     (f : A →+* B) (hf : Continuous f) (x : HuberSeries n A) :
@@ -281,7 +281,7 @@ variable {l : A →+* B} {r : A →+* C} {p : B →+* D} {q : C →+* D} {M : �
 /-- Exactness on the Huber restricted-series rings equipped with their trivial-weight topology. -/
 theorem Cut.huber (H : Cut l r p q) (n : ℕ)
     (hl : Continuous l) (hr : Continuous r) (hp : Continuous p) (hq : Continuous q)
-    (hi : Isometry (fun a => (l a, r a)))
+    (hi : Isometry (fun a ↦ (l a, r a)))
     (hd : ∀ d, ∃ b c, p b - q c = d ∧ ‖b‖ ≤ M * ‖d‖ ∧ ‖c‖ ≤ M * ‖d‖) :
     Cut (huberMap n l hl) (huberMap n r hr) (huberMap n p hp) (huberMap n q hq) :=
   (H.restricted n hl hr hp hq hi hd).congr huberEquiv huberEquiv huberEquiv huberEquiv
@@ -291,7 +291,7 @@ theorem Cut.huber (H : Cut l r p q) (n : ℕ)
 theorem Cut.completed [CompleteSpace A] [CompleteSpace B] [CompleteSpace C] [CompleteSpace D]
     (H : Cut l r p q) (n : ℕ)
     (hl : Continuous l) (hr : Continuous r) (hp : Continuous p) (hq : Continuous q)
-    (hi : Isometry (fun a => (l a, r a)))
+    (hi : Isometry (fun a ↦ (l a, r a)))
     (hd : ∀ d, ∃ b c, p b - q c = d ∧ ‖b‖ ≤ M * ‖d‖ ∧ ‖c‖ ≤ M * ‖d‖) :
     Cut (completedMap n l hl) (completedMap n r hr) (completedMap n p hp) (completedMap n q hq) :=
   (H.huber n hl hr hp hq hi hd).congr

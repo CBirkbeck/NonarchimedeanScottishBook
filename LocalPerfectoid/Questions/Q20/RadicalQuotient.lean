@@ -29,18 +29,18 @@ lemma reduced_injective [IsReduced (S)] (a : A)
   let k := algebraMap Q.val.ResidueField L
   let ψ := k.comp (algebraMap (S) Q.val.ResidueField)
   let q := Ideal.Quotient.mk I
-  obtain ⟨χ,hχ⟩ := (algebraMap A B).exists_ringHom_comp_eq_of_isIntegral
+  obtain ⟨χ, hχ⟩ := (algebraMap A B).exists_ringHom_comp_eq_of_isIntegral
     (ψ.comp q) (fun _ ↦ Algebra.IsIntegral.isIntegral _)
-    (by rw [(RingHom.injective_iff_ker_eq_bot _).mp hi];exact bot_le)
+    (by rw [(RingHom.injective_iff_ker_eq_bot _).mp hi]; exact bot_le)
   have hj : I.map (algebraMap A B) ≤ RingHom.ker χ := by
     rw [Ideal.map_le_iff_le_comap]
     intro b hb
     change χ (algebraMap A B b) = 0
     exact (DFunLike.congr_fun hχ b).trans (by rw [RingHom.comp_apply,
-      show q b = 0 from Ideal.Quotient.eq_zero_iff_mem.mpr hb,map_zero])
-  obtain ⟨n,hn⟩ := ha
+      show q b = 0 from Ideal.Quotient.eq_zero_iff_mem.mpr hb, map_zero])
+  obtain ⟨n, hn⟩ := ha
   have hz : χ (algebraMap A B a) = 0 :=
-    eq_zero_of_pow_eq_zero (n := n) (by rw [←map_pow];exact RingHom.mem_ker.mp (hj hn))
+    eq_zero_of_pow_eq_zero (n := n) (by rw [← map_pow]; exact RingHom.mem_ker.mp (hj hn))
   apply k.injective
   change ψ (q a) = ψ 0
   exact (DFunLike.congr_fun hχ a).symm.trans (hz.trans (map_zero _).symm)
@@ -66,15 +66,16 @@ theorem reduced_quotient (hs : SwanSeminormal (S))
   have hi' : Injective (algebraMap (S) (T)) := by
     apply (injective_iff_map_eq_zero _).mpr
     intro x hx
-    obtain ⟨a,rfl⟩ := Ideal.Quotient.mk_surjective x
+    obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
     exact reduced_injective hi I a (Ideal.Quotient.eq_zero_iff_mem.mp ((hc a).trans hx))
-  obtain ⟨act,he⟩ := quotient_action G (B := B) I
+  obtain ⟨act, he⟩ := quotient_action G (B := B) I
   have : SMulCommClass G (S) (T) := action_comm G q j he hc Ideal.Quotient.mk_surjective
-  obtain ⟨n,b,hb⟩ := Module.Finite.exists_fin (R := A) (M := B)
+  obtain ⟨n, b, hb⟩ := Module.Finite.exists_fin (R := A) (M := B)
   have : Module.Finite (S) (T) := ⟨Submodule.fg_iff_exists_fin_generating_family.mpr
-    ⟨n,j ∘ b,span_map q j hc hj hb⟩⟩
+    ⟨n, j ∘ b, span_map q j hc hj hb⟩⟩
   have : Algebra.IsInvariant (S) (T) G := quotient_invariant G q j hj he hc hi' hs hf
-  exact ⟨(T),_,_,inferInstance,inferInstance,act,inferInstance,inferInstance,hi',j,hj,he,hc,
+  exact ⟨(T), _, _, inferInstance, inferInstance, act, inferInstance, inferInstance, hi', j, hj, he,
+    hc,
     Ideal.mk_ker⟩
 
 end ScottishTwenty.Shell

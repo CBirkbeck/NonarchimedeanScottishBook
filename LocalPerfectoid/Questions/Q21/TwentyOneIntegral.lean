@@ -35,11 +35,11 @@ theorem integral_polynomial (i : ℕ) (g : K[X]) (hg : gauss g ≤ 1) :
         (powerBoundedSubring (B p c)).subtype := by
   let U := Subring.closure (Set.range (constant p c) ∪ Set.range (coord p c))
   let V := U.map (powerBoundedSubring (B p c)).subtype
-  have hz : Z p c i ∈ V := ⟨coord p c i, Subring.subset_closure (Or.inr ⟨i,rfl⟩), rfl⟩
+  have hz : Z p c i ∈ V := ⟨coord p c i, Subring.subset_closure (Or.inr ⟨i, rfl⟩), rfl⟩
   have hs (n : ℕ) : scalar p c (g.coeff n) ∈ V := by
     let a : powerBoundedSubring K := ⟨g.coeff n, mem_powerBoundedSubring.mpr
       (IsPowerBounded.of_norm_le_one ((coeff_le_gauss _ _).trans hg))⟩
-    exact ⟨constant p c a, Subring.subset_closure (Or.inl ⟨a,rfl⟩),rfl⟩
+    exact ⟨constant p c a, Subring.subset_closure (Or.inl ⟨a, rfl⟩), rfl⟩
   rw [g.as_sum_support_C_mul_X_pow, map_sum, map_sum]
   apply V.sum_mem
   intro n _
@@ -52,18 +52,18 @@ theorem dense_integral :
   intro x
   apply Metric.mem_closure_iff.mpr
   intro ε hε
-  obtain ⟨a,ha⟩ := Completion.denseRange_coe.exists_dist_lt (x : B p c)
+  obtain ⟨a, ha⟩ := Completion.denseRange_coe.exists_dist_lt (x : B p c)
     (lt_min hε zero_lt_one)
-  obtain ⟨i,g,rfl⟩ := repr p c a
+  obtain ⟨i, g, rfl⟩ := repr p c a
   have hle : gauss g ≤ 1 := by
     rw [← norm_level p c i, ← Completion.norm_coe]
     have h1 := (lt_min_iff.mp ha).2.le
-    rw [dist_comm,dist_eq_norm] at h1
+    rw [dist_comm, dist_eq_norm] at h1
     have h2 := (integral_iff p c _).mp x.property
     have hh := (IsUltrametricDist.norm_add_le_max _ _).trans (max_le h1 h2)
     rwa [sub_add_cancel] at hh
-  obtain ⟨b,hb,he⟩ := integral_polynomial p c i g hle
-  refine ⟨b,hb,?_⟩
+  obtain ⟨b, hb, he⟩ := integral_polynomial p c i g hle
+  refine ⟨b, hb, ?_⟩
   change dist (x : B p c) ((powerBoundedSubring (B p c)).subtype b) < ε
   rw [he]
   exact (lt_min_iff.mp ha).1
@@ -73,25 +73,25 @@ variable [CompleteSpace K]
 /-- In either characteristic the Gauss completion is perfectoid if c = s^p
 for an integral pseudo-uniformizer s with s^p dividing p. -/
 theorem perfectoid_base [IsPerfectoidTateRing p K]
-    (s : powerBoundedSubring K) (hs : IsPseudoUniformizer (s:K))
-    (he : c = (s:K)^p) (hd : s^p ∣ (p : powerBoundedSubring K)) :
+    (s : powerBoundedSubring K) (hs : IsPseudoUniformizer (s : K))
+    (he : c = (s : K) ^ p) (hd : s ^ p ∣ (p : powerBoundedSubring K)) :
     IsPerfectoidTateRing p (B p c) := by
   refine base_perfectoid (constant p c) (constant p c s) (hs.map (scalar_continuous p c))
     ?_ (coord p c) ?_ (dense_integral p c)
-  · simpa only [map_pow,map_natCast] using map_dvd (constant p c) hd
+  · simpa only [map_pow, map_natCast] using map_dvd (constant p c) hd
   · intro i
-    refine ⟨-coord p c (i+1),Subtype.ext ?_⟩
-    change Z p c i - Z p c (i+1)^p = scalar p c (s:K)^p * -Z p c (i+1)
+    refine ⟨-coord p c (i + 1), Subtype.ext ?_⟩
+    change Z p c i - Z p c (i + 1) ^ p = scalar p c (s : K) ^ p * -Z p c (i + 1)
     rw [← map_pow, ← he, ← transition_Z p c i]
     ring
 
 theorem perfectoid_base_charP [CharP K p] [PerfectRing K p]
-    (s : K) (hs : IsPseudoUniformizer s) (he : c = s^p) :
+    (s : K) (hs : IsPseudoUniformizer s) (he : c = s ^ p) :
     IsPerfectoidTateRing p (B p c) := by
   have : IsPerfectoidTateRing p K := isPerfectoidTateRing_iff_perfectRing.mpr inferInstance
-  let a : powerBoundedSubring K := ⟨s,mem_powerBoundedSubring.mpr
+  let a : powerBoundedSubring K := ⟨s, mem_powerBoundedSubring.mpr
     (IsPowerBounded.of_norm_le_one (isPseudoUniformizer_iff_norm_lt_one.mp hs).2.le)⟩
   refine perfectoid_base p c a hs he ?_
-  exact ⟨0,Subtype.ext (by change (p : K) = s^p * 0; rw [CharP.cast_eq_zero,mul_zero])⟩
+  exact ⟨0, Subtype.ext (by change (p : K) = s ^ p * 0; rw [CharP.cast_eq_zero, mul_zero])⟩
 
 end ScottishTwentyOne.Gauss

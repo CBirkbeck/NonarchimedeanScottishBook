@@ -80,7 +80,8 @@ theorem common {a b : S} {P : ℝ → ℝ → Prop} (hc : ∀ r, IsClosed {s | P
     (hd : ∀ s, IsClosed {r | P r s})
     (h : ∀ m k n : ℕ, x ^ m ∣ a ^ (p ^ n) → x ^ k ∣ b ^ (p ^ n) →
       P (rad p m n) (rad p k n)) : P (norm p x a) (norm p x b) := by
-  refine induction p x (P := fun r ↦ P r (norm p x b)) (hd _) fun m n ha ↦ induction p x (hc _) fun k l hb ↦ ?_
+  refine induction p x (P := fun r ↦ P r (norm p x b)) (hd _) fun m n ha ↦ induction p x
+    (hc _) fun k l hb ↦ ?_
   have ha' : x ^ (m * p ^ l) ∣ a ^ (p ^ (n + l)) := by
     rw [pow_mul, pow_add, pow_mul]; exact pow_dvd_pow_of_dvd ha _
   have hb' : x ^ (k * p ^ n) ∣ b ^ (p ^ (n + l)) := by
@@ -88,12 +89,12 @@ theorem common {a b : S} {P : ℝ → ℝ → Prop} (hc : ∀ r, IsClosed {s | P
   have H := h _ _ _ ha' hb'
   rwa [rad_shift, add_comm n l, rad_shift] at H
 
-theorem mul (a b : S) : norm p x (a*b) ≤ norm p x a * norm p x b := by
-  refine common p x (P := fun r s ↦ norm p x (a*b) ≤ r*s)
+theorem mul (a b : S) : norm p x (a * b) ≤ norm p x a * norm p x b := by
+  refine common p x (P := fun r s ↦ norm p x (a * b) ≤ r * s)
     (fun _ ↦ isClosed_le continuous_const (by fun_prop))
     (fun _ ↦ isClosed_le continuous_const (by fun_prop)) ?_
   intro m k n ha hb
-  have he : rad p m n * rad p k n = rad p (m+k) n := by
+  have he : rad p m n * rad p k n = rad p (m + k) n := by
     simp only [rad, ← Real.exp_add, Nat.cast_add, neg_add, add_div]
   rw [he]
   apply le_rad
@@ -106,7 +107,7 @@ theorem prime_pow (a : S) : norm p x (a ^ p) = norm p x a ^ p := by
   · refine induction p x (P := fun r ↦ norm p x (a ^ p) ≤ r ^ p)
       (isClosed_le continuous_const (by fun_prop)) ?_
     intro m n ha
-    rw [show rad p m n ^ p = rad p (m*p) n by
+    rw [show rad p m n ^ p = rad p (m * p) n by
       rw [rad, ← Real.exp_natCast_mul, rad, Nat.cast_mul]; congr 1; ring]
     apply le_rad
     rw [pow_mul, ← pow_mul a, mul_comm p, pow_mul]
@@ -114,21 +115,21 @@ theorem prime_pow (a : S) : norm p x (a ^ p) = norm p x a ^ p := by
   · refine induction p x (P := fun r ↦ norm p x a ^ p ≤ r)
       (isClosed_le continuous_const continuous_id) ?_
     intro m n ha
-    have h : norm p x a ≤ rad p m (n+1) := by
+    have h : norm p x a ≤ rad p m (n + 1) := by
       apply le_rad
       rwa [pow_succ', pow_mul]
-    rw [← show rad p m (n+1) ^ p = rad p m n by
+    rw [← show rad p m (n + 1) ^ p = rad p m n by
       rw [rad, ← Real.exp_natCast_mul, rad, pow_succ]; congr 1; field_simp]
     exact pow_le_pow_left₀ (nonneg p x _) h _
 
 variable [CharP S p]
 
-theorem add (a b : S) : norm p x (a+b) ≤ max (norm p x a) (norm p x b) := by
-  refine common p x (P := fun r s ↦ norm p x (a+b) ≤ max r s)
+theorem add (a b : S) : norm p x (a + b) ≤ max (norm p x a) (norm p x b) := by
+  refine common p x (P := fun r s ↦ norm p x (a + b) ≤ max r s)
     (fun _ ↦ isClosed_le continuous_const (by fun_prop))
     (fun _ ↦ isClosed_le continuous_const (by fun_prop)) ?_
   intro m k n ha hb
-  rcases le_total m k with h|h
+  rcases le_total m k with h | h
   · refine le_max_of_le_left (le_rad p ?_)
     rw [add_pow_char_pow]
     exact dvd_add ha ((pow_dvd_pow x h).trans hb)

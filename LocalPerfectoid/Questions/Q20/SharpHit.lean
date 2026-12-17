@@ -13,8 +13,8 @@ variable {A B C : Type} [CommRing A] [UniformSpace A] [IsTopologicalRing A]
     [IsTateRing A] [CommRing B] [Algebra A B] [UniformSpace B] [IsUniformAddGroup B]
     [IsTopologicalRing B] [CommRing C] [Algebra A C] [Algebra.IsIntegral A C]
     {p : ℕ} [hp : Fact p.Prime]
-    {w : powerBoundedSubring A} {hw : IsPseudoUniformizer (w:A)}
-    (HB : (𝓝 (0:B)).HasBasis (fun _ : ℕ ↦ True)
+    {w : powerBoundedSubring A} {hw : IsPseudoUniformizer (w : A)}
+    (HB : (𝓝 (0 : B)).HasBasis (fun _ : ℕ ↦ True)
       fun n ↦ (awayNhd (parameter B w) B n : Set B))
 
 omit [IsUniformAddGroup B] in
@@ -25,16 +25,16 @@ lemma continuous_constants [IsUniform A] :
     (isOpen_powerBoundedSubring _) IsUniform.isBounded_powerBoundedSubring hw w.property)
   rw [PairOfDefinition.ofIsPseudoUniformizer_ringOfDefinition] at hh
   apply continuous_of_continuousAt_zero (algebraMap A B)
-  rw [ContinuousAt,map_zero]
+  rw [ContinuousAt, map_zero]
   apply (hh.tendsto_iff HB).mpr
   intro n _
-  refine ⟨n,trivial,?_⟩
+  refine ⟨n, trivial, ?_⟩
   rintro x hx
-  obtain ⟨a,ha,rfl⟩ := Set.mem_smul_set.mp hx
+  obtain ⟨a, ha, rfl⟩ := Set.mem_smul_set.mp hx
   exact (mem_nhd (A := A) (B := B) (w := w) n _).mpr
-    ⟨algebraMap (powerBoundedSubring A) (plus A B) ⟨a,ha⟩,by
-      change algebraMap A B (w:A)^n * algebraMap A B a = algebraMap A B ((w:A)^n*a)
-      rw [map_mul,map_pow]⟩
+    ⟨algebraMap (powerBoundedSubring A) (plus A B) ⟨a, ha⟩, by
+      change algebraMap A B (w : A) ^ n * algebraMap A B a = algebraMap A B ((w : A) ^ n * a)
+      rw [map_mul, map_pow]⟩
 
 local notation "i" => (Completion.coeRingHom : B →+* Completion B)
 
@@ -65,7 +65,8 @@ theorem hit (D : Subring (Completion B)) (hd : IsClosed (D : Set (Completion B))
     change i (g _) ∈ D
     rw [g.commutes]
     exact ha _
-  exact (Completion.extensionHom_coe k hk x) ▸ contains p D hd hr f hf u hu.isTopologicallyNilpotent hi (j x)
+  exact (Completion.extensionHom_coe k hk x) ▸
+    contains p D hd hr f hf u hu.isTopologicallyNilpotent hi (j x)
 
 end ScottishTwenty.Image
 end

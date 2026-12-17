@@ -22,7 +22,7 @@ include hA in
 /-- Choose a scalar sufficiently close to the unit sphere to cover the
 entire wild part of the group order. -/
 theorem high_precision (n : ℕ) :
-    ∃ w : powerBoundedSubring A, IsPseudoUniformizer (w:A) ∧ f (w:A) = w ∧
+    ∃ w : powerBoundedSubring A, IsPseudoUniformizer (w : A) ∧ f (w : A) = w ∧
       w ^ n ∣ (p : powerBoundedSubring A) := by
   obtain ⟨a, ha, hb, hc⟩ := NormedField.exists_lt_norm_pow_of_forall_exists_one_lt_norm_lt
     (𝕜 := K) (fun _ ↦ IsPerfectoidField.exists_one_lt_norm_lt p)
@@ -73,7 +73,7 @@ theorem descent (hf : f.Finite) (hg : g.Finite)
   have hc' (a : powerBoundedSubring A) : φ (σ a) = τ (φ a) := by
     apply Subtype.ext
     simp only [AlgHom.coe_powerBoundedMap, hc]
-  obtain ⟨w, hw, he, hd⟩ := high_precision hA f p (p*N)
+  obtain ⟨w, hw, he, hd⟩ := high_precision hA f p (p * N)
   rw [pow_mul] at hd
   have hn : N ≠ 0 := pow_ne_zero _ hp.out.ne_zero
   have hdiv := (dvd_pow_self _ hn).trans hd
@@ -91,11 +91,11 @@ theorem descent (hf : f.Finite) (hg : g.Finite)
   have hr : IsLeftRegular (φ (w ^ p)) := by
     intro a b hab
     exact Subtype.ext (hu.mul_left_cancel (congrArg Subtype.val hab))
-  apply orbit_descent p G σ τ φ hφ hfix' hs' hc' (w^p)
+  apply orbit_descent p G σ τ φ hφ hfix' hs' hc' (w ^ p)
     (by rw [map_pow, hw']) hdp hr
     (fun _ ↦ (IsIntegrallyClosedIn.pow_dvd_pow_iff hn hu).mp)
   rw [map_pow, ← pow_mul, Nat.mul_comm, pow_mul] at hdp ⊢
-  apply (affinoid_iff_precision hB g hg p ((φ w)^N) _ _ hdp).mp H
+  apply (affinoid_iff_precision hB g hg p ((φ w) ^ N) _ _ hdp).mp H
   · rw [Subring.coe_pow]
     exact isPseudoUniformizer_iff.mpr ⟨ht.isUnit.pow _, ht.isTopologicallyNilpotent.pow hn⟩
   · rw [Subring.coe_pow, map_pow, AlgHom.coe_powerBoundedMap, ← hc, he]

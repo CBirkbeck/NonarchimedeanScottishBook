@@ -26,18 +26,16 @@ variable {B C : Type} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
 local notation "F" => spaComapTopHom θ hθ hθp
 local notation "V⁻" => Functor.obj (Opens.map F)
 
-
-
 open scoped TauCeti.TopCommRingCat
 
 omit [IsUniformAddGroup C] [CompleteSpace C] [T2Space C] in
 private theorem fractions_preimage (T : Finset C) (s : C)
     (hT : IsOpen (Ideal.span (T : Set C) : Set C)) :
     let U := V⁻ (spaBasicOpen R.plus T s)
-    Dense {x : LocalSections S Q U | ∃ n : ℕ, ∃ a, x * coeff S Q U (θ s)^n = coeff S Q U a} := by
+    Dense {x : LocalSections S Q U | ∃ n : ℕ, ∃ a, x * coeff S Q U (θ s) ^ n = coeff S Q U a} := by
   classical
   have ht : IsOpen (Ideal.span ((T.image θ) : Set B) : Set B) := by
-    rw [Finset.coe_image,← Ideal.map_span,(IsTateRing.isOpen_iff_eq_top _).mp hT,Ideal.map_top]
+    rw [Finset.coe_image, ← Ideal.map_span, (IsTateRing.isOpen_iff_eq_top _).mp hT, Ideal.map_top]
     exact (IsTateRing.isOpen_iff_eq_top _).mpr rfl
   rw [map_spaComapTopHom_obj_spaBasicOpen]
   exact (fraction_dense S Q (T.image θ) (θ s) ht).2
@@ -52,23 +50,23 @@ theorem sectionMap_rational [IsStablyUniform C]
     IsClosedEmbedding (sectionMap R S hs W Q hQ θ hθ hθp V) ∧
       Surjective (sectionMap R S hs W Q hQ θ hθ hθp V) := by
   have hcl := sectionMap_closed_on R S hs W hW Q hQ θ hθ hθp hV hsur
-  refine ⟨hcl,?_⟩
-  obtain ⟨T,s,hT,rfl⟩ := mem_spaRationalOpens_iff_exists_spaBasicOpen.mp hV
+  refine ⟨hcl, ?_⟩
+  obtain ⟨T, s, hT, rfl⟩ := mem_spaRationalOpens_iff_exists_spaBasicOpen.mp hV
   let V := spaBasicOpen R.plus T s
   let U := V⁻ V
   let g := sectionMap R S hs W Q hQ θ hθ hθp V
   have hd := fractions_preimage R S Q θ hθ hθp T s hT
   intro x
   apply closure_minimal _ hcl.isClosed_range (hd x)
-  rintro d ⟨n,b,hb⟩
-  obtain ⟨a,ha⟩ := hl b
+  rintro d ⟨n, b, hb⟩
+  obtain ⟨a, ha⟩ := hl b
   have hu : IsUnit (coeff R W V s ^ n) := (fraction_dense R W T s hT).1.pow n
-  obtain ⟨w,hw⟩ := hu.exists_right_inv
-  refine ⟨a*w,?_⟩
-  change g (a*w) = d
+  obtain ⟨w, hw⟩ := hu.exists_right_inv
+  refine ⟨a * w, ?_⟩
+  change g (a * w) = d
   have he : g (coeff R W V s) = coeff S Q U (θ s) :=
     sectionMap_coeff R S hs W Q hQ θ hθ hθp V s
-  rw [map_mul,ha,←hb,←he,←map_pow,mul_assoc,←map_mul,hw,map_one,mul_one]
+  rw [map_mul, ha, ← hb, ← he, ← map_pow, mul_assoc, ← map_mul, hw, map_one, mul_one]
 
 variable {A : Type} [NormedCommRing A] [IsUltrametricDist A] [IsTateRing A]
 variable (P : ℕ → PairOfDefinition A) (v : ℕ → A →+* B) (hc : ∀ n, Continuous (v n))

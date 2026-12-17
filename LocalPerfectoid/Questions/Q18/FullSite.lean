@@ -4,6 +4,8 @@ public import LocalPerfectoid.Questions.Q18.Ambient
 public import TauCeti.AlgebraicGeometry.AdicSpace.Morphisms.Etale
 public import Mathlib.CategoryTheory.Sites.CoverPreserving
 
+/-! # The small étale site and restriction to finite étale covers -/
+
 @[expose] public section
 noncomputable section
 
@@ -41,24 +43,25 @@ theorem over_square {X Y Z : Covers S} (f : X ⟶ Z) (g : Y ⟶ Z)
     (e : a ≫ (inclusion S).map f = b ≫ (inclusion S).map g) :
     ∃ (W : Covers S) (p : W ⟶ X) (q : W ⟶ Y) (c : U ⟶ (inclusion S).obj W),
       p ≫ f = q ≫ g ∧ c ≫ (inclusion S).map p = a ∧ c ≫ (inclusion S).map q = b := by
-  obtain ⟨W,p,q,hw,hp⟩ := ambient_square S f g
+  obtain ⟨W, p, q, hw, hp⟩ := ambient_square S f g
   have h : a.hom.left ≫ f.hom.left = b.hom.left ≫ g.hom.left :=
     congrArg (fun k ↦ k.hom.left) e
   let l := hp.lift a.hom.left b.hom.left h
   have h₁ : l ≫ p.hom.left = a.hom.left := hp.lift_fst _ _ _
   have h₂ : l ≫ q.hom.left = b.hom.left := hp.lift_snd _ _ _
   have he : l ≫ W.obj.hom = U.obj.hom := by
-    rw [← Over.w p.hom,← Category.assoc,h₁]
+    rw [← Over.w p.hom, ← Category.assoc, h₁]
     exact Over.w a.hom
   let c : U ⟶ (inclusion S).obj W := ObjectProperty.homMk (Over.homMk l he)
-  exact ⟨W,p,q,c,hw,InducedCategory.hom_ext (Over.OverMorphism.ext h₁),
+  exact ⟨W, p, q, c, hw, InducedCategory.hom_ext (Over.OverMorphism.ext h₁),
     InducedCategory.hom_ext (Over.OverMorphism.ext h₂)⟩
 
 theorem compatible : CompatiblePreserving.{1} (etaleSite S) (inclusion S) := by
   constructor
   intro L Z T z hz Y₁ Y₂ U a b f g hf hg h
-  obtain ⟨W,p,q,c,hw,h₁,h₂⟩ := over_square S f g a b h
-  rw [← h₁,← h₂,op_comp,op_comp,Functor.map_comp,Functor.map_comp,types_comp_apply,types_comp_apply]
+  obtain ⟨W, p, q, c, hw, h₁, h₂⟩ := over_square S f g a b h
+  rw [← h₁, ← h₂, op_comp, op_comp, Functor.map_comp, Functor.map_comp, types_comp_apply,
+    types_comp_apply]
   exact congrArg (L.obj.map c.op) (hz p q hf hg hw)
 
 variable {Ω : Type} [Field Ω] [IsSepClosed Ω] (x : Spec (.of Ω) ⟶ Spec (.of A))
@@ -66,8 +69,8 @@ variable {Ω : Type} [Field Ω] [IsSepClosed Ω] (x : Spec (.of Ω) ⟶ Spec (.o
 
 theorem covering : CoverPreserving (finiteSite S x) (etaleSite S) (inclusion S) where
   cover_preserve {X R} h := by
-    obtain ⟨I,Y,f,rfl⟩ := R.exists_eq_ofArrows
-    rw [Sieve.ofArrows,← Sieve.generate_map_eq_functorPushforward,Presieve.map_ofArrows]
+    obtain ⟨I, Y, f, rfl⟩ := R.exists_eq_ofArrows
+    rw [Sieve.ofArrows, ← Sieve.generate_map_eq_functorPushforward, Presieve.map_ofArrows]
     apply Precoverage.generate_mem_toGrothendieck
     rw [Presieve.ofArrows_mem_comap_jointlySurjectivePrecoverage_iff]
     exact (adic_cover_iff S x f).mp h

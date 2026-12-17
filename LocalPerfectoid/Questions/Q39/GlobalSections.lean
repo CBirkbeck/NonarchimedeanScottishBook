@@ -44,8 +44,9 @@ theorem plus_iff (b : B) :
       ∀ x : spa R, x.val.toValuativeRel.vle b 1 := by
   rw [mem_presentationLimitPlusSubring_iff]
   refine forall_congr' fun x ↦ ?_
-  rw [← comap_presentationLimitGlobalGerm P R hR hP x, comap_vle, map_one, presentationLimitGlobalGerm_def]
-  exact ⟨fun h ↦ h (Opens.mem_top x),fun h _ ↦ h⟩
+  rw [← comap_presentationLimitGlobalGerm P R hR hP x, comap_vle, map_one,
+    presentationLimitGlobalGerm_def]
+  exact ⟨fun h ↦ h (Opens.mem_top x), fun h _ ↦ h⟩
 
 variable {P R} {π : R} (hπ : IsPseudoUniformizer (π : B))
 variable {α β : Type} [Fintype α] [Nonempty α] [Fintype β] [Nonempty β]
@@ -58,12 +59,12 @@ def toGlobal : closed f 1 →+ (presentationLimitPlusSubring hR hP ⊤) where
   map_zero' := by
     apply Subtype.ext
     change globalMap P R (value f hπ.isUnit hf 0) = 0
-    rw [map_zero,map_zero]
+    rw [map_zero, map_zero]
   map_add' z y := by
     apply Subtype.ext
-    change globalMap P R (value f hπ.isUnit hf (z+y)) =
+    change globalMap P R (value f hπ.isUnit hf (z + y)) =
       globalMap P R (value f hπ.isUnit hf z) + globalMap P R (value f hπ.isUnit hf y)
-    rw [map_add,map_add]
+    rw [map_add, map_add]
 
 theorem toGlobal_injective : Function.Injective (toGlobal hR hP hπ f hf) := by
   have := global_iso P R hR
@@ -78,12 +79,12 @@ theorem toGlobal_smul (r : R) (z : closed f 1) :
     (toGlobal hR hP hπ f hf (r • z)).val =
       globalMap P R r * (toGlobal hR hP hπ f hf z).val := by
   change globalMap P R (value f hπ.isUnit hf (r • z)) = _
-  rw [map_smul,Subring.smul_def,smul_eq_mul,map_mul]
+  rw [map_smul, Subring.smul_def, smul_eq_mul, map_mul]
   rfl
 
 theorem toGlobal_natural (h : β → R) (hg : Admissible (combine f h) π)
     (z : closed f 1) :
-    toGlobal hR hP hπ (combine f h) hg ⟨_,restrict_closed f h z⟩ =
+    toGlobal hR hP hπ (combine f h) hg ⟨_, restrict_closed f h z⟩ =
       toGlobal hR hP hπ f hf z := by
   apply Subtype.ext
   exact congrArg (fun b : B ↦ globalMap P R b)
@@ -96,16 +97,16 @@ theorem toGlobal_surjective (s : presentationLimitPlusSubring hR hP ⊤) :
     ∃ (ι : Type) (_ : Fintype ι) (_ : Nonempty ι) (g : ι → R) (hg : Admissible g π)
       (x : cycles g 1 1), toGlobal hR hP hπ g hg (realize g 1 1 x) = s := by
   have := global_iso P R hR
-  obtain ⟨b,hb⟩ := (ConcreteCategory.bijective_of_isIso (globalMap P R)).2 s.val
+  obtain ⟨b, hb⟩ := (ConcreteCategory.bijective_of_isIso (globalMap P R)).2 s.val
   have ho : IsOpen (R : Set B) := AddSubgroup.isOpen_of_mem_nhds R.toAddSubgroup
     (Filter.mem_of_superset (P.isOpen_ringOfDefinition.mem_nhds P.ringOfDefinition.zero_mem) hP)
   have : IsHuberRing B := ⟨⟨P⟩⟩
   have hi : IsIntegral R (b : B) := by
     apply isIntegral_of_forall_continuous_valuation_le_one ho
     have hb' : globalMap P R b ∈ presentationLimitPlusSubring hR hP ⊤ := hb.symm ▸ s.property
-    exact fun v hv hv' ↦ (plus_iff P R hR hP b).mp hb' ⟨v,(mem_spa_iff ..).mpr ⟨hv,hv'⟩⟩
-  obtain ⟨ι,hι,hn,g,hg,x,hx⟩ := of_integral ho hπ hi
-  refine ⟨ι,hι,hn,g,hg,x,Subtype.ext ?_⟩
+    exact fun v hv hv' ↦ (plus_iff P R hR hP b).mp hb' ⟨v, (mem_spa_iff ..).mpr ⟨hv, hv'⟩⟩
+  obtain ⟨ι, hι, hn, g, hg, x, hx⟩ := of_integral ho hπ hi
+  refine ⟨ι, hι, hn, g, hg, x, Subtype.ext ?_⟩
   change globalMap P R (value g hπ.isUnit hg (realize g 1 1 x)) = _
   rw [scalar_unique g hπ.isUnit hg (represents_value ..) hx]
   exact hb

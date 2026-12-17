@@ -79,7 +79,6 @@ theorem outer_divide (g : R k a b) (s : Finset ι) (f : ι → R k a b)
   rw [map_mul, res_res, res_res] at he
   exact he
 
-
 /-- All higher graph components vanish after Frobenius, so a bound on
 the empty coefficient suffices for power boundedness. -/
 theorem piece_power_bounded {F : Type} [Field F] (p : ℕ) [Fact p.Prime] [CharP F p]

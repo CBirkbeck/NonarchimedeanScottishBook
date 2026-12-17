@@ -37,15 +37,15 @@ theorem bounded_image (hA : Ideal.span {x : A | IsTopologicallyNilpotent x} = �
   have hn : ∀ᶠ n : ℕ in atTop, ∀ i : T, i.val ^ n ∈ X i := by
     refine Filter.eventually_all.mpr fun i ↦ ?_
     exact (show Tendsto (fun n : ℕ ↦ i.val ^ n) atTop (𝓝 0) from hT i.property) (hX i)
-  obtain ⟨n,hn⟩ := hn.exists
-  obtain ⟨c,hc'⟩ := (Submodule.mem_span_range_iff_exists_fun A).mp <|
+  obtain ⟨n, hn⟩ := hn.exists
+  obtain ⟨c, hc'⟩ := (Submodule.mem_span_range_iff_exists_fun A).mp <|
     (Ideal.eq_top_iff_one _).mp (Set.image_eq_range _ _ ▸ Ideal.span_pow_eq_top _ hgen n)
   have he : ∑ i : T, c i * i.val ^ n = 1 := hc'
   have hW' : ∀ᶠ z : B in 𝓝 0, ∀ i : T, z * f (c i) ∈ W i := by
     refine Filter.eventually_all.mpr fun i ↦ ?_
     exact (continuous_mul_const (f (c i))).continuousAt.eventually (by simpa using hW i)
   refine ⟨_, hW', ?_⟩
-  rintro _ ⟨z,hz,_,⟨s,hs,rfl⟩,rfl⟩
+  rintro _ ⟨z, hz, _, ⟨s, hs, rfl⟩, rfl⟩
   let v (i : T) := z * f (c i) * f (i.val ^ n * s)
   have hv : ∑ i, v i = z * f s := by
     simp only [v, mul_assoc, ← map_mul, ← Finset.mul_sum, ← map_sum]
@@ -61,8 +61,8 @@ theorem powerBounded_map (hA : Ideal.span {x : A | IsTopologicallyNilpotent x} =
     IsPowerBounded (f x) := by
   apply isPowerBounded_iff.mpr
   apply (bounded_image hA hf (isPowerBounded_iff.mp hx)).subset
-  rintro _ ⟨n,rfl⟩
-  exact ⟨x ^ n, ⟨n,rfl⟩, map_pow f x n⟩
+  rintro _ ⟨n, rfl⟩
+  exact ⟨x ^ n, ⟨n, rfl⟩, map_pow f x n⟩
 
 /-- An analytic ring carrying the induced topology of a uniform ring is uniform. -/
 theorem uniform_of_inducing [IsUniform B]
