@@ -39,7 +39,7 @@ the proof, and discusses the other hypotheses on <m>A</m> that have been conside
   <subsection xml:id="sec-intro-further">
     <title>Further questions</title>
     <p>
-      The rest of the paper answers other questions from the list, grouped by subject.
+      The rest of the paper treats other questions from the list, grouped by subject.
 We number questions as in <xref ref="bib-Scottish"/>.
     </p>
     <ul>
@@ -47,19 +47,22 @@ We number questions as in <xref ref="bib-Scottish"/>.
         <p>
           Section<nbsp/><xref ref="sec-stable" text="global"/>, on stable uniformity and sheafiness. Uniform
 sheafy Tate rings need not be stably uniform (Question<nbsp/>7, due to
-Birkbeck<ndash/>Torzewski <xref ref="bib-BT"/>). Stable uniformity is not preserved by the
-Witt-vector construction of Question<nbsp/>5, nor by finite étale morphisms of Huber
-pairs (Question<nbsp/>9). A Tate pair cannot always be replaced by a stably uniform one
-with the same spectrum and completed residue fields (Question<nbsp/>35). The completed
-tensor product of a perfectoid algebra with an affinoid algebra is sheafy
-(Question<nbsp/>32).
+Birkbeck<ndash/>Torzewski <xref ref="bib-BT"/>), even if they are strongly noetherian. Stable uniformity is
+not preserved by the Witt-vector construction of Question<nbsp/>5. It is preserved by finite
+étale morphisms of Tate rings, but not by those of general Huber pairs (Question<nbsp/>9). A Tate
+pair cannot always be replaced by a stably uniform one with the same spectrum and completed
+residue fields (Question<nbsp/>35). The completed tensor product of a perfectoid algebra with an
+affinoid algebra is sheafy (Question<nbsp/>32), and so is the ring of Witt vectors of a perfect ring
+which is complete for a principal ideal (Question<nbsp/>33, due to Z.<nbsp/>Liu <xref ref="bib-LiuAinf"/> for
+perfectoid pairs).
         </p>
       </li>
       <li>
         <p>
           Section<nbsp/><xref ref="sec-perfectoid" text="global"/>, on perfectoid rings. Module finiteness of a
-morphism is equivalent to module finiteness of its tilt (Question<nbsp/>22). A rational
-localization of a perfectoid ring can kill an element for which multiplication on
+morphism is equivalent to module finiteness of its tilt (Question<nbsp/>22). The seminormalization of
+a finite algebra over a perfectoid ring has a perfectoid uniform completion (Question<nbsp/>20). A
+rational localization of a perfectoid ring can kill an element for which multiplication on
 the ring is an isometry; in particular it need not be flat (Questions<nbsp/>24 and<nbsp/>28).
         </p>
       </li>
@@ -73,20 +76,45 @@ give a perfectoid limit of the tower (Question<nbsp/>40).
       </li>
       <li>
         <p>
-          Section<nbsp/><xref ref="sec-spaces" text="global"/>, on affinoid and rigid spaces. There is a
-quasicompact perfectoid space which is not affinoid, although every quasicoherent
-module on it is flasque (Question<nbsp/>26). Open immersions of rigid spaces are not
-preserved by extension of the ground field (Question<nbsp/>11).
+          Section<nbsp/><xref ref="sec-towers" text="global"/>, on perfectoid limits of towers. The limit of a finite étale
+tower over a perfectoid field can be sheafy with perfectoid residue fields without being a
+perfectoid space (Question<nbsp/>21). For a finite endomorphism of an affinoid space, the canonical
+reduction determines whether the inverse limit is perfectoid (Question<nbsp/>25). For the tower of a
+<m>\Zp</m>-local system we give a criterion in terms of traces (Question<nbsp/>18).
         </p>
       </li>
       <li>
         <p>
-          Section<nbsp/><xref ref="sec-fields" text="global"/>, on fields and excellence. The topology of a uniform
+          Section<nbsp/><xref ref="sec-spaces" text="global"/>, on affinoid spaces, rigid spaces and diamonds. There is a
+quasicompact perfectoid space which is not affinoid, although every quasicoherent
+module on it is flasque (Question<nbsp/>26). Open immersions of rigid spaces are not
+preserved by extension of the ground field (Question<nbsp/>11). A diamond with an action of a group of
+order two need not have a categorical quotient (Question<nbsp/>16).
+        </p>
+      </li>
+      <li>
+        <p>
+          Section<nbsp/><xref ref="sec-integral" text="global"/>, on the torsion in the cohomology of <m>\cO^+</m>. For a seminormal
+stably uniform Tate ring the torsion in <m>H^1</m> can be unbounded (Question<nbsp/>27). For affinoid
+algebras, boundedness of the torsion in a range of degrees can be described in terms of the
+ring alone (Question<nbsp/>39).
+        </p>
+      </li>
+      <li>
+        <p>
+          Section<nbsp/><xref ref="sec-fields" text="global"/>, on fields. The topology of a uniform
 Banach field is defined by a multiplicative norm (Question<nbsp/>1). We construct
 automorphisms of the completed algebraic closure of <m>\Fp((t))</m> which move <m>t</m> out of
-the completed tame closure, and study which endomorphisms are surjective
-(Questions<nbsp/>23 and<nbsp/>36). A one-variable Tate algebra over an excellent, strongly
-noetherian Tate ring need not be excellent (Question<nbsp/>37).
+the completed tame closure, and determine which continuous endomorphisms are surjective
+(Questions<nbsp/>23 and<nbsp/>36).
+        </p>
+      </li>
+      <li>
+        <p>
+          Section<nbsp/><xref ref="sec-coherence" text="global"/>, on coherence, stalks and excellence. We determine the perfect
+valuation rings whose rings of Witt vectors are coherent (Question<nbsp/>15). A strongly noetherian Tate
+ring can have nonnoetherian stalks (Question<nbsp/>30), and a one-variable Tate algebra over an
+excellent, strongly noetherian Tate ring need not be excellent (Question<nbsp/>37).
         </p>
       </li>
     </ul>
@@ -96,9 +124,11 @@ sketch of one. When only a sketch is given, the estimates we omit are in the not
 accompanying the formalization <xref ref="bib-SBNotes"/>.
     </p>
     <p>
-      In some cases our answer concerns only part of the question. The counterexample to
-Question<nbsp/>9 is not Tate, Question<nbsp/>22 is answered for perfectoid Tate rings, and
-Question<nbsp/>32 for strict affinoid algebras. For Questions<nbsp/>34 and<nbsp/>40 the fibre at <m>x</m> is
+      Some of our answers concern only part of a question. For Question<nbsp/>16 we have examples, but no
+criterion. The criterion for Question<nbsp/>18 is not expressed in terms of the local system itself, the
+criterion for Question<nbsp/>25 is for affinoid spaces, and the one for Question<nbsp/>39 is a version of
+Čech cohomology. The example for Question<nbsp/>21 has characteristic<nbsp/><m>p</m>, and those for Questions<nbsp/>34
+and<nbsp/>40 have odd characteristic. For Questions<nbsp/>34 and<nbsp/>40 the fibre at <m>x</m> is
 formed over the completed residue field with its full valuation ring, as explained
 in Section<nbsp/><xref ref="sec-q34" text="global"/>.
     </p>
@@ -106,17 +136,16 @@ in Section<nbsp/><xref ref="sec-q34" text="global"/>.
   <subsection xml:id="sec-related">
     <title>Other work on the list</title>
     <p>
-      Zavyalov answered Question<nbsp/>31 <xref ref="bib-Zavyalov"/>, and Z.<nbsp/>Liu proved that
-<m>A_{\mathrm{inf}}(R^+)</m> is sheafy for an analytic perfectoid pair <m>(R,R^+)</m> of
-characteristic <m>p</m>, the setting of Question<nbsp/>33
-<xref ref="bib-LiuAinf" detail="Theorem 1.1"/>. Torti's theorem on normal affinoids in
-characteristic zero partially addresses Questions<nbsp/>27 and 39 <xref ref="bib-Torti"/>.
-For Question<nbsp/>18, He and Qiu<ndash/>Yu study perfectoidness of towers and torsors
+      Zavyalov answered Question<nbsp/>31 <xref ref="bib-Zavyalov"/>. Some of the questions treated here had been
+answered at least in part: Question<nbsp/>33 by Z.<nbsp/>Liu <xref ref="bib-LiuAinf"/>, and Question<nbsp/>15, when the fraction
+field is complete, by Wang <xref ref="bib-Wang"/>. Torti's theorem on normal affinoids in
+characteristic zero gives positive cases for Questions<nbsp/>27 and 39 <xref ref="bib-Torti"/>.
+For Question<nbsp/>18, T.<nbsp/>He and Qiu<ndash/>Yu study perfectoidness of towers and torsors
 through Sen operators <xref ref="bib-HeSen"/>, <xref ref="bib-QiuYu"/>. Ishizuka and Navarro Chafloque
 study perfectoidizations of finite algebras over a perfectoid ring, a
 subject close to Question<nbsp/>20 <xref ref="bib-IshizukaNavarro"/>. Fu and Sun show that
 a finite quotient of a sousperfectoid adic space need not be adic
-<xref ref="bib-FuSun"/>. We do not treat these questions.
+<xref ref="bib-FuSun"/>.
     </p>
   </subsection>
   <subsection xml:id="sec-lean">
@@ -138,9 +167,14 @@ been formalized.
       </li>
       <li>
         <p>
-          In Question<nbsp/>11, the formal statement concerns a union of Laurent domains in a
-bidisc. The comparison with classical rigid spaces is explained in
-Section<nbsp/><xref ref="sec-q11" text="global"/>.
+          In Question<nbsp/>7, Theorem<nbsp/><xref ref="thm-q7noeth" text="global"/> has been formalized for <m>p=2</m>.
+        </p>
+      </li>
+      <li>
+        <p>
+          In Questions<nbsp/>11 and<nbsp/>16, rigid spaces and diamonds are defined as sheaves on categories of
+affinoid spaces. The comparison with other definitions is explained in
+<xref ref="bib-SBNotes" detail="notes/Problem11Lean.md, notes/review/Problem16.md"/>.
         </p>
       </li>
       <li>
@@ -149,7 +183,17 @@ Section<nbsp/><xref ref="sec-q11" text="global"/>.
 example given here.
         </p>
       </li>
+      <li>
+        <p>
+          In Question<nbsp/>39, the condition in Theorem<nbsp/><xref ref="thm-q39" text="global"/> is written out in terms of
+Čech cochains.
+        </p>
+      </li>
     </ul>
+    <p>
+      Some statements made outside the numbered theorems and propositions are proved only in the notes. We
+say so where this is the case.
+    </p>
   </subsection>
   <subsection xml:id="sec-conventions">
     <title>Conventions</title>

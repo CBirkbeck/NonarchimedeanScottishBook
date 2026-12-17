@@ -236,6 +236,12 @@
    "number": "4.1",
    "section": "4"
   },
+  "thm-q7noeth": {
+   "kind": "theorem",
+   "label": "thm:q7noeth",
+   "number": "4.2",
+   "section": "4"
+  },
   "sec-q5": {
    "kind": "subsection",
    "label": "sec:q5",
@@ -245,7 +251,7 @@
   "thm-q5": {
    "kind": "theorem",
    "label": "thm:q5",
-   "number": "4.2",
+   "number": "4.3",
    "section": "4"
   },
   "sec-q9": {
@@ -257,7 +263,13 @@
   "thm-q9": {
    "kind": "theorem",
    "label": "thm:q9",
-   "number": "4.3",
+   "number": "4.4",
+   "section": "4"
+  },
+  "thm-q9analytic": {
+   "kind": "theorem",
+   "label": "thm:q9analytic",
+   "number": "4.5",
    "section": "4"
   },
   "sec-q35": {
@@ -269,7 +281,7 @@
   "thm-q35": {
    "kind": "theorem",
    "label": "thm:q35",
-   "number": "4.4",
+   "number": "4.6",
    "section": "4"
   },
   "sec-q32": {
@@ -281,13 +293,31 @@
   "thm-q32": {
    "kind": "theorem",
    "label": "thm:q32",
-   "number": "4.5",
+   "number": "4.7",
    "section": "4"
   },
   "eq-tensor-localization": {
    "kind": "equation",
    "label": "eq:tensor-localization",
    "number": "(8)",
+   "section": "4"
+  },
+  "sec-q33": {
+   "kind": "subsection",
+   "label": "sec:q33",
+   "number": "4.6",
+   "section": "4"
+  },
+  "thm-q33": {
+   "kind": "theorem",
+   "label": "thm:q33",
+   "number": "4.8",
+   "section": "4"
+  },
+  "eq-q33retraction": {
+   "kind": "equation",
+   "label": "eq:q33retraction",
+   "number": "(9)",
    "section": "4"
   },
   "sec-perfectoid": {
@@ -308,16 +338,40 @@
    "number": "5.1",
    "section": "5"
   },
+  "prop-q22integral": {
+   "kind": "proposition",
+   "label": "prop:q22integral",
+   "number": "5.2",
+   "section": "5"
+  },
+  "sec-q20": {
+   "kind": "subsection",
+   "label": "sec:q20",
+   "number": "5.2",
+   "section": "5"
+  },
+  "thm-q20": {
+   "kind": "theorem",
+   "label": "thm:q20",
+   "number": "5.3",
+   "section": "5"
+  },
+  "prop-q20module": {
+   "kind": "proposition",
+   "label": "prop:q20module",
+   "number": "5.4",
+   "section": "5"
+  },
   "sec-q28": {
    "kind": "subsection",
    "label": "sec:q28",
-   "number": "5.2",
+   "number": "5.3",
    "section": "5"
   },
   "thm-q28": {
    "kind": "theorem",
    "label": "thm:q28",
-   "number": "5.2",
+   "number": "5.5",
    "section": "5"
   },
   "sec-conductor": {
@@ -335,7 +389,7 @@
   "eq-conductor": {
    "kind": "equation",
    "label": "eq:conductor",
-   "number": "(9)",
+   "number": "(10)",
    "section": "6"
   },
   "prop-conductor": {
@@ -347,7 +401,7 @@
   "eq-conductor-bound": {
    "kind": "equation",
    "label": "eq:conductor-bound",
-   "number": "(10)",
+   "number": "(11)",
    "section": "6"
   },
   "sec-q34": {
@@ -374,107 +428,275 @@
    "number": "6.3",
    "section": "6"
   },
+  "prop-q40smooth": {
+   "kind": "proposition",
+   "label": "prop:q40smooth",
+   "number": "6.4",
+   "section": "6"
+  },
+  "sec-towers": {
+   "kind": "section",
+   "label": "sec:towers",
+   "number": "7",
+   "section": "7"
+  },
+  "sec-q21": {
+   "kind": "subsection",
+   "label": "sec:q21",
+   "number": "7.1",
+   "section": "7"
+  },
+  "thm-q21": {
+   "kind": "theorem",
+   "label": "thm:q21",
+   "number": "7.1",
+   "section": "7"
+  },
+  "sec-q25": {
+   "kind": "subsection",
+   "label": "sec:q25",
+   "number": "7.2",
+   "section": "7"
+  },
+  "thm-q25": {
+   "kind": "theorem",
+   "label": "thm:q25",
+   "number": "7.2",
+   "section": "7"
+  },
+  "eq-q25precision": {
+   "kind": "equation",
+   "label": "eq:q25precision",
+   "number": "(12)",
+   "section": "7"
+  },
+  "eq-q25reduction": {
+   "kind": "equation",
+   "label": "eq:q25reduction",
+   "number": "(13)",
+   "section": "7"
+  },
+  "sec-q18": {
+   "kind": "subsection",
+   "label": "sec:q18",
+   "number": "7.3",
+   "section": "7"
+  },
+  "thm-q18": {
+   "kind": "theorem",
+   "label": "thm:q18",
+   "number": "7.3",
+   "section": "7"
+  },
   "sec-spaces": {
    "kind": "section",
    "label": "sec:spaces",
-   "number": "7",
-   "section": "7"
+   "number": "8",
+   "section": "8"
   },
   "sec-q26": {
    "kind": "subsection",
    "label": "sec:q26",
-   "number": "7.1",
-   "section": "7"
+   "number": "8.1",
+   "section": "8"
   },
   "thm-q26": {
    "kind": "theorem",
    "label": "thm:q26",
-   "number": "7.1",
-   "section": "7"
+   "number": "8.1",
+   "section": "8"
   },
   "sec-q11": {
    "kind": "subsection",
    "label": "sec:q11",
-   "number": "7.2",
-   "section": "7"
+   "number": "8.2",
+   "section": "8"
   },
   "thm-q11": {
    "kind": "theorem",
    "label": "thm:q11",
-   "number": "7.2",
-   "section": "7"
+   "number": "8.2",
+   "section": "8"
+  },
+  "sec-q16": {
+   "kind": "subsection",
+   "label": "sec:q16",
+   "number": "8.3",
+   "section": "8"
+  },
+  "thm-q16": {
+   "kind": "theorem",
+   "label": "thm:q16",
+   "number": "8.3",
+   "section": "8"
+  },
+  "sec-integral": {
+   "kind": "section",
+   "label": "sec:integral",
+   "number": "9",
+   "section": "9"
+  },
+  "sec-q27": {
+   "kind": "subsection",
+   "label": "sec:q27",
+   "number": "9.1",
+   "section": "9"
+  },
+  "thm-q27": {
+   "kind": "theorem",
+   "label": "thm:q27",
+   "number": "9.1",
+   "section": "9"
+  },
+  "eq-q27test": {
+   "kind": "equation",
+   "label": "eq:q27test",
+   "number": "(14)",
+   "section": "9"
+  },
+  "sec-q39": {
+   "kind": "subsection",
+   "label": "sec:q39",
+   "number": "9.2",
+   "section": "9"
+  },
+  "eq-q39units": {
+   "kind": "equation",
+   "label": "eq:q39units",
+   "number": "(15)",
+   "section": "9"
+  },
+  "prop-q39units": {
+   "kind": "proposition",
+   "label": "prop:q39units",
+   "number": "9.2",
+   "section": "9"
+  },
+  "thm-q39": {
+   "kind": "theorem",
+   "label": "thm:q39",
+   "number": "9.3",
+   "section": "9"
   },
   "sec-fields": {
    "kind": "section",
    "label": "sec:fields",
-   "number": "8",
-   "section": "8"
+   "number": "10",
+   "section": "10"
   },
   "sec-q1": {
    "kind": "subsection",
    "label": "sec:q1",
-   "number": "8.1",
-   "section": "8"
+   "number": "10.1",
+   "section": "10"
   },
   "thm-q1": {
    "kind": "theorem",
    "label": "thm:q1",
-   "number": "8.1",
-   "section": "8"
+   "number": "10.1",
+   "section": "10"
   },
   "eq-perturbation-lower-bound": {
    "kind": "equation",
    "label": "eq:perturbation-lower-bound",
-   "number": "(11)",
-   "section": "8"
+   "number": "(16)",
+   "section": "10"
   },
   "shared-tame-substitution": {
    "kind": "subsection",
    "label": "shared:tame-substitution",
-   "number": "8.2",
-   "section": "8"
+   "number": "10.2",
+   "section": "10"
   },
   "prop-escaping-automorphism": {
    "kind": "proposition",
    "label": "prop:escaping-automorphism",
-   "number": "8.2",
-   "section": "8"
+   "number": "10.2",
+   "section": "10"
   },
   "sec-q23": {
    "kind": "subsection",
    "label": "sec:q23",
-   "number": "8.3",
-   "section": "8"
+   "number": "10.3",
+   "section": "10"
   },
   "thm-q23": {
    "kind": "theorem",
    "label": "thm:q23",
-   "number": "8.3",
-   "section": "8"
+   "number": "10.3",
+   "section": "10"
   },
   "sec-q36": {
    "kind": "subsection",
    "label": "sec:q36",
-   "number": "8.4",
-   "section": "8"
+   "number": "10.4",
+   "section": "10"
   },
   "thm-q36": {
    "kind": "theorem",
    "label": "thm:q36",
-   "number": "8.4",
-   "section": "8"
+   "number": "10.4",
+   "section": "10"
+  },
+  "prop-q36test": {
+   "kind": "proposition",
+   "label": "prop:q36test",
+   "number": "10.5",
+   "section": "10"
+  },
+  "sec-coherence": {
+   "kind": "section",
+   "label": "sec:coherence",
+   "number": "11",
+   "section": "11"
+  },
+  "sec-q15": {
+   "kind": "subsection",
+   "label": "sec:q15",
+   "number": "11.1",
+   "section": "11"
+  },
+  "thm-q15": {
+   "kind": "theorem",
+   "label": "thm:q15",
+   "number": "11.1",
+   "section": "11"
+  },
+  "sec-q30": {
+   "kind": "subsection",
+   "label": "sec:q30",
+   "number": "11.2",
+   "section": "11"
+  },
+  "thm-q30": {
+   "kind": "theorem",
+   "label": "thm:q30",
+   "number": "11.2",
+   "section": "11"
+  },
+  "rem-q30uniform": {
+   "kind": "remark",
+   "label": "rem:q30uniform",
+   "number": "11.3",
+   "section": "11"
   },
   "sec-q37": {
    "kind": "subsection",
    "label": "sec:q37",
-   "number": "8.5",
-   "section": "8"
+   "number": "11.3",
+   "section": "11"
   },
   "thm-q37": {
    "kind": "theorem",
    "label": "thm:q37",
-   "number": "8.5",
-   "section": "8"
+   "number": "11.4",
+   "section": "11"
+  },
+  "prop-q37finite": {
+   "kind": "proposition",
+   "label": "prop:q37finite",
+   "number": "11.5",
+   "section": "11"
   }
  }
 }

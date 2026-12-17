@@ -19,9 +19,10 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \setlength{\emergencystretch}{2em}
+\renewcommand{\labelenumi}{(\arabic{enumi})}
 \hypersetup{pdftitle={Uniformity, perfectoidness, and questions from the Nonarchimedean Scottish Book},pdfsubject={Perfectoid rings, adic spaces and the Nonarchimedean Scottish Book}}
 \title{Uniformity, perfectoidness, and questions from the Nonarchimedean Scottish Book}
-\date{Research draft\quad 14 December 2026}
+\date{Research draft\quad 17 December 2026}
 \begin{document}
 \maketitle
 \vspace{-1.5em}
@@ -35,11 +36,12 @@ over $\mathbb C_p$ which is not perfectoid, although its adic spectrum is the
 union of two affinoid perfectoid rational subsets. We also give uniform
 counterexamples in both characteristics; these are not sheafy.
 
-We then answer further questions from the same list, on stable uniformity and
-sheafiness, module finiteness under tilting, rational localization of perfectoid
-rings, morphisms with perfectoid fibres, affinoid and rigid spaces, uniform
-Banach fields, endomorphisms of completed algebraic closures, and excellence of
-Tate algebras. The main results have been formalized in Lean.
+We then treat further questions from the same list. They concern stable uniformity and
+sheafiness, perfectoid rings and seminormalization, morphisms with perfectoid fibres,
+perfectoid limits of towers, affinoid and rigid spaces, finite quotients of diamonds,
+torsion in integral cohomology, uniform Banach fields, endomorphisms of completed algebraic
+closures, coherence of rings of Witt vectors, noetherian stalks, and excellence of Tate
+algebras. The main results have been formalized in Lean.
 \end{abstract}
 \section{Introduction}\label{sec:introduction}
 
@@ -73,58 +75,75 @@ Theorem~\ref{thm:q2stable} is a more precise statement. Section~\ref{sec:q2} giv
 the proof, and discusses the other hypotheses on $A$ that have been considered.
 
 \subsection{Further questions}\label{sec:intro-further}
-The rest of the paper answers other questions from the list, grouped by subject.
+The rest of the paper treats other questions from the list, grouped by subject.
 We number questions as in \cite{Scottish}.
 \begin{itemize}
 \item Section~\ref{sec:stable}, on stable uniformity and sheafiness. Uniform
 sheafy Tate rings need not be stably uniform (Question~7, due to
-Birkbeck--Torzewski \cite{BT}). Stable uniformity is not preserved by the
-Witt-vector construction of Question~5, nor by finite \'etale morphisms of Huber
-pairs (Question~9). A Tate pair cannot always be replaced by a stably uniform one
-with the same spectrum and completed residue fields (Question~35). The completed
-tensor product of a perfectoid algebra with an affinoid algebra is sheafy
-(Question~32).
+Birkbeck--Torzewski \cite{BT}), even if they are strongly noetherian. Stable uniformity is
+not preserved by the Witt-vector construction of Question~5. It is preserved by finite
+\'etale morphisms of Tate rings, but not by those of general Huber pairs (Question~9). A Tate
+pair cannot always be replaced by a stably uniform one with the same spectrum and completed
+residue fields (Question~35). The completed tensor product of a perfectoid algebra with an
+affinoid algebra is sheafy (Question~32), and so is the ring of Witt vectors of a perfect ring
+which is complete for a principal ideal (Question~33, due to Z.~Liu \cite{LiuAinf} for
+perfectoid pairs).
 \item Section~\ref{sec:perfectoid}, on perfectoid rings. Module finiteness of a
-morphism is equivalent to module finiteness of its tilt (Question~22). A rational
-localization of a perfectoid ring can kill an element for which multiplication on
+morphism is equivalent to module finiteness of its tilt (Question~22). The seminormalization of
+a finite algebra over a perfectoid ring has a perfectoid uniform completion (Question~20). A
+rational localization of a perfectoid ring can kill an element for which multiplication on
 the ring is an isometry; in particular it need not be flat (Questions~24 and~28).
 \item Section~\ref{sec:conductor}, on morphisms with perfectoid fibres. Uniformity
 and perfectoid fibres over a perfectoid base do not imply that the source is
 perfectoid (Question~34), and perfectoid limits of the fibres of a tower do not
 give a perfectoid limit of the tower (Question~40).
-\item Section~\ref{sec:spaces}, on affinoid and rigid spaces. There is a
+\item Section~\ref{sec:towers}, on perfectoid limits of towers. The limit of a finite \'etale
+tower over a perfectoid field can be sheafy with perfectoid residue fields without being a
+perfectoid space (Question~21). For a finite endomorphism of an affinoid space, the canonical
+reduction determines whether the inverse limit is perfectoid (Question~25). For the tower of a
+$\Zp$-local system we give a criterion in terms of traces (Question~18).
+\item Section~\ref{sec:spaces}, on affinoid spaces, rigid spaces and diamonds. There is a
 quasicompact perfectoid space which is not affinoid, although every quasicoherent
 module on it is flasque (Question~26). Open immersions of rigid spaces are not
-preserved by extension of the ground field (Question~11).
-\item Section~\ref{sec:fields}, on fields and excellence. The topology of a uniform
+preserved by extension of the ground field (Question~11). A diamond with an action of a group of
+order two need not have a categorical quotient (Question~16).
+\item Section~\ref{sec:integral}, on the torsion in the cohomology of $\cO^+$. For a seminormal
+stably uniform Tate ring the torsion in $H^1$ can be unbounded (Question~27). For affinoid
+algebras, boundedness of the torsion in a range of degrees can be described in terms of the
+ring alone (Question~39).
+\item Section~\ref{sec:fields}, on fields. The topology of a uniform
 Banach field is defined by a multiplicative norm (Question~1). We construct
 automorphisms of the completed algebraic closure of $\Fp((t))$ which move $t$ out of
-the completed tame closure, and study which endomorphisms are surjective
-(Questions~23 and~36). A one-variable Tate algebra over an excellent, strongly
-noetherian Tate ring need not be excellent (Question~37).
+the completed tame closure, and determine which continuous endomorphisms are surjective
+(Questions~23 and~36).
+\item Section~\ref{sec:coherence}, on coherence, stalks and excellence. We determine the perfect
+valuation rings whose rings of Witt vectors are coherent (Question~15). A strongly noetherian Tate
+ring can have nonnoetherian stalks (Question~30), and a one-variable Tate algebra over an
+excellent, strongly noetherian Tate ring need not be excellent (Question~37).
 \end{itemize}
 Each question is followed by what was known before, our result, and a proof or a
 sketch of one. When only a sketch is given, the estimates we omit are in the notes
 accompanying the formalization \cite{SBNotes}.
 
-In some cases our answer concerns only part of the question. The counterexample to
-Question~9 is not Tate, Question~22 is answered for perfectoid Tate rings, and
-Question~32 for strict affinoid algebras. For Questions~34 and~40 the fibre at $x$ is
+Some of our answers concern only part of a question. For Question~16 we have examples, but no
+criterion. The criterion for Question~18 is not expressed in terms of the local system itself, the
+criterion for Question~25 is for affinoid spaces, and the one for Question~39 is a version of
+\v{C}ech cohomology. The example for Question~21 has characteristic~$p$, and those for Questions~34
+and~40 have odd characteristic. For Questions~34 and~40 the fibre at $x$ is
 formed over the completed residue field with its full valuation ring, as explained
 in Section~\ref{sec:q34}.
 
 \subsection{Other work on the list}\label{sec:related}
-Zavyalov answered Question~31 \cite{Zavyalov}, and Z.~Liu proved that
-$A_{\mathrm{inf}}(R^+)$ is sheafy for an analytic perfectoid pair $(R,R^+)$ of
-characteristic $p$, the setting of Question~33
-\cite[Theorem~1.1]{LiuAinf}. Torti's theorem on normal affinoids in
-characteristic zero partially addresses Questions~27 and 39 \cite{Torti}.
-For Question~18, He and Qiu--Yu study perfectoidness of towers and torsors
+Zavyalov answered Question~31 \cite{Zavyalov}. Some of the questions treated here had been
+answered at least in part: Question~33 by Z.~Liu \cite{LiuAinf}, and Question~15, when the fraction
+field is complete, by Wang \cite{Wang}. Torti's theorem on normal affinoids in
+characteristic zero gives positive cases for Questions~27 and 39 \cite{Torti}.
+For Question~18, T.~He and Qiu--Yu study perfectoidness of towers and torsors
 through Sen operators \cite{HeSen,QiuYu}. Ishizuka and Navarro Chafloque
 study perfectoidizations of finite algebras over a perfectoid ring, a
 subject close to Question~20 \cite{IshizukaNavarro}. Fu and Sun show that
 a finite quotient of a sousperfectoid adic space need not be adic
-\cite{FuSun}. We do not treat these questions.
+\cite{FuSun}.
 
 \subsection{Formal verification}\label{sec:lean}
 The main theorems, except Theorem~\ref{thm:q7}, which is proved in \cite{BT}, have been
@@ -136,12 +155,17 @@ differ from the formal proofs in the following places.
 surjective on $A^\circ/p$, using a variant of the same construction; see
 Remark~\ref{rem:q2lean}. The proof by tilting in Section~\ref{sec:q2proof} has not
 been formalized.
-\item In Question~11, the formal statement concerns a union of Laurent domains in a
-bidisc. The comparison with classical rigid spaces is explained in
-Section~\ref{sec:q11}.
+\item In Question~7, Theorem~\ref{thm:q7noeth} has been formalized for $p=2$.
+\item In Questions~11 and~16, rigid spaces and diamonds are defined as sheaves on categories of
+affinoid spaces. The comparison with other definitions is explained in
+\cite[notes/Problem11Lean.md, notes/review/Problem16.md]{SBNotes}.
 \item In Question~28, the formal proof uses a larger ring than the two-variable
 example given here.
+\item In Question~39, the condition in Theorem~\ref{thm:q39} is written out in terms of
+\v{C}ech cochains.
 \end{itemize}
+Some statements made outside the numbered theorems and propositions are proved only in the notes. We
+say so where this is the case.
 
 \subsection{Conventions}\label{sec:conventions}
 Rings are commutative with identity. Completions are separated, and $p$ is a prime.
@@ -282,7 +306,9 @@ There are also positive results in mixed characteristic. If $(A,A^+)$ is sheafy 
 the tilt of the perfectoid space $\Spa(A,A^+)$ is affinoid perfectoid, then $A$ is
 perfectoid \cite[Proposition~3.4.10]{KL2}. The same holds if $\Spa(A,A^+)$ is an affinoid
 subdomain of an affinoid perfectoid space, as Kedlaya observes in the comments on the
-question \cite{Scottish}.
+question \cite{Scottish}. T.~He proves that perfectoidness is local for algebras whose spectra
+are inverse limits of semistable affine schemes, for example over $\overline{\mathbb Z}_p$
+\cite{HePurity}.
 
 \begin{proposition}[Buzzard--Verberkmoes, Kedlaya--Liu]\label{prop:q2charp}
 Let $(A,A^+)$ be a complete sheafy Tate Huber pair of characteristic $p$. If
@@ -537,7 +563,7 @@ perfectoid. For spectral norms and a cover by two rational subsets as above,
 it is enough that every $x\in D$ lifts to an element of $B\oplus C$ of norm at most $M\|x\|$,
 for some $M<p^{p/(p-1)}$. The constant in Step~1 is $|c|^{-1}=p^{1+s/p}$, which approaches
 $p^{p/(p-1)}$ as $s$ approaches $p/(p-1)$. See
-\cite[\texttt{notes/Problem2Sheafy.md}]{SBNotes}, and \cite[Remark~3.6.27]{KL} for the
+\cite[notes/Problem2Sheafy.md]{SBNotes}, and \cite[Remark~3.6.27]{KL} for the
 role of such constants. This remark has not been formalized.
 \end{remark}
 \begin{remark}\label{rem:q2lean}
@@ -545,7 +571,7 @@ The formal proof does not use the tilts. It changes the
 coordinates $W_i$ directly in characteristic zero, by compatible systems of units analogous
 to \eqref{eq:q2twist}. It then produces $a\in A^\circ$ for which there are no
 $b,y\in A^\circ$ with $b^p\equiv a$ and $y^p\equiv b$ modulo $p$. Hence Frobenius is not
-surjective on $A^\circ/p$ \cite[\texttt{notes/Problem2Lean.md}]{SBNotes}. The argument includes $p=2$.
+surjective on $A^\circ/p$ \cite[notes/Problem2Lean.md]{SBNotes}. The argument includes $p=2$.
 Proposition~\ref{prop:exact-square} is formalized when $B$, $C$ and $D$ are perfectoid.
 \end{remark}
 
@@ -593,7 +619,7 @@ In characteristic $p$ the ring is not sheafy by Proposition~\ref{prop:q2charp}. 
 characteristic one finds $f,g\in A$ such that $g$ does not divide $f$ in $A$, while on each member
 of the cover either $g$ is invertible or $f=0$. The quotients $f/g$ are compatible sections which do
 not come from a global section. The details are in
-\cite[\texttt{PROOF.md}, \texttt{notes/MixedGluingLean.md}]{SBNotes}.
+\cite[PROOF.md, notes/MixedGluingLean.md]{SBNotes}.
 \end{proof}
 
 \section{Stable uniformity and sheafiness}\label{sec:stable}
@@ -625,6 +651,40 @@ A rational subset is defined over a noetherian subring in finitely many variable
 sections can be glued coefficientwise with bounded norm. On one rational subset the weights
 give power-bounded elements with no common bound. The localization embeds in a
 power series ring which is a domain.
+\end{proof}
+The list records that the question was open even for strongly noetherian rings
+\cite[Question~7]{Scottish}. The answer is no in this case too.
+\begin{theorem}\label{thm:q7noeth}
+For every prime $p$ there is a complete uniform Tate domain $A$ of characteristic $p$ which
+has a noetherian ring of definition, and which has a rational localization containing a
+nonzero nilpotent element. In particular $A$ is strongly noetherian and sheafy, but it is
+not stably uniform.
+\end{theorem}
+\begin{proof}
+Let $k=\Fp(u_0,u_1,\ldots)$, and let $D_i$ act on $k[[X]]$ by applying
+$\partial/\partial u_i$ to the coefficients. Put
+\[
+ S=\{f\in k[[X]]:\ D_if=0\text{ for all sufficiently large }i\},\qquad
+ g=\sum_{i\ge0}u_iX^{i+1},\qquad R=S[g].
+\]
+If $a\ne0$ and $ac$ belong to $S$ for some $c\in k[[X]]$, then $c\in S$ by the Leibniz rule.
+Hence $S$ is a discrete valuation ring with uniformizer $X$ and residue field $k$. Moreover
+$g^p\in S$, but $g\notin\operatorname{Frac}(S)$, because $D_ig=X^{i+1}\ne0$ for all $i$.
+So $R$ is a noetherian domain, free over $S$ with basis $1,g,\ldots,g^{p-1}$, and
+$R/XR=k[\epsilon]/(\epsilon^p)$, where $\epsilon$ is the image of $g$.
+
+Let $A=R[[\pi]][1/\pi]$, with ring of definition $R[[\pi]]$. The $\pi$-adic norm on $A$ is
+multiplicative, since $R$ is a domain, so $A$ is uniform. Since $R[[\pi]]$ is noetherian,
+$A$ is strongly noetherian, and it is sheafy by \cite[Theorem~2.2]{Huber}. On the rational
+subset $|X|\le|\pi|$ the series $h=\sum_iu_iX^{i+1}$ converges. For every $n$ we have
+\[
+ \Bigl(g-\sum_{i<n}u_iX^{i+1}\Bigr)^p\in X^{p(n+1)}S,
+\]
+and therefore $(g-h)^p=0$. Reduction modulo $X$ defines a continuous map
+$A\to k((\pi))[\epsilon]/(\epsilon^p)$. It sends $X$ to $0$, so it extends to the rational
+localization, and it sends $g-h$ to $\epsilon$. Hence $g-h\ne0$. In a uniform Hausdorff Tate
+ring every nilpotent element is zero, because its multiples by all powers of a
+topologically nilpotent unit are power-bounded. So the localization is not uniform.
 \end{proof}
 
 \subsection{Question 5: an extension by Witt vectors}\label{sec:q5}
@@ -672,7 +732,7 @@ the localization into $W(K^\circ)$; here
 $K=\widehat{\overline{\Fp((t))}}$. Its value on $v_i$ is $p^{-(i+1)}$.
 Thus \eqref{eq:uniform-bound} fails.
 The compatibility with tensor products and completions is checked in
-\cite[\texttt{notes/Problem5Lean.md}]{SBNotes}.
+\cite[notes/Problem5Lean.md]{SBNotes}.
 \end{proof}
 
 \subsection{Question 9: finite \'{e}tale morphisms}\label{sec:q9}
@@ -704,10 +764,49 @@ After tensoring with $\mathbb C$ we can localize at $(u-iv)/2=X$. The summands
 $M[\pi]/\pi^jM[\pi]$ of $N$, for $j$ arbitrarily large, give elements of square zero in the
 rational localization at $|\pi|\le|X|$. These are power-bounded, but have no common bound.
 Completion preserves the finite free \'{e}tale morphism and these computations
-\cite[\texttt{notes/Problem9Lean.md}]{SBNotes}.
+\cite[notes/Problem9Lean.md]{SBNotes}.
 \end{proof}
-In this example the adic spectrum has nonanalytic points. The question for Tate rings is not
-answered by it.
+In this example the adic spectrum has nonanalytic points. A Huber ring is \emph{analytic} if
+its topologically nilpotent elements generate the unit ideal; Tate rings have this property.
+For analytic rings the answer is yes.
+\begin{theorem}\label{thm:q9analytic}
+Let $(A,A^+)\to(B,B^+)$ be a finite \'etale morphism of complete Huber pairs.
+\begin{enumerate}
+\item If $A$ is analytic and $(A,A^+)$ is stably uniform, then $(B,B^+)$ is stably uniform.
+\item If $B$ is faithfully flat over $A$ and $(B,B^+)$ is stably uniform, then $(A,A^+)$ is
+stably uniform.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Sketch of proof]
+For (2), note that $B$ is a faithfully flat finite projective $A$-module, so $A\to B$ has an
+$A$-linear retraction. It induces continuous retractions on the completed rational
+localizations. Hence these have the subspace topology from the corresponding localizations
+of $B$, and they are uniform.
+
+We turn to (1). Working locally, we may suppose that $A$ is a Tate ring. Then $B$ is uniform
+\cite[Proposition~2.8.16]{KL}, but we have to consider rational subsets of $\Spa(B,B^+)$
+which do not come from $\Spa(A,A^+)$. The main step is the following. Let $R$ be a complete uniform
+Tate ring, let $P\in R^\circ[T]$ be a polynomial with some coefficient equal to $1$, and let
+$b\in R$ satisfy $P(b)=0$ and $P'(b)\in R^\times$. Then multiplication by $T-b$ on
+$R\langle T\rangle$ is injective with closed image, and $R\langle T\rangle/(T-b)$ is
+uniform. The proof gives an explicit exponent for \eqref{eq:uniform-bound}: multiplication
+by $P$ has a left inverse with coefficients in $R^\circ$ on the polynomials of degree less
+than $N$, for every $N$, and one can write $P=(T-b)Q$ with $Q(b)=P'(b)$ invertible.
+
+Consider now a rational subset $\{|f_i|\le|g|\ne0\}$ of $\Spa(B,B^+)$. Its ring of functions
+is obtained from $B$ by adjoining successively a variable $X$ with $gX=q$, for a small unit
+$q$ of $A$, and variables $T_i$ with $gT_i=f_i$. Near a given point of $\Spa(A,A^+)$ we
+change $g$ and the $f_i$ by small multiples of an element of $B$ which separates the points of the
+fibre. After a change of variables every one of these equations then has the form $T=b$,
+where $b$ is as in the main step: for $P$ we take a polynomial over $A$ which kills $b$,
+divided by its coefficient of largest absolute value, and $P'(b)$ is invertible near the given
+point since $b$ separates the points of the fibre. So the successive quotients are uniform
+locally on $\Spa(A,A^+)$. Since $A$ is stably uniform, the sequences of Laurent covers of rational
+subsets of $\Spa(A,A^+)$ are exact, and they remain exact after tensoring with $B$. As in the
+proof of Proposition~\ref{prop:exact-square}, the quotients over the members of a cover glue
+to the quotient over $B$, which is therefore uniform
+\cite[notes/Problem9Tate.md]{SBNotes}.
+\end{proof}
 
 \subsection{Question 35: replacing a Tate ring by a stably uniform one}\label{sec:q35}
 
@@ -737,7 +836,7 @@ zeros along Gauss radii, bounds the difference of the two values of
 $\pi^Nz_i$ at the origins by $\rho^{2(i+1)}$.
 Its explicit value is $\rho^{N+i+1}$.
 Taking $i=N$ gives $\rho^{2N+1}\leq\rho^{2N+2}$, a contradiction
-\cite[\texttt{notes/Problem35Lean.md}]{SBNotes}.
+\cite[notes/Problem35Lean.md]{SBNotes}.
 \end{proof}
 
 \subsection{Question 32: tensor products with affinoid algebras}\label{sec:q32}
@@ -749,12 +848,13 @@ For seminormal $B$, weak sousperfectoidness supplies the known positive
 case \cite{HK,Scottish}. In general a completed tensor product of sheafy
 Huber rings is not known to be sheafy \cite[Section~2.4]{KedAWS}.
 \begin{theorem}\label{thm:q32}
-Let $K$ be a perfectoid field, $A$ a perfectoid $K$-algebra, and
-$B=K\langle X_1,\ldots,X_n\rangle/J$ a strict affinoid algebra, with $J$ an arbitrary ideal. Then
+Let $K$ be a perfectoid field, $A$ a perfectoid $K$-algebra, and $B$ an affinoid $K$-algebra, that
+is, a quotient of $K\langle r_1^{-1}X_1,\ldots,r_n^{-1}X_n\rangle$ for some real numbers $r_i>0$. Then
 $A\widehat\otimes_KB$ is sheafy, for every ring of integral elements.
 \end{theorem}
 \begin{proof}[Sketch of proof]
-Put $T_n=K\langle X_1,\ldots,X_n\rangle$ and
+Suppose first that $B=K\langle X_1,\ldots,X_n\rangle/J$ is strict. The ideal $J$ is arbitrary, and
+need not be radical. Put $T_n=K\langle X_1,\ldots,X_n\rangle$ and
 $C=A\widehat\otimes_K T_n$. The relative polydisc $C$ is a continuous
 module summand of its perfectoid extension obtained by adjoining all
 $p$-power roots of the variables; projection retains integral exponents.
@@ -802,7 +902,72 @@ a closed embedding on $N$, proving both parts of
 
 Consequently $A\widehat\otimes_K B=C/JC$, and its rational localizations are
 the quotients $D/JD$. The \v{C}ech sequence of a Laurent cover for $C$ stays exact after tensoring with
-$T_n/J$, since its last term is flat over $T_n$. Hence $C/JC$ is sheafy by \cite[Proposition~2.4.21]{KL}. The ideal $J$ need not be radical.
+$T_n/J$, since its last term is flat over $T_n$. Hence $C/JC$ is sheafy by \cite[Proposition~2.4.21]{KL}.
+
+Suppose finally that the radii $r_i$ are arbitrary. Choose real numbers $s_1,\ldots,s_m>0$
+whose logarithms form a basis of the $\mathbb Q$-vector space generated by the $\log r_i$
+modulo $\mathbb Q\log|K^\times|$. Let $L$ be the field of series
+$\sum_{q\in\mathbb Q^m}a_qZ^q$ with $a_q\in K$ and
+$|a_q|s_1^{q_1}\cdots s_m^{q_m}\to0$. One checks that $L$ is a perfectoid field, that
+$A\widehat\otimes_KL$ is a perfectoid $L$-algebra, and that $B\widehat\otimes_KL$ is a strict affinoid
+$L$-algebra. By the strict case the ring
+\[
+ (A\widehat\otimes_KL)\widehat\otimes_L(B\widehat\otimes_KL)
+   \cong(A\widehat\otimes_KB)\widehat\otimes_KL
+\]
+is sheafy. Taking the coefficient of $Z^0$ defines a continuous retraction of this ring onto
+$A\widehat\otimes_KB$, linear over $A\widehat\otimes_KB$. It extends to the completed rational
+localizations, so the sheaf property descends
+\cite[notes/Problem32Radii.md]{SBNotes}.
+\end{proof}
+
+\subsection{Question 33: Witt vectors}\label{sec:q33}
+\begin{question}[Kedlaya]
+Let $(R,R^+)$ be a perfectoid Huber pair of characteristic $p$, and let $x$ be a
+topologically nilpotent unit of $R$. Is $W(R^+)$, with the $(p,[x])$-adic topology, a sheafy
+Huber ring?
+\end{question}
+The structure presheaf is a sheaf away from the zero locus of $(p,[x])$
+\cite[Question~33]{Scottish}. Z.~Liu proved that the answer is yes, and that the structure
+sheaf is acyclic \cite[Theorem~1.1]{LiuAinf}. We give another proof that $W(R^+)$ is sheafy.
+It applies to more general rings.
+\begin{theorem}\label{thm:q33}
+Let $S$ be a perfect ring of characteristic $p$ which is complete and separated for the
+$x$-adic topology, for some $x\in S$. Then $W(S)$, with the $(p,[x])$-adic topology, is
+sheafy, for every ring of integral elements.
+\end{theorem}
+\begin{proof}[Sketch of proof]
+Put $A=W(S)$ and $I=(p,[x])$. We construct a perfectoid Tate ring $C$ with a topologically
+nilpotent unit $t$, a continuous homomorphism $A\to C^\circ$ and an $A$-linear retraction
+$\lambda:C\to A$ such that
+\begin{equation}\label{eq:q33retraction}
+ IC^\circ\subset tC^\circ,\qquad \lambda(t^{m+1}C^\circ)\subset I^m\quad(m\ge0).
+\end{equation}
+Put $G=\mathbb Z[1/p]$, and for $a\in S$ let $v(a)$ be the supremum of the $q\in G_{\ge0}$
+with $a\in x^qS$. Adjoin to $A$ all $p$-power roots of $p$, and an invertible variable $t$ with
+all its $p$-power roots. Every element $z$ of this ring can be written uniquely as a sum of terms
+$p^\alpha t^s[a_{\alpha,s}]$ with $\alpha\in G_{\ge0}$, $s\in G$ and $a_{\alpha,s}\in S$. Put
+\[
+ w(z)=\min_{\alpha,s}\bigl(\alpha+s+v(a_{\alpha,s})\bigr).
+\]
+One checks that $w(y+z)\ge\min(w(y),w(z))$, $w(yz)\ge w(y)+w(z)$ and $w(z^p)=p\,w(z)$. Let $C$
+be the completion for the norm $e^{-w}$. Then $C$ is uniform, and $C^\circ$ is its unit ball.
+Dividing the exponents $\alpha$ and $s$ by $p$ and taking $p$-th roots of the
+$a_{\alpha,s}$, we see that every element of $C^\circ$ is a $p$-th power modulo $t$.
+As $t$ divides $p$, the ring $C$ is perfectoid. Let $\lambda$ retain the terms with $s=0$ and
+$\alpha\in\mathbb Z$. If $w(z)\ge m+1$ and $n<m$, then $a_{n,0}$ is divisible by $x^{m-n}$, which
+gives \eqref{eq:q33retraction}.
+
+Let $U_0\subset\Spa(A,A^+)$ be a rational subset, covered by rational subsets
+$U_i=\{|f_{ij}|\le|g_i|\ne0\text{ for all }j\}$. For $N\ge1$ let $V_i$ be the rational subset of
+$\Spa(C,C^\circ)$ defined by the same inequalities together with $|t^N|\le|g_i|$. By
+quasicompactness, the sets $V_0\cap V_i$ cover $V_0$ if $N$ is large. Moreover
+$I^N\subset(g_i,f_{ij})_j$ for $N$ large, and then \eqref{eq:q33retraction} shows that
+$\lambda$ extends to continuous maps from the functions on the $V_i$ and on their
+intersections to the functions on the $U_i$ and on their intersections. Thus the augmented
+\v{C}ech complex of the cover of $U_0$ is a direct summand of that of the cover of $V_0$, as a
+complex of topological groups. Since $C$ is sheafy, the sheaf property holds for the second
+cover, and hence for the first \cite[notes/Problem33.md]{SBNotes}.
 \end{proof}
 
 \section{Perfectoid rings}\label{sec:perfectoid}
@@ -860,7 +1025,124 @@ This congruence is equivalent to $i-v_i\in tB^{\flat\circ}$.
 This approximation, with coefficients bounded independently of $i$, proves the converse by
 Lemma~\ref{lem:bounded-generation}.
 \end{proof}
-We do not consider the analogous statement for integral perfectoid rings.
+The same equivalence holds for integral perfectoid rings, in the sense of
+\cite[Definition~3.5]{BMS}, and is easier to prove. For such a ring $A$ write
+$A^\flat=\varprojlim_{x\mapsto x^p}A/p$.
+\begin{proposition}\label{prop:q22integral}
+Let $f:A\to B$ be a homomorphism of integral perfectoid rings. Then $B$ can be generated by
+$r$ elements as an $A$-module if and only if $B^\flat$ can be generated by $r$ elements as an
+$A^\flat$-module, and if and only if $W(B^\flat)$ can be generated by $r$ elements as a
+$W(A^\flat)$-module.
+\end{proposition}
+\begin{proof}
+Since $A$ and $B$ are $p$-adically complete, a finite family in $B$ generates $B$ over $A$ if
+and only if its image generates $B/p$ over $A/p$, by the complete version of Nakayama's
+lemma. The kernel of Fontaine's map $\theta:W(A^\flat)\to A$ is generated by an element
+$\xi$, whose image generates the kernel of $W(B^\flat)\to B$. Let $t\in A^\flat$ be the
+image of $\xi$ modulo $p$. Then $A^\flat$ and $B^\flat$ are $t$-adically complete, with
+$A^\flat/t\cong A/p$ and $B^\flat/t\cong B/p$, and the same argument applies to $B^\flat$ over
+$A^\flat$. Finally, it applies to $W(B^\flat)$ over $W(A^\flat)$ and reduction modulo $p$.
+\end{proof}
+
+\subsection{Question 20: seminormalization}\label{sec:q20}
+\begin{question}[Kedlaya]
+Let $A$ be a perfectoid ring and let $B$ be the seminormalization, in the sense of Swan, of a
+finite $A$-algebra. Is the completion of $B$, or at least its uniform completion, perfectoid?
+\end{question}
+A ring $B$ is \emph{seminormal} if for all $x,y\in B$ with $x^3=y^2$ there is $z\in B$ with
+$z^2=x$ and $z^3=y$ \cite{Swan}. Such a ring is reduced. The seminormalization of a ring $C$
+is the universal seminormal ring with a homomorphism from $C$, and it is integral over $C$.
+The list records no answer to the question. The perfectoidizations of finite algebras over a
+perfectoid ring, which are closely related, are studied in \cite{IshizukaNavarro}.
+
+Suppose that $A$ is a Tate ring. If $B$ is an integral $A$-algebra, let $B^+$ be the integral
+closure of $A^\circ$ in $B$. We give $B$ the topology with the neighbourhoods $\varpi^nB^+$ of
+zero, where $\varpi\in A^\circ$ is a topologically nilpotent unit of $A$. The completion of $B$
+for this topology is its uniform completion.
+\begin{theorem}\label{thm:q20}
+Let $B$ be a seminormal ring which is integral over a ring $A$.
+\begin{enumerate}
+\item If $A$ is a complete perfectoid Tate ring, then $B$ is uniform for the topology just
+defined, and its completion is a perfectoid Tate ring.
+\item If $A$ is an integral perfectoid ring, then the $p$-adic completion of $B$ is an integral
+perfectoid ring.
+\end{enumerate}
+\end{theorem}
+In particular the answer is yes for the uniform completion. If $A$ is a Tate ring, the other
+natural topology on $B$ is its topology as an $A$-module, that is, the finest topology for which
+$B$ is a topological $A$-module. For this topology the answer is no in general.
+\begin{proposition}\label{prop:q20module}
+For every prime $p$ there are complete perfectoid Tate rings $A$, of characteristic $p$ and of
+characteristic zero, with a reduced $A$-algebra $C$ which is free of rank two as an $A$-module,
+such that the completion of the seminormalization of $C$ for its topology as an $A$-module is
+not a Huber ring.
+\end{proposition}
+\begin{proof}[Sketch of proof of Theorem~\ref{thm:q20}]
+Consider (1), first in characteristic $p$. We show that $B$ is perfect. Frobenius is injective
+on $B$, since $B$ is reduced. Since $A$ is perfect, so are its residue fields, and hence so are
+those of $B$, which are algebraic over them. If $u^2=a^p$ and $u^3=b^p$ with $a,b\in B$, then
+$a^3=b^2$, and the element $z$ with $z^2=a$ and $z^3=b$ satisfies $z^p=u$. By descending
+induction, $u$ is a $p$-th power as soon as all sufficiently large powers of $u$ are $p$-th
+powers, and in particular as soon as $u^{np+1}$ is one for some $n$.
+
+Let $x\in B$, and suppose that the ideal $J=\{a\in B:a^px\in B^p\}$ is proper. Let
+$\mathfrak q$ be a minimal prime over $J$. Since the residue field at $\mathfrak q$ is perfect,
+there are $s\notin\mathfrak q$ and $v\in B$ with $y=s^px-v^p\in\mathfrak q$. There are also
+$t\notin\mathfrak q$ and $n\ge0$ with $ty^n\in J$, say $(ty^n)^px=z^p$. Then
+\[
+ \bigl(t^{np}(sz-ty^nv)\bigr)^p=(t^py)^{np+1},
+\]
+so $t^py=u^p$ for some $u\in B$, and $(ts)^px=(u+tv)^p$. Thus $ts\in J\subset\mathfrak q$, a
+contradiction. Hence $1\in J$ and $x$ is a $p$-th power. It follows that $B^+$ is perfect as
+well, and this gives the assertion in (1).
+
+In general, by adjoining all the roots of a monic polynomial satisfied by a given element, one
+reduces to the case where $B$ is the seminormalization of a reduced finite $A$-algebra $B_0$
+with an action of a finite group $G$ whose ring of invariants is $A$. It is then enough to
+construct a perfectoid Tate ring $P$ with an action of $G$ such that $P^G=A$, and a
+homomorphism of $A$-algebras $B_0\to P$. Let $b_1,\ldots,b_n$ generate $B_0$ as an $A$-module.
+Consider the minors of the matrix with entries $\sum_{g\in G}g(b_ib_j)$, including the empty
+minor, and multiply all of them by $p|G|$. If all of these products vanish, then $A$ has characteristic $p$. Otherwise let $d$ be
+a nonzero one of the largest possible size. Then $B_0[1/d]$ is finite \'etale over $A[1/d]$, and
+over each rational subset
+\[
+ |\varpi|^{n_{i+1}}\le|d|\le|\varpi|^{n_i}
+\]
+we obtain a perfectoid ring by almost purity \cite[Theorem~6.1]{ScholzeDiamonds}. Over the
+quotient of $A$ by the closure of $\sqrt{dA}$ we may suppose by induction that $P$ has been
+constructed. The ring $P$ over $A$ consists of bounded families of sections over these subsets
+which agree on overlaps and approach a section over the closed subset. To show that it is
+perfectoid, one chooses approximate $p$-th roots over each of the subsets, and corrects their
+differences on the overlaps by means of approximate $p$-power roots of $d$. The exponents $n_i$ are
+chosen to grow so fast that the corrections are uniformly small
+\cite[notes/Problem20CharP.md, notes/review/Problem20.md]{SBNotes}.
+
+For (2), suppose first that $p$ is a nonzerodivisor in $A$ and $B$, and choose $\pi\in A$ with
+$\pi^p$ equal to $p$ up to a unit. Apply (1) to $B[1/\pi]$ over $A[1/\pi]$, and let $L$ be the integral
+closure of $A[1/\pi]^\circ$ in $B[1/\pi]$. Then $B\subset L$. If $y\in L$, then all
+sufficiently large powers of $\pi y$ lie in $B$, and hence $\pi y\in B$, since $B$ is seminormal.
+Thus $\pi L\subset B$, and this allows one to pass from the surjectivity of Frobenius on $L/p$
+to that on $B/p$. In general let $J$ be the ideal of $p$-power torsion elements of $B$. Then the
+completion of $B$ is the fibre product of the completion $T$ of $B/J$ and the perfect ring
+$B/\sqrt{pB}$ over $T/\sqrt{pT}$, and so it is integral perfectoid
+\cite[notes/Problem20Adic.md]{SBNotes}.
+\end{proof}
+\begin{proof}[Sketch of proof of Proposition~\ref{prop:q20module}]
+Let $K$ be a perfectoid field, let $\pi\in K$ with $0<|\pi|<1$, and let $A$ be the ring of
+bounded sequences in $K$. Put $d=(\pi^i)_{i\ge0}$ and
+\[
+ C=\{(a,b)\in A^2:\ a-b\in dA\},\qquad S=\{(a,b)\in A^2:\ a-b\in\sqrt{dA}\}.
+\]
+Then $C$ is free with basis $1,(d,0)$, and $S$ is its seminormalization. For $n\ge0$ let
+$a_n\in A$ be the sequence whose $i$-th term is $\pi^{i/(n+1)}$ if $n+1$ divides $i$, and $0$
+otherwise. Then $a_n^{n+1}\in dA$, so $(a_n,0)\in S$. Suppose that zero has a countable basis of
+neighbourhoods in $S$. Then there are integers $c_n\ge0$ such that $\pi^{c_n}(a_n,0)$ tends to
+zero. But one can find a sequence $w$ in $K$, unbounded and with sparse support, such that
+$w\sqrt{dA}\subset A$ and such that, for every $n$, some term of $w\pi^{c_n}a_n$ is equal to
+$1$. The map $S\to A$ sending $(a,b)$ to $w(a-b)$ is $A$-linear, and hence continuous. This is a
+contradiction. So neither $S$ nor its completion is first countable, while every Huber ring is
+\cite[notes/Problem20Double.md]{SBNotes}.
+\end{proof}
 
 \subsection{Questions 24 and 28: rational localizations which are not flat}\label{sec:q28}
 \begin{question}
@@ -947,7 +1229,7 @@ larger bound controls the finitely many lower powers. Multiply these
 finitely many bounds and use \eqref{eq:conductor}.
 Since the corresponding localization of $D$ is uniform, so is that of $B$, first before
 completion and then after it. Details are in
-\cite[\texttt{notes/AdicFibresLean.md}]{SBNotes}.
+\cite[notes/AdicFibresLean.md]{SBNotes}.
 
 Stable uniformity implies sheafiness \cite{BV}. If $\Spa(B,B^\circ)$
 were a perfectoid space, then $B$ would be perfect by Proposition~\ref{prop:q2charp}. This is
@@ -985,7 +1267,7 @@ $0<r<q-1$. The map then factors through the constant term, and
 inverse Frobenius on $H(x)$ again gives compatible roots.
 These maps are continuous and preserve the rings of integral elements, so they induce an
 inverse to Frobenius on the completed pushout. Hence the pushout is perfectoid, and its adic
-spectrum is the fibre $Y_x$ \cite[\texttt{notes/AdicFibresLean.md}]{SBNotes}.
+spectrum is the fibre $Y_x$ \cite[notes/AdicFibresLean.md]{SBNotes}.
 By Proposition~\ref{prop:conductor}, $Y$ is not a perfectoid space. Finally $B/A\simeq UI$ as $A$-modules. Perfectness of $A$
 gives $I=I^2$; a nonzero proper idempotent ideal in a domain cannot
 be finitely generated. Thus $B$ is not finite over $A$.
@@ -993,7 +1275,7 @@ be finitely generated. Thus $B$ is not finite over $A$.
 On the other hand, if $A\to B$ is finite, $A$ is a characteristic-$p$
 perfectoid Tate ring and $B$ is complete and uniform, and all the
 fibres are perfectoid, then $B$ is perfectoid
-\cite[\texttt{notes/AdicFibresLean.md}]{SBNotes}.
+\cite[notes/AdicFibresLean.md]{SBNotes}.
 
 \subsection{Question 40: limits of towers}\label{sec:q40}
 \begin{question}
@@ -1030,12 +1312,238 @@ to an element of $B$. Since $U\notin B$, looking at the coefficient of $U$ gives
 \]
 Lift the image under $\sigma$ of the Gauss point to $V$. The valuation at this point shows that
 $y$ is not a limit of functions coming from $Y$, a contradiction. Details are in
-\cite[\texttt{notes/AdicFibresLean.md}]{SBNotes}.
+\cite[notes/AdicFibresLean.md]{SBNotes}.
 \end{proof}
-The transition maps here are isomorphisms. The example says nothing about the towers of abelian
-varieties which motivated the question.
+The transition maps here are isomorphisms, so the example says nothing about the towers of
+abelian varieties which motivated the question. For towers with good integral models there is
+a positive result.
+\begin{proposition}\label{prop:q40smooth}
+Let $R$ be an integral perfectoid ring in which $p$ is a nonzerodivisor, and let
+$B_0\to B_1\to\cdots$ be a sequence of smooth $R$-algebras such that $B_{i+1}$ is projective
+and faithfully flat as a $B_i$-module. Suppose that for all $i$ and $x\in B_i$ there is
+$j\ge i$ such that the image of $x$ in $B_j/p$ belongs to the $R$-subalgebra generated by the
+$p$-th powers. Then the tower of adic spaces attached to the rings $B_i[1/p]$, with the topology
+defined by $B_i$, has an affinoid perfectoid tilde-limit.
+\end{proposition}
+\begin{proof}[Sketch of proof]
+Put $B_\infty=\varinjlim B_i$. Every element of $R/p$ is a $p$-th power, so the hypothesis says
+that Frobenius is surjective on $B_\infty/p$. Choose $v\in R$ with $v^p$ equal to $p$ up to a
+unit. If $x\in B_i$ and $v^p$ divides $x^p$, then $v$ divides $x$. This holds in $R$, hence in
+polynomial rings over $R$, and it passes to \'etale algebras over these by flatness of the
+relative Frobenius map. It follows that the $p$-adic completion of $B_\infty$ is an integral
+perfectoid ring. The completion of $B_\infty[1/p]$ is therefore perfectoid, and one checks that its
+spectrum is the inverse limit of the tower. The maps $B_i\to B_\infty$ split as maps of
+$B_i$-modules. Hence the completions of the rings $B_i[1/p]$ are direct summands of a perfectoid
+ring, and they are stably uniform \cite[notes/Problem40GoodReduction.md]{SBNotes}.
+\end{proof}
+The notes contain a similar result for towers whose special fibres have nodes, and arguments which
+apply these results to multiplication by $p$ on abelian schemes over $R$, and on families of elliptic
+curves whose reduction type varies. The geometric part of those arguments has not been formalized
+and is still under review. We do not know the answer for general families of abelian varieties.
 
-\section{Affinoid and rigid spaces}\label{sec:spaces}
+\section{Perfectoid limits of towers}\label{sec:towers}
+In this section we consider sequences $A_0\to A_1\to\cdots$ of complete Tate rings, and ask when
+the completion of the direct limit is perfectoid.
+
+\subsection{Question 21: perfectoid residue fields}\label{sec:q21}
+\begin{question}[Kedlaya]
+Let $(A,A^+)$ be a Huber pair such that every point of $X=\Spa(A,A^+)$ has perfectoid residue
+field. Under what conditions is $X$ a perfectoid space, or $A$ a perfectoid ring?
+\end{question}
+Some condition is needed: for $p>2$ the ring $K\langle T^{1/p^\infty}\rangle[T^{1/2}]$ is stably
+uniform with perfectoid residue fields, but it is not perfectoid \cite[Question~4]{Scottish}.
+Kedlaya singles out the completed direct limits of finite \'etale towers of affinoid algebras
+over a perfectoid field as an important special case \cite[Question~21]{Scottish}. The next
+theorem shows that a condition is needed in this case too.
+\begin{theorem}\label{thm:q21}
+Let $K$ be a perfectoid field of characteristic $p$. There is a sequence
+$D_0\to D_1\to\cdots$ of finite \'etale maps of affinoid $K$-algebras, with completed direct
+limit $A$, such that $A$ is stably uniform, all the completed residue fields of
+$\Spa(A,A^\circ)$ are perfectoid, and $\Spa(A,A^\circ)$ is not a perfectoid space.
+\end{theorem}
+In particular $A$ is sheafy, and it is not perfectoid.
+\begin{proof}[Sketch of proof]
+Choose $s\in K$ with $0<|s|<1$, and put $c=s^p$ and $d=p+1$. Let $B_n=K\langle z_n\rangle$, and
+map $B_n$ to $B_{n+1}$ by $z_n=z_{n+1}^p-cz_{n+1}$. This map is finite \'etale, as the derivative
+of the polynomial is $-c$. Let $B$ be the completed direct limit of the $B_n$, and put
+\[
+ D_n=B_n[t]/(t^d-z_0),\qquad A=B[t]/(t^d-z_0).
+\]
+Since $c$ is a $p$-th power, the relation $z_n=z_{n+1}^p-cz_{n+1}$ shows by iteration that $z_n$
+is a $p$-th power in $B$. So $B$ is perfect, and hence perfectoid. Where $z_0\ne0$, the ring $A$
+is finite \'etale over $B$. Where $z_0=0$ we have $t=0$, and the residue fields of $A$ are residue
+fields of $B$. So all of them are perfectoid.
+
+Let $x$ be the point where $t$ and all the $z_n$ vanish. There is a continuous homomorphism
+$A\to K[\epsilon]/(\epsilon^2)$ with $z_n\mapsto0$ and $t\mapsto\epsilon$, and it extends to the
+ring of functions on every rational neighbourhood of $x$. As $\epsilon$ is not a $p$-th power,
+$t$ has no $p$-th root on any neighbourhood of $x$. So no neighbourhood of $x$ is affinoid
+perfectoid.
+
+It remains to show that $A$ is stably uniform. Let $B'$ be a completed rational localization
+of $B$. For $w=\sum_{i<d}w_it^i$ in $B'[t]/(t^d-z_0)$ we have
+\[
+ \operatorname{Tr}(t^{d-i}w)=d\,z_0w_i\qquad(0\le i<d),
+\]
+and traces of power-bounded elements are power-bounded. So $B'[t]/(t^d-z_0)$ is uniform if
+multiplication by $z_0$ is a homeomorphism from $B'$ onto its image. This is not automatic, by
+Theorem~\ref{thm:q28}. It holds here because the images of all the $z_n$ in $B/(z_0)$ are
+algebraic over $K$, so that Laurent conditions on $B/(z_0)$ are given by idempotents; one shows by
+induction that the property is preserved when a rational subset is cut by a Laurent condition.
+Rational subsets of $\Spa(A,A^\circ)$ whose definition involves $t$ are treated as in the proof
+of Theorem~\ref{thm:q9analytic}: away from $z_0=0$ the extension is \'etale, and near $z_0=0$ a
+function $a_0+ta_1$ can be compared with $a_0$
+\cite[notes/Problem21Sheafy.md]{SBNotes}.
+\end{proof}
+In characteristic $p$ there is also an exact criterion. Let $(A,A^+)$ be a complete uniform Tate
+Huber pair of characteristic $p$ with perfectoid completed residue fields, and let
+$\varpi\in A$ be a topologically nilpotent unit. Then $A$ is perfectoid if and only if for every
+$a\in A^\circ$ there is a single $b\in A$ such that $|a(x)^{1/p}-b(x)|\le|\varpi(x)|$ at all
+points $x$ of $\Spa(A,A^+)$.
+
+\subsection{Question 25: limits along an endomorphism}\label{sec:q25}
+\begin{question}[Kedlaya]
+Let $X$ be a rigid analytic space over a perfectoid field $K$ and let $f:X\to X$ be a finite
+flat morphism. Under what conditions does the inverse system
+$X\xleftarrow{f}X\xleftarrow{f}\cdots$ have a perfectoid tilde-limit?
+\end{question}
+It has one if $f$ is the $p$-th power map on a toric variety, or multiplication by $p$ on an
+abelian variety \cite[Question~25]{Scottish}, \cite{BGHSSWY}. We give a criterion for affinoid
+spaces. Flatness is not needed.
+
+Let $p$ be the residue characteristic of $K$, let $A$ be a nonzero strict affinoid $K$-algebra,
+and let $f:A\to A$ be a finite endomorphism. By an affinoid perfectoid tilde-limit of the
+resulting system we mean an affinoid perfectoid space $\Spa(B,B^+)$ with compatible maps to the
+terms $\Spa(A,A^\circ)$, such that $\Spa(B,B^+)$ is the inverse limit as a topological space and
+the union of the images of the terms $A$ is dense in $B$. The map $f$ acts on the canonical
+reduction $\widetilde A=A^\circ/A^{\circ\circ}$. Let $D$ be the quotient of $\widetilde A$ by the
+elements which are killed by some iterate, and let $u:D\to D$ be the induced endomorphism, which
+is injective. For a minimal prime $\mathfrak q$ of $D$, the fraction field $L_{\mathfrak q}$ of
+$D/\mathfrak q$ has finite degree over $L_{\mathfrak q}^p$. Put
+\[
+ N=\#\operatorname{Min}(D)\cdot\max_{\mathfrak q}\,
+      \log_p[L_{\mathfrak q}:L_{\mathfrak q}^p].
+\]
+\begin{theorem}\label{thm:q25}
+The inverse system defined by $f$ has an affinoid perfectoid tilde-limit if and only if, for
+every $a\in D$ and every minimal prime $\mathfrak q$ of $D$, the image of $u^N(a)$ in
+$L_{\mathfrak q}$ is a $p$-th power.
+\end{theorem}
+For example, let $f$ be the endomorphism $T\mapsto\varphi(T)$ of $K\langle T\rangle$, where
+$\varphi$ is a power series of Gauss norm one whose reduction $\widetilde\varphi$ is not constant.
+Then $N=1$, and there is a perfectoid tilde-limit if and only if the derivative of the polynomial
+$\widetilde\varphi$ is zero. This is the case for $T\mapsto T^p$, but not for the identity.
+\begin{proof}[Sketch of proof]
+Choose $w\in K$ with $0<|w|<1$ and $|p|\le|w|^p$. Suppose first that $A$ is reduced and $f$ is
+injective. Let $B$ be the completion of the direct limit of the system, for the topology defined
+by the union of the rings $A^\circ$. It is uniform, and its adic spectrum is the inverse limit.
+If there is an affinoid perfectoid tilde-limit, then $B$ is perfectoid. By approximation, $B$ is perfectoid if and only if
+\begin{equation}\label{eq:q25precision}
+ \text{for every }a\in A^\circ\text{ there are }n\ge0\text{ and }b\in A^\circ
+ \text{ with }f^n(a)-b^p\in w^pA^\circ.
+\end{equation}
+In general one divides $A$ by the ideal of the elements which become nilpotent after applying some
+power of $f$. This affects neither \eqref{eq:q25precision} nor the existence of the limit.
+
+Reducing \eqref{eq:q25precision} modulo $A^{\circ\circ}$ we see that
+\begin{equation}\label{eq:q25reduction}
+ \text{for every }a\in D\text{ there is }n\ge0\text{ with }u^n(a)\in D^p.
+\end{equation}
+Conversely, \eqref{eq:q25reduction} implies \eqref{eq:q25precision}. Both conditions can be
+checked after extending scalars to the completed algebraic closure of $K$. Then there is a surjection
+$K\langle X_1,\ldots,X_r\rangle\to A$ under which every element of $A^\circ$ lifts to a power series
+with integral coefficients; this follows from the stability of the Gauss norm on the fraction field of a Tate
+algebra \cite[Theorem~5.3.2/1]{BGR}. Lift the $p$-th roots given by \eqref{eq:q25reduction} for the
+images of $X_1,\ldots,X_r$. There are only finitely many errors, all topologically nilpotent, so
+after replacing $w$ by an element of larger absolute value they lie in $w^pA^\circ$. Since
+Frobenius is surjective on $K^\circ/w^p$, the congruence in \eqref{eq:q25precision} follows for all
+elements of $A^\circ$.
+
+Finally we bound $n$. The endomorphism $u$ permutes the minimal primes of $D$ by taking inverse
+images. Let $m$ be their number. For a minimal prime $\mathfrak q$, let $E_n$ be the subfield of
+$L_{\mathfrak q}$ generated by $L_{\mathfrak q}^p$ and the image of $u^n(D)$. These subfields
+decrease with $n$, and if $E_n=E_{n+m}$ then $E_{n'}=E_n$ for all $n'\ge n$. Hence, if
+$E_n=L_{\mathfrak q}^p$ for some $n$, then this holds for $n=N$. So \eqref{eq:q25reduction} implies
+the condition in the theorem. The converse follows because passing from $p$-th roots in the fields
+$L_{\mathfrak q}$ to $p$-th roots in $D$ costs only finitely many further iterations
+\cite[notes/Problem25Affinoid.md]{SBNotes}.
+\end{proof}
+By the same note, the criterion does not change if we ask only for perfectoid charts covering the
+inverse limit, on each of which the functions coming from the terms of the system are dense. For
+rigid spaces which are not affinoid, we only have criteria which refer to all the terms of the
+system.
+
+\subsection{Question 18: local systems}\label{sec:q18}
+\begin{question}[Kedlaya]
+Let $(A,A^+)$ be an affinoid algebra over $\Qp$, and let $(B,B^+)$ be the total space of a
+$\Zp$-local system over $\Spa(A,A^+)$. Under what conditions is $B$ perfectoid?
+\end{question}
+If $A$ is a $p$-adic field, then Sen's theorem shows that $B$ is perfectoid if and only if the
+local system does not become trivial over the maximal unramified extension of $A$
+\cite[Question~18]{Scottish}. Perfectoidness is studied by means of geometric Sen operators in
+\cite{HeSen,QiuYu}, and covers of abelian varieties are treated in \cite{BCHH}.
+
+We take $(B,B^+)$ to be the limit of the finite \'etale covers of $\Spa(A,A^+)$ which parametrize
+the trivializations of the local system modulo $p^n$, for $n=1,2,\ldots$. If these are given by
+the rings $A_n$ with their spectral norms, then $B$ is the completion of their union. We give a
+criterion in terms of the rings $A_n$. This is only a partial answer, since the criterion is not
+expressed in terms of the local system itself.
+\begin{theorem}\label{thm:q18}
+Let $A_0\to A_1\to\cdots$ be a sequence of complete Tate rings with power-multiplicative norms and
+isometric transition maps, either all over $\Qp$ or all of characteristic $p$. Let $B$ be the
+completion of their union. Then $B$ is perfectoid if and only if there are an index $n$ and a
+topologically nilpotent unit $\pi\in A_n$ such that
+\begin{enumerate}
+\item $\pi^{2p+2}$ divides $p$ in $A_n^\circ$, and
+\item for all $i\ge n$ and $a\in A_i^\circ$ there is $j\ge i$ such that
+$A_j[Z]/(Z^p-\pi^{2p}Z-a)$ contains an element which is integral over $A_j^\circ$ and has trace
+$\pi$ over $A_j$.
+\end{enumerate}
+\end{theorem}
+By (1) the algebras in (2) are finite \'etale over $A_j$.
+\begin{proof}
+Put $R=B^\circ$. We first prove the corresponding statement for $B$ in place of the rings $A_j$.
+For $a\in R$ let $C=B[Z]/(Z^p-\pi^{2p}Z-a)$, let $z\in C$ be the class of $Z$, and let
+$C^+$ be the integral closure of $R$ in $C$. We use that $\operatorname{Tr}(C^+)\subset R$, and that
+$\operatorname{Tr}(v)^p\equiv\operatorname{Tr}(v^p)$ modulo $pR$ for $v\in C^+$. Both can be
+checked at the points of the spectrum of $B$, where the trace is a sum of integral eigenvalues.
+
+Suppose that $B$ is perfectoid. Extracting $p$-th roots of a topologically nilpotent unit up to
+units of $R$, we find a topologically nilpotent unit $\pi$ such that $\pi^{2p+2}$ divides $p$. Let
+$a\in R$, and choose $b,c\in R$ with $b^p\equiv a$ and $c^p\equiv b$ modulo $\pi^{2p+2}R$. Since
+$p\in\pi^{2p+2}R$, we have
+\[
+ (z-b)^p\equiv z^p-b^p\equiv\pi^{2p}z\pmod{\pi^{2p+2}C^+}.
+\]
+Put $r=(z-b)/\pi^2$. Then $r^p\equiv z$ modulo $\pi^2C^+$, and so $r\in C^+$. Then $(r-c)^p\equiv z-b\equiv0$ modulo $\pi^2C^+$, and therefore
+$x_0=(r-c)^{p-1}/\pi$ satisfies $x_0^p\in\pi^{p-2}C^+$. So $x_0\in C^+$. We have
+$\operatorname{Tr}(1)=p$, $\operatorname{Tr}(z^k)=0$ for $0<k<p-1$ and
+$\operatorname{Tr}(z^{p-1})=(p-1)\pi^{2p}$, and hence
+\[
+ \operatorname{Tr}(x_0)=
+ \pi\Bigl((p-1)+\frac p{\pi^{2p}}(-b-\pi^2c)^{p-1}\Bigr).
+\]
+The second factor is a unit of $R$. Dividing $x_0$ by it, we obtain an element of $C^+$ with trace
+$\pi$.
+
+Conversely suppose that $\pi^{2p+2}$ divides $p$, and that for every $a\in R$ there is $x\in C^+$
+with trace $\pi$. Since $z^p=\pi^{2p}z+a$, we have modulo $\pi^{2p}R$
+\[
+ \operatorname{Tr}(xz)^p\equiv\operatorname{Tr}(x^pz^p)\equiv a\operatorname{Tr}(x^p)
+ \equiv a\pi^p.
+\]
+Thus $y=\operatorname{Tr}(xz)/\pi$ satisfies $y^p\equiv a$ modulo $\pi^pR$, and $y\in R$ since $R$ is
+integrally closed. So every element of $R$ is a $p$-th power modulo $\pi^p$. Since $B$ is uniform,
+it is perfectoid.
+
+To pass to the rings $A_j$, note that $A_j^\circ=A_j\cap R$ and that the union of these rings is
+dense in $R$. If (1) and (2) hold, the last argument shows that every element of this union is a
+$p$-th power modulo $\pi^pR$, and so $B$ is perfectoid. Conversely, if $B$ is perfectoid, we can
+take $\pi$, and for given $a$ also $b$ and $c$, in one of the rings $A_j$, because only
+congruences were used. The element constructed above then lies in the algebra over $A_j$.
+\end{proof}
+
+\section{Affinoid spaces, rigid spaces and diamonds}\label{sec:spaces}
 
 \subsection{Question 26: a cohomological criterion for affinoid spaces}\label{sec:q26}
 \begin{question}
@@ -1083,7 +1591,7 @@ Hence $\cO_X(W)=K$ on every nonempty open, with identity restrictions.
 Local presentations show that a quasicoherent module $\mathcal M$
 is $i_*\mathcal M_\eta$, for $i:\{\eta\}\hookrightarrow X$.
 It is therefore flasque and acyclic
-\cite[\texttt{notes/Problem26Lean.md}]{SBNotes}.
+\cite[notes/Problem26Lean.md]{SBNotes}.
 \end{proof}
 The failure of $X$ to be affinoid comes from the rings of integral elements. We make no claim about
 the cohomology of $\cO_X^+$.
@@ -1125,14 +1633,194 @@ After this extension, every classical point of the disc $Y=t$ lies in some $U_n$
 the reduction of $Z$ is either zero or belongs to a finite multiplicative
 group, so $F_n$ eventually has norm less than $r$ at that point.
 However, the Gauss norm of every $F_n(t,Z)$ is $r$, so the disc is not covered by finitely many of the $U_n$. This would be necessary if the
-morphism were an open immersion \cite[\texttt{notes/Problem11Lean.md}]{SBNotes}.
+morphism were an open immersion \cite[notes/Problem11Lean.md]{SBNotes}.
 \end{proof}
 
-The formal statement concerns the union of the Laurent domains $U_n$ and the extension of
-scalars on each $U_n$. Its translation into a statement about rigid spaces uses the
-description of extension of scalars by gluing \cite[Section~3.1]{ConradComponents}.
+In the formalization a rigid space is a sheaf on the category of affinoid spaces, for the topology of
+finite affinoid covers, which is covered by affinoid open subspaces. Extension of scalars is
+characterized by its universal property. For the spaces in the proof this agrees with the description
+by gluing \cite[Section~3.1]{ConradComponents}.
 
-\section{Fields and excellence}\label{sec:fields}
+\subsection{Question 16: finite quotients of diamonds}\label{sec:q16}
+\begin{question}[Hansen]
+Let $X$ be a diamond with an action of a finite group $G$. Under what conditions is the
+quotient sheaf $X/G$ a diamond? Under what conditions does a categorical quotient of $X$ by $G$
+exist?
+\end{question}
+We use the definition of diamonds in \cite[Definition~11.1]{ScholzeDiamonds}. For separated
+algebraic spaces a categorical quotient always exists, by a theorem of Deligne. The sheaf $X/G$
+is a diamond if $G$ acts freely on the geometric points of $X$, as Hansen observes in a comment on the
+question \cite[Question~16]{Scottish}, with a reference to \cite{WeinsteinGal}. We show that conditions are needed in both parts of the
+question, already for the group of order two. We have no criterion for general actions.
+\begin{theorem}\label{thm:q16}
+Let $G$ be the group of order two. For every prime $p$ there are diamonds $X$ and $X'$ with faithful
+actions of $G$, such that neither of the sheaves $X/G$ and $X'/G$ is a diamond, and such that
+\begin{enumerate}
+\item $X$ has no categorical quotient by $G$ in the category of diamonds, whereas
+\item $X'$ has one.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Sketch of proof]
+Fix a perfectoid field $K$ of characteristic $p$. A profinite set $T$ defines an affinoid
+perfectoid space $\underline T$, whose ring of functions consists of the continuous functions
+$T\to K$. Now let $T$ be the Stone--\v{C}ech compactification of $\mathbb N$, and put
+$T^*=T\setminus\mathbb N$. Let $I$ be an ideal of subsets of $\mathbb N$ which contains the finite
+subsets, and let $W\subset T$ be the union of the closures of the members of $I$, which is open.
+Glue two copies of $T$ along $T^*$ to obtain a profinite set $D$, and let $\sigma$ be the
+involution of $D$ which exchanges them. Glue two copies of $\underline D$ over $W$ by means of
+$\sigma$ to obtain a perfectoid space $X_I$, and let $G$ act on $X_I$ by exchanging the two copies
+of $\underline D$.
+
+The sheaf $X_I/G$ is obtained from two copies of $\underline T$ by gluing them along
+$\underline{T^*}$ and over $W$. The resulting two maps $\underline T\to X_I/G$ agree on
+$\underline{T^*\cup S}$, for a subset $S\subset\mathbb N$, if and only if $S\in I$. We say that an
+ideal of subsets of $\mathbb N$ has an \emph{almost largest} member if it has a member $S_0$ such
+that $S\setminus S_0$ is finite for every member $S$. The main point is the following. Let $Y$ be a
+diamond, and consider two maps $\underline T\to Y$ which agree on $\underline{T^*\cup S}$ for all
+finite $S$. Then the ideal of all $S\subset\mathbb N$ such that they agree on
+$\underline{T^*\cup S}$ has an almost largest member. Indeed, the locus where the two maps agree is
+represented by perfectoid spaces, locally on a cover of $\underline T$. Finitely many affinoid
+charts of these spaces cover the points over $T^*$, and the set of $n\in\mathbb N$ over which these
+charts have points is an almost largest member. Thus $X_I/G$ can be a diamond only if $I$ has an
+almost largest member. Conversely, in that case one can write down the equivalence relation and see
+that $X_I/G$ is a diamond.
+
+Let $I^\perp$ be the ideal of all $J\subset\mathbb N$ such that $J\cap S$ is finite for every
+$S\in I$. Suppose that $X_I$ has a categorical quotient $Y$, and let $I'$ be the ideal of all $S$
+such that the two maps $\underline T\to Y$ agree on $\underline{T^*\cup S}$. Then $I\subset I'$. For
+$J\in I^\perp$ the ideal $I_J$ of all sets which meet $J$ in a finite set contains $I$, and has the
+almost largest member $\mathbb N\setminus J$. So $X_{I_J}/G$ is a diamond, and the map from $X_I/G$ to
+it factors through $Y$. Hence $I'\subset I_J$. If $S_0$ is an almost largest member of $I'$, it
+follows that $\mathbb N\setminus S_0$ is an almost largest member of $I^\perp$.
+
+For (1), identify $\mathbb N$ with $\mathbb N\times\mathbb N$, and let $I$ consist of the sets which
+are contained in finitely many rows. Then $I^\perp$ consists of the sets which meet every row in a
+finite set, and neither $I$ nor $I^\perp$ has an almost largest member. For (2), let $I$ be the ideal
+of sets which do not belong to a fixed nonprincipal ultrafilter. It has no almost largest member, but
+$I^\perp$ consists of the finite sets. In this case $\underline T$ is the categorical quotient
+\cite[notes/review/Problem16.md]{SBNotes}.
+\end{proof}
+The spaces $X_I$ in these examples are quasicompact, but they are not quasiseparated.
+
+\section{Torsion in integral cohomology}\label{sec:integral}
+Let $A$ be an affinoid algebra or a stably uniform Tate ring, and put $X=\Spa(A,A^+)$. For $i>0$ we
+have $H^i(X,\cO)=0$, so every element of $H^i(X,\cO^+)$ is annihilated by some power of a given
+topologically nilpotent unit. The next two questions ask when one power suffices for all elements.
+
+\subsection{Question 27: a uniform bound for the torsion}\label{sec:q27}
+\begin{question}[Kedlaya]
+Let $(A,A^+)$ be a Huber pair with $A$ Tate. Is $H^1(\Spa(A,A^+),\cO^+)$ annihilated by some
+topologically nilpotent unit of $A$?
+\end{question}
+The answer is no if $A$ is a reduced affinoid algebra which is not seminormal, by a remark of Gabber
+\cite[Question~27]{Scottish}; see also \cite[Proposition~6.7]{HK}. So one should assume that $A$ is
+seminormal. For reduced affinoid algebras over a field of mixed characteristic this is also
+sufficient \cite[Theorem~10.3]{HK}. It is not sufficient for general Tate rings.
+\begin{theorem}\label{thm:q27}
+Let $K$ be a complete nonarchimedean field with nontrivial absolute value. There is a complete stably
+uniform Tate $K$-algebra $A$ which is reduced and seminormal, such that no topologically nilpotent
+unit of $A$ annihilates $H^1(\Spa(A,A^\circ),\cO^+)$.
+\end{theorem}
+\begin{proof}[Sketch of proof]
+Let $A$ be a complete stably uniform Tate ring, and put $X=\Spa(A,A^\circ)$. Suppose that
+$d\in A^\circ\cap A^\times$, $y\in A^\circ$ and $z\in A$ satisfy $z^2=y(y-d)z$. We claim that if
+$s\in A^\circ$ annihilates $H^1(X,\cO^+)$, then
+\begin{equation}\label{eq:q27test}
+ yw-sz\in dA^\circ\quad\text{for some }w\in A.
+\end{equation}
+Put $x=z/y$ on $U=\{|d|\le|y|\}$. Then $x^2=(y-d)x$. It follows that $x$ is integral on $U$, that
+$z/d$ is integral on $V=\{|y|\le|d|\}$, and that $x/d$ is integral on $U\cap V$. So $x/d$ defines a
+class in $H^1(X,\cO^+)$. Since $s$ annihilates it, there are $a\in\cO^+(U)$ and $b\in\cO^+(V)$ with
+$sx/d=a-b$ on $U\cap V$. The sections $sx-da$ of $\cO(U)$ and $-db$ of $\cO(V)$ glue to an element $w$
+of $A$. On $U$ we have $yw-sz=-dya$, and on $V$ we have $yw-sz=-d(yb+sz/d)$. This proves
+\eqref{eq:q27test}.
+
+Let $d\in K$ with $0<|d|<1$, let $D=K\langle T\rangle$ and $J=(T(T-d))$, and let
+\[
+ E_d=D\times_{D/J}D
+\]
+be the ring of functions on two discs which are glued at the points $0$ and $d$. This is a reduced
+seminormal affinoid algebra. The elements $y=(T,T)$ and $z=(T(T-d),0)$ satisfy $z^2=y(y-d)z$. Suppose
+that $s\in K^\circ$ and $w=(a,b)\in E_d$ satisfy $\|yw-sz\|\le|d|$. Multiplication by $T$ preserves
+the Gauss norm, so the function $h=a-b-s(T-d)$ has norm at most $|d|$. We have $h(0)=sd$ and
+$h(d)=0$, and therefore $|sd|\le|d|^2$, that is, $|s|\le|d|$.
+
+Now fix $\pi\in K$ with $0<|\pi|<1$, and let $A$ be the algebra of sequences $(x_i)_{i\ge0}$ with
+$x_i\in E_{\pi^{i+1}}$ for which there is $c\in K$ with $\|x_i-c\|\to0$. With the supremum norm it is
+complete, reduced and seminormal. It is also stably uniform: the conditions defining a rational subset
+are governed, for all but finitely many $i$, by the limits $c$ of the functions involved, and the
+algebras $E_d$ are stably uniform. Suppose that some topologically nilpotent unit of $A$ annihilates
+$H^1(\Spa(A,A^\circ),\cO^+)$. Then $s=\pi^m$ annihilates it for some $m$. Apply
+\eqref{eq:q27test} for an index $i\ge m$ to the constant $d=\pi^{i+1}$, and to the elements $y$ and
+$z$ of $A$ whose $i$-th terms are the elements considered above and whose other terms are zero. We
+obtain $|\pi^m|\le|\pi^{i+1}|$, a contradiction \cite[notes/Problem27.md]{SBNotes}.
+\end{proof}
+The ring $A$ in this example is not noetherian.
+
+\subsection{Question 39: a description in terms of the ring}\label{sec:q39}
+\begin{question}[Kedlaya]
+Let $A$ be an affinoid algebra over a nonarchimedean field, and let $j$ be a positive integer. Suppose
+that for $i=1,\ldots,j$ the group $H^i(\Spa(A,A^+),\cO^+)$ is annihilated by some topologically
+nilpotent unit of $A$. Can this condition be described ring-theoretically in terms of $A$?
+\end{question}
+For $j=1$ the condition is equivalent to $A$ being seminormal \cite[Question~39]{Scottish},
+\cite[Theorem~10.3]{HK}. In characteristic zero, normal affinoid algebras satisfy it for every $j$
+\cite[Theorem~1.2]{Torti}. We describe the condition by means of the ring structure of $A$ alone. The
+answer is only partial, since our description is a version of \v{C}ech cohomology, and not a structural
+property like seminormality.
+
+For an element $x$ of a ring $C$, consider the following condition.
+\begin{equation}\label{eq:q39units}
+\begin{aligned}
+&\text{For all }c_0,\ldots,c_n\in C\text{ there is }b\in C^\times\text{ such that}\\
+&1-c_ibx^m\in C^\times\text{ for all }i\text{ and all }m\ge1.
+\end{aligned}
+\end{equation}
+\begin{proposition}\label{prop:q39units}
+Let $C$ be an affinoid algebra over a complete nontrivially valued nonarchimedean field $K$. Suppose
+that $C$ is a domain, but not a field. Then $x\in C$ satisfies \eqref{eq:q39units} if and only if its
+supremum seminorm satisfies $|x|_{\sup}\le1$.
+\end{proposition}
+\begin{proof}
+If $|x|_{\sup}\le1$, take for $b$ a nonzero constant such that $|c_ib|_{\sup}<1$ for all $i$. For the
+converse, choose a finite injective map from a Tate algebra $T=K\langle X_1,\ldots,X_r\rangle$ to $C$.
+Then $r\ge1$, since $C$ is not a field. Let $n$ be a bound for the degrees over $T$ of the minimal
+polynomials of the elements of $C$, and apply \eqref{eq:q39units} to the elements
+$X_1,X_1^2,\ldots,X_1^{n+1}$ to obtain $b$. For $m\ge1$ let $P$ be the minimal polynomial of $bx^m$
+over $T$, and put $P^*(Z)=Z^{\deg P}P(1/Z)$. Since $1-X_1^ibx^m$ is a unit of $C$, the element
+$P^*(X_1^i)$ is a unit of $T$. Its constant term is $1$, so its Gauss norm is $1$. This holds for
+$1\le i\le n+1$, and the differences of the corresponding points $X_1^i$ have Gauss norm $1$. By
+interpolation, all the coefficients of $P^*$ have norm at most $1$, and hence $|bx^m|_{\sup}\le1$. As this
+holds for all $m$, we get $|x|_{\sup}\le1$.
+\end{proof}
+Let $R\subset A$ be the set of all $x$ whose image in $A/\mathfrak p$ satisfies \eqref{eq:q39units} for
+every minimal prime $\mathfrak p$ of $A$ which is not maximal. By the proposition, $R$ is a subring of
+$A$, and it is equal to $A^\circ$ if no minimal prime is maximal. Its definition only uses the ring $A$.
+For a finite family $f=(f_0,\ldots,f_n)$ of elements of $R$ which generates the unit ideal of $A$, let
+$X_f$ be the blowup of $\operatorname{Spec}(R)$ in the ideal $(f_0,\ldots,f_n)$. If $h$ is another such
+family, let $fh$ be the family of all products $f_ah_b$. There is a natural morphism $X_{fh}\to X_f$.
+\begin{theorem}\label{thm:q39}
+Let $A$ be an affinoid algebra over a complete nontrivially valued nonarchimedean field, and let
+$j\ge1$. The condition of the question holds for $A$ and $j$ if and only if there is an element
+$w\in R\cap A^\times$ such that, for $1\le i\le j$, every family $f$ as above and every class
+$c\in H^i(X_f,\cO)$, the image of $wc$ in $H^i(X_{fh},\cO)$ is zero for some family $h$.
+\end{theorem}
+In particular the condition of the question depends only on the ring $A$ and on $j$.
+\begin{proof}[Sketch of proof]
+Suppose first that $R=A^\circ$. The affine charts of $X_f$ correspond to the rational subsets
+\[
+ \{|f_b|\le|f_a|\text{ for all }b\},\qquad a=0,\ldots,n,
+\]
+which cover $\Spa(A,A^+)$, and every finite open cover is refined by a cover of this form. This leads to a
+comparison of the direct limit of the groups $H^i(X_f,\cO)$ with $H^i(\Spa(A,A^+),\cO^+)$. One compares
+both modulo powers of a topologically nilpotent unit $\pi$, and uses that all classes of positive degree
+are annihilated by some power of $\pi$. If some minimal primes are maximal, they correspond to isolated
+points of the spectrum, and one checks that the additional elements of $R$ supported at these points do
+not affect the condition \cite[notes/Problem39Intrinsic.md,
+notes/review/Problem39Modules.md]{SBNotes}.
+\end{proof}
+
+\section{Fields}\label{sec:fields}
 
 \subsection{Question 1: uniform Banach fields}\label{sec:q1}
 \begin{question}
@@ -1301,6 +1989,134 @@ closures gives a nonsurjective endomorphism fixing $t$. It has the same value at
 A continuous $f$ is surjective if and only if
 $t\in\overline{\Fp(f(t))^{\mathrm{alg}}}$ inside $K$:
 its image is exactly this closed algebraically closed subfield.
+This can be tested on finitely many polynomials at a time. For $x\in K$ with $0<|x|<1$ and $N\ge1$,
+consider the nonzero tuples $a=(a_0,\ldots,a_N)$ of polynomials in $\Fp[X]$ of degree at most $N$. Put
+$P_a(Z)=\sum_ia_i(x)Z^{p^i}$ and
+\[
+ d_N(x)=\min_a\ \min_{i:\,a_i\ne0}\left(\frac{|P_a(t)|}{|a_i(x)|}\right)^{1/p^i}.
+\]
+\begin{proposition}\label{prop:q36test}
+Let $f$ be a continuous endomorphism of $K$ and put $x=f(t)$. Then the distance from $t$ to $f(K)$ is
+$\lim_{N\to\infty}d_N(x)$. In particular $f$ is an automorphism if and only if this limit is zero.
+\end{proposition}
+\begin{proof}
+Since $P_a(t+Z)=P_a(t)+P_a(Z)$, the Newton polygon of this polynomial shows that the inner minimum is
+the distance from $t$ to the nearest root of $P_a$. Every $b\in K$ algebraic over $\Fp(x)$ is a root of
+$P_a$ for some $a$, because $b,b^p,b^{p^2},\ldots$ are linearly dependent over $\Fp(x)$. Conversely all
+the roots of the $P_a$ are algebraic over $\Fp(x)$. So the limit of the $d_N(x)$ is the distance from $t$
+to the algebraic closure of $\Fp(x)$ in $K$, whose closure is $f(K)$.
+\end{proof}
+Every $x\in K$ with $0<|x|<1$ is equal to $f(t)$ for some continuous endomorphism $f$, so the proposition
+describes all the values $f(t)$ for which $f$ is an automorphism.
+
+\section{Coherence, stalks and excellence}\label{sec:coherence}
+
+\subsection{Question 15: coherence of rings of Witt vectors}\label{sec:q15}
+\begin{question}[Kedlaya]
+Let $V$ be a perfect valuation ring of characteristic $p$ which is not a field. Is $W(V)$ coherent?
+\end{question}
+Kedlaya proved that $W(V)$ is not coherent if the value group of $V$ is not isomorphic to $\mathbb R$
+\cite[Theorem~1.2]{KedAinf}, and expected this in all cases. Suppose that the value group is $\mathbb R$
+and that the fraction field of $V$ is complete. Then Wang proved that $W(V)$ is coherent if and only if
+the fraction field is spherically complete \cite[Theorem~1.1]{Wang}. We remove the assumption that the
+fraction field is complete.
+\begin{theorem}\label{thm:q15}
+Let $V$ be a perfect valuation ring of characteristic $p$ which is not a field. Then $W(V)$ is coherent
+if and only if the value group of $V$ is isomorphic to $\mathbb R$ as an ordered group and the completion
+of the fraction field of $V$ is spherically complete.
+\end{theorem}
+For example, let $K$ be the field of Hahn series $\Fp((T^{\mathbb R}))$, and let $L\subset K$ be the
+fraction field of the ring of series whose support is bounded above. Then $L$ is perfect, dense in $K$ and
+different from $K$. So $L$ is not complete, but the ring of Witt vectors of its valuation ring is
+coherent.
+\begin{proof}[Sketch of proof]
+Write $[\,\cdot\,]$ for the multiplicative lift $V\to W(V)$. Suppose that the two conditions hold. Finitely
+generated ideals of $V$ are closed balls, and one deduces the following. Let $\delta\in V$ be nonzero, and
+let $L_0\supset L_1\supset\cdots$ be finitely generated submodules of $V^n$ which all contain $\delta L_0$.
+Then $\bigcap_iL_i$ is finitely generated, and every decreasing sequence of cosets of the $L_i$ has nonempty
+intersection. The lower bound $\delta L_0$ makes it possible to move a point of the intersection from the
+completion of the fraction field to the fraction field itself.
+
+It suffices to prove that the kernel of a nonzero linear map $f:W(V)^n\to W(V)$ is finitely generated.
+After dividing $f$ by a power of $p$ there is $b$ such that $a=f(b)$ has nonzero image $\delta$ in $V$. Let
+$L_i\subset V^n$ be the set of reductions of those $x$ with $f(x)\in p^{i+1}W(V)$. It is finitely generated,
+because $W(V)/p^{i+1}$ is coherent. Since $ax-f(x)b$ lies in the kernel of $f$ for all $x$, every $L_i$
+contains $\delta L_0$. The property of the preceding paragraph, applied one digit at a time, shows that
+$\bigcap_iL_i$ is the reduction of the kernel of $f$. Generators of the intersection then lift to
+generators of the kernel.
+
+Conversely, suppose that $W(V)$ is coherent. If $f,g\in W(V)$ and $f$ is nonzero modulo $p$, then the ideal
+$\{x:f\text{ divides }gx\}$ is generated by one element. First let $a_0,a_1,\ldots$ be divisors of a nonzero
+$b\in V$, and take $f=[b]$ and $g=\sum_ip^i[b/a_i]$. A similar choice shows that the value group has rank
+one, and then a generator of the ideal reduces to a least common multiple of the $a_i$. Since the value
+group is dense, it follows that it is equal to $\mathbb R$.
+
+Suppose finally that the completion of the fraction field is not spherically complete. Then there are
+$y_i\in V$ such that the closed balls with centres $y_i$ and radii $|y_{i+1}-y_i|$ decrease and have no
+common point in $V$. After rescaling we find $c\in V$ such that $a_i=c/(y_{i+1}-y_i)$ is in $V$ for all
+$i$, and such that the absolute values of $\prod_{i<n}a_i$ decrease to that of $c$. Put $k_i=p^{i+1}$. For
+suitable radii the elements
+\[
+ f=\prod_i([a_i]-p)^{k_i},\qquad g=\sum_ip^i\,\frac{f}{([a_i]-p)^{k_i-1}}
+\]
+can be defined, where the infinite product has to be normalized by multiplicative lifts. If the ideal
+$\{x:f\text{ divides }gx\}$ were generated by one element $Q$, one could read off a common point of the balls
+from $f/Q$ modulo $p^2$, a contradiction \cite[notes/Problem15.md]{SBNotes}.
+\end{proof}
+
+\subsection{Question 30: noetherian stalks}\label{sec:q30}
+\begin{question}[Zavyalov]
+Let $X=\Spa(A,A^+)$, where $(A,A^+)$ is a complete strongly noetherian Tate Huber pair. Is the stalk
+$\cO_{X,x}$ noetherian for every $x\in X$?
+\end{question}
+This is known if $A$ is topologically of finite type over a complete field of rank one, by an argument of
+Temkin. It is also known if $A$ has a ring of definition which is noetherian, or topologically of finite type
+over a microbial complete valuation ring, by a theorem of Fujiwara and Kato and a remark of Gabber
+\cite[Question~30]{Scottish}. In general the answer is no.
+\begin{theorem}\label{thm:q30}
+For every prime $p$ there are a complete strongly noetherian Tate domain $A$ of characteristic $p$ and of
+Krull dimension one, and a point $x\in X=\Spa(A,A^\circ)$ of rank one whose support is the zero ideal, such
+that the local ring $\cO_{X,x}$ is not noetherian. If $\mathfrak m$ denotes its maximal ideal, then
+$z^p=0$ for all $z\in\mathfrak m$, but $\mathfrak m$ is not nilpotent, and $\mathfrak m/\mathfrak m^2$ has
+countably infinite dimension over the residue field.
+\end{theorem}
+\begin{proof}[Sketch of proof]
+Let $k$ be a purely transcendental extension of $\Fp$ with infinitely many variables, which are divided into
+disjoint infinite sets indexed by $i=1,2,\ldots$. Put $F=k((\pi))$ with $|\pi|=e^{-1}$, and consider the
+annulus $1\le\log|T|\le b$ over $F$, for an irrational number $b>1$. Let $s_1<s_2<\cdots$ be irrational numbers in
+$(1,b)$ which tend to $b$. One constructs commuting derivations $D_1,D_2,\ldots$ of $k[\pi^{\pm1},T^{\pm1}]$
+such that $D_i$ kills $\pi$, $T$ and the variables which do not belong to the $i$-th set, and does not increase
+the Gauss norms with $\log|T|\le s_i$.
+
+Let $\epsilon_1,\epsilon_2,\ldots$ be variables with $\epsilon_i^2=0$, and put
+$\epsilon_J=\prod_{i\in J}\epsilon_i$ for a finite set $J$. Let $A$ be the ring of all series
+$g=\sum_Jg_J\epsilon_J$, where the $g_J$ are functions on the annulus which tend to zero, such that
+\[
+ g_{J\cup\{i\}}=D_i\,g_J\quad\text{on }1\le\log|T|\le s_i,\qquad i\notin J.
+\]
+An analytic function on the annulus is determined by its restriction to a smaller annulus. So $g$ is
+determined by $g_\varnothing$, and $A$ is a domain. On the other hand, for $s_i<c<b$ the $i$-th condition is
+empty on the annulus $c\le\log|T|\le b$. Let $x$ be the Gauss point with $\log|T|=b$. It follows that the stalk at
+$x$ is the direct limit, for $c\to b$, of the analogous rings for the annuli $c\le\log|T|\le b$, and that it
+contains all of the $\epsilon_i$. Its maximal ideal is
+$\mathfrak m=(\epsilon_1,\epsilon_2,\ldots)$. The products $\epsilon_1\cdots\epsilon_n$ are not zero, and the
+$\epsilon_i$ are linearly independent modulo $\mathfrak m^2$. Moreover $g^p=g_\varnothing^p$ for all $g$, so $z^p=0$
+for $z\in\mathfrak m$.
+
+It remains to prove that $A\langle Y_1,\ldots,Y_n\rangle$ is noetherian, and for this it suffices to consider its
+quotients by nonzero elements $g$. Near the radii $s_i$ and $b$, which are irrational, $g^p$ has a single dominant
+monomial in $\pi$ and $T$, and one can apply Weierstrass division. Away from these radii, the rings are
+obtained from ordinary affinoid algebras by adjoining finitely many of the $\epsilon_i$. The derivations
+$D_i$ are constructed in such a way that, whenever the annulus is cut along a rational radius, every
+function on the cut is a difference of functions on the two sides, with a uniform bound. Hence the quotients for the
+smaller annuli can be glued, and the result is noetherian \cite[notes/Problem30Stalk.md]{SBNotes}.
+\end{proof}
+\begin{remark}\label{rem:q30uniform}
+The ring $A$ in the theorem is not uniform. There is also a complete uniform Tate domain of characteristic two
+whose adic spectrum has a point of rank one with a nonnoetherian stalk. An argument that this domain is strongly
+noetherian is given in \cite[notes/Problem30Uniform.md]{SBNotes}. It has not been formalized and is still
+under review, so we do not claim an answer for uniform rings.
+\end{remark}
 
 \subsection{Question 37: excellence of Tate algebras}\label{sec:q37}
 
@@ -1338,10 +2154,25 @@ differentiation of a putative denominator relation gives unbounded
 coefficients. The generic formal fibre at $(T)$ contains $g$.
 After adjoining this purely inseparable square root to the fraction
 field, the fibre becomes nonreduced. This violates the G-ring condition
-\cite[\texttt{notes/Problem37Lean.md}]{SBNotes}.
+\cite[notes/Problem37Lean.md]{SBNotes}.
 \end{proof}
 The ring $A$ is not uniform: the $u_i$ are power-bounded although
 their displayed norms are unbounded.
+
+Excellence cannot fail in this way if Frobenius is finite on $A$.
+\begin{proposition}\label{prop:q37finite}
+Let $A$ be a complete Tate ring of characteristic $p$. Then $A$ is finite over its subring of $p$-th powers if
+and only if the same holds for $A\langle T_1,\ldots,T_n\rangle$.
+\end{proposition}
+\begin{proof}
+Suppose that $A=\sum_{j=1}^rA^pc_j$. By the open mapping theorem, applied to the map $A^r\to A$ with
+$(a_j)\mapsto\sum_ja_j^pc_j$, a sequence in $A$ tending to zero can be written as $\sum_ja_j^pc_j$ with
+sequences $a_j$ tending to zero. Hence the elements $c_jT^\nu$ with $0\le\nu_i<p$ generate
+$A\langle T_1,\ldots,T_n\rangle$ over its subring of $p$-th powers. The converse follows by setting $T_i=0$.
+\end{proof}
+A noetherian ring of characteristic $p$ with this property is excellent \cite[Theorem~2.5]{Kunz}. So if $A$ is
+strongly noetherian and finite over its subring of $p$-th powers, then all the rings
+$A\langle T_1,\ldots,T_n\rangle$ are excellent.
 
 \begin{thebibliography}{99}
 \bibitem{BV}
@@ -1363,7 +2194,7 @@ The source consulted is
 K.~S.~Kedlaya,
 \emph{The Nonarchimedean Scottish Book},
 \href{https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book}{author's problem list},
-consulted 14 December 2026.
+consulted 17 December 2026.
 
 \bibitem{KL}
 K.~S.~Kedlaya and R.~Liu,
@@ -1387,7 +2218,7 @@ author's version of 27 January 1999,
 \bibitem{SBNotes}
 \emph{Nonarchimedean Scottish Book: notes and Lean formalization},
 2026,
-\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/tree/d8d1e18bb447273d46878534d33820ccacc0800c}{revision \texttt{d8d1e18bb}}.
+\href{https://github.com/CBirkbeck/NonarchimedeanScottishBook/tree/68b2b2231592d9b75d4af242c2a1ea7be5e62d5f}{revision \texttt{68b2b2231}}.
 References are to files in this repository.
 
 \bibitem{Scholze}
@@ -1501,6 +2332,54 @@ perfectoidization of finite algebras over a perfectoid ring},
 \bibitem{FuSun}
 X.-M.~Fu and T.~Sun, \emph{Finite quotients of sousperfectoid adic
 spaces need not be adic}, \href{https://arxiv.org/abs/2608.10481}{arXiv:2608.10481}, version~2 (2026).
+
+\bibitem{HePurity}
+T.~He, \emph{Purity for perfectoidness},
+\href{https://arxiv.org/abs/2405.03886}{arXiv:2405.03886} (2024).
+
+\bibitem{Huber}
+R.~Huber, \emph{A generalization of formal schemes and rigid analytic
+varieties}, Math. Z. \textbf{217} (1994), 513--551,
+\href{https://doi.org/10.1007/BF02571959}{doi:10.1007/BF02571959}.
+
+\bibitem{BMS}
+B.~Bhatt, M.~Morrow and P.~Scholze, \emph{Integral $p$-adic Hodge theory},
+\href{https://arxiv.org/abs/1602.03148}{arXiv:1602.03148}, version~3.
+
+\bibitem{Swan}
+R.~G.~Swan, \emph{On seminormality}, J. Algebra \textbf{67} (1980), 210--229,
+\href{https://doi.org/10.1016/0021-8693(80)90318-X}{doi:10.1016/0021-8693(80)90318-X}.
+
+\bibitem{ScholzeDiamonds}
+P.~Scholze, \emph{\'Etale cohomology of diamonds},
+\href{https://arxiv.org/abs/1709.07343}{arXiv:1709.07343}, version~4.
+
+\bibitem{BGR}
+S.~Bosch, U.~G\"untzer and R.~Remmert, \emph{Non-Archimedean analysis},
+Grundlehren der mathematischen Wissenschaften \textbf{261}, Springer, 1984,
+\href{https://doi.org/10.1007/978-3-642-52229-1}{doi:10.1007/978-3-642-52229-1}.
+
+\bibitem{BCHH}
+R.~Bellovin, H.~Cai, S.~Howe and T.~He, \emph{Characterizing perfectoid
+covers of abelian varieties}, \href{https://arxiv.org/abs/2501.03974}{arXiv:2501.03974} (2025).
+
+\bibitem{WeinsteinGal}
+J.~Weinstein, \emph{$\operatorname{Gal}(\overline{\mathbb Q}_p/\mathbb Q_p)$ as a
+geometric fundamental group}, Int. Math. Res. Not. IMRN (2016),
+\href{https://arxiv.org/abs/1404.7192}{arXiv:1404.7192}.
+
+\bibitem{KedAinf}
+K.~S.~Kedlaya, \emph{Some ring-theoretic properties of $A_{\mathrm{inf}}$},
+\href{https://arxiv.org/abs/1602.09016}{arXiv:1602.09016}, version~5.
+
+\bibitem{Wang}
+Y.~Wang, \emph{Spherical completeness, coherence, and GCD properties of formal
+power series and Witt vector rings}, \href{https://arxiv.org/abs/2608.04897}{arXiv:2608.04897}, version~2 (2026).
+
+\bibitem{Kunz}
+E.~Kunz, \emph{On noetherian rings of characteristic $p$}, Amer. J. Math.
+\textbf{98} (1976), 999--1013,
+\href{https://doi.org/10.2307/2374038}{doi:10.2307/2374038}.
 
 \end{thebibliography}
 \end{document}

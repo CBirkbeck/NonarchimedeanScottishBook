@@ -49,7 +49,9 @@ sheafy and stably uniform rings.
 the tilt of the perfectoid space <m>\Spa(A,A^+)</m> is affinoid perfectoid, then <m>A</m> is
 perfectoid <xref ref="bib-KL2" detail="Proposition 3.4.10"/>. The same holds if <m>\Spa(A,A^+)</m> is an affinoid
 subdomain of an affinoid perfectoid space, as Kedlaya observes in the comments on the
-question <xref ref="bib-Scottish"/>.
+question <xref ref="bib-Scottish"/>. T.<nbsp/>He proves that perfectoidness is local for algebras whose spectra
+are inverse limits of semistable affine schemes, for example over <m>\overline{\mathbb Z}_p</m>
+<xref ref="bib-HePurity"/>.
     </p>
     <proposition xml:id="prop-q2charp">
       <title>Buzzard<ndash/>Verberkmoes, Kedlaya<ndash/>Liu</title>
@@ -91,8 +93,8 @@ by rational subsets whose completed localizations are perfectoid. There is also 
 domain over <m>\Cp</m>. In both cases <m>(A,A^\circ)</m> is not sheafy.
         </p>
       </statement>
-      <lean project="NonarchimedeanScottishBook" commit="d8d1e18bb447273d46878534d33820ccacc0800c" ref="LocalPerfectoid.ScottishBook.uniform_counterexample">Lean (uniform_counterexample)</lean>
-      <lean project="NonarchimedeanScottishBook" commit="d8d1e18bb447273d46878534d33820ccacc0800c" ref="LocalPerfectoid.ScottishBook.problem2_mixed_obstruction">Lean (problem2_mixed_obstruction)</lean>
+      <lean project="NonarchimedeanScottishBook" commit="d8d1e18bb447273d46878534d33820ccacc0800c" ref="LocalPerfectoid.ScottishBook.uniform_counterexample">Lean (result)</lean>
+      <lean project="NonarchimedeanScottishBook" commit="d8d1e18bb447273d46878534d33820ccacc0800c" ref="LocalPerfectoid.ScottishBook.problem2_mixed_obstruction">Lean (result)</lean>
     </theorem>
   </subsection>
   <subsection xml:id="sec-q2squares">
@@ -114,7 +116,7 @@ spectrum of <m>A</m>, the sequence of completed rational localizations of the fo
 again exact.
         </p>
       </statement>
-      <lean project="NonarchimedeanScottishBook" commit="d8d1e18bb447273d46878534d33820ccacc0800c" ref="ScottishBook.Question02.Presented.stable">Lean</lean>
+      <lean project="NonarchimedeanScottishBook" commit="d8d1e18bb447273d46878534d33820ccacc0800c" ref="ScottishBook.Question02.Graph.Presented.stable">Lean</lean>
       <proof>
         <p>
           By the open mapping theorem, <m>A</m> has the subspace topology from <m>B\times C</m>. Since <m>B</m>
@@ -346,7 +348,7 @@ perfectoid. For spectral norms and a cover by two rational subsets as above,
 it is enough that every <m>x\in D</m> lifts to an element of <m>B\oplus C</m> of norm at most <m>M\|x\|</m>,
 for some <m>M&lt;p^{p/(p-1)}</m>. The constant in Step<nbsp/>1 is <m>|c|^{-1}=p^{1+s/p}</m>, which approaches
 <m>p^{p/(p-1)}</m> as <m>s</m> approaches <m>p/(p-1)</m>. See
-<xref ref="bib-SBNotes" detail="\texttt{notes/Problem2Sheafy.md}"/>, and <xref ref="bib-KL" detail="Remark 3.6.27"/> for the
+<xref ref="bib-SBNotes" detail="notes/Problem2Sheafy.md"/>, and <xref ref="bib-KL" detail="Remark 3.6.27"/> for the
 role of such constants. This remark has not been formalized.
         </p>
       </statement>
@@ -358,7 +360,7 @@ role of such constants. This remark has not been formalized.
 coordinates <m>W_i</m> directly in characteristic zero, by compatible systems of units analogous
 to <xref ref="eq-q2twist"/>. It then produces <m>a\in A^\circ</m> for which there are no
 <m>b,y\in A^\circ</m> with <m>b^p\equiv a</m> and <m>y^p\equiv b</m> modulo <m>p</m>. Hence Frobenius is not
-surjective on <m>A^\circ/p</m> <xref ref="bib-SBNotes" detail="\texttt{notes/Problem2Lean.md}"/>. The argument includes <m>p=2</m>.
+surjective on <m>A^\circ/p</m> <xref ref="bib-SBNotes" detail="notes/Problem2Lean.md"/>. The argument includes <m>p=2</m>.
 Proposition<nbsp/><xref ref="prop-exact-square" text="global"/> is formalized when <m>B</m>, <m>C</m> and <m>D</m> are perfectoid.
         </p>
       </statement>
@@ -410,7 +412,7 @@ holds up to a bounded unit. The same estimates show that <m>Z</m> has no <m>p</m
 characteristic one finds <m>f,g\in A</m> such that <m>g</m> does not divide <m>f</m> in <m>A</m>, while on each member
 of the cover either <m>g</m> is invertible or <m>f=0</m>. The quotients <m>f/g</m> are compatible sections which do
 not come from a global section. The details are in
-<xref ref="bib-SBNotes" detail="\texttt{PROOF.md}, \texttt{notes/MixedGluingLean.md}"/>.
+<xref ref="bib-SBNotes" detail="PROOF.md, notes/MixedGluingLean.md"/>.
       </p>
     </proof>
   </subsection>

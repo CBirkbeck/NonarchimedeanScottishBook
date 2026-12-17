@@ -26,9 +26,9 @@ quotient exist?
 
 ## What was known before
 
-`X/G` is a diamond if `G` acts freely on geometric points: Weinstein,
-*Gal(ℚ̄_p/ℚ_p) as a geometric fundamental group*, Proposition 4.3.2. For
-separated algebraic spaces, a categorical quotient by a finite group always
+`X/G` is a diamond if `G` acts freely on geometric points. Hansen's comment on the
+list cites Proposition 4.3.2 of Weinstein, *Gal(ℚ̄_p/ℚ_p) as a geometric fundamental
+group*. For separated algebraic spaces, a categorical quotient by a finite group always
 exists (Deligne).
 
 These are earlier results and comments, not claims of this file. Sources and

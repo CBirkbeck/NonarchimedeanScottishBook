@@ -44,7 +44,7 @@ perfectoid residue field. Under what conditions is `X` a perfectoid space, or
 ## What was known before
 
 Some condition is needed: Kedlaya's example for Problem 4 is stably uniform with
-perfectoid residue fields, but is not perfectoid. He singles out completed
+perfectoid residue fields, but is not perfectoid. Kedlaya singles out completed
 direct limits of finite étale towers of affinoid algebras over a perfectoid
 field as an important special case.
 

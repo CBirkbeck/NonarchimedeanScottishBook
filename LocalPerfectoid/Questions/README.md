@@ -110,7 +110,7 @@ The statements below follow [Kedlaya's list][list], lightly edited for notation;
 
 **Statement.** Let $A$ be a sheafy Tate ring, and suppose some dense Zariski-open subset of some $\mathrm{Spa}(A,A^+)$ is a perfectoid space. Is $A$ perfectoid?
 
-**Known.** Kedlaya proposed a counterexample in April 2016, for $p>2$: the ring $K\langle T^{1/p^\infty}\rangle[T^{1/2}]$. In December 2016 he added that it is stably uniform and that all its residue fields are perfectoid.
+**Known.** Kedlaya proposed a counterexample in April 2016, for $p>2$: the ring $K\langle T^{1/p^\infty}\rangle[T^{1/2}]$. A further comment of December 2016 notes that it is stably uniform and that all its residue fields are perfectoid.
 
 **Here.** An example in this spirit is formalized for every odd prime. [Question 4](Q04/README.md)
 
@@ -130,7 +130,7 @@ The statements below follow [Kedlaya's list][list], lightly edited for notation;
 
 **Statement.** A Tate ring $A$ is sousperfectoid if it has a continuous map to a perfectoid Tate ring $B$ that splits as a map of $A$-Banach modules. Is there a stably uniform Tate ring that is not sousperfectoid?
 
-**Known.** Every sousperfectoid ring is stably uniform, hence sheafy. Kedlaya's comment notes that a sousperfectoid ring must be seminormal. The example he proposed for Problem 4 is stably uniform but not seminormal, so it already gives a positive answer.
+**Known.** Every sousperfectoid ring is stably uniform, hence sheafy. Kedlaya's comment notes that a sousperfectoid ring must be seminormal. The example proposed there for Problem 4 is stably uniform but not seminormal, so it already gives a positive answer.
 
 **Here.** A stronger example, which excludes even splittings that are neither additive nor continuous. [Question 6](Q06/README.md)
 
@@ -180,7 +180,7 @@ The statements below follow [Kedlaya's list][list], lightly edited for notation;
 
 **Statement.** Let $k'/k$ be an extension of fields complete for nontrivial nonarchimedean absolute values, and let $U\to X$ be an open immersion of separated rigid analytic spaces over $k$. Is its base extension to $k'$ also an open immersion?
 
-**Known.** Yes for quasicompact immersions and for Zariski-open ones. The analogue for Berkovich or Huber spaces is immediate. In general the base extension is an injective local isomorphism. [Conrad][Conrad] states that the general case is unknown to him.
+**Known.** Yes for quasicompact immersions and for Zariski-open ones. The analogue for Berkovich or Huber spaces is immediate. In general the base extension is an injective local isomorphism. [Conrad][Conrad] leaves the general case open.
 
 **Here.** No, already for separated rigid spaces. [Question 11](Q11/README.md)
 
@@ -210,7 +210,7 @@ The statements below follow [Kedlaya's list][list], lightly edited for notation;
 
 **Statement.** Let $K$ be an infinite algebraic extension of $\mathbf Q_p$. If $K$ is arithmetically profinite, then its completion is a perfectoid field. Does the converse hold?
 
-**Known.** Gabber commented in 2016 that the completion of $K$ is perfectoid exactly when $K$ is deeply ramified in the sense of Coates–Greenberg. For how this compares with arithmetically profinite extensions, he refers to Fesenko, *On deeply ramified extensions*.
+**Known.** Gabber commented in 2016 that the completion of $K$ is perfectoid exactly when $K$ is deeply ramified in the sense of Coates–Greenberg. For how this compares with arithmetically profinite extensions, the comment refers to Fesenko, *On deeply ramified extensions*.
 
 **Here.** Not formalized.
 
@@ -220,7 +220,7 @@ The statements below follow [Kedlaya's list][list], lightly edited for notation;
 
 **Statement.** Let $R$ be a perfect valuation ring of characteristic $p$ which is not a field. Is $W(R)$ coherent?
 
-**Known.** No whenever the value group of $R$ is not equal to $\mathbf R$, by [Kedlaya][KedAinf], Theorem 1.2. He expects the answer to be no in all cases. [Wang][Wang], Theorem 1.1, settled the remaining case when the fraction field is complete: the ring is coherent exactly when this field is spherically complete.
+**Known.** No whenever the value group of $R$ is not equal to $\mathbf R$, by [Kedlaya][KedAinf], Theorem 1.2. Kedlaya expects the answer to be no in all cases. [Wang][Wang], Theorem 1.1, settled the remaining case when the fraction field is complete: the ring is coherent exactly when this field is spherically complete.
 
 **Here.** Yes exactly when the value group is $\mathbf R$ and the completion of the fraction field is spherically complete. This extends Wang's theorem to incomplete fraction fields. [Question 15](Q15/README.md)
 
@@ -230,7 +230,7 @@ The statements below follow [Kedlaya's list][list], lightly edited for notation;
 
 **Statement.** Let $X$ be a diamond with an action of a finite group $G$. Under what conditions is the quotient sheaf $X/G$ a diamond? Under what conditions does a categorical quotient exist?
 
-**Known.** $X/G$ is a diamond if $G$ acts freely on geometric points: Weinstein, *Gal($\overline{\mathbf Q}_p/\mathbf Q_p$) as a geometric fundamental group*, Proposition 4.3.2. For separated algebraic spaces, a categorical quotient by a finite group always exists (Deligne).
+**Known.** $X/G$ is a diamond if $G$ acts freely on geometric points. Hansen's comment on the list cites Proposition 4.3.2 of Weinstein, *Gal($\overline{\mathbf Q}_p/\mathbf Q_p$) as a geometric fundamental group*; the [arXiv version](https://arxiv.org/abs/1404.7192) has no result with this number. For separated algebraic spaces, a categorical quotient by a finite group always exists (Deligne).
 
 **Here.** Partial. For every prime the group of order two can act faithfully on a diamond so that no categorical quotient exists, or so that one exists although the quotient sheaf is not a diamond. These diamonds are not quasi-separated. For general actions our criteria only unfold the definitions. [Question 16](Q16/README.md)
 
@@ -280,7 +280,7 @@ The statements below follow [Kedlaya's list][list], lightly edited for notation;
 
 **Statement.** Let $(A,A^+)$ be a Huber pair such that every point of $X=\mathrm{Spa}(A,A^+)$ has perfectoid residue field. Under what conditions is $X$ a perfectoid space, or $A$ a perfectoid ring?
 
-**Known.** Some condition is needed: Kedlaya's example for Problem 4 is stably uniform with perfectoid residue fields, but is not perfectoid. He singles out completed direct limits of finite étale towers of affinoid algebras over a perfectoid field as an important special case.
+**Known.** Some condition is needed: Kedlaya's example for Problem 4 is stably uniform with perfectoid residue fields, but is not perfectoid. Kedlaya singles out completed direct limits of finite étale towers of affinoid algebras over a perfectoid field as an important special case.
 
 **Here.** For every prime there is a finite étale tower in characteristic $p$ whose completed limit is stably uniform and sheafy, with perfectoid residue fields, but is not perfectoid. There is also an exact criterion in characteristic $p$, by simultaneous approximate $p$-th roots. [Question 21](Q21/README.md)
 
@@ -330,7 +330,7 @@ The statements below follow [Kedlaya's list][list], lightly edited for notation;
 
 **Statement.** By examples of Qing Liu, acyclicity of coherent sheaves does not pick out the affinoid spaces among quasicompact rigid analytic spaces. Is there a similar failure for affinoid perfectoid spaces among perfectoid spaces?
 
-**Known.** Only the rigid analytic case, from [Liu's 1988 note][Liu]. [Maculan–Poineau][MP] relate his examples to notions of Stein space. We found no earlier perfectoid example.
+**Known.** Only the rigid analytic case, from [Liu's 1988 note][Liu]. [Maculan–Poineau][MP] relate these examples to notions of Stein space. We found no earlier perfectoid example.
 
 **Here.** Yes, there is such a failure. [Question 26](Q26/README.md)
 
@@ -380,7 +380,7 @@ The statements below follow [Kedlaya's list][list], lightly edited for notation;
 
 **Statement.** Let $A$ be an adic ring with finitely generated ideal of definition $I$. Suppose that for all $n\geq0$ the complement of the zero locus of $I$ in $\mathrm{Spec}\,A\langle T_1,\ldots,T_n\rangle$ is noetherian. Is $A$ sheafy?
 
-**Known.** Yes, by [Zavyalov][Zavyalov]. His comment on the list gives the form of the statement he regards as correct: a Huber ring is sheafy if it has a ring of definition satisfying this condition.
+**Known.** Yes, by [Zavyalov][Zavyalov]. Zavyalov's comment on the list gives a corrected form of the statement: a Huber ring is sheafy if it has a ring of definition satisfying this condition.
 
 **Here.** Not formalized.
 

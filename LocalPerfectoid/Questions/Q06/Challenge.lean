@@ -35,8 +35,8 @@ uniform Tate ring that is not sousperfectoid?
 ## What was known before
 
 Every sousperfectoid ring is stably uniform, hence sheafy. Kedlaya's comment
-notes that a sousperfectoid ring must be seminormal. The example he proposed for
-Problem 4 is stably uniform but not seminormal, so it already gives a positive
+notes that a sousperfectoid ring must be seminormal. The example proposed there
+for Problem 4 is stably uniform but not seminormal, so it already gives a positive
 answer.
 
 These are earlier results and comments, not claims of this file. Sources and

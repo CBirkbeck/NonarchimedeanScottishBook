@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<section xml:id="sec-towers">
+  <title>Perfectoid limits of towers</title>
+  <introduction>
+    <p>
+      In this section we consider sequences <m>A_0\to A_1\to\cdots</m> of complete Tate rings, and ask when
+the completion of the direct limit is perfectoid.
+    </p>
+  </introduction>
+  <subsection xml:id="sec-q21">
+    <title>Question 21: perfectoid residue fields</title>
+    <p>
+      <alert>Question (Kedlaya).</alert> 
+Let <m>(A,A^+)</m> be a Huber pair such that every point of <m>X=\Spa(A,A^+)</m> has perfectoid residue
+field. Under what conditions is <m>X</m> a perfectoid space, or <m>A</m> a perfectoid ring?
+    </p>
+    <p>
+      Some condition is needed: for <m>p>2</m> the ring <m>K\langle T^{1/p^\infty}\rangle[T^{1/2}]</m> is stably
+uniform with perfectoid residue fields, but it is not perfectoid <xref ref="bib-Scottish" detail="Question 4"/>.
+Kedlaya singles out the completed direct limits of finite étale towers of affinoid algebras
+over a perfectoid field as an important special case <xref ref="bib-Scottish" detail="Question 21"/>. The next
+theorem shows that a condition is needed in this case too.
+    </p>
+    <theorem xml:id="thm-q21">
+      <statement>
+        <p>
+          Let <m>K</m> be a perfectoid field of characteristic <m>p</m>. There is a sequence
+<m>D_0\to D_1\to\cdots</m> of finite étale maps of affinoid <m>K</m>-algebras, with completed direct
+limit <m>A</m>, such that <m>A</m> is stably uniform, all the completed residue fields of
+<m>\Spa(A,A^\circ)</m> are perfectoid, and <m>\Spa(A,A^\circ)</m> is not a perfectoid space.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="68b2b2231592d9b75d4af242c2a1ea7be5e62d5f" ref="ScottishBook.Question21.sheafy_tower">Lean</lean>
+    </theorem>
+    <p>
+      In particular <m>A</m> is sheafy, and it is not perfectoid.
+    </p>
+    <proof>
+      <title>Sketch of proof</title>
+      <p>
+        Choose <m>s\in K</m> with <m>0&lt;|s|&lt;1</m>, and put <m>c=s^p</m> and <m>d=p+1</m>. Let <m>B_n=K\langle z_n\rangle</m>, and
+map <m>B_n</m> to <m>B_{n+1}</m> by <m>z_n=z_{n+1}^p-cz_{n+1}</m>. This map is finite étale, as the derivative
+of the polynomial is <m>-c</m>. Let <m>B</m> be the completed direct limit of the <m>B_n</m>, and put
+<me>D_n=B_n[t]/(t^d-z_0),\qquad A=B[t]/(t^d-z_0).</me>
+Since <m>c</m> is a <m>p</m>-th power, the relation <m>z_n=z_{n+1}^p-cz_{n+1}</m> shows by iteration that <m>z_n</m>
+is a <m>p</m>-th power in <m>B</m>. So <m>B</m> is perfect, and hence perfectoid. Where <m>z_0\ne0</m>, the ring <m>A</m>
+is finite étale over <m>B</m>. Where <m>z_0=0</m> we have <m>t=0</m>, and the residue fields of <m>A</m> are residue
+fields of <m>B</m>. So all of them are perfectoid.
+      </p>
+      <p>
+        Let <m>x</m> be the point where <m>t</m> and all the <m>z_n</m> vanish. There is a continuous homomorphism
+<m>A\to K[\epsilon]/(\epsilon^2)</m> with <m>z_n\mapsto0</m> and <m>t\mapsto\epsilon</m>, and it extends to the
+ring of functions on every rational neighbourhood of <m>x</m>. As <m>\epsilon</m> is not a <m>p</m>-th power,
+<m>t</m> has no <m>p</m>-th root on any neighbourhood of <m>x</m>. So no neighbourhood of <m>x</m> is affinoid
+perfectoid.
+      </p>
+      <p>
+        It remains to show that <m>A</m> is stably uniform. Let <m>B'</m> be a completed rational localization
+of <m>B</m>. For <m>w=\sum_{i&lt;d}w_it^i</m> in <m>B'[t]/(t^d-z_0)</m> we have
+<me>\operatorname{Tr}(t^{d-i}w)=d\,z_0w_i\qquad(0\le i&lt;d),</me>
+and traces of power-bounded elements are power-bounded. So <m>B'[t]/(t^d-z_0)</m> is uniform if
+multiplication by <m>z_0</m> is a homeomorphism from <m>B'</m> onto its image. This is not automatic, by
+Theorem<nbsp/><xref ref="thm-q28" text="global"/>. It holds here because the images of all the <m>z_n</m> in <m>B/(z_0)</m> are
+algebraic over <m>K</m>, so that Laurent conditions on <m>B/(z_0)</m> are given by idempotents; one shows by
+induction that the property is preserved when a rational subset is cut by a Laurent condition.
+Rational subsets of <m>\Spa(A,A^\circ)</m> whose definition involves <m>t</m> are treated as in the proof
+of Theorem<nbsp/><xref ref="thm-q9analytic" text="global"/>: away from <m>z_0=0</m> the extension is étale, and near <m>z_0=0</m> a
+function <m>a_0+ta_1</m> can be compared with <m>a_0</m>
+<xref ref="bib-SBNotes" detail="notes/Problem21Sheafy.md"/>.
+      </p>
+    </proof>
+    <p>
+      In characteristic <m>p</m> there is also an exact criterion. Let <m>(A,A^+)</m> be a complete uniform Tate
+Huber pair of characteristic <m>p</m> with perfectoid completed residue fields, and let
+<m>\varpi\in A</m> be a topologically nilpotent unit. Then <m>A</m> is perfectoid if and only if for every
+<m>a\in A^\circ</m> there is a single <m>b\in A</m> such that <m>|a(x)^{1/p}-b(x)|\le|\varpi(x)|</m> at all
+points <m>x</m> of <m>\Spa(A,A^+)</m>.
+    </p>
+  </subsection>
+  <subsection xml:id="sec-q25">
+    <title>Question 25: limits along an endomorphism</title>
+    <p>
+      <alert>Question (Kedlaya).</alert> 
+Let <m>X</m> be a rigid analytic space over a perfectoid field <m>K</m> and let <m>f:X\to X</m> be a finite
+flat morphism. Under what conditions does the inverse system
+<m>X\xleftarrow{f}X\xleftarrow{f}\cdots</m> have a perfectoid tilde-limit?
+    </p>
+    <p>
+      It has one if <m>f</m> is the <m>p</m>-th power map on a toric variety, or multiplication by <m>p</m> on an
+abelian variety <xref ref="bib-Scottish" detail="Question 25"/>, <xref ref="bib-BGHSSWY"/>. We give a criterion for affinoid
+spaces. Flatness is not needed.
+    </p>
+    <p>
+      Let <m>p</m> be the residue characteristic of <m>K</m>, let <m>A</m> be a nonzero strict affinoid <m>K</m>-algebra,
+and let <m>f:A\to A</m> be a finite endomorphism. By an affinoid perfectoid tilde-limit of the
+resulting system we mean an affinoid perfectoid space <m>\Spa(B,B^+)</m> with compatible maps to the
+terms <m>\Spa(A,A^\circ)</m>, such that <m>\Spa(B,B^+)</m> is the inverse limit as a topological space and
+the union of the images of the terms <m>A</m> is dense in <m>B</m>. The map <m>f</m> acts on the canonical
+reduction <m>\widetilde A=A^\circ/A^{\circ\circ}</m>. Let <m>D</m> be the quotient of <m>\widetilde A</m> by the
+elements which are killed by some iterate, and let <m>u:D\to D</m> be the induced endomorphism, which
+is injective. For a minimal prime <m>\mathfrak q</m> of <m>D</m>, the fraction field <m>L_{\mathfrak q}</m> of
+<m>D/\mathfrak q</m> has finite degree over <m>L_{\mathfrak q}^p</m>. Put
+<me>N=\#\operatorname{Min}(D)\cdot\max_{\mathfrak q}\,
+      \log_p[L_{\mathfrak q}:L_{\mathfrak q}^p].</me>
+    </p>
+    <theorem xml:id="thm-q25">
+      <statement>
+        <p>
+          The inverse system defined by <m>f</m> has an affinoid perfectoid tilde-limit if and only if, for
+every <m>a\in D</m> and every minimal prime <m>\mathfrak q</m> of <m>D</m>, the image of <m>u^N(a)</m> in
+<m>L_{\mathfrak q}</m> is a <m>p</m>-th power.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="68b2b2231592d9b75d4af242c2a1ea7be5e62d5f" ref="ScottishTwentyFive.Eventual.Stable.affinoid_iff">Lean</lean>
+    </theorem>
+    <p>
+      For example, let <m>f</m> be the endomorphism <m>T\mapsto\varphi(T)</m> of <m>K\langle T\rangle</m>, where
+<m>\varphi</m> is a power series of Gauss norm one whose reduction <m>\widetilde\varphi</m> is not constant.
+Then <m>N=1</m>, and there is a perfectoid tilde-limit if and only if the derivative of the polynomial
+<m>\widetilde\varphi</m> is zero. This is the case for <m>T\mapsto T^p</m>, but not for the identity.
+    </p>
+    <proof>
+      <title>Sketch of proof</title>
+      <p>
+        Choose <m>w\in K</m> with <m>0&lt;|w|&lt;1</m> and <m>|p|\le|w|^p</m>. Suppose first that <m>A</m> is reduced and <m>f</m> is
+injective. Let <m>B</m> be the completion of the direct limit of the system, for the topology defined
+by the union of the rings <m>A^\circ</m>. It is uniform, and its adic spectrum is the inverse limit.
+If there is an affinoid perfectoid tilde-limit, then <m>B</m> is perfectoid. By approximation, <m>B</m> is perfectoid if and only if
+        <men xml:id="eq-q25precision">\text{for every }a\in A^\circ\text{ there are }n\ge0\text{ and }b\in A^\circ
+ \text{ with }f^n(a)-b^p\in w^pA^\circ.</men>
+        In general one divides <m>A</m> by the ideal of the elements which become nilpotent after applying some
+power of <m>f</m>. This affects neither <xref ref="eq-q25precision"/> nor the existence of the limit.
+      </p>
+      <p>
+        Reducing <xref ref="eq-q25precision"/> modulo <m>A^{\circ\circ}</m> we see that
+        <men xml:id="eq-q25reduction">\text{for every }a\in D\text{ there is }n\ge0\text{ with }u^n(a)\in D^p.</men>
+        Conversely, <xref ref="eq-q25reduction"/> implies <xref ref="eq-q25precision"/>. Both conditions can be
+checked after extending scalars to the completed algebraic closure of <m>K</m>. Then there is a surjection
+<m>K\langle X_1,\ldots,X_r\rangle\to A</m> under which every element of <m>A^\circ</m> lifts to a power series
+with integral coefficients; this follows from the stability of the Gauss norm on the fraction field of a Tate
+algebra <xref ref="bib-BGR" detail="Theorem 5.3.2/1"/>. Lift the <m>p</m>-th roots given by <xref ref="eq-q25reduction"/> for the
+images of <m>X_1,\ldots,X_r</m>. There are only finitely many errors, all topologically nilpotent, so
+after replacing <m>w</m> by an element of larger absolute value they lie in <m>w^pA^\circ</m>. Since
+Frobenius is surjective on <m>K^\circ/w^p</m>, the congruence in <xref ref="eq-q25precision"/> follows for all
+elements of <m>A^\circ</m>.
+      </p>
+      <p>
+        Finally we bound <m>n</m>. The endomorphism <m>u</m> permutes the minimal primes of <m>D</m> by taking inverse
+images. Let <m>m</m> be their number. For a minimal prime <m>\mathfrak q</m>, let <m>E_n</m> be the subfield of
+<m>L_{\mathfrak q}</m> generated by <m>L_{\mathfrak q}^p</m> and the image of <m>u^n(D)</m>. These subfields
+decrease with <m>n</m>, and if <m>E_n=E_{n+m}</m> then <m>E_{n'}=E_n</m> for all <m>n'\ge n</m>. Hence, if
+<m>E_n=L_{\mathfrak q}^p</m> for some <m>n</m>, then this holds for <m>n=N</m>. So <xref ref="eq-q25reduction"/> implies
+the condition in the theorem. The converse follows because passing from <m>p</m>-th roots in the fields
+<m>L_{\mathfrak q}</m> to <m>p</m>-th roots in <m>D</m> costs only finitely many further iterations
+<xref ref="bib-SBNotes" detail="notes/Problem25Affinoid.md"/>.
+      </p>
+    </proof>
+    <p>
+      By the same note, the criterion does not change if we ask only for perfectoid charts covering the
+inverse limit, on each of which the functions coming from the terms of the system are dense. For
+rigid spaces which are not affinoid, we only have criteria which refer to all the terms of the
+system.
+    </p>
+  </subsection>
+  <subsection xml:id="sec-q18">
+    <title>Question 18: local systems</title>
+    <p>
+      <alert>Question (Kedlaya).</alert> 
+Let <m>(A,A^+)</m> be an affinoid algebra over <m>\Qp</m>, and let <m>(B,B^+)</m> be the total space of a
+<m>\Zp</m>-local system over <m>\Spa(A,A^+)</m>. Under what conditions is <m>B</m> perfectoid?
+    </p>
+    <p>
+      If <m>A</m> is a <m>p</m>-adic field, then Sen's theorem shows that <m>B</m> is perfectoid if and only if the
+local system does not become trivial over the maximal unramified extension of <m>A</m>
+<xref ref="bib-Scottish" detail="Question 18"/>. Perfectoidness is studied by means of geometric Sen operators in
+<xref ref="bib-HeSen"/>, <xref ref="bib-QiuYu"/>, and covers of abelian varieties are treated in <xref ref="bib-BCHH"/>.
+    </p>
+    <p>
+      We take <m>(B,B^+)</m> to be the limit of the finite étale covers of <m>\Spa(A,A^+)</m> which parametrize
+the trivializations of the local system modulo <m>p^n</m>, for <m>n=1,2,\ldots</m>. If these are given by
+the rings <m>A_n</m> with their spectral norms, then <m>B</m> is the completion of their union. We give a
+criterion in terms of the rings <m>A_n</m>. This is only a partial answer, since the criterion is not
+expressed in terms of the local system itself.
+    </p>
+    <theorem xml:id="thm-q18">
+      <statement>
+        <p>
+          Let <m>A_0\to A_1\to\cdots</m> be a sequence of complete Tate rings with power-multiplicative norms and
+isometric transition maps, either all over <m>\Qp</m> or all of characteristic <m>p</m>. Let <m>B</m> be the
+completion of their union. Then <m>B</m> is perfectoid if and only if there are an index <m>n</m> and a
+topologically nilpotent unit <m>\pi\in A_n</m> such that
+        </p>
+        <ol>
+          <li>
+            <p>
+              <m>\pi^{2p+2}</m> divides <m>p</m> in <m>A_n^\circ</m>, and
+            </p>
+          </li>
+          <li>
+            <p>
+              for all <m>i\ge n</m> and <m>a\in A_i^\circ</m> there is <m>j\ge i</m> such that
+<m>A_j[Z]/(Z^p-\pi^{2p}Z-a)</m> contains an element which is integral over <m>A_j^\circ</m> and has trace
+<m>\pi</m> over <m>A_j</m>.
+            </p>
+          </li>
+        </ol>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="68b2b2231592d9b75d4af242c2a1ea7be5e62d5f" ref="ScottishEighteen.perfectoid_iff_spectral">Lean</lean>
+    </theorem>
+    <p>
+      By (1) the algebras in (2) are finite étale over <m>A_j</m>.
+    </p>
+    <proof>
+      <p>
+        Put <m>R=B^\circ</m>. We first prove the corresponding statement for <m>B</m> in place of the rings <m>A_j</m>.
+For <m>a\in R</m> let <m>C=B[Z]/(Z^p-\pi^{2p}Z-a)</m>, let <m>z\in C</m> be the class of <m>Z</m>, and let
+<m>C^+</m> be the integral closure of <m>R</m> in <m>C</m>. We use that <m>\operatorname{Tr}(C^+)\subset R</m>, and that
+<m>\operatorname{Tr}(v)^p\equiv\operatorname{Tr}(v^p)</m> modulo <m>pR</m> for <m>v\in C^+</m>. Both can be
+checked at the points of the spectrum of <m>B</m>, where the trace is a sum of integral eigenvalues.
+      </p>
+      <p>
+        Suppose that <m>B</m> is perfectoid. Extracting <m>p</m>-th roots of a topologically nilpotent unit up to
+units of <m>R</m>, we find a topologically nilpotent unit <m>\pi</m> such that <m>\pi^{2p+2}</m> divides <m>p</m>. Let
+<m>a\in R</m>, and choose <m>b,c\in R</m> with <m>b^p\equiv a</m> and <m>c^p\equiv b</m> modulo <m>\pi^{2p+2}R</m>. Since
+<m>p\in\pi^{2p+2}R</m>, we have
+<me>(z-b)^p\equiv z^p-b^p\equiv\pi^{2p}z\pmod{\pi^{2p+2}C^+}.</me>
+Put <m>r=(z-b)/\pi^2</m>. Then <m>r^p\equiv z</m> modulo <m>\pi^2C^+</m>, and so <m>r\in C^+</m>. Then <m>(r-c)^p\equiv z-b\equiv0</m> modulo <m>\pi^2C^+</m>, and therefore
+<m>x_0=(r-c)^{p-1}/\pi</m> satisfies <m>x_0^p\in\pi^{p-2}C^+</m>. So <m>x_0\in C^+</m>. We have
+<m>\operatorname{Tr}(1)=p</m>, <m>\operatorname{Tr}(z^k)=0</m> for <m>0&lt;k&lt;p-1</m> and
+<m>\operatorname{Tr}(z^{p-1})=(p-1)\pi^{2p}</m>, and hence
+<me>\operatorname{Tr}(x_0)=
+ \pi\Bigl((p-1)+\frac p{\pi^{2p}}(-b-\pi^2c)^{p-1}\Bigr).</me>
+The second factor is a unit of <m>R</m>. Dividing <m>x_0</m> by it, we obtain an element of <m>C^+</m> with trace
+<m>\pi</m>.
+      </p>
+      <p>
+        Conversely suppose that <m>\pi^{2p+2}</m> divides <m>p</m>, and that for every <m>a\in R</m> there is <m>x\in C^+</m>
+with trace <m>\pi</m>. Since <m>z^p=\pi^{2p}z+a</m>, we have modulo <m>\pi^{2p}R</m>
+<me>\operatorname{Tr}(xz)^p\equiv\operatorname{Tr}(x^pz^p)\equiv a\operatorname{Tr}(x^p)
+ \equiv a\pi^p.</me>
+Thus <m>y=\operatorname{Tr}(xz)/\pi</m> satisfies <m>y^p\equiv a</m> modulo <m>\pi^pR</m>, and <m>y\in R</m> since <m>R</m> is
+integrally closed. So every element of <m>R</m> is a <m>p</m>-th power modulo <m>\pi^p</m>. Since <m>B</m> is uniform,
+it is perfectoid.
+      </p>
+      <p>
+        To pass to the rings <m>A_j</m>, note that <m>A_j^\circ=A_j\cap R</m> and that the union of these rings is
+dense in <m>R</m>. If (1) and (2) hold, the last argument shows that every element of this union is a
+<m>p</m>-th power modulo <m>\pi^pR</m>, and so <m>B</m> is perfectoid. Conversely, if <m>B</m> is perfectoid, we can
+take <m>\pi</m>, and for given <m>a</m> also <m>b</m> and <m>c</m>, in one of the rings <m>A_j</m>, because only
+congruences were used. The element constructed above then lies in the algebra over <m>A_j</m>.
+      </p>
+    </proof>
+  </subsection>
+</section>

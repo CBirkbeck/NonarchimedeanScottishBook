@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <section xml:id="sec-fields">
-  <title>Fields and excellence</title>
+  <title>Fields</title>
   <subsection xml:id="sec-q1">
     <title>Question 1: uniform Banach fields</title>
     <p>
@@ -207,58 +207,33 @@ closures gives a nonsurjective endomorphism fixing <m>t</m>. It has the same val
       A continuous <m>f</m> is surjective if and only if
 <m>t\in\overline{\Fp(f(t))^{\mathrm{alg}}}</m> inside <m>K</m>:
 its image is exactly this closed algebraically closed subfield.
+This can be tested on finitely many polynomials at a time. For <m>x\in K</m> with <m>0&lt;|x|&lt;1</m> and <m>N\ge1</m>,
+consider the nonzero tuples <m>a=(a_0,\ldots,a_N)</m> of polynomials in <m>\Fp[X]</m> of degree at most <m>N</m>. Put
+<m>P_a(Z)=\sum_ia_i(x)Z^{p^i}</m> and
+<me>d_N(x)=\min_a\ \min_{i:\,a_i\ne0}\left(\frac{|P_a(t)|}{|a_i(x)|}\right)^{1/p^i}.</me>
     </p>
-  </subsection>
-  <subsection xml:id="sec-q37">
-    <title>Question 37: excellence of Tate algebras</title>
-    <p>
-      <alert>Question (Kedlaya).</alert> 
-If a complete strongly noetherian Tate ring <m>A</m> is excellent, must
-<m>A\langle T\rangle</m> be excellent?
-    </p>
-    <p>
-      Gabber suggested a negative answer even with a noetherian ring of
-definition <xref ref="bib-Scottish" detail="Question 37"/>; we do not
-treat this stronger form. There is a positive result when <m>A</m> has an excellent
-noetherian ring of definition <m>A_0</m>: ideal-adic completion preserves
-excellence, by a theorem of Gabber proved in <xref ref="bib-KuranoShimomoto" detail="Main Theorem 2"/>,
-so <m>A_0\langle T\rangle</m> and its localization <m>A\langle T\rangle</m> are excellent.
-    </p>
-    <theorem xml:id="thm-q37">
+    <proposition xml:id="prop-q36test">
       <statement>
         <p>
-          There is a complete strongly noetherian Tate ring whose underlying
-ring is a field of characteristic two, but whose one-variable Tate
-algebra is not a G-ring and hence is not excellent.
+          Let <m>f</m> be a continuous endomorphism of <m>K</m> and put <m>x=f(t)</m>. Then the distance from <m>t</m> to <m>f(K)</m> is
+<m>\lim_{N\to\infty}d_N(x)</m>. In particular <m>f</m> is an automorphism if and only if this limit is zero.
         </p>
       </statement>
-      <lean project="NonarchimedeanScottishBook" commit="a2363fa4ef848f9783896321d1ec950e2fd9a00f" ref="LocalPerfectoid.ScottishBook.problem37">Lean</lean>
+      <lean project="NonarchimedeanScottishBook" commit="68b2b2231592d9b75d4af242c2a1ea7be5e62d5f" ref="LocalPerfectoid.ScottishBook.problem36_distance_limit">Lean (distance)</lean>
+      <lean project="NonarchimedeanScottishBook" commit="68b2b2231592d9b75d4af242c2a1ea7be5e62d5f" ref="LocalPerfectoid.ScottishBook.problem36_zero_limit">Lean (automorphisms)</lean>
       <proof>
-        <title>Sketch of proof</title>
         <p>
-          Let <m>K=\mathbb F_2(u_0,u_1,\ldots)((\pi))</m> and let <m>D_i</m> denote
-coefficientwise differentiation in <m>u_i</m>. Form
-<me>A=\{x\in K:|\pi|^{-2i}|D_ix|\longrightarrow0\},\qquad
- \|x\|=\max\{|x|,\sup_i|\pi|^{-2i}|D_ix|\}.</me>
-Since the derivations <m>D_i</m> are closed, <m>A</m> is complete. The formula for the derivative of an
-inverse shows that <m>A</m> is a field, hence excellent. Squares have zero derivatives, so
-multiplication by a square scales the norm. Weierstrass division applied to squares
-then proves noetherianity of every finite-variable Tate algebra.
-        </p>
-        <p>
-          The formal series <m>g=\sum_i\pi^iu_iT^i</m> has <m>g^2\in A\langle T\rangle</m>
-but <m>g\notin\operatorname{Frac}(A\langle T\rangle)</m>, as weighted
-differentiation of a putative denominator relation gives unbounded
-coefficients. The generic formal fibre at <m>(T)</m> contains <m>g</m>.
-After adjoining this purely inseparable square root to the fraction
-field, the fibre becomes nonreduced. This violates the G-ring condition
-<xref ref="bib-SBNotes" detail="\texttt{notes/Problem37Lean.md}"/>.
+          Since <m>P_a(t+Z)=P_a(t)+P_a(Z)</m>, the Newton polygon of this polynomial shows that the inner minimum is
+the distance from <m>t</m> to the nearest root of <m>P_a</m>. Every <m>b\in K</m> algebraic over <m>\Fp(x)</m> is a root of
+<m>P_a</m> for some <m>a</m>, because <m>b,b^p,b^{p^2},\ldots</m> are linearly dependent over <m>\Fp(x)</m>. Conversely all
+the roots of the <m>P_a</m> are algebraic over <m>\Fp(x)</m>. So the limit of the <m>d_N(x)</m> is the distance from <m>t</m>
+to the algebraic closure of <m>\Fp(x)</m> in <m>K</m>, whose closure is <m>f(K)</m>.
         </p>
       </proof>
-    </theorem>
+    </proposition>
     <p>
-      The ring <m>A</m> is not uniform: the <m>u_i</m> are power-bounded although
-their displayed norms are unbounded.
+      Every <m>x\in K</m> with <m>0&lt;|x|&lt;1</m> is equal to <m>f(t)</m> for some continuous endomorphism <m>f</m>, so the proposition
+describes all the values <m>f(t)</m> for which <m>f</m> is an automorphism.
     </p>
   </subsection>
 </section>

@@ -39,6 +39,46 @@ power series ring which is a domain.
         </p>
       </proof>
     </theorem>
+    <p>
+      The list records that the question was open even for strongly noetherian rings
+<xref ref="bib-Scottish" detail="Question 7"/>. The answer is no in this case too.
+    </p>
+    <theorem xml:id="thm-q7noeth">
+      <statement>
+        <p>
+          For every prime <m>p</m> there is a complete uniform Tate domain <m>A</m> of characteristic <m>p</m> which
+has a noetherian ring of definition, and which has a rational localization containing a
+nonzero nilpotent element. In particular <m>A</m> is strongly noetherian and sheafy, but it is
+not stably uniform.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="68b2b2231592d9b75d4af242c2a1ea7be5e62d5f" ref="ScottishThirtySeven.Ramified.uniform_not_stable">Lean</lean>
+      <proof>
+        <p>
+          Let <m>k=\Fp(u_0,u_1,\ldots)</m>, and let <m>D_i</m> act on <m>k[[X]]</m> by applying
+<m>\partial/\partial u_i</m> to the coefficients. Put
+<me>S=\{f\in k[[X]]:\ D_if=0\text{ for all sufficiently large }i\},\qquad
+ g=\sum_{i\ge0}u_iX^{i+1},\qquad R=S[g].</me>
+If <m>a\ne0</m> and <m>ac</m> belong to <m>S</m> for some <m>c\in k[[X]]</m>, then <m>c\in S</m> by the Leibniz rule.
+Hence <m>S</m> is a discrete valuation ring with uniformizer <m>X</m> and residue field <m>k</m>. Moreover
+<m>g^p\in S</m>, but <m>g\notin\operatorname{Frac}(S)</m>, because <m>D_ig=X^{i+1}\ne0</m> for all <m>i</m>.
+So <m>R</m> is a noetherian domain, free over <m>S</m> with basis <m>1,g,\ldots,g^{p-1}</m>, and
+<m>R/XR=k[\epsilon]/(\epsilon^p)</m>, where <m>\epsilon</m> is the image of <m>g</m>.
+        </p>
+        <p>
+          Let <m>A=R[[\pi]][1/\pi]</m>, with ring of definition <m>R[[\pi]]</m>. The <m>\pi</m>-adic norm on <m>A</m> is
+multiplicative, since <m>R</m> is a domain, so <m>A</m> is uniform. Since <m>R[[\pi]]</m> is noetherian,
+<m>A</m> is strongly noetherian, and it is sheafy by <xref ref="bib-Huber" detail="Theorem 2.2"/>. On the rational
+subset <m>|X|\le|\pi|</m> the series <m>h=\sum_iu_iX^{i+1}</m> converges. For every <m>n</m> we have
+<me>\Bigl(g-\sum_{i&lt;n}u_iX^{i+1}\Bigr)^p\in X^{p(n+1)}S,</me>
+and therefore <m>(g-h)^p=0</m>. Reduction modulo <m>X</m> defines a continuous map
+<m>A\to k((\pi))[\epsilon]/(\epsilon^p)</m>. It sends <m>X</m> to <m>0</m>, so it extends to the rational
+localization, and it sends <m>g-h</m> to <m>\epsilon</m>. Hence <m>g-h\ne0</m>. In a uniform Hausdorff Tate
+ring every nilpotent element is zero, because its multiples by all powers of a
+topologically nilpotent unit are power-bounded. So the localization is not uniform.
+        </p>
+      </proof>
+    </theorem>
   </subsection>
   <subsection xml:id="sec-q5">
     <title>Question 5: an extension by Witt vectors</title>
@@ -90,7 +130,7 @@ the localization into <m>W(K^\circ)</m>; here
 <m>K=\widehat{\overline{\Fp((t))}}</m>. Its value on <m>v_i</m> is <m>p^{-(i+1)}</m>.
 Thus <xref ref="eq-uniform-bound"/> fails.
 The compatibility with tensor products and completions is checked in
-<xref ref="bib-SBNotes" detail="\texttt{notes/Problem5Lean.md}"/>.
+<xref ref="bib-SBNotes" detail="notes/Problem5Lean.md"/>.
         </p>
       </proof>
     </theorem>
@@ -132,14 +172,72 @@ finiteness of normalization, therefore lift to every rational localization.
 <m>M[\pi]/\pi^jM[\pi]</m> of <m>N</m>, for <m>j</m> arbitrarily large, give elements of square zero in the
 rational localization at <m>|\pi|\le|X|</m>. These are power-bounded, but have no common bound.
 Completion preserves the finite free étale morphism and these computations
-<xref ref="bib-SBNotes" detail="\texttt{notes/Problem9Lean.md}"/>.
+<xref ref="bib-SBNotes" detail="notes/Problem9Lean.md"/>.
         </p>
       </proof>
     </theorem>
     <p>
-      In this example the adic spectrum has nonanalytic points. The question for Tate rings is not
-answered by it.
+      In this example the adic spectrum has nonanalytic points. A Huber ring is <em>analytic</em> if
+its topologically nilpotent elements generate the unit ideal; Tate rings have this property.
+For analytic rings the answer is yes.
     </p>
+    <theorem xml:id="thm-q9analytic">
+      <statement>
+        <p>
+          Let <m>(A,A^+)\to(B,B^+)</m> be a finite étale morphism of complete Huber pairs.
+        </p>
+        <ol>
+          <li>
+            <p>
+              If <m>A</m> is analytic and <m>(A,A^+)</m> is stably uniform, then <m>(B,B^+)</m> is stably uniform.
+            </p>
+          </li>
+          <li>
+            <p>
+              If <m>B</m> is faithfully flat over <m>A</m> and <m>(B,B^+)</m> is stably uniform, then <m>(A,A^+)</m> is
+stably uniform.
+            </p>
+          </li>
+        </ol>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="68b2b2231592d9b75d4af242c2a1ea7be5e62d5f" ref="ScottishNine.problem9_analytic_ascent">Lean (ascent)</lean>
+      <lean project="NonarchimedeanScottishBook" commit="68b2b2231592d9b75d4af242c2a1ea7be5e62d5f" ref="ScottishNine.problem9_huber_descent">Lean (descent)</lean>
+      <proof>
+        <title>Sketch of proof</title>
+        <p>
+          For (2), note that <m>B</m> is a faithfully flat finite projective <m>A</m>-module, so <m>A\to B</m> has an
+<m>A</m>-linear retraction. It induces continuous retractions on the completed rational
+localizations. Hence these have the subspace topology from the corresponding localizations
+of <m>B</m>, and they are uniform.
+        </p>
+        <p>
+          We turn to (1). Working locally, we may suppose that <m>A</m> is a Tate ring. Then <m>B</m> is uniform
+<xref ref="bib-KL" detail="Proposition 2.8.16"/>, but we have to consider rational subsets of <m>\Spa(B,B^+)</m>
+which do not come from <m>\Spa(A,A^+)</m>. The main step is the following. Let <m>R</m> be a complete uniform
+Tate ring, let <m>P\in R^\circ[T]</m> be a polynomial with some coefficient equal to <m>1</m>, and let
+<m>b\in R</m> satisfy <m>P(b)=0</m> and <m>P'(b)\in R^\times</m>. Then multiplication by <m>T-b</m> on
+<m>R\langle T\rangle</m> is injective with closed image, and <m>R\langle T\rangle/(T-b)</m> is
+uniform. The proof gives an explicit exponent for <xref ref="eq-uniform-bound"/>: multiplication
+by <m>P</m> has a left inverse with coefficients in <m>R^\circ</m> on the polynomials of degree less
+than <m>N</m>, for every <m>N</m>, and one can write <m>P=(T-b)Q</m> with <m>Q(b)=P'(b)</m> invertible.
+        </p>
+        <p>
+          Consider now a rational subset <m>\{|f_i|\le|g|\ne0\}</m> of <m>\Spa(B,B^+)</m>. Its ring of functions
+is obtained from <m>B</m> by adjoining successively a variable <m>X</m> with <m>gX=q</m>, for a small unit
+<m>q</m> of <m>A</m>, and variables <m>T_i</m> with <m>gT_i=f_i</m>. Near a given point of <m>\Spa(A,A^+)</m> we
+change <m>g</m> and the <m>f_i</m> by small multiples of an element of <m>B</m> which separates the points of the
+fibre. After a change of variables every one of these equations then has the form <m>T=b</m>,
+where <m>b</m> is as in the main step: for <m>P</m> we take a polynomial over <m>A</m> which kills <m>b</m>,
+divided by its coefficient of largest absolute value, and <m>P'(b)</m> is invertible near the given
+point since <m>b</m> separates the points of the fibre. So the successive quotients are uniform
+locally on <m>\Spa(A,A^+)</m>. Since <m>A</m> is stably uniform, the sequences of Laurent covers of rational
+subsets of <m>\Spa(A,A^+)</m> are exact, and they remain exact after tensoring with <m>B</m>. As in the
+proof of Proposition<nbsp/><xref ref="prop-exact-square" text="global"/>, the quotients over the members of a cover glue
+to the quotient over <m>B</m>, which is therefore uniform
+<xref ref="bib-SBNotes" detail="notes/Problem9Tate.md"/>.
+        </p>
+      </proof>
+    </theorem>
   </subsection>
   <subsection xml:id="sec-q35">
     <title>Question 35: replacing a Tate ring by a stably uniform one</title>
@@ -178,7 +276,7 @@ zeros along Gauss radii, bounds the difference of the two values of
 <m>\pi^Nz_i</m> at the origins by <m>\rho^{2(i+1)}</m>.
 Its explicit value is <m>\rho^{N+i+1}</m>.
 Taking <m>i=N</m> gives <m>\rho^{2N+1}\leq\rho^{2N+2}</m>, a contradiction
-<xref ref="bib-SBNotes" detail="\texttt{notes/Problem35Lean.md}"/>.
+<xref ref="bib-SBNotes" detail="notes/Problem35Lean.md"/>.
         </p>
       </proof>
     </theorem>
@@ -198,16 +296,18 @@ Huber rings is not known to be sheafy <xref ref="bib-KedAWS" detail="Section 2.4
     <theorem xml:id="thm-q32">
       <statement>
         <p>
-          Let <m>K</m> be a perfectoid field, <m>A</m> a perfectoid <m>K</m>-algebra, and
-<m>B=K\langle X_1,\ldots,X_n\rangle/J</m> a strict affinoid algebra, with <m>J</m> an arbitrary ideal. Then
+          Let <m>K</m> be a perfectoid field, <m>A</m> a perfectoid <m>K</m>-algebra, and <m>B</m> an affinoid <m>K</m>-algebra, that
+is, a quotient of <m>K\langle r_1^{-1}X_1,\ldots,r_n^{-1}X_n\rangle</m> for some real numbers <m>r_i>0</m>. Then
 <m>A\widehat\otimes_KB</m> is sheafy, for every ring of integral elements.
         </p>
       </statement>
-      <lean project="NonarchimedeanScottishBook" commit="a2363fa4ef848f9783896321d1ec950e2fd9a00f" ref="LocalPerfectoid.ScottishBook.problem32">Lean</lean>
+      <lean project="NonarchimedeanScottishBook" commit="68b2b2231592d9b75d4af242c2a1ea7be5e62d5f" ref="LocalPerfectoid.ScottishBook.problem32_any_radius">Lean (arbitrary radii)</lean>
+      <lean project="NonarchimedeanScottishBook" commit="a2363fa4ef848f9783896321d1ec950e2fd9a00f" ref="LocalPerfectoid.ScottishBook.problem32">Lean (strict case)</lean>
       <proof>
         <title>Sketch of proof</title>
         <p>
-          Put <m>T_n=K\langle X_1,\ldots,X_n\rangle</m> and
+          Suppose first that <m>B=K\langle X_1,\ldots,X_n\rangle/J</m> is strict. The ideal <m>J</m> is arbitrary, and
+need not be radical. Put <m>T_n=K\langle X_1,\ldots,X_n\rangle</m> and
 <m>C=A\widehat\otimes_K T_n</m>. The relative polydisc <m>C</m> is a continuous
 module summand of its perfectoid extension obtained by adjoining all
 <m>p</m>-power roots of the variables; projection retains integral exponents.
@@ -254,7 +354,80 @@ a closed embedding on <m>N</m>, proving both parts of
         <p>
           Consequently <m>A\widehat\otimes_K B=C/JC</m>, and its rational localizations are
 the quotients <m>D/JD</m>. The Čech sequence of a Laurent cover for <m>C</m> stays exact after tensoring with
-<m>T_n/J</m>, since its last term is flat over <m>T_n</m>. Hence <m>C/JC</m> is sheafy by <xref ref="bib-KL" detail="Proposition 2.4.21"/>. The ideal <m>J</m> need not be radical.
+<m>T_n/J</m>, since its last term is flat over <m>T_n</m>. Hence <m>C/JC</m> is sheafy by <xref ref="bib-KL" detail="Proposition 2.4.21"/>.
+        </p>
+        <p>
+          Suppose finally that the radii <m>r_i</m> are arbitrary. Choose real numbers <m>s_1,\ldots,s_m>0</m>
+whose logarithms form a basis of the <m>\mathbb Q</m>-vector space generated by the <m>\log r_i</m>
+modulo <m>\mathbb Q\log|K^\times|</m>. Let <m>L</m> be the field of series
+<m>\sum_{q\in\mathbb Q^m}a_qZ^q</m> with <m>a_q\in K</m> and
+<m>|a_q|s_1^{q_1}\cdots s_m^{q_m}\to0</m>. One checks that <m>L</m> is a perfectoid field, that
+<m>A\widehat\otimes_KL</m> is a perfectoid <m>L</m>-algebra, and that <m>B\widehat\otimes_KL</m> is a strict affinoid
+<m>L</m>-algebra. By the strict case the ring
+<me>(A\widehat\otimes_KL)\widehat\otimes_L(B\widehat\otimes_KL)
+   \cong(A\widehat\otimes_KB)\widehat\otimes_KL</me>
+is sheafy. Taking the coefficient of <m>Z^0</m> defines a continuous retraction of this ring onto
+<m>A\widehat\otimes_KB</m>, linear over <m>A\widehat\otimes_KB</m>. It extends to the completed rational
+localizations, so the sheaf property descends
+<xref ref="bib-SBNotes" detail="notes/Problem32Radii.md"/>.
+        </p>
+      </proof>
+    </theorem>
+  </subsection>
+  <subsection xml:id="sec-q33">
+    <title>Question 33: Witt vectors</title>
+    <p>
+      <alert>Question (Kedlaya).</alert> 
+Let <m>(R,R^+)</m> be a perfectoid Huber pair of characteristic <m>p</m>, and let <m>x</m> be a
+topologically nilpotent unit of <m>R</m>. Is <m>W(R^+)</m>, with the <m>(p,[x])</m>-adic topology, a sheafy
+Huber ring?
+    </p>
+    <p>
+      The structure presheaf is a sheaf away from the zero locus of <m>(p,[x])</m>
+<xref ref="bib-Scottish" detail="Question 33"/>. Z.<nbsp/>Liu proved that the answer is yes, and that the structure
+sheaf is acyclic <xref ref="bib-LiuAinf" detail="Theorem 1.1"/>. We give another proof that <m>W(R^+)</m> is sheafy.
+It applies to more general rings.
+    </p>
+    <theorem xml:id="thm-q33">
+      <statement>
+        <p>
+          Let <m>S</m> be a perfect ring of characteristic <m>p</m> which is complete and separated for the
+<m>x</m>-adic topology, for some <m>x\in S</m>. Then <m>W(S)</m>, with the <m>(p,[x])</m>-adic topology, is
+sheafy, for every ring of integral elements.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="68b2b2231592d9b75d4af242c2a1ea7be5e62d5f" ref="LocalPerfectoid.ScottishBook.problem33_general">Lean</lean>
+      <proof>
+        <title>Sketch of proof</title>
+        <p>
+          Put <m>A=W(S)</m> and <m>I=(p,[x])</m>. We construct a perfectoid Tate ring <m>C</m> with a topologically
+nilpotent unit <m>t</m>, a continuous homomorphism <m>A\to C^\circ</m> and an <m>A</m>-linear retraction
+<m>\lambda:C\to A</m> such that
+          <men xml:id="eq-q33retraction">IC^\circ\subset tC^\circ,\qquad \lambda(t^{m+1}C^\circ)\subset I^m\quad(m\ge0).</men>
+          Put <m>G=\mathbb Z[1/p]</m>, and for <m>a\in S</m> let <m>v(a)</m> be the supremum of the <m>q\in G_{\ge0}</m>
+with <m>a\in x^qS</m>. Adjoin to <m>A</m> all <m>p</m>-power roots of <m>p</m>, and an invertible variable <m>t</m> with
+all its <m>p</m>-power roots. Every element <m>z</m> of this ring can be written uniquely as a sum of terms
+<m>p^\alpha t^s[a_{\alpha,s}]</m> with <m>\alpha\in G_{\ge0}</m>, <m>s\in G</m> and <m>a_{\alpha,s}\in S</m>. Put
+<me>w(z)=\min_{\alpha,s}\bigl(\alpha+s+v(a_{\alpha,s})\bigr).</me>
+One checks that <m>w(y+z)\ge\min(w(y),w(z))</m>, <m>w(yz)\ge w(y)+w(z)</m> and <m>w(z^p)=p\,w(z)</m>. Let <m>C</m>
+be the completion for the norm <m>e^{-w}</m>. Then <m>C</m> is uniform, and <m>C^\circ</m> is its unit ball.
+Dividing the exponents <m>\alpha</m> and <m>s</m> by <m>p</m> and taking <m>p</m>-th roots of the
+<m>a_{\alpha,s}</m>, we see that every element of <m>C^\circ</m> is a <m>p</m>-th power modulo <m>t</m>.
+As <m>t</m> divides <m>p</m>, the ring <m>C</m> is perfectoid. Let <m>\lambda</m> retain the terms with <m>s=0</m> and
+<m>\alpha\in\mathbb Z</m>. If <m>w(z)\ge m+1</m> and <m>n&lt;m</m>, then <m>a_{n,0}</m> is divisible by <m>x^{m-n}</m>, which
+gives <xref ref="eq-q33retraction"/>.
+        </p>
+        <p>
+          Let <m>U_0\subset\Spa(A,A^+)</m> be a rational subset, covered by rational subsets
+<m>U_i=\{|f_{ij}|\le|g_i|\ne0\text{ for all }j\}</m>. For <m>N\ge1</m> let <m>V_i</m> be the rational subset of
+<m>\Spa(C,C^\circ)</m> defined by the same inequalities together with <m>|t^N|\le|g_i|</m>. By
+quasicompactness, the sets <m>V_0\cap V_i</m> cover <m>V_0</m> if <m>N</m> is large. Moreover
+<m>I^N\subset(g_i,f_{ij})_j</m> for <m>N</m> large, and then <xref ref="eq-q33retraction"/> shows that
+<m>\lambda</m> extends to continuous maps from the functions on the <m>V_i</m> and on their
+intersections to the functions on the <m>U_i</m> and on their intersections. Thus the augmented
+Čech complex of the cover of <m>U_0</m> is a direct summand of that of the cover of <m>V_0</m>, as a
+complex of topological groups. Since <m>C</m> is sheafy, the sheaf property holds for the second
+cover, and hence for the first <xref ref="bib-SBNotes" detail="notes/Problem33.md"/>.
         </p>
       </proof>
     </theorem>

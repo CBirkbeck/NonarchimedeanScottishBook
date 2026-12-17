@@ -10,15 +10,19 @@ perfectoid, although its adic spectrum is a perfectoid space. The sections are:
 1. Introduction
 2. Preliminaries
 3. Question 2: is perfectoidness local?
-4. Stable uniformity and sheafiness (Questions 7, 5, 9, 35, 32)
-5. Perfectoid rings (Questions 22, 24, 28)
+4. Stable uniformity and sheafiness (Questions 7, 5, 9, 35, 32, 33)
+5. Perfectoid rings (Questions 22, 20, 24, 28)
 6. Morphisms with perfectoid fibres (Questions 34, 40)
-7. Affinoid and rigid spaces (Questions 26, 11)
-8. Fields and excellence (Questions 1, 23, 36, 37)
+7. Perfectoid limits of towers (Questions 21, 25, 18)
+8. Affinoid spaces, rigid spaces and diamonds (Questions 26, 11, 16)
+9. Torsion in integral cohomology (Questions 27, 39)
+10. Fields (Questions 1, 23, 36)
+11. Coherence, stalks and excellence (Questions 15, 30, 37)
 
 Each question is followed by what was known, the result, and a proof or a sketch
-of one. Section 3 contains a complete proof of the main result. Question 7 is due
-to Christopher Birkbeck and Alex Torzewski. The author field of the draft is empty.
+of one. Section 3 contains a complete proof of the main result. The original form of
+Question 7 is due to Christopher Birkbeck and Alex Torzewski; the paper adds a
+strongly noetherian example. The author field of the draft is empty.
 
 ## Toolchain
 

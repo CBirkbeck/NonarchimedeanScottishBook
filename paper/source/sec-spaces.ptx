@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <section xml:id="sec-spaces">
-  <title>Affinoid and rigid spaces</title>
+  <title>Affinoid spaces, rigid spaces and diamonds</title>
   <subsection xml:id="sec-q26">
     <title>Question 26: a cohomological criterion for affinoid spaces</title>
     <p>
@@ -62,7 +62,7 @@ Hence <m>\cO_X(W)=K</m> on every nonempty open, with identity restrictions.
 Local presentations show that a quasicoherent module <m>\mathcal M</m>
 is <m>i_*\mathcal M_\eta</m>, for <m>i:\{\eta\}\hookrightarrow X</m>.
 It is therefore flasque and acyclic
-<xref ref="bib-SBNotes" detail="\texttt{notes/Problem26Lean.md}"/>.
+<xref ref="bib-SBNotes" detail="notes/Problem26Lean.md"/>.
       </p>
     </proof>
     <p>
@@ -91,7 +91,8 @@ whose inclusion ceases to be an open immersion after a complete field
 extension.
         </p>
       </statement>
-      <lean project="NonarchimedeanScottishBook" commit="a2363fa4ef848f9783896321d1ec950e2fd9a00f" ref="ScottishEleven.problem11">Lean</lean>
+      <lean project="NonarchimedeanScottishBook" commit="68b2b2231592d9b75d4af242c2a1ea7be5e62d5f" ref="ScottishEleven.problem11_rigid">Lean (rigid spaces)</lean>
+      <lean project="NonarchimedeanScottishBook" commit="a2363fa4ef848f9783896321d1ec950e2fd9a00f" ref="ScottishEleven.problem11">Lean (Laurent domains)</lean>
       <proof>
         <title>Sketch of proof</title>
         <p>
@@ -114,14 +115,102 @@ After this extension, every classical point of the disc <m>Y=t</m> lies in some 
 the reduction of <m>Z</m> is either zero or belongs to a finite multiplicative
 group, so <m>F_n</m> eventually has norm less than <m>r</m> at that point.
 However, the Gauss norm of every <m>F_n(t,Z)</m> is <m>r</m>, so the disc is not covered by finitely many of the <m>U_n</m>. This would be necessary if the
-morphism were an open immersion <xref ref="bib-SBNotes" detail="\texttt{notes/Problem11Lean.md}"/>.
+morphism were an open immersion <xref ref="bib-SBNotes" detail="notes/Problem11Lean.md"/>.
         </p>
       </proof>
     </theorem>
     <p>
-      The formal statement concerns the union of the Laurent domains <m>U_n</m> and the extension of
-scalars on each <m>U_n</m>. Its translation into a statement about rigid spaces uses the
-description of extension of scalars by gluing <xref ref="bib-ConradComponents" detail="Section 3.1"/>.
+      In the formalization a rigid space is a sheaf on the category of affinoid spaces, for the topology of
+finite affinoid covers, which is covered by affinoid open subspaces. Extension of scalars is
+characterized by its universal property. For the spaces in the proof this agrees with the description
+by gluing <xref ref="bib-ConradComponents" detail="Section 3.1"/>.
+    </p>
+  </subsection>
+  <subsection xml:id="sec-q16">
+    <title>Question 16: finite quotients of diamonds</title>
+    <p>
+      <alert>Question (Hansen).</alert> 
+Let <m>X</m> be a diamond with an action of a finite group <m>G</m>. Under what conditions is the
+quotient sheaf <m>X/G</m> a diamond? Under what conditions does a categorical quotient of <m>X</m> by <m>G</m>
+exist?
+    </p>
+    <p>
+      We use the definition of diamonds in <xref ref="bib-ScholzeDiamonds" detail="Definition 11.1"/>. For separated
+algebraic spaces a categorical quotient always exists, by a theorem of Deligne. The sheaf <m>X/G</m>
+is a diamond if <m>G</m> acts freely on the geometric points of <m>X</m>, as Hansen observes in a comment on the
+question <xref ref="bib-Scottish" detail="Question 16"/>, with a reference to <xref ref="bib-WeinsteinGal"/>. We show that conditions are needed in both parts of the
+question, already for the group of order two. We have no criterion for general actions.
+    </p>
+    <theorem xml:id="thm-q16">
+      <statement>
+        <p>
+          Let <m>G</m> be the group of order two. For every prime <m>p</m> there are diamonds <m>X</m> and <m>X'</m> with faithful
+actions of <m>G</m>, such that neither of the sheaves <m>X/G</m> and <m>X'/G</m> is a diamond, and such that
+        </p>
+        <ol>
+          <li>
+            <p>
+              <m>X</m> has no categorical quotient by <m>G</m> in the category of diamonds, whereas
+            </p>
+          </li>
+          <li>
+            <p>
+              <m>X'</m> has one.
+            </p>
+          </li>
+        </ol>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="68b2b2231592d9b75d4af242c2a1ea7be5e62d5f" ref="ScottishSixteen.Support.Perf.Space.no_quotient">Lean (no categorical quotient)</lean>
+      <lean project="NonarchimedeanScottishBook" commit="68b2b2231592d9b75d4af242c2a1ea7be5e62d5f" ref="ScottishSixteen.Support.Perf.Space.categorical_only">Lean (categorical quotient only)</lean>
+      <proof>
+        <title>Sketch of proof</title>
+        <p>
+          Fix a perfectoid field <m>K</m> of characteristic <m>p</m>. A profinite set <m>T</m> defines an affinoid
+perfectoid space <m>\underline T</m>, whose ring of functions consists of the continuous functions
+<m>T\to K</m>. Now let <m>T</m> be the Stone<ndash/>Čech compactification of <m>\mathbb N</m>, and put
+<m>T^*=T\setminus\mathbb N</m>. Let <m>I</m> be an ideal of subsets of <m>\mathbb N</m> which contains the finite
+subsets, and let <m>W\subset T</m> be the union of the closures of the members of <m>I</m>, which is open.
+Glue two copies of <m>T</m> along <m>T^*</m> to obtain a profinite set <m>D</m>, and let <m>\sigma</m> be the
+involution of <m>D</m> which exchanges them. Glue two copies of <m>\underline D</m> over <m>W</m> by means of
+<m>\sigma</m> to obtain a perfectoid space <m>X_I</m>, and let <m>G</m> act on <m>X_I</m> by exchanging the two copies
+of <m>\underline D</m>.
+        </p>
+        <p>
+          The sheaf <m>X_I/G</m> is obtained from two copies of <m>\underline T</m> by gluing them along
+<m>\underline{T^*}</m> and over <m>W</m>. The resulting two maps <m>\underline T\to X_I/G</m> agree on
+<m>\underline{T^*\cup S}</m>, for a subset <m>S\subset\mathbb N</m>, if and only if <m>S\in I</m>. We say that an
+ideal of subsets of <m>\mathbb N</m> has an <em>almost largest</em> member if it has a member <m>S_0</m> such
+that <m>S\setminus S_0</m> is finite for every member <m>S</m>. The main point is the following. Let <m>Y</m> be a
+diamond, and consider two maps <m>\underline T\to Y</m> which agree on <m>\underline{T^*\cup S}</m> for all
+finite <m>S</m>. Then the ideal of all <m>S\subset\mathbb N</m> such that they agree on
+<m>\underline{T^*\cup S}</m> has an almost largest member. Indeed, the locus where the two maps agree is
+represented by perfectoid spaces, locally on a cover of <m>\underline T</m>. Finitely many affinoid
+charts of these spaces cover the points over <m>T^*</m>, and the set of <m>n\in\mathbb N</m> over which these
+charts have points is an almost largest member. Thus <m>X_I/G</m> can be a diamond only if <m>I</m> has an
+almost largest member. Conversely, in that case one can write down the equivalence relation and see
+that <m>X_I/G</m> is a diamond.
+        </p>
+        <p>
+          Let <m>I^\perp</m> be the ideal of all <m>J\subset\mathbb N</m> such that <m>J\cap S</m> is finite for every
+<m>S\in I</m>. Suppose that <m>X_I</m> has a categorical quotient <m>Y</m>, and let <m>I'</m> be the ideal of all <m>S</m>
+such that the two maps <m>\underline T\to Y</m> agree on <m>\underline{T^*\cup S}</m>. Then <m>I\subset I'</m>. For
+<m>J\in I^\perp</m> the ideal <m>I_J</m> of all sets which meet <m>J</m> in a finite set contains <m>I</m>, and has the
+almost largest member <m>\mathbb N\setminus J</m>. So <m>X_{I_J}/G</m> is a diamond, and the map from <m>X_I/G</m> to
+it factors through <m>Y</m>. Hence <m>I'\subset I_J</m>. If <m>S_0</m> is an almost largest member of <m>I'</m>, it
+follows that <m>\mathbb N\setminus S_0</m> is an almost largest member of <m>I^\perp</m>.
+        </p>
+        <p>
+          For (1), identify <m>\mathbb N</m> with <m>\mathbb N\times\mathbb N</m>, and let <m>I</m> consist of the sets which
+are contained in finitely many rows. Then <m>I^\perp</m> consists of the sets which meet every row in a
+finite set, and neither <m>I</m> nor <m>I^\perp</m> has an almost largest member. For (2), let <m>I</m> be the ideal
+of sets which do not belong to a fixed nonprincipal ultrafilter. It has no almost largest member, but
+<m>I^\perp</m> consists of the finite sets. In this case <m>\underline T</m> is the categorical quotient
+<xref ref="bib-SBNotes" detail="notes/review/Problem16.md"/>.
+        </p>
+      </proof>
+    </theorem>
+    <p>
+      The spaces <m>X_I</m> in these examples are quasicompact, but they are not quasiseparated.
     </p>
   </subsection>
 </section>

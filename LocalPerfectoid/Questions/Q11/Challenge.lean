@@ -44,8 +44,8 @@ analytic spaces over `k`. Is its base extension to `k'` also an open immersion?
 Yes for quasicompact immersions and for Zariski-open ones. The analogue for
 Berkovich or Huber spaces is immediate. In general the base extension is an
 injective local isomorphism. Conrad
-(<https://math.stanford.edu/~conrad/papers/irredpaper.pdf>) states that the
-general case is unknown to him.
+(<https://math.stanford.edu/~conrad/papers/irredpaper.pdf>) leaves the general
+case open.
 
 These are earlier results and comments, not claims of this file. Sources and
 search limits are in `LocalPerfectoid/Questions/README.md`.

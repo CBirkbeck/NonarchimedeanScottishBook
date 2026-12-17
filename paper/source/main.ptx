@@ -31,11 +31,12 @@ union of two affinoid perfectoid rational subsets. We also give uniform
 counterexamples in both characteristics; these are not sheafy.
 </p>
 <p>
-  We then answer further questions from the same list, on stable uniformity and
-sheafiness, module finiteness under tilting, rational localization of perfectoid
-rings, morphisms with perfectoid fibres, affinoid and rigid spaces, uniform
-Banach fields, endomorphisms of completed algebraic closures, and excellence of
-Tate algebras. The main results have been formalized in Lean.
+  We then treat further questions from the same list. They concern stable uniformity and
+sheafiness, perfectoid rings and seminormalization, morphisms with perfectoid fibres,
+perfectoid limits of towers, affinoid and rigid spaces, finite quotients of diamonds,
+torsion in integral cohomology, uniform Banach fields, endomorphisms of completed algebraic
+closures, coherence of rings of Witt vectors, noetherian stalks, and excellence of Tate
+algebras. The main results have been formalized in Lean.
 </p>
       </abstract>
     </frontmatter>
@@ -45,8 +46,11 @@ Tate algebras. The main results have been formalized in Lean.
     <xi:include href="./sec-stable.ptx"/>
     <xi:include href="./sec-perfectoid.ptx"/>
     <xi:include href="./sec-conductor.ptx"/>
+    <xi:include href="./sec-towers.ptx"/>
     <xi:include href="./sec-spaces.ptx"/>
+    <xi:include href="./sec-integral.ptx"/>
     <xi:include href="./sec-fields.ptx"/>
+    <xi:include href="./sec-coherence.ptx"/>
     <backmatter xml:id="backmatter">
 
       <references xml:id="references">
@@ -58,7 +62,7 @@ Tate algebras. The main results have been formalized in Lean.
       C.<nbsp/>Birkbeck and A.<nbsp/>Torzewski, <em>Uniform sheafy Tate rings that are not stably uniform</em>, 2026, <url href="https://hexagonmath.org/2610.00558v1">Hexagon:2610.00558</url>; <url href="https://cbirkbeck.github.io/uniform-sheafy-tate-domains/">web edition</url>. The source consulted is <url href="https://github.com/CBirkbeck/uniform-sheafy-tate-domains/tree/052607b2a781bfd005427fc8f7e9c38202090af9">revision <c>052607b2a</c></url>.
       </biblio>
       <biblio type="raw" xml:id="bib-Scottish" label="3">
-      K.<nbsp/>S.<nbsp/>Kedlaya, <em>The Nonarchimedean Scottish Book</em>, <url href="https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book">author's problem list</url>, consulted 14 December 2026.
+      K.<nbsp/>S.<nbsp/>Kedlaya, <em>The Nonarchimedean Scottish Book</em>, <url href="https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book">author's problem list</url>, consulted 17 December 2026.
       </biblio>
       <biblio type="raw" xml:id="bib-KL" label="4">
       K.<nbsp/>S.<nbsp/>Kedlaya and R.<nbsp/>Liu, <em>Relative <m>p</m>-adic Hodge theory: Foundations</em>, Astérisque <alert>371</alert> (2015), <url href="https://arxiv.org/abs/1301.0792">arXiv:1301.0792</url>.
@@ -70,7 +74,7 @@ Tate algebras. The main results have been formalized in Lean.
       B.<nbsp/>Conrad, <em>Irreducible components of rigid spaces</em>, author's version of 27 January 1999, <url href="https://math.stanford.edu/~conrad/papers/irredpaper.pdf">PDF</url>.
       </biblio>
       <biblio type="raw" xml:id="bib-SBNotes" label="7">
-      <em>Nonarchimedean Scottish Book: notes and Lean formalization</em>, 2026, <url href="https://github.com/CBirkbeck/NonarchimedeanScottishBook/tree/d8d1e18bb447273d46878534d33820ccacc0800c">revision <c>d8d1e18bb</c></url>. References are to files in this repository.
+      <em>Nonarchimedean Scottish Book: notes and Lean formalization</em>, 2026, <url href="https://github.com/CBirkbeck/NonarchimedeanScottishBook/tree/68b2b2231592d9b75d4af242c2a1ea7be5e62d5f">revision <c>68b2b2231</c></url>. References are to files in this repository.
       </biblio>
       <biblio type="raw" xml:id="bib-Scholze" label="8">
       P.<nbsp/>Scholze, <em>Perfectoid spaces</em>, Publ. Math. Inst. Hautes Études Sci. <alert>116</alert> (2012), 245<ndash/>313, <url href="https://doi.org/10.1007/s10240-012-0042-x">doi:10.1007/s10240-012-0042-x</url>.
@@ -143,6 +147,39 @@ Tate algebras. The main results have been formalized in Lean.
       </biblio>
       <biblio type="raw" xml:id="bib-FuSun" label="31">
       X.-M.<nbsp/>Fu and T.<nbsp/>Sun, <em>Finite quotients of sousperfectoid adic spaces need not be adic</em>, <url href="https://arxiv.org/abs/2608.10481">arXiv:2608.10481</url>, version<nbsp/>2 (2026).
+      </biblio>
+      <biblio type="raw" xml:id="bib-HePurity" label="32">
+      T.<nbsp/>He, <em>Purity for perfectoidness</em>, <url href="https://arxiv.org/abs/2405.03886">arXiv:2405.03886</url> (2024).
+      </biblio>
+      <biblio type="raw" xml:id="bib-Huber" label="33">
+      R.<nbsp/>Huber, <em>A generalization of formal schemes and rigid analytic varieties</em>, Math. Z. <alert>217</alert> (1994), 513<ndash/>551, <url href="https://doi.org/10.1007/BF02571959">doi:10.1007/BF02571959</url>.
+      </biblio>
+      <biblio type="raw" xml:id="bib-BMS" label="34">
+      B.<nbsp/>Bhatt, M.<nbsp/>Morrow and P.<nbsp/>Scholze, <em>Integral <m>p</m>-adic Hodge theory</em>, <url href="https://arxiv.org/abs/1602.03148">arXiv:1602.03148</url>, version<nbsp/>3.
+      </biblio>
+      <biblio type="raw" xml:id="bib-Swan" label="35">
+      R.<nbsp/>G.<nbsp/>Swan, <em>On seminormality</em>, J. Algebra <alert>67</alert> (1980), 210<ndash/>229, <url href="https://doi.org/10.1016/0021-8693(80)90318-X">doi:10.1016/0021-8693(80)90318-X</url>.
+      </biblio>
+      <biblio type="raw" xml:id="bib-ScholzeDiamonds" label="36">
+      P.<nbsp/>Scholze, <em>Étale cohomology of diamonds</em>, <url href="https://arxiv.org/abs/1709.07343">arXiv:1709.07343</url>, version<nbsp/>4.
+      </biblio>
+      <biblio type="raw" xml:id="bib-BGR" label="37">
+      S.<nbsp/>Bosch, U.<nbsp/>Güntzer and R.<nbsp/>Remmert, <em>Non-Archimedean analysis</em>, Grundlehren der mathematischen Wissenschaften <alert>261</alert>, Springer, 1984, <url href="https://doi.org/10.1007/978-3-642-52229-1">doi:10.1007/978-3-642-52229-1</url>.
+      </biblio>
+      <biblio type="raw" xml:id="bib-BCHH" label="38">
+      R.<nbsp/>Bellovin, H.<nbsp/>Cai, S.<nbsp/>Howe and T.<nbsp/>He, <em>Characterizing perfectoid covers of abelian varieties</em>, <url href="https://arxiv.org/abs/2501.03974">arXiv:2501.03974</url> (2025).
+      </biblio>
+      <biblio type="raw" xml:id="bib-WeinsteinGal" label="39">
+      J.<nbsp/>Weinstein, <em><m>\operatorname{Gal}(\overline{\mathbb Q}_p/\mathbb Q_p)</m> as a geometric fundamental group</em>, Int. Math. Res. Not. IMRN (2016), <url href="https://arxiv.org/abs/1404.7192">arXiv:1404.7192</url>.
+      </biblio>
+      <biblio type="raw" xml:id="bib-KedAinf" label="40">
+      K.<nbsp/>S.<nbsp/>Kedlaya, <em>Some ring-theoretic properties of <m>A_{\mathrm{inf}}</m></em>, <url href="https://arxiv.org/abs/1602.09016">arXiv:1602.09016</url>, version<nbsp/>5.
+      </biblio>
+      <biblio type="raw" xml:id="bib-Wang" label="41">
+      Y.<nbsp/>Wang, <em>Spherical completeness, coherence, and GCD properties of formal power series and Witt vector rings</em>, <url href="https://arxiv.org/abs/2608.04897">arXiv:2608.04897</url>, version<nbsp/>2 (2026).
+      </biblio>
+      <biblio type="raw" xml:id="bib-Kunz" label="42">
+      E.<nbsp/>Kunz, <em>On noetherian rings of characteristic <m>p</m></em>, Amer. J. Math. <alert>98</alert> (1976), 999<ndash/>1013, <url href="https://doi.org/10.2307/2374038">doi:10.2307/2374038</url>.
       </biblio>
       </references>
     </backmatter>

@@ -31,8 +31,8 @@ some `Spa(A, A⁺)` is a perfectoid space. Is `A` perfectoid?
 ## What was known before
 
 Kedlaya proposed a counterexample in April 2016, for `p > 2`: the ring
-`K⟨T^(1/p^∞)⟩[T^(1/2)]`. In December 2016 he added that it is stably uniform and
-that all its residue fields are perfectoid.
+`K⟨T^(1/p^∞)⟩[T^(1/2)]`. A further comment of December 2016 notes that it is stably
+uniform and that all its residue fields are perfectoid.
 
 These are earlier results and comments, not claims of this file. Sources and
 search limits are in `LocalPerfectoid/Questions/README.md`.

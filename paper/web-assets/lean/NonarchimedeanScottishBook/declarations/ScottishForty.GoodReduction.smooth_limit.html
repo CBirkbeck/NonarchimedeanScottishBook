@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ScottishForty.GoodReduction.smooth_limit · Lean source</title><style>body{max-width:70rem;margin:2rem auto;padding:0 1rem;font:16px/1.6 system-ui,sans-serif}pre{overflow:auto;background:#f4f6f8;padding:1rem}code{font-family:ui-monospace,monospace}a{color:#176b43}.lean-source-meta{font-size:.85rem;color:#52606d}</style><nav><a href="../../../paper.html">Return to the paper</a></nav><div class="lean-knowl-head"><span class="lean-decl-kind">theorem</span> <code>ScottishForty.GoodReduction.smooth_limit</code></div><pre class="lean-source"><code class="language-lean">theorem smooth_limit (p : ℕ) [hp : Fact p.Prime] (R : Type) [CommRing R]
+    [IsIntegralPerfectoid p R] (hr : (p:R) ∈ R⁰)
+    (B : ℕ → Type) [∀ i, CommRing (B i)] [∀ i, Algebra R (B i)] [∀ i, Algebra.Smooth R (B i)]
+    (σ : ∀ i j : ℕ, i ≤ j → B i →+* B j) [DirectedSystem B (σ · · ·)]
+    (hc : ∀ i j h r, σ i j h (algebraMap R (B i) r) = algebraMap R (B j) r)
+    (hs : ∀ i (x : B i), ∃ (j : ℕ) (h : i ≤ j),
+      Ideal.Quotient.mk (Ideal.span {(p:B j)}) (σ i j h x) ∈
+        Algebra.adjoin R (Set.range fun z : B j ⧸ Ideal.span {(p:B j)} ↦ z^p))
+    (hproj : ∀ i, letI := (σ i (i+1) (Nat.le_succ i)).toAlgebra;
+                   Module.Projective (B i) (B (i+1)))
+    (hff : ∀ i, (σ i (i+1) (Nat.le_succ i)).FaithfullyFlat) :
+    let D := Completion (TateModel p (DirectLimit B σ))
+    IsPerfectoidTateRing p D ∧ Dense (⋃ i, Set.range (genericLevel p σ i)) ∧
+    ∃ (hs : ∀ i, IsStablyUniform (TateModel p (B i))) (hu : IsStablyUniform D),
+      PerfectoidAtlas (topSpace p σ hu).obj ∧
+      (∀ i j (h : i ≤ j), projection p σ hs hu j ≫ pull p σ hs i j h =
+        projection p σ hs hu i) ∧
+      ∃ e : (topSpace p σ hu).obj ≃ₜ SpacePaths p σ hs,
+        ∀ x i, (e x).val i = (projection p σ hs hu i).hom.base x</code></pre><p class="lean-source-meta">LocalPerfectoid/Questions/Q40/SmoothLimit.lean:17 · commit 68b2b2231592</p><p><a href="https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/68b2b2231592d9b75d4af242c2a1ea7be5e62d5f/LocalPerfectoid/Questions/Q40/SmoothLimit.lean#L17">Theorem in the source file</a> · <a href="https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Questions/Q40/Challenge.lean">Question 40 challenge</a> · <a href="https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Questions/Q40/Solution.lean">Question 40 solution</a></p><p>The theorem statement is copied from the commit shown above. The challenge and solution links lead to the current version of the repository.</p></html>

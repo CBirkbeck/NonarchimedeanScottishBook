@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<section xml:id="sec-integral">
+  <title>Torsion in integral cohomology</title>
+  <introduction>
+    <p>
+      Let <m>A</m> be an affinoid algebra or a stably uniform Tate ring, and put <m>X=\Spa(A,A^+)</m>. For <m>i>0</m> we
+have <m>H^i(X,\cO)=0</m>, so every element of <m>H^i(X,\cO^+)</m> is annihilated by some power of a given
+topologically nilpotent unit. The next two questions ask when one power suffices for all elements.
+    </p>
+  </introduction>
+  <subsection xml:id="sec-q27">
+    <title>Question 27: a uniform bound for the torsion</title>
+    <p>
+      <alert>Question (Kedlaya).</alert> 
+Let <m>(A,A^+)</m> be a Huber pair with <m>A</m> Tate. Is <m>H^1(\Spa(A,A^+),\cO^+)</m> annihilated by some
+topologically nilpotent unit of <m>A</m>?
+    </p>
+    <p>
+      The answer is no if <m>A</m> is a reduced affinoid algebra which is not seminormal, by a remark of Gabber
+<xref ref="bib-Scottish" detail="Question 27"/>; see also <xref ref="bib-HK" detail="Proposition 6.7"/>. So one should assume that <m>A</m> is
+seminormal. For reduced affinoid algebras over a field of mixed characteristic this is also
+sufficient <xref ref="bib-HK" detail="Theorem 10.3"/>. It is not sufficient for general Tate rings.
+    </p>
+    <theorem xml:id="thm-q27">
+      <statement>
+        <p>
+          Let <m>K</m> be a complete nonarchimedean field with nontrivial absolute value. There is a complete stably
+uniform Tate <m>K</m>-algebra <m>A</m> which is reduced and seminormal, such that no topologically nilpotent
+unit of <m>A</m> annihilates <m>H^1(\Spa(A,A^\circ),\cO^+)</m>.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="68b2b2231592d9b75d4af242c2a1ea7be5e62d5f" ref="ScottishBook.Question27.solution">Lean</lean>
+      <proof>
+        <title>Sketch of proof</title>
+        <p>
+          Let <m>A</m> be a complete stably uniform Tate ring, and put <m>X=\Spa(A,A^\circ)</m>. Suppose that
+<m>d\in A^\circ\cap A^\times</m>, <m>y\in A^\circ</m> and <m>z\in A</m> satisfy <m>z^2=y(y-d)z</m>. We claim that if
+<m>s\in A^\circ</m> annihilates <m>H^1(X,\cO^+)</m>, then
+          <men xml:id="eq-q27test">yw-sz\in dA^\circ\quad\text{for some }w\in A.</men>
+          Put <m>x=z/y</m> on <m>U=\{|d|\le|y|\}</m>. Then <m>x^2=(y-d)x</m>. It follows that <m>x</m> is integral on <m>U</m>, that
+<m>z/d</m> is integral on <m>V=\{|y|\le|d|\}</m>, and that <m>x/d</m> is integral on <m>U\cap V</m>. So <m>x/d</m> defines a
+class in <m>H^1(X,\cO^+)</m>. Since <m>s</m> annihilates it, there are <m>a\in\cO^+(U)</m> and <m>b\in\cO^+(V)</m> with
+<m>sx/d=a-b</m> on <m>U\cap V</m>. The sections <m>sx-da</m> of <m>\cO(U)</m> and <m>-db</m> of <m>\cO(V)</m> glue to an element <m>w</m>
+of <m>A</m>. On <m>U</m> we have <m>yw-sz=-dya</m>, and on <m>V</m> we have <m>yw-sz=-d(yb+sz/d)</m>. This proves
+<xref ref="eq-q27test"/>.
+        </p>
+        <p>
+          Let <m>d\in K</m> with <m>0&lt;|d|&lt;1</m>, let <m>D=K\langle T\rangle</m> and <m>J=(T(T-d))</m>, and let
+<me>E_d=D\times_{D/J}D</me>
+be the ring of functions on two discs which are glued at the points <m>0</m> and <m>d</m>. This is a reduced
+seminormal affinoid algebra. The elements <m>y=(T,T)</m> and <m>z=(T(T-d),0)</m> satisfy <m>z^2=y(y-d)z</m>. Suppose
+that <m>s\in K^\circ</m> and <m>w=(a,b)\in E_d</m> satisfy <m>\|yw-sz\|\le|d|</m>. Multiplication by <m>T</m> preserves
+the Gauss norm, so the function <m>h=a-b-s(T-d)</m> has norm at most <m>|d|</m>. We have <m>h(0)=sd</m> and
+<m>h(d)=0</m>, and therefore <m>|sd|\le|d|^2</m>, that is, <m>|s|\le|d|</m>.
+        </p>
+        <p>
+          Now fix <m>\pi\in K</m> with <m>0&lt;|\pi|&lt;1</m>, and let <m>A</m> be the algebra of sequences <m>(x_i)_{i\ge0}</m> with
+<m>x_i\in E_{\pi^{i+1}}</m> for which there is <m>c\in K</m> with <m>\|x_i-c\|\to0</m>. With the supremum norm it is
+complete, reduced and seminormal. It is also stably uniform: the conditions defining a rational subset
+are governed, for all but finitely many <m>i</m>, by the limits <m>c</m> of the functions involved, and the
+algebras <m>E_d</m> are stably uniform. Suppose that some topologically nilpotent unit of <m>A</m> annihilates
+<m>H^1(\Spa(A,A^\circ),\cO^+)</m>. Then <m>s=\pi^m</m> annihilates it for some <m>m</m>. Apply
+<xref ref="eq-q27test"/> for an index <m>i\ge m</m> to the constant <m>d=\pi^{i+1}</m>, and to the elements <m>y</m> and
+<m>z</m> of <m>A</m> whose <m>i</m>-th terms are the elements considered above and whose other terms are zero. We
+obtain <m>|\pi^m|\le|\pi^{i+1}|</m>, a contradiction <xref ref="bib-SBNotes" detail="notes/Problem27.md"/>.
+        </p>
+      </proof>
+    </theorem>
+    <p>
+      The ring <m>A</m> in this example is not noetherian.
+    </p>
+  </subsection>
+  <subsection xml:id="sec-q39">
+    <title>Question 39: a description in terms of the ring</title>
+    <p>
+      <alert>Question (Kedlaya).</alert> 
+Let <m>A</m> be an affinoid algebra over a nonarchimedean field, and let <m>j</m> be a positive integer. Suppose
+that for <m>i=1,\ldots,j</m> the group <m>H^i(\Spa(A,A^+),\cO^+)</m> is annihilated by some topologically
+nilpotent unit of <m>A</m>. Can this condition be described ring-theoretically in terms of <m>A</m>?
+    </p>
+    <p>
+      For <m>j=1</m> the condition is equivalent to <m>A</m> being seminormal <xref ref="bib-Scottish" detail="Question 39"/>,
+<xref ref="bib-HK" detail="Theorem 10.3"/>. In characteristic zero, normal affinoid algebras satisfy it for every <m>j</m>
+<xref ref="bib-Torti" detail="Theorem 1.2"/>. We describe the condition by means of the ring structure of <m>A</m> alone. The
+answer is only partial, since our description is a version of Čech cohomology, and not a structural
+property like seminormality.
+    </p>
+    <p>
+      For an element <m>x</m> of a ring <m>C</m>, consider the following condition.
+      <men xml:id="eq-q39units">\begin{aligned}
+&amp;\text{For all }c_0,\ldots,c_n\in C\text{ there is }b\in C^\times\text{ such that}\\
+&amp;1-c_ibx^m\in C^\times\text{ for all }i\text{ and all }m\ge1.
+\end{aligned}</men>
+    </p>
+    <proposition xml:id="prop-q39units">
+      <statement>
+        <p>
+          Let <m>C</m> be an affinoid algebra over a complete nontrivially valued nonarchimedean field <m>K</m>. Suppose
+that <m>C</m> is a domain, but not a field. Then <m>x\in C</m> satisfies <xref ref="eq-q39units"/> if and only if its
+supremum seminorm satisfies <m>|x|_{\sup}\le1</m>.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="68b2b2231592d9b75d4af242c2a1ea7be5e62d5f" ref="ScottishThirtyNine.Charts.Intrinsic.unitBound_iff">Lean</lean>
+      <proof>
+        <p>
+          If <m>|x|_{\sup}\le1</m>, take for <m>b</m> a nonzero constant such that <m>|c_ib|_{\sup}&lt;1</m> for all <m>i</m>. For the
+converse, choose a finite injective map from a Tate algebra <m>T=K\langle X_1,\ldots,X_r\rangle</m> to <m>C</m>.
+Then <m>r\ge1</m>, since <m>C</m> is not a field. Let <m>n</m> be a bound for the degrees over <m>T</m> of the minimal
+polynomials of the elements of <m>C</m>, and apply <xref ref="eq-q39units"/> to the elements
+<m>X_1,X_1^2,\ldots,X_1^{n+1}</m> to obtain <m>b</m>. For <m>m\ge1</m> let <m>P</m> be the minimal polynomial of <m>bx^m</m>
+over <m>T</m>, and put <m>P^*(Z)=Z^{\deg P}P(1/Z)</m>. Since <m>1-X_1^ibx^m</m> is a unit of <m>C</m>, the element
+<m>P^*(X_1^i)</m> is a unit of <m>T</m>. Its constant term is <m>1</m>, so its Gauss norm is <m>1</m>. This holds for
+<m>1\le i\le n+1</m>, and the differences of the corresponding points <m>X_1^i</m> have Gauss norm <m>1</m>. By
+interpolation, all the coefficients of <m>P^*</m> have norm at most <m>1</m>, and hence <m>|bx^m|_{\sup}\le1</m>. As this
+holds for all <m>m</m>, we get <m>|x|_{\sup}\le1</m>.
+        </p>
+      </proof>
+    </proposition>
+    <p>
+      Let <m>R\subset A</m> be the set of all <m>x</m> whose image in <m>A/\mathfrak p</m> satisfies <xref ref="eq-q39units"/> for
+every minimal prime <m>\mathfrak p</m> of <m>A</m> which is not maximal. By the proposition, <m>R</m> is a subring of
+<m>A</m>, and it is equal to <m>A^\circ</m> if no minimal prime is maximal. Its definition only uses the ring <m>A</m>.
+For a finite family <m>f=(f_0,\ldots,f_n)</m> of elements of <m>R</m> which generates the unit ideal of <m>A</m>, let
+<m>X_f</m> be the blowup of <m>\operatorname{Spec}(R)</m> in the ideal <m>(f_0,\ldots,f_n)</m>. If <m>h</m> is another such
+family, let <m>fh</m> be the family of all products <m>f_ah_b</m>. There is a natural morphism <m>X_{fh}\to X_f</m>.
+    </p>
+    <theorem xml:id="thm-q39">
+      <statement>
+        <p>
+          Let <m>A</m> be an affinoid algebra over a complete nontrivially valued nonarchimedean field, and let
+<m>j\ge1</m>. The condition of the question holds for <m>A</m> and <m>j</m> if and only if there is an element
+<m>w\in R\cap A^\times</m> such that, for <m>1\le i\le j</m>, every family <m>f</m> as above and every class
+<m>c\in H^i(X_f,\cO)</m>, the image of <m>wc</m> in <m>H^i(X_{fh},\cO)</m> is zero for some family <m>h</m>.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="68b2b2231592d9b75d4af242c2a1ea7be5e62d5f" ref="ScottishBook.Question39.ring_criterion">Lean</lean>
+    </theorem>
+    <p>
+      In particular the condition of the question depends only on the ring <m>A</m> and on <m>j</m>.
+    </p>
+    <proof>
+      <title>Sketch of proof</title>
+      <p>
+        Suppose first that <m>R=A^\circ</m>. The affine charts of <m>X_f</m> correspond to the rational subsets
+<me>\{|f_b|\le|f_a|\text{ for all }b\},\qquad a=0,\ldots,n,</me>
+which cover <m>\Spa(A,A^+)</m>, and every finite open cover is refined by a cover of this form. This leads to a
+comparison of the direct limit of the groups <m>H^i(X_f,\cO)</m> with <m>H^i(\Spa(A,A^+),\cO^+)</m>. One compares
+both modulo powers of a topologically nilpotent unit <m>\pi</m>, and uses that all classes of positive degree
+are annihilated by some power of <m>\pi</m>. If some minimal primes are maximal, they correspond to isolated
+points of the spectrum, and one checks that the additional elements of <m>R</m> supported at these points do
+not affect the condition <xref ref="bib-SBNotes" detail="notes/Problem39Intrinsic.md,
+notes/review/Problem39Modules.md"/>.
+      </p>
+    </proof>
+  </subsection>
+</section>

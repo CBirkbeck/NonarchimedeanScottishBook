@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LocalPerfectoid.ScottishBook.problem32_any_radius · Lean source</title><style>body{max-width:70rem;margin:2rem auto;padding:0 1rem;font:16px/1.6 system-ui,sans-serif}pre{overflow:auto;background:#f4f6f8;padding:1rem}code{font-family:ui-monospace,monospace}a{color:#176b43}.lean-source-meta{font-size:.85rem;color:#52606d}</style><nav><a href="../../../paper.html">Return to the paper</a></nav><div class="lean-knowl-head"><span class="lean-decl-kind">theorem</span> <code>LocalPerfectoid.ScottishBook.problem32_any_radius</code></div><pre class="lean-source"><code class="language-lean">theorem problem32_any_radius
+    (K A : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
+    [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
+    [IsTateRing A] [CompleteSpace A] [T2Space A] [Algebra K A]
+    (hA : Continuous (algebraMap K A)) (p : ℕ) [Fact p.Prime] [IsPerfectoidField p K]
+    [IsPerfectoidTateRing p A]
+    {B : Type} [NormedCommRing B] [NormedAlgebra K B] [IsUltrametricDist B] [CompleteSpace B]
+    {n : ℕ} (r : Fin n → ℝ) [hr : ∀ i, Fact (0 &lt; r i)]
+    (π : _root_.MvPowerSeries.IsRestricted.subring (R := K) r →ₐ[K] B)
+    (hc : Continuous π) (hs : Function.Surjective π) :
+    letI := IsAdicHom.of_isTateRing hA
+    letI := IsTateRing.of_normedAlgebra K B
+    letI := tensorDiscAdic K B
+    IsSheafyRing (CompletedTensor K A B)</code></pre><p class="lean-source-meta">LocalPerfectoid/Questions/Q32/AnyRadius.lean:33 · commit 68b2b2231592</p><p><a href="https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/68b2b2231592d9b75d4af242c2a1ea7be5e62d5f/LocalPerfectoid/Questions/Q32/AnyRadius.lean#L33">Theorem in the source file</a> · <a href="https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Questions/Q32/Challenge.lean">Question 32 challenge</a> · <a href="https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/main/LocalPerfectoid/Questions/Q32/Solution.lean">Question 32 solution</a></p><p>The theorem statement is copied from the commit shown above. The challenge and solution links lead to the current version of the repository.</p></html>

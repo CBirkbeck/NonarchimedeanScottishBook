@@ -33,7 +33,7 @@ failure for affinoid perfectoid spaces among perfectoid spaces?
 
 Only the rigid analytic case, from Liu's 1988 note
 (<https://www.math.u-bordeaux.fr/~qliu/articles/cras.pdf>). Maculan–Poineau
-(arXiv:1711.04008) relate his examples to notions of Stein space. We found no
+(arXiv:1711.04008) relate these examples to notions of Stein space. We found no
 earlier perfectoid example.
 
 These are earlier results and comments, not claims of this file. Sources and

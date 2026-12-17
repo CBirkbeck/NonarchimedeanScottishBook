@@ -3,853 +3,1366 @@
  "spans": {
   "thm-intro": {
    "statement": {
-    "start": 2953,
-    "end": 3114,
+    "start": 3117,
+    "end": 3278,
     "sha": "b0201ccc944af264"
    },
    "envelope": {
-    "start": 2921,
-    "end": 3127,
+    "start": 3085,
+    "end": 3291,
     "sha": "0fadf531814cc74b"
    }
   },
   "prop-equalizer-gluing": {
    "statement": {
-    "start": 10413,
-    "end": 10622,
+    "start": 12634,
+    "end": 12843,
     "sha": "31fa81b4ce3ea18c"
    },
    "proof": {
-    "start": 10653,
-    "end": 10869,
+    "start": 12874,
+    "end": 13090,
     "sha": "936c41ff962afbb2"
    },
    "proof_envelope": {
-    "start": 10640,
-    "end": 10880,
+    "start": 12861,
+    "end": 13101,
     "sha": "8ad95f6fc016544e"
    },
    "envelope": {
-    "start": 10365,
-    "end": 10880,
+    "start": 12586,
+    "end": 13101,
     "sha": "dc527cfd7a266fa8"
    }
   },
   "lem-bounded-generation": {
    "statement": {
-    "start": 11394,
-    "end": 11726,
+    "start": 13615,
+    "end": 13947,
     "sha": "48b50a3b73f93e7b"
    },
    "proof": {
-    "start": 11751,
-    "end": 12093,
+    "start": 13972,
+    "end": 14314,
     "sha": "c091bf761c26f789"
    },
    "proof_envelope": {
-    "start": 11738,
-    "end": 12104,
+    "start": 13959,
+    "end": 14325,
     "sha": "a9baee33f57e7b6c"
    },
    "envelope": {
-    "start": 11351,
-    "end": 12104,
+    "start": 13572,
+    "end": 14325,
     "sha": "0709393611631f5c"
    }
   },
   "lem-gauss": {
    "statement": {
-    "start": 12827,
-    "end": 13095,
+    "start": 15048,
+    "end": 15316,
     "sha": "11b6bf5c6f059926"
    },
    "proof": {
-    "start": 13120,
-    "end": 13667,
+    "start": 15341,
+    "end": 15888,
     "sha": "614e99a4a0354d2e"
    },
    "proof_envelope": {
-    "start": 13107,
-    "end": 13678,
+    "start": 15328,
+    "end": 15899,
     "sha": "3d81cfc07534f890"
    },
    "envelope": {
-    "start": 12797,
-    "end": 13678,
+    "start": 15018,
+    "end": 15899,
     "sha": "b575f62f18104ef5"
    }
   },
   "prop-q2charp": {
    "statement": {
-    "start": 15770,
-    "end": 15909,
+    "start": 18168,
+    "end": 18307,
     "sha": "f9d2ad0505b9fcb9"
    },
    "proof": {
-    "start": 15940,
-    "end": 16296,
+    "start": 18338,
+    "end": 18694,
     "sha": "06896c36654e4ad2"
    },
    "proof_envelope": {
-    "start": 15927,
-    "end": 16307,
+    "start": 18325,
+    "end": 18705,
     "sha": "7f827b4f2a8c992a"
    },
    "envelope": {
-    "start": 15695,
-    "end": 16307,
+    "start": 18093,
+    "end": 18705,
     "sha": "7e7115ea4567d797"
    }
   },
   "thm-q2stable": {
    "statement": {
-    "start": 16344,
-    "end": 16759,
+    "start": 18742,
+    "end": 19157,
     "sha": "850e4c116d64821b"
    },
    "envelope": {
-    "start": 16309,
-    "end": 16772,
+    "start": 18707,
+    "end": 19170,
     "sha": "ce3309e89f0a5579"
    }
   },
   "thm-q2": {
    "statement": {
-    "start": 16803,
-    "end": 17127,
+    "start": 19201,
+    "end": 19525,
     "sha": "da44a6aba14f8bc6"
    },
    "envelope": {
-    "start": 16774,
-    "end": 17140,
+    "start": 19172,
+    "end": 19538,
     "sha": "aa52d4b45af206d9"
    }
   },
   "prop-exact-square": {
    "statement": {
-    "start": 17483,
-    "end": 17978,
+    "start": 19881,
+    "end": 20376,
     "sha": "a8a6bc25978a0ae3"
    },
    "proof": {
-    "start": 18009,
-    "end": 19909,
+    "start": 20407,
+    "end": 22307,
     "sha": "81cfc3b303a44029"
    },
    "proof_envelope": {
-    "start": 17996,
-    "end": 19920,
+    "start": 20394,
+    "end": 22318,
     "sha": "dd376159c3314e75"
    },
    "envelope": {
-    "start": 17439,
-    "end": 19920,
+    "start": 19837,
+    "end": 22318,
     "sha": "68cd38dd2db4f853"
    }
   },
   "lem-q2twist": {
    "statement": {
-    "start": 22431,
-    "end": 22697,
+    "start": 24829,
+    "end": 25095,
     "sha": "b476d0b97b7a6e52"
    },
    "proof": {
-    "start": 22722,
-    "end": 23821,
+    "start": 25120,
+    "end": 26219,
     "sha": "cb0520a276a27d4d"
    },
    "proof_envelope": {
-    "start": 22709,
-    "end": 23832,
+    "start": 25107,
+    "end": 26230,
     "sha": "464d553dd14b420a"
    },
    "envelope": {
-    "start": 22399,
-    "end": 23832,
+    "start": 24797,
+    "end": 26230,
     "sha": "cea156d4848d5386"
    }
   },
   "rem-q2tilt": {
    "statement": {
-    "start": 28798,
-    "end": 29190,
+    "start": 31196,
+    "end": 31588,
     "sha": "35aec9da618ab2ad"
    },
    "envelope": {
-    "start": 28766,
-    "end": 29202,
+    "start": 31164,
+    "end": 31600,
     "sha": "12a2c9646395888a"
    }
   },
   "rem-q2constant": {
    "statement": {
-    "start": 29239,
-    "end": 29783,
-    "sha": "bde4972d5a4b6c7a"
+    "start": 31637,
+    "end": 32172,
+    "sha": "38b132ba8b9e5591"
    },
    "envelope": {
-    "start": 29203,
-    "end": 29795,
-    "sha": "133fc7595be6dd20"
+    "start": 31601,
+    "end": 32184,
+    "sha": "56def726884e5f5f"
    }
   },
   "rem-q2lean": {
    "statement": {
-    "start": 29828,
-    "end": 30335,
-    "sha": "48f37b4ee3b0838b"
+    "start": 32217,
+    "end": 32715,
+    "sha": "7fc48894018f91b2"
    },
    "envelope": {
-    "start": 29796,
-    "end": 30347,
-    "sha": "f7ec0f5334ed60d6"
+    "start": 32185,
+    "end": 32727,
+    "sha": "888e99685d1a50ca"
    }
   },
   "thm-q7": {
    "statement": {
-    "start": 33618,
-    "end": 33846,
+    "start": 35980,
+    "end": 36208,
     "sha": "2a67ed61cee9bab5"
    },
    "proof": {
-    "start": 33888,
-    "end": 34654,
+    "start": 36250,
+    "end": 37016,
     "sha": "0cfe17963e8451ee"
    },
    "proof_envelope": {
-    "start": 33860,
-    "end": 34665,
+    "start": 36222,
+    "end": 37027,
     "sha": "0fa465becd906a87"
    },
    "envelope": {
-    "start": 33558,
-    "end": 34665,
+    "start": 35920,
+    "end": 37027,
     "sha": "7cd555c73a9bc93f"
+   }
+  },
+  "thm-q7noeth": {
+   "statement": {
+    "start": 37205,
+    "end": 37496,
+    "sha": "a6ada773999e3edf"
+   },
+   "proof": {
+    "start": 37523,
+    "end": 39028,
+    "sha": "a040e351a05d74f3"
+   },
+   "proof_envelope": {
+    "start": 37510,
+    "end": 39039,
+    "sha": "5c52edbb85986492"
+   },
+   "envelope": {
+    "start": 37171,
+    "end": 39039,
+    "sha": "4863eb57d1b79a41"
    }
   },
   "thm-q5": {
    "statement": {
-    "start": 35096,
-    "end": 35274,
+    "start": 39470,
+    "end": 39648,
     "sha": "d9a3f1fef730c1d3"
    },
    "proof": {
-    "start": 35318,
-    "end": 36921,
-    "sha": "28cda79341761376"
+    "start": 39692,
+    "end": 41286,
+    "sha": "fc5e1c51ee737403"
    },
    "proof_envelope": {
-    "start": 35288,
-    "end": 36932,
-    "sha": "b2605754fce67bcd"
+    "start": 39662,
+    "end": 41297,
+    "sha": "ea9bafdf84da0090"
    },
    "envelope": {
-    "start": 35067,
-    "end": 36932,
-    "sha": "70ecfe69be9451b5"
+    "start": 39441,
+    "end": 41297,
+    "sha": "10fc7483a068d18d"
    }
   },
   "thm-q9": {
    "statement": {
-    "start": 37366,
-    "end": 37504,
+    "start": 41731,
+    "end": 41869,
     "sha": "b635f88ebeb34766"
    },
    "proof": {
-    "start": 37548,
-    "end": 38473,
-    "sha": "eaaa226286fd7e2d"
+    "start": 41913,
+    "end": 42829,
+    "sha": "f03d2cfdfbb2af0b"
    },
    "proof_envelope": {
-    "start": 37518,
-    "end": 38484,
-    "sha": "1a50a2a7ad610c55"
+    "start": 41883,
+    "end": 42840,
+    "sha": "d45afb0cbba2f170"
    },
    "envelope": {
-    "start": 37337,
-    "end": 38484,
-    "sha": "98cf404d43eeb133"
+    "start": 41702,
+    "end": 42840,
+    "sha": "312dfad58bbdc0aa"
+   }
+  },
+  "thm-q9analytic": {
+   "statement": {
+    "start": 43102,
+    "end": 43415,
+    "sha": "5416819d64c1148c"
+   },
+   "proof": {
+    "start": 43459,
+    "end": 45682,
+    "sha": "a3b5a9220353dc50"
+   },
+   "proof_envelope": {
+    "start": 43429,
+    "end": 45693,
+    "sha": "1eca0ce89a74b371"
+   },
+   "envelope": {
+    "start": 43065,
+    "end": 45693,
+    "sha": "9cce0c3ae4d138f4"
    }
   },
   "thm-q35": {
    "statement": {
-    "start": 39048,
-    "end": 39121,
+    "start": 46148,
+    "end": 46221,
     "sha": "92be6105acc31fc7"
    },
    "proof": {
-    "start": 39165,
-    "end": 40090,
-    "sha": "96b6284c01adce3d"
+    "start": 46265,
+    "end": 47181,
+    "sha": "548ea05636acdb46"
    },
    "proof_envelope": {
-    "start": 39135,
-    "end": 40101,
-    "sha": "bd50dd8156569f55"
+    "start": 46235,
+    "end": 47192,
+    "sha": "3386fe7de6300c53"
    },
    "envelope": {
-    "start": 39018,
-    "end": 40101,
-    "sha": "d43bd7a05de0ff5c"
+    "start": 46118,
+    "end": 47192,
+    "sha": "3f596f18ceb3b569"
    }
   },
   "thm-q32": {
    "statement": {
-    "start": 40577,
-    "end": 40811,
-    "sha": "cc179b7adef0d92c"
+    "start": 47668,
+    "end": 47941,
+    "sha": "2f1f4dcbb2317f81"
    },
    "proof": {
-    "start": 40855,
-    "end": 43683,
-    "sha": "fd7dc8cf686fc59e"
+    "start": 47985,
+    "end": 51816,
+    "sha": "97553b3a8182e253"
    },
    "proof_envelope": {
-    "start": 40825,
-    "end": 43694,
-    "sha": "0e9773f8b968ce72"
+    "start": 47955,
+    "end": 51827,
+    "sha": "aa2ace208bbf9a75"
    },
    "envelope": {
-    "start": 40547,
-    "end": 43694,
-    "sha": "48dd5c6c75b4f5d5"
+    "start": 47638,
+    "end": 51827,
+    "sha": "6ed4c0d82074a520"
+   }
+  },
+  "thm-q33": {
+   "statement": {
+    "start": 52430,
+    "end": 52652,
+    "sha": "9003be41053bbe67"
+   },
+   "proof": {
+    "start": 52696,
+    "end": 54916,
+    "sha": "a8764fff30dfdc13"
+   },
+   "proof_envelope": {
+    "start": 52666,
+    "end": 54927,
+    "sha": "1e21206703aa69d8"
+   },
+   "envelope": {
+    "start": 52400,
+    "end": 54927,
+    "sha": "64ee42f457aebb90"
    }
   },
   "thm-q22": {
    "statement": {
-    "start": 44406,
-    "end": 44594,
+    "start": 55639,
+    "end": 55827,
     "sha": "693a1d331840d5a5"
    },
    "proof": {
-    "start": 44638,
-    "end": 46408,
+    "start": 55871,
+    "end": 57641,
     "sha": "88fa56517191d720"
    },
    "proof_envelope": {
-    "start": 44608,
-    "end": 46419,
+    "start": 55841,
+    "end": 57652,
     "sha": "98c0636260ab104e"
    },
    "envelope": {
-    "start": 44376,
-    "end": 46419,
+    "start": 55609,
+    "end": 57652,
     "sha": "5451d59d01904acf"
+   }
+  },
+  "prop-q22integral": {
+   "statement": {
+    "start": 57889,
+    "end": 58185,
+    "sha": "e313acfd911267d8"
+   },
+   "proof": {
+    "start": 58216,
+    "end": 58849,
+    "sha": "3fcb870f6330a7a9"
+   },
+   "proof_envelope": {
+    "start": 58203,
+    "end": 58860,
+    "sha": "4f505e2850a4882d"
+   },
+   "envelope": {
+    "start": 57846,
+    "end": 58860,
+    "sha": "869b4a704d2049bd"
+   }
+  },
+  "thm-q20": {
+   "statement": {
+    "start": 59964,
+    "end": 60322,
+    "sha": "f25f7d0bb81c0006"
+   },
+   "envelope": {
+    "start": 59934,
+    "end": 60335,
+    "sha": "73c43deea05ed34e"
+   }
+  },
+  "prop-q20module": {
+   "statement": {
+    "start": 60647,
+    "end": 60951,
+    "sha": "5d49e560eff10183"
+   },
+   "proof": {
+    "start": 61024,
+    "end": 64511,
+    "sha": "ba86612f7340f250"
+   },
+   "proof_envelope": {
+    "start": 60969,
+    "end": 64522,
+    "sha": "6652bac857ab99ab"
+   },
+   "envelope": {
+    "start": 60606,
+    "end": 64522,
+    "sha": "079138c1aa2a1a4a"
    }
   },
   "thm-q28": {
    "statement": {
-    "start": 47248,
-    "end": 47529,
+    "start": 66377,
+    "end": 66658,
     "sha": "8de3901e2dc6cf28"
    },
    "proof": {
-    "start": 47556,
-    "end": 48321,
+    "start": 66685,
+    "end": 67450,
     "sha": "8bf829f8979992d5"
    },
    "proof_envelope": {
-    "start": 47543,
-    "end": 48332,
+    "start": 66672,
+    "end": 67461,
     "sha": "8bae38fc69f909b2"
    },
    "envelope": {
-    "start": 47218,
-    "end": 48332,
+    "start": 66347,
+    "end": 67461,
     "sha": "bba8684d70618e43"
    }
   },
   "prop-conductor": {
    "statement": {
-    "start": 49369,
-    "end": 49499,
+    "start": 68498,
+    "end": 68628,
     "sha": "2134733f145e770b"
    },
    "proof": {
-    "start": 49547,
-    "end": 50843,
-    "sha": "603d3b8afc96b0b7"
+    "start": 68676,
+    "end": 69963,
+    "sha": "0b352766f6481668"
    },
    "proof_envelope": {
-    "start": 49517,
-    "end": 50854,
-    "sha": "124303c9f8dbbed7"
+    "start": 68646,
+    "end": 69974,
+    "sha": "7bdd16a78720c357"
    },
    "envelope": {
-    "start": 49328,
-    "end": 50854,
-    "sha": "8dad7ef2c60150c4"
+    "start": 68457,
+    "end": 69974,
+    "sha": "a10105d03dc2dbd8"
    }
   },
   "thm-q34": {
    "statement": {
-    "start": 51564,
-    "end": 51810,
+    "start": 70684,
+    "end": 70930,
     "sha": "7acf647a826a1c89"
    },
    "proof": {
-    "start": 51854,
-    "end": 52797,
-    "sha": "994b132a3cd8d370"
+    "start": 70974,
+    "end": 71908,
+    "sha": "6b201fb4ded5616c"
    },
    "proof_envelope": {
-    "start": 51824,
-    "end": 52808,
-    "sha": "a8e6afc867279cd6"
+    "start": 70944,
+    "end": 71919,
+    "sha": "2f3857019f425b48"
    },
    "envelope": {
-    "start": 51534,
-    "end": 52808,
-    "sha": "208079d34a57eb21"
+    "start": 70654,
+    "end": 71919,
+    "sha": "45363c501fb32b5d"
    }
   },
   "thm-q40": {
    "statement": {
-    "start": 53731,
-    "end": 53939,
+    "start": 72833,
+    "end": 73041,
     "sha": "1e42b257bc806a46"
    },
    "proof": {
-    "start": 53983,
-    "end": 55086,
-    "sha": "bc5f3a1ff2e60e63"
+    "start": 73085,
+    "end": 74179,
+    "sha": "72cf3f49d828800e"
    },
    "proof_envelope": {
-    "start": 53953,
-    "end": 55097,
-    "sha": "bbdf5d78c6da3800"
+    "start": 73055,
+    "end": 74190,
+    "sha": "72d5a0466a5b07af"
    },
    "envelope": {
-    "start": 53701,
-    "end": 55097,
-    "sha": "e5700026325ad022"
+    "start": 72803,
+    "end": 74190,
+    "sha": "56453cac626db1f1"
+   }
+  },
+  "prop-q40smooth": {
+   "statement": {
+    "start": 74436,
+    "end": 74948,
+    "sha": "71e51777a372406a"
+   },
+   "proof": {
+    "start": 74996,
+    "end": 75834,
+    "sha": "35c5a7d73b9eb9d7"
+   },
+   "proof_envelope": {
+    "start": 74966,
+    "end": 75845,
+    "sha": "73ff0afaf54d549e"
+   },
+   "envelope": {
+    "start": 74395,
+    "end": 75845,
+    "sha": "f5907e7347cdd92f"
+   }
+  },
+  "thm-q21": {
+   "statement": {
+    "start": 77196,
+    "end": 77526,
+    "sha": "00e0a5ee538e90d8"
+   },
+   "envelope": {
+    "start": 77166,
+    "end": 77539,
+    "sha": "b840a5d51d9fc7f0"
+   }
+  },
+  "thm-q25": {
+   "statement": {
+    "start": 81587,
+    "end": 81804,
+    "sha": "844dfa2f851b7db2"
+   },
+   "envelope": {
+    "start": 81557,
+    "end": 81817,
+    "sha": "b20685a0a562e598"
+   }
+  },
+  "thm-q18": {
+   "statement": {
+    "start": 86117,
+    "end": 86728,
+    "sha": "a529a041ad42c10f"
+   },
+   "envelope": {
+    "start": 86087,
+    "end": 86741,
+    "sha": "a498a01e520c5045"
    }
   },
   "thm-q26": {
    "statement": {
-    "start": 55839,
-    "end": 56047,
+    "start": 89817,
+    "end": 90025,
     "sha": "bd8ac41e82af16e5"
    },
    "envelope": {
-    "start": 55809,
-    "end": 56060,
+    "start": 89787,
+    "end": 90038,
     "sha": "5485a7102f5c4922"
    }
   },
   "thm-q11": {
    "statement": {
-    "start": 58412,
-    "end": 58562,
+    "start": 92381,
+    "end": 92531,
     "sha": "73cc9e64efed1e74"
    },
    "proof": {
-    "start": 58606,
-    "end": 60002,
-    "sha": "08b7ab6915eff93a"
+    "start": 92575,
+    "end": 93962,
+    "sha": "d78423356d9fad5d"
    },
    "proof_envelope": {
-    "start": 58576,
-    "end": 60013,
-    "sha": "9547cf8e4d65c5fb"
+    "start": 92545,
+    "end": 93973,
+    "sha": "56d9fe4ac9802bd4"
    },
    "envelope": {
-    "start": 58382,
-    "end": 60013,
-    "sha": "fc0b3a76e9dc0565"
+    "start": 92351,
+    "end": 93973,
+    "sha": "ef3e3d35de2e3972"
+   }
+  },
+  "thm-q16": {
+   "statement": {
+    "start": 95167,
+    "end": 95499,
+    "sha": "a9b3a30878ffbea8"
+   },
+   "proof": {
+    "start": 95543,
+    "end": 98695,
+    "sha": "4c24acd3cf39d046"
+   },
+   "proof_envelope": {
+    "start": 95513,
+    "end": 98706,
+    "sha": "b5da582f1b8d53f2"
+   },
+   "envelope": {
+    "start": 95137,
+    "end": 98706,
+    "sha": "68e29026354089e6"
+   }
+  },
+  "thm-q27": {
+   "statement": {
+    "start": 99799,
+    "end": 100055,
+    "sha": "a171e63bb5ebcaaa"
+   },
+   "proof": {
+    "start": 100099,
+    "end": 102372,
+    "sha": "78723b3783f6d0e5"
+   },
+   "proof_envelope": {
+    "start": 100069,
+    "end": 102383,
+    "sha": "bc20ffffc03374b7"
+   },
+   "envelope": {
+    "start": 99769,
+    "end": 102383,
+    "sha": "f340b3e21d849e42"
+   }
+  },
+  "prop-q39units": {
+   "statement": {
+    "start": 103603,
+    "end": 103853,
+    "sha": "ddb9928270a7b985"
+   },
+   "proof": {
+    "start": 103884,
+    "end": 104812,
+    "sha": "b36c2977426e2ada"
+   },
+   "proof_envelope": {
+    "start": 103871,
+    "end": 104823,
+    "sha": "2e653356ff35516a"
+   },
+   "envelope": {
+    "start": 103563,
+    "end": 104823,
+    "sha": "d9f35732f6df6e46"
+   }
+  },
+  "thm-q39": {
+   "statement": {
+    "start": 105475,
+    "end": 105852,
+    "sha": "dffdadaf6d546232"
+   },
+   "envelope": {
+    "start": 105445,
+    "end": 105865,
+    "sha": "917b15bd1d0a2fa9"
    }
   },
   "thm-q1": {
    "statement": {
-    "start": 61013,
-    "end": 61222,
+    "start": 107504,
+    "end": 107713,
     "sha": "e70f579bbbd60e3f"
    },
    "proof": {
-    "start": 61266,
-    "end": 62738,
+    "start": 107757,
+    "end": 109229,
     "sha": "3a4c312d40c469a5"
    },
    "proof_envelope": {
-    "start": 61236,
-    "end": 62749,
+    "start": 107727,
+    "end": 109240,
     "sha": "6a59e86d06371e56"
    },
    "envelope": {
-    "start": 60984,
-    "end": 62749,
+    "start": 107475,
+    "end": 109240,
     "sha": "50b27bd74fbd6381"
    }
   },
   "prop-escaping-automorphism": {
    "statement": {
-    "start": 63387,
-    "end": 63495,
+    "start": 109878,
+    "end": 109986,
     "sha": "ee1aa41b7895a2bb"
    },
    "proof": {
-    "start": 63526,
-    "end": 64230,
+    "start": 110017,
+    "end": 110721,
     "sha": "fb50c9d6cf5aa00a"
    },
    "proof_envelope": {
-    "start": 63513,
-    "end": 64241,
+    "start": 110004,
+    "end": 110732,
     "sha": "4c3468e07e1ce9de"
    },
    "envelope": {
-    "start": 63334,
-    "end": 64241,
+    "start": 109825,
+    "end": 110732,
     "sha": "4e96a8636a0f5f8a"
    }
   },
   "thm-q23": {
    "statement": {
-    "start": 64883,
-    "end": 65001,
+    "start": 111374,
+    "end": 111492,
     "sha": "61feb9b78c99a599"
    },
    "envelope": {
-    "start": 64852,
-    "end": 65014,
+    "start": 111343,
+    "end": 111505,
     "sha": "bbb36c0043557762"
    }
   },
   "thm-q36": {
    "statement": {
-    "start": 66047,
-    "end": 66256,
+    "start": 112538,
+    "end": 112747,
     "sha": "b2ebc5a79315cac5"
    },
    "proof": {
-    "start": 66300,
-    "end": 68122,
+    "start": 112791,
+    "end": 114613,
     "sha": "c9197dc7b2306453"
    },
    "proof_envelope": {
-    "start": 66270,
-    "end": 68133,
+    "start": 112761,
+    "end": 114624,
     "sha": "7a12e0d811eaa1b7"
    },
    "envelope": {
-    "start": 66017,
-    "end": 68133,
+    "start": 112508,
+    "end": 114624,
     "sha": "8f35b1a53dd18346"
+   }
+  },
+  "prop-q36test": {
+   "statement": {
+    "start": 115152,
+    "end": 115354,
+    "sha": "2c05983495c87e7d"
+   },
+   "proof": {
+    "start": 115385,
+    "end": 115872,
+    "sha": "45e3758e61192ab4"
+   },
+   "proof_envelope": {
+    "start": 115372,
+    "end": 115883,
+    "sha": "3fccbf23ca3e7dd0"
+   },
+   "envelope": {
+    "start": 115113,
+    "end": 115883,
+    "sha": "cfcf5be3972eb2eb"
+   }
+  },
+  "thm-q15": {
+   "statement": {
+    "start": 116811,
+    "end": 117076,
+    "sha": "ea389642757f4a2f"
+   },
+   "envelope": {
+    "start": 116781,
+    "end": 117089,
+    "sha": "369607c146bdc211"
+   }
+  },
+  "thm-q30": {
+   "statement": {
+    "start": 120656,
+    "end": 121131,
+    "sha": "119ad24fcdc77ee5"
+   },
+   "proof": {
+    "start": 121175,
+    "end": 123616,
+    "sha": "5bcfbd3ce0239987"
+   },
+   "proof_envelope": {
+    "start": 121145,
+    "end": 123627,
+    "sha": "198dccd51624da4b"
+   },
+   "envelope": {
+    "start": 120626,
+    "end": 123627,
+    "sha": "a304bd7f3a97e8d2"
+   }
+  },
+  "rem-q30uniform": {
+   "statement": {
+    "start": 123664,
+    "end": 124057,
+    "sha": "9e71e6438910f334"
+   },
+   "envelope": {
+    "start": 123628,
+    "end": 124069,
+    "sha": "ec9d71889323c2fe"
    }
   },
   "thm-q37": {
    "statement": {
-    "start": 68973,
-    "end": 69160,
+    "start": 124745,
+    "end": 124932,
     "sha": "77c0b696560181be"
    },
    "proof": {
-    "start": 69204,
-    "end": 70205,
-    "sha": "6fb1ec9963e4a08f"
+    "start": 124976,
+    "end": 125968,
+    "sha": "0d54d6aa157eb3bd"
    },
    "proof_envelope": {
-    "start": 69174,
-    "end": 70216,
-    "sha": "9129361279369112"
+    "start": 124946,
+    "end": 125979,
+    "sha": "4d8fea155513b2b5"
    },
    "envelope": {
-    "start": 68943,
-    "end": 70216,
-    "sha": "586c3101c9e87279"
+    "start": 124715,
+    "end": 125979,
+    "sha": "230c182ad41610c5"
+   }
+  },
+  "prop-q37finite": {
+   "statement": {
+    "start": 126191,
+    "end": 126368,
+    "sha": "224488ca96699c03"
+   },
+   "proof": {
+    "start": 126399,
+    "end": 126805,
+    "sha": "1543e68e5ff782df"
+   },
+   "proof_envelope": {
+    "start": 126386,
+    "end": 126816,
+    "sha": "ed3294506702259b"
+   },
+   "envelope": {
+    "start": 126150,
+    "end": 126816,
+    "sha": "7cd107dda3f85134"
    }
   }
  },
  "paras": [
   {
-   "start": 1148,
-   "end": 1741,
+   "start": 1193,
+   "end": 1786,
    "sha": "a421a4bcaebf175d"
   },
   {
-   "start": 1743,
-   "end": 2119,
-   "sha": "6f89cf834d769232"
+   "start": 1788,
+   "end": 2283,
+   "sha": "b0a91f89e9cec674"
   },
   {
-   "start": 2244,
-   "end": 2919,
+   "start": 2408,
+   "end": 3083,
    "sha": "8fbb1dd54fdecbc3"
   },
   {
-   "start": 3129,
-   "end": 3789,
+   "start": 3293,
+   "end": 3953,
    "sha": "1e2f7395746d7cf6"
   },
   {
-   "start": 3847,
-   "end": 3970,
-   "sha": "60a2a1dde441b18f"
+   "start": 4011,
+   "end": 4133,
+   "sha": "ae6b8ed4d7c3a22b"
   },
   {
-   "start": 5915,
-   "end": 6125,
+   "start": 7563,
+   "end": 7773,
    "sha": "86cdf5fae992a2ed"
   },
   {
-   "start": 6127,
-   "end": 6483,
-   "sha": "def450dcf37a8f89"
+   "start": 7775,
+   "end": 8346,
+   "sha": "68bf93b29df173f6"
   },
   {
-   "start": 6540,
-   "end": 7282,
-   "sha": "6aa82bfc1984574b"
+   "start": 8403,
+   "end": 9126,
+   "sha": "7f82a6c3777ba5c4"
   },
   {
-   "start": 7333,
-   "end": 7644,
+   "start": 9177,
+   "end": 9488,
    "sha": "9b95963eb0174f7e"
   },
   {
-   "start": 8246,
-   "end": 8784,
+   "start": 10286,
+   "end": 10417,
+   "sha": "781b65f2983f8c5e"
+  },
+  {
+   "start": 10467,
+   "end": 11005,
    "sha": "474413e871e2d158"
   },
   {
-   "start": 8786,
-   "end": 9505,
+   "start": 11007,
+   "end": 11726,
    "sha": "fc978c94453f4bf5"
   },
   {
-   "start": 9614,
-   "end": 10253,
+   "start": 11835,
+   "end": 12474,
    "sha": "bbd439c89fcd24e2"
   },
   {
-   "start": 10255,
-   "end": 10364,
+   "start": 12476,
+   "end": 12585,
    "sha": "6ddadfa2aa00dca7"
   },
   {
-   "start": 10881,
-   "end": 11109,
+   "start": 13102,
+   "end": 13330,
    "sha": "9a0c6c9c454b5a7d"
   },
   {
-   "start": 11203,
-   "end": 11350,
+   "start": 13424,
+   "end": 13571,
    "sha": "a3ab162cea83ab24"
   },
   {
-   "start": 12106,
-   "end": 12457,
+   "start": 14327,
+   "end": 14678,
    "sha": "e3c6d3641911e8a0"
   },
   {
-   "start": 12515,
-   "end": 12796,
+   "start": 14736,
+   "end": 15017,
    "sha": "b813ffe8a35d5c2e"
   },
   {
-   "start": 13679,
-   "end": 13904,
+   "start": 15900,
+   "end": 16125,
    "sha": "61aef5e23763c84a"
   },
   {
-   "start": 14190,
-   "end": 14402,
+   "start": 16411,
+   "end": 16623,
    "sha": "b4d4a488fc7b5e15"
   },
   {
-   "start": 14778,
-   "end": 15323,
+   "start": 16999,
+   "end": 17544,
    "sha": "6e3c40006c744287"
   },
   {
-   "start": 15325,
-   "end": 15693,
-   "sha": "3ea7d4f6432080d4"
+   "start": 17546,
+   "end": 18091,
+   "sha": "00f21fa5ed5fe652"
   },
   {
-   "start": 17212,
-   "end": 17438,
+   "start": 19610,
+   "end": 19836,
    "sha": "fa8b74c0fa26a4ad"
   },
   {
-   "start": 19978,
-   "end": 20288,
+   "start": 22376,
+   "end": 22686,
    "sha": "deb43208433ce942"
   },
   {
-   "start": 20643,
-   "end": 21401,
+   "start": 23041,
+   "end": 23799,
    "sha": "f135df88243392da"
   },
   {
-   "start": 21403,
-   "end": 21858,
+   "start": 23801,
+   "end": 24256,
    "sha": "21e455489a6b5566"
   },
   {
-   "start": 21860,
-   "end": 22397,
+   "start": 24258,
+   "end": 24795,
    "sha": "29522d04ba371a0e"
   },
   {
-   "start": 23834,
-   "end": 24110,
+   "start": 26232,
+   "end": 26508,
    "sha": "91cd9169d88ea9bf"
   },
   {
-   "start": 30418,
-   "end": 31134,
+   "start": 32798,
+   "end": 33514,
    "sha": "c581f3cd2719f373"
   },
   {
-   "start": 33305,
-   "end": 33556,
+   "start": 35667,
+   "end": 35918,
    "sha": "41d5b4a9b8f79126"
   },
   {
-   "start": 34953,
-   "end": 35065,
+   "start": 37028,
+   "end": 37170,
+   "sha": "86d3795a84a51113"
+  },
+  {
+   "start": 39327,
+   "end": 39439,
    "sha": "0985ce4867008d62"
   },
   {
-   "start": 37118,
-   "end": 37336,
+   "start": 41483,
+   "end": 41701,
    "sha": "84a1999d5cf770d6"
   },
   {
-   "start": 38485,
-   "end": 38593,
-   "sha": "5cc3d09959e6d18b"
+   "start": 42841,
+   "end": 43064,
+   "sha": "d19c0e568956bf95"
   },
   {
-   "start": 38880,
-   "end": 39016,
+   "start": 45980,
+   "end": 46116,
    "sha": "eaec611feed047e9"
   },
   {
-   "start": 40336,
-   "end": 40546,
+   "start": 47427,
+   "end": 47637,
    "sha": "b0e3cfe4fb086e68"
   },
   {
-   "start": 43983,
-   "end": 44375,
+   "start": 52110,
+   "end": 52399,
+   "sha": "4e164181b285f3d5"
+  },
+  {
+   "start": 55216,
+   "end": 55608,
    "sha": "6a51cd99657834b9"
   },
   {
-   "start": 46420,
-   "end": 46493,
-   "sha": "afce31809f794bd2"
+   "start": 57653,
+   "end": 57845,
+   "sha": "39030752b8bcaae5"
   },
   {
-   "start": 46787,
-   "end": 47217,
+   "start": 59150,
+   "end": 59602,
+   "sha": "91a4a965752a4cf8"
+  },
+  {
+   "start": 59604,
+   "end": 59933,
+   "sha": "3f7d9cf9a330cb03"
+  },
+  {
+   "start": 60336,
+   "end": 60605,
+   "sha": "aac79b927f4d0fe6"
+  },
+  {
+   "start": 65916,
+   "end": 66346,
    "sha": "6cecd663bce83689"
   },
   {
-   "start": 48333,
-   "end": 48477,
+   "start": 67462,
+   "end": 67606,
    "sha": "78aab3c704de7f74"
   },
   {
-   "start": 48543,
-   "end": 48588,
+   "start": 67672,
+   "end": 67717,
    "sha": "71bfdc9d52082732"
   },
   {
-   "start": 48646,
-   "end": 49326,
+   "start": 67775,
+   "end": 68455,
    "sha": "e0707bab994e97fa"
   },
   {
-   "start": 51079,
-   "end": 51533,
+   "start": 70199,
+   "end": 70653,
    "sha": "65246dea7c57c37d"
   },
   {
-   "start": 52809,
-   "end": 53040,
-   "sha": "e1cefeac427083c7"
+   "start": 71920,
+   "end": 72142,
+   "sha": "0b461f1b1842f8ea"
   },
   {
-   "start": 53310,
-   "end": 53700,
+   "start": 72412,
+   "end": 72802,
    "sha": "62b421d2143e2da6"
   },
   {
-   "start": 55098,
-   "end": 55233,
-   "sha": "c74e6a9c03925afc"
+   "start": 74191,
+   "end": 74394,
+   "sha": "a8ddacce2a0c9e1c"
   },
   {
-   "start": 55516,
-   "end": 55808,
+   "start": 75846,
+   "end": 76240,
+   "sha": "678f4f5ea9373199"
+  },
+  {
+   "start": 76298,
+   "end": 76444,
+   "sha": "2f56af78a631f799"
+  },
+  {
+   "start": 76730,
+   "end": 77165,
+   "sha": "fd1f52624c6429bc"
+  },
+  {
+   "start": 77540,
+   "end": 77594,
+   "sha": "75ef68cd61b7fb9e"
+  },
+  {
+   "start": 79668,
+   "end": 80066,
+   "sha": "25c84bf634d8ce53"
+  },
+  {
+   "start": 80403,
+   "end": 80622,
+   "sha": "43ac99b57dde41bd"
+  },
+  {
+   "start": 80624,
+   "end": 81556,
+   "sha": "4ab64e1eebed64e0"
+  },
+  {
+   "start": 81818,
+   "end": 82198,
+   "sha": "55664e7a4b336a4e"
+  },
+  {
+   "start": 84734,
+   "end": 85031,
+   "sha": "09ebc81c039381c8"
+  },
+  {
+   "start": 85300,
+   "end": 85651,
+   "sha": "f20e8a3973622b52"
+  },
+  {
+   "start": 85653,
+   "end": 86086,
+   "sha": "40997146517fd140"
+  },
+  {
+   "start": 86742,
+   "end": 86799,
+   "sha": "09fd57de507061ae"
+  },
+  {
+   "start": 89494,
+   "end": 89786,
    "sha": "151ac66484ff11e5"
   },
   {
-   "start": 56061,
-   "end": 56175,
+   "start": 90039,
+   "end": 90153,
    "sha": "d23fbf68dbd9c343"
   },
   {
-   "start": 57769,
-   "end": 57897,
+   "start": 91738,
+   "end": 91866,
    "sha": "423549857d3de0df"
   },
   {
-   "start": 58141,
-   "end": 58380,
+   "start": 92110,
+   "end": 92349,
    "sha": "03747f410614c2c2"
   },
   {
-   "start": 60015,
-   "end": 60272,
-   "sha": "30f739543a119db5"
+   "start": 93975,
+   "end": 94319,
+   "sha": "5b439d8702472ecc"
   },
   {
-   "start": 60615,
-   "end": 60983,
+   "start": 94622,
+   "end": 95136,
+   "sha": "57986315dfe4a6bc"
+  },
+  {
+   "start": 98707,
+   "end": 98792,
+   "sha": "941de22ca9c27dee"
+  },
+  {
+   "start": 98855,
+   "end": 99149,
+   "sha": "d24c5d0820a7ed46"
+  },
+  {
+   "start": 99395,
+   "end": 99768,
+   "sha": "f22e7284c8ca0730"
+  },
+  {
+   "start": 102384,
+   "end": 102431,
+   "sha": "4d0aa474b9f2de12"
+  },
+  {
+   "start": 102840,
+   "end": 103265,
+   "sha": "58ade6ae91c31259"
+  },
+  {
+   "start": 103267,
+   "end": 103562,
+   "sha": "68bc86f02882eefc"
+  },
+  {
+   "start": 104824,
+   "end": 105444,
+   "sha": "b929972e71ab1c31"
+  },
+  {
+   "start": 105866,
+   "end": 105950,
+   "sha": "119e4e614ab566a8"
+  },
+  {
+   "start": 107106,
+   "end": 107474,
    "sha": "ff666c57caf165fc"
   },
   {
-   "start": 62864,
-   "end": 63333,
+   "start": 109355,
+   "end": 109824,
    "sha": "cf0d6965faf05a91"
   },
   {
-   "start": 64319,
-   "end": 64519,
+   "start": 110810,
+   "end": 111010,
    "sha": "8f12c88c904192b5"
   },
   {
-   "start": 64535,
-   "end": 64851,
+   "start": 111026,
+   "end": 111342,
    "sha": "3180d85f0271670d"
   },
   {
-   "start": 65015,
-   "end": 65051,
+   "start": 111506,
+   "end": 111542,
    "sha": "a435d5d6180c13f3"
   },
   {
-   "start": 65465,
-   "end": 66016,
+   "start": 111956,
+   "end": 112507,
    "sha": "4c8b7f3dd6b414fc"
   },
   {
-   "start": 68134,
-   "end": 68297,
-   "sha": "01ec9e1a7ca848b0"
+   "start": 114625,
+   "end": 115112,
+   "sha": "ff7b156895af8654"
   },
   {
-   "start": 68511,
-   "end": 68941,
+   "start": 115884,
+   "end": 116055,
+   "sha": "d3190532abc60fd7"
+  },
+  {
+   "start": 116339,
+   "end": 116780,
+   "sha": "a5aeac7784d891e0"
+  },
+  {
+   "start": 117090,
+   "end": 117405,
+   "sha": "27ede01314342fe6"
+  },
+  {
+   "start": 120252,
+   "end": 120625,
+   "sha": "be89b74371abe154"
+  },
+  {
+   "start": 124283,
+   "end": 124713,
    "sha": "67f96d48f7016f24"
   },
   {
-   "start": 70217,
-   "end": 70319,
+   "start": 125980,
+   "end": 126082,
    "sha": "86717006360aa031"
+  },
+  {
+   "start": 126084,
+   "end": 126149,
+   "sha": "7cf34ffbe1b477c5"
+  },
+  {
+   "start": 126817,
+   "end": 127060,
+   "sha": "82a30955270a23b7"
   }
  ]
 }

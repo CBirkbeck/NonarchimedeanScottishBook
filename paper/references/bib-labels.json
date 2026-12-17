@@ -122,5 +122,49 @@
   "bib-FuSun": {
     "label": "31",
     "sort": "031"
+  },
+  "bib-HePurity": {
+    "label": "32",
+    "sort": "032"
+  },
+  "bib-Huber": {
+    "label": "33",
+    "sort": "033"
+  },
+  "bib-BMS": {
+    "label": "34",
+    "sort": "034"
+  },
+  "bib-Swan": {
+    "label": "35",
+    "sort": "035"
+  },
+  "bib-ScholzeDiamonds": {
+    "label": "36",
+    "sort": "036"
+  },
+  "bib-BGR": {
+    "label": "37",
+    "sort": "037"
+  },
+  "bib-BCHH": {
+    "label": "38",
+    "sort": "038"
+  },
+  "bib-WeinsteinGal": {
+    "label": "39",
+    "sort": "039"
+  },
+  "bib-KedAinf": {
+    "label": "40",
+    "sort": "040"
+  },
+  "bib-Wang": {
+    "label": "41",
+    "sort": "041"
+  },
+  "bib-Kunz": {
+    "label": "42",
+    "sort": "042"
   }
 }

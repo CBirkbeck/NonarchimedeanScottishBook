@@ -48,7 +48,7 @@
   ],
   "prop-exact-square": [
     {
-      "decl": "ScottishBook.Question02.Presented.stable",
+      "decl": "ScottishBook.Question02.Graph.Presented.stable",
       "kind": "theorem",
       "file": "Questions/Q02/StableSquare.lean",
       "commit": "d8d1e18bb447273d46878534d33820ccacc0800c",
@@ -104,6 +104,16 @@
   ],
   "thm-q11": [
     {
+      "decl": "ScottishEleven.problem11_rigid",
+      "kind": "theorem",
+      "file": "Questions/Q11/RigidExtension.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 11,
+      "cited": "Question 11",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "Rigid spaces are defined as sheaves on the category of affinoid spaces."
+    },
+    {
       "decl": "ScottishEleven.problem11",
       "kind": "theorem",
       "file": "ElevenMain.lean",
@@ -111,7 +121,7 @@
       "question": 11,
       "cited": "Question 11",
       "via": "Manually reviewed correspondence with the paper result",
-      "scope_note": "The formal statement concerns the union of Laurent domains used in the proof. The paper explains the relation to rigid spaces."
+      "scope_note": "The union of Laurent domains used in the proof."
     }
   ],
   "thm-q22": [
@@ -171,13 +181,23 @@
   ],
   "thm-q32": [
     {
+      "decl": "LocalPerfectoid.ScottishBook.problem32_any_radius",
+      "kind": "theorem",
+      "file": "Questions/Q32/AnyRadius.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 32,
+      "cited": "Question 32",
+      "via": "Manually reviewed correspondence with the paper result"
+    },
+    {
       "decl": "LocalPerfectoid.ScottishBook.problem32",
       "kind": "theorem",
       "file": "IndMain32.lean",
       "commit": "a2363fa4ef848f9783896321d1ec950e2fd9a00f",
       "question": 32,
       "cited": "Question 32",
-      "via": "Manually reviewed correspondence with the paper result"
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "The strict case."
     }
   ],
   "thm-q34": [
@@ -253,6 +273,287 @@
       "cited": "Question 40",
       "via": "Manually reviewed correspondence with the paper result",
       "scope_note": "The formal statement concerns the constant tower. It does not address towers of abelian varieties."
+    }
+  ],
+  "thm-q7noeth": [
+    {
+      "decl": "ScottishThirtySeven.Ramified.uniform_not_stable",
+      "kind": "theorem",
+      "file": "Questions/Q37/NonreducedCut.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 7,
+      "cited": "Question 7",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "Formalized for p = 2."
+    }
+  ],
+  "thm-q9analytic": [
+    {
+      "decl": "ScottishNine.problem9_analytic_ascent",
+      "kind": "theorem",
+      "file": "Questions/Q09/AnalyticAscent.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 9,
+      "cited": "Question 9",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "Part (1). Completeness is not assumed."
+    },
+    {
+      "decl": "ScottishNine.problem9_huber_descent",
+      "kind": "theorem",
+      "file": "Questions/Q09/AdicDescent.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 9,
+      "cited": "Question 9",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "Part (2)."
+    }
+  ],
+  "thm-q33": [
+    {
+      "decl": "LocalPerfectoid.ScottishBook.problem33_general",
+      "kind": "theorem",
+      "file": "Questions/Q33/WittSheaf.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 33,
+      "cited": "Question 33",
+      "via": "Manually reviewed correspondence with the paper result"
+    }
+  ],
+  "prop-q22integral": [
+    {
+      "decl": "LocalPerfectoid.ScottishBook.problem22_integral_of_nontrivial",
+      "kind": "theorem",
+      "file": "Questions/Q22/Integral.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 22,
+      "cited": "Question 22",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "Finiteness over the tilt, for nonzero B."
+    },
+    {
+      "decl": "LocalPerfectoid.ScottishBook.Integral.exists_generates_iff_preTilt",
+      "kind": "theorem",
+      "file": "Questions/Q22/Integral.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 22,
+      "cited": "Question 22",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "The comparison of the numbers of generators."
+    },
+    {
+      "decl": "LocalPerfectoid.ScottishBook.Integral.finite_iff_ainf",
+      "kind": "theorem",
+      "file": "Questions/Q22/Integral.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 22,
+      "cited": "Question 22",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "Finiteness over the rings of Witt vectors."
+    }
+  ],
+  "thm-q20": [
+    {
+      "decl": "LocalPerfectoid.ScottishBook.problem20",
+      "kind": "theorem",
+      "file": "Questions/Q20/SwanGeneral.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 20,
+      "cited": "Question 20",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "Part (1). SwanSeminormal is the square and cube condition in the paper."
+    },
+    {
+      "decl": "LocalPerfectoid.ScottishBook.problem20_integral",
+      "kind": "theorem",
+      "file": "Questions/Q20/Integral.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 20,
+      "cited": "Question 20",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "Part (2)."
+    }
+  ],
+  "prop-q20module": [
+    {
+      "decl": "ScottishTwenty.Ordinary.module_failure_charP",
+      "kind": "theorem",
+      "file": "Questions/Q20/OrdinaryExample.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 20,
+      "cited": "Question 20",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "Characteristic p."
+    },
+    {
+      "decl": "ScottishTwenty.Ordinary.module_failure_charZero",
+      "kind": "theorem",
+      "file": "Questions/Q20/OrdinaryExample.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 20,
+      "cited": "Question 20",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "Characteristic zero."
+    }
+  ],
+  "prop-q40smooth": [
+    {
+      "decl": "ScottishForty.GoodReduction.smooth_limit",
+      "kind": "theorem",
+      "file": "Questions/Q40/SmoothLimit.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 40,
+      "cited": "Question 40",
+      "via": "Manually reviewed correspondence with the paper result"
+    }
+  ],
+  "thm-q21": [
+    {
+      "decl": "ScottishBook.Question21.sheafy_tower",
+      "kind": "theorem",
+      "file": "Questions/Q21/Geometric.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 21,
+      "cited": "Question 21",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "The statement is written out in full as SheafyTower in the Question 21 challenge."
+    }
+  ],
+  "thm-q25": [
+    {
+      "decl": "ScottishTwentyFive.Eventual.Stable.affinoid_iff",
+      "kind": "theorem",
+      "file": "Questions/Q25/GaussStability.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 25,
+      "cited": "Question 25",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "AffinoidLimit is the existence of an affinoid perfectoid tilde-limit, and Condition is the criterion on the canonical reduction."
+    }
+  ],
+  "thm-q18": [
+    {
+      "decl": "ScottishEighteen.perfectoid_iff_spectral",
+      "kind": "theorem",
+      "file": "Questions/Q18/EighteenTower.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 18,
+      "cited": "Question 18",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "TraceCriterion is the conjunction of conditions (1) and (2)."
+    }
+  ],
+  "thm-q16": [
+    {
+      "decl": "ScottishSixteen.Support.Perf.Space.no_quotient",
+      "kind": "theorem",
+      "file": "Questions/Q16/ActualAction.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 16,
+      "cited": "Question 16",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "Part (1), for sheaves on the category of affinoid perfectoid spaces."
+    },
+    {
+      "decl": "ScottishSixteen.Support.Perf.Space.categorical_only",
+      "kind": "theorem",
+      "file": "Questions/Q16/ActualAction.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 16,
+      "cited": "Question 16",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "Part (2), for sheaves on the category of affinoid perfectoid spaces."
+    }
+  ],
+  "thm-q27": [
+    {
+      "decl": "ScottishBook.Question27.solution",
+      "kind": "theorem",
+      "file": "Questions/Q27/Solution.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 27,
+      "cited": "Question 27",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "The statement is written out in full as Statement in the Question 27 challenge."
+    }
+  ],
+  "prop-q39units": [
+    {
+      "decl": "ScottishThirtyNine.Charts.Intrinsic.unitBound_iff",
+      "kind": "theorem",
+      "file": "Questions/Q39/UnitBound.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 39,
+      "cited": "Question 39",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "UnitBound is the condition on units in the paper."
+    }
+  ],
+  "thm-q39": [
+    {
+      "decl": "ScottishBook.Question39.ring_criterion",
+      "kind": "theorem",
+      "file": "Questions/Q39/Solution.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 39,
+      "cited": "Question 39",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "The criterion is written out in terms of Čech cochains."
+    }
+  ],
+  "prop-q36test": [
+    {
+      "decl": "LocalPerfectoid.ScottishBook.problem36_distance_limit",
+      "kind": "theorem",
+      "file": "Questions/Q36/Minima.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 36,
+      "cited": "Question 36",
+      "via": "Manually reviewed correspondence with the paper result"
+    },
+    {
+      "decl": "LocalPerfectoid.ScottishBook.problem36_zero_limit",
+      "kind": "theorem",
+      "file": "Questions/Q36/Minima.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 36,
+      "cited": "Question 36",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "The criterion for automorphisms."
+    }
+  ],
+  "thm-q15": [
+    {
+      "decl": "LocalPerfectoid.ScottishBook.problem15_classification",
+      "kind": "theorem",
+      "file": "Questions/Q15/Classification.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 15,
+      "cited": "Question 15",
+      "via": "Manually reviewed correspondence with the paper result"
+    }
+  ],
+  "thm-q30": [
+    {
+      "decl": "ScottishBook.Question30.counterexample",
+      "kind": "theorem",
+      "file": "Questions/Q30/Solution.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 30,
+      "cited": "Question 30",
+      "via": "Manually reviewed correspondence with the paper result",
+      "scope_note": "The statement is written out in full as Counterexample in the Question 30 challenge."
+    }
+  ],
+  "prop-q37finite": [
+    {
+      "decl": "ScottishThirtySeven.finite_frobenius_iff",
+      "kind": "theorem",
+      "file": "Questions/Q37/FiniteFrobenius.lean",
+      "commit": "68b2b2231592d9b75d4af242c2a1ea7be5e62d5f",
+      "question": 37,
+      "cited": "Question 37",
+      "via": "Manually reviewed correspondence with the paper result"
     }
   ]
 }

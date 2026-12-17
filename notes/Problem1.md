@@ -2,7 +2,7 @@
 
 **Theorem.** Let $A$ be a commutative nonarchimedean Banach ring whose underlying ring is a field. If its norm is topologically equivalent to a power-multiplicative norm, a multiplicative nonarchimedean norm induces its topology.
 
-Kedlaya proved the result over a nondiscretely valued ground field in [*On commutative nonarchimedean Banach fields*, Theorem 3.7](https://arxiv.org/abs/1602.09004). We use his idea of a convergent product whose limit vanishes at one point of the Berkovich spectrum and stays nonzero at another. The key step is to search for a lower bound against **all small perturbations**. With this bound, integer powers of a single scalar suffice to construct the factors.
+Kedlaya proved the result over a nondiscretely valued ground field in [*On commutative nonarchimedean Banach fields*, Theorem 3.7](https://arxiv.org/abs/1602.09004). We use the idea there of a convergent product whose limit vanishes at one point of the Berkovich spectrum and stays nonzero at another. The key step is to search for a lower bound against **all small perturbations**. With this bound, integer powers of a single scalar suffice to construct the factors.
 
 ## 1. Normalise the spectrum
 

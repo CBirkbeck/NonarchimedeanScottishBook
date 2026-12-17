@@ -145,3 +145,34 @@ editions. Results for this edition, built with the full `build.sh`:
 | PDF | `1e891fe67f8372326257dd58b96941368d7313815cb8efe22dde224fc3f552fe` |
 | AMS PDF | `0a4de869f0929896693d31c0c36561c3ce9b04ff4e70fb29e4563f508306dc61` |
 | Web archive | `42a88fc62327bfb7ff0fecd1e752584674211b679ce716a51aed6f3c51585770` |
+
+## All answered questions, 17 December 2026
+
+The paper now covers every question in the table of the main README. Sections were
+added for Questions 15, 16, 18, 20, 21, 25, 27, 30, 33 and 39, and those on
+Questions 7, 9, 11, 22, 32, 36, 37 and 40 were extended to the current results. The
+tables above describe earlier editions. Results for this edition, built with the
+full `build.sh`:
+
+- PDF: 35 pages. AMS PDF: 40 pages. No unresolved references or overfull boxes.
+- All 116 numbered or labelled items agree between the two PDFs; the 44 theorems and
+  16 equations of the web edition agree as well.
+- `paperforge check`: 0 errors, 100 warnings. 99 say that a cited passage could not
+  be compared with a local copy of the source, and one that the plagiarism check was
+  skipped for the same reason.
+- In headless Chromium, with all proofs opened: 2317 formulas, no MathJax or
+  JavaScript errors, no failed and no external requests.
+- Citations of files in `notes/` no longer show raw TeX in the web edition, and the link for
+  Proposition 3.4 now has the right theorem name.
+- All 50 linked theorems exist in the current library and use only the axioms `propext`,
+  `Classical.choice` and `Quot.sound`.
+- The new links to formal statements use commit `68b2b2231592`. The numbers of the
+  results cited from references 4, 15, 26, 27, 34, 36, 40 and 41 in the new sections
+  were compared with the cited papers by hand.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `inputs/draft/main.tex` | `0cff06ee73da895f54a26ebc85108a399806e7f326de8f4636903d83d4bf2077` |
+| PDF | `498fb445a31d7701f89d8a14b05d197bcf54f1878cf66d4ec82766714cb33ade` |
+| AMS PDF | `5c430e9558b07869cf289f037bac250954ad9c34eaf85fbb201aace8189e761d` |
+| Web archive | `05b82fd3a3c2bc7d4a728374c3dd4a4dfd208e0c89a902ef48f696612dc831a4` |
