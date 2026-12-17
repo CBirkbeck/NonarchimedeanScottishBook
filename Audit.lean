@@ -607,6 +607,9 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishEighteen.Affinoid.adicAllIso
 #print axioms ScottishEighteen.Affinoid.perfectoid_total
 #print axioms ScottishEighteen.Affinoid.completed_frames
+#print axioms ScottishEighteen.Affinoid.Successive.perfectoid_of_factor
+#print axioms ScottishEighteen.Affinoid.Successive.perfectoid_of_map
+#print axioms ScottishEighteen.Affinoid.monodromy_tower
 #print axioms ScottishTwenty.Collision.AlgebraicApproximation.fixed
 #print axioms ScottishTwenty.Kummer.data_of_integral
 #print axioms ScottishTwenty.Kummer.data_of_perfectoid
@@ -2074,3 +2077,15 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 
 #print axioms ScottishEighteen.Analytic.continuous_of_levels
 #print axioms ScottishEighteen.Analytic.limitPair_lift
+
+#print axioms ScottishEighteen.dense_perfectoid_images
+#print axioms ScottishEighteen.etale_square
+#print axioms ScottishEighteen.Frames.orbitRetraction_natural
+#print axioms ScottishEighteen.Frames.orbitRetract
+#print axioms ScottishEighteen.Frames.fromOrbit_toOrbit
+#print axioms ScottishEighteen.Frames.orbitAdic_connected
+#print axioms ScottishEighteen.Frames.orbitAdic_surjective
+#print axioms ScottishEighteen.Frames.orbit_stabilizer
+#print axioms ScottishEighteen.Frames.orbit_galois
+#print axioms ScottishEighteen.Frames.orbit_trace_iff
+#print axioms ScottishEighteen.Frames.orbit_perfectoid_iff_frames

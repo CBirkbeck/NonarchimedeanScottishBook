@@ -218,6 +218,8 @@ The [sharp principal-ideal estimate](notes/Problem20Tame.md) gives $h^q\equiv t_
 
 ## 18. Traces in a tower
 
+On a connected base [the monodromy theorem](LocalPerfectoid/Questions/Q18/Monodromy.lean) recovers the representation from finite free local systems with the sheaf quotient transitions. The spectral completion of the [connected Galois tower](LocalPerfectoid/Questions/Q18/OrbitGalois.lean) cut out by its level kernels is perfectoid exactly when the full frame completion is perfectoid. This also gives the same [trace test](LocalPerfectoid/Questions/Q18/OrbitComparison.lean) for both conventions. See the [proof](notes/Problem18Adic.md#connected-monodromy-covers-and-full-frames).
+
 [The completed frame theorem](LocalPerfectoid/Questions/Q18/CompletedFrames.lean) identifies maps over the base into the completed adic tower with compatible full frames, naturally on every small analytic étale test, when the completed pair is sheafy. The trace test supplies this sheafiness and a perfectoid coordinate ring. [The universal property](LocalPerfectoid/Questions/Q18/Universal.lean) also holds for compatible maps from any perfectoid space. See the [proof](notes/Problem18Adic.md#representing-compatible-frames-on-the-entire-analytic-étale-site).
 
 [The varying-rank frame theorem](LocalPerfectoid/Questions/Q18/CofinalQuotient.lean) constructs the finite étale frame tower, its natural equivalences on all tests and the trace test on the completed union. It starts with the sheaf cokernel conditions and finite free local trivializations at arbitrarily high levels through each point. Neither the ranks nor the chosen levels have to be constant. The total space convention here is the tower of full frames.

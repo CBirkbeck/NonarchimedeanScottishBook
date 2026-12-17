@@ -552,6 +552,7 @@ Mathlib.CategoryTheory.Functor.KanExtension.Preserves
 Mathlib.CategoryTheory.Functor.OfSequence
 Mathlib.CategoryTheory.Functor.ReflectsIso.Jointly
 Mathlib.CategoryTheory.Functor.TypeValuedFlat
+Mathlib.CategoryTheory.Galois.ContAction
 Mathlib.CategoryTheory.Galois.Equivalence
 Mathlib.CategoryTheory.Generator.Basic
 Mathlib.CategoryTheory.Generator.Preadditive

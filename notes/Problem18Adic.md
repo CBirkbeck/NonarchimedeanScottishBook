@@ -190,3 +190,50 @@ The [étale test argument](../LocalPerfectoid/Questions/Q18/EtaleLift.lean) uses
 The [same gluing argument](../LocalPerfectoid/Questions/Q18/Universal.lean) applies to **every perfectoid test space** $Z$ using its perfectoid affinoid charts. In this case maps $Z\to Y$ correspond to compatible maps $Z\to X_i$ with no étale assumption on $Z$. This latter assertion uses cones of adic morphisms, so it does not evaluate a small-site sheaf on an object outside its site.
 
 All these results use the tower of full frames. No choice of a connected component or of a geometric base point enters the construction.
+
+## Connected monodromy covers and full frames
+
+Suppose $\operatorname{Spec} A$ is connected and choose a geometric point. For a locally constant system with finite free levels of rank $d$ over $\mathbf Z/p^{n+1}$ on the small analytic étale site, assume the map from level $n+1$ to level $n$ exhibits the cokernel of multiplication by $p^{n+1}$. The [monodromy theorem](../LocalPerfectoid/Questions/Q18/Monodromy.lean) constructs a continuous representation $\rho$ with compatible equivariant bases of the fibres, together with the natural frame equivalences on every étale test. Its spectral completion on the connected kernel covers is perfectoid if and only if the full frame completion is perfectoid. Both are tested by the trace condition on the full frame algebras. The proof works for every prime, including when its image is a nonzero nonunit.
+
+### The component of the identity frame
+
+Let $\rho:G\to\mathrm{GL}_d(\mathbf Z_p)$ be continuous entry by entry.
+Write $X_n=\mathrm{GL}_d(\mathbf Z/p^{n+1})$ and $H_n$ for the image
+of $G$ in $X_n$. The full frame system carries left multiplication by
+$G$ through $H_n$. Its distinguished orbit $H_n$ is finite and continuous.
+Reduction $H_j\to H_i$ is surjective for $i\le j$ because both images
+are taken from the same group. The orbit is transitive. Each stabilizer
+is the level kernel, and right multiplication by $H_n$ gives equivariant
+automorphisms transitive on the fibre. Thus for a topological group these
+are connected Galois objects in the category of finite continuous actions.
+
+The inclusion $H_n\hookrightarrow X_n$ admits an equivariant retraction
+compatible with **all** reductions. The choices are set-theoretic. First
+a choice of representatives for the right cosets $H_n x$ gives a
+left-equivariant map $b:X_n\to H_n$. Multiplication on the right by
+$b(1)^{-1}$ normalizes it to fix $H_n$. Use this for level zero.
+Suppose $r_n$ has been chosen. Write $f:X_{n+1}\to X_n$ and
+$u:H_{n+1}\to H_n$ for reduction, and choose a section $a$ of $u$
+carrying $1$ to $1$. Take a normalized retraction $b$ at level $n+1$
+and define
+$$
+ \delta(x)=u(b(x))^{-1}r_n(f(x)),\qquad
+ r_{n+1}(x)=b(x)a(\delta(x)).
+$$
+The discrepancy $\delta$ is constant on each right coset and is $1$ on
+$H_{n+1}$. Hence $r_{n+1}$ is equivariant, fixes $H_{n+1}$ and reduces
+to $r_n$. Induction gives compatibility for every pair of levels.
+The section $a$ need not preserve multiplication. This argument also
+works for trivial monodromy and rank zero, with no index bound.
+
+The inverse Galois equivalence realizes the maps of finite sets contravariantly on [finite étale algebras](../LocalPerfectoid/Questions/Q18/OrbitAlgebra.lean). Each kernel cover is [connected and surjective on adic spectra](../LocalPerfectoid/Questions/Q18/OrbitSpace.lean). On the geometric fibre the stabilizer at every point is exactly the kernel of the level representation. Right translations lift to automorphisms by full faithfulness, so the corresponding finite étale schemes are [Galois objects](../LocalPerfectoid/Questions/Q18/OrbitGalois.lean). The retractions and inclusions give compatible algebra homomorphisms in both directions. We use the following more general ascent result.
+
+### Ascent along a map of towers
+
+Let $R$ be a complete Hausdorff stably uniform Tate ring. For a sequence of finite étale $R$-algebras with surjective transitions on adic spectra write $D$ for its spectral completed union. If the structural map $R\to D$ factors continuously through a complete Hausdorff perfectoid Tate ring $P$, then $D$ is perfectoid.
+
+For each level $C$ the map into $D$ factors through $P\otimes_R C$. This is a finite étale algebra over $P$ with its finite module topology and hence perfectoid by the finite étale theorem of Problem 20. The [factorization lemma](../LocalPerfectoid/Questions/Q18/EtaleFactor.lean) verifies completeness, separation and continuity. Thus the union of images of perfectoid algebras in $D$ is dense.
+
+To see why [density suffices](../LocalPerfectoid/Questions/Q18/DenseImages.lean), choose from one of the images a pseudo-uniformizer $w$ with $w^p\mid p$ in $D^\circ$. For each $x\in D^\circ$, take $y\equiv x\pmod{w^pD^\circ}$ from some image. Although $y$ is bounded, its preimage in the perfectoid algebra need not be. The [bounded fraction lemma](../LocalPerfectoid/Questions/Q25/DenseFractions.lean) with denominator one imposes this bound by rational localization and gives $z\in D^\circ$ with $y-z^p\in pD^\circ$. Thus $x-z^p\in w^pD^\circ$, as required.
+
+A [compatible map of towers](../LocalPerfectoid/Questions/Q18/TowerMap.lean) induces a continuous map of completed pairs by the universal property. When the source ring is perfectoid this gives the desired [factorization](../LocalPerfectoid/Questions/Q18/FactorTower.lean) for the target. No surjectivity of the comparison maps is needed. Applying this result twice gives [equivalence of perfectoidness](../LocalPerfectoid/Questions/Q18/OrbitComparison.lean). The two towers can have different numbers of connected components at every finite level.

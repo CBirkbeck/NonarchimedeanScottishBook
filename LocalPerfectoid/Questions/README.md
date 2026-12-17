@@ -33,7 +33,7 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [15](Q15/README.md) | Coherence of Witt vectors | Classification for all perfect nonfield valuation domains | [Challenge](Q15/Challenge.lean) · [Solution](Q15/Solution.lean) |
 | [16](Q16/README.md) | Compact supports and quotient criteria | New/scoped criterion | [Challenge](Q16/Challenge.lean) · [Solution](Q16/Solution.lean) |
 | [17](Q17/README.md) | Maximal ideals under rational localization | Known answer or strengthened example | [Challenge](Q17/Challenge.lean) · [Solution](Q17/Solution.lean) |
-| [18](Q18/README.md) | Full frame towers and the trace criterion | Sheaf comparison and universal property | [Challenge](Q18/Challenge.lean) · [Solution](Q18/Solution.lean) |
+| [18](Q18/README.md) | Frame towers and connected monodromy towers | Trace criterion and universal property | [Challenge](Q18/Challenge.lean) · [Solution](Q18/Solution.lean) |
 | [19](Q19/README.md) | Problem 19 | Not formalized here | [Status](Q19/README.md) |
 | [20](Q20/README.md) | Seminormal integral extensions | Uniform completion always works. Ordinary module completion works for finite Swan algebras and can fail for the seminormalization of a rank-two algebra. | [Challenge](Q20/Challenge.lean) · [Solution](Q20/Solution.lean) |
 | [21](Q21/README.md) | Residue fields in a finite étale tower | New counterexample | [Challenge](Q21/Challenge.lean) · [Solution](Q21/Solution.lean) |
