@@ -1,4 +1,5 @@
 module
+public import LocalPerfectoid.Questions.Q18.UniformTower
 public import LocalPerfectoid.Questions.Q18.Huber
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.DirectLimit
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Completion.Homeomorph
@@ -34,9 +35,19 @@ theorem plus_repr (x : Col σ hi hπ) (hx : x ∈ plusRing σ hi hπ S) :
   rw [plusRing,Subring.mem_iSup_of_directed h.directed_le] at hx
   exact hx
 
-variable [∀ i, IsUniform (A i)]
+theorem continuous_level (i : ℕ) : Continuous (level σ hi hπ i) := by
+  have e : spectralLevel σ hi hπ i ∘ toSpectralTop (A i) = level σ hi hπ i :=
+    funext (spectralLevel_apply σ hi hπ i)
+  rw [← e]
+  exact (spectral_embedding σ hi hπ i).continuous.comp SpectralTop.continuous_toSpectralTop
 
-omit [∀ i, IsUniform (A i)] in
+theorem nilpotent_level (i : ℕ) {a : A i} (ha : IsTopologicallyNilpotent (level σ hi hπ i a)) :
+    IsTopologicallyNilpotent a := by
+  apply SpectralTop.isTopologicallyNilpotent_toSpectralTop_iff.mp
+  apply (spectral_embedding σ hi hπ i).tendsto_nhds_iff.mpr
+  simp only [Function.comp_def,map_pow,map_zero,spectralLevel_apply]
+  exact ha
+
 /-- The union of the plus rings is open even when they are smaller than
 the power-bounded subrings, since it contains π times the full lattice. -/
 theorem plus_open : IsOpen (plusRing σ hi hπ S : Set (Col σ hi hπ)) := by
@@ -67,7 +78,7 @@ theorem plus_integral : IsRingOfIntegralElements (plusRing σ hi hπ S) where
       (fun i ↦ (S i).plus) hs (plus_mem σ hi hπ S) (plus_repr σ hi hπ S hs)
   le_powerBoundedSubring x hx := by
     obtain ⟨i,a,ha,rfl⟩ := plus_repr σ hi hπ S hs x hx
-    exact ScottishTwentyOne.Tilde.plus (embedding σ hi hπ i).continuous _
+    exact ScottishTwentyOne.Tilde.plus (continuous_level σ hi hπ i) _
       ((S i).isRingOfIntegralElements.le_powerBoundedSubring ha)
 
 def colPair := Pair.mk _ (plus_integral σ hi hπ S hs)
@@ -80,7 +91,7 @@ theorem limitPair_plus :
 
 def stageHom (i : ℕ) : (S i).Hom (limitPair σ hi hπ S hs) where
   toRingHom := inclusion σ hi hπ i
-  continuous_toRingHom := Completion.continuous_coeRingHom.comp (embedding σ hi hπ i).continuous
+  continuous_toRingHom := Completion.continuous_coeRingHom.comp (continuous_level σ hi hπ i)
   map_mem_plus a ha := by
     rw [limitPair_plus]
     exact map_mem_completionPlus (plus_mem σ hi hπ S i a ha)
@@ -107,7 +118,7 @@ theorem plus_comparison :
   have hplus : ∀ a ∈ R, f a ∈ (limitPair σ hi hπ S hs).plus := by
     rw [limitPair_plus]
     exact fun a ha ↦ map_mem_completionPlus ha
-  have hc (i : ℕ) : Continuous (φ i) := (embedding σ hi hπ i).continuous
+  have hc (i : ℕ) : Continuous (φ i) := (continuous_level σ hi hπ i)
   have hk (i : ℕ) (a b : A i) (he : φ i a = φ i b) :
       ∃ j, ∃ h : i ≤ j, σ i j h a = σ i j h b :=
     ⟨i,le_rfl,congrArg _ (injective σ hi hπ i he)⟩
@@ -117,8 +128,8 @@ theorem plus_comparison :
     intro a ha
     obtain ⟨i,y,hy⟩ := repr σ hi hπ a
     refine ⟨i,y,?_,hy⟩
-    apply (embedding σ hi hπ i).tendsto_nhds_iff.mpr
-    simp only [Function.comp_def,map_pow,map_zero,hy]
+    apply nilpotent_level σ hi hπ i
+    rw [hy]
     exact P.isTopologicallyNilpotent_of_mem_idealOfDefinition ha
   let E := spaDirectLimitHomeomorph (fun i ↦ (S i).plus) R hc (plus_mem σ hi hπ S)
     (compat σ hi hπ) (repr σ hi hπ) (fun i j h ↦ (hi i j h).continuous) hs hk P hP
@@ -171,8 +182,6 @@ theorem transition_plus (i j : ℕ) (h : i ≤ j) :
     ∀ a ∈ (pair x ρ hc S i).plus, map x ρ hc i j h a ∈ (pair x ρ hc S j).plus := by
   rw [← pairMap_ring x ρ hc S]
   exact (pairMap x ρ hc S i j h).map_mem_plus
-
-variable [IsUniformAddGroup A] [CompleteSpace A] [T2Space A] [IsUniform A]
 
 /-- Plus ring obtained by completing the union of the integral closures
 of A⁺ in the finite frame algebras. -/

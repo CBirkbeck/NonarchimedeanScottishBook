@@ -237,3 +237,36 @@ For each level $C$ the map into $D$ factors through $P\otimes_R C$. This is a fi
 To see why [density suffices](../LocalPerfectoid/Questions/Q18/DenseImages.lean), choose from one of the images a pseudo-uniformizer $w$ with $w^p\mid p$ in $D^\circ$. For each $x\in D^\circ$, take $y\equiv x\pmod{w^pD^\circ}$ from some image. Although $y$ is bounded, its preimage in the perfectoid algebra need not be. The [bounded fraction lemma](../LocalPerfectoid/Questions/Q25/DenseFractions.lean) with denominator one imposes this bound by rational localization and gives $z\in D^\circ$ with $y-z^p\in pD^\circ$. Thus $x-z^p\in w^pD^\circ$, as required.
 
 A [compatible map of towers](../LocalPerfectoid/Questions/Q18/TowerMap.lean) induces a continuous map of completed pairs by the universal property. When the source ring is perfectoid this gives the desired [factorization](../LocalPerfectoid/Questions/Q18/FactorTower.lean) for the target. No surjectivity of the comparison maps is needed. Applying this result twice gives [equivalence of perfectoidness](../LocalPerfectoid/Questions/Q18/OrbitComparison.lean). The two towers can have different numbers of connected components at every finite level.
+
+### Towers with nonuniform stages
+
+Suppose the transition homomorphisms of a tower of Tate rings are topological
+embeddings. Write $U=\bigcup_i A_i^\circ$ inside the algebraic colimit and
+choose a pseudouniformizer $\pi$ at the initial level. Equip the colimit with
+the zero-neighbourhood basis $\pi^n U$. The preimage of each basis set at
+stage $i$ is $\pi^n A_i^\circ$, since embeddings reflect power-boundedness.
+The inclusions
+$$
+\pi A_i^\circ\subseteq A_i^{\circ\circ}\subseteq A_i^\circ
+$$
+identify the induced topology with the spectral topology. In particular
+the separated completion of each stage in this topology is its
+uniformization.
+
+If $x$ in the colimit is power-bounded, its representative at any stage
+is power-bounded for the spectral topology. Multiplication by $\pi$ makes
+it topologically nilpotent, and spectral and original topologies have
+the same topologically nilpotent elements. Thus $\pi x\in U$. As $U$ is
+bounded, the colimit is uniform even before completion. The embeddings
+of the spectral stages extend to closed embeddings of their
+uniformizations in the separated completion, by uniform induction and
+completeness. No reducedness, uniformity, completeness or separatedness
+of the original stages is needed.
+
+The [stage embeddings](../LocalPerfectoid/Questions/Q18/UniformTower.lean) and the universal property of uniformization now give compatible closed embeddings of $A_i^u$ whose union is dense. The [trace criterion](../LocalPerfectoid/Questions/Q18/UniformTrace.lean) applies to these stages. On the left we keep the original spectral completion of the algebraic colimit. For example, a nilpotent at any stage maps to zero in that completion.
+
+For the [spectrum comparison](../LocalPerfectoid/Questions/Q18/Plus.lean) we continue using the original plus rings. Each stage map into the colimit is continuous and reflects topological nilpotence, since the spectral topology has the same topologically nilpotent elements as the original topology. These facts suffice to apply the direct-limit theorem for adic spectra. Completion gives the homeomorphism with the inverse limit and descent of rational opens. The [universal property on complete Hausdorff uniform pairs](../LocalPerfectoid/Questions/Q18/PairLift.lean) likewise needs no uniformity of the stages.
+
+For finite étale sequences over a Tate ring $R$, suppose that the opposite of each transition is epic in the Galois category. These transitions are faithfully flat. A continuous splitting of the underlying finite projective module gives the [required embedding](../LocalPerfectoid/Questions/Q18/SpectralTotal.lean). A compatible map to another such sequence gives a [map of completed pairs](../LocalPerfectoid/Questions/Q18/SpectralAscent.lean). If the source completion is perfectoid, tensoring each original target algebra with it over $R$ gives the dense family of perfectoid images used above. This proves ascent without assuming that the maps on the uniformized levels are themselves finite étale.
+
+For any continuous representation of the algebraic fundamental group of a connected affine Tate base, the [kernel and frame comparison](../LocalPerfectoid/Questions/Q18/KernelTotal.lean) follows from the same two maps. This extension starts from a representation or a tower. The construction starting from arbitrary small analytic étale sheaves above uses a complete Hausdorff stably uniform base.

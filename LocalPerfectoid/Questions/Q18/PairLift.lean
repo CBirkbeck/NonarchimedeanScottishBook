@@ -43,8 +43,7 @@ theorem continuous_of_levels (g : Col σ hi hπ →+* B)
   rw [←hx,map_mul,map_pow]
   exact hn' (Set.mul_mem_mul (Set.mem_singleton _) (hb x))
 
-variable [∀ i, IsUniform (A i)]
-    (S : ∀ i, Pair (A i))
+variable (S : ∀ i, Pair (A i))
     (hs : ∀ i j (h : i ≤ j), ∀ x ∈ (S i).plus, σ i j h x ∈ (S j).plus)
     [IsUniformAddGroup B] [CompleteSpace B] [T2Space B] (D : Pair B)
 
