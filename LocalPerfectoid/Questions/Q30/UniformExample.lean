@@ -1,6 +1,6 @@
 module
 public import LocalPerfectoid.Questions.Q30.UniformStalk
-public import LocalPerfectoid.Questions.Q30.SupportX
+public import LocalPerfectoid.Questions.Q30.Squares
 public import LocalPerfectoid.Questions.Q30.Paired
 
 /-!
@@ -40,20 +40,14 @@ theorem uniform_associated_stalk (P : PairOfDefinition B) :
   Annulus.sheaf_stalk _ _ (uniform_stalk P)
 
 theorem char_two : CharP B 2 := by
-  have : Nontrivial (Base (ZMod 2)) := NormOneClass.nontrivial
-  let : CharP (Base (ZMod 2)) 2 :=
-    charP_of_injective_ringHom (c (k := Residue (ZMod 2)) a b).injective 2
-  have hc : Function.Injective (Disc.C (R := Base (ZMod 2))) := by
-    intro x y h
-    simpa using congrArg (Disc.entry 0) h
-  let : CharP (ambient (ZMod 2)) 2 := charP_of_injective_ringHom hc 2
+  let : CharP (ambient (ZMod 2)) 2 := ambient_char_two (ZMod 2)
   exact (horizontal family bounds).subtype.charP Subtype.val_injective 2
 
 /-- The closed uniform deformation in characteristic two, with its
 specified rank-one point and nonzero principal support. -/
 theorem uniform_example :
     IsDomain B ∧ CharP B 2 ∧ CompleteSpace B ∧ IsTateRing B ∧ IsUniform B ∧
-    Nonempty x.val.valuation.RankOne ∧ parameter ≠ 0 ∧
+    2 ≤ ringKrullDim B ∧ Nonempty x.val.valuation.RankOne ∧ parameter ≠ 0 ∧
     x.val.supp = Ideal.span {parameter} ∧ x.val.supp.height = 1 ∧
     Nonempty (PairOfDefinition B) ∧
     ∀ P : PairOfDefinition B,
@@ -61,7 +55,7 @@ theorem uniform_example :
         (powerBoundedSubring B)).stalk x) ∧
       ¬IsNoetherianRing ((associated P).stalk x) :=
   ⟨domain family bounds, char_two, inferInstance, inferInstance, uniform family bounds,
-    boundary_rank family bounds, discX_ne_zero family bounds,
+    two_le_ringKrullDim family bounds, boundary_rank family bounds, discX_ne_zero family bounds,
     support_X family bounds (fun _ h ↦ mem_powerBoundedSubring.mp h),
     by rw [show x.val.supp = Ideal.span {parameter} from
         support_X family bounds (fun _ h ↦ mem_powerBoundedSubring.mp h), height_X],

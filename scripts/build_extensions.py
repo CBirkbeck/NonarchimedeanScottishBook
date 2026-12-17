@@ -24,7 +24,7 @@ base = "https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/research/sc
 notes = Path(__file__).resolve().parents[1] / "notes"
 items = [
     ("2Sheafy", "Perfectoid descent", "A stably uniform counterexample in mixed characteristic"),
-    ("7-37", "Noetherian rings of definition", "A nonreduced chart, finite Frobenius and horizontal primes"),
+    ("7-37", "Noetherian rings of definition", "A nonreduced chart, finite Frobenius and a Jacobian criterion"),
     ("9Tate", r"Finite \'etale maps", "Ascent and descent of stable uniformity on the analytic locus"),
     ("11Lean", "Classical rigid spaces", "A comparison with the strong G-topology"),
     ("16Sites", "Diamond atlases", r"Comparing the pro-\'{e}tale and v-sites"),
@@ -34,7 +34,7 @@ items = [
     ("30Stalk", "A nonnoetherian stalk", "The one-dimensional example and a uniform domain in characteristic two"),
     ("32Radii", "Arbitrary polyradii", "Sheafiness by scalar extension and descent"),
     ("36Parameters", "Endomorphisms", "A distance formula using additive polynomials"),
-    ("40GoodReduction", "Relative perfectoid towers", "Good reduction, mixed Raynaud extensions and finite group descent"),
+    ("40GoodReduction", "Relative perfectoid towers", "Mixed Raynaud extensions and elliptic schemes with changing reduction"),
 ]
 
 print(r"""
@@ -144,6 +144,8 @@ for key, title, _ in items:
         latex = latex.replace(r"\subsection{9. Structure", r"\clearpage\subsection{9. Structure")
     if key == "40GoodReduction":
         latex = latex.replace(r"\subsection{A family where", r"\clearpage\subsection{A family where")
+        latex = latex.replace(r"\subsection{The multiplication tower of an elliptic scheme}",
+                              r"\clearpage\subsection{The multiplication tower of an elliptic scheme}")
     if key == "2Sheafy":
         latex = latex.replace("counterexample to perfectoid descent",
                               r"counterexample to\texorpdfstring{\\}{ }perfectoid descent")

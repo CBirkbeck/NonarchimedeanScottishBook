@@ -8,7 +8,7 @@ An excellent complete strongly noetherian Tate ring can have a nonexcellent one-
 
 [Finite Frobenius](FiniteFrobenius.lean) ascends to and descends from restricted series in any finite number of variables over complete Hausdorff Tate rings of prime characteristic. The Lean proof allows nilpotents and needs neither uniformity nor noetherianity. For strongly noetherian bases the implication for excellence uses Kunz’s theorem in [the notes](../../../notes/NoetherianVariants.md#finite-frobenius-in-problem-37).
 
-[The derivative test](Horizontal.lean) proves that every prime of the one-variable Tate algebra with characteristic-zero residue field which is stable under differentiation is extended from the base. This gives a [positive answer for review](../../../notes/NoetherianVariants.md#horizontal-primes-in-problem-37) for excellent bases of dimension at most one with characteristic-zero generic points and a noetherian ring of definition. The proof also permits field components and components with $F$-finite fraction fields of prime characteristic. The formal fibre and dimension arguments are in prose. The general variants with a noetherian ring of definition or a uniform excellent base remain unresolved here.
+[The derivative test](Horizontal.lean) proves that every prime of the one-variable Tate algebra with characteristic-zero residue field which is stable under differentiation is extended from the base. This gives a [positive answer for review](../../../notes/NoetherianVariants.md#horizontal-primes-in-problem-37) for excellent bases of dimension at most one with characteristic-zero generic points and a noetherian ring of definition. The proof also permits field components and components with $F$-finite fraction fields of prime characteristic. For any finite number of variables the [Jacobian argument](../../../notes/NoetherianVariants.md#jacobian-rank-and-specialization) uses [derivations on a minimal component](GenericDerivative.lean). The latter step is checked even for nonreduced rings. The formal fibre, rank and dimension arguments are in prose. The general variants with a noetherian ring of definition or a uniform excellent base remain unresolved here.
 
 ## Challenge and solution
 
@@ -24,6 +24,7 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 - [ThirtySeven.lean](ThirtySeven.lean)
 - [FiniteFrobenius.lean](FiniteFrobenius.lean)
 - [Horizontal.lean](Horizontal.lean)
+- [GenericDerivative.lean](GenericDerivative.lean)
 
 This folder contains 16 relocated question-specific proof modules. Reused dependencies remain in [Shared](../../Shared/README.md); they are not duplicated. The [layout manifest](../../../layout-manifest.json) records every old and new source path. Existing theorem names are unchanged.
 

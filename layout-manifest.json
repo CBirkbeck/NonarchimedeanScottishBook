@@ -2749,7 +2749,7 @@
       "number": 30,
       "title": "A nonnoetherian analytic stalk on a strongly noetherian domain",
       "status": "new counterexample",
-      "scope": "In every prime characteristic there is a complete strongly noetherian nonuniform Tate domain of Krull dimension one with a nonnoetherian analytic local ring at a rank-one point of support zero. For every pair of definition the stalk of the original sheaf has dimension zero, maximal ideal of elementwise p-th power zero with nonzero powers of every order, and countably infinite cotangent dimension. Uniformization recovers the ordinary annulus as a topological ring. Its ordinary endpoint stalk is a field. A separate uniform domain in characteristic two has a rank-one point with height-one principal support and a nonnoetherian stalk of the rational-section presheaf and its associated ring sheaf. Lean also checks the correction estimates and algebraic steps for monic quotients. Strong noetherianity of the uniform ring is a mathematical argument for review.",
+      "scope": "In every prime characteristic there is a complete strongly noetherian nonuniform Tate domain of Krull dimension one with a nonnoetherian analytic local ring at a rank-one point of support zero. For every pair of definition the stalk of the original sheaf has dimension zero, maximal ideal of elementwise p-th power zero with nonzero powers of every order, and countably infinite cotangent dimension. Uniformization recovers the ordinary annulus as a topological ring. Its ordinary endpoint stalk is a field. A separate uniform domain in characteristic two has a rank-one point with height-one principal support and a nonnoetherian stalk of the rational-section presheaf and its associated ring sheaf. Lean also checks the correction estimates and algebraic steps for monic quotients. Strong noetherianity of the uniform ring is a mathematical argument for review. Lean identifies the prime and adic spectra with those of the ambient annulus with one disc coordinate, proves the global dimension is at least two, and checks contraction of all principal ideals.",
       "challenge": "LocalPerfectoid/Questions/Q30/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q30/Solution.lean",
       "proof_modules": [
@@ -2828,7 +2828,9 @@
         "LocalPerfectoid/Questions/Q30/UniformExample.lean",
         "LocalPerfectoid/Questions/Q30/QuadraticFactor.lean",
         "LocalPerfectoid/Questions/Q30/Shifted.lean",
-        "LocalPerfectoid/Questions/Q30/Divisor.lean"
+        "LocalPerfectoid/Questions/Q30/Divisor.lean",
+        "LocalPerfectoid/Questions/Q30/Saturated.lean",
+        "LocalPerfectoid/Questions/Q30/Squares.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question30.counterexample",
@@ -3022,7 +3024,7 @@
       "number": 37,
       "title": "Excellence of a one-variable Tate algebra",
       "status": "new counterexample",
-      "scope": "An excellent complete strongly noetherian Tate ring can have a nonexcellent one-variable Tate algebra. The field topology in the example is nonuniform; a noetherian ring of definition is not supplied. A separate characteristic-two construction answers the strong noetherianity variant of Problem 7. A uniform strongly noetherian sheafy Tate domain with a noetherian ring of definition admits a nonreduced rational chart. Finite Frobenius is equivalent on a complete Hausdorff Tate ring of prime characteristic and on its finite-variable restricted series algebra. In one variable nonextended primes with characteristic-zero residue field admit a member whose derivative avoids the prime. The excellence argument for low-dimensional bases with a noetherian ring of definition is for review.",
+      "scope": "An excellent complete strongly noetherian Tate ring can have a nonexcellent one-variable Tate algebra. The field topology in the example is nonuniform; a noetherian ring of definition is not supplied. A separate characteristic-two construction answers the strong noetherianity variant of Problem 7. A uniform strongly noetherian sheafy Tate domain with a noetherian ring of definition admits a nonreduced rational chart. Finite Frobenius is equivalent on a complete Hausdorff Tate ring of prime characteristic and on its finite-variable restricted series algebra. In one variable nonextended primes with characteristic-zero residue field admit a member whose derivative avoids the prime. The excellence argument for low-dimensional bases with a noetherian ring of definition is for review. For the argument in several variables Lean proves that a derivation vanishes on an integral minimal component of characteristic zero, even for a nonreduced ambient ring.",
       "challenge": "LocalPerfectoid/Questions/Q37/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q37/Solution.lean",
       "proof_modules": [
@@ -3034,7 +3036,8 @@
         "LocalPerfectoid/Questions/Q37/InsideNil.lean",
         "LocalPerfectoid/Questions/Q37/NonreducedCut.lean",
         "LocalPerfectoid/Questions/Q37/FiniteFrobenius.lean",
-        "LocalPerfectoid/Questions/Q37/Horizontal.lean"
+        "LocalPerfectoid/Questions/Q37/Horizontal.lean",
+        "LocalPerfectoid/Questions/Q37/GenericDerivative.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question37.solution"
@@ -3195,7 +3198,7 @@
       "number": 40,
       "title": "Fibrewise perfectoid tilde-limits",
       "status": "new negative answer to the general question",
-      "scope": "The constant identity tower has perfectoid tilde-limits on completed fibres but no perfectoid global tilde-limit. For smooth directed systems over a p-torsion-free integral perfectoid base, eventual membership modulo p in the base algebra generated by p-th powers gives an integral perfectoid completed colimit and a complete Hausdorff perfectoid Tate generic fibre. For projective faithfully flat transitions the stages are stably uniform and sheafy. The affine theorem gives the adic cone, perfectoid atlas, density and inverse limit homeomorphism. The application to abelian schemes with good reduction uses additional geometric arguments for review. For complete uniform Tate algebras over a perfectoid base, density in the power-bounded subring of sums of individually bounded Laurent terms with idempotent supports and p-divisible exponents implies perfectoidness. The application to split torus quotients with varying periods is a geometric argument for review. Smooth coefficient towers with graded algebras admit a perfectoidness criterion using dual frames and degreewise bounds. With invertible group order, taking finite group invariants preserves the affine perfectoid limit calculation. The application to mixed Raynaud extensions after finite \u00e9tale splitting is for review.",
+      "scope": "The constant identity tower has perfectoid tilde-limits on completed fibres but no perfectoid global tilde-limit. For smooth directed systems over a p-torsion-free integral perfectoid base, eventual membership modulo p in the base algebra generated by p-th powers gives an integral perfectoid completed colimit and a complete Hausdorff perfectoid Tate generic fibre. For projective faithfully flat transitions the stages are stably uniform and sheafy. The affine theorem gives the adic cone, perfectoid atlas, density and inverse limit homeomorphism. The application to abelian schemes with good reduction uses additional geometric arguments for review. For complete uniform Tate algebras over a perfectoid base, density in the power-bounded subring of sums of individually bounded Laurent terms with idempotent supports and p-divisible exponents implies perfectoidness. The application to split torus quotients with varying periods is a geometric argument for review. Smooth coefficient towers with graded algebras admit a perfectoidness criterion using dual frames and degreewise bounds. With invertible group order, taking finite group invariants preserves the affine perfectoid limit calculation. The application to mixed Raynaud extensions after finite \u00e9tale splitting is for review. A second limit theorem permits integral models with nodes and nonflat transition maps. Compatible boundary roots up to a principal unit exist in any given plus ring. The geometric proof for elliptic schemes over mixed-characteristic affinoid perfectoid bases is for review.",
       "challenge": "LocalPerfectoid/Questions/Q40/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q40/Solution.lean",
       "proof_modules": [
@@ -3224,7 +3227,11 @@
         "LocalPerfectoid/Questions/Q40/MixedTower.lean",
         "LocalPerfectoid/Questions/Q40/OrbitPaths.lean",
         "LocalPerfectoid/Questions/Q40/InvariantDensity.lean",
-        "LocalPerfectoid/Questions/Q40/InvariantLimit.lean"
+        "LocalPerfectoid/Questions/Q40/InvariantLimit.lean",
+        "LocalPerfectoid/Questions/Q40/RootParameter.lean",
+        "LocalPerfectoid/Questions/Q40/Node.lean",
+        "LocalPerfectoid/Questions/Q40/NodeRelative.lean",
+        "LocalPerfectoid/Questions/Q40/NodalLimit.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question40.solution"

@@ -10,6 +10,8 @@ The [uniform domain in characteristic two](UniformExample.lean) has a rank-one p
 
 [Disc](Disc.lean) proves the Gauss norm is power multiplicative. [Along](Along.lean), [UniformWeights](UniformWeights.lean) and [UniformGraph](UniformGraph.lean) impose the horizontal equations. [Paired](Paired.lean) supplies the correction letters and verifies the square-zero identity. [UniformWitness](UniformWitness.lean) and [UniformStalk](UniformStalk.lean) construct the independent tangent directions. The [generic factor calculation](QuadraticFactor.lean), [shifted coordinates](Shifted.lean) and [ideal argument](Divisor.lean) treat the algebra of the proposed strong noetherianity proof. Analytic patching and division for this deformation still need formalization.
 
+[Saturated](Saturated.lean) proves that principal ideals contract from the ambient ring. [Squares](Squares.lean) identifies the prime and adic spectra topologically with those of the ambient annulus times a disc, and proves the dimension is at least two. The upper bound is for review.
+
 ## Proof for the one-dimensional domain
 
 1. [Example.lean](Example.lean) constructs the graph on a two-endpoint Laurent completion. The derivatives give the obstruction on the actual stalk. [Point.lean](Point.lean) proves the support assertion.
@@ -106,6 +108,8 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 - [Paired.lean](Paired.lean)
 - [SupportX.lean](SupportX.lean)
 - [UniformExample.lean](UniformExample.lean)
+- [Saturated.lean](Saturated.lean)
+- [Squares.lean](Squares.lean)
 - [QuadraticFactor.lean](QuadraticFactor.lean)
 - [Shifted.lean](Shifted.lean)
 - [Divisor.lean](Divisor.lean)

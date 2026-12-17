@@ -52,10 +52,10 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [34](Q34/README.md) | Perfectoid completed fibres and a nonperfectoid total space | New/scoped result | [Challenge](Q34/Challenge.lean) · [Solution](Q34/Solution.lean) |
 | [35](Q35/README.md) | Failure of a stably uniform replacement | New/scoped result | [Challenge](Q35/Challenge.lean) · [Solution](Q35/Solution.lean) |
 | [36](Q36/README.md) | When an endomorphism is an automorphism | New/scoped result | [Challenge](Q36/Challenge.lean) · [Solution](Q36/Solution.lean) |
-| [37](Q37/README.md) | Excellence of a one-variable Tate algebra | Counterexample, finite Frobenius and horizontal primes | [Challenge](Q37/Challenge.lean) · [Solution](Q37/Solution.lean) |
+| [37](Q37/README.md) | Excellence of a one-variable Tate algebra | Counterexample, finite Frobenius and derivations at primes | [Challenge](Q37/Challenge.lean) · [Solution](Q37/Solution.lean) |
 | [38](Q38/README.md) | Lifting perfectoid subfields from the tilt | No, by prior work | [Sources](Q38/README.md) |
 | [39](Q39/README.md) | Bounded integral cohomology | Intrinsic simultaneous equations at arbitrary radii | [Challenge](Q39/Challenge.lean) · [Solution](Q39/Solution.lean) |
-| [40](Q40/README.md) | Fibrewise perfectoid tilde-limits | Counterexample, smooth and graded towers, finite group descent | [Challenge](Q40/Challenge.lean) · [Solution](Q40/Solution.lean) |
+| [40](Q40/README.md) | Fibrewise perfectoid tilde-limits | Counterexample, nodal and graded towers, finite group descent | [Challenge](Q40/Challenge.lean) · [Solution](Q40/Solution.lean) |
 
 ## Verification
 

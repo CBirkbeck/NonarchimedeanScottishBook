@@ -547,8 +547,13 @@ condition on the generic points, including for nonreduced bases.
 **Theorem for review.** Suppose the complete Hausdorff Tate ring $A$ is
 excellent and admits a noetherian ring of definition $R$. If $A$ has
 dimension at most one and its minimal primes have residue fields of
-characteristic zero, then $B=A\langle T\rangle$ is excellent. This
-allows mixed characteristic and nilpotents.
+characteristic zero, then $A\langle T_1,\ldots,T_n\rangle$ is excellent
+for **every finite number of variables**. This allows mixed
+characteristic and nilpotents. In particular the one-variable conclusion
+also holds for every quotient of such a Tate algebra, including
+higher-dimensional bases. Indeed adding another variable commutes with
+taking the quotient by exactness of completion on finite modules over
+the noetherian ring of definition.
 
 More generally, the conclusion holds if each minimal component
 $A/\mathfrak a$ satisfies at least one of the following conditions.
@@ -559,8 +564,10 @@ $A/\mathfrak a$ satisfies at least one of the following conditions.
 
 We prove the theorem one prime at a time. The ingredients checked
 in Lean are the derivative test below and [finite
-Frobenius](#finite-frobenius-in-problem-37). The formal fibre argument,
-dimension bound and applications of excellence criteria are for review.
+Frobenius](#finite-frobenius-in-problem-37). The several-variable
+argument, the formal fibres and the applications of excellence criteria
+are mathematical proofs for review. We treat one variable first, so in
+the next two subsections $B=A\langle T\rangle$.
 
 ### The derivative test
 
@@ -641,7 +648,7 @@ $P'$. At every point of $V(P')$ in this open the same derivative
 calculation shows that $g$ is a regular parameter. This gives the
 required regular open of $\operatorname{Spec}(B/P)$.
 
-### Dimension bound and conclusion
+### Dimension bound
 
 For any quotient domain $A'=A/q$ of dimension at most one put
 $R'=R/(q\cap R)$, a noetherian ring complete for $(\pi)$ with
@@ -660,9 +667,201 @@ dimension is at most three. Inverting $\pi$ drops this upper bound
 to two since every prime avoiding $\pi$ is strictly contained in a
 maximal ideal. Thus for $P$ nonmaximal, $P'$ has height at most one.
 
+### Jacobian rank and specialization
+
+Now take $B=A\langle T_1,\ldots,T_n\rangle$. As before, for a prime
+$P$ we may pass to $A/(P\cap A)$ and the corresponding quotient of $B$
+when studying the formal fibre and the regular locus of $B/P$. In this
+subsection and the next, use $A,R,B,P$ for these new rings and prime.
+Thus $A$ is a domain, $R\subset A$, and $P\cap A=0$. Assume that
+$\operatorname{Frac} A$ has characteristic zero. Put
+
+$$
+ S=B/P,\qquad r=\operatorname{ht} P,\qquad
+ j=\operatorname{rank}_{\operatorname{Frac} S}
+       \big( (\partial f/\partial T_i\bmod P)_{1\le i\le n}: f\in P\big).
+$$
+
+The rank is the dimension spanned by the indicated rows. We have
+$j\le r$ since they factor through $PB_P/(PB_P)^2$ and $B_P$ is
+regular by regularity over $A$. Equality suffices for both conclusions of
+the [formal fibre argument](#formal-fibres-in-relative-heights-zero-and-one).
+Indeed choose $r$ elements of $P$ giving a nonvanishing minor. They
+generate $PB_P$ by the cotangent space calculation. In every local ring
+of $\widehat{B_M}$ above $P$, the same minor is invertible and all
+partial derivatives extend as before. Thus the $r$ elements are
+independent modulo the square of the maximal ideal, and cutting out the
+formal fibre by them preserves regularity. The same calculation on a
+regular open containing $P$ where they generate $P$ and the minor is
+invertible gives a nonempty regular open of $\operatorname{Spec} S$.
+
+**Specialization criterion.** In any dimension, $j=r$ if there is a
+maximal ideal $\mathfrak m$ of $A$ such that
+
+$$
+          S/\mathfrak m S\ne 0,\qquad
+          d=\dim(S/\mathfrak m S)\le n-r .
+$$
+
+First we check the topology on the coefficient field. If $C$ is a
+one-dimensional complete noetherian local domain with $\pi$ a nonzero
+nonunit, its normalization $V$ is finite by excellence, local by
+henselianity and hence a complete discrete valuation ring. The
+finite module $V/C$ vanishes on inverting $\pi$, so
+$\pi^e V\subset C\subset V$ for some $e$. Consequently $C[1/\pi]$
+has precisely the complete nonarchimedean field topology for the
+lattice $C$. This applies to $K=A/\mathfrak m$ by taking
+$C=R/(\mathfrak m\cap R)$ and using the
+[one-dimensional quotient argument](#completed-local-rings-over-the-base).
+Exactness of completion after polynomial extension thus gives
+$B/\mathfrak mB=K\langle T_1,\ldots,T_n\rangle$ with the usual
+restricted series.
+
+Over any such field, a nonzero quotient of this Tate algebra of
+dimension $d$ is finite over a Tate algebra on $d$ transformed
+coordinates $L=(L_1,\ldots,L_d)$. The coordinates can be chosen by
+polynomial changes with integer coefficients and polynomial inverses.
+Indeed for a nonzero relation scale it to Gauss norm one, then replace
+$T_i$ for $i<n$ by $T_i+T_n^{a_i}$, with powers separating the
+monomials of the nonzero reduction. The transformed reduction has
+constant nonzero leading coefficient in $T_n$. Weierstrass division
+gives finiteness over the image of the algebra on the first $n-1$
+coordinates. This image still has dimension $d$ by integrality.
+Iterate until the map is injective, using that the Tate algebra on
+$s$ coordinates has dimension $s$. In particular all these changes
+lift to restricted series over $A$.
+
+Apply this normalization to $S/\mathfrak m S$. If $j<r$, the
+Jacobian rows and the $d$ rows for $L$ together have rank at most
+$j+d<n$. Take a nonzero column in their common kernel and clear
+denominators. The resulting combination of the partial derivatives
+with coefficients in $S$ induces an $A$-derivation $D:S\to S$,
+nonzero on some $T_i$ and killing the image of
+$C_1=A\langle L\rangle$. The last assertion follows by the chain
+rule on restricted series, or by continuity in the original Tate
+topology and polynomial approximation.
+
+Complete $C_1$ and $S$ for the ideals generated by $\mathfrak m$.
+Then $\widehat S$ is finite over $\widehat C_1$. Indeed lift module
+generators modulo $\mathfrak m$ and correct successive errors in
+$\mathfrak m^k S$ using coefficients in $\mathfrak m^k C_1$.
+As $D$ kills $A$ it preserves every $\mathfrak m^k S$, so it
+extends to a derivation of $\widehat S$ killing $\widehat C_1$.
+
+The specialization hypothesis gives $\widehat S\ne 0$. Choose a
+minimal prime $H$ of $\widehat S$. Flatness gives $H\cap S=0$.
+The derivation preserves $H$. Indeed localize there, so every
+$x\in H$ becomes nilpotent. If $x^a=0$, applying the derivation $a$
+times and reducing modulo $H$ gives $a!(Dx)^a=0$. The residue field
+has characteristic zero since it contains $S$. On $\widehat S/H$
+the induced derivation is therefore zero by generic separability
+over the image of $\widehat C_1$, as the extension is finite.
+This contradicts injectivity of $S\to\widehat S/H$ and $D\ne 0$.
+This needs no reducedness assertion about the completion or the special fibre.
+
+The [Lean calculation](../LocalPerfectoid/Questions/Q37/GenericDerivative.lean)
+works directly on a possibly nonreduced ambient ring with a minimal
+prime $H$ of residue characteristic zero. For $x\in H$ take the least
+$n$ with $s x^n=0$ for some $s\notin H$, which exists by localization
+at $H$. If $Dx\notin H$, differentiating gives
+$(n s Dx+x Ds)x^{n-1}=0$ with the first factor outside $H$. This
+contradicts minimality. Now take $y$ integral modulo $H$ over a ring
+killed by $D$. If $Dy\notin H$, each successive formal derivative
+of a monic integral relation for $y$ still vanishes at $y$ modulo $H$.
+The last constant is a factorial, a contradiction. The result
+`zero_on_source` applies this argument to the injected copy of $S$.
+
+### The two types of center in dimension one
+
+Assume $\dim A=1$. As in the dimension bound above, $\dim R\le 2$
+and $\dim B\le n+1$ by completing at maximal ideals and inverting
+$\pi$. Hence $\dim S\le n+1-r$. If any maximal ideal of $B$
+containing $P$ lies above a maximal ideal $\mathfrak m$ of $A$,
+then $\mathfrak m S$ is proper and contains a nonzero element since
+$\mathfrak m\ne 0$ and $S$ contains $A$. Thus
+$\dim(S/\mathfrak m S)\le n-r$ and the criterion applies.
+
+Fix any maximal ideal $M\supset P$ of $B$. Put
+$B_0=R\langle T_1,\ldots,T_n\rangle$, $M_0=M\cap B_0$ and let $N$
+be the unique maximal ideal of $B_0$ containing $M_0$, as in the
+[completed local ring argument](#completed-local-rings-over-the-base).
+Put $\mathfrak p=N\cap R$. If $\mathfrak p$ is maximal then
+$B_0/N$ is finite over $R/\mathfrak p$ by Zariski's lemma.
+The local Artin ring $B_0/(M_0,\pi)$ is finite over $R$ by its
+finite length filtration. Lifting generators by $\pi$-adic completeness
+shows $B_0/M_0$ is finite over $R$. Hence $M\cap A$ is maximal
+and we are in the preceding case.
+
+Suppose $\mathfrak p$ is nonmaximal. It has height one since it
+contains $\pi$ and $\dim R\le 2$. The field $B_0/N$ is a finitely
+generated algebra over $R/\mathfrak p$. There is $u\notin\mathfrak p$
+such that $(R/\mathfrak p)[1/u]$ is a field. Indeed the extension
+over $\operatorname{Frac}(R/\mathfrak p)$ is finite by Zariski's
+lemma, so clearing denominators makes the generators integral, and
+a subring over which a field is integral is a field. Multiply $u$
+by elements of every other minimal prime over $\pi$ chosen outside
+$\mathfrak p$. Now $(R/\pi^k)[1/u]$ is Artinian local at
+$\mathfrak p$ for every $k>0$. Consequently
+
+$$
+ D=\widehat{R[1/u]}^{\,(\pi)}=\widehat{R_{\mathfrak p}},\qquad
+ E=D[1/\pi].
+$$
+
+Here the completion on the right is for the maximal ideal, whose
+topology equals the $\pi$-adic topology in $R_{\mathfrak p}$.
+The complete local ring $D$ has dimension one, and $\pi$ is a
+nonzerodivisor by flatness. Thus $E$ is Artinian. Every prime of
+$E$ contracts to zero in $A$ by flatness and going down. By
+[regularity at vertical primes](#completion-at-a-vertical-prime)
+$A\to E$ is regular, so $E$ is reduced and is a finite product
+of fields of characteristic zero. This uses the initial passage
+to the domain $A/(P\cap A)$.
+
+For each minimal prime $H$ of $D$ the domain $D/H$ has dimension
+one, since $\pi\notin H$. Its normalization $V_H$ is a complete
+DVR as above. The injection $D\hookrightarrow\prod_H V_H$ uses
+that $D$ embeds in the reduced ring $E$. Its cokernel is finite
+and vanishes after inverting $\pi$. Hence the topology on $E$ is
+the product of the complete valued field topologies, by the same
+two lattice inclusions as for $K$.
+
+Now set
+$$
+ B^*=\widehat{B_0[1/u]}^{\,(\pi)}[1/\pi]
+       =D\langle T_1,\ldots,T_n\rangle[1/\pi]
+       =E\langle T_1,\ldots,T_n\rangle .
+$$
+The first equality follows modulo $\pi^k$ for every $k$, the
+second from the topology just checked. The map $B\to B^*$ is
+flat by localization and noetherian completion. The ideal $PB^*$
+is proper. Indeed $B_0/(P\cap B_0)$ remains nonzero modulo $\pi$
+after inverting $u$ since $N$ survives. Its localized completion
+is therefore nonzero, and $\pi$ remains a nonzerodivisor by
+flatness. Inverting $\pi$ and using exactness on finite modules
+gives $B^*/PB^*\ne0$.
+
+Take a minimal prime $H$ over $PB^*$. Flatness gives $H\cap B=P$
+and $\operatorname{ht}H\ge r$. The domain $B^*/H$ is a quotient of
+a Tate algebra in $n$ variables over one of the fields just described,
+so it has dimension $d\le n-r$. Normalize it over $d$ polynomially
+transformed coordinates $L$ as before. If $j<r$ choose the same
+kind of nonzero column over $S$ annihilating both the Jacobian rows
+and the rows for $L$. The combination of partial derivatives extends
+to $B^*$ with coefficients lifted from $S$ to $B$. It preserves
+$PB^*$ by Leibniz, kills $E\langle L\rangle$ and descends modulo
+$H$ by the minimal prime argument on $B^*/PB^*$. The resulting
+derivation is nonzero since $S$ injects into $B^*/H$. Finiteness
+over the image of $E\langle L\rangle$ again contradicts generic
+separability. This proves $j=r$ in the second case as well.
+
+### Conclusion for any finite number of variables
+
+Restore the original $A$ and notation $q=P\cap A$, $A'=A/q$,
+$R'=R/(q\cap R)$ and $B'=B/qB=A'\langle T_1,\ldots,T_n\rangle$.
 If $A'$ is a field, $R'$ is complete local of dimension one by the
 [argument for maximal ideals](#completed-local-rings-over-the-base).
-Thus $R'[T]$ is excellent and its $(\pi)$-adic completion is
+Thus $R'[T_1,\ldots,T_n]$ is excellent and its $(\pi)$-adic completion is
 quasi-excellent by the [completion theorem of Gabber, as proved by
 Kurano and Shimomoto](https://arxiv.org/abs/1609.09246). Consequently
 $B'$ is quasi-excellent. If $A'$ is a quotient of a component as in
@@ -674,9 +873,9 @@ formal fibres at $P$ from $B'$ since completion commutes with the
 quotient by $qB$. Every finite domain over $B/P$ also has a nonempty
 regular open by J-2 for $B'$. For $P$ maximal both requirements are
 automatic since $B/P$ is a field. Every remaining $P$ has a
-characteristic-zero residue field and relative height at most one,
-as $q$ must then be minimal on a component as in case 2. The previous
-section settles these primes. In characteristic zero the only finite
+characteristic-zero residue field, as $q$ must then be minimal on
+a component as in case 2. The rank calculation and the formal fibre
+argument above settle these primes. In characteristic zero the only finite
 purely inseparable extension of $\kappa(P)$ is the trivial one.
 
 The [G-ring criterion](https://stacks.math.columbia.edu/tag/07GG)
@@ -685,8 +884,35 @@ extensions](https://stacks.math.columbia.edu/tag/07P6) now give
 quasi-excellence. [Universal catenarity](#universal-catenarity-in-problem-37)
 proves excellence.
 
-The argument leaves two obstacles in higher generality. Over
-characteristic-zero residue fields it supplies a single transversal
-equation, which can be insufficient in relative height greater than one.
-In positive characteristic with infinite $p$-rank, geometric regularity
-also requires controlling purely inseparable residue extensions.
+### Why a height bound alone does not suffice in larger dimension
+
+Even for an ordinary affinoid in characteristic zero the height of
+a prime over zero can exceed the number of new variables. Take
+$K=\mathbf Q((\pi))$, $A=K\langle x,y\rangle$ and
+$$
+ N_i=2^{i^2},\qquad f(T)=\sum_{i\ge1}\pi^i T^{N_i},\qquad
+ P=(x-\pi T,y-f(T))\subset A\langle T\rangle .
+$$
+This prime has height two by the evident chain and the height theorem.
+Its quotient is $K\langle T\rangle$, so it is nonmaximal.
+
+To see $P\cap A=0$, suppose $0\ne g(x,y)$ gives a relation.
+The nonzero series $g(\pi T,Y+f(T))$ has positive order $a$ in $Y$.
+Replacing $g$ by its $(a-1)$-st derivative in $y$ gives another
+relation with $g_y(\pi T,f(T))\ne0$. Scale the new $g$ to have
+integral coefficients. Choose $d$ such that the coefficient of $T^d$
+in $g_y(\pi T,f(T))$ has finite $\pi$-order $c$. Write $f_{<n}$
+for the truncation to indices below $n$. Modulo $\pi^{n+c+1}$
+the degree of $g(\pi T,f_{<n}(T))$ is at most $(n+c)N_{n-1}$,
+since both arguments are divisible by $\pi$. For large $n$ this
+is less than $N_n$. But in degree $N_n+d$ the linear Taylor
+correction is $\pi^n[T^d]g_y(\pi T,f(T))$ and it survives modulo
+$\pi^{n+c+1}$. Terms of order at least two in the correction vanish
+since $2n\ge n+c+1$, and $N_{n+1}>N_n+d$ excludes later indices.
+This contradicts the relation.
+
+Thus the specialization criterion need not apply for a given
+presentation in larger dimension. Here one can use the presentation
+over $K$ instead. For general bases a way of handling such primes
+is still missing. In positive characteristic with infinite $p$-rank,
+one must also control purely inseparable residue extensions.

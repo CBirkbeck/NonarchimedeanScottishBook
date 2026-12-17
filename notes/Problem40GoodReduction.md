@@ -1,6 +1,8 @@
-# Problem 40. Good reduction, torus extensions and descent
+# Problem 40. Good reduction, torus extensions and elliptic families
 
 The [identity tower](../LocalPerfectoid/Questions/Q40/AdicTowerResults.lean) gives a negative answer to the unrestricted question. What extra structure makes the multiplication-by-$p$ tower work? For good reduction we use a factorization on the entire special fibre. For a split torus quotient we use bounded Laurent monomials on each component. For a mixed torus extension, dual frames replace the global Laurent coordinates. All three arguments give simultaneous approximations across the base.
+
+The [elliptic case](#the-multiplication-tower-of-an-elliptic-scheme) admits a different proof that also works when the reduction type changes. We let the number of components in a degenerate fibre grow with the level. This gives a mathematical proof for review for every elliptic scheme over the ring of an affinoid perfectoid space over a mixed-characteristic perfectoid field. The moduli and geometric arguments are outside the Lean proof. The case of arbitrary higher-dimensional abelian families remains open here.
 
 ## The affine theorem in Lean
 
@@ -346,7 +348,7 @@ The new plus ring is again $p$-torsion-free integral perfectoid. It is open, bou
 
 ## A family where the reduction type changes
 
-There is a concrete obstruction to extending the preceding proof by simply finding a local presentation of constant torus rank. It occurs in relative dimension one for **every** prime, including two. This is an obstruction to the method. Whether the multiplication tower has a perfectoid tilde-limit in this example is a separate question.
+There is a concrete obstruction to extending the preceding proof by simply finding a local presentation of constant torus rank. It occurs in relative dimension one for **every** prime, including two. The [argument using generalized elliptic curves](#the-multiplication-tower-of-an-elliptic-scheme) below gives a perfectoid tilde-limit in this very example.
 
 Over an algebraically closed mixed-characteristic perfectoid field $K$ start with the perfectoid disc with coordinate $t$ and all its $p$-power roots. Use its power-bounded plus ring. Restrict to the rational domain
 $$
@@ -368,3 +370,119 @@ $$
 Every neighbourhood of $w$ contains $v$. Likewise a lift of $w$ to any finite étale cover has a maximal generalization over $v$, since the rank-one coarsening restricts to the original rank-one coarsening. A rank-zero presentation over the plus ring would make $j$ integral at the lift of $w$. A rank-one presentation with full period lattice at rank-one points would give a Tate elliptic curve at its generalization. The [Tate expansion of the invariant](https://math.bu.edu/people/yangzhe/Tian_RigidGeometry.pdf#page=107) then gives $|j|=|q|^{-1}>1$ for the period $q$ there. Both conclusions contradict the displayed values.
 
 Even a model over the power-bounded ring of a neighbourhood cannot give good reduction throughout that neighbourhood. Rank-one Gauss points of radii $|p|^\eta$ for positive rational $\eta$ tending to zero converge to $w$ in the adic topology. Indeed for any finite set of nonzero functions in rational inequalities around $w$, first select the terms of maximal coefficient norm and then the least exponent among them. The tails are uniformly smaller in coefficient norm, so these choices compute all the comparisons for sufficiently small $\eta$, including ties. At those rank-one points $|j|=|p|^{-\eta}>1$. Finite étale maps are open, so the same obstruction persists after passing to a neighbourhood of any lift. A general proof for abelian families must accommodate this change of reduction type.
+
+## The multiplication tower of an elliptic scheme
+
+**Theorem for review.** Let $K$ be a perfectoid field of mixed characteristic $(0,p)$, $S=\operatorname{Spa}(A,R)$ an affinoid perfectoid space over $(K,K^\circ)$, and $E$ an elliptic scheme over $A$. Write $X=E^{\rm an}_S$. There is a perfectoid tilde-limit
+$$
+              X_\infty\sim\varprojlim_{[p]}X .
+$$
+There is no hypothesis on the reduction of $E$. We can choose a projective embedding of $E$ since the identity section is relatively ample and the base is affine. The result also glues for families locally given by such analytifications over perfectoid affinoids. Here $R$ denotes the **given** plus ring, so $A=R[1/p]$. It may be smaller than $A^\circ$. We use the same convention on finite étale covers and rational opens. The plus ring is integral perfectoid as explained [above](#making-the-period-projections-integral-locally).
+
+The reason the proof can cross the change of reduction type is that the integral models at consecutive levels can be different. At a node we will use a finite quotient map between polygonal fibres. Its restriction to the smooth locus is flat, but [flatness can fail at the node](https://arxiv.org/pdf/1511.07475#page=10).
+
+### Taking roots of the boundary
+
+Write $\mathcal M_m$ for the stack of generalized elliptic curves with degenerate geometric fibres Néron $m$-gons. Write $D_m$ for the boundary. We use [Česnavičius, Theorem 3.1.6](https://arxiv.org/pdf/1511.07475#page=17). These stacks are proper and smooth over $\mathbf Z$, have finite diagonal, and $D_m$ is a smooth relative effective Cartier divisor. The contraction $c:\mathcal M_{pm}\to\mathcal M_m$ is the identity on the elliptic locus and satisfies
+$$
+                  c^*D_m=pD_{pm}
+$$
+as Cartier divisors by [§3.2.1 and Theorem 3.2.4(c)](https://arxiv.org/pdf/1511.07475#page=21).
+
+**Boundary calculation.** The resulting morphism
+$$
+       \mathcal M_{pm}\longrightarrow\sqrt[p]{(\mathcal M_m,D_m)}
+$$
+is an isomorphism. The target parametrizes a line with section together with an identification of its $p$-th tensor power with the boundary line and section on $\mathcal M_m$. The displayed arrow uses $\mathcal O(D_{pm})$ with its canonical section.
+
+Here are details, including the inertia in characteristic $p$. For a split $d$-gon the automorphism group is $\mu_d\times\mathbf Z/2$, with $\zeta\in\mu_d$ scaling the coordinate on component $i$ by $\zeta^i$, and the other factor generated by inversion [Česnavičius, Lemma 2.1.6](https://arxiv.org/pdf/1511.07475#page=7). For $d=pm$ contraction keeps the components with indices divisible by $p$, so its kernel on automorphisms is $\mu_p$. The character of $\mu_d$ on the boundary normal line is primitive. To check this, pull that line back along the standard $d$-gon over $\mathbf Z$. A character of $\mu_d$ there is a single exponent modulo $d$ since the base is connected. We can compute it in characteristic zero. At the node joining infinity on component $i$ to zero on component $i+1$, the branch parameters scale by $\zeta^{-i}$ and $\zeta^{i+1}$. Their product gives the character on the smoothing parameter, up to inversion if we dualize.
+
+More explicitly, on a smooth atlas at the split node the [completed equation](https://stacks.math.columbia.edu/tag/0C58) is $uv=a$. The nonsmooth subscheme locally has equations $u=v=0$, and is finite étale over the boundary by [Lemma 2.1.10](https://arxiv.org/pdf/1511.07475#page=8). Thus $a$ generates the boundary ideal in the completed local ring of the atlas, since at a split node the completed singular locus is a copy of the completed boundary. In a first-order deformation the constant term in the variation of $uv$ is unchanged by coordinate changes reducing to the identity, since their contribution lies in $(u,v)$. Hence the product of the two branch multipliers gives the character just calculated. It follows that the kernel $\mu_p$ acts faithfully on the root line as a group scheme, even for $p=2$.
+
+This proves representability by algebraic spaces by [Lemma 3.2.2(b)](https://arxiv.org/pdf/1511.07475#page=20). The target is separated with finite diagonal. After passage to a smooth atlas of the base stack, locally for a boundary equation $a$ it is the quotient of $z^p=a$ by $\mu_p$ acting on $z$. It is normal, as is also seen on the smooth atlas obtained by choosing a frame of the root line, with equation $a=h z^p$ and $h$ invertible. Along the boundary $a$ is a smooth coordinate. The morphism is proper by properness of the source and separatedness of the target. Its geometric fibres are finite as sets, since a degenerate geometric fibre has only one isomorphism class of $pm$-gon and the isomorphism schemes in the target are finite. Thus it is finite. It is an isomorphism over the elliptic locus, which is schematically dense on both sides. After pulling back to a smooth atlas of the target, finiteness and normality give the isomorphism. Indeed the algebra of the source embeds in the algebra on that dense open by schematic density, and is integral over the normal base.
+
+### Building the integral tower
+
+First suppose $E$ is the generic fibre of $\mathcal E_0\in\mathcal M_1(R)$ with a trivialization of the boundary line. Let $q\in R$ be the boundary section in this frame. It is a unit of $A$. There are $t_n\in R$ and $h\in R^\times$ such that
+$$
+                   q=h t_0,\qquad t_{n+1}^p=t_n .
+$$
+Indeed, choose a pseudouniformizer $\varpi$ of $K$ and $c$ large enough that $|\varpi|^c\le |q|$ everywhere, using $q^{-1}\in A$. By [Scholze, Corollary 6.7(i)](https://www.math.uni-bonn.de/people/scholze/PerfectoidSpaces.pdf#page=35) there is $t_0=g^\sharp$ with $|t_0-q|\le|\varpi|^{1/2}|q|$ at all rank-one points. Thus $t_0/q\in 1+A^{\circ\circ}\subset R^\times$ by the spectral norm and openness and integral closedness of $R$. Take $t_n=(g^{1/p^n})^\sharp$. Integrality over $R$ puts them in $R$. Multiplication by $h$ gives the identification of the first root line raised to the $p$-th power with the original line. No roots of $h$ are needed.
+
+The [root parameter theorem](../LocalPerfectoid/Questions/Q40/RootParameter.lean) proves this factorization in Lean in every ring of integral elements of a complete Hausdorff perfectoid Tate ring. It also proves that $h-1$ is topologically nilpotent. This formulation accommodates the change of plus ring on taking rational opens.
+
+The boundary calculation gives successive $\mathcal E_n\in\mathcal M_{p^n}(R)$ with contraction of $\mathcal E_{n+1}$ identified with $\mathcal E_n$. Use the root section $t_1$ in the first step and $t_{n+1}$ thereafter. On inverting $p$ the curves all identify with $E$.
+
+We need **finite** maps $\mathcal E_{n+1}\to\mathcal E_n$ inducing $[p]$. The contraction itself collapses components. Instead, on the universal $pm$-gon compactification put $G=\mathcal E^{\rm sm}[p]$ for the universal curve $\mathcal E$. This is finite locally free of rank $p^2$. Here is a verification on a noetherian smooth atlas. Multiplication by $p$ on the smooth group is flat by the [fibrewise criterion](https://stacks.math.columbia.edu/tag/00MP), since it is flat on every geometric fibre, including $\mathbf G_m\times\mathbf Z/(pm)$. Its kernel is separated, quasi-finite and flat, of geometric length $p^2$ everywhere. On the polygon it is $\mu_p\times\mathbf Z/p$. Over a henselian local base embed this quasi-finite separated scheme as an open in a finite scheme by Zariski’s main theorem. The latter is a disjoint union of local schemes. Each part meeting the closed fibre of the open lies entirely in the open. The union of these parts is finite flat of rank $p^2$. This accounts for the entire length of every fibre, so the remaining part is empty. Finiteness descends from these henselian neighbourhoods by finite presentation.
+
+By [Česnavičius, Theorem 2.2.4](https://arxiv.org/pdf/1511.07475#page=10) the quotient map $\mathcal E\to\mathcal E/G$ is a finite surjective homomorphism of generalized elliptic curves, compatible with arbitrary base change. On a polygon first quotient each component by $\mu_p$ using the power map, then quotient by the rotations through $m$ components. This gives an $m$-gon, as in [Example 2.2.1](https://arxiv.org/pdf/1511.07475#page=9) and [Corollary 2.2.7(c)](https://arxiv.org/pdf/1511.07475#page=12). Consequently $\mathcal E/G$ and the contraction both belong to $\mathcal M_m$. Over the elliptic locus $[p]$ identifies the quotient with the contraction. This isomorphism extends uniquely by [Proposition 3.1.8(b)](https://arxiv.org/pdf/1511.07475#page=18) on each integral component of a smooth atlas of $\mathcal M_{pm}$, which is normal and has dense elliptic locus. Uniqueness on overlaps gives descent. The isomorphism still identifies the map with $[p]$ on the whole elliptic locus, by separatedness and density. We may now pull back to $R$, where no normality assumption is needed. This constructs the finite transitions.
+
+### The special fibre including its nodes
+
+We give a useful general calculation. Let $Z\to T$ be flat of finite presentation with geometrically reduced fibres, over a locally noetherian $\mathbf F_p$-scheme. The ring map of relative Frobenius
+$$
+  \mathcal O_{Z^{(p)}}\longrightarrow (F_{Z/T})_*\mathcal O_Z
+$$
+is injective and its cokernel is flat over $T$. Indeed relative Frobenius is [finite and a universal homeomorphism](https://stacks.math.columbia.edu/tag/0CC6). On every geometric fibre the map on rings is injective by reducedness, as the ground field is then perfect. On localizing at a point of $Z^{(p)}$ the source is finite over its noetherian local ring and the target is flat over the local base ring by flatness of $Z/T$. Apply [Stacks, Lemma 10.99.1](https://stacks.math.columbia.edu/tag/00ME). In particular injectivity is preserved by arbitrary change of base on $T$, since relative Frobenius commutes with base change. The argument also applies over a stack by checking on a smooth atlas.
+
+Suppose an arrow $Z\to Y$ over $T$ factors through $F_{Z/T}$ over the complement of an effective Cartier divisor on $T$. Then it factors everywhere. Indeed use the homeomorphism to determine the underlying map $Z^{(p)}\to Y$. Locally the pullback of a function on $Y$ maps to zero in the preceding cokernel after inversion of a local boundary equation. Multiplication by that equation is injective on the cokernel by flatness. Thus the class is already zero. Uniqueness by injectivity gives compatible ring maps, local since their composites with Frobenius are local.
+
+Apply this argument on a noetherian smooth atlas of $\mathcal M_{pm,\mathbf F_p}$ to the universal finite transition constructed above. The fibres of the universal curve are reduced even at the nodes. The boundary is a relative effective Cartier divisor and stays Cartier modulo $p$. Off it the arrow is $[p]$ and factors through relative Frobenius by Verschiebung. Hence it factors everywhere, and uniqueness gives descent from the atlas. Pull back to $R/p$ to obtain the factorization over this possibly nonreduced ring.
+
+There is also a direct check of the factorization. In characteristic $p$, relative Frobenius of a generalized elliptic curve is a surjective homomorphism. Its kernel is finite locally free by [Česnavičius, Corollary 2.2.7(b)](https://arxiv.org/pdf/1511.07475#page=12). Universally, the kernel is contained in $G$ on the elliptic locus, hence everywhere by flatness of the kernel and schematic density of that locus. Now parts (a) and (b) of the same corollary identify relative Frobenius with the quotient by its kernel and give the factorization of the quotient by $G$.
+
+### The nodal calculation in Lean
+
+For arbitrary $t$ over a commutative ring $R$, put $D=R[x,y]/(xy-t)$. There is a joint linear retraction of the two maps from $D$ to $R[U,U^{-1}]$ defined by
+$$
+       (x,y)\longmapsto(U,tU^{-1}),\qquad
+       (x,y)\longmapsto(tU^{-1},U).
+$$
+Keep the nonnegative powers of $U$ from the first expression as powers of $x$, and the strictly positive powers of $U$ from the second as powers of $y$. On $x^i y^j$ this gives exactly the result of cancelling $\min(i,j)$ copies of $xy=t$. Thus divisibility by a base scalar can be checked on the two Laurent rings, even when $t=0$ or $R$ has nilpotents. See [the retraction](../LocalPerfectoid/Questions/Q40/Node.lean).
+
+In particular the implication $v^p\mid z^p\Rightarrow v\mid z$ for $v^p$ associated to $p$ passes from $R$ to $D$ by the smooth theorem on the two Laurent rings. The [local calculation](../LocalPerfectoid/Questions/Q40/NodeRelative.lean) permits smooth changes before and after forming this node, Zariski localization and descent through a faithfully flat cover. These are the charts in [the étale local structure theorem for nodal curves](https://stacks.math.columbia.edu/tag/0CBY). On each affine $U_n$ below, take a finite subcover by affine étale neighbourhoods with these coordinates and smooth opens. Their disjoint union is faithfully flat, and its individual pieces are distinguished opens given by idempotents.
+
+The [affine limit theorem](../LocalPerfectoid/Questions/Q40/NodalLimit.lean) now applies to $p$-torsion-free stages admitting those charts over an integral perfectoid base. It asks for eventual membership in the algebra of relative powers modulo $p$, as in the smooth theorem. It proves integral perfectoidness of the completed colimit, perfectoidness of its completed generic fibre, density of the stage maps and the inverse limit homeomorphism on adic spectra. The transition maps need no flatness assumption. The construction of the generalized elliptic models, the special-fibre factorization and the geometric comparison below remain proofs for review.
+
+### Perfectoid charts on the tower
+
+Take an affine open $U_0\subset\mathcal E_0$ and its full preimages $U_n=\operatorname{Spec} B_n$. These are affine by finiteness. Each $B_n$ is flat and finitely presented over $R$, so is $p$-torsion-free. For $v\in K^\circ$ with $v^p$ associated to $p$, the first map in
+$$
+ B_n/v\longrightarrow (B_n/v)\otimes_{R/v,F} R/p
+ \xrightarrow{\ F_{B_n/R}\ } B_n/p
+$$
+is injective by flatness over $R/v$ and injectivity of $R/v\xrightarrow{F} R/p$. The second is the relative Frobenius on the special fibre, with its source rewritten using $v^p=0$ modulo $p$. It is injective by the preceding calculation on the universal model and base change, restricted to this open. Concretely on a node $xy=b$ the basis $1,x^i,y^j$ for $i,j>0$ gives the same result by multiplying exponents by $p$.
+
+The special-fibre transition factorization restricts to the full preimages of these opens by the universal homeomorphism property. Thus $B_n/p$ maps into the $(R/p)$-algebra of $p$-th powers at level $n+1$. It follows as in [the colimit argument](#surjectivity-and-passage-to-the-limit) that
+$$
+ L=\varinjlim_n B_n,\qquad P=\widehat L[1/p]
+$$
+give an integral perfectoid $\widehat L$ and a perfectoid Tate algebra $P$. Use for $P^+$ the integral closure of $\widehat L$ in $P$.
+
+Here are details relating these calculations to the analytic spaces. Write $V_n\subset X$ for the points at level $n$ whose centre on $\mathcal E_n$ belongs to $U_n$. Each point extends to the valuation ring in its completed residue field by properness. An affine open containing the image of its closed point contains the entire image of this valuation spectrum. Thus $V_n$ is the open of $U_n[1/p]^{\rm an}_S$ cut out by $|b|\le1$ for $b\in B_n$, where finitely many algebra generators suffice. The centres are functorial by separatedness, so $V_n$ is the full inverse image of $V_0$. This uses the valuation ring of the point, including its higher-rank inequalities.
+
+We record why the bounded opens here are affinoid. The generic schemes are smooth over $A$. By [Fargues–Scholze, Proposition IV.4.9](https://arxiv.org/pdf/2102.13459#page=135) their analytifications are smooth sous-perfectoid spaces. For a closed immersion of smooth finitely presented schemes into affine or projective space over $A$, the analytic inverse image of an ambient affinoid chart is affinoid, with the quotient map on rings and the integral closure of the image on plus rings. Indeed, locally at a point of the closed scheme one can choose equations with independent relative differentials, by the conormal sequence for a closed immersion between smooth schemes. Shrink so these generate the ideal and their differentials extend to a basis. The [Jacobian argument and closed immersion criterion, Propositions IV.4.17 and IV.4.19](https://arxiv.org/pdf/2102.13459#page=139), apply. Locally in the étale coordinates of that argument this is the coordinate subball, with the quotient description preserved under finite étale base change and rational restriction. The closed immersion criterion then gives the assertion for any affinoid chart. Apply this to the closed embedding of $U_n[1/p]$ given by the chosen generators and the ambient closed unit polydisc. In particular the topology on $|V_n|$ is the topology of the valuations on $B_n[1/p]$ extending points of $S$ and bounded by one on $B_n$. Indeed polynomial inequalities give a basis on the ambient closed polydisc by density and invariance of spectra under completion. We do not use projectivity of $B_{n+1}$ as a $B_n$-module.
+
+The maps $B_n[1/p]\to P$ give analytic maps into $V_n$ by the functor of points of analytification and boundedness. By [the direct limit calculation for spectra](#the-adic-spaces-and-maps) they give a homeomorphism
+$$
+             |\operatorname{Spa}(P,P^+)|\simeq\varprojlim_n |V_n| .
+$$
+Indeed the inequalities on $P^+$ are exactly those of the integral stages followed by completion. The images of the regular functions from $B_n[1/p]$ already have dense union in $P$, so the analytic pullbacks do too. This proves the tilde-limit condition. Varying $U_0$ covers $X$, and restriction to opens and uniqueness of perfectoid tilde-limits give the gluing by [Blakestad et al., Propositions 2.4–2.5 and Corollary 2.6](https://arxiv.org/pdf/1804.04455#page=4).
+
+### Obtaining the models and descending
+
+We now remove the hypothesis that an integral model and a trivialization were supplied. Take $N$ a product of two distinct odd primes different from $p$. The scheme of bases of $E[N]$ gives a finite étale $G=\mathrm{GL}_2(\mathbf Z/N)$-torsor over $A$. It gives an affinoid perfectoid torsor $S'\to S$ by [Scholze, Theorem 7.9](https://www.math.uni-bonn.de/people/scholze/PerfectoidSpaces.pdf#page=42), with the integral closure of $R$ as plus ring. The level map lands in the interior of the projective modular curve $X(N)$ by [Česnavičius, Theorem 4.3.5 and Proposition 4.3.6](https://arxiv.org/pdf/1511.07475#page=39). The generalized elliptic curve over $X(N)$ contracts to a one-gon model by keeping the identity component at degenerations. We work over $\mathbf Z[1/N]$ throughout this step.
+
+We need to keep finitely many points of $S'$ with a common maximal generalization in **one** rational open. Extend the level map over their valuation rings by properness of $X(N)$. The [simultaneous projective-coordinate argument](#making-the-period-projections-integral-locally) gives a rational open containing all these points on which the map extends over the plus ring into a single affine chart of $X(N)$. Trivialize the contracted boundary line near the finite set of centres in that chart. Indeed an invertible module over the semilocalization is free, and a basis and its inverse spread out after inverting an element $f$ missing all those primes. Pulling back $|f|\ge1$ gives a further rational open retaining the designated points and making $f$ a unit of its plus ring. This proves exactly the model and boundary hypothesis used above on such simultaneous neighbourhoods.
+
+Write $X'=X\times_S S'$. Fix $x\in X$, take its finite fibre in $X'$, and partition that fibre by equality of maximal generalizations in $X'$. The images on $S'$ of any one part have a common maximal generalization. Choose the preceding rational base and model for them. The centres of the points of that part on $\mathcal E_0$ lie in a single affine open $U_0$, by [the ample line bundle lemma](https://stacks.math.columbia.edu/tag/01ZY). Indeed the identity section is a relatively ample divisor on a one-gon model, by [Česnavičius, Remark 2.1.9](https://arxiv.org/pdf/1511.07475#page=7). Hence each part lies in one affinoid $V_0$ of the preceding construction with affinoid perfectoid limit over it.
+
+Apply the [saturated neighbourhood construction](#projective-families-for-review) with these $V_0$ in place of the boxes. Explicitly, use a projective coordinate largest at $x$ to choose an affinoid standard chart downstairs. On each $V_0$ we can impose that same largest-coordinate condition by a rational restriction retaining the whole part. The coordinate sections belong to a line on the affine $U_0[1/p]$, so choose an algebraic dual section nonzero at the common maximal generalization and bound the product with the largest coordinate away from zero by a power of $p$. On the finite étale preimage of the standard chart, use functions distinguishing the distinct rank-one points and separated thresholds to shrink these restrictions to pairwise disjoint rational pieces. Their union contains the full fibre. Intersect its $G$-translates and take the open image. Any rational neighbourhood $W$ of $x$ in the standard chart inside this image has full preimage $W'$ a finite disjoint union of rational restrictions of the chosen $V_0$. Indeed $W'$ lies in their disjoint union and is cut out there by the inequalities for $W$.
+
+The full preimages $W_n$ and $W'_n$ under $[p^n]$ are affinoid by finite étaleness on the generic fibre. On every piece of $W'$ restrict the affinoid perfectoid limit by the same rational inequalities. Its ring still receives dense pullbacks since the extra fractions defining this localization come from the initial level. Finite disjoint unions give an affinoid perfectoid tilde-limit over $W'$. It carries the induced $G$-action by uniqueness, with no action on the integral models required. At each finite stage the invariant Huber pair of $W'_n$ is that of $W_n$. Indeed finite faithfully flat descent computes the ring, the finite module topology induces the original topology on the invariants by a module retraction, and the plus-ring assertion follows from integral closedness. Apply [invariant descent](#invariant-limits-in-lean) to obtain the perfectoid tilde-limit over $W$, including the inverse limit homeomorphism. Uniqueness and restriction glue these limits over $X$. This proves the theorem.
+
+### The explicit family at every prime
+
+For the [family with changing reduction](#a-family-where-the-reduction-type-changes) one can omit all level structures. Take the plus ring of the indicated rational domain. The cubic $y^2+xy=x^3+t$ with section at infinity is already a generalized one-gon model, since $c_4=1$ in the [Weierstrass presentation of the compactification, Hill–Lawson, §3.2](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/hill-lawson-2016.pdf#page=19).
+
+Its boundary ideal is precisely $(t)$. The section at infinity is smooth. On the affine chart the singular equations give $y=3x^2$ and $x(6x+1)=0$. The two factors are comaximal. On the second branch $6$ is a unit, $x=-1/6$ and substitution gives $1+432t=0$, excluded because $1+432t$ is a unit of the plus ring. On the first branch $x=y=t=0$, scheme-theoretically. Thus the singular subscheme maps isomorphically to $t=0$. At that node the tangent cone is $y(y+x)$, with distinct factors also for $p=2$. The boundary line can therefore be framed with section $t$, already equipped with the roots $t^{1/p^n}$. The integral construction gives the perfectoid tilde-limit directly, including over the rank-two point $w$ and its rank-one generalization.
