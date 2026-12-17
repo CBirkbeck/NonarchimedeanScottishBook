@@ -25,6 +25,7 @@ public import LocalPerfectoid.Questions.Q39.Intrinsic
 public import LocalPerfectoid.Questions.Q39.IntrinsicFinite
 public import LocalPerfectoid.Questions.Q39.RadiusEquations
 public import LocalPerfectoid.Questions.Q39.RadiusIntrinsic
+public import LocalPerfectoid.Questions.Q39.CanonicalEquations
 public import LocalPerfectoid.Questions.Q39.ModelIso
 public import LocalPerfectoid.Questions.Q39.UnitTestIso
 public import LocalPerfectoid.Questions.Q39.GermMap

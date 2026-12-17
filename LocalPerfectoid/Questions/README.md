@@ -54,7 +54,7 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [36](Q36/README.md) | When an endomorphism is an automorphism | New/scoped result | [Challenge](Q36/Challenge.lean) · [Solution](Q36/Solution.lean) |
 | [37](Q37/README.md) | Excellence of a one-variable Tate algebra | New/scoped result | [Challenge](Q37/Challenge.lean) · [Solution](Q37/Solution.lean) |
 | [38](Q38/README.md) | Problem 38 | Not formalized here | [Status](Q38/README.md) |
-| [39](Q39/README.md) | Bounded integral cohomology | New criterion | [Challenge](Q39/Challenge.lean) · [Solution](Q39/Solution.lean) |
+| [39](Q39/README.md) | Bounded integral cohomology | Intrinsic simultaneous equations at arbitrary radii | [Challenge](Q39/Challenge.lean) · [Solution](Q39/Solution.lean) |
 | [40](Q40/README.md) | Fibrewise perfectoid tilde-limits | New/scoped result | [Challenge](Q40/Challenge.lean) · [Solution](Q40/Solution.lean) |
 
 ## Verification

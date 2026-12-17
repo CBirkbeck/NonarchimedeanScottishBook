@@ -4,6 +4,8 @@ Let K be a complete nontrivially valued nonarchimedean field. Let B be
 a complete ultrametric normed K-algebra admitting a continuous surjection
 from the algebra of restricted power series in finitely many variables
 with arbitrary positive real radii. Fix any plus-ring and any integer j ≥ 0.
+The [canonical version](#one-refinement-in-the-canonical-subring) below recovers a subring from the abstract ring alone. We first give the test in a bounded model.
+
 Take **any** open bounded subring R of B. There is no reducedness,
 coherence or finite presentation assumption on R.
 
@@ -275,3 +277,70 @@ therefore kills its contribution. This argument in
 handles nilpotents without a reduction step on the adic space.
 The two models now give the same test by the change-of-model argument
 in [Intrinsic.lean](../LocalPerfectoid/Questions/Q39/Intrinsic.lean).
+
+## One refinement in the canonical subring
+
+[CanonicalEquations](../LocalPerfectoid/Questions/Q39/CanonicalEquations.lean) proves the same simultaneous criterion directly in the subring $R$ determined by the abstract ring $B$. Namely, $x\in R$ if its image in every nonfield minimal component passes the [unit test](../LocalPerfectoid/Questions/Q39/UnitBound.lean). For each finite list of coefficients $c_i$ in that component there must be a unit $b$ making every $1-c_i b x^m$ invertible for every $m>0$. There is no condition at isolated field components. This subring can be unbounded.
+
+Choose $w\in R$ invertible in $B$. For every nonempty finite list $g$ in $R$ generating the unit ideal of $B$, choose one such auxiliary list $h$ in $R$. The equations at the start of this note must hold for every cycle and every degree from $1$ through $j$ with this same $h$. The order of the choices is essential. This criterion uses neither a presentation nor a choice of norm or plus ring. It is equivalent to bounded annihilation of the actual cohomology groups. In the reverse direction it immediately implies the intrinsic finite-family criterion. Here is the proof of necessity.
+
+### Reducedness after strictification and uniformity at arbitrary radii
+
+Let $B$ be a Banach quotient of a polydisc with arbitrary positive real
+radii over a complete nontrivially valued nonarchimedean field. Let
+$D=\mathrm{Series}(B,I)$ be the weighted Laurent extension used for
+strictification. Thus $B\to D$ is isometric on constants and $D$ is
+strict affinoid over the enlarged ground field.
+
+For every maximal ideal $m$ of $D$, give $E=D/m$ its spectral norm over
+the enlarged ground field. This finite field extension is complete.
+The composite $B\to D\to E$ is contractive by the point norm bound.
+It therefore extends coefficientwise to a map
+$D\to\mathrm{Series}(E,I)$. The latter algebra has a power-multiplicative
+norm by the ordered leading term argument of Problem 32. Ties of weights
+are allowed, including those created by the field extension.
+
+If $f\in D$ is nilpotent its image vanishes in this target. Coefficient
+extraction commutes with the extension, by continuity from finite sums.
+Thus every coefficient, viewed as a constant in $D$, belongs to every
+maximal ideal of $D$. By the strict affinoid Nullstellensatz it is
+nilpotent in $D$, hence in $B$ by injectivity. For reduced $B$ all
+coefficients vanish, so $f=0$. This proves reducedness of the specific
+strictification without assuming geometric reducedness of $B$.
+
+The strict affinoid theorem now gives uniformity of $D$. Every
+power-bounded element of $B$ maps to one in $D$, so the isometry on
+constants gives a common norm bound on $B^\circ$. Hence $B$ is uniform.
+
+### Lifting cycles through an infinitely divisible kernel
+
+Let $\phi:R\twoheadrightarrow S$, let $d$ belong to the list ideal $I$
+and assume $d$ and $\phi(d)$ are regular. Suppose each kernel element
+is divisible by every power of $d$. Lift the entries of an alternating
+array of arity $k$ from $\phi(I)^k$ to $I^k$ on strictly increasing
+tuples and extend by signs, with repeated labels set to zero. This
+preserves the equations of alternation even in characteristic two.
+
+If $e$ is any closed alternating kernel array of arity $k+1$, write
+$e=dz$. Regularity upstairs implies $z$ is closed and alternating.
+Regularity downstairs forces $z$ to lie in the kernel as well, hence
+its entries belong to $I^k$. For $d=\sum_i c_i g_i$, the array
+$\sum_i c_i\,\iota_i z$ lies in the kernel and has differential $e$
+by the insertion identity. Applying this to the differential of a lifted
+array and subtracting the resulting primitive gives a cycle lifting the
+original cycle. The same kernel calculation lifts a boundary equation
+with fixed closed right-hand side.
+
+### Removing nilpotents
+
+For a noetherian Tate ring $B$ and a nil ideal $I$, the power-bounded subring of $B/I$ is the quotient of $B^\circ$ by $I$. Indeed every lift of a power-bounded element passes the test at each minimal component, since $I$ lies in every minimal prime. A generating list modulo $I$ still generates the unit ideal upstairs because a lift of $1$ is invertible. In the model the list ideal contains an ambient unit $d$ by clearing denominators. Division by $d$ inside $B$ preserves the ideal $I$. Thus the kernel has precisely the divisibility needed above.
+
+[NilComparison](../LocalPerfectoid/Questions/Q39/NilComparison.lean) proves both directions for finite families. Lift the cycles of a downstairs family before choosing an upstairs refinement. For the other direction reduce the cycles, lift the chosen auxiliary list and correct each primitive by the kernel calculation. For complete normed noetherian Tate rings with a closed nil ideal and sheafy presentations upstairs and downstairs this proves equivalence of bounded annihilation in the two spaces, even with unrelated integral subrings.
+
+For an affinoid of arbitrary radii the nilradical is closed and the quotient is again affinoid of those radii. On the reduced quotient the power-bounded subring is open and bounded by uniformity. Hence the bounded-model theorem gives a single list for all cycles on the quotient. [Lifting the primitives](../LocalPerfectoid/Questions/Q39/ReduceEquations.lean) keeps that list fixed, proving the simultaneous equations in $B^\circ$.
+
+### Restoring the isolated components
+
+The canonical subring consists of the $x$ with $(1-e)x\in B^\circ$ for the isolated-component idempotent $e$. Replace each $g_i$ by $(1-e)g_i+e$ and apply the power-bounded theorem once to that list. The new list still generates the unit ideal in $B$. Multiplying the original cycle by $1-e$ gives the required integral cycle for the new list. This follows by multiplying each letter and coefficient in a word expansion by the idempotent $1-e$. The same operation returns a primitive on this summand.
+
+On the other summand, the product-list ideal in $R$ contains $e$. Indeed its extension to $B$ contains $1$ and all coefficients multiplied by $e$ belong to $R$. Insertion now gives the missing primitive. [ProjectedEquations](../LocalPerfectoid/Questions/Q39/ProjectedEquations.lean) adds the two primitives without changing the list, the multiplier or the exponents. All constructions work in characteristic two.

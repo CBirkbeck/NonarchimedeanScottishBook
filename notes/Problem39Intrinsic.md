@@ -10,9 +10,7 @@ sheaf cohomology on the adic spectrum.
 
 The criterion is uniform in the range of degrees but quantifies over
 lists of unbounded length. It is not a finite decision algorithm.
-With a presentation, the alternative
-[denominator-one test](review/Problem39Modules.md#5a-a-test-at-denominator-one)
-uses only one refinement per list for all classes and degrees.
+The [canonical denominator-one test](Problem39Radii.md#one-refinement-in-the-canonical-subring) uses one refinement per list for all classes and degrees. It also depends only on the abstract ring.
 
 ## Statement using only the ring
 
@@ -161,11 +159,11 @@ transport both parts of the test along arbitrary ring isomorphisms.
 The independent [challenge](../LocalPerfectoid/Questions/Q39/Challenge.lean)
 specifies the scalar action on every open and quantifies over all
 compatible pairs of definition. The theorem `ScottishBook.Question39.intrinsic`
-proves the resulting invariance statement. The formal scope here is
-strict affinoids. The extension to arbitrary polyradii in the companion
-note remains a proposal.
+proves the resulting invariance statement. The original challenge concerns strict affinoids. The theorems below extend the criterion to arbitrary positive polyradii.
 
 ## Further equation tests
+
+[The canonical simultaneous criterion](../LocalPerfectoid/Questions/Q39/CanonicalEquations.lean) uses only the abstract ring $B$ and the upper degree $j$. In the unique subring defined by the unit test on the nonfield minimal components, choose one scalar invertible in $B$. For each finite source list generating the unit ideal of $B$, one auxiliary list works for **all** cycles in degrees $1$ through $j$, with both exponents one. This includes nonreduced affinoids of arbitrary positive polyradii. The [proof](Problem39Radii.md#one-refinement-in-the-canonical-subring) establishes invariance of bounded annihilation under closed nil thickenings and treats isolated field components by insertion.
 
 [The arbitrary-radius theorem](../LocalPerfectoid/Questions/Q39/RadiusIntrinsic.lean) proves the same abstract-ring criterion for continuous Banach quotients at any positive real polyradii. It includes nonreduced algebras and isolated field components. The [proof](Problem39Radii.md#the-intrinsic-unit-test-at-arbitrary-positive-real-radii) uses a finite family of multiplicative norms on each domain component and lifts approximate idempotents. The intrinsic finite-family version also has both denominators one.
 
