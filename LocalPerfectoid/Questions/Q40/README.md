@@ -6,7 +6,9 @@ The [identity tower](AdicTowerResults.lean) has perfectoid tilde-limits on all c
 
 The [argument for review](../../../notes/Problem40GoodReduction.md#the-multiplication-tower-of-an-elliptic-scheme) constructs the perfectoid tilde-limit under multiplication by $p$ for a projective elliptic scheme over the ring of an affinoid perfectoid space over a mixed-characteristic perfectoid field. Integral models with increasingly many components allow the tower to cross a change of reduction type, including at higher-rank points.
 
-The [root parameter calculation](RootParameter.lean) works in the given plus ring. [Two Laurent charts](Node.lean) give a linear retraction for the coordinate ring of $xy=t$ for arbitrary $t$. This proves the [power divisibility test](NodeRelative.lean) at nodes. The [nodal limit theorem](NodalLimit.lean) gives perfectoidness, density and the inverse limit homeomorphism under the special-fibre hypothesis even for nonflat transitions. Constructing the integral models, proving the special-fibre factorization and gluing the affinoids are geometric arguments outside Lean.
+The [root parameter calculation](RootParameter.lean) works in the given plus ring. [Two Laurent charts](Node.lean) give a linear retraction for the coordinate ring of $xy=t$ for arbitrary $t$. This proves the [power divisibility test](NodeRelative.lean) at nodes. The [nodal limit theorem](NodalLimit.lean) gives perfectoidness, density and the inverse limit homeomorphism under the special-fibre hypothesis even for nonflat transitions.
+
+[NodeParameter](NodeParameter.lean) constructs a tower from any split node $xy=a$ with $a$ in the plus ring and invertible on the generic fibre, over a complete Hausdorff perfectoid Tate base where $p$ is invertible. The transitions are finite and injective. [NodeTower](NodeTower.lean) proves perfectoidness of the completed limit, density and the adic homeomorphism. In characteristic $p$, [NodeAway](NodeAway.lean) extends relative Frobenius factorizations uniquely across a base Cartier divisor for a split node, even with zero smoothing parameter. Constructing the elliptic models, identifying the multiplication transitions and gluing the affinoids remain geometric arguments for review.
 
 ## Smooth integral towers
 
@@ -48,6 +50,15 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 - [Integral colimit](GoodReduction.lean) and [perfectoid generic fibre](SmoothTower.lean) allow arbitrary transition maps.
 - [Stage retractions](StageSplit.lean), [completed splittings](CompletedSplit.lean) and [descent](SmoothStages.lean) prove sheafiness for projective faithfully flat transitions.
 - [Completion after inversion](GenericFibre.lean), [compatible valuations](GenericPaths.lean) and [Huber pairs](GenericSpace.lean) give the [adic cone](GenericCone.lean) in the [affine theorem](SmoothLimit.lean).
+- [NodeAway.lean](NodeAway.lean)
+- [NodeCartier.lean](NodeCartier.lean)
+- [NodeChain.lean](NodeChain.lean)
+- [NodeFinite.lean](NodeFinite.lean)
+- [NodeInjective.lean](NodeInjective.lean)
+- [NodeParameter.lean](NodeParameter.lean)
+- [NodePowers.lean](NodePowers.lean)
+- [NodeProjective.lean](NodeProjective.lean)
+- [NodeTower.lean](NodeTower.lean)
 
 This folder contains 7 relocated question-specific proof modules. Reused dependencies remain in [Shared](../../Shared/README.md); they are not duplicated. The [layout manifest](../../../layout-manifest.json) records every old and new source path. Existing theorem names are unchanged.
 

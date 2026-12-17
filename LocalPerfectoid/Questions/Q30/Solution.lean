@@ -1,5 +1,10 @@
 module
 
+public import LocalPerfectoid.Questions.Q30.AmbientDimension
+public import LocalPerfectoid.Questions.Q30.MonicFamily
+public import LocalPerfectoid.Questions.Q30.MonicField
+public import LocalPerfectoid.Questions.Q30.MonicChart
+public import LocalPerfectoid.Questions.Q30.PairPatching
 public import LocalPerfectoid.Questions.Q30.Saturated
 public import LocalPerfectoid.Questions.Q30.UniformExample
 public import LocalPerfectoid.Questions.Q30.Shifted
