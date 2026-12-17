@@ -181,7 +181,7 @@ agree on R by unramifiedness there and agree on idempotents.
 
 Thus a single finitely generated non-idempotent radical ideal in a Swan
 quotient of A would yield a counterexample, including at p=2.
-No such ideal is assumed to exist. See `Double.witness` and
+The [radical ideal theorem](Problem20Radical.md) excludes this in every quotient of A, since radical ideals lift to radical ideals under surjections. See `Double.witness` and
 `Double.unramified_iff`.
 
 ## Primes with common divisors
@@ -209,7 +209,9 @@ counterexamples over such a perfectoid base. This applies to algebras
 with arbitrary kernels, including prime quotients by nonclosed ideals.
 See `Ordinary.reduced_of_divisors` and `Ordinary.FieldProduct.reduced_fiber`.
 
-## A purely algebraic formal arc would suffice
+## Why a nonconstant formal arc would suffice, and why none exists
+
+The [radical ideal theorem](Problem20Radical.md) now rules out the premise below. The implication is retained for the algebraic reduction.
 
 Let A be a complete Hausdorff perfectoid Tate ring at p. Assume an
 abstract unital ring map
@@ -258,4 +260,4 @@ tail after factoring out its initial power of h, so the formal proof
 does not need the scaling. The [DVR theorem](../LocalPerfectoid/Questions/Q20/ArcDVR.lean)
 assumes only finiteness of the residue field as an A-module and a
 nonzero image of an element in the contracted maximal ideal.
-The existence of such a map is open here.
+Such a map is impossible by [ScottishTwenty.no_dvr_arc](../LocalPerfectoid/Questions/Q20/RadicalIdempotent.lean).

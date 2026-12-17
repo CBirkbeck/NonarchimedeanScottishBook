@@ -54,6 +54,7 @@ public import LocalPerfectoid.Questions.Q20.SwanOrdinary
 public import LocalPerfectoid.Questions.Q20.UnramifiedCriterion
 public import LocalPerfectoid.Questions.Q20.HausdorffCriterion
 public import LocalPerfectoid.Questions.Q20.FiniteSwan
+public import LocalPerfectoid.Questions.Q20.RadicalIdempotent
 public import LocalPerfectoid.Questions.Q20.PassSwan
 public import LocalPerfectoid.Questions.Q20.FiniteQuestion
 public import LocalPerfectoid.Questions.Q20.SpecialCriterion
