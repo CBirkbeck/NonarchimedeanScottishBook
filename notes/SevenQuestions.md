@@ -146,6 +146,12 @@ The [sharp principal-ideal estimate](Problem20Tame.md) gives $h^q\equiv t_e f\bm
 
 ## 25. Testing dynamical towers on the original space
 
+[The intrinsic criterion](../LocalPerfectoid/Questions/Q25/IntrinsicDynamics.lean) works at any prime $p$ for a finite endomorphism $F$ of any locally noetherian analytic adic space. Along each backward orbit choose a level and an affinoid neighbourhood $V$ there. Write $(A_i,A_i^+)$ for the complete pairs on $F^{-i}V$ and $\sigma_{ij}$ for pullback. At some finite stage $m$ choose a pseudo-uniformizer $v$ with $p\in v^p A_m^+$. For each $i\ge m$ and $a\in A_i^+$ require a $j\ge i$ and $b\in A_j^+$ with
+$$
+\sigma_{ij}(a)-b^p\in\sigma_{mj}(v)^p A_j^+ .
+$$
+A perfectoid tilde-limit exists exactly when these choices are possible. Equivalently one can test traces on the same tower. For quasicompact spaces one finite cover by such $V$ suffices and is necessary. See [the two tests and the proof](Problem25Affinoid.md#allowing-the-parameter-to-appear-later).
+
 [The affinoid colimit criterion](../LocalPerfectoid/Questions/Q25/StrongDensity.lean) uses the coordinate ring map from the ring colimit over all finite-stage affinoid open factorizations. Every perfectoid tilde-limit of a finite endomorphism as below admits a basis of perfectoid charts with this density. See the [comparison](Problem25Affinoid.md#affinoid-density-in-the-tilde-limit).
 
 [The finite-stage criterion](../LocalPerfectoid/Questions/Q25/FiniteDynamics.lean) applies to every finite endomorphism $F$ of a locally noetherian analytic adic space $X$ over a perfectoid field. For each compatible path one must find a level and an open $V$ about the corresponding point with affinoid inverse images $V_i=F^{-i}V$ satisfying the following test. Write $(A_i,A_i^+)$ for their complete Tate pairs and $\sigma_{ij}$ for pullback. Choose a pseudo-uniformizer $v$ of $A_0$ with $p\in v^p A_0^+$. Every $a\in A_i^+$ must satisfy, for some $j\ge i$ and $b\in A_j^+$,

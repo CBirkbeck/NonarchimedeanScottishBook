@@ -40,7 +40,7 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [22](Q22/README.md) | Finiteness under tilting | New/scoped result | [Challenge](Q22/Challenge.lean) · [Solution](Q22/Solution.lean) |
 | [23](Q23/README.md) | An automorphism escaping the completed tame field | New/scoped result | [Challenge](Q23/Challenge.lean) · [Solution](Q23/Solution.lean) |
 | [24](Q24/README.md) | Nonflat perfectoid rational localization | Known answer or strengthened example | [Challenge](Q24/Challenge.lean) · [Solution](Q24/Solution.lean) |
-| [25](Q25/README.md) | Perfectoid dynamical towers | Finite-stage criterion and affinoid colimit | [Challenge](Q25/Challenge.lean) · [Solution](Q25/Solution.lean) |
+| [25](Q25/README.md) | Perfectoid dynamical towers | Power and trace criteria without a ground field | [Challenge](Q25/Challenge.lean) · [Solution](Q25/Solution.lean) |
 | [26](Q26/README.md) | Acyclicity without affinoidness | New/scoped result | [Challenge](Q26/Challenge.lean) · [Solution](Q26/Solution.lean) |
 | [27](Q27/README.md) | Unbounded integral cohomology | Negative even for seminormal Tate rings | [Challenge](Q27/Challenge.lean) · [Solution](Q27/Solution.lean) |
 | [28](Q28/README.md) | A strict multiplier vanishing on a rational open | New/scoped result | [Challenge](Q28/Challenge.lean) · [Solution](Q28/Solution.lean) |

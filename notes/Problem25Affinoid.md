@@ -1183,3 +1183,22 @@ same finite-stage window test as before. Its compact, universal and
 specified-model variants are `problem25_strong_compact`,
 `problem25_strong_universal` and `problem25_strong_model`. The last
 still assumes a sheafy model admitting a stably uniform cover.
+
+## Allowing the parameter to appear later
+
+Fix a prime $p$. Let $F$ be a finite endomorphism of a locally noetherian analytic adic space $X$. No field of definition is needed. A path is a sequence $x_0,x_1,\ldots$ with $F(x_{n+1})=x_n$. For each path we seek an $n$ and an affinoid neighbourhood $V$ of $x_n$. Write $(A_i,A_i^+)$ for complete affinoid presentations of $F^{-i}V$ and $\sigma_{ij}$ for pullback. For $v\in A_m$ write $v_j=\sigma_{mj}(v)$. The following are two alternative tests on $V$.
+
+* **Power test.** Choose $m$ and a pseudo-uniformizer $v\in A_m$ such that $p\in v^p A_m^+$. For every $i\ge m$ and every $a\in A_i^+$ require some $j\ge i$ and $b\in A_j^+$ such that $\sigma_{ij}(a)-b^p\in v_j^p A_j^+$.
+* **Trace test.** Choose $m$ and a pseudo-uniformizer $v\in A_m$ such that $p\in v^{2p+2} A_m^\circ$. For every $i\ge m$ and every $a\in A_i^\circ$ require some $j\ge i$ such that
+$$
+A_j[Z]/(Z^p-v_j^{2p} Z-\sigma_{ij}(a))
+$$
+contains an element integral over $A_j^\circ$ with trace $v_j$ over $A_j$.
+
+The two tests may use different $m,v$. In each test they are fixed before $i,a$, whereas $j$ may depend on $i,a$. Neither condition involves rings on the limit.
+
+[LateWindow](../LocalPerfectoid/Questions/Q25/LateWindow.lean) identifies the power test with the existence of a perfectoid chart on the cylinder $x_n\in V$. To form the uniform completion take any pseudo-uniformizer on the initial affinoid, which exists by the Tate property. The [tower comparison](../LocalPerfectoid/Questions/Q18/PlusTrace.lean) detects perfectoidness of this completion by either test on the original rings. In particular it supplies the small parameter at a finite stage when the completion is perfectoid. There is no need to lift a small parameter to $A_0$. The cylinder criterion also shows that the answers are independent of the affinoid presentations. On a perfectoid tilde-limit, rational refinements of full preimages provide these cylinders around each path at every sufficiently late level, inside any given neighbourhood. Conversely such cylinders cover the path space and the chart gluing theorem applies.
+
+[LateCompact](../LocalPerfectoid/Questions/Q25/LateCompact.lean) reduces this to a finite cover of $X$ when $X$ is quasicompact. Let $U$ be the union of the good opens. Pullback shifts the cylinder by one, so $F^{-1}U\subseteq U$. The opens $x_n\in U$ therefore form an increasing cover of the compact path space, and a single level works. The shift is invertible on paths, so level zero works too. For a finite affinoid cover of $X$, apply cofinality on each tower of full preimages to see that $F^N(X)\subseteq U$ for one $N$. Backward stability gives $X=U$, even at points without infinite prehistories. Take a finite subcover.
+
+[IntrinsicDynamics](../LocalPerfectoid/Questions/Q25/IntrinsicDynamics.lean) uses the colimit over affinoid factorizations. Either test, applied along every path, is equivalent to existence of a perfectoid tilde-limit. The perfectoid model represents compatible maps from all sheafy spaces with a basis of uniform affinoids, including perfectoid spaces. A specified tilde-limit is perfectoid exactly when it passes the test, is sheafy and has a stably uniform affinoid cover. Necessity of the latter two conditions follows by taking perfectoid charts. For sufficiency, the comparison theorem identifies the model with the perfectoid one over the tower. The two tests allow $j$ to depend on the element. The bounded iteration result for strict affinoids uses extra hypotheses.
