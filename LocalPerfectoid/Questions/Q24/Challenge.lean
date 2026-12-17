@@ -26,6 +26,24 @@ is included explicitly.
 
 This strengthens the general negative answer to Problem 24 by requiring the
 source and the nonzero rational localization to be perfectoid.
+
+## The problem as posed
+
+Problem 24 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, 16 September 2016 (wording lightly edited):
+
+Let `(A, A⁺) → (B, B⁺)` be a rational localization of Tate Huber pairs. Is
+`A → B` necessarily flat?
+
+## What was known before
+
+Yes if `A` is strongly noetherian (Huber). If `A` is sheafy, a weaker property
+called pseudoflatness holds. The general answer is no: a comment of 2019 by Alex
+Mathers derives a counterexample from the Stacks Project, Tag 0AL8
+(<https://stacks.math.columbia.edu/tag/0AL8>).
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

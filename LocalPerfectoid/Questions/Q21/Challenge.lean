@@ -31,6 +31,25 @@ including sheafiness of its completed limit.
 Every extra predicate used below is defined in this file; Tate rings,
 completed residue valuations, rational localisation and perfectoidness are the
 standard TauCeti notions.
+
+## The problem as posed
+
+Problem 21 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, 28 April 2016 (wording lightly edited):
+
+Let `(A, A⁺)` be a Huber pair such that every point of `X = Spa(A, A⁺)` has
+perfectoid residue field. Under what conditions is `X` a perfectoid space, or
+`A` a perfectoid ring?
+
+## What was known before
+
+Some condition is needed: Kedlaya's example for Problem 4 is stably uniform with
+perfectoid residue fields, but is not perfectoid. He singles out completed
+direct limits of finite étale towers of affinoid algebras over a perfectoid
+field as an important special case.
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

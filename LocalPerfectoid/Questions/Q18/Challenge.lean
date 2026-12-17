@@ -26,6 +26,29 @@ bounded powers.
 This is a criterion for spectral tower completions. Constructing the tower from
 a local system, or a general geometric monodromy classification, is outside
 this formal statement.
+
+## The problem as posed
+
+Problem 18 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, from a suggestion of Ruochuan Liu, 22 January 2016 (wording lightly
+edited):
+
+Let `(A, A⁺)` be an adic affinoid algebra over `ℚ_p`, and let `(B, B⁺)` be the
+total space of a `ℤ_p`-local system `L` over `Spa(A, A⁺)`. Under what conditions
+is `B` perfectoid?
+
+## What was known before
+
+If `A` is a `p`-adic field, `B` is perfectoid exactly when `L` does not become
+trivial over the maximal unramified extension, by Sen's theorem. Kedlaya notes
+that the general case needs a more complicated criterion. Recent work relates
+perfectoidness to geometric Sen operators: He (arXiv:2407.14488) shows that
+nonvanishing of these operators forces perfectoidness of stalks, and Qiu–Yu
+(arXiv:2609.08287) show that a perfectoid torsor need not have surjective Sen
+map.
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

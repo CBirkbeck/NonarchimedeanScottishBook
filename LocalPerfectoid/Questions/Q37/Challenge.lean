@@ -20,6 +20,25 @@ The stronger existing solution supplies a characteristic-two field with a
 nonuniform Tate topology whose one-variable Tate algebra even fails the
 G-ring condition. The challenge here retains the original universal question
 rather than adding those extra properties to its target.
+
+## The problem as posed
+
+Problem 37 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, 24 February 2021 (wording lightly edited):
+
+Let `A` be a complete, strongly noetherian Tate Huber ring. If `A` is excellent
+as a ring, is `A⟨T⟩` excellent?
+
+## What was known before
+
+Kedlaya guessed no, and Gabber suggested that this may happen even when `A` has
+a noetherian ring of definition. The answer is yes if `A` has an *excellent*
+noetherian ring of definition; this follows from Gabber's theorem that
+ideal-adic completion preserves excellence, proved in Kurano–Shimomoto
+(arXiv:1609.09246).
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

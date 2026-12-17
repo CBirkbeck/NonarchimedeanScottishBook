@@ -12,6 +12,26 @@ compared by the upstream Comparator certificates. The actual proofs are in
 `Solution.lean` in that separate pinned project. This statement template is
 never imported into the parent build or the solution audit. Compile and certify
 it only in the `upstream/` Lean 4.33.0 project; see README.md.
+
+## The problem as posed
+
+Problem 7 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, 18 December 2015 (wording lightly edited):
+
+Let `(A, A⁺)` be a sheafy uniform Tate Huber pair. Is it necessarily stably
+uniform?
+
+## What was known before
+
+The converse holds: stably uniform pairs are sheafy (Buzzard–Verberkmoes,
+arXiv:1404.7020; Mihara, arXiv:1403.7856). The question comes from Kedlaya–Liu I
+(arXiv:1301.0792), Remark 2.8.11, and Hansen–Kedlaya
+(<https://kskedlaya.org/papers/criteria.pdf>), Remark 3.16, record it as
+unknown. A 2022 comment on the list says it was open even for strongly
+noetherian `A`.
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 -- BEGIN PINNED UPSTREAM CHALLENGE
 /-

@@ -40,7 +40,8 @@ nonarchimedean field, by the comments of Kedlaya and Gabber. For a reduced affin
 is not seminormal the torsion is unbounded. Hansen–Kedlaya
 (<https://kskedlaya.org/papers/criteria.pdf>), Proposition 6.7 and Example 6.11, treat the cusp.
 
-These are earlier results and comments, not claims of this file.
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

@@ -14,6 +14,27 @@ The claim is the existence of a *multiplicative* nonarchimedean norm `v`, with
 `v 1 = 1`, the same topology, and completeness for its induced uniformity.
 Every norm identity and both topology/completeness conditions are written below.
 There is no chosen ground field and no finite-dimensionality hypothesis.
+
+## The problem as posed
+
+Problem 1 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, 17 December 2015 (wording lightly edited):
+
+Let `K` be a commutative nonarchimedean Banach ring whose underlying ring is a
+field. Suppose `K` is uniform, i.e. its norm is equivalent to a
+power-multiplicative norm. Is the topology on `K` defined by some multiplicative
+norm?
+
+## What was known before
+
+Yes for Banach algebras over a nonarchimedean field that is not discretely
+valued, so every perfectoid ring that is a field is a perfectoid field. The
+answer is no without uniformity. Both are in Kedlaya's paper on Banach fields
+(arXiv:1602.09004). Jiang's thesis (<https://escholarship.org/uc/item/0fq2m1vk>)
+describes what a counterexample would look like and leaves its existence open.
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

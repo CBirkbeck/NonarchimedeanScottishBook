@@ -42,8 +42,8 @@ jobs:
           import stat
 
           source = Path("paper/deploy/site.zip")
-          expected_sha256 = "4d8d0bf073692473d6099809e382b0c59a62d3e12a5efd0ccd92e917d2985d63"
-          expected_size = 8494735
+          expected_sha256 = "42a88fc62327bfb7ff0fecd1e752584674211b679ce716a51aed6f3c51585770"
+          expected_size = 8617202
           manifest = Path("paper/deploy/SHA256SUMS").read_text().split()
           if manifest != [expected_sha256, "site.zip"]:
               raise SystemExit("The deployment manifest does not match the reviewed archive.")

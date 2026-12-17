@@ -43,7 +43,7 @@ We contribute to **26 questions** left open in the [Book’s November 2023 revis
 
 ## More
 
-- [All forty questions](LocalPerfectoid/Questions/README.md), including those settled by earlier work.
+- [All forty questions](LocalPerfectoid/Questions/README.md): each problem as posed, what was known before and what is proved here.
 - [Statement review](STATEMENTS.md): the hypotheses and scope of each theorem, compared with the Book.
 - [Theorem catalogue](CATALOGUE.md): further results, alternative proofs and verification records.
 

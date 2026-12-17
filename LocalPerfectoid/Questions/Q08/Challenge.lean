@@ -13,6 +13,22 @@ structure presheaf for every compatible pair of definition.
 `presentationLimitPresheaf` is that presheaf and `spaRationalOpens` its rational
 basis. Uniformity is expanded directly over every rational open below.
 No bespoke proposition or project proof is imported.
+
+## The problem as posed
+
+Problem 8 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, 18 December 2015 (wording lightly edited):
+
+Let `(A, A⁺)` be a Huber pair. Is the property of being sheafy, or stably
+uniform, independent of the choice of `A⁺`?
+
+## What was known before
+
+Yes to both. The comments give arguments by Hansen (2015) for stable uniformity
+and by Gabber (2016) for sheafiness.
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

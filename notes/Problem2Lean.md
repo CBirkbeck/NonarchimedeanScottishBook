@@ -330,5 +330,5 @@ The [separate tilted construction](Problem2Sheafy.md) studies the
 optimal splitting constant and a dense proper image on the tilt.
 The Lean counterexample uses a single scale and a bounded lift.
 It establishes the negative answer at every prime without computing
-the sharp constant. The original characteristic-$p$ challenge and
-nonsheafy examples are unchanged.
+the sharp constant. All cases of the question are stated together in
+[Challenge.lean](../LocalPerfectoid/Questions/Q02/Challenge.lean).

@@ -32,7 +32,8 @@ Huber ring?
 This holds away from the zero locus of `(p, [x])`, by Kedlaya's comment. Liu
 (<https://arxiv.org/abs/2411.03573>), Theorem 1.1, answers the problem as posed.
 
-These are earlier results and comments, not claims of this file.
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

@@ -18,6 +18,25 @@ The map `P.toCompletionLoc T s (Localization.Away s) h` is its canonical map
 from `A`. The requirement that `T` generate the unit ideal makes this a
 rational chart. The asserted maximal ideal has zero contraction, and this
 zero ideal is explicitly required not to be maximal in `A`.
+
+## The problem as posed
+
+Problem 17 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, from a suggestion of Peter Wear, 11 January 2016 (wording lightly
+edited):
+
+Let `(A, A⁺) → (B, B⁺)` be a rational localization of adic Banach rings. Is the
+contraction of a maximal ideal of `B` always a maximal ideal of `A`? What if `A`
+is strongly noetherian, or perfectoid?
+
+## What was known before
+
+No, even in both special cases. Gabber's comment of 2016 takes
+`A = ℤ_p[[t]][1/p]` and the localization `|t| ≥ 1`, then adjoins `p`-power roots
+of `p` and `t` for the perfectoid case.
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

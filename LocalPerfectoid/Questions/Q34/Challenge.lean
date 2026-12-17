@@ -24,6 +24,23 @@ The completed residue pair retains higher-rank valuation data.
 is the pullback in adic spaces. `ofPair` and `comapOfPair` are the standard
 associated space and induced morphism. The map is not asserted finite.
 No project construction or proof module is imported.
+
+## The problem as posed
+
+Problem 34 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, 10 September 2020 (wording lightly edited):
+
+Let `Y → X` be a morphism of adic spaces such that `X` is perfectoid, `Y` is
+uniform, and the fibre over each point of `X` is perfectoid. Is `Y` perfectoid?
+
+## What was known before
+
+Kedlaya's comment says yes if `X` is affinoid perfectoid, `Y` is affinoid and
+uniform, and each fibre is affinoid perfectoid. The list gives no proof or
+reference. We found no other work on the question.
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

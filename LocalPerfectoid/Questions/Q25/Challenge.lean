@@ -32,7 +32,8 @@ The limit is perfectoid for the `p`-th power map on a toric variety and for
 multiplication by `p` on an abelian variety; for the latter see Blakestad et al.
 Kedlaya notes that even the one-dimensional case would be of interest.
 
-These are earlier results and comments, not claims of this file.
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

@@ -41,7 +41,8 @@ characteristic. In characteristic zero, Torti, Theorem 1.2, shows that normal
 affinoids satisfy the condition for every `j`, extending Bartenwerfer's result
 for smooth ones.
 
-These are earlier results and comments, not claims of this file.
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

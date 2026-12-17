@@ -24,6 +24,25 @@ are standard TauCeti constructions. Every additional atlas, point-limit and
 approximation-ring construction is defined here. The motivating abelian-variety
 towers have extra hypotheses and are not asserted to be counterexamples.
 No project construction or obstruction proof is imported.
+
+## The problem as posed
+
+Problem 40 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, 26 April 2022 (wording lightly edited):
+
+Let `(X_n → S)` be an inverse system of morphisms to an affinoid perfectoid
+space `S`. Suppose that for each `s ∈ S` the system of fibres `X_n ×_S s` has a
+perfectoid tilde-limit. Does the original system have a perfectoid tilde-limit?
+
+## What was known before
+
+The motivating case is the universal family of abelian varieties over part of a
+perfectoid Siegel modular variety, with multiplication by `p`. The condition on
+fibres holds there by Blakestad et al. (arXiv:1804.04455), who raise the case of
+families in Remark 2.12. We found no earlier answer.
+
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section

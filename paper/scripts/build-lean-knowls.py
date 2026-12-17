@@ -12,7 +12,7 @@ from knowl_extract import declaration_at, declaration_block, body_marker, slug_f
 
 REPO = "https://github.com/CBirkbeck/NonarchimedeanScottishBook"
 PROJECT = "NonarchimedeanScottishBook"
-LAYOUT_COMMIT = "397acc017e55134df088f780b0c4aa0ce9730026"
+LAYOUT_REF = "main"  # Challenge and Solution links follow the current version
 
 def main() -> None:
     parser = argparse.ArgumentParser()
@@ -44,9 +44,9 @@ def main() -> None:
         first_line = line_index + 1
         source_url = f"{REPO}/blob/{commit}/{quote(path, safe='/')}#L{first_line}"
         q = entry["question"]
-        challenge = f"{REPO}/blob/{LAYOUT_COMMIT}/LocalPerfectoid/Questions/Q{q:02d}/Challenge.lean"
-        solution = f"{REPO}/blob/{LAYOUT_COMMIT}/LocalPerfectoid/Questions/Q{q:02d}/Solution.lean"
-        links = (f'<a href="{source_url}">Pinned theorem source</a> · '
+        challenge = f"{REPO}/blob/{LAYOUT_REF}/LocalPerfectoid/Questions/Q{q:02d}/Challenge.lean"
+        solution = f"{REPO}/blob/{LAYOUT_REF}/LocalPerfectoid/Questions/Q{q:02d}/Solution.lean"
+        links = (f'<a href="{source_url}">Theorem in the source file</a> · '
                  f'<a href="{challenge}">Question {q} challenge</a> · '
                  f'<a href="{solution}">Question {q} solution</a>')
         content = (f'<div class="lean-knowl-head"><span class="lean-decl-kind">{kind}</span> '
@@ -67,8 +67,8 @@ def main() -> None:
                       'padding:1rem}code{font-family:ui-monospace,monospace}'
                       'a{color:#176b43}.lean-source-meta{font-size:.85rem;color:#52606d}</style>'
                       '<nav><a href="../../../paper.html">Return to the paper</a></nav>'
-                      + content + '<p>The theorem statement is extracted from the recorded Git '
-                      'object. Challenge and solution navigation follows the reorganized repository.</p></html>')
+                      + content + '<p>The theorem statement is copied from the commit shown '
+                      'above. The challenge and solution links lead to the current version of the repository.</p></html>')
         (pages / slug).write_text(standalone)
         expected.add(slug)
     for path in pages.glob("*.html"):

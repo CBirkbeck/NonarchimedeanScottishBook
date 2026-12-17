@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <section xml:id="sec-conductor">
-  <title>A common construction for Questions 34 and 40</title>
-  <p>
-    Fix an odd prime <m>p</m> and a perfectoid field <m>K</m> of characteristic <m>p</m>.
+  <title>Morphisms with perfectoid fibres</title>
+  <introduction>
+    <p>
+      The same example answers Questions<nbsp/>34 and<nbsp/>40.
+    </p>
+  </introduction>
+  <subsection xml:id="sec-conductor-ring">
+    <title>The construction</title>
+    <p>
+      Fix an odd prime <m>p</m> and a perfectoid field <m>K</m> of characteristic <m>p</m>.
 Put <m>G=\mathbb Z[1/p]</m> and <m>T=U^2</m>. Inside <m>D=K\langle U^{G_{\geq0}}\rangle</m>,
 let
 <me>A=K\langle T^{1/p^\infty}\rangle,\qquad
@@ -10,45 +17,148 @@ let
 Equivalently, the exponents allowed in <m>B</m> are
 <m>(2G)_{\geq0}\cup\{q\in G:q>1\}</m>. The rings <m>A</m> and <m>D</m> are
 perfectoid. The ring <m>B</m> is a complete uniform Tate domain and
-    <men xml:id="eq-conductor">TD\subset B,\qquad TD^\circ\subset B^\circ.</men>
-    It contains <m>T,TU,U^p</m>, but not <m>U</m>. In any perfect target the root <m>y</m>
-of the image of <m>U^p</m> must satisfy <m>Ty=TU</m>; in <m>B</m> this is impossible.
-  </p>
-  <proposition xml:id="prop-conductor">
-    <statement>
-      <p>
-        The ring <m>B</m> is stably uniform and not perfect. Consequently its adic
-spectrum is sheafy, although it has no perfectoid atlas.
-      </p>
-    </statement>
-    <proof>
-      <title>Proof sketch</title>
-      <p>
-        For a rational chart with denominator <m>s</m> and numerators <m>f_i</m>, suppose
-first that <m>T</m> becomes invertible. The map from <m>B</m> extends to <m>D</m> by
-<m>d\mapsto (Td)/T</m>, giving a perfectoid chart.
+      <men xml:id="eq-conductor">TD\subset B,\qquad TD^\circ\subset B^\circ.</men>
+      It contains <m>T,TU,U^p</m>, but not <m>U</m>. If <m>B</m> maps to a perfect ring, the <m>p</m>-th root <m>y</m> of the image of <m>U^p</m> satisfies <m>Ty=TU</m>.
+There is no such <m>y</m> in <m>B</m>.
+    </p>
+    <proposition xml:id="prop-conductor">
+      <statement>
+        <p>
+          The ring <m>B</m> is stably uniform and not perfect. Consequently its adic
+spectrum is sheafy, although it is not a perfectoid space.
+        </p>
+      </statement>
+      <proof>
+        <title>Sketch of proof</title>
+        <p>
+          Consider the rational localization of <m>B</m> at <m>\{|f_i|\le|s|\ne0\}</m>, and suppose
+first that <m>T</m> becomes invertible in it. The map from <m>B</m> extends to <m>D</m> by
+<m>d\mapsto (Td)/T</m>, and the localization is a rational localization of <m>D</m>, hence perfectoid.
 Otherwise put <m>J=\sqrt{TB}</m>. Every positive monomial lies in <m>J</m>.
 Approximation by finite sums yields <m>u\in B</m> and <m>a_i\in B^\circ</m> with
 <m>1-su\in J</m> and <m>f_i-sa_i\in J</m>.
 Inside <m>D[1/s]</m> put <m>W=B^\circ[f_i/s]</m> and <m>V=D^\circ[f_i/s]</m>.
 For a scalar <m>w</m> with <m>0&lt;|w|&lt;1</m>, one obtains a single <m>N</m> such that
-        <men xml:id="eq-conductor-bound">w^N\bigl(V\cap B[1/s]\bigr)\subset W.</men>
-        Indeed, a power of each <m>f_i/s-a_i</m> is <m>T</m> times an element of <m>B[1/s]</m>.
+          <men xml:id="eq-conductor-bound">w^N\bigl(V\cap B[1/s]\bigr)\subset W.</men>
+          Indeed, a power of each <m>f_i/s-a_i</m> is <m>T</m> times an element of <m>B[1/s]</m>.
 Clear its denominator once; this controls all higher powers, and a
 larger bound controls the finitely many lower powers. Multiply these
 finitely many bounds and use <xref ref="eq-conductor"/>.
-The uniform bound on the corresponding <m>D</m>-chart now transfers to
-the <m>B</m>-chart, first before completion and then after it.
-The full denominator estimate is in
-<xref ref="bib-SBNotes" detail="\texttt{AdicFibresLean.md}, section \textup{``Stable uniformity''}"/>.
-      </p>
-      <p>
-        Stable uniformity implies sheafiness <xref ref="bib-BV"/>. If a perfectoid atlas
-existed, characteristic-<m>p</m> roots would be unique on all its charts,
-agree on overlaps, and glue. This would make
-<m>B=\Gamma(\Spa(B,B^\circ),\cO)</m> perfect, contrary to the missing
-coefficient of <m>U</m>.
-      </p>
-    </proof>
-  </proposition>
+Since the corresponding localization of <m>D</m> is uniform, so is that of <m>B</m>, first before
+completion and then after it. Details are in
+<xref ref="bib-SBNotes" detail="\texttt{notes/AdicFibresLean.md}"/>.
+        </p>
+        <p>
+          Stable uniformity implies sheafiness <xref ref="bib-BV"/>. If <m>\Spa(B,B^\circ)</m>
+were a perfectoid space, then <m>B</m> would be perfect by Proposition<nbsp/><xref ref="prop-q2charp" text="global"/>. This is
+false, since <m>U^p\in B</m> but <m>U\notin B</m>.
+        </p>
+      </proof>
+    </proposition>
+  </subsection>
+  <subsection xml:id="sec-q34">
+    <title>Question 34: perfectoid fibres</title>
+    <p>
+      <alert>Question.</alert> 
+If <m>Y\to X</m> is a morphism of adic spaces, <m>X</m> is perfectoid, <m>Y</m> is
+uniform, and every fibre is perfectoid, must <m>Y</m> be perfectoid?
+    </p>
+    <p>
+      We take the fibre over <m>x</m> to mean the categorical pullback
+<me>Y_x=Y\times_X\Spa(H(x),H(x)^+),</me>
+where <m>H(x)</m> is the completed residue field and <m>H(x)^+</m> is the
+valuation ring of the valuation at <m>x</m>, which may have higher rank. A comment in
+<xref ref="bib-Scottish"/> says that the answer is yes when <m>X</m>, <m>Y</m> and the fibres are affinoid. With the
+present definition of the fibres, the following example shows that this is not so without a
+finiteness hypothesis.
+    </p>
+    <theorem xml:id="thm-q34">
+      <statement>
+        <p>
+          For the rings of Section<nbsp/><xref ref="sec-conductor-ring" text="global"/>, put
+<m>Y=\Spa(B,B^\circ)</m> and <m>X=\Spa(A,A^\circ)</m>.
+Every fibre of <m>Y\to X</m> is affinoid perfectoid, whereas
+<m>B</m> is stably uniform and <m>Y</m> is not a perfectoid space. The map <m>A\to B</m>
+is not finite.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="a2363fa4ef848f9783896321d1ec950e2fd9a00f" ref="LocalPerfectoid.Fibres.problem34">Lean</lean>
+      <proof>
+        <title>Sketch of proof</title>
+        <p>
+          Form the completed pushout of <m>B</m> and <m>H(x)</m> over <m>A</m>.
+If <m>T(x)\ne0</m>, the structural map from <m>B</m> extends to <m>D</m> using
+<xref ref="eq-conductor"/>; inverse Frobenius on <m>D</m> and <m>H(x)</m> gives
+compatible root maps. If <m>T(x)=0</m>, every positive monomial of <m>B</m>
+vanishes: for <m>q>1</m> factor <m>U^q=U^rU^{q-r}</m> with <m>r\in2G</m> and
+<m>0&lt;r&lt;q-1</m>. The map then factors through the constant term, and
+inverse Frobenius on <m>H(x)</m> again gives compatible roots.
+These maps are continuous and preserve the rings of integral elements, so they induce an
+inverse to Frobenius on the completed pushout. Hence the pushout is perfectoid, and its adic
+spectrum is the fibre <m>Y_x</m> <xref ref="bib-SBNotes" detail="\texttt{notes/AdicFibresLean.md}"/>.
+By Proposition<nbsp/><xref ref="prop-conductor" text="global"/>, <m>Y</m> is not a perfectoid space. Finally <m>B/A\simeq UI</m> as <m>A</m>-modules. Perfectness of <m>A</m>
+gives <m>I=I^2</m>; a nonzero proper idempotent ideal in a domain cannot
+be finitely generated. Thus <m>B</m> is not finite over <m>A</m>.
+        </p>
+      </proof>
+    </theorem>
+    <p>
+      On the other hand, if <m>A\to B</m> is finite, <m>A</m> is a characteristic-<m>p</m>
+perfectoid Tate ring and <m>B</m> is complete and uniform, and all the
+fibres are perfectoid, then <m>B</m> is perfectoid
+<xref ref="bib-SBNotes" detail="\texttt{notes/AdicFibresLean.md}"/>.
+    </p>
+  </subsection>
+  <subsection xml:id="sec-q40">
+    <title>Question 40: limits of towers</title>
+    <p>
+      <alert>Question.</alert> 
+For an inverse system of adic spaces over a perfectoid base, does the
+existence of perfectoid tilde-limits on every fibre imply the existence
+of a global perfectoid tilde-limit?
+    </p>
+    <p>
+      A tilde-limit requires the inverse-limit topology and dense images of
+the rings coming from finite levels <xref ref="bib-BGHSSWY" detail="Definition 2.1"/>.
+Multiplication-by-<m>p</m> towers of abeloid varieties admit perfectoid
+tilde-limits <xref ref="bib-BGHSSWY" detail="Theorem 1"/>. The same authors raise the case of
+families of abelian varieties over a perfectoid base
+<xref ref="bib-BGHSSWY" detail="Remark 2.12"/>. In general the answer is no.
+    </p>
+    <theorem xml:id="thm-q40">
+      <statement>
+        <p>
+          The constant tower <m>Y\xleftarrow{\mathrm{id}}Y\xleftarrow{\mathrm{id}}\cdots</m>
+over <m>X</m>, with <m>Y\to X</m> as in Theorem<nbsp/><xref ref="thm-q34" text="global"/>, has a perfectoid tilde-limit on every
+fibre, but no perfectoid tilde-limit.
+        </p>
+      </statement>
+      <lean project="NonarchimedeanScottishBook" commit="a2363fa4ef848f9783896321d1ec950e2fd9a00f" ref="LocalPerfectoid.ScottishBook.Tower.problem40">Lean</lean>
+      <proof>
+        <title>Sketch of proof</title>
+        <p>
+          Each fibre is already affinoid perfectoid. A perfectoid
+tilde-limit of the tower would map homeomorphically to <m>Y</m>, since the tower is
+constant. Choose an affinoid perfectoid neighbourhood <m>V</m> of the point above the origin <m>U=0</m> on
+which the functions coming from <m>Y</m> are dense.
+The ring <m>\cO(V)</m> is perfect, so it contains a <m>p</m>-th root <m>y</m> of <m>U^p</m>, and
+<m>Ty=TU</m>. Fix one rational neighbourhood <m>L</m> of the origin
+inside the image of <m>V</m>.
+Every function on <m>V</m> coming from <m>Y</m> is defined on an open subset containing the image of
+<m>V</m>, and hence restricts to <m>L</m>. Choose a contraction <m>\sigma:U^q\mapsto d^qU^q</m>, with <m>d</m> sufficiently
+small, sending all of <m>Y</m> into <m>L</m>. It pulls back every such function
+to an element of <m>B</m>. Since <m>U\notin B</m>, looking at the coefficient of <m>U</m> gives, for all <m>b\in B</m>,
+<me>\|\sigma(T)b-\sigma(TU)\|
+       =|d|^3\|d^{-1}b-U\|\geq |d|^3.</me>
+Lift the image under <m>\sigma</m> of the Gauss point to <m>V</m>. The valuation at this point shows that
+<m>y</m> is not a limit of functions coming from <m>Y</m>, a contradiction. Details are in
+<xref ref="bib-SBNotes" detail="\texttt{notes/AdicFibresLean.md}"/>.
+        </p>
+      </proof>
+    </theorem>
+    <p>
+      The transition maps here are isomorphisms. The example says nothing about the towers of abelian
+varieties which motivated the question.
+    </p>
+  </subsection>
 </section>

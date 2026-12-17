@@ -29,11 +29,13 @@ Let `R` be a perfect valuation ring of characteristic `p` which is not a field. 
 
 ## What was known before
 
-The answer is negative when the value group of `R` is not the real numbers, by Kedlaya's comment,
-which expects a negative answer in all cases. Wang (<https://arxiv.org/abs/2608.04897>) settled
-the case of a complete fraction field.
+The answer is negative when the value group of `R` is not the real numbers, by Kedlaya
+(<https://arxiv.org/abs/1602.09016>), Theorem 1.2. He expected a negative answer in all cases.
+Wang (<https://arxiv.org/abs/2608.04897>), Theorem 1.1, settled the remaining case when the
+fraction field is complete: the ring is coherent exactly when this field is spherically complete.
 
-These are earlier results and comments, not claims of this file.
+These are earlier results and comments, not claims of this file. Sources and
+search limits are in `LocalPerfectoid/Questions/README.md`.
 -/
 
 @[expose] public section
