@@ -194,7 +194,7 @@ For a reduced affinoid and an injective finite map, replace the map by a positiv
 
 To return to the original algebra, for each minimal prime choose $s_i$ outside it and inside every other minimal prime. Then $h=\sum_i s_i$ is regular, and $h\prod_i A_i\subset A$ by lifting each coordinate and multiplying by $s_i$. If the componentwise errors $f^m(x)_i-z_i^q$ are bounded by $\epsilon$, take $y\in A$ with components $h_i z_i$. The spectral norm is the maximum of the spectral norms on the components. Hence
 $$s(h^q f^m(x)-y^q)\le s(h^q)\epsilon.$$
-Approximate cancellation once again gives arbitrary precision on $A$. This proves `Eventual.EqualChar.reduced_uniform`, with a single iterate working for the entire power-bounded subring. Finally `Eventual.of_image` passes through a reduced image after the kernels have stabilized, giving the criterion on the original ring. The comparison with local density on a general rigid space remains open here.
+Approximate cancellation once again gives arbitrary precision on $A$. This proves `Eventual.EqualChar.reduced_uniform`, with a single iterate working for the entire power-bounded subring. Finally `Eventual.of_image` passes through a reduced image after the kernels have stabilized, giving the criterion on the original ring. For the general comparison with local density see [the affinoid colimit](#affinoid-density-in-the-tilde-limit) and the [intrinsic criterion](#allowing-the-parameter-to-appear-later).
 
 ## The bounded test from stability of the Gauss fraction fields
 

@@ -16,7 +16,7 @@ Both presentations fail the sheaf condition and stable uniformity. [SCOPE.md](SC
 
 ## Browse by question
 
-The [question index](LocalPerfectoid/Questions/README.md) covers **all forty questions**. Thirty-four folders have implemented results, including [criteria for 16, 18 and 25 and the completion theorems for 20](notes/SevenQuestions.md). The remaining six have status READMEs only. Question-specific code lives under `LocalPerfectoid/Questions/QNN/`, with shared dependencies under `LocalPerfectoid/Shared/`. Every implemented question has visible [challenge and solution entry points](LocalPerfectoid/Questions/README.md). Question 7 preserves the independent upstream project and toolchain.
+The [question index](LocalPerfectoid/Questions/README.md) covers **all forty questions**. Thirty-four folders have implemented results, including [criteria for 16, 18 and 25 and the completion theorems for 20](notes/SevenQuestions.md). For Questions 13, 14, 19, 29, 31 and 38 the index links to earlier answers and their sources. These six have no Lean formalization here. Question-specific code lives under `LocalPerfectoid/Questions/QNN/`, with shared dependencies under `LocalPerfectoid/Shared/`. Every implemented question has visible [challenge and solution entry points](LocalPerfectoid/Questions/README.md). Question 7 preserves the independent upstream project and toolchain.
 
 The [reorganization guide](REORGANIZATION.md) explains the explicit statement targets, build coverage and source-preservation check. Historical theorem names are unchanged. The [statement review](STATEMENTS.md) records the scope qualifications that distinguish new results, prior known answers and partial progress.
 

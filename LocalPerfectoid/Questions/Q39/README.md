@@ -76,7 +76,7 @@ For every finitely generated ideal containing a power of $\pi$, use the special 
 
 [Torsion.lean](Torsion.lean) proves elementwise torsion in positive degrees for a complete separated Tate ring with sheafy rational sections, in particular for a strongly noetherian one. [MayerVietoris.lean](MayerVietoris.lean) proves local vanishing and the binary induction. [Laurent.lean](Laurent.lean) and [TorsionTree.lean](TorsionTree.lean) use the rational refinements from Problem 9. [Clearing.lean](Clearing.lean) clears the denominators of the two ordinary section lifts by a common power. The exponent may depend on the class.
 
-## A specified bound and the remaining comparison
+## A specified bound and comparison via thickenings
 
 [Bockstein.lean](Bockstein.lean) proves that $\pi^N$ kills $H^{q+1}(\mathcal O^+)$ if and only if every class in $H^q(\mathcal O^+/\pi^{N+1})$ lifts integrally after reduction modulo $\pi$. In degree one [the integral lift](DegreeZero.lean) may be taken at denominator one. [Quotient.lean](Quotient.lean) uses the sheaf cokernel to identify the actual quotient-sheaf stalks with the filtered colimits.
 

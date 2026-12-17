@@ -1,6 +1,6 @@
 # Questions 1–40
 
-Every question has a directory. **Thirty-four questions have implemented results.** Thirty-three use the main Lean project and Question 7 retains its separately pinned upstream project. The other six directories contain only a status README. Partial results are identified explicitly; a directory is not a claim that the full problem has been solved.
+Every question has a directory. **Thirty-four questions have implemented results.** Thirty-three use the main Lean project and Question 7 retains its separately pinned upstream project. The six remaining entries give the answer and links to sources without a Lean formalization here. Partial results are identified explicitly; a directory is not a claim that the full problem has been solved.
 
 The new or scoped-result catalogue covers **1, 2, 5, 7, 9, 11, 15, 16, 18, 20, 21, 22, 23, 25, 26, 27, 28, 30, 32, 33, 34, 35, 36, 37, 39 and 40**, with the scope and attribution recorded in each folder and [STATEMENTS.md](../../STATEMENTS.md). Question 7 is the existing Birkbeck–Torzewski solution. This classification distinguishes the repository's result catalogue from prior known answers and partial formalizations; it is not an independent priority claim.
 
@@ -28,13 +28,13 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [10](Q10/README.md) | Analytic does not imply Tate | Known answer or strengthened example | [Challenge](Q10/Challenge.lean) · [Solution](Q10/Solution.lean) |
 | [11](Q11/README.md) | Base change of a classical rigid open immersion | New/scoped result | [Challenge](Q11/Challenge.lean) · [Solution](Q11/Solution.lean) |
 | [12](Q12/README.md) | Finite-group quotients of valuation spectra | Known answer or strengthened example | [Challenge](Q12/Challenge.lean) · [Solution](Q12/Solution.lean) |
-| [13](Q13/README.md) | Problem 13 | Not formalized here | [Status](Q13/README.md) |
-| [14](Q14/README.md) | Problem 14 | Not formalized here | [Status](Q14/README.md) |
+| [13](Q13/README.md) | Perfectoid subfields | No, by prior work | [Sources](Q13/README.md) |
+| [14](Q14/README.md) | Perfectoid completions and APF extensions | No, by prior work | [Sources](Q14/README.md) |
 | [15](Q15/README.md) | Coherence of Witt vectors | Classification for all perfect nonfield valuation domains | [Challenge](Q15/Challenge.lean) · [Solution](Q15/Solution.lean) |
 | [16](Q16/README.md) | Quotients of diamonds | Both tests and faithful cyclic actions | [Challenge](Q16/Challenge.lean) · [Solution](Q16/Solution.lean) |
 | [17](Q17/README.md) | Maximal ideals under rational localization | Known answer or strengthened example | [Challenge](Q17/Challenge.lean) · [Solution](Q17/Solution.lean) |
 | [18](Q18/README.md) | Frames, monodromy and vectors | Trace test, prescribed total rings and zero sections | [Challenge](Q18/Challenge.lean) · [Solution](Q18/Solution.lean) |
-| [19](Q19/README.md) | Problem 19 | Not formalized here | [Status](Q19/README.md) |
+| [19](Q19/README.md) | Acyclicity and finite projective gluing | Yes, by prior work | [Sources](Q19/README.md) |
 | [20](Q20/README.md) | Seminormal integral extensions | Uniform completion always works. Ordinary module completion works for finite Swan algebras and can fail for the seminormalization of a rank-two algebra. | [Challenge](Q20/Challenge.lean) · [Solution](Q20/Solution.lean) |
 | [21](Q21/README.md) | Residue fields in a finite étale tower | New counterexample | [Challenge](Q21/Challenge.lean) · [Solution](Q21/Solution.lean) |
 | [22](Q22/README.md) | Finiteness under tilting | New/scoped result | [Challenge](Q22/Challenge.lean) · [Solution](Q22/Solution.lean) |
@@ -44,16 +44,16 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [26](Q26/README.md) | Acyclicity without affinoidness | New/scoped result | [Challenge](Q26/Challenge.lean) · [Solution](Q26/Solution.lean) |
 | [27](Q27/README.md) | Unbounded integral cohomology | Negative even for seminormal Tate rings | [Challenge](Q27/Challenge.lean) · [Solution](Q27/Solution.lean) |
 | [28](Q28/README.md) | A strict multiplier vanishing on a rational open | New/scoped result | [Challenge](Q28/Challenge.lean) · [Solution](Q28/Solution.lean) |
-| [29](Q29/README.md) | Problem 29 | Not formalized here | [Status](Q29/README.md) |
+| [29](Q29/README.md) | Flatness after adjoining a restricted variable | No, by prior work | [Sources](Q29/README.md) |
 | [30](Q30/README.md) | A nonnoetherian analytic stalk on a strongly noetherian domain | New counterexample | [Challenge](Q30/Challenge.lean) · [Solution](Q30/Solution.lean) |
-| [31](Q31/README.md) | Problem 31 | Not formalized here | [Status](Q31/README.md) |
+| [31](Q31/README.md) | Strong noetherianity away from an ideal | Yes, by prior work | [Sources](Q31/README.md) |
 | [32](Q32/README.md) | Sheafiness after perfectoid scalar extension | New/scoped result | [Challenge](Q32/Challenge.lean) · [Solution](Q32/Solution.lean) |
 | [33](Q33/README.md) | Sheafiness of Witt vectors | Affirmative on the entire spectrum | [Challenge](Q33/Challenge.lean) · [Solution](Q33/Solution.lean) |
 | [34](Q34/README.md) | Perfectoid completed fibres and a nonperfectoid total space | New/scoped result | [Challenge](Q34/Challenge.lean) · [Solution](Q34/Solution.lean) |
 | [35](Q35/README.md) | Failure of a stably uniform replacement | New/scoped result | [Challenge](Q35/Challenge.lean) · [Solution](Q35/Solution.lean) |
 | [36](Q36/README.md) | When an endomorphism is an automorphism | New/scoped result | [Challenge](Q36/Challenge.lean) · [Solution](Q36/Solution.lean) |
 | [37](Q37/README.md) | Excellence of a one-variable Tate algebra | New/scoped result | [Challenge](Q37/Challenge.lean) · [Solution](Q37/Solution.lean) |
-| [38](Q38/README.md) | Problem 38 | Not formalized here | [Status](Q38/README.md) |
+| [38](Q38/README.md) | Lifting perfectoid subfields from the tilt | No, by prior work | [Sources](Q38/README.md) |
 | [39](Q39/README.md) | Bounded integral cohomology | Intrinsic simultaneous equations at arbitrary radii | [Challenge](Q39/Challenge.lean) · [Solution](Q39/Solution.lean) |
 | [40](Q40/README.md) | Fibrewise perfectoid tilde-limits | New/scoped result | [Challenge](Q40/Challenge.lean) · [Solution](Q40/Solution.lean) |
 
