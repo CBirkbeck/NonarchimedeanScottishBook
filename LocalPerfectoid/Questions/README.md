@@ -47,17 +47,17 @@ Each topic links to the [statement of the problem and what was known about it](#
 | [27](Q27/README.md) | [Unbounded integral cohomology](#problem-27) | Negative even for seminormal Tate rings | [Challenge](Q27/Challenge.lean) · [Solution](Q27/Solution.lean) |
 | [28](Q28/README.md) | [A strict multiplier vanishing on a rational open](#problem-28) | New/scoped result | [Challenge](Q28/Challenge.lean) · [Solution](Q28/Solution.lean) |
 | [29](Q29/README.md) | [Flatness after adjoining a restricted variable](#problem-29) | No, by prior work | [Sources](Q29/README.md) |
-| [30](Q30/README.md) | [A nonnoetherian analytic stalk on a strongly noetherian domain](#problem-30) | Counterexample and a second, uniform domain with a nonnoetherian stalk | [Challenge](Q30/Challenge.lean) · [Solution](Q30/Solution.lean) |
+| [30](Q30/README.md) | [A nonnoetherian analytic stalk on a strongly noetherian domain](#problem-30) | Counterexample and a uniform domain of dimension two with a nonnoetherian stalk | [Challenge](Q30/Challenge.lean) · [Solution](Q30/Solution.lean) |
 | [31](Q31/README.md) | [Strong noetherianity away from an ideal](#problem-31) | Yes, by prior work | [Sources](Q31/README.md) |
 | [32](Q32/README.md) | [Sheafiness after perfectoid scalar extension](#problem-32) | New/scoped result | [Challenge](Q32/Challenge.lean) · [Solution](Q32/Solution.lean) |
 | [33](Q33/README.md) | [Sheafiness of Witt vectors](#problem-33) | Affirmative on the entire spectrum. Liu (2024) answered the question as posed | [Challenge](Q33/Challenge.lean) · [Solution](Q33/Solution.lean) |
 | [34](Q34/README.md) | [Perfectoid completed fibres and a nonperfectoid total space](#problem-34) | New/scoped result | [Challenge](Q34/Challenge.lean) · [Solution](Q34/Solution.lean) |
 | [35](Q35/README.md) | [Failure of a stably uniform replacement](#problem-35) | New/scoped result | [Challenge](Q35/Challenge.lean) · [Solution](Q35/Solution.lean) |
 | [36](Q36/README.md) | [When an endomorphism is an automorphism](#problem-36) | New/scoped result | [Challenge](Q36/Challenge.lean) · [Solution](Q36/Solution.lean) |
-| [37](Q37/README.md) | [Excellence of a one-variable Tate algebra](#problem-37) | Counterexample, finite Frobenius and derivations at primes | [Challenge](Q37/Challenge.lean) · [Solution](Q37/Solution.lean) |
+| [37](Q37/README.md) | [Excellence of a one-variable Tate algebra](#problem-37) | Counterexample, finite Frobenius and the Jacobian rank bound | [Challenge](Q37/Challenge.lean) · [Solution](Q37/Solution.lean) |
 | [38](Q38/README.md) | [Lifting perfectoid subfields from the tilt](#problem-38) | No, by prior work | [Sources](Q38/README.md) |
 | [39](Q39/README.md) | [Bounded integral cohomology](#problem-39) | Partial: equations in an intrinsic subring, at arbitrary radii | [Challenge](Q39/Challenge.lean) · [Solution](Q39/Solution.lean) |
-| [40](Q40/README.md) | [Fibrewise perfectoid tilde-limits](#problem-40) | Counterexample, nodal and graded towers, finite group descent | [Challenge](Q40/Challenge.lean) · [Solution](Q40/Solution.lean) |
+| [40](Q40/README.md) | [Fibrewise perfectoid tilde-limits](#problem-40) | Counterexample, prescribed split nodal towers, graded towers and finite group descent | [Challenge](Q40/Challenge.lean) · [Solution](Q40/Solution.lean) |
 
 ## Problem statements and what was known
 
@@ -372,7 +372,7 @@ The statements below follow [Kedlaya's list][list], lightly edited for notation;
 
 **Known.** Yes for pairs topologically of finite type over a complete rank-one valuation field, by an argument of Temkin. Gabber's comment of March 2021 extends this, using Fujiwara–Kato, Theorem II.8.3.6, to $A$ with a ring of definition that is noetherian, or topologically of finite type over a microbial complete valuation ring.
 
-**Here.** No. In every prime characteristic a one-dimensional strongly noetherian Tate domain has a nonnoetherian stalk at a rank-one point. It is not uniform. A uniform domain in characteristic two also has such a stalk, but its strong noetherianity is argued only in the [notes](../../notes/Problem30Uniform.md), not in Lean. [Question 30](Q30/README.md)
+**Here.** No. In every prime characteristic a one-dimensional strongly noetherian Tate domain has a nonnoetherian stalk at a rank-one point. It is not uniform. A uniform domain of dimension two in characteristic two also has such a stalk, but the argument in the [notes](../../notes/Problem30Uniform.md) that it is strongly noetherian is not in Lean and is under review. [Question 30](Q30/README.md)
 
 ### Problem 31
 
@@ -472,7 +472,7 @@ The statements below follow [Kedlaya's list][list], lightly edited for notation;
 
 **Known.** The motivating case is the universal family of abelian varieties over part of a perfectoid Siegel modular variety, with multiplication by $p$. The condition on fibres holds there by [Blakestad et al.][BGHSSWY], who raise the case of families in Remark 2.12. We found no earlier answer.
 
-**Here.** No in general, for every odd prime, by a constant tower. There are sufficient conditions for smooth and nodal towers. The [notes](../../notes/Problem40GoodReduction.md) treat multiplication by $p$ on elliptic schemes, with the geometric steps not in Lean. Higher-dimensional families of abelian varieties are not settled. [Question 40](Q40/README.md)
+**Here.** No in general, for every odd prime, by a constant tower. There are sufficient conditions for smooth and nodal towers, and a tower with perfectoid limit is constructed from any split node. The [notes](../../notes/Problem40GoodReduction.md) treat multiplication by $p$ on elliptic schemes; the geometric steps are not in Lean and are under review. Higher-dimensional families of abelian varieties are not settled. [Question 40](Q40/README.md)
 
 ## Verification
 

@@ -1,5 +1,7 @@
 module
 
+public import LocalPerfectoid.Questions.Q40.NodeParameter
+public import LocalPerfectoid.Questions.Q40.NodeAway
 public import LocalPerfectoid.Questions.Q40.RootParameter
 public import LocalPerfectoid.Questions.Q40.NodalLimit
 public import LocalPerfectoid.Questions.Q40.Supported

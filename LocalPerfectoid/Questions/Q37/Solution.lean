@@ -1,4 +1,5 @@
 module
+public import LocalPerfectoid.Questions.Q37.RestrictedRank
 public import LocalPerfectoid.Questions.Q37.GenericDerivative
 public import LocalPerfectoid.Questions.Q37.NonreducedCut
 public import LocalPerfectoid.Questions.Q37.FiniteFrobenius

@@ -442,7 +442,20 @@ Keep the nonnegative powers of $U$ from the first expression as powers of $x$, a
 
 In particular the implication $v^p\mid z^p\Rightarrow v\mid z$ for $v^p$ associated to $p$ passes from $R$ to $D$ by the smooth theorem on the two Laurent rings. The [local calculation](../LocalPerfectoid/Questions/Q40/NodeRelative.lean) permits smooth changes before and after forming this node, Zariski localization and descent through a faithfully flat cover. These are the charts in [the étale local structure theorem for nodal curves](https://stacks.math.columbia.edu/tag/0CBY). On each affine $U_n$ below, take a finite subcover by affine étale neighbourhoods with these coordinates and smooth opens. Their disjoint union is faithfully flat, and its individual pieces are distinguished opens given by idempotents.
 
-The [affine limit theorem](../LocalPerfectoid/Questions/Q40/NodalLimit.lean) now applies to $p$-torsion-free stages admitting those charts over an integral perfectoid base. It asks for eventual membership in the algebra of relative powers modulo $p$, as in the smooth theorem. It proves integral perfectoidness of the completed colimit, perfectoidness of its completed generic fibre, density of the stage maps and the inverse limit homeomorphism on adic spectra. The transition maps need no flatness assumption. The construction of the generalized elliptic models, the special-fibre factorization and the geometric comparison below remain proofs for review.
+The [affine limit theorem](../LocalPerfectoid/Questions/Q40/NodalLimit.lean) now applies to $p$-torsion-free stages admitting those charts over an integral perfectoid base. It asks for eventual membership in the algebra of relative powers modulo $p$, as in the smooth theorem. It proves integral perfectoidness of the completed colimit, perfectoidness of its completed generic fibre, density of the stage maps and the inverse limit homeomorphism on adic spectra. The transition maps need no flatness assumption. For a split node, two more steps can be proved directly.
+
+**Extension across a Cartier divisor.** Let $p$ be prime and $pR=0$. The relative power map
+$$
+ R[X,Y]/(XY-t^p)\longrightarrow D,\qquad (X,Y)\longmapsto(x^p,y^p)
+$$
+has image $R[D^p]$. The Laurent coefficient retraction above gives a [left inverse over $R$](../LocalPerfectoid/Questions/Q40/NodePowers.lean) by retaining the exponents divisible by $p$ and dividing those exponents by $p$. The cokernel is [projective over $R$](../LocalPerfectoid/Questions/Q40/NodeProjective.lean). For a non-zero-divisor $r\in R$, the image is therefore saturated with respect to $r$. If an $R$-algebra map into $D$ lands in the relative powers after inverting $r$, it [factors uniquely](../LocalPerfectoid/Questions/Q40/NodeAway.lean) through the displayed map. This is valid even for $t=0$.
+
+**A tower with prescribed initial parameter.** Let $(R,A)$ be a complete Hausdorff perfectoid Tate pair with $p$ invertible in $R$, and take $a\in A$ invertible in $R$. The [construction](../LocalPerfectoid/Questions/Q40/NodeParameter.lean) starts with $q_0=a$ and chooses $q_i=u_i q_{i+1}^p$ in $A$ with $u_0$ a principal unit and $u_i=1$ for $i>0$. The rings and maps are
+$$
+ D_i=A[x_i,y_i]/(x_i y_i-q_i),\qquad
+ x_i\longmapsto u_i x_{i+1}^p,\qquad y_i\longmapsto y_{i+1}^p.
+$$
+Each transition is finite by integrality of the two new coordinates, and injective by a linear retraction after rescaling. Modulo $p$ its image lies in the relative powers. The [limit theorem](../LocalPerfectoid/Questions/Q40/NodeTower.lean) gives integral perfectoidness of the $p$-adically completed colimit and perfectoidness of the completed generic fibre, together with density and the inverse limit homeomorphism. The identification of the transitions arising from elliptic multiplication, the construction of the generalized elliptic models and the geometric gluing below remain arguments for review.
 
 ### Perfectoid charts on the tower
 

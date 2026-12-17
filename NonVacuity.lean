@@ -434,6 +434,67 @@ example {A : Type} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsTa
   obtain ⟨e, h, h', he⟩ := key _ (congrFun (Pair.Hom.spaComap_id P) y)
   exact ⟨e, h, h', fun a ↦ (he a).trans (by rw [Pair.Hom.toRingHom_id]; rfl)⟩
 
+/-! ## Question 37: the derivative test and the rank bound at the origin of the disc over `ℚ_[p]` -/
+
+section Question37
+
+open ScottishThirtySeven.Horizontal
+
+instance : IsStronglyNoetherian ℚ_[p] := isAffinoidAlgebra_self.isStronglyNoetherian
+
+/-- The ideal of restricted series in one variable which vanish at the origin. -/
+def origin : Ideal (Multi ℚ_[p] 1) :=
+  RingHom.ker (MvPowerSeries.constantCoeff.comp (Subring.subtype _))
+
+instance : (origin p).IsPrime := RingHom.ker_isPrime _
+
+theorem mem_origin {f : Multi ℚ_[p] 1} :
+    f ∈ origin p ↔ MvPowerSeries.constantCoeff f.val = 0 := Iff.rfl
+
+theorem mk_origin (f : Multi ℚ_[p] 1) : Ideal.Quotient.mk (origin p) f =
+    algebraMap ℚ_[p] (Multi ℚ_[p] 1 ⧸ origin p) (MvPowerSeries.constantCoeff f.val) := by
+  rw [IsScalarTower.algebraMap_apply ℚ_[p] (Multi ℚ_[p] 1), Ideal.Quotient.algebraMap_eq,
+    Ideal.Quotient.eq, mem_origin, algebraMap_weightedRestrictedSubring]
+  simp [coe_weightedC]
+
+instance : CharZero (Multi ℚ_[p] 1 ⧸ origin p) :=
+  charZero_of_injective_algebraMap (algebraMap ℚ_[p] _).injective
+
+theorem weightedX_mem_origin : weightedX _ isWeightFamily_one_weight 0 ∈ origin p := by
+  simp [mem_origin]
+
+theorem origin_not_extended :
+    let c : ℚ_[p] →+* Series ℚ_[p] := weightedC _ isWeightFamily_one_weight
+    ((origin p).comap c).map c ≠ origin p := by
+  intro c h
+  have hc : (origin p).comap c = ⊥ := by
+    refine (Ideal.eq_bot_or_top _).resolve_right fun h' ↦ ?_
+    exact (inferInstance : ((origin p).comap c).IsPrime).ne_top h'
+  rw [hc, Ideal.map_bot] at h
+  have := h ▸ weightedX_mem_origin p
+  simpa using congrArg (MvPowerSeries.coeff (Finsupp.single (0 : Fin 1) 1) ∘ Subtype.val)
+    ((Submodule.mem_bot _).mp this)
+
+example : ∃ f ∈ origin p, D f ∉ origin p :=
+  exists_derivative (origin p) (fun n hn h ↦ hn.ne' (by simpa [mem_origin] using h))
+    (origin_not_extended p)
+
+example : 1 ≤ jacRank (origin p) (partialD (A := ℚ_[p])) := by
+  have hs : Function.Surjective (algebraMap ℚ_[p] (Multi ℚ_[p] 1 ⧸ origin p)) := fun x ↦ by
+    obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective x
+    exact ⟨_, (mk_origin p f).symm⟩
+  let C := (Algebra.adjoin ℚ_[p] (Set.range (Fin.elim0 : Fin 0 → Multi ℚ_[p] 1))).topologicalClosure
+  have : Module.Finite C ((Multi ℚ_[p] 1 ⧸ origin p) ⧸
+      (⊥ : Ideal ℚ_[p]).map (algebraMap ℚ_[p] (Multi ℚ_[p] 1 ⧸ origin p))) := by
+    refine Module.Finite.of_surjective (Algebra.linearMap C _) fun x ↦ ?_
+    obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective x
+    obtain ⟨a, rfl⟩ := hs y
+    exact ⟨algebraMap ℚ_[p] C a, rfl⟩
+  simpa using restricted_rank_bound_at (origin p) (Fin.elim0 : Fin 0 → Multi ℚ_[p] 1) ⊥
+    (by rw [Ideal.map_bot]; exact bot_ne_top)
+
+end Question37
+
 /-! ## Question 39: integral cohomology is bounded for a point, not for the ring of Question 27 -/
 
 section Question39
@@ -519,5 +580,11 @@ example := ScottishForty.GoodReduction.nodal_limit p (padicComplexPair p).plus
   (fun _ ↦ mem_nonZeroDivisors_of_ne_zero (by exact_mod_cast (Fact.out : p.Prime).ne_zero))
   (fun _ ↦ nodalCharts_self _) (fun _ _ _ ↦ RingHom.id _) (fun _ _ _ _ ↦ rfl)
   (fun i x ↦ ⟨i, le_rfl, Subalgebra.algebraMap_mem _ x⟩)
+
+/-- The split node `xy = p` over the integers of `ℂ_[p]`. -/
+example := ScottishForty.Node.tower_of_parameter (padicComplexPair p).isRingOfIntegralElements p
+  (IsUnit.mk0 _ (by exact_mod_cast (Fact.out : p.Prime).ne_zero))
+  (p : (padicComplexPair p).plus)
+  (IsUnit.mk0 _ (by exact_mod_cast (Fact.out : p.Prime).ne_zero))
 
 end NonVacuity

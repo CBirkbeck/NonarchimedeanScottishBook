@@ -8,9 +8,13 @@ The [uniform domain in characteristic two](UniformExample.lean) has a rank-one p
 
 ## Uniform construction
 
-[Disc](Disc.lean) proves the Gauss norm is power multiplicative. [Along](Along.lean), [UniformWeights](UniformWeights.lean) and [UniformGraph](UniformGraph.lean) impose the horizontal equations. [Paired](Paired.lean) supplies the correction letters and verifies the square-zero identity. [UniformWitness](UniformWitness.lean) and [UniformStalk](UniformStalk.lean) construct the independent tangent directions. The [generic factor calculation](QuadraticFactor.lean), [shifted coordinates](Shifted.lean) and [ideal argument](Divisor.lean) treat the algebra of the proposed strong noetherianity proof. Analytic patching and division for this deformation still need formalization.
+[Disc](Disc.lean) proves the Gauss norm is power multiplicative. [Along](Along.lean), [UniformWeights](UniformWeights.lean) and [UniformGraph](UniformGraph.lean) impose the horizontal equations. [Paired](Paired.lean) supplies the correction letters and verifies the square-zero identity. [UniformWitness](UniformWitness.lean) and [UniformStalk](UniformStalk.lean) construct the independent tangent directions. The [generic factor calculation](QuadraticFactor.lean), [shifted coordinates](Shifted.lean) and [ideal argument](Divisor.lean) treat the algebra of the proposed strong noetherianity proof. The verified analytic steps for this deformation are described below.
 
-[Saturated](Saturated.lean) proves that principal ideals contract from the ambient ring. [Squares](Squares.lean) identifies the prime and adic spectra topologically with those of the ambient annulus times a disc, and proves the dimension is at least two. The upper bound is for review.
+[Saturated](Saturated.lean) proves that principal ideals contract from the ambient ring. [Squares](Squares.lean) identifies the prime and adic spectra topologically with those of the ambient annulus times a disc. [AmbientDimension](AmbientDimension.lean) proves that the ordinary ring is noetherian and both rings have Krull dimension exactly two.
+
+[RangeGlobal](RangeGlobal.lean) identifies the full interval chart with the uniform example. The [correction estimate](PairError.lean) controls the entire disc. [FreeInduction](FreeInduction.lean) removes free derivatives using the same sections as the stalk construction. [PairPatching](PairPatching.lean) proves density and exactness across each rational cut with any finite number of Tate variables. It patches a principal quotient from noetherian side quotients and a noetherian overlap.
+
+[MonicChart](MonicChart.lean) proves injectivity of nonzero horizontal scalars modulo integral monic equations. The ordinary pieces, Weierstrass preparation for the constrained algebra and the analysis of generic primes still require work.
 
 ## Proof for the one-dimensional domain
 
@@ -113,6 +117,46 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 - [QuadraticFactor.lean](QuadraticFactor.lean)
 - [Shifted.lean](Shifted.lean)
 - [Divisor.lean](Divisor.lean)
+- [AmbientBound.lean](AmbientBound.lean)
+- [AmbientCut.lean](AmbientCut.lean)
+- [AmbientDimension.lean](AmbientDimension.lean)
+- [AmbientOuter.lean](AmbientOuter.lean)
+- [AmbientRational.lean](AmbientRational.lean)
+- [FreeInduction.lean](FreeInduction.lean)
+- [FreeOperator.lean](FreeOperator.lean)
+- [FreeRoot.lean](FreeRoot.lean)
+- [Monic.lean](Monic.lean)
+- [MonicChart.lean](MonicChart.lean)
+- [MonicFamily.lean](MonicFamily.lean)
+- [MonicField.lean](MonicField.lean)
+- [MonicMap.lean](MonicMap.lean)
+- [MonicShift.lean](MonicShift.lean)
+- [PairBounds.lean](PairBounds.lean)
+- [PairChart.lean](PairChart.lean)
+- [PairDensity.lean](PairDensity.lean)
+- [PairDifference.lean](PairDifference.lean)
+- [PairError.lean](PairError.lean)
+- [PairEstimate.lean](PairEstimate.lean)
+- [PairFactors.lean](PairFactors.lean)
+- [PairGlobal.lean](PairGlobal.lean)
+- [PairLifts.lean](PairLifts.lean)
+- [PairOperators.lean](PairOperators.lean)
+- [PairPatching.lean](PairPatching.lean)
+- [PairResidue.lean](PairResidue.lean)
+- [PairStep.lean](PairStep.lean)
+- [PairSum.lean](PairSum.lean)
+- [PairSurjection.lean](PairSurjection.lean)
+- [RangeChart.lean](RangeChart.lean)
+- [RangeCommute.lean](RangeCommute.lean)
+- [RangeCut.lean](RangeCut.lean)
+- [RangeEndpoint.lean](RangeEndpoint.lean)
+- [RangeGlobal.lean](RangeGlobal.lean)
+- [RangeLevel.lean](RangeLevel.lean)
+- [RangePatch.lean](RangePatch.lean)
+- [RangePrincipal.lean](RangePrincipal.lean)
+- [RangeScalar.lean](RangeScalar.lean)
+- [RangeTate.lean](RangeTate.lean)
+- [RangeWeights.lean](RangeWeights.lean)
 
 This folder contains 3 relocated question-specific proof modules. Reused dependencies remain in [Shared](../../Shared/README.md); they are not duplicated. The [layout manifest](../../../layout-manifest.json) records every old and new source path. Existing theorem names are unchanged.
 
