@@ -31,7 +31,7 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [13](Q13/README.md) | Perfectoid subfields | No, by prior work | [Sources](Q13/README.md) |
 | [14](Q14/README.md) | Perfectoid completions and APF extensions | No, by prior work | [Sources](Q14/README.md) |
 | [15](Q15/README.md) | Coherence of Witt vectors | Classification for all perfect nonfield valuation domains | [Challenge](Q15/Challenge.lean) · [Solution](Q15/Solution.lean) |
-| [16](Q16/README.md) | Quotients of diamonds | Both tests and faithful cyclic actions | [Challenge](Q16/Challenge.lean) · [Solution](Q16/Solution.lean) |
+| [16](Q16/README.md) | Quotients of diamonds | Both tests, faithful cyclic actions and atlas comparison | [Challenge](Q16/Challenge.lean) · [Solution](Q16/Solution.lean) |
 | [17](Q17/README.md) | Maximal ideals under rational localization | Known answer or strengthened example | [Challenge](Q17/Challenge.lean) · [Solution](Q17/Solution.lean) |
 | [18](Q18/README.md) | Frames, monodromy and vectors | Trace test and [frame towers over nonuniform bases](Q18/PairFrames.lean) | [Challenge](Q18/Challenge.lean) · [Solution](Q18/Solution.lean) |
 | [19](Q19/README.md) | Acyclicity and finite projective gluing | Yes, by prior work | [Sources](Q19/README.md) |
@@ -45,7 +45,7 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [27](Q27/README.md) | Unbounded integral cohomology | Negative even for seminormal Tate rings | [Challenge](Q27/Challenge.lean) · [Solution](Q27/Solution.lean) |
 | [28](Q28/README.md) | A strict multiplier vanishing on a rational open | New/scoped result | [Challenge](Q28/Challenge.lean) · [Solution](Q28/Solution.lean) |
 | [29](Q29/README.md) | Flatness after adjoining a restricted variable | No, by prior work | [Sources](Q29/README.md) |
-| [30](Q30/README.md) | A nonnoetherian analytic stalk on a strongly noetherian domain | New counterexample | [Challenge](Q30/Challenge.lean) · [Solution](Q30/Solution.lean) |
+| [30](Q30/README.md) | A nonnoetherian analytic stalk on a strongly noetherian domain | Counterexample and field stalk after uniformization | [Challenge](Q30/Challenge.lean) · [Solution](Q30/Solution.lean) |
 | [31](Q31/README.md) | Strong noetherianity away from an ideal | Yes, by prior work | [Sources](Q31/README.md) |
 | [32](Q32/README.md) | Sheafiness after perfectoid scalar extension | New/scoped result | [Challenge](Q32/Challenge.lean) · [Solution](Q32/Solution.lean) |
 | [33](Q33/README.md) | Sheafiness of Witt vectors | Affirmative on the entire spectrum | [Challenge](Q33/Challenge.lean) · [Solution](Q33/Solution.lean) |
@@ -55,7 +55,7 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [37](Q37/README.md) | Excellence of a one-variable Tate algebra | New/scoped result | [Challenge](Q37/Challenge.lean) · [Solution](Q37/Solution.lean) |
 | [38](Q38/README.md) | Lifting perfectoid subfields from the tilt | No, by prior work | [Sources](Q38/README.md) |
 | [39](Q39/README.md) | Bounded integral cohomology | Intrinsic simultaneous equations at arbitrary radii | [Challenge](Q39/Challenge.lean) · [Solution](Q39/Solution.lean) |
-| [40](Q40/README.md) | Fibrewise perfectoid tilde-limits | New/scoped result | [Challenge](Q40/Challenge.lean) · [Solution](Q40/Solution.lean) |
+| [40](Q40/README.md) | Fibrewise perfectoid tilde-limits | General counterexample and smooth towers | [Challenge](Q40/Challenge.lean) · [Solution](Q40/Solution.lean) |
 
 ## Verification
 

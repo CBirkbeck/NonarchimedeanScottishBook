@@ -6,6 +6,8 @@ The [strongly noetherian example](../Q37/NonreducedCut.lean) answers the follow-
 
 An excellent complete strongly noetherian Tate ring can have a nonexcellent one-variable Tate algebra. The field topology in the example is nonuniform; a noetherian ring of definition is not supplied.
 
+The [additional arguments](../../../notes/NoetherianVariants.md) are for review. For an excellent base admitting a noetherian ring of definition, they give universal catenarity of the restricted algebra. Quasi-excellence still needs proof. In prime characteristic, finite Frobenius gives excellence for strongly noetherian bases even without a noetherian ring of definition.
+
 ## Challenge and solution
 
 - [Challenge.lean](Challenge.lean) states the exact target as a proposition, without importing this question's final proof module.

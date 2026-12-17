@@ -2,6 +2,8 @@
 
 Lean proves [two quotient tests for general group actions](../../LocalPerfectoid/Questions/Q16/PerfQuotient.lean) on both full sites with the effective atlas convention. It also proves [nonexistence and strict separation for faithful actions](#faithful-actions-of-order-two). The geometric simplifications in §§1–4, including the general comparison between the two sheaf tests, are mathematical arguments for review.
 
+The [change of topology for a single atlas](../Problem16Sites.md) explains where v-descent enters and why comparing the two ambient orbit quotients requires a further argument.
+
 [Hansen's question](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book#Problem_16) asks for criteria for the sheaf quotient and for a categorical quotient in diamonds. Take a diamond $X$ with an action of a finite group $G$. Write $P$ for the quotient in pro-étale sheaves on $\mathrm{Perf}$ and $Q$ for the quotient in v-sheaves. The categorical target category here is all diamonds and all their morphisms.
 
 ## Results

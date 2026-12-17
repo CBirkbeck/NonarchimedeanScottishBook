@@ -580,3 +580,29 @@ $u=\pi^{-h}T^{-L}$ for $q=h/L$ with $L>0$.
   which kill its square. [Countable.lean](../LocalPerfectoid/Questions/Q30/Countable.lean)
   gives the matching upper bound. The argument does not identify the
   residue field with the completed endpoint field.
+
+## 10. Uniformization and the ordinary stalk
+
+Can the same example be made uniform by completing in the spectral topology? The following two calculations show exactly what this operation does at the distinguished point.
+
+Let $F$ be the perfect ground field of characteristic $p$ used before adjoining the independent variables. Denote by $R$ the ordinary annulus with the resulting coefficient field. Write $e:A\to R$ for the empty coefficient. By the square-free multiplication rule and Frobenius, every nonempty coefficient of $g^p$ vanishes. The ordinary annulus norm is power multiplicative, so
+
+$$
+ \lVert g^p\rVert_A=\lVert e(g)^p\rVert_R=\lVert e(g)\rVert_R^p .
+$$
+
+In particular $g$ is topologically nilpotent if and only if $e(g)$ is. In the spectral topology a basis at zero is given by the multiples of the topologically nilpotent elements by the successive powers of a pseudouniformizer. Applying this description to both rings shows that $e$ induces on $A$ the spectral topology. Its image is [dense in the ordinary annulus](../LocalPerfectoid/Questions/Q30/Scalar.lean). This density statement concerns the empty coefficient only.
+
+Thus [the uniformization of the graph](../LocalPerfectoid/Questions/Q30/UniformProjection.lean) is isomorphic to $R$ as a topological ring. The Lean theorem identifies the composite with the canonical map to the uniformization as $e$ itself. The point used in §9 is defined by evaluating this coefficient at $b$.
+
+Let $x_b$ denote the corresponding ordinary endpoint. With $k$ now any coefficient field, the [ordinary stalk calculation](../LocalPerfectoid/Questions/Q30/OrdinaryStalk.lean) identifies the image of evaluation as
+
+$$
+ \mathcal O_{x_b}\ \simeq\
+ \bigcup_{q\in\mathbf Q,\ a<q<b}
+ \operatorname{im}\big(R_{[q,b]}\longrightarrow R_b\big).
+$$
+
+Indeed each right annulus supplies a map into the stalk by the universal property at the cut monomial. Conversely, for a rational datum containing $x_b$, its denominator is a unit on a sufficiently short right annulus and all the prescribed ratios there have norm at most one. Thus every germ comes from such an annulus. Evaluation is injective on each piece, hence on the stalk. It is local, so every nonzero germ is a unit. This proves the field assertion without assuming that the displayed union fills the completed field.
+
+In particular the original maximal ideal with its infinitely many independent cotangent directions disappears at this endpoint. The uniform variant of Problem 30 needs a different construction or a general positive argument. The [nonreduced rational chart in Problem 7](NoetherianVariants.md) shows that uniformity alone does permit nilpotents on a chart.

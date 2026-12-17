@@ -6,6 +6,8 @@ For every prime, [faithful actions of the cyclic group of order two](ActualActio
 
 [The comparison on all perfectoid spaces](PerfQuotient.lean) proves both colimit equivalences for the pro-étale and v-sites separately. [The presentation theorem](PerfPresentation.lean) identifies a diamond in the effective atlas formulation with the sheafified quotient by its represented relation. This uses no comparison between the two categories of diamonds.
 
+[AtlasComparison.lean](AtlasComparison.lean) proves that a v-sheaf admits an effective atlas exactly when it contains a pro-étale diamond as a subpresheaf that generates it v-locally. The [site comparison](../../../notes/Problem16Sites.md) identifies the two presheaves using v-descent of pro-étale diamonds. That descent theorem remains an explicit input in Lean.
+
 [The joint criteria](GroupCriteria.lean) use the actual sheaf colimit and the existence of a colimit in the full subcategory of diamonds. [The least kernel test](LeastFixed.lean) works on any fixed atlas and gives an additional characterization for quotients epic in ambient sheaves.
 
 For any group acting on a diamond on the affinoid perfectoid pro-étale or v-site, [the sheaf test](OrbitCriterion.lean) uses local representatives up to translation and their pairwise relations. [The categorical test](OrbitColimit.lean) asks for charts covering coherent choices of values for all invariant maps into diamonds. Both are equivalences. The latter proves existence of the Mathlib colimit in the full subcategory, without assuming that its projection is epic in ambient sheaves. The tests refer to sheaves and their local sections. An ordinary-open simplification would be a further refinement.

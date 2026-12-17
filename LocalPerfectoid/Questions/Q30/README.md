@@ -2,6 +2,8 @@
 
 [`ScottishBook.Question30.counterexample`](Solution.lean) answers the question negatively in every prime characteristic, including two. The example is a complete strongly noetherian Tate domain of Krull dimension one. The point has rank one and support zero. For every pair of definition, the original structure presheaf is a sheaf and its stalk at this point is a nonnoetherian local ring. The domain is nonuniform.
 
+[UniformProjection.lean](UniformProjection.lean) identifies the uniformization with the ordinary annulus as a topological ring. The [ordinary endpoint stalk](OrdinaryStalk.lean) is a field. See [the comparison](../../../notes/Problem30Stalk.md#10-uniformization-and-the-ordinary-stalk). The uniform variant remains unresolved here.
+
 ## Proof
 
 1. [Example.lean](Example.lean) constructs the graph on a two-endpoint Laurent completion. The derivatives give the obstruction on the actual stalk. [Point.lean](Point.lean) proves the support assertion.

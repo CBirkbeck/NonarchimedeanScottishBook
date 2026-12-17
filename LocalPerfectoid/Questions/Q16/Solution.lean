@@ -1,5 +1,6 @@
 module
 
+public import LocalPerfectoid.Questions.Q16.AtlasComparison
 public import LocalPerfectoid.Questions.Q16.Quotient
 public import LocalPerfectoid.Questions.Q16.AdicQuotient
 public import LocalPerfectoid.Questions.Q16.Ambient

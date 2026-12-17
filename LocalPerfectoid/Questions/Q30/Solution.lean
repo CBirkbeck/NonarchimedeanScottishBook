@@ -1,5 +1,7 @@
 module
 
+public import LocalPerfectoid.Questions.Q30.UniformProjection
+public import LocalPerfectoid.Questions.Q30.OrdinaryStalk
 public import LocalPerfectoid.Questions.Q30.Ordinary
 public import LocalPerfectoid.Questions.Q30.Dimension
 public import LocalPerfectoid.Questions.Q30.Structure
