@@ -1,4 +1,5 @@
 module
+public import LocalPerfectoid.Questions.Q22.Integral
 
 public import LocalPerfectoid.Questions.Q22.Challenge
 public import LocalPerfectoid.Questions.Q22.FinitePreservation

@@ -1,4 +1,5 @@
 module
+public import LocalPerfectoid.Questions.Q18.PairTower
 
 public import LocalPerfectoid.Questions.Q18.Challenge
 public import LocalPerfectoid.Questions.Q18.Affinoid

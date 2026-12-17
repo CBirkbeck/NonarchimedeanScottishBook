@@ -1,4 +1,5 @@
 module
+public import LocalPerfectoid.Questions.Q20.Integral
 
 public import LocalPerfectoid.Questions.Q20.FixedApproximation
 public import LocalPerfectoid.Questions.Q20.KummerTrace

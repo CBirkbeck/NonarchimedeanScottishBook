@@ -1,4 +1,5 @@
 module
+public import LocalPerfectoid.Questions.Q37.NonreducedCut
 
 public import LocalPerfectoid.Questions.Q37.Challenge
 public import LocalPerfectoid.Questions.Q37.ThirtySeven

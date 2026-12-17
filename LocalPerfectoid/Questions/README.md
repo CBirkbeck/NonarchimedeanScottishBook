@@ -1,6 +1,6 @@
 # Questions 1–40
 
-Every question has a directory. **Thirty-four questions have implemented results.** Thirty-three use the main Lean project and Question 7 retains its separately pinned upstream project. The six remaining entries give the answer and links to sources without a Lean formalization here. Partial results are identified explicitly; a directory is not a claim that the full problem has been solved.
+Every question has a directory. **Thirty-four questions have implemented results.** Thirty-three have main-project solution modules. Question 7 retains its separately pinned upstream project and has a further example in the main build. The six remaining entries give the answer and links to sources without a Lean formalization here. Partial results are identified explicitly; a directory is not a claim that the full problem has been solved.
 
 The new or scoped-result catalogue covers **1, 2, 5, 7, 9, 11, 15, 16, 18, 20, 21, 22, 23, 25, 26, 27, 28, 30, 32, 33, 34, 35, 36, 37, 39 and 40**, with the scope and attribution recorded in each folder and [STATEMENTS.md](../../STATEMENTS.md). Question 7 is the existing Birkbeck–Torzewski solution. This classification distinguishes the repository's result catalogue from prior known answers and partial formalizations; it is not an independent priority claim.
 
@@ -22,7 +22,7 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [04](Q04/README.md) | A dense perfectoid Zariski open | Known answer or strengthened example | [Challenge](Q04/Challenge.lean) · [Solution](Q04/Solution.lean) |
 | [05](Q05/README.md) | Witt-vector scalar extension | New/scoped result | [Challenge](Q05/Challenge.lean) · [Solution](Q05/Solution.lean) |
 | [06](Q06/README.md) | Stable uniformity versus sousperfectoidness | Known answer or strengthened example | [Challenge](Q06/Challenge.lean) · [Solution](Q06/Solution.lean) |
-| [07](Q07/README.md) | Uniform sheafy domains that are not stably uniform | New/scoped result | [Challenge](Q07/Challenge.lean) · [Solution](Q07/Solution.lean) |
+| [07](Q07/README.md) | Uniform sheafy domains that are not stably uniform | [Even strongly noetherian](Q37/NonreducedCut.lean) | [Challenge](Q07/Challenge.lean) · [Solution](Q07/Solution.lean) |
 | [08](Q08/README.md) | Choice of integral elements | Known answer or strengthened example | [Challenge](Q08/Challenge.lean) · [Solution](Q08/Solution.lean) |
 | [09](Q09/README.md) | Finite étale extension and stable uniformity | New/scoped result | [Challenge](Q09/Challenge.lean) · [Solution](Q09/Solution.lean) |
 | [10](Q10/README.md) | Analytic does not imply Tate | Known answer or strengthened example | [Challenge](Q10/Challenge.lean) · [Solution](Q10/Solution.lean) |
@@ -33,11 +33,11 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [15](Q15/README.md) | Coherence of Witt vectors | Classification for all perfect nonfield valuation domains | [Challenge](Q15/Challenge.lean) · [Solution](Q15/Solution.lean) |
 | [16](Q16/README.md) | Quotients of diamonds | Both tests and faithful cyclic actions | [Challenge](Q16/Challenge.lean) · [Solution](Q16/Solution.lean) |
 | [17](Q17/README.md) | Maximal ideals under rational localization | Known answer or strengthened example | [Challenge](Q17/Challenge.lean) · [Solution](Q17/Solution.lean) |
-| [18](Q18/README.md) | Frames, monodromy and vectors | Trace test, prescribed total rings and zero sections | [Challenge](Q18/Challenge.lean) · [Solution](Q18/Solution.lean) |
+| [18](Q18/README.md) | Frames, monodromy and vectors | Trace test and [frame towers over nonuniform bases](Q18/PairFrames.lean) | [Challenge](Q18/Challenge.lean) · [Solution](Q18/Solution.lean) |
 | [19](Q19/README.md) | Acyclicity and finite projective gluing | Yes, by prior work | [Sources](Q19/README.md) |
-| [20](Q20/README.md) | Seminormal integral extensions | Uniform completion always works. Ordinary module completion works for finite Swan algebras and can fail for the seminormalization of a rank-two algebra. | [Challenge](Q20/Challenge.lean) · [Solution](Q20/Solution.lean) |
+| [20](Q20/README.md) | Seminormal integral extensions | Uniform completion over Tate bases and [p-adic completion over integral perfectoid bases](Q20/Integral.lean) work. Ordinary module completion works for finite Swan algebras and can fail for the seminormalization of a rank-two algebra. | [Challenge](Q20/Challenge.lean) · [Solution](Q20/Solution.lean) |
 | [21](Q21/README.md) | Residue fields in a finite étale tower | New counterexample | [Challenge](Q21/Challenge.lean) · [Solution](Q21/Solution.lean) |
-| [22](Q22/README.md) | Finiteness under tilting | New/scoped result | [Challenge](Q22/Challenge.lean) · [Solution](Q22/Solution.lean) |
+| [22](Q22/README.md) | Finiteness under tilting | Tate rings and [integral perfectoid rings](Q22/Integral.lean) | [Challenge](Q22/Challenge.lean) · [Solution](Q22/Solution.lean) |
 | [23](Q23/README.md) | An automorphism escaping the completed tame field | New/scoped result | [Challenge](Q23/Challenge.lean) · [Solution](Q23/Solution.lean) |
 | [24](Q24/README.md) | Nonflat perfectoid rational localization | Known answer or strengthened example | [Challenge](Q24/Challenge.lean) · [Solution](Q24/Solution.lean) |
 | [25](Q25/README.md) | Perfectoid dynamical towers | [Fibre](Q25/EventualCover.lean) and [rational cover](Q25/RationalEventual.lean) tests without a ground field | [Challenge](Q25/Challenge.lean) · [Solution](Q25/Solution.lean) |

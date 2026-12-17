@@ -1,5 +1,7 @@
 # Problem 7 · Sheafiness and stable uniformity
 
+The [strongly noetherian example](../Q37/NonreducedCut.lean) answers the follow-up to Problem 7. In characteristic two a uniform sheafy Tate domain with a noetherian ring of definition acquires a nonzero square-zero element on a rational chart. See [the argument](../../../notes/NoetherianVariants.md). The proof uses the coefficient derivations of Problem 37 and runs in the main Lean project.
+
 **Must a sheafy uniform Huber pair be stably uniform? No.**
 Birkbeck and Torzewski give two counterexamples in
 [*Uniform sheafy Tate rings that are not stably uniform*](https://cbirkbeck.github.io/uniform-sheafy-tate-domains/).

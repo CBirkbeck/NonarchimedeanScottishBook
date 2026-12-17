@@ -1,5 +1,7 @@
 # Problem 37 — Excellence of a one-variable Tate algebra
 
+The [strongly noetherian example](../Q37/NonreducedCut.lean) answers the follow-up to Problem 7. In characteristic two a uniform sheafy Tate domain with a noetherian ring of definition acquires a nonzero square-zero element on a rational chart. See [the argument](../../../notes/NoetherianVariants.md). The proof uses the coefficient derivations of Problem 37 and runs in the main Lean project. The base in this example fails excellence, so this construction does not decide Problem 37 with a noetherian ring of definition.
+
 **Status:** new counterexample.
 
 An excellent complete strongly noetherian Tate ring can have a nonexcellent one-variable Tate algebra. The field topology in the example is nonuniform; a noetherian ring of definition is not supplied.
