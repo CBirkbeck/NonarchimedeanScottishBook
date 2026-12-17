@@ -1553,6 +1553,15 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishTwentyFive.Eventual.Rigid.problem25_compact
 #print axioms ScottishTwentyFive.Eventual.Rigid.problem25_universal
 #print axioms ScottishTwentyFive.Eventual.Rigid.problem25_model
+#print axioms ScottishTwentyFive.Eventual.Rigid.affinoid_density_basis
+#print axioms ScottishTwentyFive.Eventual.Rigid.stageColimitMap_range
+#print axioms ScottishTwentyFive.Eventual.Rigid.stageRingMap_ι
+#print axioms ScottishTwentyFive.Eventual.Rigid.stageRingMap_dense_iff
+#print axioms ScottishTwentyFive.Eventual.Rigid.sw_tilde_iff
+#print axioms ScottishTwentyFive.Eventual.Rigid.problem25_strong
+#print axioms ScottishTwentyFive.Eventual.Rigid.problem25_strong_compact
+#print axioms ScottishTwentyFive.Eventual.Rigid.problem25_strong_universal
+#print axioms ScottishTwentyFive.Eventual.Rigid.problem25_strong_model
 #print axioms ScottishTwentyFive.Eventual.Varying.perfectoid_iff_finite
 #print axioms ScottishTwentyFive.Eventual.Varying.adic_chart
 #print axioms ScottishThirty.Rational.Bounds.nonnoetherian_stalk
