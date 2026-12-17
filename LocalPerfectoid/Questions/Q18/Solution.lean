@@ -26,6 +26,8 @@ public import LocalPerfectoid.Questions.Q18.Monodromy
 public import LocalPerfectoid.Questions.Q18.UniformTrace
 public import LocalPerfectoid.Questions.Q18.KernelTotal
 public import LocalPerfectoid.Questions.Q18.OriginalTrace
+public import LocalPerfectoid.Questions.Q18.TotalRing
+public import LocalPerfectoid.Questions.Q18.VectorBundle
 public import LocalPerfectoid.Questions.Q18.AnyPrime
 public import LocalPerfectoid.Questions.Q18.EighteenTower
 public import LocalPerfectoid.Questions.Q18.EighteenMain

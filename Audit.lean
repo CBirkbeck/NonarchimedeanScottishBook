@@ -595,6 +595,15 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishEighteen.Analytic.traces_uniformization
 #print axioms ScottishEighteen.Frames.original_trace_iff
 #print axioms ScottishEighteen.Frames.kernel_trace_iff
+#print axioms ScottishEighteen.Prescribed.inclusion_integral_iff
+#print axioms ScottishEighteen.Prescribed.closure_integral
+#print axioms ScottishEighteen.Prescribed.uniform_iff_bounded
+#print axioms ScottishEighteen.Prescribed.comparison_equiv
+#print axioms ScottishEighteen.perfectoid_iff_prescribed
+#print axioms ScottishEighteen.perfectoid_iff_prescribed_plus
+#print axioms ScottishEighteen.Affinoid.perfectoid_iff_of_section
+#print axioms ScottishEighteen.Affinoid.vector_perfectoid_iff
+#print axioms ScottishEighteen.Affinoid.completed_vectors
 #print axioms ScottishEighteen.perfectoid_iff_spectral_any
 #print axioms ScottishEighteen.Affinoid.Successive.comparison
 #print axioms ScottishEighteen.Affinoid.arbitrary_frame_tower

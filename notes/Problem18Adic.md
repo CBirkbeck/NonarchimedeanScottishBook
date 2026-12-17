@@ -372,3 +372,71 @@ perfectoidness is independent of both choices, even for noninjective
 transitions and nonuniform stages. The comparison concerns the topological
 rings. The corresponding integral subrings and spectra may depend on the
 choice of integral subrings at finite levels.
+
+## A prescribed total ring
+
+Let $(B,B^+)$ be a complete Hausdorff Tate pair receiving compatible maps
+$u_i$ from the complete Hausdorff Tate pairs $(A_i,A_i^+)$ of the tower.
+Suppose the union of their images is dense in $B$. Assume also that for
+each compatible path of adic points, its projection at each level lies
+in the image of $\operatorname{Spa}(B,B^+)$ at that level. The lifting
+point may depend on the level. This holds for an inverse limit of spectra
+and also whenever each projection is surjective.
+
+Theorem `perfectoid_iff_prescribed` characterizes perfectoidness of $B$
+by the trace test on the original rings together with boundedness of
+$$
+  M=\bigcup_i u_i(A_i^+) \subseteq B.
+$$
+Theorem `perfectoid_iff_prescribed_plus` uses the given integral subrings
+for the trace test too.
+
+Let $L$ be the algebraic colimit and $L^+$ its lattice of integral images.
+If $u_i(a)\in B^+$, every adic point of the canonical completion evaluates
+$a$ at most one, by the hypothesis on projections. Thus its image belongs
+to the completed plus ring. The map to the separated completion induces
+the topology on $L$, and $L^+$ is open and closed. Hence $a$ represents
+an element of $L^+$, so $u_i(a)\in M$. Since $B^+$ is open and closed
+and the entire union is dense, $B^+=\overline M$.
+
+Boundedness of $M$ is therefore equivalent to uniformity of $B$, since
+a pseudouniformizer times $B^\circ$ lies in $B^+$. In this case the
+finite-stage representatives satisfy the same integrality test in $B$
+and in the canonical completion. The dense uniform comparison gives a
+topological ring isomorphism preserving each level map. It preserves
+both plus rings by density and their being open and closed. Applying
+the canonical criterion now proves the asserted equivalence.
+
+## The literal space of vectors
+
+The ramification comment in [Problem 18](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book#Problem_18)
+suggests the trivializing tower. There is a second interpretation in
+which a finite level represents all sections of the local system modulo
+a power of the prime, including the zero vector. For this interpretation
+the answer is independent of monodromy.
+
+Let `S` be a complete Hausdorff stably uniform Tate pair. Start with
+abelian sheaves on its small analytic étale site satisfying the same
+cofinal local freeness and reduction quotient conditions as
+`completed_frames`. The local rank may vary. The theorem
+`ScottishEighteen.Affinoid.completed_vectors` constructs a tower of
+finite étale surjections and shows that its completed pair is perfectoid
+exactly when the base is perfectoid. The finite-level trace test for
+this tower is also equivalent to perfectoidness of the base.
+
+Each finite sheaf is represented by descending its underlying finite
+sets of local labels. In local coordinates reduction is surjective on
+sections, hence the corresponding transition is surjective on adic
+points. The tower represents the compatible vectors naturally on all
+small étale test objects. Whenever the completed pair is sheafy its
+adic space represents that same sheaf, in particular over a perfectoid
+base.
+
+The zero vectors give compatible sections. Even before establishing
+sheafiness at infinity they induce a continuous retraction of complete
+Huber pairs by the universal property of the completed tower. Its image
+is the entire base, so the dense-perfectoid-images theorem gives descent.
+For the converse the structural map factors through the perfectoid base
+itself, and finite étale ascent followed by dense images gives the
+perfectoid completed union. This proof applies to any such tower
+with a compatible section (`perfectoid_iff_of_section`).

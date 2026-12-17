@@ -32,6 +32,10 @@ The [ambient v-sheaf proof](review/Problem16.md#the-ambient-coequalizer-in-lean)
 
 ## 18. Completion from the finite levels
 
+For a [prescribed complete Hausdorff total pair](../LocalPerfectoid/Questions/Q18/TotalRing.lean) with dense union of the level images, suppose each projection of each compatible path of adic points lifts to a point of the total pair. The lifting point may depend on the level. Its total ring is perfectoid exactly when the trace test holds on the original stages and the union of images of their plus rings is bounded. See the [comparison](Problem18Adic.md#a-prescribed-total-ring).
+
+For the [tower of vectors](../LocalPerfectoid/Questions/Q18/VectorBundle.lean), including the zero vector, perfectoidness of the completed pair is equivalent to perfectoidness of the base. The compatible zero sections give a retraction. Lean constructs the tower from sheaves on the same small étale site as for frames. See the [two interpretations](Problem18Adic.md#the-literal-space-of-vectors).
+
 For sequences of complete Hausdorff Tate pairs [the original-stage theorem](../LocalPerfectoid/Questions/Q18/PlusTrace.lean) needs only continuous transition maps preserving the plus rings. It gives equivalent trace and power tests on the given rings, allowing nilpotents, nonuniform stages, noninjective maps and arbitrary compatible plus rings. The [frame and kernel specializations](../LocalPerfectoid/Questions/Q18/OriginalTrace.lean) use the original finite étale algebras. See the [proof](Problem18Adic.md#tests-on-the-original-stages-of-arbitrary-towers).
 
 For embedding towers of arbitrary Tate rings, [the trace criterion](../LocalPerfectoid/Questions/Q18/UniformTrace.lean) uses the uniformizations of the finite stages. The [spectrum comparison](../LocalPerfectoid/Questions/Q18/Plus.lean) uses the original plus rings. For representations over connected Tate rings, even nonreduced ones, the [kernel and frame completions](../LocalPerfectoid/Questions/Q18/KernelTotal.lean) are perfectoid simultaneously. See the [proof](Problem18Adic.md#towers-with-nonuniform-stages).
