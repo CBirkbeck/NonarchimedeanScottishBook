@@ -1184,6 +1184,36 @@
         "ContinuousSpectrum"
       ]
     },
+    "15": {
+      "number": 15,
+      "title": "Coherence of Witt vectors",
+      "status": "positive direction",
+      "scope": "The Witt ring of a perfect valuation domain of characteristic p with full real value group is coherent if the metric completion of the fraction field is spherically complete. The field itself need not be complete. The lifting theorem applies to any commutative ring complete and separated along a regular element with such a valuation quotient.",
+      "challenge": "LocalPerfectoid/Questions/Q15/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q15/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q15/Positive.lean",
+        "LocalPerfectoid/Questions/Q15/Chains.lean",
+        "LocalPerfectoid/Questions/Q15/BoundedIdeals.lean",
+        "LocalPerfectoid/Questions/Q15/ChainsInduction.lean",
+        "LocalPerfectoid/Questions/Q15/IntegerIdeals.lean",
+        "LocalPerfectoid/Questions/Q15/IntegerComplete.lean",
+        "LocalPerfectoid/Questions/Q15/IntegerValue.lean",
+        "LocalPerfectoid/Questions/Q15/Reduce.lean",
+        "LocalPerfectoid/Questions/Q15/Pivot.lean",
+        "LocalPerfectoid/Questions/Q15/Surject.lean",
+        "LocalPerfectoid/Questions/Q15/Closed.lean",
+        "LocalPerfectoid/Questions/Q15/Kernel.lean",
+        "LocalPerfectoid/Questions/Q15/Coherent.lean",
+        "LocalPerfectoid/Questions/Q15/Witt.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question15.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
     "16": {
       "number": 16,
       "title": "Compact supports and quotient criteria",

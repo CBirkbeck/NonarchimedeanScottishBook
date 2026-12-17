@@ -1,9 +1,9 @@
 # Question-oriented source layout
 
 The [question index](LocalPerfectoid/Questions/README.md) provides a directory for
-every question from 1 to 40. Twenty-nine questions have implemented results;
-twenty-eight use the parent Lean project and Question 7 preserves its independent
-upstream project. Eleven README-only directories identify questions without
+every question from 1 to 40. Thirty-two questions have implemented results.
+Thirty-one use the parent Lean project and Question 7 preserves its independent
+upstream project. Eight README-only directories identify questions without
 formalized challenge or solution files. The index distinguishes scoped new
 results, known answers and partial results.
 
@@ -62,7 +62,7 @@ pinned project under Lean 4.33.0.
 
 ## Build and verification
 
-`LocalPerfectoid.lean` imports all 28 main question solutions, which also import
+`LocalPerfectoid.lean` imports all 31 main question solutions, which also import
 their challenges and all original main-project proof modules. The existing
 module-origin audit therefore covers the newly added comparison declarations as
 well as the relocated proofs, regardless of their namespaces.

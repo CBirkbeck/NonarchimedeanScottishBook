@@ -9,6 +9,7 @@ import LocalPerfectoid.Questions.Q09.Solution
 import LocalPerfectoid.Questions.Q10.Solution
 import LocalPerfectoid.Questions.Q11.Solution
 import LocalPerfectoid.Questions.Q12.Solution
+import LocalPerfectoid.Questions.Q15.Solution
 import LocalPerfectoid.Questions.Q16.Solution
 import LocalPerfectoid.Questions.Q17.Solution
 import LocalPerfectoid.Questions.Q18.Solution

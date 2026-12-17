@@ -1,6 +1,6 @@
 # Questions 1–40
 
-Every question has a directory. **Thirty-one questions have implemented results.** Thirty use the main Lean project and Question 7 retains its separately pinned upstream project. The other nine directories contain only a status README. Partial results are identified explicitly; a directory is not a claim that the full problem has been solved.
+Every question has a directory. **Thirty-two questions have implemented results.** Thirty-one use the main Lean project and Question 7 retains its separately pinned upstream project. The other eight directories contain only a status README. Partial results are identified explicitly; a directory is not a claim that the full problem has been solved.
 
 The new or scoped-result catalogue covers **1, 2, 5, 7, 9, 11, 16, 18, 20, 21, 22, 23, 25, 26, 28, 30, 32, 34, 35, 36, 37, 39 and 40**, with the scope and attribution recorded in each folder and [STATEMENTS.md](../../STATEMENTS.md). Question 7 is the existing Birkbeck–Torzewski solution. This classification distinguishes the repository's result catalogue from prior known answers and partial formalizations; it is not an independent priority claim.
 
@@ -30,7 +30,7 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [12](Q12/README.md) | Finite-group quotients of valuation spectra | Known answer or strengthened example | [Challenge](Q12/Challenge.lean) · [Solution](Q12/Solution.lean) |
 | [13](Q13/README.md) | Problem 13 | Not formalized here | [Status](Q13/README.md) |
 | [14](Q14/README.md) | Problem 14 | Not formalized here | [Status](Q14/README.md) |
-| [15](Q15/README.md) | Problem 15 | Not formalized here | [Status](Q15/README.md) |
+| [15](Q15/README.md) | Coherence of Witt vectors | Positive direction including incomplete fields | [Challenge](Q15/Challenge.lean) · [Solution](Q15/Solution.lean) |
 | [16](Q16/README.md) | Compact supports and quotient criteria | New/scoped criterion | [Challenge](Q16/Challenge.lean) · [Solution](Q16/Solution.lean) |
 | [17](Q17/README.md) | Maximal ideals under rational localization | Known answer or strengthened example | [Challenge](Q17/Challenge.lean) · [Solution](Q17/Solution.lean) |
 | [18](Q18/README.md) | The trace test on a completed tower | New/scoped criterion | [Challenge](Q18/Challenge.lean) · [Solution](Q18/Solution.lean) |

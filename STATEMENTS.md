@@ -106,6 +106,10 @@ The [challenge](LocalPerfectoid/Questions/Q30/Challenge.lean) now states both th
 
 [Strong.lean](LocalPerfectoid/Questions/Q30/Strong.lean) proves noetherianity of all the completed restricted power series rings in Tau Ceti's definition. [Analytic.lean](LocalPerfectoid/Questions/Q30/Analytic.lean) gives a nonnoetherian stalk in the analytic affinoid adic space for every ring of integral elements. [Dimension.lean](LocalPerfectoid/Questions/Q30/Dimension.lean) proves that every quotient of the domain by a nonzero ideal is Artinian. [Structure.lean](LocalPerfectoid/Questions/Q30/Structure.lean) identifies the stalk with the union of the images of the rational outer annuli in the square-free algebra at the endpoint. The stalk has Krull dimension zero. Every element of its maximal ideal has zero $p$-th power while the ideal has nonzero powers of every order. The dimension of the cotangent space over the residue field is exactly $\aleph_0$. The [argument](notes/Problem30Stalk.md#9-computing-the-stalk-in-lean) leaves the uniform variant open.
 
+## 15. Coherence of Witt vectors
+
+The Witt ring of a perfect valuation domain of characteristic p with full real value group is coherent if the metric completion of the fraction field is spherically complete. The field itself need not be complete. The lifting theorem applies to any commutative ring complete and separated along a regular element with such a valuation quotient. [The proof](notes/Problem15.md) combines the bounded ideal calculation and the one-row lifting theorem. [The challenge](LocalPerfectoid/Questions/Q15/Challenge.lean) states only the positive direction. The negative direction in the criterion uses the literature.
+
 ## Additional results on 16, 18, 20 and 25
 
 The [proof guide](notes/SevenQuestions.md) distinguishes the earlier targets below from the extensions, including the quotient tests on all perfectoid spaces, the canonical completed frame tower, fixed-ring descent, the Gauss path and the integral homotopy for product refinements.

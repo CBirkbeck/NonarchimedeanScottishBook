@@ -1952,3 +1952,21 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms LocalPerfectoid.ScottishBook.problem36_bad_dense
 #print axioms LocalPerfectoid.ScottishBook.problem36_supremum
 #print axioms ScottishThirtyNine.product_level_one
+
+-- Problem 15
+#print axioms ScottishFifteen.boundedChains_of_ideals
+#print axioms ScottishFifteen.boundedIdeals_integer
+#print axioms ScottishFifteen.boundedIdeals_integer_iff
+#print axioms ScottishFifteen.boundedIdeals_integer_iff_perfect
+#print axioms ScottishFifteen.primitive
+#print axioms ScottishFifteen.common_lattice
+#print axioms ScottishFifteen.closed_row
+#print axioms ScottishFifteen.exact_image
+#print axioms ScottishFifteen.ker_fg
+#print axioms ScottishFifteen.coherent
+#print axioms ScottishFifteen.witt
+#print axioms ScottishFifteen.chains_integer
+#print axioms ScottishFifteen.coherent_integer
+#print axioms ScottishFifteen.witt_integer
+#print axioms LocalPerfectoid.ScottishBook.problem15
+#print axioms ScottishBook.Question15.solution
