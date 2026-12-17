@@ -1,5 +1,6 @@
 module
 
+public import LocalPerfectoid.Questions.Q30.MonicPrime
 public import LocalPerfectoid.Questions.Q30.ZeroPrimary
 public import LocalPerfectoid.Questions.Q30.AmbientDimension
 public import LocalPerfectoid.Questions.Q30.MonicFamily
