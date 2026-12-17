@@ -600,6 +600,8 @@ It follows that the absolute value on $K$ pulled back through $\alpha$ and the r
 
 ## 8. Arbitrary affinoid radii
 
+The [Lean proof of the simultaneous equations](../Problem39Radii.md) uses finite generation up to one scalar at level one. The following stabilization argument is a separate mathematical proposal.
+
 The order of quantifiers in (7) continues to hold for arbitrary positive polyradii over $K$. We only assert the finite presentation version (1) over a presentation ring of a strict affinoid.
 
 We use the usual facts from [Temkin, Fact 3.1.2.1, Remark 3.1.2.4 and Section 3.4](https://arxiv.org/pdf/1010.2235#page=11). Affinoids are noetherian with closed ideals, their spectral norm $\rho$ is equivalent to the Banach norm in the reduced case, and a free Gauss extension $K_s/K$ makes an affinoid strict. Noetherianity applies after adding any finite number of unit-radius variables. Thus the strongly noetherian form of Tate acyclicity applies in Sections 1, 3 and 4.

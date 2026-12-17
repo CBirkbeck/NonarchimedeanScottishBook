@@ -22,6 +22,8 @@ public import LocalPerfectoid.Questions.Q39.ZeroExtend
 public import LocalPerfectoid.Questions.Q39.AffinoidCriterion
 public import LocalPerfectoid.Questions.Q39.PlusStep
 public import LocalPerfectoid.Questions.Q39.Intrinsic
+public import LocalPerfectoid.Questions.Q39.IntrinsicFinite
+public import LocalPerfectoid.Questions.Q39.RadiusEquations
 public import LocalPerfectoid.Questions.Q39.ModelIso
 public import LocalPerfectoid.Questions.Q39.UnitTestIso
 public import LocalPerfectoid.Questions.Q39.GermMap
@@ -48,27 +50,9 @@ include hA in
 /-- The explicit test on the abstract ring. -/
 theorem ring_criterion (j : ℕ) :
     KilledThrough S P hP j ↔ Intrinsic.Criterion A j := by
-  have hr : ∀ ⦃x⦄, x ∈ S.plus → IsPowerBounded x := S.isRingOfIntegralElements.isPowerBounded_of_mem
-  let hs := Intrinsic.sheafy hA S P hP
-  rw [← Intrinsic.bounded_iff hA S P hP j]
-  constructor
-  · rintro ⟨hs',h⟩ k
-    obtain ⟨u,hu,φ,hφ,hz⟩ := h k
-    have e : φ = Integral.mult hr hP hs u := by
-      apply Sheaf.hom_ext
-      apply NatTrans.ext
-      apply funext
-      rintro ⟨U⟩
-      apply AddCommGrpCat.hom_ext
-      apply AddMonoidHom.ext
-      intro z
-      exact Integral.incl_inj hr hP U ((hφ U z).trans (Integral.mult_apply hr hP hs u U z).symm)
-    subst φ
-    exact ⟨u,hu,hz⟩
-  intro h
-  refine ⟨hs,fun k ↦ ?_⟩
-  obtain ⟨u,hu,hz⟩ := h k
-  exact ⟨u,hu,Integral.mult hr hP hs u,Integral.mult_apply hr hP hs u,hz⟩
+  have : IsTateRing A := IsTateRing.of_normedAlgebra K A
+  exact (killed_iff S P hP (Intrinsic.sheafy hA S P hP) j).trans
+    (Intrinsic.bounded_iff hA S P hP j)
 
 /-- Even a ring equivalence changing the field of scalars preserves the test. -/
 theorem criterion_congr {B C : Type} [CommRing B] [CommRing C] (e : B ≃+* C) (j : ℕ) :

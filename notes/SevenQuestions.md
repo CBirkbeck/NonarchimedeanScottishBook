@@ -184,6 +184,10 @@ The theorem `Rational.Bounds.nonnoetherian_stalk` takes estimates on a dense coe
 
 ## 39. An intrinsic criterion and full products with denominator one
 
+For [arbitrary positive polyradii](Problem39Radii.md), [radius_equations](../LocalPerfectoid/Questions/Q39/RadiusEquations.lean) proves the simultaneous denominator-one criterion in any open bounded subring. The field need only be complete, nontrivially valued and nonarchimedean. The result includes singular and nonreduced algebras. One auxiliary list works for all cycles and all requested degrees for a given source list.
+
+For every complete Hausdorff sheafy Tate pair, the [finite-family theorem](../LocalPerfectoid/Questions/Q39/AdicFinite.lean) gives a denominator-one test in any open subring of power-bounded elements. Here the auxiliary list can depend on a specified finite family of cycles. No coherence assumption is needed.
+
 [Solution.lean](../LocalPerfectoid/Questions/Q39/Solution.lean) proves the [criterion on the abstract ring](Problem39Intrinsic.md). It recognizes power-bounded elements of nonfield affinoid domains using interpolation on a Noether normalization. The isolated zero-dimensional components can be ignored because their idempotent annihilates all positive chart classes. The explicit test is invariant under arbitrary abstract ring isomorphisms. This includes nonreduced Tate affinoids.
 
 [AffinoidCriterion.lean](../LocalPerfectoid/Questions/Q39/AffinoidCriterion.lean) proves the simultaneous denominator-one criterion for the actual integral cohomology of the canonical spectrum of a Tate affinoid. [Affinoid.lean](../LocalPerfectoid/Questions/Q39/Affinoid.lean) constructs the presentation ring and identifies its integral closure. [ComparisonTest.lean](../LocalPerfectoid/Questions/Q39/ComparisonTest.lean) compares annihilators by reducing modulo a single power. This avoids a hypothesis of integral cohomological comparison. [PlusCriterion.lean](../LocalPerfectoid/Questions/Q39/PlusCriterion.lean) extends this to every plus-ring. The alternative [roots-of-units test](review/Problem39.md) remains a proof for review.

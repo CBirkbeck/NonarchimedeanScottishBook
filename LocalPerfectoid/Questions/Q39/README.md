@@ -1,6 +1,10 @@
 # Problem 39 — Bounded integral cohomology
 
-Lean characterizes bounded integral adic cohomology of a Tate affinoid by an explicit test on its abstract commutative ring. The answer is invariant under all ring isomorphisms and independent of the plus-ring. A Tate presentation gives a simultaneous denominator-one test. Both results include nonreduced algebras.
+Lean characterizes bounded integral adic cohomology of a Tate affinoid by an explicit test on its abstract commutative ring. The answer is invariant under all ring isomorphisms and independent of the plus-ring. A Tate presentation gives a simultaneous denominator-one test. Both results include nonreduced algebras. The simultaneous denominator-one criterion holds in every open bounded subring of a Banach affinoid of arbitrary positive polyradii. The finite-family version holds over every complete Hausdorff sheafy Tate pair, without coherence.
+
+For [arbitrary positive polyradii](../../../notes/Problem39Radii.md), [radius_equations](RadiusEquations.lean) proves the simultaneous denominator-one criterion in any open bounded subring. The field need only be complete, nontrivially valued and nonarchimedean. The result includes singular and nonreduced algebras. One auxiliary list works for all cycles and all requested degrees for a given source list.
+
+For every complete Hausdorff sheafy Tate pair, the [finite-family theorem](AdicFinite.lean) gives a denominator-one test in any open subring of power-bounded elements. Here the auxiliary list can depend on a specified finite family of cycles. No coherence assumption is needed.
 
 See the [intrinsic test and proof](../../../notes/Problem39Intrinsic.md) and [proof guide](../../../notes/SevenQuestions.md).
 

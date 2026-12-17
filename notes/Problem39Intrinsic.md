@@ -164,3 +164,9 @@ compatible pairs of definition. The theorem `ScottishBook.Question39.intrinsic`
 proves the resulting invariance statement. The formal scope here is
 strict affinoids. The extension to arbitrary polyradii in the companion
 note remains a proposal.
+
+## Further equation tests
+
+For [arbitrary positive polyradii](Problem39Radii.md), [radius_equations](../LocalPerfectoid/Questions/Q39/RadiusEquations.lean) proves the simultaneous denominator-one criterion in any open bounded subring. The field need only be complete, nontrivially valued and nonarchimedean. The result includes singular and nonreduced algebras. One auxiliary list works for all cycles and all requested degrees for a given source list.
+
+For every complete Hausdorff sheafy Tate pair, the [finite-family theorem](../LocalPerfectoid/Questions/Q39/AdicFinite.lean) gives a denominator-one test in any open subring of power-bounded elements. Here the auxiliary list can depend on a specified finite family of cycles. No coherence assumption is needed.
