@@ -3,10 +3,10 @@ module
 public import LocalPerfectoid.Questions.Q26.Challenge
 public import LocalPerfectoid.Questions.Q26.TwentySixMain
 
+/-! # Problem 26: proofs of the statements in `Challenge.lean` -/
+
 @[expose] public section
 noncomputable section
-
-
 
 namespace ScottishBook.Question26
 

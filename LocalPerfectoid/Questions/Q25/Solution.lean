@@ -49,11 +49,30 @@ public import LocalPerfectoid.Questions.Q25.TwentyFiveComponents
 public import LocalPerfectoid.Questions.Q25.TwentyFiveConductor
 public import LocalPerfectoid.Questions.Q25.TwentyFiveSingular
 
+/-! # Problem 25: proofs of the statements in `Challenge.lean` -/
+
 public section
 namespace ScottishBook.Question25
 
 theorem solution : Statement := by
   intro I K _ _ _ _ F hfin hflat p _ _
   exact ScottishTwentyFive.Disc.problem25_point F hfin hflat p
+
+open ScottishTwentyFive in
+open scoped NormedField Valued in
+/-- The criterion for strict affinoids, from `GaussStability.lean`. -/
+theorem affinoid : AffinoidStatement := by
+  intro p _ K A _ _ _ _ _ _ _ _ hA f hf _
+  have := hA.isNagata_canonicalReduction
+  have := hA.finiteType_canonicalReduction
+  have := Affinoid.reduction_nontrivial hA
+  have : CharP 𝓀[K] p := Disc.residue_char p
+  have : PerfectRing 𝓀[K] p := Disc.residue_perfect p
+  have key := (Eventual.Stable.affinoid_iff p hA f hf).trans (Eventual.condition_iff hA f p)
+  refine ⟨key.trans ?_, key.trans ⟨fun h n hn ↦ ?_, fun h ↦ ?_⟩⟩
+  · simp only [surjective_power_iff, Eventual.pow_apply]
+  · exact (Eventual.testAt_iff _ p n hn).mpr h
+  · obtain ⟨n, hn⟩ := Eventual.stabilizes (f.reductionMap hA hA)
+    exact (Eventual.testAt_iff _ p n hn).mp (h n hn)
 
 end ScottishBook.Question25

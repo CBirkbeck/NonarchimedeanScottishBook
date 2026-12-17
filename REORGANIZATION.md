@@ -86,8 +86,8 @@ the historical logs are unchanged. A full Git checkout of the original revision
 is required for this optional source-preservation mode. Without
 `--check-relocation`, the script checks the current layout alone.
 
-`verify.sh` performs the layout check, builds the main library and runs
-`Audit.lean`. The [GitHub Actions workflow](.github/workflows/lean.yml) runs the
+`verify.sh` performs the layout check, builds the main library, runs
+`Audit.lean` and runs the checks on concrete rings in `NonVacuity.lean`. The [GitHub Actions workflow](.github/workflows/lean.yml) runs the
 source-preservation check and a fresh pinned-toolchain build on pushes affecting
 Lean source or its build configuration, and on manual dispatch. Documentation-only
 commits do not restart this expensive build. Static checking does not establish

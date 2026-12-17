@@ -8,10 +8,32 @@ public import TauCeti.Topology.MetricSpace.SphericallyComplete
 public import TauCeti.Topology.MetricSpace.Ultra.Completion
 public import TauCeti.Topology.Algebra.Valued.Integer
 
-/-! # Problem 15. Coherence for a possibly incomplete valuation field
+/-!
+# Problem 15: coherence of the Witt vectors of a perfect valuation ring
 
-The first target is the positive direction. The second tests all
-nonfield perfect valuation domains, including higher rank.
+`Classification` answers the problem. For a perfect valuation domain `V` of characteristic `p`
+which is not a field, `W(V)` is coherent exactly when `V` is the valuation ring of a real-valued
+norm on its fraction field `K` which takes every positive real value, and the completion of `K`
+is spherically complete. Valuations of higher rank are included, and `K` need not be complete.
+
+`Statement` is the positive direction. `Examples` gives, for every prime, a countable `V` for
+which `W(V)` is not coherent and an incomplete `K` for which it is.
+
+## The problem as posed
+
+Problem 15 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, 29 December 2015 (wording lightly edited):
+
+Let `R` be a perfect valuation ring of characteristic `p` which is not a field. Is the ring
+`W(R)` coherent?
+
+## What was known before
+
+The answer is negative when the value group of `R` is not the real numbers, by Kedlaya's comment,
+which expects a negative answer in all cases. Wang (<https://arxiv.org/abs/2608.04897>) settled
+the case of a complete fraction field.
+
+These are earlier results and comments, not claims of this file.
 -/
 
 @[expose] public section

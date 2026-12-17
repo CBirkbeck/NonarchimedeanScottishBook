@@ -4,11 +4,11 @@ Every question has a directory. **Thirty-four questions have implemented results
 
 The new or scoped-result catalogue covers **1, 2, 5, 7, 9, 11, 15, 16, 18, 20, 21, 22, 23, 25, 26, 27, 28, 30, 32, 33, 34, 35, 36, 37, 39 and 40**, with the scope and attribution recorded in each folder and [STATEMENTS.md](../../STATEMENTS.md). Question 7 is the existing Birkbeck–Torzewski solution. This classification distinguishes the repository's result catalogue from prior known answers and partial formalizations; it is not an independent priority claim.
 
-See [the scoped criteria for 16 and 18, the completion theorems for 20, and solutions to 21, 25, 30 and 39](../../notes/SevenQuestions.md) for exact scope, proofs and outstanding comparisons.
+See [the scoped criteria for 16, 18 and 39, the completion theorems for 20, and the results on 21, 25 and 30](../../notes/SevenQuestions.md) for exact scope, proofs and outstanding comparisons.
 
 ## How to read a question
 
-For each main-project question, `Challenge.lean` writes out the quantified claim and defines its problem-specific predicates and constructions in the same file. Standard Mathlib and Tau Ceti concepts are imported and explained where needed. Thirty-one challenges use only those upstream libraries. Question 25 imports its point-field construction. Question 11 retains its existing chart type and scalar-extension map, with the chart fields and the mathematical predicates visible in the challenge. `Solution.lean` proves the stated claim using the existing theorems. The challenge does not import its final proof module or any new question solution wrapper. Question 7 contains the full pinned upstream Comparator challenge, checked against its original text by the separate audit.
+For each main-project question, `Challenge.lean` writes out the quantified claim and defines its problem-specific predicates and constructions in the same file. Standard Mathlib and Tau Ceti concepts are imported and explained where needed. Thirty challenges use only those upstream libraries. Question 16 imports its sites of perfectoid spaces, and Question 25 its point-field construction and the quotients of the reduction. Question 11 retains its existing chart type and scalar-extension map, with the chart fields and the mathematical predicates visible in the challenge. `Solution.lean` proves the stated claim using the existing theorems. The challenge does not import its final proof module or any new question solution wrapper. Question 7 contains the full pinned upstream Comparator challenge, checked against its original text by the separate audit.
 
 Question-specific proof modules live in the corresponding question folder. Modules used by more than one implemented question live in [Shared](../Shared/README.md). The [layout manifest](../../layout-manifest.json) gives the complete path mapping. The original namespaces and theorem names are retained.
 
@@ -31,16 +31,16 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [13](Q13/README.md) | Perfectoid subfields | No, by prior work | [Sources](Q13/README.md) |
 | [14](Q14/README.md) | Perfectoid completions and APF extensions | No, by prior work | [Sources](Q14/README.md) |
 | [15](Q15/README.md) | Coherence of Witt vectors | Classification for all perfect nonfield valuation domains | [Challenge](Q15/Challenge.lean) · [Solution](Q15/Solution.lean) |
-| [16](Q16/README.md) | Quotients of diamonds | Both tests, faithful cyclic actions and atlas comparison | [Challenge](Q16/Challenge.lean) · [Solution](Q16/Solution.lean) |
+| [16](Q16/README.md) | Quotients of diamonds | Partial: [examples](Q16/ActualAction.lean) without a quotient, and tests which unfold the definition | [Challenge](Q16/Challenge.lean) · [Solution](Q16/Solution.lean) |
 | [17](Q17/README.md) | Maximal ideals under rational localization | Known answer or strengthened example | [Challenge](Q17/Challenge.lean) · [Solution](Q17/Solution.lean) |
-| [18](Q18/README.md) | Frames, monodromy and vectors | Trace test and [frame towers over nonuniform bases](Q18/PairFrames.lean) | [Challenge](Q18/Challenge.lean) · [Solution](Q18/Solution.lean) |
+| [18](Q18/README.md) | Frames, monodromy and vectors | Partial: trace test on the finite stages and [frame towers over nonuniform bases](Q18/PairFrames.lean) | [Challenge](Q18/Challenge.lean) · [Solution](Q18/Solution.lean) |
 | [19](Q19/README.md) | Acyclicity and finite projective gluing | Yes, by prior work | [Sources](Q19/README.md) |
 | [20](Q20/README.md) | Seminormal integral extensions | Uniform completion over Tate bases and [p-adic completion over integral perfectoid bases](Q20/Integral.lean) work. Ordinary module completion works for finite Swan algebras and can fail for the seminormalization of a rank-two algebra. | [Challenge](Q20/Challenge.lean) · [Solution](Q20/Solution.lean) |
 | [21](Q21/README.md) | Residue fields in a finite étale tower | New counterexample | [Challenge](Q21/Challenge.lean) · [Solution](Q21/Solution.lean) |
 | [22](Q22/README.md) | Finiteness under tilting | Tate rings and [integral perfectoid rings](Q22/Integral.lean) | [Challenge](Q22/Challenge.lean) · [Solution](Q22/Solution.lean) |
 | [23](Q23/README.md) | An automorphism escaping the completed tame field | New/scoped result | [Challenge](Q23/Challenge.lean) · [Solution](Q23/Solution.lean) |
 | [24](Q24/README.md) | Nonflat perfectoid rational localization | Known answer or strengthened example | [Challenge](Q24/Challenge.lean) · [Solution](Q24/Solution.lean) |
-| [25](Q25/README.md) | Perfectoid dynamical towers | [Fibre](Q25/EventualCover.lean) and [rational cover](Q25/RationalEventual.lean) tests without a ground field | [Challenge](Q25/Challenge.lean) · [Solution](Q25/Solution.lean) |
+| [25](Q25/README.md) | Perfectoid dynamical towers | [Criterion on the reduction](Q25/GaussStability.lean) for strict affinoids. In general only [fibre](Q25/EventualCover.lean) and [rational cover](Q25/RationalEventual.lean) tests without a ground field | [Challenge](Q25/Challenge.lean) · [Solution](Q25/Solution.lean) |
 | [26](Q26/README.md) | Acyclicity without affinoidness | New/scoped result | [Challenge](Q26/Challenge.lean) · [Solution](Q26/Solution.lean) |
 | [27](Q27/README.md) | Unbounded integral cohomology | Negative even for seminormal Tate rings | [Challenge](Q27/Challenge.lean) · [Solution](Q27/Solution.lean) |
 | [28](Q28/README.md) | A strict multiplier vanishing on a rational open | New/scoped result | [Challenge](Q28/Challenge.lean) · [Solution](Q28/Solution.lean) |
@@ -48,13 +48,13 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [30](Q30/README.md) | A nonnoetherian analytic stalk on a strongly noetherian domain | Counterexample and field stalk after uniformization | [Challenge](Q30/Challenge.lean) · [Solution](Q30/Solution.lean) |
 | [31](Q31/README.md) | Strong noetherianity away from an ideal | Yes, by prior work | [Sources](Q31/README.md) |
 | [32](Q32/README.md) | Sheafiness after perfectoid scalar extension | New/scoped result | [Challenge](Q32/Challenge.lean) · [Solution](Q32/Solution.lean) |
-| [33](Q33/README.md) | Sheafiness of Witt vectors | Affirmative on the entire spectrum | [Challenge](Q33/Challenge.lean) · [Solution](Q33/Solution.lean) |
+| [33](Q33/README.md) | Sheafiness of Witt vectors | Affirmative on the entire spectrum. Liu (2024) answered the question as posed | [Challenge](Q33/Challenge.lean) · [Solution](Q33/Solution.lean) |
 | [34](Q34/README.md) | Perfectoid completed fibres and a nonperfectoid total space | New/scoped result | [Challenge](Q34/Challenge.lean) · [Solution](Q34/Solution.lean) |
 | [35](Q35/README.md) | Failure of a stably uniform replacement | New/scoped result | [Challenge](Q35/Challenge.lean) · [Solution](Q35/Solution.lean) |
 | [36](Q36/README.md) | When an endomorphism is an automorphism | New/scoped result | [Challenge](Q36/Challenge.lean) · [Solution](Q36/Solution.lean) |
 | [37](Q37/README.md) | Excellence of a one-variable Tate algebra | New/scoped result | [Challenge](Q37/Challenge.lean) · [Solution](Q37/Solution.lean) |
 | [38](Q38/README.md) | Lifting perfectoid subfields from the tilt | No, by prior work | [Sources](Q38/README.md) |
-| [39](Q39/README.md) | Bounded integral cohomology | Intrinsic simultaneous equations at arbitrary radii | [Challenge](Q39/Challenge.lean) · [Solution](Q39/Solution.lean) |
+| [39](Q39/README.md) | Bounded integral cohomology | Partial: equations in an intrinsic subring, at arbitrary radii | [Challenge](Q39/Challenge.lean) · [Solution](Q39/Solution.lean) |
 | [40](Q40/README.md) | Fibrewise perfectoid tilde-limits | Counterexample, smooth towers and Laurent criterion | [Challenge](Q40/Challenge.lean) · [Solution](Q40/Solution.lean) |
 
 ## Verification
@@ -67,4 +67,4 @@ bash prepare.sh
 bash verify.sh
 ```
 
-The first command is a static import, independence and source-preservation check. The latter commands install the pinned dependencies, build every main-project solution and audit all project-origin declarations. [Question 7](Q07/README.md) has a separate build and certificate procedure. Historical logs predate the layout change; current CI results determine whether the reorganized tree has compiled.
+The first command is a static import, independence and source-preservation check. The latter commands install the pinned dependencies, build every main-project solution, audit all project-origin declarations and run the [non-vacuity checks](../../NonVacuity.lean). [Question 7](Q07/README.md) has a separate build and certificate procedure. Historical logs predate the layout change; current CI results determine whether the reorganized tree has compiled.

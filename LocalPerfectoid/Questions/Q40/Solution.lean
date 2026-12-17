@@ -6,6 +6,8 @@ public import LocalPerfectoid.Questions.Q40.Challenge
 public import LocalPerfectoid.Questions.Q40.AdicTowerResults
 public import LocalPerfectoid.Questions.Q40.AdicTowerRingImage
 
+/-! # Problem 40: proofs of the statements in `Challenge.lean` -/
+
 @[expose] public section
 noncomputable section
 

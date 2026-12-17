@@ -1,5 +1,7 @@
 # Problem 33 — Sheafiness of Witt vectors
 
+**Status:** the question as posed was answered by [Liu (2024), Theorem 1.1](https://arxiv.org/abs/2411.03573), who also proves that the structure sheaf is acyclic. This folder formalizes sheafiness by a separate proof and extends it from $R^+$ to every perfect ring of characteristic $p$ complete and separated for one principal ideal.
+
 For a perfect ring S of characteristic p complete and separated for the ideal (x), the Witt ring W(S) with the (p,[x])-adic topology is sheafy. This includes every plus ring of a characteristic-p perfectoid Huber pair and every topologically nilpotent x. The conclusion holds on the full adic spectrum, including the nonanalytic locus.
 
 [Challenge.lean](Challenge.lean) and [Solution.lean](Solution.lean) include the full Huber-ring assertion as `ScottishBook.Question33.sheafiness` and the principal-ideal version as `ScottishBook.Question33.general`. The proofs conclude in [WittSheaf.lean](WittSheaf.lean). [The mathematical proof](../../../notes/Problem33.md) also explains the descent and the choice of topology.

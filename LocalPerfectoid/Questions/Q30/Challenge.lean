@@ -44,7 +44,7 @@ variable {A : Type} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 /-- The adic point obtained by composing `ρ` with the norm valuation of `K`. -/
 def point (ρ : A →+* K) (hρ : Continuous ρ) : spa Ap :=
   ⟨ValuationSpectrum.comap ρ (normSpaPoint K).val,
-    comap_mem_spa hρ (fun _ ha => mem_powerBoundedSubring.mpr
+    comap_mem_spa hρ (fun _ ha ↦ mem_powerBoundedSubring.mpr
       ((hAp ha).map_of_isTateRing hρ.continuousAt)) (normSpaPoint K).property⟩
 
 end Point
@@ -75,11 +75,11 @@ def Statement : Prop :=
       (P : PairOfDefinition A) (hAp : ∀ ⦃a⦄, a ∈ Ap → IsPowerBounded a)
     (ρ : A →+* K) (hρ : Continuous ρ)
     (d : ℕ → A →+ K) (_hc : ∀ i, Continuous (d i))
-    (_hd : ∀ i a b, d i (a*b) = ρ a * d i b + ρ b * d i a)
+    (_hd : ∀ i a b, d i (a * b) = ρ a * d i b + ρ b * d i a)
     (u : ℕ → A) (_hu : ∀ i, ‖ρ (u i)‖ ≤ 1)
     (z h : ℕ → ℕ → A) (_hh : ∀ i, Tendsto (h i) atTop (𝓝 0))
-    (_hz : ∀ i n, z i (n+1) - z i n = h i n * (u i)^n)
-    (_hlim : ∀ i, Tendsto (fun n => ρ (z i n)) atTop (𝓝 0))
+    (_hz : ∀ i n, z i (n + 1) - z i n = h i n * (u i) ^ n)
+    (_hlim : ∀ i, Tendsto (fun n ↦ ρ (z i n)) atTop (𝓝 0))
     (_hone : ∀ i n, d i (z i n) = 1)
     (_hzero : ∀ i j, i < j → ∀ n, d j (z i n) = 0),
     ¬IsNoetherianRing ((presentationLimitPresheafInCommRingCat P Ap).stalk

@@ -5,6 +5,8 @@ import LocalPerfectoid.Questions.Q21.Challenge
 import LocalPerfectoid.Questions.Q21.ResidueCriterion
 import LocalPerfectoid.Shared.FibreStableResults
 
+/-! # Problem 21: proofs of the statements in `Challenge.lean` -/
+
 noncomputable section
 
 universe u

@@ -34,7 +34,7 @@ def Statement : Prop :=
       [CompleteSpace A] [T2Space A]
       [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B] [IsTateRing B]
       [CompleteSpace B] [T2Space B]
-      (p : ℕ) [hp : Fact p.Prime]
+      (p : ℕ) [_hp : Fact p.Prime]
       [IsPerfectoidTateRing p A] [IsPerfectoidTateRing p B] (f : A →+* B) (hf : Continuous f),
     letI := IsPerfectoidTateRing.isUniform p (R := A)
     letI := IsPerfectoidTateRing.isUniform p (R := B)

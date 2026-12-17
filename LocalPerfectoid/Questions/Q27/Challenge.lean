@@ -11,6 +11,38 @@ public import Mathlib.Topology.Sheaves.AddCommGrpCat
 public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 
+/-!
+# Problem 27: unbounded integral cohomology of a seminormal Tate ring
+
+`Statement` is a negative answer under the seminormality assumption suggested by Gabber. Over
+every complete nontrivially valued nonarchimedean field there is a reduced stably uniform Tate
+algebra `A`, satisfying Swan's criterion for seminormality, for which no element of `A°`
+invertible in `A` kills `H¹(Spa(A, A°), 𝒪⁺)`. Each class is killed by a power of every
+pseudo-uniformizer. The ring `A` is not noetherian.
+
+`Unbounded` describes the action of a scalar on cohomology through an endomorphism of `𝒪⁺` which
+is multiplication by that scalar on the sections over every open.
+
+## The problem as posed
+
+Problem 27 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, 11 June 2017 (wording lightly edited):
+
+Let `(A, A⁺)` be a Huber pair with `A` Tate. Is `H¹(Spa(A, A⁺), 𝒪⁺)` always annihilated by some
+topologically nilpotent unit of `A`?
+
+Gabber (11 September 2017) remarks that the reduced quotient of `A` should be assumed seminormal.
+
+## What was known before
+
+With that assumption the answer is positive for affinoid algebras over a mixed-characteristic
+nonarchimedean field, by the comments of Kedlaya and Gabber. For a reduced affinoid algebra which
+is not seminormal the torsion is unbounded. Hansen–Kedlaya
+(<https://kskedlaya.org/papers/criteria.pdf>), Proposition 6.7 and Example 6.11, treat the cusp.
+
+These are earlier results and comments, not claims of this file.
+-/
+
 @[expose] public section
 noncomputable section
 namespace ScottishBook.Question27

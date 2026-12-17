@@ -1,6 +1,8 @@
 import LocalPerfectoid.Questions.Q06.Challenge
 import LocalPerfectoid.Shared.FibreStableResults
 
+/-! # Problem 6: proofs of the statements in `Challenge.lean` -/
+
 noncomputable section
 
 universe u

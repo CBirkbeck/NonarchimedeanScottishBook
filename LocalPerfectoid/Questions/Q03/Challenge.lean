@@ -28,7 +28,7 @@ namespace ScottishBook.Question03
 def Statement : Prop :=
   ∀ {A : Type u} [CommRing A] [UniformSpace A] [IsTopologicalRing A] [IsTateRing A]
       (G : Type v) [Group G] [MulSemiringAction G A] [ContinuousConstSMul G A]
-      [Finite G] [IsUniformAddGroup A] (p : ℕ) [hp : Fact p.Prime]
+      [Finite G] [IsUniformAddGroup A] (p : ℕ) [_hp : Fact p.Prime]
       [CompleteSpace A] [T2Space A] [IsPerfectoidTateRing p A],
     IsPerfectoidTateRing p (FixedPoints.subring A G)
 

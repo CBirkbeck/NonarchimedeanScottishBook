@@ -17,8 +17,8 @@ theorem completeness : Completeness :=
 
 theorem sheafiness : Sheafiness := by
   intro p _ R _ _ _ _ _ _ _ _ _ P x hx
-  obtain ⟨a,ha,_,_⟩ := ScottishThirtyThree.plus_data p P hx
-  exact ⟨a,ha,LocalPerfectoid.ScottishBook.problem33 p P a (ha.symm ▸ hx)⟩
+  obtain ⟨a, ha, _, _⟩ := ScottishThirtyThree.plus_data p P hx
+  exact ⟨a, ha, LocalPerfectoid.ScottishBook.problem33 p P a (ha.symm ▸ hx)⟩
 
 theorem general : General :=
   fun p _ S _ _ _ x _ ↦ LocalPerfectoid.ScottishBook.problem33_general p S x

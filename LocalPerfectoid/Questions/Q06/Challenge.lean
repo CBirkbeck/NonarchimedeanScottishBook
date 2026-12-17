@@ -28,7 +28,8 @@ perfectoid predicates, valuation spectra and the completed rational localisation
 noncomputable section
 universe u v
 
-open TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.Perfectoid TauCeti.ValuationSpectrum
+open TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.Perfectoid
+  TauCeti.ValuationSpectrum
 
 namespace ScottishBook.Question06
 

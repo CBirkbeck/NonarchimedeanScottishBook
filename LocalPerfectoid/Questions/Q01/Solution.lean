@@ -4,6 +4,8 @@ public import LocalPerfectoid.Questions.Q01.Challenge
 public import LocalPerfectoid.Questions.Q01.UniformStatements
 public import LocalPerfectoid.Questions.Q01.UniformHuber
 
+/-! # Problem 1: proofs of the statements in `Challenge.lean` -/
+
 @[expose] public section
 noncomputable section
 

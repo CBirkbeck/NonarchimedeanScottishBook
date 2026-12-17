@@ -9,6 +9,8 @@ public import LocalPerfectoid.Shared.Fibres
 public import LocalPerfectoid.Shared.Obstruction
 public import LocalPerfectoid.Questions.Q34.Tower
 
+/-! # Problem 34: proofs of the statements in `Challenge.lean` -/
+
 @[expose] public section
 noncomputable section
 

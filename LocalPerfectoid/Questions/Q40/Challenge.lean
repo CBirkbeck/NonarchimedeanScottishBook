@@ -30,7 +30,8 @@ No project construction or obstruction proof is imported.
 noncomputable section
 universe u v
 
-open CategoryTheory TopologicalSpace Opposite TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.Perfectoid TauCeti.ValuationSpectrum TauCeti.AdicSpace
+open CategoryTheory TopologicalSpace Opposite TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition
+  TauCeti.Perfectoid TauCeti.ValuationSpectrum TauCeti.AdicSpace
 
 namespace ScottishBook.Question40
 
@@ -50,14 +51,14 @@ def PerfectoidAtlas (X : PreAdicSpace.{0}) : Prop :=
 
 /-- Compatible point sequences, with their subspace topology. -/
 abbrev limitPoints (X : Type) [TopologicalSpace X] :=
-  {s : ℕ → X // ∀ n, s (n+1) = s n}
+  {s : ℕ → X // ∀ n, s (n + 1) = s n}
 
 /-- The point map of a cone over the identity tower. -/
 def pointMap {Z X : AdicSpace.{0}} (π : ℕ → (Z ⟶ X))
-    (hc : ∀ n, π (n+1) ≫ 𝟙 X = π n) (z : Z.obj) : limitPoints X.obj :=
-  ⟨fun n => (π n).hom.base z, fun n =>
-    congrArg (fun f : Z ⟶ X => f.hom.base z)
-      ((Category.comp_id (π (n+1))).symm.trans (hc n))⟩
+    (hc : ∀ n, π (n + 1) ≫ 𝟙 X = π n) (z : Z.obj) : limitPoints X.obj :=
+  ⟨fun n ↦ (π n).hom.base z, fun n ↦
+    congrArg (fun f : Z ⟶ X ↦ f.hom.base z)
+      ((Category.comp_id (π (n + 1))).symm.trans (hc n))⟩
 
 /-- An affinoid chart given by a complete Tate Huber pair. -/
 abbrev chart {R : Type} [CommRing R] [UniformSpace R] [IsUniformAddGroup R]
@@ -86,7 +87,7 @@ abbrev localPull {X Y : PreAdicSpace} (f : Y ⟶ X)
     (V : Opens X) (hf : ∀ y, f.base y ∈ V) :=
   (PreAdicSpace.toRingPresheafedSpaceHom f.toHom).c.app (op V) ≫
     Y.toRingPresheafedSpace.presheaf.map
-      (homOfLE (show ⊤ ≤ (Opens.map f.base).obj V from fun y _ => hf y)).op
+      (homOfLE (show ⊤ ≤ (Opens.map f.base).obj V from fun y _ ↦ hf y)).op
 
 /-- Images from all affinoid opens through which a test chart factors. -/
 def fromAffinoids {R : Type} [CommRing R] [UniformSpace R] [IsUniformAddGroup R]
@@ -111,7 +112,7 @@ def approximation {Z X : AdicSpace.{0}} (π : ℕ → (Z ⟶ X))
 
 /-- A perfectoid tilde-limit of the identity tower, in adic spaces. -/
 def HasPerfectoidIdentityLimit (X : AdicSpace.{0}) : Prop :=
-  ∃ (Z : AdicSpace.{0}) (π : ℕ → (Z ⟶ X)) (hc : ∀ n, π (n+1) ≫ 𝟙 X = π n),
+  ∃ (Z : AdicSpace.{0}) (π : ℕ → (Z ⟶ X)) (hc : ∀ n, π (n + 1) ≫ 𝟙 X = π n),
     PerfectoidAtlas Z.obj ∧ IsHomeomorph (pointMap π hc) ∧
     ∀ z : Z.obj, ∃ (R : Type) (_ : CommRing R) (_ : UniformSpace R) (_ : IsUniformAddGroup R)
       (_ : IsTopologicalRing R) (_ : IsTateRing R) (_ : CompleteSpace R) (_ : T2Space R)
@@ -127,7 +128,7 @@ def HasPerfectoidIdentityLimit (X : AdicSpace.{0}) : Prop :=
 The fibre square is a pullback in adic spaces. Each transition on the
 chosen pullback is the identity, the base change of the identity. -/
 def Statement : Prop :=
-  ∀ (p : ℕ) (h : p.Prime) (hne : p ≠ 2),
+  ∀ (p : ℕ) (h : p.Prime) (_hne : p ≠ 2),
     letI : Fact p.Prime := ⟨h⟩
     ∃ (R : Type) (_ : NormedCommRing R) (_ : IsDomain R) (_ : CharP R p)
       (_ : IsUltrametricDist R) (_ : CompleteSpace R) (_ : IsTateRing R)

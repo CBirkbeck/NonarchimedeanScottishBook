@@ -4,6 +4,8 @@ public import LocalPerfectoid.Questions.Q24.Challenge
 public import LocalPerfectoid.Shared.Problem28
 public import LocalPerfectoid.Shared.MixedSpace
 
+/-! # Problem 24: proofs of the statements in `Challenge.lean` -/
+
 @[expose] public section
 noncomputable section
 

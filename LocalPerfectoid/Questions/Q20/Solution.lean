@@ -77,10 +77,10 @@ public import LocalPerfectoid.Questions.Q20.Challenge
 public import LocalPerfectoid.Questions.Q20.TwentyMain
 public import LocalPerfectoid.Questions.Q20.TwentyCollision
 
+/-! # Problem 20: proofs of the statements in `Challenge.lean` -/
+
 @[expose] public section
 noncomputable section
-
-
 
 namespace ScottishBook.Question20
 

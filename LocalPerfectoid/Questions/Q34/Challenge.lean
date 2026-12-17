@@ -30,7 +30,8 @@ No project construction or proof module is imported.
 noncomputable section
 universe u v
 
-open CategoryTheory TopologicalSpace Opposite TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.Perfectoid TauCeti.ValuationSpectrum TauCeti.AdicSpace
+open CategoryTheory TopologicalSpace Opposite TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition
+  TauCeti.Perfectoid TauCeti.ValuationSpectrum TauCeti.AdicSpace
 
 namespace ScottishBook.Question34
 
@@ -87,7 +88,7 @@ def AdicPerfectFibres (p : ℕ) (hP : IsSheafyForEveryPresentation P.plus)
 end CompletedFibres
 
 def Statement : Prop :=
-  ∀ (p : ℕ) (h : p.Prime) (hne : p ≠ 2),
+  ∀ (p : ℕ) (h : p.Prime) (_hne : p ≠ 2),
     letI : Fact p.Prime := ⟨h⟩
     ∃ (R : Type) (_ : NormedCommRing R) (_ : IsDomain R) (_ : CharP R p)
       (_ : IsUltrametricDist R) (_ : CompleteSpace R) (_ : IsTateRing R)

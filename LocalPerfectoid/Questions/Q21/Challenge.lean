@@ -27,7 +27,8 @@ Perfectoid completed residue fields alone do not suffice. The first target
 writes out the strengthened counterexample, including both nonexistence
 properties. The second is the simultaneous-root criterion for complete uniform
 Tate rings in characteristic p. The third asks for the finite étale tower itself,
-including sheafiness of its completed limit. Every extra predicate used below is defined in this file; Tate rings,
+including sheafiness of its completed limit.
+Every extra predicate used below is defined in this file; Tate rings,
 completed residue valuations, rational localisation and perfectoidness are the
 standard TauCeti notions.
 -/
@@ -36,7 +37,8 @@ standard TauCeti notions.
 noncomputable section
 universe u v
 
-open TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.Perfectoid TauCeti.ValuationSpectrum
+open TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.Perfectoid
+  TauCeti.ValuationSpectrum
 
 namespace ScottishBook.Question21
 
@@ -94,8 +96,8 @@ approximations to roots, not merely perfectoid completed residue fields. -/
 def RootCriterion : Prop :=
   ∀ {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
       [IsTopologicalRing A] [IsTateRing A] (S : Pair A) (p : ℕ)
-      [hp : Fact p.Prime] [CompleteSpace A] [T2Space A] [IsUniform A] [CharP A p]
-      (hr : PerfectoidResidues S p) (π : A) (hπ : IsPseudoUniformizer π),
+      [_hp : Fact p.Prime] [CompleteSpace A] [T2Space A] [IsUniform A] [CharP A p]
+      (_hr : PerfectoidResidues S p) (π : A) (_hπ : IsPseudoUniformizer π),
     IsPerfectoidTateRing p A ↔ SimultaneousRoots S p π
 
 open Topology TopologicalSpace Opposite
@@ -131,7 +133,7 @@ def SheafyTower (p : ℕ) [Fact p.Prime] (K : Type) [NontriviallyNormedField K]
     (_ : ∀ i, CompleteSpace (D i)) (_ : ∀ i, T2Space (D i))
     (u : ∀ i j, i ≤ j → D i →+* D j) (ι : ∀ i, D i →+* R)
     (hu : ∀ i j h, Continuous (u i j h)) (hi : ∀ i, IsEmbedding (ι i)),
-    let t := fun i ↦ u i (i+1) (Nat.le_succ i)
+    let t := fun i ↦ u i (i + 1) (Nat.le_succ i)
     (∀ i j h, (ι j).comp (u i j h) = ι i) ∧
     (∃ e : ↥(spa (powerBoundedSubring R)) ≃ₜ
       {w : ∀ i, ↥(spa (powerBoundedSubring (D i))) |
@@ -139,12 +141,12 @@ def SheafyTower (p : ℕ) [Fact p.Prime] (K : Type) [NontriviallyNormedField K]
       ∀ x i, (e x).val i = toStage (ι i) (hi i).continuous x) ∧
     (∀ i, IsAffinoidAlgebra K (D i)) ∧
     (∀ i, IsTopologicallyFiniteType (algebraMap K (D i))) ∧
-    (∀ i a, t i (algebraMap K (D i) a) = algebraMap K (D (i+1)) a) ∧
+    (∀ i a, t i (algebraMap K (D i) a) = algebraMap K (D (i + 1)) a) ∧
     (∀ i, letI := (t i).toAlgebra
-          Module.Finite (D i) (D (i+1)) ∧ Module.Free (D i) (D (i+1)) ∧
-          Algebra.Etale (D i) (D (i+1))) ∧
-    (∀ i, IsStablySheafyRing.{0,0} (D i)) ∧
-    (∀ i, ∃ f : (Pair.powerBounded (D i)).Hom (Pair.powerBounded (D (i+1))),
+          Module.Finite (D i) (D (i + 1)) ∧ Module.Free (D i) (D (i + 1)) ∧
+          Algebra.Etale (D i) (D (i + 1))) ∧
+    (∀ i, IsStablySheafyRing.{0, 0} (D i)) ∧
+    (∀ i, ∃ f : (Pair.powerBounded (D i)).Hom (Pair.powerBounded (D (i + 1))),
       f.toRingHom = t i ∧ f.IsFiniteEtale) ∧
     (∀ i a, IsPowerBounded (ι i a) ↔ IsPowerBounded a) ∧
     Dense (⋃ i, Set.range (ι i)) ∧

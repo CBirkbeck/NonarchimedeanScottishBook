@@ -51,7 +51,7 @@ def Statement : Prop :=
       (hA : Continuous (algebraMap K A)) (p : ℕ) [Fact p.Prime] [IsPerfectoidField p K]
       [IsPerfectoidTateRing p A]
       {B : Type} [NormedCommRing B] [NormedAlgebra K B] [IsUltrametricDist B]
-      [CompleteSpace B] (hB : StrictAffinoid K B),
+      [CompleteSpace B] (_hB : StrictAffinoid K B),
     letI := IsAdicHom.of_isTateRing hA
     letI := IsTateRing.of_normedAlgebra K B
     letI := IsAdicHom.of_isTateRing (continuous_algebraMap K B)

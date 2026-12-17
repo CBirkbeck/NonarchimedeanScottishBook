@@ -1,7 +1,5 @@
 module
 
-public import Mathlib.Algebra.Colimit.Module
-public import Mathlib.RingTheory.Finiteness.Defs
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Stalk.GlobalSections
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Plus.Sheaf
 public import TauCeti.RingTheory.Affinoid.Basic
@@ -10,6 +8,41 @@ public import Mathlib.Algebra.Category.Grp.AB
 public import Mathlib.Topology.Sheaves.AddCommGrpCat
 public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
+public import Mathlib.Algebra.Colimit.Module
+public import Mathlib.RingTheory.Finiteness.Defs
+
+/-!
+# Problem 39: bounded integral cohomology in terms of the ring
+
+`IntrinsicStatement` says that for affinoid algebras the condition in the problem depends only on
+the abstract commutative ring `A`. It does not describe the condition. An explicit description is
+`ring_criterion` in `Solution.lean`, by equations in a subring of `A` determined by its units.
+These equations express Čech cohomology, so this is a partial answer. There is no structural
+condition on `A` like seminormality for `j = 1`.
+
+`Statement` is an algebraic step. For a directed system of finite modules, a scalar kills the
+direct limit if and only if it kills the image of each module at some later stage.
+
+## The problem as posed
+
+Problem 39 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, 15 March 2021 (wording lightly edited):
+
+Let `A` be an affinoid algebra over a nonarchimedean field, and let `j` be a
+positive integer. Suppose that for `i = 1, …, j` the group `Hⁱ(Spa(A, A⁺), 𝒪⁺)`
+is killed by some topologically nilpotent unit of `A`. Can this condition be
+described ring-theoretically in terms of `A`?
+
+## What was known before
+
+For `j = 1` the condition is equivalent to `A` being seminormal (Kedlaya's
+comment); Hansen–Kedlaya, Theorem 10.3, prove this for reduced `A` in mixed
+characteristic. In characteristic zero, Torti, Theorem 1.2, shows that normal
+affinoids satisfy the condition for every `j`, extending Bartenwerfer's result
+for smooth ones.
+
+These are earlier results and comments, not claims of this file.
+-/
 
 @[expose] public section
 noncomputable section

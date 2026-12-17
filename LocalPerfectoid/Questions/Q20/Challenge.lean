@@ -56,10 +56,10 @@ theorem localize (hw : IsPseudoUniformizer (w : A)) :
       w hw.isTopologicallyNilpotent hw.isUnit
   refine IsLocalization.Away.mk _ (hw.isUnit.map (algebraMap A B)) ?_ ?_
   · intro b
-    obtain ⟨⟨_,n,rfl⟩, hn⟩ := (Algebra.IsIntegral.isIntegral (R := A) b
+    obtain ⟨⟨_, n, rfl⟩, hn⟩ := (Algebra.IsIntegral.isIntegral (R := A) b
       ).exists_multiple_integral_of_isLocalization (Submonoid.powers w) b
-    rw [Submonoid.smul_def,Algebra.smul_def,map_pow] at hn
-    refine ⟨n,⟨_,hn⟩,?_⟩
+    rw [Submonoid.smul_def, Algebra.smul_def, map_pow] at hn
+    refine ⟨n, ⟨_, hn⟩, ?_⟩
     exact mul_comm _ _
   · intro a b h
     exact ⟨0, congrArg (_ * ·) (Subtype.ext h)⟩
@@ -101,7 +101,8 @@ def SplitStatement : Prop :=
       ∀ (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w : A)),
         PerfectoidCompletion B w p hw
 
-/-- In all characteristics, every integral Swan-seminormal algebra has perfectoid uniform completion. -/
+/-- In all characteristics, every integral Swan-seminormal algebra has perfectoid uniform
+completion. -/
 def GeneralStatement : Prop :=
   ∀ (p : ℕ) [Fact p.Prime],
     ∀ (A : Type) [CommRing A] [UniformSpace A] [IsUniformAddGroup A]

@@ -32,6 +32,8 @@ public import LocalPerfectoid.Questions.Q39.GermMap
 public import LocalPerfectoid.Questions.Q39.Challenge
 public import LocalPerfectoid.Questions.Q39.ProductRefinement
 
+/-! # Problem 39: proofs of the statements in `Challenge.lean` -/
+
 public section
 namespace ScottishBook.Question39
 
@@ -60,13 +62,13 @@ theorem ring_criterion (j : ℕ) :
 theorem criterion_congr {B C : Type} [CommRing B] [CommRing C] (e : B ≃+* C) (j : ℕ) :
     Intrinsic.Criterion B j ↔ Intrinsic.Criterion C j := by
   constructor
-  · rintro ⟨R,hr,ht⟩
-    exact ⟨_,hr.map e,(Change.unitTest_iso e R j).mp ht⟩
-  rintro ⟨R,hr,ht⟩
-  exact ⟨_,hr.map e.symm,(Change.unitTest_iso e.symm R j).mp ht⟩
+  · rintro ⟨R, hr, ht⟩
+    exact ⟨_, hr.map e, (Change.unitTest_iso e R j).mp ht⟩
+  rintro ⟨R, hr, ht⟩
+  exact ⟨_, hr.map e.symm, (Change.unitTest_iso e.symm R j).mp ht⟩
 
 theorem intrinsic : IntrinsicStatement := by
-  refine ⟨Intrinsic.Criterion,fun e j ↦ criterion_congr e j,?_⟩
+  refine ⟨Intrinsic.Criterion, fun e j ↦ criterion_congr e j, ?_⟩
   intro K _ _ _ A _ _ _ _ _ hA S P hP j
   exact ring_criterion hA S P hP j
 

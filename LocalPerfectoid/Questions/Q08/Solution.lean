@@ -3,6 +3,8 @@ module
 public import LocalPerfectoid.Questions.Q08.Challenge
 public import LocalPerfectoid.Shared.OtherProblem8
 
+/-! # Problem 8: proofs of the statements in `Challenge.lean` -/
+
 @[expose] public section
 noncomputable section
 

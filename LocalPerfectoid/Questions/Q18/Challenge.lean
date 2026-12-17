@@ -61,11 +61,11 @@ def Statement : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
       [∀ i, NormedCommRing (A i)] [∀ i, IsTateRing (A i)] [∀ i, CompleteSpace (A i)]
       (σ : ∀ i j : ℕ, i ≤ j → A i →+* A j)
-      (hA : ∀ i, IsPowMul (‖·‖ : A i → ℝ))
+      (_hA : ∀ i, IsPowMul (‖·‖ : A i → ℝ))
       {B : Type} [NormedCommRing B] [IsTateRing B] [CompleteSpace B]
-      {K : Type} [Field K] (f : K →+* B) (ι : ∀ i, A i →+* B)
-      (hι : ∀ i, Isometry (ι i)) (hσ : ∀ i j h x, ι j (σ i j h x) = ι i x)
-      (hd : Dense (⋃ i, Set.range (ι i))),
+      {K : Type} [Field K] (_f : K →+* B) (ι : ∀ i, A i →+* B)
+      (_hι : ∀ i, Isometry (ι i)) (_hσ : ∀ i j h x, ι j (σ i j h x) = ι i x)
+      (_hd : Dense (⋃ i, Set.range (ι i))),
     IsPerfectoidTateRing p B ↔ TraceCriterion p A σ
 
 end ScottishBook.Question18

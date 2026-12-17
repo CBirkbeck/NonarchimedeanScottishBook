@@ -6,6 +6,8 @@ public import LocalPerfectoid.Questions.Q36.Density
 public import LocalPerfectoid.Questions.Q36.Proper
 public import LocalPerfectoid.Questions.Q36.Distance
 
+/-! # Problem 36: proofs of the statements in `Challenge.lean` -/
+
 @[expose] public section
 noncomputable section
 
@@ -16,7 +18,7 @@ namespace ScottishBook.Question36
 theorem solution : Statement := by
   intro p _
   obtain ⟨hex, h⟩ := LocalPerfectoid.ScottishBook.answers23_36 p
-  exact ⟨hex, fun E hE => (h E hE).2⟩
+  exact ⟨hex, fun E hE ↦ (h E hE).2⟩
 
 end ScottishBook.Question36
 end

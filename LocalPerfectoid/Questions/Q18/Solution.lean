@@ -34,6 +34,8 @@ public import LocalPerfectoid.Questions.Q18.EighteenTower
 public import LocalPerfectoid.Questions.Q18.EighteenMain
 public import LocalPerfectoid.Questions.Q18.EighteenEtale
 
+/-! # Problem 18: proofs of the statements in `Challenge.lean` -/
+
 @[expose] public section
 noncomputable section
 

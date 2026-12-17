@@ -12,6 +12,8 @@ public import LocalPerfectoid.Questions.Q11.RigidScalar
 public import LocalPerfectoid.Questions.Q11.RigidExtension
 public import LocalPerfectoid.Questions.Q11.RigidAffineBase
 
+/-! # Problem 11: proofs of the statements in `Challenge.lean` -/
+
 @[expose] public section
 noncomputable section
 universe u
@@ -32,16 +34,8 @@ private theorem baseChange_iff
     exact ⟨hc, hs, hu⟩
 
 theorem solution : Statement := by
-  unfold Statement
   obtain ⟨K, kf, ku, kc, L, lf, lu, lc, a, C, hK, hC, ho, hs, hL, hBC, hn⟩ :=
     ScottishEleven.problem11
-  letI := kf
-  letI := ku
-  letI := kc
-  letI := lf
-  letI := lu
-  letI := lc
-  letI := a
   refine ⟨K, kf, ku, kc, L, lf, lu, lc, a, C, hK, hC, ho, ?_, hL, hBC, hn⟩
   refine ⟨(baseChange_iff K L _).mp hs.1, ?_, ?_⟩
   · intro i

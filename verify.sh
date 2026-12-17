@@ -6,3 +6,4 @@ export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 lake env lean --version
 lake build LocalPerfectoid
 lake env lean Audit.lean
+lake lean NonVacuity.lean -- -DwarningAsError=true

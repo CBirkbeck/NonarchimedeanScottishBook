@@ -18,6 +18,8 @@ public import LocalPerfectoid.Questions.Q16.SixteenNextDescent
 public import LocalPerfectoid.Questions.Q16.Challenge
 public import LocalPerfectoid.Questions.Q16.SixteenMain
 
+/-! # Problem 16: proofs of the statements in `Challenge.lean` -/
+
 @[expose] public section
 noncomputable section
 
@@ -26,8 +28,13 @@ open Set Topology OnePoint ScottishSixteen
 
 namespace ScottishBook.Question16
 
-theorem solution : Statement.{u,v} := by
+theorem solution : Statement.{u, v} := by
   exact @ScottishSixteen.kernel_obstruction
+
+/-- Faithful actions of the group of order two, from `ActualAction.lean`. -/
+theorem quotientExamples : QuotientExamples := fun p _ ↦
+  ⟨ScottishSixteen.Support.Perf.Space.no_quotient p,
+    ScottishSixteen.Support.Perf.Space.categorical_only p⟩
 
 end ScottishBook.Question16
 end

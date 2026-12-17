@@ -4,6 +4,8 @@ public import LocalPerfectoid.Questions.Q17.Challenge
 public import LocalPerfectoid.Questions.Q17.OtherNoetherian
 public import LocalPerfectoid.Questions.Q17.OtherPerfectoid
 
+/-! # Problem 17: proofs of the statements in `Challenge.lean` -/
+
 @[expose] public section
 noncomputable section
 

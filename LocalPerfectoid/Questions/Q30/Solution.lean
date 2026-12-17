@@ -19,6 +19,8 @@ public import LocalPerfectoid.Questions.Q30.ThirtyNextDifference
 public import LocalPerfectoid.Questions.Q30.Challenge
 public import LocalPerfectoid.Questions.Q30.ThirtyDual
 
+/-! # Problem 30: proofs of the statements in `Challenge.lean` -/
+
 @[expose] public section
 noncomputable section
 
@@ -43,8 +45,8 @@ theorem counterexample : Counterexample := by
     Annulus.sheafy_every F (isRingOfIntegralElements_powerBoundedSubring _),
     IsHuberRing.nonempty_pairOfDefinition, Annulus.x F, Annulus.support F,
     Annulus.rank_one F, fun P ↦ ?_⟩
-  obtain ⟨hO,hS,hn⟩ := Annulus.analytic_stalk F P
-  refine ⟨hO,hn,hS,?_⟩
+  obtain ⟨hO, hS, hn⟩ := Annulus.analytic_stalk F P
+  refine ⟨hO, hn, hS, ?_⟩
   have hAp : ∀ ⦃a⦄, a ∈ powerBoundedSubring (Annulus.A F) → IsPowerBounded a :=
     fun _ hx ↦ mem_powerBoundedSubring.mp hx
   have : IsLocalRing (Annulus.GermRing F P hAp) := hS

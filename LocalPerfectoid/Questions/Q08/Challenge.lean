@@ -19,7 +19,8 @@ No bespoke proposition or project proof is imported.
 noncomputable section
 universe u v
 
-open CategoryTheory TopologicalSpace TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.ValuationSpectrum Opposite
+open CategoryTheory TopologicalSpace TauCeti.Huber TauCeti.Huber.PairOfDefinition
+  TauCeti.ValuationSpectrum Opposite
 
 namespace ScottishBook.Question08
 
@@ -27,7 +28,7 @@ namespace ScottishBook.Question08
 def Sheafiness : Prop :=
   ∀ {A : Type v} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
       [IsHuberRing A] {D B : Subring A}
-      (hD : IsRingOfIntegralElements D) (hB : IsRingOfIntegralElements B),
+      (_hD : IsRingOfIntegralElements D) (_hB : IsRingOfIntegralElements B),
     IsSheafyForEveryPresentation D ↔ IsSheafyForEveryPresentation B
 
 /-- Uniformity of every completed rational section is independent of the
@@ -36,7 +37,7 @@ def StableUniformity : Prop :=
   ∀ {A : Type v} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
       [IsHuberRing A] {D B : Subring A}
       (P Q : PairOfDefinition A)
-      (hD : IsRingOfIntegralElements D) (hB : IsRingOfIntegralElements B),
+      (_hD : IsRingOfIntegralElements D) (_hB : IsRingOfIntegralElements B),
     (∀ W ∈ spaRationalOpens D, IsUniform ((presentationLimitPresheaf P D).obj (op W))) ↔
     (∀ W ∈ spaRationalOpens B, IsUniform ((presentationLimitPresheaf Q B).obj (op W)))
 

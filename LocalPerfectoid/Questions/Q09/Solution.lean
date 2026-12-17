@@ -11,6 +11,8 @@ public import LocalPerfectoid.Questions.Q09.NineMain
 public import LocalPerfectoid.Questions.Q09.Descent
 public import LocalPerfectoid.Questions.Q09.SplittingCover
 
+/-! # Problem 9: proofs of the statements in `Challenge.lean` -/
+
 @[expose] public section
 noncomputable section
 

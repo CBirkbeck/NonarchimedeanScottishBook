@@ -76,7 +76,7 @@ variable (p : ℕ) [Fact p.Prime] (A : Type) [CommRing A] [TopologicalSpace A]
 
 /-- Restrict the given scalar map to the p-adic integers and power-bounded elements. -/
 def scalars5 : ℤ_[p] →+* powerBoundedSubring A :=
-  ((algebraMap ℚ_[p] A).comp (algebraMap ℤ_[p] ℚ_[p])).codRestrict _ fun z => by
+  ((algebraMap ℚ_[p] A).comp (algebraMap ℤ_[p] ℚ_[p])).codRestrict _ fun z ↦ by
     obtain ⟨π, hπ⟩ := IsTateRing.exists_isPseudoUniformizer (A := ℚ_[p])
     apply mem_powerBoundedSubring.mpr
     apply IsPowerBounded.map_of_isPseudoUniformizer hπ

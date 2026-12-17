@@ -15,11 +15,14 @@ public import LocalPerfectoid.Questions.Q32.Desc32Oka
 public import LocalPerfectoid.Questions.Q32.Desc32Affinoid
 public import LocalPerfectoid.Questions.Q32.IndWeier32Original
 
+/-! # Problem 32: proofs of the statements in `Challenge.lean` -/
+
 @[expose] public section
 noncomputable section
 
 open TauCeti TauCeti.Huber TauCeti.Perfectoid TauCeti.Huber.CompletedTensor
-open LocalPerfectoid.ScottishBook LocalPerfectoid.ScottishBook.Desc32 LocalPerfectoid.ScottishBook.Ind32
+open LocalPerfectoid.ScottishBook LocalPerfectoid.ScottishBook.Desc32
+  LocalPerfectoid.ScottishBook.Ind32
 
 namespace ScottishBook.Question32
 

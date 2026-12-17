@@ -7,7 +7,33 @@ public import TauCeti.RingTheory.WittVector.Complete
 public import TauCeti.RingTheory.Huber.Pair.Complete
 public import TauCeti.RingTheory.Perfectoid.PerfectRing
 
-/-! # Problem 33. Sheafiness of Witt vectors -/
+/-!
+# Problem 33: sheafiness of the Witt vectors of a perfectoid plus ring
+
+`Sheafiness` answers the problem. For a complete perfectoid Tate pair `(R, R⁺)` of characteristic
+`p` and any topologically nilpotent `x`, the ring `W(R⁺)` with the `(p, [x])`-adic topology is
+sheafy. `General` allows any perfect ring of characteristic `p` complete and separated for `(x)`
+in place of `R⁺`. `Completeness` says that `W(R⁺)` is complete and Hausdorff.
+
+`Statement` is the descent step. Sheafiness passes from `C` to `A` when a continuous ring map
+`A → C` has an additive `A`-linear retraction compatible with the topologies.
+
+## The problem as posed
+
+Problem 33 of Kedlaya's *Nonarchimedean Scottish Book*, proposed by Kiran
+Kedlaya, 7 July 2020 (wording lightly edited):
+
+Let `(R, R⁺)` be a perfectoid Huber pair in characteristic `p`. Equip `W(R⁺)` with the
+`(p, [x])`-adic topology for some topologically nilpotent unit `x` in `R`. Is `W(R⁺)` sheafy as a
+Huber ring?
+
+## What was known before
+
+This holds away from the zero locus of `(p, [x])`, by Kedlaya's comment. Liu
+(<https://arxiv.org/abs/2411.03573>), Theorem 1.1, answers the problem as posed.
+
+These are earlier results and comments, not claims of this file.
+-/
 
 @[expose] public section
 namespace ScottishBook.Question33

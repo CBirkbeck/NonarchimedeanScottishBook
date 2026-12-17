@@ -1,6 +1,8 @@
 # Problem 26 — Acyclicity without affinoidness
 
-**Status:** new counterexample.
+**Status:** new counterexample, using higher-rank points.
+
+The space is a quasicompact open in $\mathrm{Spa}(K,K^+)$ for a complete algebraically closed field $K$ of characteristic two. Its functions on every nonempty open are the constants $K$ and it has a single rank-one point. With $K^\circ$ in place of $K^+$ only that point remains, and it is affinoid. An example with $A^+=A^\circ$ on affinoid charts, where rank-one points control the geometry as in Liu’s rigid spaces, is not given here.
 
 A quasicompact nonaffinoid perfectoid space has acyclic locally finitely presented analytic modules. The core proof gives the stronger flasqueness result for every quasi-coherent analytic module.
 

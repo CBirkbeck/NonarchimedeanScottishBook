@@ -25,7 +25,8 @@ No project construction or cohomological proof is imported.
 noncomputable section
 universe u v
 
-open CategoryTheory TopologicalSpace TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.Perfectoid TauCeti.ValuationSpectrum
+open CategoryTheory TopologicalSpace TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition
+  TauCeti.Perfectoid TauCeti.ValuationSpectrum
 
 namespace ScottishBook.Question26
 
