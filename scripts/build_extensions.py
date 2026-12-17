@@ -24,17 +24,17 @@ base = "https://github.com/CBirkbeck/NonarchimedeanScottishBook/blob/research/sc
 notes = Path(__file__).resolve().parents[1] / "notes"
 items = [
     ("2Sheafy", "Perfectoid descent", "A stably uniform counterexample in mixed characteristic"),
-    ("7-37", "Noetherian rings of definition", "A nonreduced chart, regularity, universal catenarity and finite Frobenius"),
+    ("7-37", "Noetherian rings of definition", "A nonreduced chart, finite Frobenius and a Jacobian criterion"),
     ("9Tate", r"Finite \'etale maps", "Ascent and descent of stable uniformity on the analytic locus"),
     ("11Lean", "Classical rigid spaces", "A comparison with the strong G-topology"),
     ("16Sites", "Diamond atlases", r"Comparing the pro-\'{e}tale and v-sites"),
     ("18Beyond", "Local systems", r"Frame towers on the finite \'{e}tale site without a uniformity hypothesis"),
     ("20Adic", "Swan seminormalization", "Integral perfectoid completion in the presence of $p$-torsion"),
     ("22Integral", "Tilting", "The same generator bounds on the integral rings, tilts and Witt vectors"),
-    ("30Stalk", "A nonnoetherian stalk", "A one-dimensional Tate domain in each positive characteristic"),
+    ("30Stalk", "A nonnoetherian stalk", "The one-dimensional example and a uniform domain in characteristic two"),
     ("32Radii", "Arbitrary polyradii", "Sheafiness by scalar extension and descent"),
     ("36Parameters", "Endomorphisms", "A distance formula using additive polynomials"),
-    ("40GoodReduction", "Relative perfectoid towers", "Good reduction and split torus quotients with varying periods"),
+    ("40GoodReduction", "Relative perfectoid towers", "Mixed Raynaud extensions and elliptic schemes with changing reduction"),
 ]
 
 print(r"""
@@ -67,6 +67,9 @@ if standalone:
     items = items[:1]
 print(r"\begin{document}")
 if not standalone:
+    print(r"""
+\titleformat{\subsubsection}{\bfseries\color{ink}}{}{0pt}{}
+""")
     # Reuse the public table so the PDF and the repository give the same answers.
     repo = urljoin(base, "../")
     rows = []
@@ -130,10 +133,19 @@ for key, title, _ in items:
         print(r"\fancyhead[R]{\small\sffamily\color{sea}PROBLEMS 7 AND 37}")
     filename = "NoetherianVariants.md" if key == "7-37" else f"Problem{key}.md"
     body = (notes / filename).read_text()
+    if key == "30Stalk":
+        body += "\n\n" + (notes / "Problem30Uniform.md").read_text()
     body = re.sub(r"\]\(([^)]+)\)", lambda m: "](" + urljoin(base + filename, m[1]) + ")", body)
     latex = subprocess.check_output(
         ["pandoc", "--from=markdown-auto_identifiers", "--to=latex", "--wrap=none"],
         text=True, input=body)
+    if key == "30Stalk":
+        latex = latex.replace(r"\section{A uniform domain", r"\clearpage\section{A uniform domain")
+        latex = latex.replace(r"\subsection{9. Structure", r"\clearpage\subsection{9. Structure")
+    if key == "40GoodReduction":
+        latex = latex.replace(r"\subsection{A family where", r"\clearpage\subsection{A family where")
+        latex = latex.replace(r"\subsection{The multiplication tower of an elliptic scheme}",
+                              r"\clearpage\subsection{The multiplication tower of an elliptic scheme}")
     if key == "2Sheafy":
         latex = latex.replace("counterexample to perfectoid descent",
                               r"counterexample to\texorpdfstring{\\}{ }perfectoid descent")
@@ -142,6 +154,8 @@ for key, title, _ in items:
     # Permit line breaks inside qualified Lean declarations.
     latex = re.sub(r"\\texttt\{[^{}]+\}", lambda m: m[0].replace(".", r".\allowbreak{}")
                    .replace(r"\_", r"\_\allowbreak{}"), latex)
+    if key == "7-37":
+        latex = r"\begingroup\setlength{\parskip}{2pt}" + latex + r"\par\endgroup"
     if key == "16Sites":
         latex = r"\begingroup\small " + latex + r"\par\endgroup"
     print(latex)

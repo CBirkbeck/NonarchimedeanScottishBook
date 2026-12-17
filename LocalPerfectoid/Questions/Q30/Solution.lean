@@ -1,5 +1,10 @@
 module
 
+public import LocalPerfectoid.Questions.Q30.Saturated
+public import LocalPerfectoid.Questions.Q30.UniformExample
+public import LocalPerfectoid.Questions.Q30.Shifted
+public import LocalPerfectoid.Questions.Q30.Divisor
+public import LocalPerfectoid.Questions.Q30.QuadraticFactor
 public import LocalPerfectoid.Questions.Q30.UniformProjection
 public import LocalPerfectoid.Questions.Q30.OrdinaryStalk
 public import LocalPerfectoid.Questions.Q30.Ordinary

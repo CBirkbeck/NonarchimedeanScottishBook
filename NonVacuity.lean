@@ -494,7 +494,7 @@ theorem not_killedThrough_of_unbounded {A : Type} [NormedCommRing A] [IsUltramet
 
 end Question39
 
-/-! ## Question 40: both sufficient conditions hold for constant towers -/
+/-! ## Question 40: the sufficient conditions hold for constant towers -/
 
 example := ScottishForty.Monomial.perfectoid_of_supported p (RingHom.id ℂ_[p]) continuous_id
   (dense_univ.mono fun x _ ↦ ⟨1, fun _ ↦ x, fun _ ↦ 1, fun _ ↦ 1, fun _ ↦ .one, fun _ ↦ by
@@ -509,5 +509,15 @@ example := ScottishForty.GoodReduction.smooth_limit p (padicComplexPair p).plus
   (fun _ ↦ (padicComplexPair p).plus) (fun _ _ _ ↦ RingHom.id _) (fun _ _ _ _ ↦ rfl)
   (fun i x ↦ ⟨i, le_rfl, Subalgebra.algebraMap_mem _ x⟩) (fun _ ↦ inferInstance)
   (fun _ ↦ RingHom.FaithfullyFlat.of_bijective Function.bijective_id)
+
+theorem nodalCharts_self (R : Type) [CommRing R] : ScottishForty.NodalCharts R R :=
+  ⟨R, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, fun m hm ↦
+    ⟨1, fun h ↦ hm.ne_top ((Ideal.eq_top_iff_one m).mpr h), .inl inferInstance⟩⟩
+
+example := ScottishForty.GoodReduction.nodal_limit p (padicComplexPair p).plus
+  (fun _ ↦ (padicComplexPair p).plus)
+  (fun _ ↦ mem_nonZeroDivisors_of_ne_zero (by exact_mod_cast (Fact.out : p.Prime).ne_zero))
+  (fun _ ↦ nodalCharts_self _) (fun _ _ _ ↦ RingHom.id _) (fun _ _ _ _ ↦ rfl)
+  (fun i x ↦ ⟨i, le_rfl, Subalgebra.algebraMap_mem _ x⟩)
 
 end NonVacuity

@@ -1,6 +1,10 @@
 module
 
+public import LocalPerfectoid.Questions.Q40.RootParameter
+public import LocalPerfectoid.Questions.Q40.NodalLimit
 public import LocalPerfectoid.Questions.Q40.Supported
+public import LocalPerfectoid.Questions.Q40.MixedTower
+public import LocalPerfectoid.Questions.Q40.InvariantLimit
 public import LocalPerfectoid.Questions.Q40.SmoothLimit
 public import LocalPerfectoid.Questions.Q40.Challenge
 public import LocalPerfectoid.Questions.Q40.AdicTowerResults

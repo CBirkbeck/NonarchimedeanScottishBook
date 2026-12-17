@@ -1,5 +1,8 @@
 module
+public import LocalPerfectoid.Questions.Q37.GenericDerivative
 public import LocalPerfectoid.Questions.Q37.NonreducedCut
+public import LocalPerfectoid.Questions.Q37.FiniteFrobenius
+public import LocalPerfectoid.Questions.Q37.Horizontal
 
 public import LocalPerfectoid.Questions.Q37.Challenge
 public import LocalPerfectoid.Questions.Q37.ThirtySeven
