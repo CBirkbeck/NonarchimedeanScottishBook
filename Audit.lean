@@ -1995,3 +1995,21 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms LocalPerfectoid.ScottishBook.problem15_incomplete
 #print axioms LocalPerfectoid.ScottishBook.problem15_negative
 #print axioms ScottishBook.Question15.examples
+
+-- Problem 33
+#print axioms ScottishThirtyThree.plus_data
+#print axioms ScottishThirtyThree.witt_complete
+#print axioms ScottishThirtyThree.witt_topology
+#print axioms ScottishThirtyThree.cut_cover_inter
+#print axioms ScottishThirtyThree.Controlled.mul
+#print axioms ScottishThirtyThree.filtration
+#print axioms ScottishThirtyThree.continuous_localized
+#print axioms ScottishThirtyThree.chart_cover
+#print axioms ScottishThirtyThree.dense_fractions
+#print axioms ScottishThirtyThree.chart_comparison
+#print axioms ScottishThirtyThree.push_res
+#print axioms ScottishThirtyThree.pull_res
+#print axioms ScottishThirtyThree.sheafy_of_lifts
+#print axioms ScottishThirtyThree.sheafy_of_filtered_retraction
+#print axioms ScottishBook.Question33.solution
+#print axioms ScottishBook.Question33.completeness

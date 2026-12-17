@@ -1,6 +1,6 @@
 # Questions 1–40
 
-Every question has a directory. **Thirty-two questions have implemented results.** Thirty-one use the main Lean project and Question 7 retains its separately pinned upstream project. The other eight directories contain only a status README. Partial results are identified explicitly; a directory is not a claim that the full problem has been solved.
+Every question has a directory. **Thirty-three questions have implemented results.** Thirty-two use the main Lean project and Question 7 retains its separately pinned upstream project. The other seven directories contain only a status README. Partial results are identified explicitly; a directory is not a claim that the full problem has been solved.
 
 The new or scoped-result catalogue covers **1, 2, 5, 7, 9, 11, 16, 18, 20, 21, 22, 23, 25, 26, 28, 30, 32, 34, 35, 36, 37, 39 and 40**, with the scope and attribution recorded in each folder and [STATEMENTS.md](../../STATEMENTS.md). Question 7 is the existing Birkbeck–Torzewski solution. This classification distinguishes the repository's result catalogue from prior known answers and partial formalizations; it is not an independent priority claim.
 
@@ -48,7 +48,7 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [30](Q30/README.md) | A nonnoetherian analytic stalk on a strongly noetherian domain | New counterexample | [Challenge](Q30/Challenge.lean) · [Solution](Q30/Solution.lean) |
 | [31](Q31/README.md) | Problem 31 | Not formalized here | [Status](Q31/README.md) |
 | [32](Q32/README.md) | Sheafiness after perfectoid scalar extension | New/scoped result | [Challenge](Q32/Challenge.lean) · [Solution](Q32/Solution.lean) |
-| [33](Q33/README.md) | Problem 33 | Not formalized here | [Status](Q33/README.md) |
+| [33](Q33/README.md) | Sheafiness of Witt vectors | Partial, filtered descent and adic completeness | [Challenge](Q33/Challenge.lean) · [Solution](Q33/Solution.lean) |
 | [34](Q34/README.md) | Perfectoid completed fibres and a nonperfectoid total space | New/scoped result | [Challenge](Q34/Challenge.lean) · [Solution](Q34/Solution.lean) |
 | [35](Q35/README.md) | Failure of a stably uniform replacement | New/scoped result | [Challenge](Q35/Challenge.lean) · [Solution](Q35/Solution.lean) |
 | [36](Q36/README.md) | When an endomorphism is an automorphism | New/scoped result | [Challenge](Q36/Challenge.lean) · [Solution](Q36/Solution.lean) |

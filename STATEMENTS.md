@@ -287,3 +287,7 @@ For every complete Hausdorff sheafy Tate pair, the [finite-family theorem](Local
 ## 20. Collision approximation
 
 [TwentyCollision.lean](LocalPerfectoid/Questions/Q20/TwentyCollision.lean) proves the finite-tuple approximation step for the difference ideals in Section 6 of the general argument. The ideal hypotheses are explicit. Their analytic proof and the subsequent perfectoidization argument are in the research note, so this lemma does not complete the mixed-characteristic Lean proof.
+
+## 33. Sheafiness of Witt vectors
+
+Sheafiness descends to a complete adic ring from a sheafy Tate ring admitting a module retraction with a bounded shift in the defining filtrations. The proof allows extra numerators and higher-rank valuations. The Witt ring in Problem 33 is complete and separated in its specified topology. The construction of the auxiliary perfectoid ring is in progress. See the [independent statements](LocalPerfectoid/Questions/Q33/Challenge.lean), [Lean results](LocalPerfectoid/Questions/Q33/Solution.lean) and [mathematical proof](notes/Problem33.md).

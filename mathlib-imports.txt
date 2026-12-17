@@ -89,6 +89,7 @@ Mathlib.Algebra.CharP.Invertible
 Mathlib.Algebra.CharP.Lemmas
 Mathlib.Algebra.CharP.Quotient
 Mathlib.Algebra.CharP.Reduced
+Mathlib.Algebra.CharP.Subring
 Mathlib.Algebra.CharP.Two
 Mathlib.Algebra.CharZero.Defs
 Mathlib.Algebra.Colimit.Module

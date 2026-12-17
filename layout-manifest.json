@@ -2741,6 +2741,38 @@
         "AnyRadius"
       ]
     },
+    "33": {
+      "number": 33,
+      "title": "Sheafiness of Witt vectors",
+      "status": "partial",
+      "scope": "Sheafiness descends to a complete adic ring from a sheafy Tate ring admitting a module retraction with a bounded shift in the defining filtrations. The proof allows extra numerators and higher-rank valuations. The Witt ring in Problem 33 is complete and separated in its specified topology. The construction of the auxiliary perfectoid ring is in progress.",
+      "challenge": "LocalPerfectoid/Questions/Q33/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q33/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q33/Descent.lean",
+        "LocalPerfectoid/Questions/Q33/Natural.lean",
+        "LocalPerfectoid/Questions/Q33/Local.lean",
+        "LocalPerfectoid/Questions/Q33/Mapping.lean",
+        "LocalPerfectoid/Questions/Q33/Coords.lean",
+        "LocalPerfectoid/Questions/Q33/Lift.lean",
+        "LocalPerfectoid/Questions/Q33/Chart.lean",
+        "LocalPerfectoid/Questions/Q33/Cover.lean",
+        "LocalPerfectoid/Questions/Q33/Cut.lean",
+        "LocalPerfectoid/Questions/Q33/Filtration.lean",
+        "LocalPerfectoid/Questions/Q33/Sheaf.lean",
+        "LocalPerfectoid/Questions/Q33/Glue.lean",
+        "LocalPerfectoid/Questions/Q33/Retract.lean",
+        "LocalPerfectoid/Questions/Q33/Complete.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question33.solution",
+        "ScottishBook.Question33.completeness"
+      ],
+      "targets": [
+        "Statement",
+        "Completeness"
+      ]
+    },
     "34": {
       "number": 34,
       "title": "Perfectoid completed fibres and a nonperfectoid total space",
