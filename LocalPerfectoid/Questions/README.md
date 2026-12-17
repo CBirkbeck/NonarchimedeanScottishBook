@@ -1,14 +1,14 @@
 # Questions 1–40
 
-Every question has a directory. **Thirty-three questions have implemented results.** Thirty-two use the main Lean project and Question 7 retains its separately pinned upstream project. The other seven directories contain only a status README. Partial results are identified explicitly; a directory is not a claim that the full problem has been solved.
+Every question has a directory. **Thirty-four questions have implemented results.** Thirty-three use the main Lean project and Question 7 retains its separately pinned upstream project. The other six directories contain only a status README. Partial results are identified explicitly; a directory is not a claim that the full problem has been solved.
 
-The new or scoped-result catalogue covers **1, 2, 5, 7, 9, 11, 15, 16, 18, 20, 21, 22, 23, 25, 26, 28, 30, 32, 33, 34, 35, 36, 37, 39 and 40**, with the scope and attribution recorded in each folder and [STATEMENTS.md](../../STATEMENTS.md). Question 7 is the existing Birkbeck–Torzewski solution. This classification distinguishes the repository's result catalogue from prior known answers and partial formalizations; it is not an independent priority claim.
+The new or scoped-result catalogue covers **1, 2, 5, 7, 9, 11, 15, 16, 18, 20, 21, 22, 23, 25, 26, 27, 28, 30, 32, 33, 34, 35, 36, 37, 39 and 40**, with the scope and attribution recorded in each folder and [STATEMENTS.md](../../STATEMENTS.md). Question 7 is the existing Birkbeck–Torzewski solution. This classification distinguishes the repository's result catalogue from prior known answers and partial formalizations; it is not an independent priority claim.
 
 See [the scoped criteria for 16 and 18, the completion theorems for 20, and solutions to 21, 25, 30 and 39](../../notes/SevenQuestions.md) for exact scope, proofs and outstanding comparisons.
 
 ## How to read a question
 
-For each main-project question, `Challenge.lean` writes out the quantified claim and defines its problem-specific predicates and constructions in the same file. Standard Mathlib and Tau Ceti concepts are imported and explained where needed. Thirty challenges use only those upstream libraries. Question 25 imports its point-field construction. Question 11 retains its existing chart type and scalar-extension map, with the chart fields and the mathematical predicates visible in the challenge. `Solution.lean` proves the stated claim using the existing theorems. The challenge does not import its final proof module or any new question solution wrapper. Question 7 contains the full pinned upstream Comparator challenge, checked against its original text by the separate audit.
+For each main-project question, `Challenge.lean` writes out the quantified claim and defines its problem-specific predicates and constructions in the same file. Standard Mathlib and Tau Ceti concepts are imported and explained where needed. Thirty-one challenges use only those upstream libraries. Question 25 imports its point-field construction. Question 11 retains its existing chart type and scalar-extension map, with the chart fields and the mathematical predicates visible in the challenge. `Solution.lean` proves the stated claim using the existing theorems. The challenge does not import its final proof module or any new question solution wrapper. Question 7 contains the full pinned upstream Comparator challenge, checked against its original text by the separate audit.
 
 Question-specific proof modules live in the corresponding question folder. Modules used by more than one implemented question live in [Shared](../Shared/README.md). The [layout manifest](../../layout-manifest.json) gives the complete path mapping. The original namespaces and theorem names are retained.
 
@@ -42,7 +42,7 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [24](Q24/README.md) | Nonflat perfectoid rational localization | Known answer or strengthened example | [Challenge](Q24/Challenge.lean) · [Solution](Q24/Solution.lean) |
 | [25](Q25/README.md) | Perfectoid dynamical towers | New/scoped criterion | [Challenge](Q25/Challenge.lean) · [Solution](Q25/Solution.lean) |
 | [26](Q26/README.md) | Acyclicity without affinoidness | New/scoped result | [Challenge](Q26/Challenge.lean) · [Solution](Q26/Solution.lean) |
-| [27](Q27/README.md) | Problem 27 | Not formalized here | [Status](Q27/README.md) |
+| [27](Q27/README.md) | Unbounded integral cohomology | Negative even for seminormal Tate rings | [Challenge](Q27/Challenge.lean) · [Solution](Q27/Solution.lean) |
 | [28](Q28/README.md) | A strict multiplier vanishing on a rational open | New/scoped result | [Challenge](Q28/Challenge.lean) · [Solution](Q28/Solution.lean) |
 | [29](Q29/README.md) | Problem 29 | Not formalized here | [Status](Q29/README.md) |
 | [30](Q30/README.md) | A nonnoetherian analytic stalk on a strongly noetherian domain | New counterexample | [Challenge](Q30/Challenge.lean) · [Solution](Q30/Solution.lean) |

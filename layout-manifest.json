@@ -2600,6 +2600,49 @@
         "Statement"
       ]
     },
+    "27": {
+      "number": 27,
+      "title": "Unbounded integral cohomology for a seminormal Tate ring",
+      "status": "negative answer to the seminormal variant",
+      "scope": "Over every complete nontrivially valued nonarchimedean field there is a complete reduced Swan-seminormal stably uniform Tate algebra with unbounded torsion in H¹ of the integral structure sheaf for the maximal plus ring. Every integral element invertible in the analytic ring acts nontrivially. The example is nonnoetherian.",
+      "challenge": "LocalPerfectoid/Questions/Q27/Challenge.lean",
+      "solution": "LocalPerfectoid/Questions/Q27/Solution.lean",
+      "proof_modules": [
+        "LocalPerfectoid/Questions/Q27/Data.lean",
+        "LocalPerfectoid/Questions/Q27/PairStable.lean",
+        "LocalPerfectoid/Questions/Q27/PairReduced.lean",
+        "LocalPerfectoid/Questions/Q27/Integral.lean",
+        "LocalPerfectoid/Questions/Q27/Unbounded.lean",
+        "LocalPerfectoid/Questions/Q27/Approximation.lean",
+        "LocalPerfectoid/Questions/Q27/Cocycle.lean",
+        "LocalPerfectoid/Questions/Q27/Cover.lean",
+        "LocalPerfectoid/Questions/Q27/Geometry.lean",
+        "LocalPerfectoid/Questions/Q27/Cohomology.lean",
+        "LocalPerfectoid/Questions/Q27/Sections.lean",
+        "LocalPerfectoid/Questions/Q27/Boundary.lean",
+        "LocalPerfectoid/Questions/Q27/Seq.lean",
+        "LocalPerfectoid/Questions/Q27/Single.lean",
+        "LocalPerfectoid/Questions/Q27/Tail.lean",
+        "LocalPerfectoid/Questions/Q27/Dominant.lean",
+        "LocalPerfectoid/Questions/Q27/Swan.lean",
+        "LocalPerfectoid/Questions/Q27/ChartBound.lean",
+        "LocalPerfectoid/Questions/Q27/Stable.lean",
+        "LocalPerfectoid/Questions/Q27/Noetherian.lean",
+        "LocalPerfectoid/Questions/Q27/SingleObstruction.lean",
+        "LocalPerfectoid/Questions/Q27/Pair.lean",
+        "LocalPerfectoid/Questions/Q27/PairBound.lean",
+        "LocalPerfectoid/Questions/Q27/PairAffine.lean",
+        "LocalPerfectoid/Questions/Q27/BranchReduced.lean",
+        "LocalPerfectoid/Questions/Q27/BranchFlat.lean",
+        "LocalPerfectoid/Questions/Q27/StableFraction.lean"
+      ],
+      "solution_declarations": [
+        "ScottishBook.Question27.solution"
+      ],
+      "targets": [
+        "Statement"
+      ]
+    },
     "28": {
       "number": 28,
       "title": "A strict multiplier vanishing on a rational open",

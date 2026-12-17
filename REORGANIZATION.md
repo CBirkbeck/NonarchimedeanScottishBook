@@ -1,9 +1,9 @@
 # Question-oriented source layout
 
 The [question index](LocalPerfectoid/Questions/README.md) provides a directory for
-every question from 1 to 40. Thirty-three questions have implemented results.
-Thirty-two use the parent Lean project and Question 7 preserves its independent
-upstream project. Seven README-only directories identify questions without
+every question from 1 to 40. Thirty-four questions have implemented results.
+Thirty-three use the parent Lean project and Question 7 preserves its independent
+upstream project. Six README-only directories identify questions without
 formalized challenge or solution files. The index distinguishes scoped new
 results, known answers and partial results.
 
@@ -42,7 +42,7 @@ original proofs, then proves a named comparison in `ScottishBook.QuestionNN`.
 
 The original targets keep their source hypotheses. Additional targets record extensions. For instance, Question 20 retains the characteristic-$p$ and split-equation statements alongside the general uniform completion theorem. Question 30 includes both the derivation criterion and an unconditional strongly noetherian example. The [statement review](STATEMENTS.md) explains the precise scope of each comparison.
 
-Thirty main challenges import only Mathlib and Tau Ceti. Question 25 imports
+Thirty-one main challenges import only Mathlib and Tau Ceti. Question 25 imports
 its point-field construction. Question 11
 retains the existing nominal chart type and its selected scalar-extension map;
 the chart's fields are reproduced visibly, and all of its mathematical
