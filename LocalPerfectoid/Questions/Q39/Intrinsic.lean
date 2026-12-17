@@ -46,9 +46,11 @@ theorem ignored {π : projected e he} (hπ : IsUnit (π : B))
     rw [Subring.coe_pow,mul_assoc, (hπ.pow n).val_inv_mul,mul_one]
   rw [hr,mul_smul,hn,smul_zero]
 
-include hp hB in
-theorem model_test (j : ℕ) : Change.UnitTest O j ↔ Change.UnitTest (projected e he) j := by
-  have : IsTateRing B := IsTateRing.of_normedAlgebra K B
+omit [CompleteSpace B] [NormedAlgebra K B] [IsHuberRing B] in
+theorem model_test_of_vanishing [IsTateRing B]
+    (hvans : ∀ {π : O}, IsUnit (π : B) → ∀ {α : Type} [Fintype α] [Nonempty α]
+      {f : α → O}, Admissible f π → ∀ {k : ℕ} (z : H f k), e • z = 0)
+    (j : ℕ) : Change.UnitTest O j ↔ Change.UnitTest (projected e he) j := by
   let R := projected e he
   let E : R := ⟨e.val,le_projected e he e.property⟩
   have ho := isOpen_powerBoundedSubring B
@@ -79,9 +81,15 @@ theorem model_test (j : ℕ) : Change.UnitTest O j ↔ Change.UnitTest (projecte
   refine ⟨n,?_⟩
   intro α _ _ f hf k x
   obtain ⟨β,hβ,hne,h,hd,hz⟩ := hh f hf k x
-  rw [mul_smul,sub_smul,one_smul,Isolated.annihilates hB hπ.isUnit hf e
-    (fun p h ↦ (hp p h).2),sub_zero] at hz
+  rw [mul_smul,sub_smul,one_smul,hvans hπ.isUnit hf,sub_zero] at hz
   exact ⟨β,hβ,hne,h,hd,hz⟩
+
+omit [IsHuberRing B] in
+include hp hB in
+theorem model_test (j : ℕ) : Change.UnitTest O j ↔ Change.UnitTest (projected e he) j := by
+  have : IsTateRing B := IsTateRing.of_normedAlgebra K B
+  exact model_test_of_vanishing e he (fun {π} hπ {α} _ _ {f} hf {k} z ↦
+    Isolated.annihilates hB hπ hf e (fun p h ↦ (hp p h).2) z) j
 
 include hB in
 /-- The unit test can be recovered from the abstract ring even if the

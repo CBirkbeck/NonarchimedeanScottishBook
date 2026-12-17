@@ -262,6 +262,8 @@ For any finite strict presentation there is a [finite coordinate test](notes/Pro
 
 ## 39. An intrinsic criterion and simultaneous equations for integral adic cohomology
 
+[The arbitrary-radius theorem](LocalPerfectoid/Questions/Q39/RadiusIntrinsic.lean) proves the same abstract-ring criterion for continuous Banach quotients at any positive real polyradii. It includes nonreduced algebras and isolated field components. The [proof](notes/Problem39Radii.md#the-intrinsic-unit-test-at-arbitrary-positive-real-radii) uses a finite family of multiplicative norms on each domain component and lifts approximate idempotents. The intrinsic finite-family version also has both denominators one.
+
 For [arbitrary positive polyradii](notes/Problem39Radii.md), [radius_equations](LocalPerfectoid/Questions/Q39/RadiusEquations.lean) proves the simultaneous denominator-one criterion in any open bounded subring. The field need only be complete, nontrivially valued and nonarchimedean. The result includes singular and nonreduced algebras. One auxiliary list works for all cycles and all requested degrees for a given source list.
 
 For every complete Hausdorff sheafy Tate pair, the [finite-family theorem](LocalPerfectoid/Questions/Q39/AdicFinite.lean) gives a denominator-one test in any open subring of power-bounded elements. Here the auxiliary list can depend on a specified finite family of cycles. No coherence assumption is needed.

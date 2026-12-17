@@ -1711,6 +1711,17 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishBook.Question39.finite_equations
 #print axioms ScottishBook.Question39.unit_test
 #print axioms ScottishBook.Question39.radius_equations
+#print axioms ScottishBook.Question39.radius_intrinsic
+#print axioms ScottishBook.Question39.radius_intrinsic_finite
+#print axioms ScottishThirtyNine.Charts.Intrinsic.powerBounded_iff_minimal
+#print axioms ScottishThirtyNine.Charts.Intrinsic.radius_closed
+#print axioms ScottishThirtyNine.Charts.Intrinsic.projected_model_of_unitBound
+#print axioms ScottishThirtyNine.Charts.Intrinsic.Boundary.finite_norms
+#print axioms ScottishThirtyNine.Charts.Intrinsic.Boundary.strict_spectrum
+#print axioms ScottishThirtyNine.Charts.Intrinsic.radius_boundary
+#print axioms ScottishThirtyNine.Charts.Intrinsic.radius_unitBound_iff
+#print axioms ScottishThirtyNine.Charts.Intrinsic.radius_field
+#print axioms ScottishThirtyNine.Charts.Isolated.FieldComponent.annihilates
 #print axioms ScottishThirtyNine.Charts.point_iff_finite_equations
 #print axioms ScottishThirtyNine.Charts.power_iff_finite_equations
 #print axioms ScottishThirtyNine.Charts.pair_iff_unitFiniteEquations

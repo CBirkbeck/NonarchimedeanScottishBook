@@ -31,6 +31,15 @@ Both exponents are one. In characteristic two, alternation includes
 vanishing at repeated indices. See [the formal definition](../LocalPerfectoid/Questions/Q39/PlusCriterion.lean).
 Neither list has a prescribed length.
 
+There is also an intrinsic test using **only the abstract ring B and j**.
+In [RadiusIntrinsic.lean](../LocalPerfectoid/Questions/Q39/RadiusIntrinsic.lean),
+`radius_intrinsic` uses the same criterion as in the
+[strict case](Problem39Intrinsic.md), and `radius_intrinsic_finite` uses
+the finite-family equations at denominator one in the subring recovered
+from B by the unit test. These criteria are preserved by every abstract
+ring isomorphism. The recovered ring can be unbounded, so we treat the
+isolated components separately.
+
 ## Reduction to a coherent ring after scalar extension
 
 Use the [weighted series construction](Problem32Radii.md) over a
@@ -149,3 +158,120 @@ For a complete Hausdorff Tate ring B with open subring R of power-bounded elemen
 To forget the chosen pseudouniformizer, let g and h generate the unit ideal in B and let the single scalar w be any element of R invertible in B. The condition only uses the inclusion R ⊂ B. By `pair_iff_unitFiniteEquations`, for a complete Hausdorff sheafy Tate pair, this test can be written in any open subring of power-bounded elements, including the given plus ring. The scalar is common to all lists and cycles. There is no coherence, strong noetherianity, or affinoid presentation hypothesis.
 
 For a possibly nonreduced Tate affinoid B over a complete nontrivially valued nonarchimedean field, use the previously constructed subring `Intrinsic.Model` of B. The model is open and is determined by the abstract ring. Its isolated field components may contain unbounded elements, so the reduction to this model uses the earlier intrinsic comparison first. Then `Intrinsic.criterion_iff_finite` replaces the arbitrary-denominator test within the model by the finite-family equations at exponent one. The resulting `Intrinsic.FiniteCriterion` is invariant under arbitrary abstract ring isomorphisms even without topologies, by transporting the source cycles backwards and the primitives forwards. `Intrinsic.bounded_iff_finite` identifies it with bounded integral cohomology on the affinoid.
+
+### The intrinsic unit test at arbitrary positive real radii
+
+Let \(B\) be a Banach quotient of a weighted polydisc over a complete
+nontrivially valued nonarchimedean field \(K\). We use a continuous
+surjection of Banach algebras, allowing any positive real polyradius.
+Suppose here that \(B\) is a domain.
+
+**Finite boundary.** There is a finite nonempty set \(V\) of
+multiplicative nonarchimedean norms on \(B\) such that
+\[
+ x\in B^\circ\iff (\forall v\in V)\ v(x)\leq 1,\qquad
+ x\in B^{\circ\circ}\iff (\forall v\in V)\ v(x)<1.
+\]
+To see this, first consider a strict affinoid domain \(D\) over a field
+\(L\) as above. Choose a finite injective Noether normalization from a
+Tate algebra \(T\) to \(D\). For \(F=\operatorname{Frac}(T)\) with
+its Gauss norm and \(E=\operatorname{Frac}(D)\), the minimal polynomial
+formula for the supremum seminorm on \(D\) gives the spectral norm of
+\(E/F\). Indeed the coefficients over \(T\) give the same minimal
+polynomial over \(F\) by integral closedness of \(T\), and the Gauss
+norm computes their supremum norms.
+
+The field \(F\) may be incomplete. Embed a finite normal closure of
+\(E/F\) in an algebraic closure of the completion of \(F\). Pull back
+the multiplicative spectral norm over this complete field, conjugate
+by all automorphisms of the normal closure over \(F\), and restrict
+to \(E\). The maximum of this finite nonempty family gives the
+spectral norm by the spectral norm formula for finite normal extensions.
+This works in the inseparable case too.
+
+For an arbitrary nonzero strict affinoid, take the union of these
+families over its minimal prime quotients. The maximum computes the
+supremum seminorm, and each seminorm is nonzero on every regular
+element. Now apply this to the strict Laurent extension of \(B\)
+used in Problem 32. The constant inclusion preserves regular elements
+by multiplication on coefficients. The inclusion is isometric, so
+it preserves and reflects boundedness of the sequence of powers
+and convergence of this sequence to zero. Pullback gives the asserted
+family, even when the Laurent extension has several minimal primes.
+
+**Separation.** Suppose \(1-z\) is invertible in \(B\), no member
+of \(V\) takes value one at \(z\), and \(v(z)>1\) somewhere. Write
+\(a=(1-z)^{-1}\). Since \(a-1=za\), ultrametricity gives
+\[
+ (v(a),v(a-1))=
+ \begin{cases}(1,v(z))&v(z)<1,\\(1/v(z),1)&v(z)>1.\end{cases}
+\]
+Thus \(a\) is power bounded and \(a^2-a\) is topologically nilpotent.
+The Henselian pair \((B^\circ,B^{\circ\circ})\) lifts this approximate
+idempotent to an idempotent of \(B^\circ\). It is zero or one since
+\(B\) is a domain, and the second option is excluded at the given
+exterior value. Hence \(a\) is topologically nilpotent and \(v(z)>1\)
+everywhere. Also \(1-a\) is a unit, so \(z\) is a unit.
+
+**Application.** Let \(N=|V|\). Fix a nonzero topologically nilpotent
+element \(c\). If some \(v(x)>1\), then for any unit \(b\) one can
+choose \(m>0\) so large that
+\(v(c^{i+1}b x^m)>1\) for all \(0\leq i\leq N\). For each
+\(w\in V\) the sequence of values at these elements is strictly
+decreasing, so for some \(i\) no member of \(V\) takes value one.
+
+When \(B\) is not a field, choose \(c\) to be a nonzero nonunit
+scaled by a power of a pseudo-uniformizer. If the algebraic test
+`UnitBound x` holds, use the unit \(b\) it provides for the finite
+list \(c,c^2,\ldots,c^{N+1}\). The chosen \(z=c^{i+1}b x^m\)
+has invertible complement. Separation forces \(z\) to be a unit, a
+contradiction. Conversely, for power-bounded \(x\), rescale any finite
+list by a sufficiently high power of a pseudo-uniformizer to make each
+entry topologically nilpotent. This remains true after multiplication by
+any positive power of \(x\), proving the test.
+
+When \(B\) is a field, take \(c\) to be a pseudo-uniformizer and
+\(b=1\). The chosen \(z\) differs from one, so separation applies
+again. It follows that \(w(x)>1\) for every \(w\in V\) whenever this
+holds at a single member. Hence any member of \(V\) alone detects
+power boundedness. This also covers affinoid fields of non-strict
+radius which need not be finite over \(K\).
+
+The checked statements are `Intrinsic.radius_boundary`,
+`Intrinsic.radius_unitBound_iff`, and `Intrinsic.radius_field`.
+
+### Minimal components, including nilpotent thickenings
+
+For any noetherian Tate ring B, an element x is power-bounded precisely when all its images in the minimal prime quotients are. The argument in `Intrinsic.powerBounded_iff_minimal` does not require closed ideals, separatedness or completeness.
+
+Say that x has bounded representatives modulo I if xⁿ ≡ yₙ mod I for a bounded sequence y. Power-boundedness in B/I gives such representatives by scaling the powers into the open image of one ring of definition, and then dividing back by the fixed unit. Suppose we have bounded representatives y modulo I and z modulo J. Put δₙ = x yₙ − yₙ₊₁ in I. Modulo IJ one has
+
+    (xⁿ⁺¹ − yₙ₊₁) xᵐ ≡ (xⁿ − yₙ) xᵐ⁺¹ + δₙ zₘ.
+
+At n = 0 the initial term is represented by (1 − y₀)zₘ. The additive subgroup generated by all these initial terms and correction terms is bounded, by nonarchimedeanity. Taking m = 0 and adding back yₙ gives bounded representatives modulo IJ. The product of the finitely many minimal primes lies in the nilradical, hence a power of that product is zero. Repeated application gives the result.
+
+For a continuous Banach quotient of a polydisc of any positive radii, every ideal is closed by pulling it back to the polydisc and using the open mapping theorem. The quotient presentation has the same radii. Its quotient norm induces the quotient topology definitionally. `projected_model_of_unitBound` now reduces the intrinsic-model theorem to the unit-bound test on nonfield minimal components, with no restriction on the nilpotents of B.
+
+### Isolated field components
+
+Let e be the idempotent supported precisely on the maximal minimal
+primes. On the projected ring, where eB is unconstrained, multiplication
+by e kills positive chart cohomology by individual power torsion.
+On the power-bounded ring the same vanishing needs proof. For each
+isolated component select the norm provided by the field case. On
+that field take a list member of maximum norm. Its value is nonzero
+by admissibility. Insertion at that index contracts the numerator
+complex after multiplication by the corresponding denominator.
+The coefficient needed to divide out this denominator can be chosen
+on the given component, vanishing on all other minimal components.
+After multiplication by a word of the required length it is power
+bounded by maximality and the minimal-component criterion.
+
+Subtract this contribution and repeat over the finite support. The
+remainder vanishes on every minimal component and hence remains power
+bounded after division by any ambient unit. The level annihilator
+therefore kills its contribution. This argument in
+[FieldSupport.lean](../LocalPerfectoid/Questions/Q39/FieldSupport.lean)
+handles nilpotents without a reduction step on the adic space.
+The two models now give the same test by the change-of-model argument
+in [Intrinsic.lean](../LocalPerfectoid/Questions/Q39/Intrinsic.lean).
