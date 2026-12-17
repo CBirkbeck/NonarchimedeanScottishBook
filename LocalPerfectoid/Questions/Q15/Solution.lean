@@ -1,6 +1,6 @@
 module
 public import LocalPerfectoid.Questions.Q15.Challenge
-public import LocalPerfectoid.Questions.Q15.Classification
+public import LocalPerfectoid.Questions.Q15.Examples
 
 /-! # Coherence of Witt vectors over a valuation ring -/
 
@@ -12,5 +12,9 @@ theorem solution : Statement :=
 
 theorem classification : Classification :=
   fun p _ V _ _ _ _ _ ↦ LocalPerfectoid.ScottishBook.problem15_classification p V
+
+theorem examples : Examples :=
+  fun p _ ↦ ⟨LocalPerfectoid.ScottishBook.problem15_negative p,
+    LocalPerfectoid.ScottishBook.problem15_incomplete p⟩
 
 end ScottishBook.Question15

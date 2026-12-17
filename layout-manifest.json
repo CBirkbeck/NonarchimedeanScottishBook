@@ -1188,10 +1188,11 @@
       "number": 15,
       "title": "Coherence of Witt vectors",
       "status": "classification",
-      "scope": "For any perfect nonfield valuation domain of characteristic p the Witt ring is coherent exactly when the valuation is given by a real norm with all positive real values and the metric completion of the fraction field is spherically complete. This includes incomplete valuation fields. Higher rank and every proper real value subgroup give noncoherence.",
+      "scope": "For any perfect nonfield valuation domain of characteristic p the Witt ring is coherent exactly when the valuation is given by a real norm with all positive real values and the metric completion of the fraction field is spherically complete. This includes incomplete valuation fields. Higher rank and every proper real value subgroup give noncoherence. For each prime there are explicit countable negative examples and incomplete positive examples.",
       "challenge": "LocalPerfectoid/Questions/Q15/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q15/Solution.lean",
       "proof_modules": [
+        "LocalPerfectoid/Questions/Q15/Examples.lean",
         "LocalPerfectoid/Questions/Q15/Classification.lean",
         "LocalPerfectoid/Questions/Q15/Positive.lean",
         "LocalPerfectoid/Questions/Q15/Chains.lean",
@@ -1228,15 +1229,27 @@
         "LocalPerfectoid/Questions/Q15/RealField.lean",
         "LocalPerfectoid/Questions/Q15/Gauss.lean",
         "LocalPerfectoid/Questions/Q15/CommonMultiples.lean",
-        "LocalPerfectoid/Questions/Q15/FullValue.lean"
+        "LocalPerfectoid/Questions/Q15/FullValue.lean",
+        "LocalPerfectoid/Questions/Q15/Incomplete.lean",
+        "LocalPerfectoid/Questions/Q15/DenseTransfer.lean",
+        "LocalPerfectoid/Questions/Q15/SmallCounterexample.lean",
+        "LocalPerfectoid/Questions/Q15/HahnGap.lean",
+        "LocalPerfectoid/Questions/Q15/HahnRoot.lean",
+        "LocalPerfectoid/Questions/Q15/HahnDense.lean",
+        "LocalPerfectoid/Questions/Q15/HahnExample.lean",
+        "LocalPerfectoid/Questions/Q15/HahnPerfect.lean",
+        "LocalPerfectoid/Questions/Q15/HahnApprox.lean",
+        "LocalPerfectoid/Questions/Q15/HahnBall.lean"
       ],
       "solution_declarations": [
         "ScottishBook.Question15.solution",
-        "ScottishBook.Question15.classification"
+        "ScottishBook.Question15.classification",
+        "ScottishBook.Question15.examples"
       ],
       "targets": [
         "Statement",
-        "Classification"
+        "Classification",
+        "Examples"
       ]
     },
     "16": {

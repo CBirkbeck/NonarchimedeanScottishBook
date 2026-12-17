@@ -34,4 +34,17 @@ def Classification : Prop :=
         (∀ x : K, ‖x‖ ≤ 1 ↔ ∃ v : V, algebraMap V K v = x) ∧
         (∀ r : ℝ, 0 < r → ∃ x : K, ‖x‖ = r) ∧ SphericallyCompleteSpace (Completion K))
 
+open scoped NormedField Valued in
+def Examples : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime],
+    (∃ (V : Type) (_ : CommRing V) (_ : IsDomain V) (_ : ValuationRing V)
+        (_ : CharP V p) (_ : PerfectRing V p) (_ : Countable V),
+      ¬IsField V ∧ ¬IsCoherentRing (WittVector p V)) ∧
+    (∃ (K : Type) (_ : NontriviallyNormedField K) (_ : IsUltrametricDist K)
+          (_ : CharP K p) (_ : PerfectRing K p) (_ : CharP (Valued.integer K) p)
+          (_ : PerfectRing (Valued.integer K) p),
+        ¬CompleteSpace K ∧ SphericallyCompleteSpace (Completion K) ∧
+        (∀ r : ℝ, 0 < r → ∃ x : K, ‖x‖ = r) ∧ ¬IsField (Valued.integer K) ∧
+        IsCoherentRing (WittVector p (Valued.integer K)))
+
 end ScottishBook.Question15

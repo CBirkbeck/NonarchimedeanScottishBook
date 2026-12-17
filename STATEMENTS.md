@@ -108,7 +108,7 @@ The [challenge](LocalPerfectoid/Questions/Q30/Challenge.lean) now states both th
 
 ## 15. Coherence of Witt vectors
 
-For any perfect nonfield valuation domain of characteristic p the Witt ring is coherent exactly when the valuation is given by a real norm with all positive real values and the metric completion of the fraction field is spherically complete. This includes incomplete valuation fields. Higher rank and every proper real value subgroup give noncoherence. [The proof](notes/Problem15.md) covers both directions of [the classification](LocalPerfectoid/Questions/Q15/Classification.lean). The independent [challenge](LocalPerfectoid/Questions/Q15/Challenge.lean) also retains the earlier positive statement.
+For any perfect nonfield valuation domain of characteristic p the Witt ring is coherent exactly when the valuation is given by a real norm with all positive real values and the metric completion of the fraction field is spherically complete. This includes incomplete valuation fields. Higher rank and every proper real value subgroup give noncoherence. For each prime there are explicit countable negative examples and incomplete positive examples. [The proof](notes/Problem15.md) covers both directions of [the classification](LocalPerfectoid/Questions/Q15/Classification.lean). The independent [challenge](LocalPerfectoid/Questions/Q15/Challenge.lean) also gives a separate positive implication and a pair of existence statements. The [incomplete witness](LocalPerfectoid/Questions/Q15/Examples.lean) has full real value group and spherically complete completion. [Every countable nonfield case](LocalPerfectoid/Questions/Q15/SmallCounterexample.lean) fails coherence.
 
 ## Additional results on 16, 18, 20 and 25
 

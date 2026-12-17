@@ -1986,3 +1986,12 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms LocalPerfectoid.ScottishBook.problem15_normed
 #print axioms LocalPerfectoid.ScottishBook.problem15_classification
 #print axioms ScottishBook.Question15.classification
+#print axioms ScottishFifteen.positive_example
+#print axioms ScottishFifteen.not_coherent_countable
+#print axioms ScottishFifteen.dense_transfer
+#print axioms ScottishFifteen.gap_unbounded
+#print axioms ScottishFifteen.Hahn.dense_L
+#print axioms ScottishFifteen.Hahn.perfect_L
+#print axioms LocalPerfectoid.ScottishBook.problem15_incomplete
+#print axioms LocalPerfectoid.ScottishBook.problem15_negative
+#print axioms ScottishBook.Question15.examples
