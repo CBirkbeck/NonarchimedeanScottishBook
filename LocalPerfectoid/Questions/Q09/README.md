@@ -1,6 +1,6 @@
 # Problem 9 — Finite étale extension and stable uniformity
 
-**No in general, yes for Tate rings.** The [counterexample](NineMain.lean) is nonanalytic. [TateAscent.lean](TateAscent.lean) proves finite étale ascent for Tate rings with the module topology. The theorem `problem9_tate_ascent` applies to all rational sections of Tate Huber pairs. With faithful flatness, `problem9_tate_iff` combines it with [descent](Descent.lean). Neither result requires completeness or separatedness. The [note](../../../notes/Problem9Tate.md) gives a further argument for analytic Huber rings.
+The Huber-pair assertion fails in general. Stable uniformity ascends along every finite étale map with analytic base. Faithfully flat finite étale descent holds for arbitrary Huber pairs. Neither result needs completeness or separatedness. See [analytic ascent](AnalyticAscent.lean), [descent](AdicDescent.lean), the [counterexample](NineMain.lean) and the [mathematical proof](../../../notes/Problem9Tate.md).
 
 ## Cutting branches
 
@@ -14,12 +14,20 @@ Let $A$ be a uniform Tate ring and $b$ a root of an integral polynomial $P$ with
 
 [GraphComparison.lean](GraphComparison.lean) uses the universal property to identify the last quotient with the requested completed localization. [Completion.lean](Completion.lean) transfers finite étaleness and the module topology to separated completions.
 
+## Analytic Huber rings
+
+[The analytic induction](AnalyticInduction.lean) cuts at $c^2s$ in a relation $1=cs+z$ with $s$ topologically nilpotent. One side and the overlap make $s$ a unit. On the remaining side $z$ is a unit, allowing the generator $s$ to be dropped.
+
+[TateGraph](TateGraph.lean) proves the closed ideal, uniform quotient and first Koszul exactness assertions for a simultaneous graph with any invertible base numerator. [AnalyticSeries](AnalyticSeries.lean) descends the first two assertions through each cut using the third on its overlap. [AnalyticGraph](AnalyticGraph.lean) proves the comparison with the actual completed rational ring. The final declarations are `ScottishNine.problem9_analytic_ascent`, `ScottishNine.problem9_analytic_iff` and `ScottishNine.problem9_huber_descent`.
+
 ## Challenge and solution
 
 - [Challenge.lean](Challenge.lean) states the exact target as a proposition, without importing this question's final proof module.
 - [Solution.lean](Solution.lean) imports the existing proofs and checks the target using the declarations below.
 
 - `ScottishBook.Question09.solution`
+- `ScottishBook.Question09.tate`
+- `ScottishBook.Question09.analytic`
 
 The challenge may use shared definitions and supporting lemmas. It is an explicit target, not a separate Mathlib-only development or a Comparator certificate. The import-closure check verifies that the corresponding final proof module is absent from the challenge's dependencies.
 
@@ -55,6 +63,28 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 - [GlobalSteps.lean](GlobalSteps.lean)
 - [Completion.lean](Completion.lean)
 - [TateAscent.lean](TateAscent.lean)
+- [AnalyticOpen.lean](AnalyticOpen.lean)
+- [AnalyticStrict.lean](AnalyticStrict.lean)
+- [AnalyticImages.lean](AnalyticImages.lean)
+- [AnalyticKoszul.lean](AnalyticKoszul.lean)
+- [AnalyticCut.lean](AnalyticCut.lean)
+- [AnalyticTensor.lean](AnalyticTensor.lean)
+- [AnalyticSeries.lean](AnalyticSeries.lean)
+- [SplitVariable.lean](SplitVariable.lean)
+- [ScalarQuotient.lean](ScalarQuotient.lean)
+- [Eliminate.lean](Eliminate.lean)
+- [AnalyticStep.lean](AnalyticStep.lean)
+- [GraphSteps.lean](GraphSteps.lean)
+- [GraphTransport.lean](GraphTransport.lean)
+- [TateGraph.lean](TateGraph.lean)
+- [AnalyticBound.lean](AnalyticBound.lean)
+- [AnalyticCharts.lean](AnalyticCharts.lean)
+- [AnalyticLaurent.lean](AnalyticLaurent.lean)
+- [AnalyticInduction.lean](AnalyticInduction.lean)
+- [AnalyticGraph.lean](AnalyticGraph.lean)
+- [AdicDescent.lean](AdicDescent.lean)
+- [AnalyticCompletion.lean](AnalyticCompletion.lean)
+- [AnalyticAscent.lean](AnalyticAscent.lean)
 
 This folder contains 13 relocated question-specific proof modules. Reused dependencies remain in [Shared](../../Shared/README.md); they are not duplicated. The [layout manifest](../../../layout-manifest.json) records every old and new source path. Existing theorem names are unchanged.
 

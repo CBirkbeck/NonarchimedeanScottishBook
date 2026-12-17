@@ -31,6 +31,56 @@ variable {X Y Z : Type} [AddCommGroup X] [AddCommGroup Y] [AddCommGroup Z]
     [IsUniformAddGroup X] [IsUniformAddGroup Y] [IsUniformAddGroup Z]
     [NonarchimedeanAddGroup (X × Y)] [(𝓝 (0 : X × Y)).IsCountablyGenerated]
 
+/- After completion the kernel of an open difference map is approximated
+by exact relations on the original pair. -/
+omit [(𝓝 (0 : X × Y)).IsCountablyGenerated] in
+private theorem complete_kernel (f : X × Y →+ Z) (hf : Continuous f)
+    (ho : IsOpenMap f)
+    (p : Completion X → Completion Z) (q : Completion Y → Completion Z)
+    (hp : Continuous p) (hq : Continuous q)
+    (he : ∀ (x : X) (y : Y), p x - q y = ((f (x, y) : Z) : Completion Z))
+    (C : Set (Completion X × Completion Y)) (hc : IsClosed C)
+    (hC : ∀ x y, f (x,y) = 0 → ((x : Completion X), (y : Completion Y)) ∈ C)
+    (x : Completion X) (y : Completion Y) (h : p x = q y) : (x,y) ∈ C := by
+  let a := AddMonoidHom.fst X Y
+  let b := AddMonoidHom.snd X Y
+  have ha : Continuous a := continuous_fst
+  have hb : Continuous b := continuous_snd
+  let u : X →+ X × Y := (AddMonoidHom.id _).prod 0
+  let v : Y →+ X × Y := (0 : Y →+ X).prod (.id _)
+  have hu : Continuous u := continuous_id.prodMk continuous_const
+  have hv : Continuous v := continuous_const.prodMk continuous_id
+  let j : Completion (X × Y) → Completion X × Completion Y :=
+    fun z => (a.completion ha z, b.completion hb z)
+  have hj : Continuous j := (a.continuous_completion ha).prodMk (b.continuous_completion hb)
+  have e (z : Completion (X × Y)) : p (j z).1 - q (j z).2 = f.completion hf z := by
+    induction z using Completion.induction_on with
+    | hp => exact isClosed_eq ((hp.comp hj.fst).sub (hq.comp hj.snd)) (f.continuous_completion hf)
+    | ih z => simp only [j, a.completion_coe, b.completion_coe, f.completion_coe]; exact he z.1 z.2
+  let w := u.completion hu x + v.completion hv y
+  have hw : j w = (x,y) := by
+    unfold w
+    clear h
+    induction x, y using Completion.induction_on₂ with
+    | hp =>
+      exact isClosed_eq
+        (hj.comp (((u.continuous_completion hu).comp continuous_fst).add
+          ((v.continuous_completion hv).comp continuous_snd))) continuous_id
+    | ih x y =>
+      rw [u.completion_coe, v.completion_coe, ← Completion.coe_add]
+      simp [j, a, b, u, v]
+  have hw' : w ∈ (f.completion hf).ker := by
+    rw [AddMonoidHom.mem_ker, ← e, hw]
+    exact sub_eq_zero.mpr h
+  rw [AddMonoidHom.ker_completion _ hf ho, ← SetLike.mem_coe,
+    AddSubgroup.topologicalClosure_coe] at hw'
+  rw [← hw]
+  refine closure_minimal ?_ (hc.preimage hj) hw'
+  rintro _ ⟨⟨x,y⟩,hxy,rfl⟩
+  change j ((↑(x,y)) : Completion (X × Y)) ∈ C
+  simp only [j, a.completion_coe, b.completion_coe]
+  exact hC x y hxy
+
 private theorem complete_diff (f : X × Y →+ Z) (hf : Continuous f)
     (ho : IsOpenMap f) (hs : Function.Surjective f)
     (p : Completion X → Completion Z) (q : Completion Y → Completion Z)
@@ -117,9 +167,9 @@ private theorem split_ideal (n : ℕ) {z : S₁₂} (hz : z ∈ locIdealImage P 
 
 variable [IsTopologicalRing D]
 
-/-- The difference of the two completed Laurent restrictions is surjective, even
-before assuming that the base is complete or uniform. -/
-theorem laurent_surjective (hden₁ : HasDenominatorPower P L 1 S₁)
+/-- Exact pairs are limits of diagonal elements, and the difference is
+surjective, without any uniformity hypothesis on the Huber ring. -/
+theorem laurent_approximation (hden₁ : HasDenominatorPower P L 1 S₁)
     (hden₂ : HasDenominatorPower P M f S₂)
     (hden₁₂ : HasDenominatorPower P O (1 * f) S₁₂) :
     letI := locUniformSpace P L 1 S₁ hden₁
@@ -131,9 +181,13 @@ theorem laurent_surjective (hden₁ : HasDenominatorPower P L 1 S₁)
     letI := locUniformSpace P O (1 * f) S₁₂ hden₁₂
     letI := isUniformAddGroup_locUniformSpace P O (1 * f) S₁₂ hden₁₂
     letI := isTopologicalRing_locUniformSpace P O (1 * f) S₁₂ hden₁₂
-    ∀ z : Completion S₁₂, ∃ x y,
+    (∀ z : Completion S₁₂, ∃ x y,
       restrictionRingHom P L 1 S₁ hden₁ O (1 * f) S₁₂ hden₁₂ f rfl (by simp) x -
-      restrictionRingHom P M f S₂ hden₂ O (1 * f) S₁₂ hden₁₂ 1 (mul_comm 1 f) (by simp) y = z := by
+      restrictionRingHom P M f S₂ hden₂ O (1 * f) S₁₂ hden₁₂ 1 (mul_comm 1 f) (by simp) y = z) ∧
+    ∀ x y, restrictionRingHom P L 1 S₁ hden₁ O (1 * f) S₁₂ hden₁₂ f rfl (by simp) x =
+      restrictionRingHom P M f S₂ hden₂ O (1 * f) S₁₂ hden₁₂ 1 (mul_comm 1 f) (by simp) y →
+      (x,y) ∈ closure (Set.range ((toCompletionLoc P L 1 S₁ hden₁).prod
+        (toCompletionLoc P M f S₂ hden₂))) := by
   let _ := locUniformSpace P L 1 S₁ hden₁
   have _ := isUniformAddGroup_locUniformSpace P L 1 S₁ hden₁
   have _ := isTopologicalRing_locUniformSpace P L 1 S₁ hden₁
@@ -189,12 +243,48 @@ theorem laurent_surjective (hden₁ : HasDenominatorPower P L 1 S₁)
     rw [← h]
     exact hUV (a := (x, y)) ⟨hi (locIdealImage_antitone _ _ _ _ (le_max_left i j) hx),
       hj (locIdealImage_antitone _ _ _ _ (le_max_right i j) hy)⟩
-  refine complete_diff d hd ho hs _ _
-    (continuous_restrictionRingHom P L 1 S₁ hden₁ O (1 * f) S₁₂ hden₁₂ f rfl (by simp))
-    (continuous_restrictionRingHom P M f S₂ hden₂ O (1 * f) S₁₂ hden₁₂ 1 (mul_comm 1 f) (by simp))
-    (fun x y => ?_)
-  rw [restrictionRingHom_coe, restrictionRingHom_coe]
-  exact (Completion.coe_sub (u x) (v y)).symm
+  let p := restrictionRingHom P L 1 S₁ hden₁ O (1 * f) S₁₂ hden₁₂ f rfl (by simp)
+  let q := restrictionRingHom P M f S₂ hden₂ O (1 * f) S₁₂ hden₁₂ 1 (mul_comm 1 f) (by simp)
+  have hp : Continuous p :=
+    continuous_restrictionRingHom P L 1 S₁ hden₁ O (1 * f) S₁₂ hden₁₂ f rfl (by simp)
+  have hq : Continuous q :=
+    continuous_restrictionRingHom P M f S₂ hden₂ O (1 * f) S₁₂ hden₁₂ 1 (mul_comm 1 f) (by simp)
+  have he (x : S₁) (y : S₂) : p x - q y = (↑(d (x,y)) : Completion S₁₂) := by
+    unfold p q
+    rw [restrictionRingHom_coe, restrictionRingHom_coe]
+    exact (Completion.coe_sub (u x) (v y)).symm
+  refine ⟨complete_diff d hd ho hs p q hp hq he,
+    complete_kernel d hd ho p q hp hq he _ isClosed_closure ?_⟩
+  intro x y h
+  obtain ⟨a,rfl⟩ := IsLocalization.Away.algebraMap_surjective_of_isIdempotentElem (1 : D) .one x
+  have : IsLocalization.Away f S₁₂ := .of_associated (.of_eq (one_mul f))
+  have hy : algebraMap D S₂ a = y := by
+    apply (IsLocalization.bijective (.powers f) _ (IsLocalization.Away.lift_comp f
+      (IsLocalization.Away.isUnit_of_dvd (S := S₁₂) (1 * f) ⟨1, mul_comm 1 f⟩))).injective
+    change u (algebraMap D S₁ a) - v y = 0 at h
+    rw [IsLocalization.Away.lift_eq] at h ⊢
+    exact sub_eq_zero.mp h
+  subst y
+  exact subset_closure ⟨a,by simp only [RingHom.prod_apply, toCompletionLoc_apply]⟩
+
+/-- The difference of the two completed Laurent restrictions is surjective, even
+before assuming that the base is complete or uniform. -/
+theorem laurent_surjective (hden₁ : HasDenominatorPower P L 1 S₁)
+    (hden₂ : HasDenominatorPower P M f S₂)
+    (hden₁₂ : HasDenominatorPower P O (1 * f) S₁₂) :
+    letI := locUniformSpace P L 1 S₁ hden₁
+    letI := isUniformAddGroup_locUniformSpace P L 1 S₁ hden₁
+    letI := isTopologicalRing_locUniformSpace P L 1 S₁ hden₁
+    letI := locUniformSpace P M f S₂ hden₂
+    letI := isUniformAddGroup_locUniformSpace P M f S₂ hden₂
+    letI := isTopologicalRing_locUniformSpace P M f S₂ hden₂
+    letI := locUniformSpace P O (1 * f) S₁₂ hden₁₂
+    letI := isUniformAddGroup_locUniformSpace P O (1 * f) S₁₂ hden₁₂
+    letI := isTopologicalRing_locUniformSpace P O (1 * f) S₁₂ hden₁₂
+    ∀ z : Completion S₁₂, ∃ x y,
+      restrictionRingHom P L 1 S₁ hden₁ O (1 * f) S₁₂ hden₁₂ f rfl (by simp) x -
+      restrictionRingHom P M f S₂ hden₂ O (1 * f) S₁₂ hden₁₂ 1 (mul_comm 1 f) (by simp) y = z := by
+  exact (laurent_approximation P f S₁ S₂ S₁₂ hden₁ hden₂ hden₁₂).1
 
 end Surj
 

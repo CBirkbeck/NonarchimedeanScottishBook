@@ -8,7 +8,7 @@ noetherianity, completeness or a perfectoid ground field is needed.
 We first work with complete Hausdorff rings. Section 5 removes that
 assumption for the completed rational rings in the question.
 
-The [Lean descent proof](../LocalPerfectoid/Questions/Q09/Descent.lean) covers Tate rings without a completeness or separation assumption. It splits the inclusion as a continuous linear map by applying faithful flatness to the ideal of evaluations of linear forms at one. The [Lean ascent proof](../LocalPerfectoid/Questions/Q09/TateAscent.lean) covers all finite étale maps of Tate rings with the natural module topology, also without completeness or separation. It uses the binary argument in §3. The extension to general analytic Huber rings and the stronger Koszul assertions below remain mathematical arguments for review.
+The [Lean ascent theorem](../LocalPerfectoid/Questions/Q09/AnalyticAscent.lean) covers analytic Huber rings, including incomplete and nonseparated presentations. The [Lean descent theorem](../LocalPerfectoid/Questions/Q09/AdicDescent.lean) holds for arbitrary Huber pairs. Section 6 gives the verified binary proof. The stronger full Koszul assertion for the original unaugmented graph in §§2–3 remains a mathematical argument for review.
 
 **Ascent with a splitting cover.** [SplitAscent.lean](../LocalPerfectoid/Questions/Q09/SplitAscent.lean) proves stable uniformity of a Tate ring $B$ from finitely many continuous homomorphisms $e_i:B\to D_i$ to stably uniform Tate rings with continuous $B$-linear maps $r_i:D_i\to B$ and $\sum_i r_i(1)=1$. On every rational localization the image of the power-bounded set under multiplication by $r_i(1)$ is bounded. Indeed the localization of $r_i$ applied to the image of a power-bounded element gives precisely this multiple. A fixed power of a pseudouniformizer clears the bound, and summing over $i$ gives uniformity.
 
@@ -18,7 +18,7 @@ The [Lean descent proof](../LocalPerfectoid/Questions/Q09/Descent.lean) covers T
 
 [PerfectRetract.lean](../LocalPerfectoid/Questions/Q09/PerfectRetract.lean) proves a further case. Suppose $A\to D$ has a continuous $A$-linear retraction, with $D$ such a perfect ring. Apply the preceding argument to $D\otimes_A B$ with the finite $D$-module topology. The induced $B$-linear retraction to $B$ is continuous. Indeed on a finite free presentation, continuity reduces to checking each coordinate, where it follows by expanding the corresponding tensor as a finite sum. Apply continuous summand descent. This does not require flatness of $D/A$ or a splitting of the cover over $D$.
 
-This is a mathematical proof, refining the [analytic draft](review/Problem9Analytic.md).
+The following argument refines the [analytic draft](review/Problem9Analytic.md).
 The [Lean counterexample](../LocalPerfectoid/Questions/Q09/NineMain.lean)
 to the unrestricted question has nonanalytic base. The ascent argument
 below applies only in the analytic case. In particular the words
@@ -364,10 +364,147 @@ before and after completion. Finite étaleness and, when imposed, faithful
 flatness persist under this base change. Applying §§1–4 to the completions
 gives the theorem without any completeness or separation assumption.
 
-For Tate rings [Completion.lean](../LocalPerfectoid/Questions/Q09/Completion.lean)
+For general Huber rings [Completion.lean](../LocalPerfectoid/Questions/Q09/Completion.lean)
 constructs the comparison from the tensor product to the completion.
 Its inverse extends the map from the original algebra into the tensor
 product, which is complete since it is finite projective with the module
 topology over the completed base. Density on the two factors gives the
 inverse identities. Tau Ceti's stable uniformity comparison for separated
 completion then applies on both sides.
+
+## 6. Binary proof for analytic Huber rings in Lean
+
+Here analytic means that the topologically nilpotent elements generate the unit ideal. The main issue is that no single one need be a unit. We use a common finite list throughout the proof.
+
+### Choosing the cuts
+
+Choose a finite family $S$ of topologically nilpotent elements generating $1$, including $0$ to handle the zero ring. At any stage write $1=cs+z$, where $s$ is a remaining generator and $z$ is in the ideal of the others. Form the ordinary Laurent cover for $f=c^2s$. On the upper chart $f$ is invertible, so $s$ is a pseudouniformizer there and on the overlap. On the lower chart $f$ is power-bounded, so $(cs)^2=fs$ is topologically nilpotent. Hence $z=1-cs$ is invertible, and we recurse with one fewer generator. This proves [analytic induction](../LocalPerfectoid/Questions/Q09/AnalyticInduction.lean). It requires no assumption about the ranks of the valuations.
+
+Uniformity on all rational charts persists on further rational charts by the presentation-limit isomorphism. For strict Laurent gluing one uses the ordinary power-boundedness test of Buzzard and Verberkmoes. It puts the inverse image of a neighbourhood of zero in the product inside the bounded set of power-bounded elements of the base. To see why this suffices, fix an open additive subgroup $V$ of the base. The scalars $a$ with $ax$ eventually in $V$ as the two restrictions of $x$ tend to zero form an ideal. Its radical contains every topologically nilpotent element by boundedness. Thus this ideal contains one, giving the induced topology. Completeness gives a closed image. The open difference map on the uncompleted localizations has kernel the diagonal. On completion its kernel is the closure of that diagonal by the completion theorem for open additive maps. This proves [exactness](../LocalPerfectoid/Questions/Q09/AnalyticLaurent.lean).
+
+### Simultaneous equations
+
+Include $s^m$ for every $s$ in $S$ among the numerators on the finite étale algebra, with $m$ sufficiently large. On every Tate leaf and on every overlap, at least one of those numerators comes from an invertible element of the current base. Put this equation first in the successive graph theorem of §3, allowing the choice to vary between leaves.
+
+To return to the fixed simultaneous list, split the chosen variable off as a coefficient disc using substitution on generators in both directions. For the first relation $a$ in that disc, multiplication by $a$ is a closed embedding. A null family in the ideal $(a)$ therefore has a unique null family of quotients. Coefficientwise reduction is an open surjection on restricted series. Its kernel is exactly the multiple of the first equation by the null-family calculation. This proves [elimination](../LocalPerfectoid/Questions/Q09/Eliminate.lean).
+
+Closedness and the uniform quotient now follow by induction. First Koszul exactness lifts at each step as well. Reduce a relation modulo $a$, express it by an alternating matrix on the remaining indices and lift the matrix. Subtract these Koszul relations. Each remaining coefficient except the first is a multiple of $a$, and one more row and column remove all of them. Injectivity of multiplication by $a$ kills the last coefficient. This proves [the simultaneous Tate graph theorem](../LocalPerfectoid/Questions/Q09/TateGraph.lean) including in characteristic two.
+
+### Analytic open mapping, bounded images and binary graph descent
+
+Suppose the topologically nilpotent elements of a commutative ring A
+generate the unit ideal. Choose a finite family sᵢ of them generating
+1. The powers sᵢⁿ also generate 1 for every n. Keeping this family fixed
+allows a version of open mapping with no subgroup basis.
+
+For a surjective linear map u:M→N as in `Analytic.isOpenMap`, take a
+neighbourhood U of zero in M. Choose neighbourhoods Vᵢ with sum contained
+in U and Wᵢ with Wᵢ−Wᵢ contained in Vᵢ. The closed sets of all y satisfying
+sᵢⁿ y ∈ closure(u(Wᵢ)) simultaneously for every i cover N by continuity
+at each lift. By Baire, one has an interior point y. Write 1 = ∑ cᵢsᵢⁿ.
+For z sufficiently small, y+cᵢz lies in the same set for all i. Subtract
+to see cᵢsᵢⁿ z ∈ closure(u(Vᵢ)). Summing gives z ∈ closure(u(U)).
+Tau Ceti's completeness argument for first countable sources removes
+the closure. This proves open mapping for a T₀ Baire target with only
+continuous constant scalar actions. It gives strictness onto closed ranges
+in a completely metrizable target.
+
+For a continuous ring map j:A→B, a bounded set S⊂A and U a neighbourhood
+of zero in B, choose Vᵢ with sum in U and Wᵢ,Yᵢ with WᵢYᵢ⊂Vᵢ. Take n
+large enough that j(sᵢⁿ S)⊂Yᵢ simultaneously. For 1 = ∑ cᵢsᵢⁿ and t
+sufficiently small we have tj(cᵢ)∈Wᵢ, so tj(S)⊂U. Hence j preserves
+bounded sets, even without any Huber structure on B. Uniformity pulls
+back along a ring map inducing the source topology.
+
+For an exact binary cut A→B×C→D, give all four rings compatible families
+of equations a,b,c,d. Suppose the ideal generated by d has its specified
+first syzygies generated by the alternating Koszul relations. If a global
+element belongs to the ideal on both sides, the differences of coefficient
+vectors on the overlap form such a syzygy. Write this vector as (w−wᵗ)d
+and lift w entrywise through B×C→D. Subtract the corresponding Koszul
+relations on both sides. The corrected coefficients glue, proving
+membership in the global ideal. This proves separation and closedness
+of the global ideal if the two side ideals are closed. The quotient cut
+is exact by lifting the coefficients of a difference on the overlap.
+When all three local ideals are closed, analytic open mapping gives
+strictness of the quotient cut.
+
+The Lean proof applies this to the simultaneous ideal (gXᵢ−fᵢ) in
+restricted series. Exactness before quotienting follows from
+`StrictCut.series_cut`. In `Analytic.graph_good.descend`, closed ideals
+and uniform quotients on the two sides, and a closed ideal with vanishing
+first Koszul homology on the overlap, imply a closed ideal and uniform
+quotient on the base.
+
+The finite étale algebra is carried through the cuts by tensoring over the original base. Finite projectivity gives exactness and open mapping restores strictness. The overlap always has an invertible base numerator, so the Tate graph theorem supplies first Koszul exactness exactly where needed. Induction descends closedness and uniformity to the simultaneous graph on the original algebra.
+
+### Comparison with the completed chart
+
+Let A be complete analytic and T a finite set spanning an open ideal. For
+each topologically nilpotent x some power lies in that ideal. The unit
+ideal condition on the topologically nilpotent elements gives a finite
+family generating the unit ideal, and its common powers again generate
+the unit ideal. Thus T spans 1.
+
+Write 1 as a linear combination of T. For any sufficiently small y,
+multiplying those coefficients by y makes them power-bounded, as the
+power-bounded subring is open. Hence every sufficiently small y is a
+power-bounded combination of T. This permits adjoining arbitrarily many
+specified sufficiently small numerators, including sufficiently high
+powers of any finite list of topologically nilpotent elements taken from
+an analytic base. The denominator g can also be used in the combinations.
+
+For such a list f containing T, assume that the ideal generated by
+g X_i − f_i in the restricted power series ring is closed. Its quotient
+Q is complete Hausdorff. In Q, g is a unit because it divides every member
+of T. Each t/g is a power-bounded variable class for t in T. Therefore
+the universal property of the completed localization L supplies L → Q.
+Conversely each f_i/g is power-bounded in L by its specified expression,
+using preservation of boundedness under continuous maps from an analytic
+base. Substitution gives Q → L. These continuous homomorphisms are
+inverse by uniqueness for L and, on Q, by agreement on constants and
+cancellation of g to check the variables. In particular uniformity of
+the algebraic quotient implies uniformity of L.
+
+The Lean theorem graph_comparison provides the continuous ring equivalence
+including compatibility on constants. The theorem uniform_charts_of_graph_map
+implements the reduction with simultaneous powers of a prescribed family
+from the base. It imposes neither a Tate condition nor a global choice
+of one topologically nilpotent unit.
+
+### Descent for arbitrary Huber pairs and completion of analytic ascent
+
+Fix pairs of definition in two Huber rings A and D and a continuous adic
+homomorphism e from A to D. Suppose there is a continuous A-linear map r
+from D to A with r(1) = 1. A rational datum (T, s) in A gives an open ideal
+after applying e, by adicity. The localized ring map j from A[1/s] to
+D[1/e(s)] is again adic, by composing with the two localization maps.
+Localizing r gives an additive retraction l of j. To see continuity, fix
+m and choose n with r carrying the nth ideal of definition into the mth.
+A generator in the nth localized ideal is a product of a coefficient from
+that ideal with a word in e(t)/e(s) for t in T. Applying l replaces its
+coefficient by the image under r and replaces each ratio by t/s. The
+localized retraction is therefore continuous. Hence j induces the topology
+of its source. A bounded subset of its target pulls back to a bounded
+subset of its source, and adicity implies that powerbounded elements map
+to powerbounded elements. Uniformity thus descends on each chart, before
+and after separated completion.
+
+For finite module algebras the structure map is adic because the submodule
+generated by an open ideal is open. For finite projective faithfully flat
+algebras the ideal of all evaluations of linear forms at 1 is the whole
+ring, giving such a linear retraction. This proves descent for finite étale
+faithfully flat morphisms of arbitrary Huber pairs, with no analyticity,
+Tate, completeness or separation assumption.
+
+The algebraic base change of a finite étale algebra to a completed
+topological ring is a finite projective summand of a finite free module
+and is already complete Hausdorff in the module topology. The comparison
+with the completion of the algebra is an isomorphism by the universal
+property. The proof of completed_finite_etale thus works for topological
+rings in arbitrary universes. Since topologically nilpotent elements
+generating the unit ideal continue to do so under a continuous map, and
+rational sections are unchanged by completion, the analytic ascent
+statement for arbitrary pairs is equivalent to the complete Hausdorff
+case on the underlying finite étale algebras. The reverse implication
+uses the pair with plus ring A° and the finite algebra pair.

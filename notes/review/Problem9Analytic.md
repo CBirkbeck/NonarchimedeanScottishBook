@@ -1,5 +1,7 @@
 # Finite étale ascent of stable uniformity for Tate rings
 
+The [verified binary proof](../Problem9Tate.md#6-binary-proof-for-analytic-huber-rings-in-lean) now covers arbitrary analytic bases. This earlier proof for review records a different argument.
+
 **Draft for review. No Lean verification.** The [counterexample for general Huber pairs](Problem9.md) uses nonanalytic points. This note examines what happens if all points are analytic.
 
 **Proposed theorem (Problem 9, Tate case).** Let $A$ be a stably uniform complete Tate ring and $B$ a finite étale $A$-algebra with its finite-module topology. Then $B$ is stably uniform.

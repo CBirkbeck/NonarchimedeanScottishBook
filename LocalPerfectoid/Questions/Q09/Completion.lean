@@ -18,9 +18,10 @@ open TauCeti.Huber UniformSpace TensorProduct
 section
 attribute [-instance] UniformSpace.Completion.instSMul
 
-variable (A B : Type) [CommRing A] [CommRing B] [UniformSpace A] [UniformSpace B]
+universe u v
+
+variable (A : Type u) (B : Type v) [CommRing A] [CommRing B] [UniformSpace A] [UniformSpace B]
   [IsUniformAddGroup A] [IsUniformAddGroup B] [IsTopologicalRing A] [IsTopologicalRing B]
-  [IsTateRing A] [IsTateRing B]
   [Algebra A B] [IsModuleTopology A B] [Module.Finite A B] [Algebra.Etale A B]
 
 set_option maxHeartbeats 800000 in

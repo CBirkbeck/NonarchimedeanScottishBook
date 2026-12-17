@@ -21,7 +21,9 @@ the integral closure of the image of the source plus ring.
 
 The counterexample is non-Tate and nonanalytic. The independent positive
 target `TateStatement` imposes the Tate hypotheses on the two rings.
-Neither target assumes completeness or separatedness.
+The analytic target only requires that the topologically nilpotent elements
+of the base generate the unit ideal. None of the targets assumes completeness
+or separatedness.
 -/
 
 @[expose] public section
@@ -47,6 +49,19 @@ def TateStatement : Prop :=
       [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsTateRing B]
       (S : Pair A) (T : Pair B) (f : S.Hom T),
       f.IsFiniteEtale → ∀ (P : PairOfDefinition A) (Q : PairOfDefinition B),
+        (∀ W ∈ spaRationalOpens S.plus,
+          IsUniform ((presentationLimitPresheaf P S.plus).obj (op W))) →
+        (∀ W ∈ spaRationalOpens T.plus,
+          IsUniform ((presentationLimitPresheaf Q T.plus).obj (op W)))
+
+/-- Ascent for analytic Huber pairs, on all completed rational sections. -/
+def AnalyticStatement : Prop :=
+  ∀ {A B : Type}
+      [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
+      [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
+      (S : Pair A) (T : Pair B) (f : S.Hom T),
+      f.IsFiniteEtale → Ideal.span {a : A | IsTopologicallyNilpotent a} = ⊤ →
+      ∀ (P : PairOfDefinition A) (Q : PairOfDefinition B),
         (∀ W ∈ spaRationalOpens S.plus,
           IsUniform ((presentationLimitPresheaf P S.plus).obj (op W))) →
         (∀ W ∈ spaRationalOpens T.plus,
