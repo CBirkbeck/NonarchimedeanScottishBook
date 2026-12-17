@@ -1175,6 +1175,15 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishTwenty.nilpotent_image_zero
 #print axioms ScottishTwenty.noetherian_product
 #print axioms ScottishTwenty.noetherian_quotient
+#print axioms ScottishTwenty.Shell.two_slopes_nat_large
+#print axioms ScottishTwenty.Shell.approx_cusp
+#print axioms ScottishTwenty.Shell.Regions.of_shell_decay
+#print axioms ScottishTwenty.Shell.cusp_correction
+#print axioms ScottishTwenty.Shell.Regions.cusp_mod_defect
+#print axioms ScottishTwenty.radical_swan
+#print axioms ScottishTwenty.radical_sum
+#print axioms ScottishTwenty.radical_distributive
+#print axioms ScottishTwenty.Ordinary.radical_lift
 #print axioms LocalPerfectoid.ScottishBook.problem20
 #print axioms ScottishBook.Question20.general
 #print axioms LocalPerfectoid.ScottishBook.problem21_etale_exists

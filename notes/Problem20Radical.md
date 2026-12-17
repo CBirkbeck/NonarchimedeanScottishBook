@@ -185,3 +185,76 @@ The upper bound and `extend_zero_power` give \(y^{C+1},t^{C+1}\in (x)=(d)\). Bot
 Whenever \(d\in J\) and \(J\) is radical, both squares lie in \(J^2\). Thus \(J^2=J\) without any closedness assumption. Applying this to an intersection gives \(IJ=I\cap J\) for radical \(I,J\), and every positive power of a radical ideal equals that ideal.
 
 The algebraic consequences in `RadicalConsequences` now apply unconditionally. For any ring map to a noetherian ring, \(f(x)^2\) divides \(f(x)\) in the target. For a local noetherian target the inverse image of its maximal ideal equals the kernel. This includes DVRs and requires no continuity. Every noetherian quotient is a finite product of fields.
+
+## Swan seminormality of every reduced quotient
+
+[RadicalSwan](../LocalPerfectoid/Questions/Q20/RadicalSwan.lean)
+works over any complete Hausdorff perfectoid Tate ring A and any radical
+ideal J. Given b,e in A with d=b³−e² in J, we find X in A satisfying
+
+    X²−b, X³−e ∈ √(d).
+
+In particular the images of b,e in A/J have a simultaneous root.
+Scaling b by a squared unit and e by the cube of the same unit lets
+us take both power bounded. We undo the scaling at the end.
+
+Use the two functions y,t above for d with C≥256. On shell i we have
+‖d‖≤r^(256i). We construct xᵢ of norm at most one satisfying
+
+    max(‖xᵢ²−b‖, ‖xᵢ³−e‖) ≤ r^(36i).
+
+At i=0 use zero. Otherwise make a Laurent cut on b at r^(80i).
+On the small side use zero, since ‖e‖≤r^(120i) there. On the large
+side use e/b. Its square differs from b by at most r^(96i).
+The jump on the overlap has norm at most r^(40i), so a Laurent
+splitting corrects each candidate by at most r^(40i−2). The corrected
+square error is bounded by r^(36i) times the maximum of one and the
+norm of the corrected root. Power multiplicativity then forces this
+norm to be at most one. The equation for the cube follows by bounding
+bxᵢ−e and xᵢ(xᵢ²−b). See
+[ApproxCusp](../LocalPerfectoid/Questions/Q20/ApproxCusp.lean).
+
+### Matching the roots without losing the rate
+
+The identity
+
+    (u−v)⁴ = 4(u−v)(u³−v³) − 3(u²−v²)²
+
+implies that if both differences of powers have norm at most δ≤1
+then ‖u−v‖⁴≤δ. Indeed ‖u−v‖>1 would be impossible by the same
+identity. This works in all residue characteristics. Thus consecutive
+roots differ on their common edge by at most r^(9i).
+
+On this edge the same Bézout estimate as above expresses the difference
+as y²uᵢ+t²vᵢ, with both coefficients bounded by r^(9i−8i−18)=r^(i−18).
+The two sequences of coefficients tend to zero. Take uniformly bounded
+primitives on the shells separately, as in
+[CuspCorrection](../LocalPerfectoid/Questions/Q20/CuspCorrection.lean).
+Subtract their multiples by y² and t² from the roots. Since ‖y‖,‖t‖≤r^i
+on shell i, the corrected roots match and both residuals are bounded
+by K r^i for some fixed K. This rate is what makes algebraic radical
+membership possible.
+
+### The closed fibre and the algebraic quotient
+
+On the quotient by the closure of √(d) there is an exact simultaneous
+root by perfectoidness of this quotient. Lift it to w in A. Both errors
+of w tend to zero on the shells by approximation by elements in √(d).
+Hence the corrected roots minus w tend to zero by the fourth-power
+identity. Glue these differences by zero and add w to obtain X.
+Each residual f of X vanishes on the closed quotient and satisfies
+‖f‖≤K r^i on the shells. The quotients f^(C+1)/d are bounded by
+K^(C+1) r^(i−C), so they glue by zero. Thus f^(C+1) is divisible by
+d in A. See [ShellRadical](../LocalPerfectoid/Questions/Q20/ShellRadical.lean).
+
+### Sums of radical ideals
+
+For radical I,J, suppose x²,x³ lie in I+J. In A/(I∩J), take
+the J-components of both expressions. They agree with x²,x³ modulo
+I and with zero modulo J. Hence they satisfy the square-cube relation.
+A common root is x modulo I and zero modulo J, by uniqueness in reduced
+rings. This gives x in I+J. Descending from sufficiently high powers of
+x proves that I+J is radical. Thus the ordinary sums and intersections
+of radical ideals form a distributive lattice. This gives simultaneous
+lifting of compatible residues, including for ideals which are not
+comaximal. See [RadicalSum](../LocalPerfectoid/Questions/Q20/RadicalSum.lean).

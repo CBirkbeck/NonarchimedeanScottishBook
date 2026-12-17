@@ -94,24 +94,23 @@ theorem two_slopes_at (x : S) (u : PseudoUniformizerRoots p A)
 
 include hp
 
-theorem two_slopes (x : S) :
-    ∃ (π : A) (C : ℕ) (y z : A), IsPseudoUniformizer π ∧ 32 ≤ C ∧
+theorem two_slopes_large (x : S) (a : ℕ) (ha : 32 ≤ p^a) :
+    ∃ (π : A) (C : ℕ) (y z : A), IsPseudoUniformizer π ∧ p^a ≤ C ∧
       ∀ v : MulRingSeminorm A, IsNonarchimedean v → Continuous v →
       (∀ b : S, v (b:A) ≤ 1) → 0 < v π → v π < 1 →
       v π * v x.val ^ (2 / (C:ℝ)) ≤ max (v y) (v z) ∧
       max (v y) (v z) ≤ v x.val ^ (C:ℝ)⁻¹ := by
   obtain ⟨u⟩ := PseudoUniformizerRoots.nonempty (R := A) (p := p)
-  have ha : 32 ≤ p^32 := (Nat.lt_pow_self hp.out.one_lt).le
-  obtain ⟨y,z,h⟩ := two_slopes_at p x u 32 ha
-  exact ⟨u.root 0,p^32,y,z,u.isPseudoUniformizer_root_zero,ha,by simpa only [Nat.cast_pow] using h⟩
+  obtain ⟨y,z,h⟩ := two_slopes_at p x u a ha
+  exact ⟨u.root 0,p^a,y,z,u.isPseudoUniformizer_root_zero,le_rfl,by simpa only [Nat.cast_pow] using h⟩
 
-theorem two_slopes_nat (x : S) :
-    ∃ (π : A) (C : ℕ) (y z : A), IsPseudoUniformizer π ∧ 32 ≤ C ∧
+theorem two_slopes_nat_large (x : S) (a : ℕ) (ha : 32 ≤ p^a) :
+    ∃ (π : A) (C : ℕ) (y z : A), IsPseudoUniformizer π ∧ p^a ≤ C ∧
       ∀ v : MulRingSeminorm A, IsNonarchimedean v → Continuous v →
       (∀ b : S, v (b:A) ≤ 1) → 0 < v π → v π < 1 →
       v π ^ C * v x.val ^ 2 ≤ max (v y) (v z) ^ C ∧
       max (v y) (v z) ^ C ≤ v x.val := by
-  obtain ⟨π,C,y,z,hπ,hC,h⟩ := two_slopes p x
+  obtain ⟨π,C,y,z,hπ,hC,h⟩ := two_slopes_large p x a ha
   refine ⟨π,C,y,z,hπ,hC,fun v hv hc hb hr hr' ↦ ?_⟩
   obtain ⟨hl,hu⟩ := h v hv hc hb hr hr'
   have hx := apply_nonneg v x.val
@@ -122,6 +121,26 @@ theorem two_slopes_nat (x : S) :
     exact hh
   · have hh := pow_le_pow_left₀ ((apply_nonneg v y).trans (le_max_left _ _)) hu C
     rwa [← Real.rpow_mul_natCast hx,inv_mul_cancel₀ hC',Real.rpow_one] at hh
+
+theorem two_slopes (x : S) :
+    ∃ (π : A) (C : ℕ) (y z : A), IsPseudoUniformizer π ∧ 32 ≤ C ∧
+      ∀ v : MulRingSeminorm A, IsNonarchimedean v → Continuous v →
+      (∀ b : S, v (b:A) ≤ 1) → 0 < v π → v π < 1 →
+      v π * v x.val ^ (2 / (C:ℝ)) ≤ max (v y) (v z) ∧
+      max (v y) (v z) ≤ v x.val ^ (C:ℝ)⁻¹ := by
+  have ha : 32 ≤ p^32 := (Nat.lt_pow_self hp.out.one_lt).le
+  obtain ⟨π,C,y,z,hπ,hC,h⟩ := two_slopes_large p x 32 ha
+  exact ⟨π,C,y,z,hπ,ha.trans hC,h⟩
+
+theorem two_slopes_nat (x : S) :
+    ∃ (π : A) (C : ℕ) (y z : A), IsPseudoUniformizer π ∧ 32 ≤ C ∧
+      ∀ v : MulRingSeminorm A, IsNonarchimedean v → Continuous v →
+      (∀ b : S, v (b:A) ≤ 1) → 0 < v π → v π < 1 →
+      v π ^ C * v x.val ^ 2 ≤ max (v y) (v z) ^ C ∧
+      max (v y) (v z) ^ C ≤ v x.val := by
+  have ha : 32 ≤ p^32 := (Nat.lt_pow_self hp.out.one_lt).le
+  obtain ⟨π,C,y,z,hπ,hC,h⟩ := two_slopes_nat_large p x 32 ha
+  exact ⟨π,C,y,z,hπ,ha.trans hC,h⟩
 
 end ScottishTwenty.Shell
 end
