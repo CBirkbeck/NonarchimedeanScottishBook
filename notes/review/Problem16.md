@@ -1,6 +1,6 @@
 # Problem 16. Finite quotients of diamonds
 
-A proposed mathematical solution for review. The topological obstruction in §5 has been checked in Lean. The [two-sheet gluing and its quotient for arbitrary adic targets](../../LocalPerfectoid/Questions/Q16/AdicQuotient.lean) are also checked. For the twisted involutions, Lean proves the [two criteria and explicit examples](#diamond-atlases-and-two-quotient-criteria-in-lean) on the affinoid perfectoid v-site. The general diamond-theoretic arguments remain mathematical proofs. No priority claim is intended.
+Lean proves [two quotient tests for general group actions](../../LocalPerfectoid/Questions/Q16/PerfQuotient.lean) on both full sites with the effective atlas convention. It also proves [nonexistence and strict separation for faithful actions](#faithful-actions-of-order-two). The geometric simplifications in §§1–4, including the general comparison between the two sheaf tests, are mathematical arguments for review.
 
 [Hansen's question](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book#Problem_16) asks for criteria for the sheaf quotient and for a categorical quotient in diamonds. Take a diamond $X$ with an action of a finite group $G$. Write $P$ for the quotient in pro-étale sheaves on $\mathrm{Perf}$ and $Q$ for the quotient in v-sheaves. The categorical target category here is all diamonds and all their morphisms.
 
@@ -478,3 +478,16 @@ subcanonicity or effectiveness theorem for arbitrary relations. It
 compares the affinoid and full sites separately for each topology, and
 does not identify the two topologies' categories of diamonds with one
 another.
+
+## Faithful actions of order two
+
+The [involution comparison](../../LocalPerfectoid/Questions/Q16/Involution.lean) sends the generator of $C_2$ to an endomorphism $s$ with $s^2=1$. A cocone on the resulting functor from the one-object group category amounts to a map $q$ with $qs=q$. Hence the group colimit exists precisely when the coequalizer of $s$ and the identity exists. The proof constructs the comparison isomorphism. It applies independently in ambient sheaves and in the full subcategory of diamonds.
+
+[Transport across the basis equivalence](../../LocalPerfectoid/Questions/Q16/CyclicTransfer.lean) carries these two assertions to the full site. Apply this separately to the pro-étale and v-topologies. For each prime, take the characteristic-$p$ Hahn series field of [Problem 15](../../LocalPerfectoid/Questions/Q15/HahnPerfect.lean). It is complete by spherical completeness and perfectoid by perfection. Theorem [actual_action](../../LocalPerfectoid/Questions/Q16/ActualAction.lean) now realizes the same two-sheet involution for both sites, without a field hypothesis.
+
+For a support ideal $I$ the sheaf colimit is a diamond exactly when $I$ has a greatest element modulo finite sets. The categorical colimit in diamonds exists exactly when $I^\\perp$ has one. Two choices give faithful actions, including at $p=2$.
+
+* For `boundedRows` neither condition holds, giving `no_quotient`.
+* For the ideal of sets outside a fixed free ultrafilter only the second condition holds, giving `categorical_only`.
+
+In both cases the ambient quotient fails to be a diamond. A nonfaithful action of $C_2$ would be trivial, with the original diamond as its ambient colimit. This proves faithfulness.

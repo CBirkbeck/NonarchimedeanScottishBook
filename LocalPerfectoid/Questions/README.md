@@ -31,7 +31,7 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [13](Q13/README.md) | Problem 13 | Not formalized here | [Status](Q13/README.md) |
 | [14](Q14/README.md) | Problem 14 | Not formalized here | [Status](Q14/README.md) |
 | [15](Q15/README.md) | Coherence of Witt vectors | Classification for all perfect nonfield valuation domains | [Challenge](Q15/Challenge.lean) · [Solution](Q15/Solution.lean) |
-| [16](Q16/README.md) | Compact supports and quotient criteria | New/scoped criterion | [Challenge](Q16/Challenge.lean) · [Solution](Q16/Solution.lean) |
+| [16](Q16/README.md) | Quotients of diamonds | Both tests and faithful cyclic actions | [Challenge](Q16/Challenge.lean) · [Solution](Q16/Solution.lean) |
 | [17](Q17/README.md) | Maximal ideals under rational localization | Known answer or strengthened example | [Challenge](Q17/Challenge.lean) · [Solution](Q17/Solution.lean) |
 | [18](Q18/README.md) | Frame towers and connected monodromy towers | Trace criterion and universal property | [Challenge](Q18/Challenge.lean) · [Solution](Q18/Solution.lean) |
 | [19](Q19/README.md) | Problem 19 | Not formalized here | [Status](Q19/README.md) |

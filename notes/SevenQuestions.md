@@ -4,6 +4,8 @@ The accompanying solution modules combine results already in the question layout
 
 ## 16. Quotients
 
+For every prime, [faithful actions of the cyclic group of order two](../LocalPerfectoid/Questions/Q16/ActualAction.lean) exhibit both failures on each full site. One has no categorical quotient in diamonds. For another the categorical quotient exists although the ambient sheaf quotient fails to be a diamond. See the [construction](review/Problem16.md#faithful-actions-of-order-two).
+
 [The comparison on all perfectoid spaces](../LocalPerfectoid/Questions/Q16/PerfQuotient.lean) proves both colimit equivalences for the pro-étale and v-sites separately. [The presentation theorem](../LocalPerfectoid/Questions/Q16/PerfPresentation.lean) identifies a diamond in the effective atlas formulation with the sheafified quotient by its represented relation. This uses no comparison between the two categories of diamonds.
 
 [The joint criteria](../LocalPerfectoid/Questions/Q16/GroupCriteria.lean) use the actual sheaf colimit and the existence of a colimit in the full subcategory of diamonds. [The least kernel test](../LocalPerfectoid/Questions/Q16/LeastFixed.lean) works on any fixed atlas and gives an additional characterization for quotients epic in ambient sheaves.

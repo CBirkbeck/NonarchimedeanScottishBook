@@ -498,6 +498,10 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishSixteen.Support.Perf.Space.presentation_iff
 #print axioms ScottishSixteen.Support.Perf.Space.pro_quotient_tests
 #print axioms ScottishSixteen.Support.Perf.Space.v_quotient_tests
+#print axioms ScottishSixteen.Support.Perf.Space.cyclic_both
+#print axioms ScottishSixteen.Support.Perf.Space.actual_action
+#print axioms ScottishSixteen.Support.Perf.Space.no_quotient
+#print axioms ScottishSixteen.Support.Perf.Space.categorical_only
 #print axioms ScottishEighteen.Tower.affinoid_perfectoid_iff
 #print axioms ScottishEighteen.Analytic.embedding
 #print axioms ScottishEighteen.Analytic.closed
@@ -2100,3 +2104,8 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishEighteen.Frames.uniform_trace_iff
 
 #print axioms ScottishEighteen.Frames.kernel_iff_frames
+#print axioms ScottishSixteen.Support.Orbit.involution_colimit
+#print axioms ScottishSixteen.Support.Orbit.involution_iso
+#print axioms ScottishSixteen.Support.Orbit.Outcomes.transfer
+#print axioms ScottishSixteen.Support.Orbit.involution_outcomes
+#print axioms ScottishSixteen.Support.Orbit.cyclic_faithful
