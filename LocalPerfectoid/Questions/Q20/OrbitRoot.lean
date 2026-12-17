@@ -14,7 +14,6 @@ noncomputable section
 namespace ScottishTwenty.Ordinary
 open Polynomial LocalPerfectoid.ScottishBook.InvariantRoots
 
-set_option maxHeartbeats 700000 in
 /-- Global invariant representatives of pth roots modulo the radical of p.
 No restriction on p-torsion in the ring or the group is needed. -/
 theorem orbit_root (G : Type) [Group G] [Fintype G] {R : Type} [CommRing R]

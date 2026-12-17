@@ -128,7 +128,6 @@ theorem complete_tensor [UniformSpace (D ⊗[A] R)]
   have : Module.Projective D (D ⊗[A] R) := Module.Flat.projective_of_finitePresentation
   exact (isNaturallyComplete_iff (A := D) (M := D ⊗[A] R)).mp IsNaturallyComplete.of_projective
 
-set_option maxHeartbeats 2200000 in
 /-- Finite étale base change of a strictly exact binary cut, with the usual finite
 module topologies on the tensor products. No uniformity of the extension is used. -/
 theorem strict_tensor (H : StrictCut l.toRingHom r.toRingHom p.toRingHom q.toRingHom) :

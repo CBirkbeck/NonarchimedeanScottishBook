@@ -35,8 +35,6 @@ variable {A B : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [CommRing B] [Algebra A B] [Algebra.IsIntegral A B]
     {p : ℕ} [hp : Fact p.Prime] [IsPerfectoidTateRing p A]
 
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 250000
 
 omit [IsPerfectoidTateRing p A] [IsUniformAddGroup A] [CompleteSpace A] [T2Space A] in
 theorem extend_scalar {R S : Type} [CommRing R] [CommRing S]

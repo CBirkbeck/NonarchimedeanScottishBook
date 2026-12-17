@@ -12,8 +12,6 @@ open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum CategoryTheory TopologicalS
   Center Center.Fibre Center.Fibre.Tuple Inverse
 open scoped Integral nonZeroDivisors
 
-set_option synthInstance.maxHeartbeats 120000
-set_option maxHeartbeats 1000000
 
 variable {B : Type} [CommRing B] {R : Subring B} {π : R}
   [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B]

@@ -10,7 +10,6 @@ namespace ScottishFifteen
 open TauCeti Metric UniformSpace
 open scoped NormedField Valued
 
-set_option maxHeartbeats 1200000
 
 variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K]
 

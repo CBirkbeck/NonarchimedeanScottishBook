@@ -32,7 +32,6 @@ private lemma transport {C D U : Type} [CommRing C] [CommRing D] [CommRing U]
   rw [← Polynomial.aeval_def,Polynomial.aeval_algHom_apply,Polynomial.aeval_def,hx,map_zero]
 
 include hu hs hi hg hf in
-set_option maxHeartbeats 1600000 in
 theorem frobenius [Nontrivial A] : ∀ x : T, ∃ y : T, (p:T) ∣ x-y^p := by
   have := hi.nontrivial
   have hu' : IsUnit (p:B) := by rw [← map_natCast (algebraMap A B)];exact hu.map _

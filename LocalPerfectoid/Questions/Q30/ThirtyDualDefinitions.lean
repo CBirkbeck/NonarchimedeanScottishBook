@@ -7,7 +7,6 @@ public import TauCeti.RingTheory.Huber.Normed
 public import Mathlib.Topology.Instances.TrivSqZeroExt
 
 @[expose] public section
-set_option maxHeartbeats 2000000
 noncomputable section
 
 namespace ScottishThirty

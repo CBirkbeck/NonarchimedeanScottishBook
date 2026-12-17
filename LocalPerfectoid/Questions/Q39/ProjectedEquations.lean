@@ -10,7 +10,6 @@ namespace ScottishThirtyNine.Charts.Intrinsic
 
 open TauCeti TauCeti.Huber
 
-set_option maxHeartbeats 1000000
 
 /-- Allowing all ambient coefficients on a direct factor preserves the
 denominator-one equations. The witness scalar and all auxiliary lists

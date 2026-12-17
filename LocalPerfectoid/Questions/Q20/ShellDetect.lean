@@ -9,8 +9,6 @@ noncomputable section
 namespace ScottishTwenty.Shell
 open TauCeti TauCeti.Huber
 
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 280000
 
 variable {A Z : Type} [NormedCommRing A] [NormedCommRing Z] {c : ℝ}
 

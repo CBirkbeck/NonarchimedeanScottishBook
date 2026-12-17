@@ -22,8 +22,6 @@ variable {R : Type} [CommRing R] [UniformSpace R] [IsUniformAddGroup R]
 attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGroup
   Affinoid.topRing Affinoid.tate Affinoid.comp Affinoid.t2 Affinoid.stable
 
-set_option maxHeartbeats 1400000
-set_option synthInstance.maxHeartbeats 350000
 
 /-- This section is defined on the completed pair before sheafiness is known. -/
 def sectionHom (v : MorphismFamily S t (object (idEtale S))) :

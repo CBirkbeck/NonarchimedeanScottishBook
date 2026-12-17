@@ -9,8 +9,6 @@ public import LocalPerfectoid.Questions.Q20.Radical
 @[expose] public section
 noncomputable section
 namespace ScottishTwenty
-set_option maxHeartbeats 1500000
-set_option synthInstance.maxHeartbeats 250000
 open Function TauCeti TauCeti.Huber TauCeti.Perfectoid Polynomial Cyclo
 
 variable {A B : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
@@ -73,13 +71,10 @@ algebra may have nilpotents, including when the radicand vanishes. -/
 theorem perfectoid_radical (hu : IsUnit (p:A)) (a : A)
     (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
     let R := AdjoinRoot (X^p-C a)
-    let S := ring R
-    let : Algebra A S := ((algebraMap R S).comp (algebraMap A R)).toAlgebra
-    let : IsScalarTower A R S := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
-    let : Module.Finite A R := (monic_X_pow_sub_C a hp.out.ne_zero).finite_adjoinRoot
-    let : Algebra.IsIntegral A S := Algebra.IsIntegral.trans R
-    PerfectoidCompletion S w p hw := by
-  intro R S alg tower fin inte
+    SwanObject.PerfectoidCompletionOver R ((monic_X_pow_sub_C a hp.out.ne_zero).finite_adjoinRoot) w p hw := by
+  intro R
+  unfold SwanObject.PerfectoidCompletionOver
+  intro S alg tower fin inte
   exact perfectoid_subintegral_radical (B := ↥S) hu (swan R) (j := IsScalarTower.toAlgHom A R S)
     (subintegral R) w hw
 

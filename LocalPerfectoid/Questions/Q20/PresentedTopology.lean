@@ -10,7 +10,6 @@ noncomputable section
 namespace ScottishTwenty.Ordinary
 open Function Filter Topology TauCeti TauCeti.Huber UniformSpace
 open scoped Uniformity
-set_option maxHeartbeats 1400000
 
 variable (A B : Type) [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A] [T2Space A]

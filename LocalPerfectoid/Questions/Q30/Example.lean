@@ -27,7 +27,6 @@ theorem partial_rule (i : ℕ) (x y : Residue F) :
       c (s i) (s i) y * partialAt i x := by
   exact Rational.leibniz _ _ x y
 
-set_option maxHeartbeats 1400000 in
 theorem partial_bound (i : ℕ) (x : Residue F) : ‖partialAt i x‖ ≤ 1 := by
   exact diff_bound (σ := Var) (F := F) (K := Fibre F (s i)) (c (s i) (s i))
     (weights (s i) i) (fun _ h ↦ const_norm h) (weights_le i) x

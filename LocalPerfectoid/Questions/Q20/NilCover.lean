@@ -27,7 +27,6 @@ theorem split_of_injection (G : Type) [Group G] [Fintype G] [Group.IsSolvable G]
   · rw [hF,MulSemiringAction.charpoly_eq]
     exact (Equiv.prod_comp e.symm (fun g : G ↦ (X - C (g • j b)))).symm
 
-set_option maxHeartbeats 800000 in
 /-- A map to a reduced solvable invariant algebra killing only nilpotents suffices
 to split every element of the seminormalization. -/
 theorem split_of_nil_kernel (G : Type) [Group G] [Fintype G] [Group.IsSolvable G]

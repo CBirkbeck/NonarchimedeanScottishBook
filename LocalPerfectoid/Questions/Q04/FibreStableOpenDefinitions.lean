@@ -2,7 +2,6 @@ import LocalPerfectoid.Shared.AdicTowerGap
 import LocalPerfectoid.Shared.FibreStableResults
 import LocalPerfectoid.Shared.ScottishBook
 
-set_option maxHeartbeats 2000000
 noncomputable section
 
 namespace LocalPerfectoid.ScottishBook

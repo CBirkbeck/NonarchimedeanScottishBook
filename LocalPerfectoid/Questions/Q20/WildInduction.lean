@@ -67,7 +67,6 @@ private lemma cutoff_stage [DecidableEq G] (y : G → T) (U : Finset G) (ho : 1 
   exact (stage D T e (n+a)).add_mem (hd t ht _) (hd s hs _)
 
 include hc hm hB in
-set_option maxHeartbeats 750000 in
 /-- The loss of precision is at most one p-part of the group order per
 inductive step, independently of the requested depth of Frobenius. -/
 theorem bound_at (h : SaturatedAt p G (j (D.t 0))) (n : ℕ) (hn : 0 < n) (x : T) :

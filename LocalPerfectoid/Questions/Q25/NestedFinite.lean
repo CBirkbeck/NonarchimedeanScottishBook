@@ -9,7 +9,6 @@ namespace ScottishTwentyFive.Eventual.Rigid
 open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum TauCeti.Perfectoid
 open Function Topology TopologicalSpace CategoryTheory PreAdicSpace
 
-set_option maxHeartbeats 1700000
 
 /-- Restriction to a smaller strongly noetherian affinoid is finite.
 The larger base chart need not be strongly noetherian. There is no hypothesis

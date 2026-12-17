@@ -47,7 +47,6 @@ theorem rank_surjective (h : VariableFree L p n)
   exact (PreAdicSpace.comp_base_apply _ _ _).symm.trans
     (congrArg (fun f ↦ f.hom.base y) (Over.w b.hom))
 
-set_option maxHeartbeats 900000 in
 theorem rank_arrow (f : L ⟶ K) (h : VariableReduction f p n)
     (w : RankFrame L p (n+1) (obj (standard S C)))
     (hw : ∀ Z : Etale S, Works Z (rankFrames L p (n+1)) (Y := obj (standard S C)) w)

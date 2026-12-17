@@ -17,7 +17,6 @@ variable {A : ℕ → Type} [∀ i, CommRing (A i)] [∀ i, UniformSpace (A i)]
 
 variable [∀ i, IsUniformAddGroup (A i)] [∀ i, CompleteSpace (A i)] [∀ i, T2Space (A i)]
 
-set_option maxHeartbeats 1600000
 
 /-- On complete Hausdorff stages the test uses the original rings.
 Their maps to the completion need not be injective. -/

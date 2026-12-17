@@ -10,7 +10,6 @@ namespace ScottishTwentyFive.Eventual.Rigid
 open Function Topology TopologicalSpace TauCeti TauCeti.Huber TauCeti.ValuationSpectrum
 open UniformSpace
 
-set_option maxHeartbeats 1800000
 
 
 variable {X Z : Type} [TopologicalSpace X] [TopologicalSpace Z]

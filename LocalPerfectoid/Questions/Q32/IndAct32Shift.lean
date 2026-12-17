@@ -37,7 +37,6 @@ private theorem fix_coeff (φ : Disc K (Option σ) →ₐ[K] Disc K (Option σ))
       exact hX i
   exact RingHom.congr_fun e z
 
-set_option maxHeartbeats 600000 in
 private theorem shift_one [Finite σ] (d : K) :
     ∃ φ : Disc K (Option σ) →ₐ[K] Disc K (Option σ),
       (∀ x, ‖φ x‖ ≤ ‖x‖) ∧ (∀ x, ‖x - φ x‖ ≤ ‖d‖ * ‖x‖) ∧

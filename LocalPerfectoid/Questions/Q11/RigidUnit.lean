@@ -65,7 +65,6 @@ theorem disc_represents : (discChange K L d).Represents :=
   represents_change (A := Disc K d) (B := Disc L d)
     isAffinoidAlgebra_tate isAffinoidAlgebra_tate (Chart.baseChange_disc L)
 
-set_option maxHeartbeats 1200000
 
 def chartChange (C : Chart K d) : Across (coord C) (coord (C.baseChange L)) :=
   changeQuot (K := K) (L := L) (I := laurentFractionIdeal C.f C.g)

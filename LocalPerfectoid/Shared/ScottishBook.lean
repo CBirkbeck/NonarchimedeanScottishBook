@@ -48,7 +48,6 @@ def Covered (p : ℕ) {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGrou
     ∀ i, (U i : Set ↥(spa B)).Nonempty →
       HasPerfectoidModel p (X.restrict (Opens.isOpenEmbedding (X := X.toTopCat) (U i)))
 
-set_option maxHeartbeats 1600000 in
 /-- On a nonempty chart, the completed localisation cannot be the zero
 ring. Its plus ring is the canonical completed integral subring. -/
 theorem model_of_ratLoc {p : ℕ} (hp : p.Prime)

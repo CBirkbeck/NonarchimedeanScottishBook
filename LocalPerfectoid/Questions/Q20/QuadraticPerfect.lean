@@ -15,7 +15,6 @@ variable {A B D : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
 
 
 omit [Algebra.IsIntegral A B] in
-set_option maxHeartbeats 1400000 in
 /-- For a degree-two equation the single-root algebra is also a splitting
 algebra. Lift its reflection directly to the Swan object. -/
 theorem Image.from_quadratic (hs : SwanSeminormal B) (b : B)

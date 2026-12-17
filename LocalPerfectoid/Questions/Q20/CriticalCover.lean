@@ -10,8 +10,6 @@ noncomputable section
 namespace ScottishTwenty.Critical
 open Polynomial Function TauCeti TauCeti.Huber TauCeti.Perfectoid Solvable
 open Solvable.Radical Topology
-set_option maxHeartbeats 1500000
-set_option synthInstance.maxHeartbeats 300000
 variable (p : ℕ) [hp : Fact p.Prime] {A I : Type} [CommRing A] [UniformSpace A]
     [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A]
     [T2Space A] [IsPerfectoidTateRing p A]

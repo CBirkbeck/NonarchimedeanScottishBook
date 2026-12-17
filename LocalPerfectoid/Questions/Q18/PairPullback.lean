@@ -13,7 +13,6 @@ open Patch Patch.Chart
 variable {A : Type} [CommRing A] [UniformSpace A] [IsTopologicalRing A] [IsUniformAddGroup A]
     [IsTateRing A] [CompleteSpace A] [T2Space A] (S : Pair A) (hS : SheafyStages S)
 
-set_option maxHeartbeats 1000000
 
 include hS in
 omit [IsUniformAddGroup A] [CompleteSpace A] [T2Space A] in

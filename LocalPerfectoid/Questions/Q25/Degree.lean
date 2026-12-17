@@ -63,7 +63,6 @@ def Test (σ : D →+* D) : Prop :=
   ∀ (i : minimalPrimes D) (a : D), ∃ b : L i,
     algebraMap D (L i) ((σ ^ steps p D) a) = b ^ p
 
-set_option maxHeartbeats 1000000 in
 include k in
 theorem criterion (σ : D →+* D) (hi : Injective σ) :
     Surjective (fun x : Tower σ ↦ x ^ p) ↔ Test p σ := by

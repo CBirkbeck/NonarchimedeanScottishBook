@@ -47,7 +47,6 @@ theorem variable_reduction_of_quotient {S : Pair R} (L : ℕ → AbSheaf (S := S
   obtain ⟨e⟩ := reduce_down L f hq hm he
   exact ⟨U,u,d,hu,ReducedCoordinates.reduction (hq (n+1)).annihilator (hq n) e⟩
 
-set_option maxHeartbeats 1200000 in
 /-- The full frame functor at every level of a locally finite free system
 on the small analytic étale site is represented by a finite étale pair.
 The transitions are finite étale surjections. The trace criterion for

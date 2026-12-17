@@ -14,8 +14,6 @@ namespace ScottishTwenty.Purity
 open TauCeti TauCeti.Huber TauCeti.Perfectoid Function TensorProduct Shell Topology
 open scoped nonZeroDivisors
 
-set_option maxHeartbeats 2800000
-set_option synthInstance.maxHeartbeats 350000
 
 /-- A finite splitting test with adically faithfully flat covers on
 integral rings suffices for perfectoid ascent for every finite étale algebra.

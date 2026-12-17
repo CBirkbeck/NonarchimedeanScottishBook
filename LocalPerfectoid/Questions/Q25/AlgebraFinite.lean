@@ -8,7 +8,6 @@ noncomputable section
 namespace ScottishTwentyFive.Eventual.Descent
 open TauCeti TensorProduct
 
-set_option maxHeartbeats 2300000
 
 variable {A B C D : Type} [CommRing A] [CommRing B] [CommRing C] [CommRing D]
     [Algebra A B] [Algebra A C] [Algebra B D] [Algebra C D]

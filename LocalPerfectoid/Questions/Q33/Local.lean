@@ -19,7 +19,6 @@ variable {A C : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     {P : PairOfDefinition A} {Q : PairOfDefinition C} {e : A →+* C} {r : C →+ A}
     {U W : Opens (spa Ap)} {V Z : Opens (spa Cp)}
 
-set_option maxHeartbeats 1500000
 
 theorem chart_comparison
     (ha : IsRingOfIntegralElements Ap) (hc : IsRingOfIntegralElements Cp)

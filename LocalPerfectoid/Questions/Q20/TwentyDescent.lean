@@ -155,8 +155,6 @@ inductive HasPresentation (p : ℕ) [Fact p.Prime] (v : PseudoUniformizerRoots p
       (hfv : f ⟨parameter C (s (v.rootPB 0)),hf _⟩ = parameter B (v.rootPB 0))
       (x : FixedPoints.subring (plus P C) G) (hx : f x = b)
 
-set_option synthInstance.maxHeartbeats 140000 in
-set_option maxHeartbeats 900000 in
 theorem HasPresentation.root {v : PseudoUniformizerRoots p A} {b : plus A B}
     (h : HasPresentation p v b) : ∃ z, parameter B (v.rootPB 0) ^ p ∣ b - z ^ p := by
   cases h with
@@ -167,7 +165,9 @@ theorem HasPresentation.root {v : PseudoUniformizerRoots p A} {b : plus A B}
     have he : s (v.rootPB n) ^ (p ^ n) = s (v.rootPB 0) := by
       rw [← map_pow,v.rootPB_pow]
     obtain ⟨y,hy⟩ := fixed_uniform_precision C ha hs _ _ hv hd he (hf _) (hf _) x
-    exact ⟨f y,by simpa only [map_pow,map_sub,hfv,hx] using map_dvd f hy⟩
+    have hy' := map_dvd f hy
+    rw [f.map_pow, f.map_sub, f.map_pow, hfv, hx] at hy'
+    exact ⟨f y, hy'⟩
 
 /-- Problem 20 for integral algebras admitting a finite invariant presentation
 element by element. The group order can be divisible by p and unbounded. -/

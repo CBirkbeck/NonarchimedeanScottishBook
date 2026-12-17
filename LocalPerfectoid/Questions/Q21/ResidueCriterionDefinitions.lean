@@ -5,7 +5,6 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Integral
 public import TauCeti.RingTheory.Perfectoid.PseudoUniformizerRoots.Existence
 
 @[expose] public section
-set_option maxHeartbeats 2000000
 noncomputable section
 
 namespace LocalPerfectoid.ScottishBook

@@ -14,7 +14,6 @@ noncomputable section
 namespace ScottishTwenty.Shell
 open TensorProduct
 
-set_option maxHeartbeats 2000000
 
 private theorem etale_of_reduced {K R : Type} [Field K] [PerfectField K] [CommRing R]
     [Algebra K R] [Module.Finite K R] [IsReduced R] : Algebra.Etale K R := by

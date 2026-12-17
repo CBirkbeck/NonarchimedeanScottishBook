@@ -18,7 +18,6 @@ variable {p : ℕ} [hp : Fact p.Prime] {A : Type} [CommRing A]
 variable {B : Type} [CommRing B] [Algebra A B]
 
 include hp in
-set_option maxHeartbeats 1100000 in
 /-- The coefficients may be split by different solvable algebras.
 Their labels need agree only after passing to a common overring. -/
 theorem Split.quartic [IsReduced B] {n : ℕ} (hn : n ≤ 4) (x : B) (a : Fin n → B)

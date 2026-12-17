@@ -20,7 +20,6 @@ open TauCeti.Huber TauCeti.Perfectoid Filter Topology
 open scoped Pointwise
 
 variable {D : Type} [CommRing D] [TopologicalSpace D] [IsTopologicalRing D] [IsTateRing D]
-set_option maxHeartbeats 800000
 
 /-- The endomorphism moves the power-bounded subring by at most π². -/
 def Small (π : Dˣ) (φ : D →+* D) : Prop :=

@@ -7,7 +7,6 @@ public import LocalPerfectoid.Questions.Q20.CriticalPerfectoid
 noncomputable section
 namespace ScottishTwenty.Critical
 open Polynomial
-set_option maxHeartbeats 1300000
 
 variable {S T I : Type} [CommRing S] [CommRing T] [Fintype I]
     {F : S[X]} {a : I → S} {n : I → ℕ} {c : S}

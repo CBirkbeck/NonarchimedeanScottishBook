@@ -50,7 +50,6 @@ theorem DifferenceAt.of_retract [MulSemiringAction H C] [SMulCommClass H A C]
     hs (onLattice f).toRingHom (fun x ↦ ⟨onLattice j x,Subtype.ext (hf x.val)⟩)
     ((onLattice f).commutes w) (fun x ↦ Subtype.ext (he x.val))
 
-set_option maxHeartbeats 600000 in
 /-- If the operator test holds universally for the image of an element
 under a finite group embedding, it holds for the original element.
 The larger action is tested on the product indexed by left cosets. -/

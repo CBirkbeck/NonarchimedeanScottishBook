@@ -9,8 +9,6 @@ noncomputable section
 namespace ScottishTwenty.Purity
 open Function TensorProduct
 
-set_option maxHeartbeats 1050000
-set_option synthInstance.maxHeartbeats 260000
 
 variable {R : Type} [CommRing R] (π : R) (S D : Type)
    [CommRing S] [Algebra R S] [CommRing D] [Algebra R D]

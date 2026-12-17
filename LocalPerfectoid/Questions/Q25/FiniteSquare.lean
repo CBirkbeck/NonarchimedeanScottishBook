@@ -9,7 +9,6 @@ import Mathlib.Topology.Baire.CompleteMetrizable
 noncomputable section
 namespace ScottishTwentyFive.Eventual.Descent
 open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum Topology TensorProduct
-set_option maxHeartbeats 2400000
 
 section
 

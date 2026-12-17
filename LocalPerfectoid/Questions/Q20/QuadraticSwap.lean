@@ -10,7 +10,6 @@ noncomputable section
 namespace ScottishTwenty.Quadratic
 open TauCeti TauCeti.Huber TauCeti.Perfectoid Polynomial Function
 
-set_option maxHeartbeats 1000000
 
 variable {A : Type} [CommRing A] {F : A[X]}
 

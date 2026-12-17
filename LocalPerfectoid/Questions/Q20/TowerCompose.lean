@@ -18,7 +18,6 @@ variable {p : ℕ} [hp : Fact p.Prime] {A : Type} [CommRing A]
 
 namespace TowerCover
 
-set_option maxHeartbeats 1200000 in
 /-- The top ring is mapped to a perfectoid solvable cover of the
 original base. The scalar structures agree under the tower maps. -/
 theorem compose (D : TowerCover p A) (E : TowerCover p D.R) :

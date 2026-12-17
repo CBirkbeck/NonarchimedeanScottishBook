@@ -45,7 +45,6 @@ variable {A B C D : Type}
   {S : Pair A} {T : Pair B} {U : Pair C} {W : Pair D}
   {r : S.Hom T} {g : S.Hom U} {i : T.Hom W} {s : U.Hom W}
 
-set_option maxHeartbeats 1800000 in
 /-- A completed pushout along a finite étale pair is algebraic and finite étale.
 The comparison respects both structure maps, including the plus rings. -/
 theorem pair_change [Algebra A B] [Algebra A C] [Algebra A D] [Algebra B D]

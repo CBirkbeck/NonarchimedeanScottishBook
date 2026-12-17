@@ -4,7 +4,6 @@ public import LocalPerfectoid.Questions.Q40.AdicTowerObstruction
 public import LocalPerfectoid.Shared.AdicFibreResults
 
 @[expose] public section
-set_option maxHeartbeats 2000000
 noncomputable section
 
 namespace LocalPerfectoid.ScottishBook.Tower

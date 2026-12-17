@@ -34,7 +34,6 @@ section
 variable {C : Type} [CommRing C] [UniformSpace C] [IsUniformAddGroup C]
   [CompleteSpace C] [T2Space C] [IsTopologicalRing C] [IsTateRing C] [IsUniform C]
 
-set_option maxHeartbeats 1000000 in
 theorem laurentAux (P : PairOfDefinition C) (x : C)
     (S : Type) [CommRing S] [Algebra C S] [IsLocalization.Away (1 : C) S]
     (R : Type) [CommRing R] [Algebra C R] [IsLocalization.Away x R]
@@ -118,7 +117,6 @@ theorem laurentAux (P : PairOfDefinition C) (x : C)
   refine ⟨(0,-(q : Completion R)), ?_⟩
   simp [diff_apply, v, j]
 
-set_option maxHeartbeats 1000000 in
 theorem laurent (P : PairOfDefinition C) (x : C) :
     ∃ (u : (pos x).model P →+* (overlap x).model P)
       (v : (neg x).model P →+* (overlap x).model P),

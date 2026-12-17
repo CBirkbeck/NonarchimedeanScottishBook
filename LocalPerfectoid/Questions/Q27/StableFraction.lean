@@ -13,8 +13,6 @@ namespace ScottishTwentySeven
 open TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition
 open _root_.MvPowerSeries TauCeti.MvPowerSeries
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 240000
 
 variable {K R : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   [NormedCommRing R] [NormedAlgebra K R] [IsUltrametricDist R] [CompleteSpace R]

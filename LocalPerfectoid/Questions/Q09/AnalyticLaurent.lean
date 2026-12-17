@@ -21,7 +21,6 @@ open ScottishThirty.Patching ScottishNine.Laurent TauCeti.Localization
 variable {D : Type} [CommRing D] [UniformSpace D] [IsUniformAddGroup D]
     [IsTopologicalRing D] [IsHuberRing D] [CompleteSpace D] [T0Space D]
 
-set_option maxHeartbeats 2500000 in
 /-- Strict Laurent gluing, including stability on all three completed rings. -/
 theorem laurent (hD : Ideal.span {s : D | IsTopologicallyNilpotent s} = ⊤)
     {P : PairOfDefinition D} (hP : UniformCharts P) (f : D) :

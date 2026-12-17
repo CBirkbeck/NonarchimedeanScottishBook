@@ -24,7 +24,6 @@ local notation "B" => L ⊗[K] A
 attribute [local instance] action
 
 include hA in
-set_option maxHeartbeats 1500000 in
 /-- A root at precision |v|^(2p) after a finite Galois extension gives a
 root at precision |v|^p in the original affinoid. -/
 theorem reflect (v : K) (hv : 0 < ‖v‖) (hv' : ‖v‖ < 1)

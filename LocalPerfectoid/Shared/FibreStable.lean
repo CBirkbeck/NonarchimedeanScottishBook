@@ -18,7 +18,6 @@ open LocalPerfectoid.Sparse TauCeti.Huber TauCeti.Perfectoid TauCeti.Localizatio
 variable {K F : Type} [NontriviallyNormedField K] [NontriviallyNormedField F]
   (g : GaussMap K ℚ F) (p : ℕ)
 
-set_option maxHeartbeats 1200000 in
 theorem stable [Fact p.Prime] [CharP K p] [PerfectRing K p] [CharP F p]
     [CompleteSpace F] [IsUltrametricDist F] :
     letI := tate g (Allowed p)

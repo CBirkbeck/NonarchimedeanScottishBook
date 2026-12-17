@@ -42,8 +42,6 @@ theorem Boundary.constant_regular (I : Submodule ℚ ℝ) (x : B) (hx : x ∈ B�
 variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
     [NormedAlgebra K B] {n : ℕ} (r : Fin n → ℝ) [hr : ∀ i, Fact (0 < r i)]
     (π : Disc K r →ₐ[K] B) (hc : Continuous π) (hs : Function.Surjective π)
-set_option maxHeartbeats 1400000
-set_option synthInstance.maxHeartbeats 90000
 
 include hc hs in
 /-- A finite family of multiplicative norms detects both power boundedness

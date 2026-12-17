@@ -64,7 +64,6 @@ variable {Ω : Type} [Field Ω] [IsSepClosed Ω] (x : Spec (.of Ω) ⟶ Spec (.o
 
 include x
 
-set_option maxHeartbeats 1000000 in
 /-- Any finite local system in the small analytic étale topology
 is already trivial on a connected, surjective finite étale cover. -/
 theorem split (h : FiniteLocal L M) : SplitByFinite L M := by

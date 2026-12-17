@@ -10,7 +10,6 @@ open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum TauCeti.Perfectoid
 open Function Topology TopologicalSpace CategoryTheory PreAdicSpace
 open ScottishBook.Question26 Model Local ScottishTwentyOne.Tilde Varying OpensTower
 
-set_option maxHeartbeats 1700000
 
 variable {X : PreAdicSpace.{0}} {F : X ⟶ X} {p : ℕ}
   (c : PerfectPathChart F p) (V : Opens X) (a : ℕ → AffineOpen X)

@@ -28,7 +28,6 @@ private theorem zero_sheafy (R : Type) [CommRing R] [UniformSpace R] [IsUniformA
   exact isSheafyRing_of_isStablyUniform
 
 set_option maxRecDepth 4500 in
-set_option maxHeartbeats 4000000 in
 /-- Continuous Banach presentations at arbitrary positive real radii. The
 kernel is unrestricted. In particular B need not be reduced. There is no norm among the hypotheses on A. -/
 theorem problem32_any_radius

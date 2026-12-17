@@ -31,7 +31,6 @@ theorem transfer_iso {B : Type}
 variable {M : Type} [NontriviallyNormedField M] [IsUltrametricDist M] [CompleteSpace M]
     [NormedAlgebra K M] [FiniteDimensional K M]
 
-set_option maxHeartbeats 1200000 in
 include hf in
 theorem via_finite (hM : IsAffinoidAlgebra M (M ⊗[K] A)) :
     letI := hM.residueNormedCommRing

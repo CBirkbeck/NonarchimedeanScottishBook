@@ -11,7 +11,6 @@ open TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.Perfectoid
 open UniformSpace ScottishNine.Laurent
 attribute [local instance] Classical.decEq
 
-set_option maxHeartbeats 1500000
 variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A] [T2Space A]
     {p : ℕ} [hp : Fact p.Prime] [IsPerfectoidTateRing p A]

@@ -17,8 +17,6 @@ public section
 namespace ScottishTwentySeven
 open TauCeti.Huber ScottishTwenty
 
-set_option maxHeartbeats 1500000
-set_option synthInstance.maxHeartbeats 240000
 
 private theorem one_pair (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K]
     [CompleteSpace K]

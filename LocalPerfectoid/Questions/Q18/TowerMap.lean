@@ -22,8 +22,6 @@ attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGro
 
 local instance (i : ℕ) : IsUniform (B i).obj := IsStablyUniform.isUniform
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 350000
 
 variable {C : ℕ → CommAlgCat.FiniteEtale.{0} R} (t : ∀ n, C n ⟶ C (n+1))
     (ht : ∀ n, Function.Surjective (adicMap S (t n)).left.hom.base)

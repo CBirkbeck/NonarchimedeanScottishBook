@@ -74,7 +74,6 @@ variable {A : Type} [CommRing A] [Nontrivial A] [UniformSpace A] [IsUniformAddGr
     [IsPerfectoidTateRing p A] [Algebra A B] [Algebra.IsIntegral A B]
 local notation "S₀" => powerBoundedSubring A
 
-set_option maxHeartbeats 900000 in
 /-- The ring of integral elements is monogenic with split derivative.
 The degree may be arbitrary and no solvability condition occurs. -/
 theorem perfectoid (hs : SwanSeminormal B)

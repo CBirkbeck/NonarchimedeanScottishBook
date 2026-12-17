@@ -286,7 +286,6 @@ variable [Etale A D] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A
     [IsTateRing A] [CompleteSpace A] [T2Space A]
     [TopologicalSpace D] [IsTopologicalRing D] [IsTateRing D]
 
-set_option maxHeartbeats 800000 in
 /-- For an arbitrary point of a complete Tate base, the finitely many
 perturbations may be made by actual elements of the original algebra.
 The denominator correction and the common translation are topologically

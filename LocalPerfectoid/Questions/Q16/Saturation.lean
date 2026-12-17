@@ -169,7 +169,6 @@ theorem open_on_pieces (q : X ⟶ profinite p F K) (hI : SupportIdeal I)
   obtain ⟨n,hn⟩ := he
   exact hz' ⟨n,⟨z,⟨hz,hd⟩,hn.symm⟩,hn⟩
 
-set_option maxHeartbeats 900000 in
 theorem kernel_saturation (H : Kernel v w) (hI : SupportIdeal I)
     (hT : T ∈ orth (orth I)) (q : X ⟶ profinite p F K) (hq : ∀ x, coord p F q x ∈ piece T)
     (r : X ⟶ A) (s : X ⟶ B)

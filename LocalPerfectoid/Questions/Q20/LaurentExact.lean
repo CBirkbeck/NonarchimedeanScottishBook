@@ -14,7 +14,6 @@ attribute [local instance] Classical.decEq
 variable {D : Type} [CommRing D] [UniformSpace D] [IsUniformAddGroup D]
     [IsTopologicalRing D] [IsTateRing D] [CompleteSpace D] [T2Space D]
 
-set_option maxHeartbeats 2400000 in
 /-- The universal properties of the three algebras determine their Laurent
 square. Exactness is taken from the standard Tau Ceti cover. -/
 theorem universal_cut [IsUniform D]

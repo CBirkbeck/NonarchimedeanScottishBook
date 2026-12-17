@@ -27,7 +27,6 @@ variable {A B : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     {p : ℕ} [hp : Fact p.Prime] [IsPerfectoidTateRing p A]
     {w : powerBoundedSubring A} {hw : IsPseudoUniformizer (w:A)}
 
-set_option maxHeartbeats 1200000 in
 /-- One can prescribe a different monic equation for each integral
 element. Only symmetric groups of the indicated degrees are needed. -/
 theorem reduction_of_equations (hs : SwanSeminormal B)

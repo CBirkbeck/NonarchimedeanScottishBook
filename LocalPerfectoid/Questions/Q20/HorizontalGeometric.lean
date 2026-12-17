@@ -15,7 +15,6 @@ noncomputable section
 namespace ScottishTwenty.Ordinary
 open TensorProduct TauCeti TauCeti.Huber TauCeti.Perfectoid
 
-set_option maxHeartbeats 2200000
 
 private theorem integral_tensor_reduced (k : Type) [Field k] [PerfectField k]
     (R : Type) [CommRing R] [Algebra k R] [Algebra.IsIntegral k R] [IsReduced R]

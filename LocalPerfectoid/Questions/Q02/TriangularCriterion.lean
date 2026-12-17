@@ -49,7 +49,6 @@ variable {K : Type} [NontriviallyNormedField K] [IsAlgClosed K] [CharZero K] [Is
   [NormedAlgebra K B] [NormedAlgebra K C] [NormedAlgebra K D]
   {p : ℕ} [Fact p.Prime] {ι ιB ιC : Type*}
 
-set_option maxHeartbeats 2600000 in
 /-- A criterion for a complete stably uniform nonperfectoid domain
 in mixed characteristic admitting a cover by two perfectoid Laurent
 charts. The sheaf conclusion holds for every compatible presentation. -/

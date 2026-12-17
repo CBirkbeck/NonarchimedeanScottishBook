@@ -18,7 +18,6 @@ variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     (π : PseudoUniformizerRoots p A)
 local notation "O" => powerBoundedSubring A
 
-set_option maxHeartbeats 1400000 in
 theorem approximate_ratio (a : O) (b : A) (he : (a:A)^3=b^2) (n : ℕ) :
     ∃ z : A, IsPowerBounded z ∧ IsPowerBounded ((z^2-a)*(↑(π.unitRoot 0 ^ n)⁻¹:A)) ∧
       IsPowerBounded ((z^3-b)*(↑(π.unitRoot 0 ^ n)⁻¹:A)) := by

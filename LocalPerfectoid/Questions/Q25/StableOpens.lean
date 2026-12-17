@@ -12,7 +12,6 @@ open ScottishBook.Question26 Model Local ScottishTwentyOne.Tilde
 
 variable {X Y Z : PreAdicSpace.{0}} {F : X ⟶ X}
 
-set_option maxHeartbeats 1500000
 
 /-- A stably uniform affinoid through each point, without any condition on
 pullbacks from the tower. -/

@@ -36,7 +36,6 @@ theorem LinearlySplit.embedding (h : LinearlySplit e) : IsEmbedding e := by
   exact IsEmbedding.of_leftInverse (fun a ↦ by simpa [h1] using hl a 1) hr he
 
 omit [IsTateRing D] in
-set_option maxHeartbeats 900000 in
 theorem LinearlySplit.chart (h : LinearlySplit e)
     (c : RationalChart A) (P : PairOfDefinition A) (Q : PairOfDefinition D) :
     ∃ j : c.model P →+* (c.push e).model Q,
@@ -103,7 +102,6 @@ theorem LinearlySplit.chart (h : LinearlySplit e)
 
 variable [IsUniformAddGroup A] [CompleteSpace A]
 
-set_option maxHeartbeats 800000 in
 theorem LinearlySplit.closed (h : LinearlySplit e) (hd : AllLaurentClosed D) :
     AllLaurentClosed A := by
   obtain ⟨Q⟩ := IsHuberRing.nonempty_pairOfDefinition (A := D)

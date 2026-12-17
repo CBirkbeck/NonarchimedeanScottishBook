@@ -11,7 +11,6 @@ namespace ScottishTwenty.Shell
 open TauCeti TauCeti.Huber TauCeti.Perfectoid LocalPerfectoid.ScottishBook.Step
 open LocalPerfectoid.ScottishBook.Step.Approximation
 
-set_option maxHeartbeats 1800000
 
 /-- The inequality |x| ≥ 1, including invertibility. -/
 def Outside {R : Type} [CommRing R] [TopologicalSpace R] (x : R) : Prop :=

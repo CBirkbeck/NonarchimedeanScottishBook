@@ -24,8 +24,6 @@ attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGro
 
 local instance (i : ℕ) : IsUniform (B i).obj := IsStablyUniform.isUniform
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 350000
 
 open TauCeti.AdicSpace ScottishTwentyFive.Eventual.Rigid ScottishBook.Question26
 

@@ -16,7 +16,6 @@ open scoped nonZeroDivisors
 variable {R C : Type} [CommRing R] [CommRing C] [Algebra R C] {π : R}
     {M N : Type} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-set_option maxHeartbeats 1000000
 
 /-- The image of scalar multiplication by a single element. -/
 def multiples (π : R) (M : Type) [AddCommGroup M] [Module R M] : Submodule R M :=

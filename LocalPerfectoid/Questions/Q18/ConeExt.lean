@@ -11,8 +11,6 @@ namespace ScottishEighteen.Affinoid.Successive
 
 open CategoryTheory TauCeti TauCeti.Huber TauCeti.AdicSpace TauCeti.ValuationSpectrum
 
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 350000
 
 private theorem dense_ext {A : ℕ → Type} [∀ i, CommRing (A i)] [∀ i, UniformSpace (A i)]
     [∀ i, IsUniformAddGroup (A i)] [∀ i, IsTopologicalRing (A i)] [∀ i, IsHuberRing (A i)]

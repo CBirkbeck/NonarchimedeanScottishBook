@@ -35,7 +35,6 @@ local notation "O" => powerBoundedSubring A
 local notation "j" => RingHom.comp (algebraMap A S) (Subring.subtype (powerBoundedSubring A))
 
 include hl hr comm hu hv hb hk in
-set_option maxHeartbeats 700000 in
 theorem polynomial {p : ℕ} [hp : Fact p.Prime] (f g : ℕ → O) (h₀ : IsUnit (f 0:A))
     (he : u*(f 0:A) = g 0) (hf : ∀ n, f (n+1)^p = f n) (hg : ∀ n, g (n+1)^p = g n)
     (x : ℕ → S) (hx : ∀ n, algebraMap A S (g n : A) * x n = algebraMap A S (f n : A))

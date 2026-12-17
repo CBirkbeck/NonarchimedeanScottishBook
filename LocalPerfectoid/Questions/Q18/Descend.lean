@@ -34,7 +34,6 @@ theorem projective (B X : Type) [CommRing B] [CommRing X] [Algebra B X]
   have : Module.FinitePresentation B X := Module.FinitePresentation.of_finite_of_finitePresentation B X
   exact Module.Flat.projective_of_finitePresentation
 
-set_option maxHeartbeats 1400000 in
 /-- Glue finite étale algebras over a patching square. Given a ring of sections
 over the union with the sheaf equalizer property, both comparison maps on this
 ring are bijective. This also proves that the glued algebra is finite étale. -/

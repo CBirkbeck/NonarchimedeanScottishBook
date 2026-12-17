@@ -8,8 +8,6 @@ noncomputable section
 namespace ScottishTwenty.Shell
 open TensorProduct SwanObject Function TauCeti TauCeti.Huber TauCeti.Perfectoid Topology UniformSpace Polynomial
 
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 260000
 
 
 variable (p : ℕ) [hp : Fact p.Prime] (G : Type) [Group G] [Fintype G] (ι : Type)

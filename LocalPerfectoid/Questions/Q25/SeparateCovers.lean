@@ -12,7 +12,6 @@ open ScottishBook.Question26 Model Local ScottishTwentyOne.Tilde
 
 variable {X Y Z : PreAdicSpace.{0}} {F : X ⟶ X} (T : PathCone F Y)
 
-set_option maxHeartbeats 1500000
 
 /-- The dense chart and the stably uniform chart through a point may be
 different. A rational refinement of the first inside the second, followed by

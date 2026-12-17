@@ -18,7 +18,6 @@ variable {K A : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [Complet
     (hf : f.Finite) (p : ℕ) [Fact p.Prime] [IsPerfectoidField p K]
     {L : Type} [NontriviallyNormedField L] [NormedAlgebra K L] [FiniteDimensional K L]
 
-set_option maxHeartbeats 1300000 in
 include hA hf in
 /-- Use the canonical affinoid norm over the larger field on the right. -/
 theorem scalar_iff [IsUltrametricDist L] [CompleteSpace L]
@@ -43,7 +42,6 @@ theorem scalar_iff [IsUltrametricDist L] [CompleteSpace L]
       hL.residueNormedCommRing (Scalar.restrictNorm hL) hL.isUltrametricDist_residueNormedCommRing
       hL.completeSpace_residueNormedCommRing hB e he j (fun _ ↦ rfl)
 
-set_option maxHeartbeats 1600000 in
 include hA hf in
 /-- The generic-field test can be read off from just a polynomial ideal
 and substitution, even on an iterate image after finite scalar extension.

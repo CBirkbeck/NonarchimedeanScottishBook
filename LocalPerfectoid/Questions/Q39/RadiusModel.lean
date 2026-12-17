@@ -20,8 +20,6 @@ variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteS
     {n : ℕ} (r : Fin n → ℝ) [hr : ∀ i, Fact (0 < r i)]
     (π : Disc K r →ₐ[K] B) (hc : Continuous π) (hs : Function.Surjective π)
 
-set_option maxHeartbeats 1300000
-set_option synthInstance.maxHeartbeats 75000
 
 include hc hs in
 /-- Coherence upstairs, and openness and boundedness on both rings.

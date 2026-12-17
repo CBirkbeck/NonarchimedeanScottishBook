@@ -7,7 +7,6 @@ public import TauCeti.RingTheory.Huber.StableUniform
 public import TauCeti.RingTheory.Huber.RingOfDefinition
 
 @[expose] public section
-set_option maxHeartbeats 2000000
 noncomputable section
 
 namespace LocalPerfectoid.IntegralChoice

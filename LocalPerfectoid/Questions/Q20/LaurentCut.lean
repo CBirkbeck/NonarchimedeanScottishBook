@@ -16,7 +16,6 @@ variable {D : Type} [CommRing D] [UniformSpace D] [IsUniformAddGroup D]
     [IsTopologicalRing D] [IsTateRing D] [CompleteSpace D] [T2Space D]
     {m : ℕ} [hm : Fact m.Prime] [IsPerfectoidTateRing m D]
 
-set_option maxHeartbeats 2000000 in
 theorem exists_cut (f : D) (a b : ℕ → powerBoundedSubring D)
     (ha : IsUnit (a 0 : D)) (hfg : f * (a 0 : D) = b 0)
     (ha' : ∀ n, a (n+1)^m = a n) (hb' : ∀ n, b (n+1)^m = b n)

@@ -120,7 +120,6 @@ variable {R : Type} [NormedCommRing R] [NormedAlgebra K R] [IsUltrametricDist R]
     (n : ℕ) {L : Type} [NontriviallyNormedField L] [NormedAlgebra K L]
     [FiniteDimensional K L]
 
-set_option maxHeartbeats 1200000 in
 include hf in
 /-- It suffices for the reduced image of any iterate to admit a
 presentation with radical initial ideal after finite scalar extension. -/

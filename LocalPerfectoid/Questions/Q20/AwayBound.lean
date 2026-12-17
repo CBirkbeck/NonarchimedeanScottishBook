@@ -9,8 +9,6 @@ namespace ScottishTwenty.Ordinary
 
 open Function TauCeti.Huber TensorProduct
 
-set_option maxHeartbeats 1800000
-set_option synthInstance.maxHeartbeats 300000
 
 variable {R S C : Type} [CommRing R] [CommRing S] [Algebra R S] [CommRing C]
     [Algebra R C] [IsReduced R] [IsReduced S] [IsReduced C]

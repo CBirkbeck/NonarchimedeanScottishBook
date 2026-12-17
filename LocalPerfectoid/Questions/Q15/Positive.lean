@@ -13,7 +13,6 @@ namespace ScottishFifteen
 open TauCeti UniformSpace WittVector Function
 open scoped NormedField Valued
 
-set_option maxHeartbeats 1200000
 
 variable (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K]
   [SphericallyCompleteSpace (Completion K)] (hK : ∀ r : ℝ, 0 < r → ∃ x : K, ‖x‖ = r)

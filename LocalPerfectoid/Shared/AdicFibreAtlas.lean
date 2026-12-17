@@ -16,7 +16,6 @@ namespace LocalPerfectoid.Fibres
 noncomputable section
 open TauCeti TauCeti.Huber TauCeti.Perfectoid TauCeti.ValuationSpectrum
   TauCeti.AdicSpace LocalPerfectoid.Sparse CategoryTheory TopologicalSpace Opposite
-set_option maxHeartbeats 1500000
 
 section Glue
 

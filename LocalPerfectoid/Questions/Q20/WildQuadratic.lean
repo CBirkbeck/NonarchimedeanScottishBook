@@ -15,7 +15,6 @@ variable {S T A B : Type} [CommRing S] [CommRing T] [CommRing A] [CommRing B]
     (hA : IsUnit (2:A)) (hB : IsUnit (2:B)) (hs : SwanSeminormal T)
 
 include hs hA hB in
-set_option maxHeartbeats 1000000 in
 theorem quadratic {b : T} {t c : S} (hb : b^2 = j t*b+j c) :
     Good 2 (j (D.t 7)) b := by
   have := reduced_of_swan hs

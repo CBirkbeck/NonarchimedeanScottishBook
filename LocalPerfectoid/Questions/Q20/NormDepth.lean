@@ -9,7 +9,6 @@ namespace ScottishTwenty.Solvable
 
 open Function TauCeti TauCeti.Huber TauCeti.Perfectoid Topology Finset
 
-set_option maxHeartbeats 1500000
 
 variable {p : ℕ} [hp : Fact p.Prime]
 

@@ -13,8 +13,6 @@ open TauCeti CategoryTheory AlgebraicGeometry Opposite PreGaloisCategory
 open TauCeti.Huber FiniteEtaleScheme Affinoid Patch
 open scoped FintypeCatDiscrete
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 300000
 
 attribute [local instance] Affinoid.topology Affinoid.tate Affinoid.uniformGroup
   Affinoid.module Affinoid.topRing Affinoid.comp Affinoid.t2 Affinoid.stable

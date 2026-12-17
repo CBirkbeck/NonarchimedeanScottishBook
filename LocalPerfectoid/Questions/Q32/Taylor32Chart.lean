@@ -14,7 +14,6 @@ noncomputable section
 namespace LocalPerfectoid.ScottishBook.Taylor32
 open LocalPerfectoid.Sparse TauCeti.Huber TauCeti.Perfectoid Filter Topology UniformSpace
 
-set_option maxHeartbeats 1200000
 variable {D : Type} [CommRing D] [UniformSpace D] [IsTopologicalRing D] [IsTateRing D]
 
 private theorem near_unit [CompleteSpace D] [T2Space D] [IsUniformAddGroup D]

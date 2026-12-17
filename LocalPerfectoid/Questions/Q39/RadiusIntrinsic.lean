@@ -19,7 +19,6 @@ variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteS
     (q : Disc K r →ₐ[K] B) (hc : Continuous q) (hs : Function.Surjective q)
     [IsHuberRing B] (X : Pair B) (P : PairOfDefinition B) (hP : P.ringOfDefinition ≤ X.plus)
 
-set_option maxHeartbeats 1000000
 
 include hc hs in
 omit [IsHuberRing B] in

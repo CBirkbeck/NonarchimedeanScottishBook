@@ -78,7 +78,6 @@ private theorem orbit_coeff {T : Type*} [CommRing T] (φ : S →+* T) (y : S) (a
     simp [smul_neg,h]
   rw [← coeff_map, hpoly, coeff_X_add_C_pow, Nat.sub_sub_self hq, Nat.choose_symm hq]
 
-set_option maxHeartbeats 900000 in
 /-- Finite group descent of the algebraic input to the radical and
 collision theorems. The action need not be free, even over p. -/
 theorem AlgebraicApproximation.fixed (ha : AlgebraicApproximation p S)

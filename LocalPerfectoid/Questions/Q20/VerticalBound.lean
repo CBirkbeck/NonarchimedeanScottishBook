@@ -12,7 +12,6 @@ namespace ScottishTwenty.Involution
 
 open TauCeti TauCeti.Perfectoid Kummer Fourier.Deep
 
-set_option maxHeartbeats 1000000
 
 variable {S T : Type} [CommRing S] [CommRing T] [IsIntegralPerfectoid 2 S]
     (j : S →+* T)

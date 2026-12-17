@@ -17,7 +17,6 @@ variable {A B C D : Type} [CommRing A] [UniformSpace A] [IsTopologicalRing A]
     {p : ℕ} [hp : Fact p.Prime]
     {w : powerBoundedSubring A} {hw : IsPseudoUniformizer (w:A)}
 
-set_option maxHeartbeats 1200000
 omit [Algebra.IsIntegral A C] [Algebra.IsIntegral A B] in
 theorem continuous_plus [UniformSpace C] [IsTopologicalRing C]
     [UniformSpace B] [IsTopologicalRing B] (g : C →ₐ[A] B)

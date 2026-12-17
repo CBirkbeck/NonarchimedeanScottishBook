@@ -8,8 +8,6 @@ noncomputable section
 namespace ScottishTwenty.Shell
 open TauCeti TauCeti.Huber TauCeti.Perfectoid Filter Topology IsUltrametricDist
 
-set_option maxHeartbeats 2000000
-set_option synthInstance.maxHeartbeats 260000
 
 variable {E F : ℕ → Type} [∀ i, NormedCommRing (E i)] [∀ i, NormedCommRing (F i)]
   {Z : Type} [NormedCommRing Z]

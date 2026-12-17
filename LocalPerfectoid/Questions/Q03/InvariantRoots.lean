@@ -21,7 +21,6 @@ namespace LocalPerfectoid.ScottishBook.InvariantRoots
 open TauCeti TauCeti.Huber TauCeti.Perfectoid Polynomial
 
 noncomputable section
-set_option maxHeartbeats 900000
 
 variable (p : ℕ) [hp : Fact p.Prime]
 

@@ -24,8 +24,6 @@ attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGro
 
 local instance (i : ℕ) : IsUniform (B i).obj := IsStablyUniform.isUniform
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 350000
 
 /-- The trace test holds as soon as the structural map into the
 completed union factors continuously through a perfectoid Tate ring.

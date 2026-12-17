@@ -11,7 +11,6 @@ namespace ScottishFifteen
 open TauCeti Metric UniformSpace Filter
 open scoped NormedField Valued
 
-set_option maxHeartbeats 1200000
 
 variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K]
 

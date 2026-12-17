@@ -21,7 +21,6 @@ variable {A D : Type*} [CommRing A] [CommRing D]
   [TopologicalSpace A] [TopologicalSpace D] [IsTopologicalRing A] [IsTopologicalRing D]
   [IsTateRing A] [IsTateRing D]
 
-set_option maxHeartbeats 900000 in
 theorem scaled_bounded [IsStablyUniform D] (e : A →+* D) (r : D →+ A)
     (hl : ∀ a b, r (e a * b) = a * r b) (he : Continuous e) (hr : Continuous r)
     (P : PairOfDefinition A) (L : Finset A) (t : A)

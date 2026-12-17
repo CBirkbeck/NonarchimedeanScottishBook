@@ -103,7 +103,6 @@ def Extends (g : R) (fs : List R) (φ : R →+* A) (j : A →+* D) : Prop :=
       Continuous i → IsUnit (i (φ g)) → Solves g fs (i.comp φ) →
         ∃ ψ : D →+* C, Continuous ψ ∧ ψ.comp j = i
 
-set_option maxHeartbeats 800000 in
 theorem compare (g : R) (fs : List R) (φ : R →+* A) (j : A →+* D)
     (h : Steps g fs φ) (hj : Continuous j) (hg : IsUnit (j (φ g)))
     (hsol : Solves g fs (j.comp φ)) (he : Extends g fs φ j)
@@ -236,7 +235,6 @@ variable [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R] [IsTateRin
   [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A]
   [CompleteSpace A] [T0Space A]
 
-set_option maxHeartbeats 1200000 in
 /-- The terminal graph quotient, starting with the separated completion
 of the base, is the completed rational localization of the *original*
 presentation. The auxiliary equation is automatically redundant.

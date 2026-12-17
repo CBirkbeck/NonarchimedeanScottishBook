@@ -53,7 +53,6 @@ theorem radii (hs : ‖(p:K)‖ < 1) :
   · rw [← norm_pow,show scalarRoots K p 1 ^ p = (p:K) from scalarRoots_step K 0]
   · rw [← norm_pow,show scalarRoots K p 2 ^ p = scalarRoots K p 1 from scalarRoots_step K 1]
 
-set_option maxHeartbeats 3400000 in
 theorem of_annulus (hs : ‖(p:K)‖ < 1)
     (T : circle p → Twist p (D e p))
     (hT : ∀ i, (T i).w = torus e p (fresh i.val) ∧ (T i).b = small e i)

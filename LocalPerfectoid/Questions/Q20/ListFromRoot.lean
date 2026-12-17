@@ -11,8 +11,6 @@ namespace ScottishTwenty.Purity
 open Function Polynomial TauCeti
 open scoped nonZeroDivisors
 
-set_option maxHeartbeats 850000
-set_option synthInstance.maxHeartbeats 220000
 
 variable {p : ℕ} [hp : Fact p.Prime] (H : OneRoot p)
    {R : Type} [CommRing R] {π : R} (hr : π ∈ R⁰) (hd : π^p ∣ (p:R))

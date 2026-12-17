@@ -12,7 +12,6 @@ open Function Topology TopologicalSpace CategoryTheory PreAdicSpace UniformSpace
 open ScottishBook.Question26 LocalPerfectoid.Sparse LocalPerfectoid.ScottishBook.Step
 open Huber.PairOfDefinition Model Local
 
-set_option maxHeartbeats 1800000
 
 
 open Opposite

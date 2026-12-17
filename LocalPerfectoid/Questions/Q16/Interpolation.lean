@@ -98,7 +98,6 @@ theorem mask_eq (n : ℕ) (x : X.space.obj) :
 
 variable {I : Sys} {T : Set ℕ}
 
-set_option maxHeartbeats 600000 in
 theorem interpolate (hI : SupportIdeal I) (hT : T ∈ orth (orth I))
     (hq : ∀ x, coord p F q x ∈ piece T) (f : X.space.obj → X.R)
     (hf : ∀ S ∈ I, ∃ a : X.R, ∀ x, coord p F q x ∈ piece S →

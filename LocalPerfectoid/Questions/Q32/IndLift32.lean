@@ -19,7 +19,6 @@ namespace LocalPerfectoid.ScottishBook.Ind32
 open TauCeti.Huber TauCeti.Huber.CompletedTensor TauCeti.Perfectoid Taylor32 Topology Filter
 
 variable {K : Type} [NontriviallyNormedField K]
-set_option maxHeartbeats 1000000
 
 theorem Lift.pre_equiv {S T U : Type} [NormedCommRing S] [NormedCommRing T]
     [Algebra K S] [Algebra K T] [CommRing U] [TopologicalSpace U] [IsTopologicalRing U]

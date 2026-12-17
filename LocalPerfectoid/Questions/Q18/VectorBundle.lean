@@ -17,8 +17,6 @@ variable {R : Type} [CommRing R] [UniformSpace R] [IsUniformAddGroup R]
 attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGroup
   Affinoid.topRing Affinoid.tate Affinoid.comp Affinoid.t2 Affinoid.stable
 
-set_option maxHeartbeats 1800000
-set_option synthInstance.maxHeartbeats 350000
 
 /-- The completed tower of all vectors, including zero, is perfectoid if and
 only if the base is. This holds for any presentation by finite étale covers

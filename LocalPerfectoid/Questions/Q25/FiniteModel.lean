@@ -12,7 +12,6 @@ import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Basic
 noncomputable section
 namespace ScottishTwentyFive.Eventual.Descent
 open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum Topology
-set_option maxHeartbeats 1600000
 
 variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A] [T2Space A]

@@ -20,7 +20,6 @@ Applying the condition to the unit and its inverse forces order zero.
 namespace LocalPerfectoid.NonTate
 noncomputable section
 open HahnSeries LocalPerfectoid.Maximal Finset
-set_option maxHeartbeats 650000
 
 section
 variable {R : Type} [CommRing R] [IsDomain R]

@@ -19,7 +19,6 @@ open scoped Pointwise
 variable {I : Type} {l : Filter I}
     {D : Type} [CommRing D] [TopologicalSpace D] [IsTopologicalRing D] [IsTateRing D]
     {B : Type} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsTateRing B]
-set_option maxHeartbeats 800000
 
 omit [IsTateRing D] in
 theorem pb_map {f : B →+* D} (hf : Continuous f) {x : B} (hx : IsPowerBounded x) :

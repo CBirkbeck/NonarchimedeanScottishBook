@@ -9,7 +9,6 @@ noncomputable section
 namespace ScottishTwenty.Shell.glued
 open Function Filter Topology
 
-set_option maxHeartbeats 1600000
 
 variable {W : Type} [NormedCommRing W]
     {H J : ℕ → Type} [∀ i, NormedCommRing (H i)] [∀ i, NormedCommRing (J i)]

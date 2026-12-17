@@ -8,7 +8,6 @@ noncomputable section
 namespace ScottishTwenty.Ordinary
 open Filter Topology Function TauCeti TauCeti.Huber Shell ZeroAtInftyContinuousMap
 open scoped ZeroAtInfty ENNReal
-set_option maxHeartbeats 1800000
 set_option linter.unusedSectionVars false
 
 variable {B E : Type} [NormedCommRing B] [NormedCommRing E] (f : B →+* E)

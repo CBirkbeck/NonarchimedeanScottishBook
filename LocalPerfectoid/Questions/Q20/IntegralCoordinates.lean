@@ -9,7 +9,6 @@ noncomputable section
 namespace ScottishTwenty.Ordinary
 open Polynomial Matrix
 
-set_option maxHeartbeats 800000
 
 variable {R S O : Type} [CommRing O] [CommRing R] [CommRing S]
     [Algebra O R] [Algebra R S] [Algebra O S] [IsScalarTower O R S]

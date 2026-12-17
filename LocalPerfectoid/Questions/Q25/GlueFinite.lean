@@ -17,7 +17,6 @@ no global sections. This avoids a projective resolution.
 noncomputable section
 namespace ScottishTwentyFive.Eventual.Descent
 open TauCeti TauCeti.Huber PatchingData TensorProduct CategoryTheory ScottishNine.Laurent
-set_option maxHeartbeats 2200000
 
 variable {A B C D : Type} [CommRing A] [CommRing B] [CommRing C] [CommRing D]
     [Algebra A B] [Algebra A C] [Algebra B D] [Algebra C D]

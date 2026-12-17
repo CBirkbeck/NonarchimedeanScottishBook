@@ -64,7 +64,6 @@ private theorem simple_of_cleared (φ : R →+* B) (P : PairOfDefinition A) (U :
   obtain ⟨H,hh,hk,he,hd'⟩ := normalize ρ U hs hr _ h b h1 h2
   exact ⟨H,k,hh,hk,he,hd'⟩
 
-set_option maxHeartbeats 1200000 in
 /-- Local strictness and uniformity of the original graph equations after
 including the extra numerator q. The algebra need not be free or split. -/
 theorem etale_neighbourhood [Module.Finite A R] [Algebra.Etale A R]

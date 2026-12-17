@@ -8,8 +8,6 @@ public import LocalPerfectoid.Questions.Q27.Pair
 noncomputable section
 namespace ScottishTwentySeven.Pair
 open IsUltrametricDist MvPowerSeries
-set_option maxHeartbeats 1000000
-set_option synthInstance.maxHeartbeats 240000
 
 variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
     (d : K) [hd : Fact (0 < ‖d‖ ∧ ‖d‖ < 1)]

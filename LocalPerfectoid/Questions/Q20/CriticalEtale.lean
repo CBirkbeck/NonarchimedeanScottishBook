@@ -8,7 +8,6 @@ noncomputable section
 namespace ScottishTwenty.Critical
 open Polynomial Function
 
-set_option maxHeartbeats 1000000
 
 variable {S ι R : Type} [CommRing S] [Fintype ι] [CommRing R] [Algebra S R]
 

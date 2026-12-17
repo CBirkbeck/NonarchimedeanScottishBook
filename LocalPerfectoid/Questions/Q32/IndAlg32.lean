@@ -20,7 +20,6 @@ namespace LocalPerfectoid.ScottishBook.IndAlg32
 
 open TensorProduct Topology TauCeti TauCeti.Huber
 
-set_option maxHeartbeats 1400000 in
 theorem step {S T D : Type} [CommRing S] [CommRing T] [Algebra S T] [IsNoetherianRing S]
     [CommRing D] [UniformSpace D] [IsUniformAddGroup D] [IsTopologicalRing D]
     [IsTateRing D] [T2Space D] [CompleteSpace D] [Algebra S D] [Algebra T D]

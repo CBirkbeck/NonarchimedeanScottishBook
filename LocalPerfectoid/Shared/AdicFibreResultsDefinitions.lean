@@ -5,7 +5,6 @@ public import LocalPerfectoid.Shared.AdicFibreSpace
 public import LocalPerfectoid.Shared.FibreStable
 
 @[expose] public section
-set_option maxHeartbeats 2000000
 noncomputable section
 
 namespace LocalPerfectoid.Fibres

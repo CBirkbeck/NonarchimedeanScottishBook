@@ -54,7 +54,6 @@ variable {A B C D X Y Z : Type}
   {l : S.Hom T} {r : S.Hom U} {p : T.Hom W} {q : U.Hom W}
   {x : T.Hom F} {y : U.Hom G} {z : W.Hom K} {u : F.Hom K} {v : G.Hom K}
 
-set_option maxHeartbeats 2400000 in
 /-- Effective gluing of finite étale Huber pairs on a patching square.
 The output is a complete stably uniform Tate pair. Its pullbacks to both
 pieces are the specified pairs, and its ring is their equalizer. -/

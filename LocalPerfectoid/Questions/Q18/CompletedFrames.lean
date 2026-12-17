@@ -15,8 +15,6 @@ variable {R : Type} [CommRing R] [UniformSpace R] [IsUniformAddGroup R]
 
 attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGroup
   Affinoid.topRing Affinoid.tate Affinoid.comp Affinoid.t2 Affinoid.stable
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 350000
 
 /-- If the trace test holds, the canonical completed pair itself
 presents an affinoid perfectoid space. -/

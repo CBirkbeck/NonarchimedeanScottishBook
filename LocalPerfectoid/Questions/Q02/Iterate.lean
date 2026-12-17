@@ -49,7 +49,6 @@ private theorem perfectoid_mod (hB : IsPowMul (norm : B → ℝ))
   have : CompleteSpace (Mod b) := QuotientAddGroup.completeSpace_right _ _
   exact IsPerfectoidTateRing.of_ringEquiv (p := p) e.symm he' he
 
-set_option maxHeartbeats 1600000 in
 theorem Square.Strict.presented_laurent {S : Square A B C D} (H : S.Strict)
     (hA : IsPowMul (norm : A → ℝ)) (hB : IsPowMul (norm : B → ℝ))
     (hC : IsPowMul (norm : C → ℝ)) (hD : IsPowMul (norm : D → ℝ))
@@ -102,7 +101,6 @@ def cut {R : Type} [CommRing R] (t s : R) (h : t = 1 ∨ s = 1) : RationalChart 
 variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
   [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A] [T2Space A]
 
-set_option maxHeartbeats 1600000 in
 theorem Presented.laurent (H : Presented p A) (P : PairOfDefinition A) (t s : A)
     (h : t = 1 ∨ s = 1) : Presented p ((cut t s h).model P) := by
   have : IsUniform A := H.uniform

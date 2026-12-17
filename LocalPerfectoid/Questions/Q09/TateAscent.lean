@@ -35,7 +35,6 @@ private theorem stable_zero [Subsingleton R] : IsStablyUniform R where
     exact isUniform_iff.mpr ((isBounded_singleton 0).subset fun a _ ↦
       Set.mem_singleton_iff.mpr (Subsingleton.elim a 0))
 
-set_option maxHeartbeats 1000000 in
 /-- Ascent over a complete Hausdorff Tate base. -/
 theorem stablyUniform_finite_etale_complete [CompleteSpace A] [T2Space A] :
     IsStablyUniform R := by

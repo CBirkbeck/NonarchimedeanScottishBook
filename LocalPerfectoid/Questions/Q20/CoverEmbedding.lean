@@ -10,8 +10,6 @@ namespace ScottishTwenty.Purity
 open TauCeti TauCeti.Huber TauCeti.Perfectoid Topology Filter TensorProduct
 open scoped Pointwise nonZeroDivisors
 
-set_option maxHeartbeats 1250000
-set_option synthInstance.maxHeartbeats 260000
 
 theorem reflect_divisibility {R C : Type} [CommRing R] [CommRing C] [Algebra R C]
     {π : R} (hf : FlatAt π C) (n : ℕ) (a : R)

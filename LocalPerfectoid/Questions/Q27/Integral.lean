@@ -10,8 +10,6 @@ namespace ScottishTwentySeven
 open TauCeti TauCeti.Huber ScottishThirtyNine.Charts
 open scoped ScottishThirtyNine.Charts.Integral
 
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 360000
 
 theorem reduced (A : Type) [NormedCommRing A] (hp : IsPowMul (‖·‖ : A → ℝ)) :
     IsReduced A := by

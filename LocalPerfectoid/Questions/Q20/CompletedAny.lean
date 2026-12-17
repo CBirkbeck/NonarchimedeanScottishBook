@@ -21,7 +21,6 @@ variable [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B]
     (hb : (𝓝 (0:B)).HasBasis (fun _ : ℕ ↦ True)
       fun n ↦ (awayNhd (parameter B w) B n : Set B))
 
-set_option maxHeartbeats 1200000
 
 include hb hw in
 /-- The algebraic action remains invariant after uniform completion.

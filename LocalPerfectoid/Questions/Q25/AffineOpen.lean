@@ -9,7 +9,6 @@ namespace ScottishTwentyFive.Eventual.Rigid
 open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum TauCeti.Perfectoid
 open Function Topology TopologicalSpace CategoryTheory PreAdicSpace
 
-set_option maxHeartbeats 1800000
 
 /-- An affinoid open presented by a complete sheafy Tate pair. -/
 structure AffineOpen (X : PreAdicSpace.{0}) where

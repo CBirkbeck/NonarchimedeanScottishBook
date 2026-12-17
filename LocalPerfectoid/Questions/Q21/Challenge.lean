@@ -34,7 +34,6 @@ standard TauCeti notions.
 
 @[expose] public section
 noncomputable section
-set_option maxHeartbeats 2000000
 universe u v
 
 open TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.Perfectoid TauCeti.ValuationSpectrum

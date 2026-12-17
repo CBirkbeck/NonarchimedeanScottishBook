@@ -17,7 +17,6 @@ variable {A B D : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     {p : ℕ} [hp : Fact p.Prime] [IsPerfectoidTateRing p A]
 
 omit [Algebra.IsIntegral A B] in
-set_option maxHeartbeats 1600000 in
 theorem Image.from_quartic_any (hs : SwanSeminormal B) (b : B)
     {F : A[X]} (hF : F.Monic) (hd : F.natDegree ≤ 4)
     (hb : aeval b F = 0)

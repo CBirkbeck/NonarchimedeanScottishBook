@@ -25,7 +25,6 @@ noncomputable section
 open CategoryTheory TopologicalSpace TauCeti.Huber TauCeti.Huber.PairOfDefinition
   TauCeti.ValuationSpectrum Opposite
 universe v
-set_option maxHeartbeats 750000
 
 variable {A : Type v} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [IsHuberRing A] {D B : Subring A}

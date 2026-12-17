@@ -8,7 +8,6 @@ import Mathlib.Tactic.Linarith
 noncomputable section
 namespace ScottishFifteen
 open TauCeti UniformSpace IsUltrametricDist Filter Topology
-set_option maxHeartbeats 1500000
 
 variable {K V : Type} [NontriviallyNormedField K] [IsUltrametricDist K]
     [CommRing V] (ι : V →+* K)

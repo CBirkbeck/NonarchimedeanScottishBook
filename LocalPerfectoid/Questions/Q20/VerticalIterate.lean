@@ -11,7 +11,6 @@ namespace ScottishTwenty.Involution
 
 open TauCeti TauCeti.Perfectoid Kummer Fourier.Deep
 
-set_option maxHeartbeats 1000000
 
 lemma shift_powers (a n : ℕ) :
     a^n * (a + 2*n) ≤ (a+2)^n * a := by

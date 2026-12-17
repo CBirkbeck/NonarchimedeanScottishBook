@@ -12,7 +12,6 @@ namespace ScottishTwentyFive.Eventual.Rigid
 open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum TauCeti.Perfectoid
 open Function Topology TopologicalSpace CategoryTheory PreAdicSpace
 
-set_option maxHeartbeats 1900000
 
 variable {X Y : AdicSpace.{0}}
 

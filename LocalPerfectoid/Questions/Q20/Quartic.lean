@@ -44,17 +44,13 @@ theorem quartic_quotient {u : AdjoinRoot F →ₐ[A] S} (h : SwanMap u.toRingHom
   swan_quotient hF (four hu w hw hd) hs h σ hσ
 
 include hu hF hd in
-set_option maxHeartbeats 1200000 in
 /-- No restriction on the discriminant, ramification, or the prime p. -/
 theorem quartic_seminormalization :
     let R := AdjoinRoot F
-    let S := SwanObject.ring R
-    let : Algebra A S := ((algebraMap R S).comp (algebraMap A R)).toAlgebra
-    let : IsScalarTower A R S := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
-    let : Module.Finite A R := hF.finite_adjoinRoot
-    let : Algebra.IsIntegral A S := Algebra.IsIntegral.trans R
-    PerfectoidCompletion S w p hw := by
-  intro R T alg tower fin inte
+    SwanObject.PerfectoidCompletionOver R (hF.finite_adjoinRoot) w p hw := by
+  intro R
+  unfold SwanObject.PerfectoidCompletionOver
+  intro T alg tower fin inte
   exact quartic_quotient (B := ↥T) (S := ↥T) hu (SwanObject.swan R) hF hd w hw
     (u := IsScalarTower.toAlgHom A R T) (SwanObject.subintegral R).swanMap (AlgHom.id A T)
     (fun y ↦ ⟨y,rfl⟩)

@@ -8,8 +8,6 @@ public import LocalPerfectoid.Questions.Q27.Single
 noncomputable section
 namespace ScottishTwentySeven
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 240000
 
 variable (K : Type) [NontriviallyNormedField K]
   (E : ℕ → Type) [∀ i, NormedCommRing (E i)] [∀ i, NormOneClass (E i)]

@@ -8,8 +8,6 @@ noncomputable section
 namespace ScottishTwenty.Shell
 open TauCeti TauCeti.Huber Topology Filter
 
-set_option maxHeartbeats 1800000
-set_option synthInstance.maxHeartbeats 280000
 
 variable {A B : Type} [CommRing A] [UniformSpace A] [IsTopologicalRing A]
     [CommRing B] [UniformSpace B] [IsTopologicalRing B]

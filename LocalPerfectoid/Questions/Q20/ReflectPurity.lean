@@ -9,7 +9,6 @@ noncomputable section
 namespace ScottishTwenty.Purity
 open TauCeti TauCeti.Huber TauCeti.Perfectoid Function Topology
 
-set_option maxHeartbeats 850000
 
 variable {B E : Type} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
     [IsTopologicalRing B] [IsTateRing B] [CommRing E] [UniformSpace E] [IsUniformAddGroup E]

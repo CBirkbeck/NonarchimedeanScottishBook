@@ -20,7 +20,6 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 open TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.Perfectoid
 open TauCeti.ValuationSpectrum
 
-set_option maxHeartbeats 2000000
 
 section Gluing
 

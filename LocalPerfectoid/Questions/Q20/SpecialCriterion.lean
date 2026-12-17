@@ -82,7 +82,6 @@ variable {A C : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [IsPerfectoidTateRing p A] [CommRing C] [Algebra A C] [Algebra.IsIntegral A C]
 local notation "S₀" => powerBoundedSubring A
 
-set_option maxHeartbeats 900000 in
 theorem SpecialCase.groupCase (h : SpecialCase p G) (hu : IsUnit (p:A))
     (w : S₀) (hw : IsPseudoUniformizer (w:A)) : Ordered.groupCase p w hw G := by
   intro C _ _ _ _ _ _ hi hs

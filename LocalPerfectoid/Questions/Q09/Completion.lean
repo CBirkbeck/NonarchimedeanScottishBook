@@ -24,7 +24,6 @@ variable (A : Type u) (B : Type v) [CommRing A] [CommRing B] [UniformSpace A] [U
   [IsUniformAddGroup A] [IsUniformAddGroup B] [IsTopologicalRing A] [IsTopologicalRing B]
   [Algebra A B] [IsModuleTopology A B] [Module.Finite A B] [Algebra.Etale A B]
 
-set_option maxHeartbeats 800000 in
 /-- Completion of a finite étale map has the finite module topology
 and is finite étale, without a freeness or noetherianity hypothesis. -/
 theorem completed_finite_etale :

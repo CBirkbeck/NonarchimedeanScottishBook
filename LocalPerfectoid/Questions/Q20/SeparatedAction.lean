@@ -54,8 +54,6 @@ theorem perfectoid (hu : IsUnit (p:A)) (hi : Injective (algebraMap A B))
 
 open Solvable
 
-set_option maxHeartbeats 1400000 in
-set_option synthInstance.maxHeartbeats 180000 in
 /-- The unknown action above a solvable normal subgroup need only satisfy
 the one-scale test on the intermediate ring. No free-action condition is
 imposed on the subgroup. -/

@@ -161,7 +161,6 @@ private theorem scalar_trunc (F : Finset S) (w : K) (d : R) (hd : IsUnit (d:B))
 
 end Linear
 
-set_option maxHeartbeats 1000000 in
 /-- On an arbitrary bounded open model of the Laurent extension, the
 constant coefficient times a fixed ambient unit gives an integral linear
 form. Its associated pairing admits finite-rank approximation modulo

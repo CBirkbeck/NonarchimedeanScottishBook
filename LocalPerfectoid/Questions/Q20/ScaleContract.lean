@@ -7,7 +7,6 @@ public import LocalPerfectoid.Questions.Q20.BoundaryMap
 noncomputable section
 namespace ScottishTwenty.Shell.Scale
 open TauCeti TauCeti.Huber Filter Topology
-set_option maxHeartbeats 1200000
 
 variable {A B : Type} [NormedCommRing A] [NormedCommRing B] {c : ℝ}
     (u : Scale A c) (v : Scale B c)

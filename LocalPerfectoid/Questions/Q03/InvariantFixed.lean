@@ -18,7 +18,6 @@ namespace LocalPerfectoid.ScottishBook
 open TauCeti TauCeti.Huber TauCeti.Perfectoid
 
 noncomputable section
-set_option maxHeartbeats 1200000
 
 variable {A : Type*} [CommRing A] [UniformSpace A]
   [IsTopologicalRing A] [IsTateRing A] (G : Type*) [Group G]

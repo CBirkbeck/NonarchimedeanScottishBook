@@ -56,7 +56,6 @@ theorem last_base (x : circle p) (h : ∀ i, code p i ∉ x.val.2.2.support) :
   rw [A.g_c,A.S.no_change x h,map_smul,z,read_monomial,
     ite_eq_right (fun hi => he (Subtype.ext hi)),smul_zero]
 
-set_option maxHeartbeats 1400000 in
 theorem last_changed (x i : circle p) (hi : code p i ∈ x.val.2.2.support)
     (hl : ∀ k, code p k ∈ x.val.2.2.support → code p k ≤ code p i) :
     LastVariable A.S.T (detect e p) ‖A.bd.g (A.c (target p))‖ (A.bd.g (A.c x)) := by

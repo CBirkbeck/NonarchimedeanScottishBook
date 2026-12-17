@@ -28,7 +28,6 @@ namespace LocalPerfectoid.ScottishBook.IndTop32
 open TauCeti TauCeti.Huber Topology TensorProduct
 
 noncomputable section
-set_option maxHeartbeats 1200000
 
 section Linear
 

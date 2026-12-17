@@ -14,7 +14,6 @@ open Site Successive
 variable {R : Type} [CommRing R] [UniformSpace R] [IsTopologicalRing R]
     [IsTateRing R] [IsStablyUniform R] {S : Pair R}
 
-set_option maxHeartbeats 1200000
 
 /-- Sections of the local system, with all reductions specified. -/
 def VectorFamily (L : ℕ → AbSheaf (S := S)) (f : ∀ n, L (n+1) ⟶ L n) (U : Etale S) :=

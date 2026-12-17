@@ -21,8 +21,6 @@ variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteS
     (q : Disc K r →ₐ[K] B) (hc : Continuous q) (hs : Function.Surjective q)
     [IsHuberRing B] (X : Pair B) (P : PairOfDefinition B) (hP : P.ringOfDefinition ≤ X.plus)
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 100000
 
 include hc hs hP in
 theorem radius_sheaf : (Integral.sections P X.plus).IsSheaf := by

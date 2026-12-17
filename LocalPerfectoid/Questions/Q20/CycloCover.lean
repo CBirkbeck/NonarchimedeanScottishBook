@@ -63,7 +63,6 @@ theorem unit_card : IsUnit (Nat.card (ZMod p)ˣ:A) := by
     (hp.out.coprime_iff_not_dvd.mpr (Nat.not_dvd_of_pos_of_lt
       (by have := hp.out.one_lt; omega) (by have := hp.out.one_lt;omega))).symm).map _
 
-set_option maxHeartbeats 900000 in
 theorem cover [Nontrivial A] :
     ∃ (P : Type) (_ : CommRing P) (_ : UniformSpace P) (_ : IsUniformAddGroup P)
       (_ : IsTopologicalRing P) (_ : IsTateRing P) (_ : CompleteSpace P) (_ : T2Space P)

@@ -17,7 +17,6 @@ No bespoke proposition or project proof is imported.
 
 @[expose] public section
 noncomputable section
-set_option maxHeartbeats 2000000
 universe u v
 
 open CategoryTheory TopologicalSpace TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.ValuationSpectrum Opposite

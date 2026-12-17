@@ -10,7 +10,6 @@ noncomputable section
 namespace ScottishFifteen
 open Function TauCeti WittVector
 open scoped NormedField Valued
-set_option maxHeartbeats 1200000
 
 variable (p : ℕ) [Fact p.Prime] (V : Type) [CommRing V] [IsDomain V]
     [CharP V p] [PerfectRing V p] (K : Type) [NontriviallyNormedField K]

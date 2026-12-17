@@ -51,7 +51,6 @@ theorem endpoint_powers (hs : ‖(p:K)‖ < 1) :
   rw [Powers.ofRoots_one]
   exact ⟨hd,hsm⟩
 
-set_option maxHeartbeats 2800000 in
 theorem annulus [IsUltrametricDist F] [CompleteSpace F]
     (hs : ‖(p:K)‖ < 1) (f : GaussMap K M F)
     (T : circle p → Twist p (D f p))

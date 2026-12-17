@@ -9,8 +9,6 @@ noncomputable section
 namespace ScottishTwenty.Ordinary
 open Function TauCeti TauCeti.Huber TauCeti.Perfectoid Topology Filter
 
-set_option maxHeartbeats 1400000
-set_option synthInstance.maxHeartbeats 250000
 
 /-- A scalar improving the topology on a quotient carries the entire
 dense extension into the quotient by completeness. -/

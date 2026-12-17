@@ -17,7 +17,6 @@ noncomputable section
 open TauCeti TauCeti.Huber TauCeti.Perfectoid TauCeti.ValuationSpectrum
   TauCeti.AdicSpace LocalPerfectoid.Fibres CategoryTheory TopologicalSpace Opposite
 
-set_option maxHeartbeats 1500000
 
 abbrev affine {R : Type} [CommRing R] [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R] [IsTateRing R] [CompleteSpace R] [T2Space R]
     (Q : PairOfDefinition R) (S : Pair R) (hQ : Q.ringOfDefinition ≤ S.plus) :=

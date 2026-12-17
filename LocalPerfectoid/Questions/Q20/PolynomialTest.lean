@@ -9,8 +9,6 @@ namespace ScottishTwenty.Purity
 open TensorProduct AddMonoidAlgebra Polynomial
 open scoped Pointwise nonZeroDivisors
 
-set_option maxHeartbeats 1500000
-set_option synthInstance.maxHeartbeats 260000
 
 variable {R : Type} [CommRing R] (π : R) {F : R[X]}
    (D : Type) [CommRing D] [Algebra R D]

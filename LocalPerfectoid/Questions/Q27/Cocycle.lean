@@ -16,7 +16,6 @@ variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
 
 local notation "O" => powerBoundedSubring A
 
-set_option maxHeartbeats 800000
 
 variable {y z : A} (d : Aˣ)
     (rel : z^2 = y * (y - d) * z)

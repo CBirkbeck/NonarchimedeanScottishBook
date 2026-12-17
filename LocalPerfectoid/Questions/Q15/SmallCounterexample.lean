@@ -15,7 +15,6 @@ namespace ScottishFifteen
 open TauCeti LocalPerfectoid.ScottishBook
 open scoped NormedField Valued
 
-set_option maxHeartbeats 1500000
 
 variable (p : ℕ) [hp : Fact p.Prime] (K : Type) [NontriviallyNormedField K]
     [IsUltrametricDist K] [CharP K p] [PerfectRing K p]

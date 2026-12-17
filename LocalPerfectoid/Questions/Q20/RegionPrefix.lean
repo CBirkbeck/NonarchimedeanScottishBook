@@ -13,8 +13,6 @@ open TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.ValuationSpect
 open ScottishNine.LaurentTree TauCeti.Perfectoid TensorProduct OpenTensor
 open scoped TauCeti.TopCommRingCat
 
-set_option maxHeartbeats 5400000
-set_option synthInstance.maxHeartbeats 400000
 set_option maxRecDepth 6000
 
 variable {A B : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]

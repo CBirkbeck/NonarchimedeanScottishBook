@@ -73,7 +73,6 @@ variable {p : ℕ} [hp : Fact p.Prime] [IsIntegralPerfectoid p S]
     {U B : Type} [CommRing U] [Algebra S U] [CommRing B] [Algebra U B] [IsIntegrallyClosedIn U B]
     (D : Separation.Wild.Scale p S) (hB : IsUnit (algebraMap U B (algebraMap S U (D.t 0)))) (hs : SwanSeminormal U)
 
-set_option maxHeartbeats 800000 in
 include hB hs in
 /-- A critical value cannot vanish on the special fibre. -/
 theorem critical [Nontrivial S] (e : AdjoinRoot F ≃ₐ[S] U) (hF : F.Monic) (hdeg : 0 < F.degree) (a : S)

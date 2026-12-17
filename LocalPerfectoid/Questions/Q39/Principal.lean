@@ -11,7 +11,6 @@ open scoped Classical
 universe v
 variable {B : Type v} [CommRing B] {R : Subring B} {π : R} {i : Model π}
 
-set_option maxHeartbeats 650000
 
 theorem chart_intersection (d e : i.I) (a : C d) :
     ∃ b : C d, chartOpen d a ⊓ chartOpen e 1 = chartOpen d b := by

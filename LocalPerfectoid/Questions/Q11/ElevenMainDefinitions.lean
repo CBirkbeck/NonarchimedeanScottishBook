@@ -4,7 +4,6 @@ public import LocalPerfectoid.Questions.Q11.ElevenSeparated
 public import LocalPerfectoid.Questions.Q11.ElevenCompatibility
 
 @[expose] public section
-set_option maxHeartbeats 2000000
 noncomputable section
 
 open TauCeti

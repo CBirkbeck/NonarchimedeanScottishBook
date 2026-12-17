@@ -40,7 +40,6 @@ theorem binary_cover {W : presheaf p} (a b : W ⟶ rep X) {Z : Sheaf (vTopology 
   exact (cancel_mono e.inv).mp (by rw [Category.assoc,hg,Category.assoc,← he j,
     Category.assoc,Iso.hom_inv_id,Category.comp_id])
 
-set_option maxHeartbeats 550000 in
 theorem open_relation {Z R : AdicSpace.{0}} (i j : X.space ⟶ Z)
     (hi : PreAdicSpace.IsOpenImmersion i.hom)
     (s t : R ⟶ X.space) (hs : PreAdicSpace.IsOpenImmersion s.hom)
@@ -106,7 +105,6 @@ theorem open_charts (V : Opens (chart F p T).obj) (z : ((chart F p T).restrict V
   rw [map_points]
   exact (points F p T).apply_symm_apply _
 
-set_option maxHeartbeats 800000 in
 theorem action_pro (I : Sys) : ProPresentation ((space p).obj (actionSpace F p I)) := by
   let X := profinite p F Double
   let v (b : Bool) : vRep p X ⟶ (space p).obj (actionSpace F p I) :=

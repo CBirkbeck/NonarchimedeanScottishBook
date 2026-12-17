@@ -22,8 +22,6 @@ variable {R : Type} [CommRing R] [UniformSpace R] [IsTopologicalRing R]
 attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGroup
   Affinoid.topRing Affinoid.tate Affinoid.comp Affinoid.t2 Affinoid.stable
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 240000
 
 /-- A cone of morphisms from a test object into the finite étale tower. -/
 def MorphismFamily (U : Etale S) :=

@@ -13,12 +13,26 @@ variable (C : Type) [CommRing C]
 local instance (q : Primes C) : q.val.IsPrime := q.property
 
 namespace SwanObject
-set_option maxHeartbeats 1400000
-set_option synthInstance.maxHeartbeats 250000
 
 def Ambient := integralClosure C (Points C)
 instance : Algebra.IsIntegral C (Ambient C) := by unfold Ambient;infer_instance
 def ring := Envelope.ring (⊥ : Subalgebra C (Ambient C))
+
+open TauCeti TauCeti.Huber
+
+/-- Write the completion statement before specializing the finite algebra.
+This fixes the scalar tower on the Swan ring once, including its composite
+algebra map from the base. -/
+abbrev PerfectoidCompletionOver {A : Type} [CommRing A] [TopologicalSpace A]
+    [IsTopologicalRing A] [IsTateRing A] (R : Type) [CommRing R] [Algebra A R]
+    (h : Module.Finite A R) (w : powerBoundedSubring A) (p : ℕ) [Fact p.Prime]
+    (hw : IsPseudoUniformizer (w:A)) : Prop :=
+  let S := ring R
+  let : Algebra A S := ((algebraMap R S).comp (algebraMap A R)).toAlgebra
+  let : IsScalarTower A R S := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
+  let : Module.Finite A R := h
+  let : Algebra.IsIntegral A S := Algebra.IsIntegral.trans R
+  PerfectoidCompletion S w p hw
 
 local notation "R" => Ambient C
 local notation "S" => ring C

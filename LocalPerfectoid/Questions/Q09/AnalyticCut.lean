@@ -106,7 +106,6 @@ theorem closed_span (H : Cut l r p q) (hl : Continuous l) (hr : Continuous r)
       fun h ↦ glued_span H el er ep eq hd x h.1 h.2⟩
   exact he.symm ▸ (hb.preimage hl).inter (hc.preimage hr)
 
-set_option maxHeartbeats 1600000 in
 /-- The quotient cut is strict once the three local relation ideals are closed. -/
 theorem strict_quotient (hA : Ideal.span {x : A | IsTopologicallyNilpotent x} = ⊤)
     (H : StrictCut l r p q) (el : ∀ i, l (a i) = b i) (er : ∀ i, r (a i) = c i)

@@ -102,7 +102,6 @@ theorem overlap (hl : Open l V) (hr : Open r W)
   · rw [map_comp,map_comp,map_comp,map_comp,hk]
     exact congrArg (fun t ↦ (adic t).hom) he.symm
 
-set_option maxHeartbeats 1600000 in
 theorem step [IsStablyUniform A.R] (hp : Presieve.IsSheaf (etaleSite S) P)
     (hl : Open l V) (hr : Open r W)
     (hV : V ∈ spaRationalFamily A.pair.plus) (hW : W ∈ spaRationalFamily A.pair.plus)

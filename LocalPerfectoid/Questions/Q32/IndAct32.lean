@@ -50,7 +50,6 @@ variable {K σ : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [Comple
     [CommRing D] [UniformSpace D] [IsTopologicalRing D] [IsTateRing D]
     {b : Disc K (Option σ) →+* U} {t : Disc K (Option σ) →+* D}
 
-set_option maxHeartbeats 1200000 in
 /-- Shift the distinguished variable by every sufficiently small scalar.
 The same integral subring and the same multiplier work for all the shifts. -/
 theorem quotient_action (hb : Lift K b) (ht : Desc32.Tower b t)

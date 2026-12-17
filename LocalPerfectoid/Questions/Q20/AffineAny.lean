@@ -40,7 +40,6 @@ private theorem pair_ext {K : Type} [CommRing K] {x₀ y₁ : R}
   exact congrArg AlgHom.toRingHom he
 
 include hw hy in
-set_option maxHeartbeats 1000000 in
 theorem invariant_any [IsReduced R] (hi : Injective (algebraMap A R))
     (hA : SwanSeminormal A)
     (hf : ∀ (q : Ideal A) [q.IsPrime], PerfectField q.ResidueField)

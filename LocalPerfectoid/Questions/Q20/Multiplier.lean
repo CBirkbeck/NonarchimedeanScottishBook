@@ -18,8 +18,6 @@ namespace ScottishTwenty.Ordinary
 
 open Function TauCeti.Huber TauCeti.Perfectoid TensorProduct Polynomial
 
-set_option maxHeartbeats 1800000
-set_option synthInstance.maxHeartbeats 300000
 
 theorem multiplier_of_perfect_residue {R C : Type}
     [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [IsTateRing R] [Nontrivial R]

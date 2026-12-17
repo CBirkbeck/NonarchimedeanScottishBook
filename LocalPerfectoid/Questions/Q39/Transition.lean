@@ -20,7 +20,6 @@ universe v
 variable {B : Type v} [CommRing B] {R : Subring B} {π : R}
   {i j k : Model π}
 
-set_option maxHeartbeats 600000
 
 /-- Uniqueness on an affine chart when its denominator is regular in the target. -/
 theorem chart_unique {T : Type*} [CommRing T] (ρ : R →+* T) (d : i.I)

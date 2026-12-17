@@ -63,7 +63,6 @@ variable {A B C D X Y Z : Type}
 
   {V V' : Set (spa S.plus)}
 
-set_option maxHeartbeats 1300000 in
 /-- Glue finite étale pairs with identified restrictions on the overlap.
 Agreement over the original base suffices. -/
 theorem Square.glue (H : Square l r p q V V')

@@ -10,8 +10,6 @@ noncomputable section
 namespace ScottishTwenty.Shell
 open Function Topology
 
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 260000
 
 
 open Filter MulSemiringAction

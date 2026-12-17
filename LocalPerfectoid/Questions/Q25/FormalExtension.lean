@@ -17,7 +17,6 @@ variable {K A : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [Complet
     (hf : f.Finite) (p : ℕ) [Fact p.Prime] [IsPerfectoidField p K]
     {L : Type} [NontriviallyNormedField L] [NormedAlgebra K L] [FiniteDimensional K L]
 
-set_option maxHeartbeats 1200000 in
 include hf in
 /-- A sufficient condition on the finite extension, using its own
 affinoid norm and its own canonical reduction, transfers to the base. -/
@@ -56,7 +55,6 @@ theorem via [IsUltrametricDist L] [CompleteSpace L]
     hL.residueNormedCommRing (Scalar.restrictNorm hL) hL.isUltrametricDist_residueNormedCommRing
     hL.completeSpace_residueNormedCommRing hB (e.restrictScalars K) he j (fun _ ↦ rfl) hu
 
-set_option maxHeartbeats 1500000 in
 include hf in
 /-- The dynamical substitution condition may be checked on *any*
 reduced iterate image after *any* finite extension of scalars. -/

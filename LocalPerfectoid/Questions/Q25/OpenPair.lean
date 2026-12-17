@@ -13,7 +13,6 @@ variable {X Y U V W : PreAdicSpace.{0}}
     (u : U ⟶ X) (v : V ⟶ X) [IsOpenImmersion u] [IsOpenImmersion v]
     (s : U ⟶ Y) (t : V ⟶ Y)
 
-set_option maxHeartbeats 1500000
 
 theorem pair_map (hX : isSheafy X)
     (hc : ∀ x : X, x ∈ Set.range u.base ∨ x ∈ Set.range v.base)

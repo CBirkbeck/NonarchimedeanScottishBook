@@ -87,7 +87,6 @@ private theorem eval_label {ι : Type} [Fintype ι] (r : ι → R) (b : S)
   rw [map_sub,sub_eq_zero] at hi
   exact ⟨i,hi⟩
 
-set_option maxHeartbeats 800000 in
 private theorem enlarge_gap (hs : SwanSeminormal S) (f g : S →+* K)
     (he : f.comp (algebraMap R S) = g.comp (algebraMap R S))
     (W : ValuationSubring K) (b : S) (hb : IsIntegral R b)

@@ -9,7 +9,6 @@ noncomputable section
 namespace ScottishTwenty.Shell
 open Filter Topology IsUltrametricDist
 
-set_option maxHeartbeats 1300000
 
 variable {E F : ℕ → Type} [∀ i, NormedCommRing (E i)]
   [∀ i, CompleteSpace (E i)] [∀ i, IsUltrametricDist (E i)]

@@ -8,8 +8,6 @@ noncomputable section
 namespace ScottishTwenty.Shell.glued
 open Function
 
-set_option maxHeartbeats 2000000
-set_option synthInstance.maxHeartbeats 260000
 
 variable {W : Type} [NormedCommRing W]
     {H J : ℕ → Type} [∀ i, NormedCommRing (H i)] [∀ i, NormedCommRing (J i)]

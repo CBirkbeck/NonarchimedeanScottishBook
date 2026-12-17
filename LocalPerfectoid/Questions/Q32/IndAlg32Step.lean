@@ -66,7 +66,6 @@ theorem scaled_baseChange {P : Type} [AddCommGroup P] [Module T P]
       smul_tmul', algebraMap_smul]
   | add x y hx hy => rw [map_add, map_add, hx, hy, smul_add]
 
-set_option maxHeartbeats 800000 in
 theorem ideal_step [Algebra S T] [Algebra S D] [IsScalarTower S T D] [Module.Flat S D]
     [TopologicalSpace D] [IsTopologicalRing D] (J : Ideal T) {M : Type} [AddCommGroup M]
     [Module S M] (F G : T ⊗[S] M →ₗ[T] T ⊗[S] M) (g : T ⊗[S] M →ₗ[T] T ⧸ J)

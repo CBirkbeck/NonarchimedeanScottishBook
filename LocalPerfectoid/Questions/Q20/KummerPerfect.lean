@@ -20,7 +20,6 @@ local notation "T" => plus A B
 local notation "φ" => RingHom.comp (algebraMap A B) (Subring.subtype (powerBoundedSubring A))
 
 include hu hd hb in
-set_option maxHeartbeats 1200000 in
 theorem frobenius_plus (x : T) : ∃ y : T, (p:T) ∣ x-y^p := by
   obtain ⟨D⟩ := data_of_perfectoid p A
   let L := D.lattice φ u b.gen
@@ -49,7 +48,6 @@ theorem perfectoid_powerBasis [Algebra.IsIntegral A B]
     map_dvd (algebraMap (powerBoundedSubring A) (plus A B)) hdv
 
 include hu in
-set_option maxHeartbeats 1200000 in
 /-- No p-th root of u or primitive p-th root of unity in A is needed. -/
 theorem perfectoid_full [Nontrivial A] (w : S) (hw : IsPseudoUniformizer (w:A)) :
     letI : Module.Finite A (Data.full p (S).subtype u) :=

@@ -9,7 +9,6 @@ noncomputable section
 namespace ScottishTwenty.Ordinary
 open TauCeti TauCeti.Huber TauCeti.Perfectoid ScottishTwenty.Shell
 
-set_option maxHeartbeats 1000000
 
 theorem sequence_base (p : ℕ) [Fact p.Prime] (K : Type)
     [NormedField K] [IsUltrametricDist K] [IsTateRing K] [CompleteSpace K]

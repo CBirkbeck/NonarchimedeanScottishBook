@@ -37,7 +37,6 @@ theorem expand_away {S R : Type*} [CommRing S] [CommRing R]
 
 variable [IsTopologicalRing A] [IsTateRing A] [IsTopologicalRing D]
 
-set_option maxHeartbeats 900000 in
 theorem coords (c : RationalChart A) (P : PairOfDefinition A) (Q : PairOfDefinition D) :
     ∃ (j : c.model P →+* (c.push d.inc).model Q)
       (l : ι → (c.push d.inc).model Q →+ c.model P),

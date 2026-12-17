@@ -32,7 +32,6 @@ lemma bounded_trace {y : B} (hy : (φ).IsIntegralElem y) (z : L) :
   exact (j a).property
 
 include hd hu hB in
-set_option maxHeartbeats 1200000 in
 lemma divider_mem {y : B} (hy : (φ).IsIntegralElem y) (m : ℕ) (hm : 0 < m) :
     ∃ z ∈ L, (p:B) * ι (u.val:A) * y = φ (scale D.t m^(p-1)) * z := by
   let := (j).toAlgebra

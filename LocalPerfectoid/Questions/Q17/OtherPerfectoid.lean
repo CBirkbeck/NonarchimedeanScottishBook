@@ -18,7 +18,6 @@ the required chart.
 namespace LocalPerfectoid.Maximal
 noncomputable section
 open TauCeti.Huber TauCeti.Perfectoid UniformSpace
-set_option maxHeartbeats 1000000
 
 variable {p : ℕ} [hp : Fact p.Prime]
 

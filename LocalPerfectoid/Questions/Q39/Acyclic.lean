@@ -75,7 +75,6 @@ variable {B : Type v} [CommRing B] {R : Subring B} {π : R} {i : Model π}
 variable [TopologicalSpace B] [IsTopologicalRing B] (hπ : IsPseudoUniformizer (π : B))
     (ho : IsOpen (R : Set B)) (d : i.I) {n : ℕ} (hn : n ≠ 0)
 
-set_option maxHeartbeats 750000
 
 
 theorem thickOpen_basic (a : C d) :

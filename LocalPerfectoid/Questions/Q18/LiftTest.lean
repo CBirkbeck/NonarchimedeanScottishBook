@@ -26,7 +26,6 @@ variable {l : Hom (std S) A} {s : Hom A B} {t : Hom A C}
     {hg : IsEtaleLocalDescription (morphism t ≫ morphism l)}
     {z : P.obj (op (object hg))}
 
-set_option maxHeartbeats 800000 in
 theorem good_works [IsStablyUniform D.R] (hl : PreAdicSpace.IsOpenImmersion (map l))
     (hs : s.IsFiniteEtale) (hq : Function.Surjective (map s).base) (ht : t.IsFiniteEtale)
     (hp : Presieve.IsSheaf (etaleSite S) P) (h : Above (object he) P z)

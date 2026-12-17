@@ -13,7 +13,6 @@ namespace ScottishTwenty.Shell
 open Filter Topology IsUltrametricDist
 open scoped ENNReal
 
-set_option maxHeartbeats 1300000
 
 variable (E : ℕ → Type) [∀ i, NormedCommRing (E i)] (h : ∀ i, ‖(1:E i)‖ ≤ 1)
 
@@ -98,7 +97,6 @@ end
 noncomputable section
 namespace ScottishTwenty.Shell
 open Filter Topology IsUltrametricDist
-set_option maxHeartbeats 1500000
 
 variable (E : ℕ → Type) [∀ i, NormedCommRing (E i)] (h : ∀ i, ‖(1:E i)‖ ≤ 1)
 
@@ -246,7 +244,6 @@ noncomputable section
 namespace ScottishTwenty.Shell
 open TauCeti TauCeti.Huber TauCeti.Perfectoid
 
-set_option maxHeartbeats 1200000
 
 variable {R : Type} [NormedCommRing R] {c : ℝ}
 
@@ -345,7 +342,6 @@ noncomputable section
 namespace ScottishTwenty.Shell
 open TauCeti TauCeti.Huber TauCeti.Perfectoid
 
-set_option maxHeartbeats 1500000
 variable {E : ℕ → Type} [∀ i, NormedCommRing (E i)] {c : ℝ}
     (h : ∀ i, ‖(1:E i)‖ ≤ 1) (w : ∀ i, Scale (E i) c)
 

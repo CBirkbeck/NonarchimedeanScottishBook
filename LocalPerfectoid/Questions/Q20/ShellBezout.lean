@@ -8,7 +8,6 @@ noncomputable section
 namespace ScottishTwenty.Shell
 open TauCeti TauCeti.Huber TauCeti.Perfectoid IsUltrametricDist
 
-set_option maxHeartbeats 1600000
 
 variable {A : Type} [NormedCommRing A] [CompleteSpace A] [IsTateRing A]
     (p : ℕ) [Fact p.Prime] [IsPerfectoidTateRing p A]

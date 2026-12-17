@@ -46,7 +46,6 @@ private lemma hit_aux {D S : Type} [CommRing D] [CommRing S] [Algebra A D] [Alge
 
 omit [Algebra.IsIntegral A B] [IsUniformAddGroup A] [CompleteSpace A] [T2Space A]
     [IsPerfectoidTateRing p A] in
-set_option maxHeartbeats 1200000 in
 theorem Statement.hit {D : Type} [CommRing D] [Algebra A D] [Algebra.IsIntegral A D]
     (h : Statement p w hw D) (hs : SwanSeminormal B) (e : D →ₐ[A] B) (x : D) :
     Image.FromCompletion w hw p (e x) := by

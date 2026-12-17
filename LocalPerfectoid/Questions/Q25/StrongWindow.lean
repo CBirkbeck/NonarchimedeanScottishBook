@@ -13,7 +13,6 @@ open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum TauCeti.Perfectoid
 open Function Topology TopologicalSpace CategoryTheory PreAdicSpace
 open ScottishBook.Question26 Model Local ScottishTwentyOne.Tilde
 
-set_option maxHeartbeats 1800000
 
 variable {X Y : PreAdicSpace.{0}} {F : X ⟶ X} (p : ℕ) [Fact p.Prime]
     (T : PathCone F Y) (hX : isSheafy X)

@@ -9,8 +9,6 @@ namespace ScottishTwenty.Critical.Data
 open Polynomial Function TensorProduct
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
-set_option maxHeartbeats 1500000
-set_option synthInstance.maxHeartbeats 300000
 variable {S A B ι : Type} [CommRing S] [CommRing A] [Algebra S A]
     [CommRing B] [Algebra A B] [Fintype ι] (D : Data S ι)
 local notation "L" => A ⊗[S] D.Model

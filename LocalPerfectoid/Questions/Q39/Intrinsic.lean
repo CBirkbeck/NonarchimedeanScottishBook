@@ -25,7 +25,6 @@ variable (e : powerBoundedSubring B) (he : IsIdempotentElem e)
   (hp : ∀ p ∈ minimalPrimes B, (p.IsMaximal → 1 - (e : B) ∈ p) ∧
                              (¬p.IsMaximal → (e : B) ∈ p))
 
-set_option maxHeartbeats 600000
 
 omit [NormedAlgebra K B] [CompleteSpace B] [IsHuberRing B] in
 theorem ignored {π : projected e he} (hπ : IsUnit (π : B))

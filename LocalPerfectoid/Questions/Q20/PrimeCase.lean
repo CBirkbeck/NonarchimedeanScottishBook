@@ -48,7 +48,6 @@ theorem cyclotomic_case (hG : Nat.card G = p) (ξ : powerBoundedSubring A)
     simp only [smul_iterate,hg,one_smul]
   exact perfectoid_cyclic ξ hξ hperiod hgeom hs hi u hfix hpow w hw
 
-set_option maxHeartbeats 1100000 in
 /-- A wild prime order action gives perfectoid completion, without
 assuming regularity of p, a cyclotomic base or a finite module. -/
 theorem prime_case (hG : Nat.card G = p) : Ordered.groupCase p w hw G := by

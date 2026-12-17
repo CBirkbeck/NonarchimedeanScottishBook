@@ -20,8 +20,6 @@ open scoped Classical
 variable {B : Type} [CommRing B] {R : Subring B} {π : R} {i j : Model π}
   {α β : Type} {f : α → R} {h : β → R} (hf : ideal f = i.I) {k : ℕ}
 
-set_option maxHeartbeats 350000
-set_option synthInstance.maxHeartbeats 60000
 
 def gen (a : α) : i.I :=
   ⟨f a,hf ▸ (show f a ∈ ideal f from Ideal.subset_span ⟨a,rfl⟩)⟩

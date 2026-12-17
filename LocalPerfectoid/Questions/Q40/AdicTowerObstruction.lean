@@ -18,7 +18,6 @@ noncomputable section
 open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum TauCeti.AdicSpace
   LocalPerfectoid.Fibres CategoryTheory TopologicalSpace Opposite
 
-set_option maxHeartbeats 2000000
 
 theorem fromAffinoids_comp {R : Type} [CommRing R] [UniformSpace R] [IsUniformAddGroup R]
     [IsTopologicalRing R] [IsTateRing R] [CompleteSpace R] [T2Space R]

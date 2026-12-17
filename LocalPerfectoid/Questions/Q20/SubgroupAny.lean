@@ -55,8 +55,6 @@ theorem descent_any (G : Type) [Group G] [Fintype G]
   simpa only [Polynomial.map_prod, Polynomial.map_sub, map_X, map_C,
     AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom] using h
 
-set_option maxHeartbeats 1200000 in
-set_option synthInstance.maxHeartbeats 160000 in
 theorem reduce_to_subgroup_any (H : Subgroup G) [Fintype H] [IsReduced D]
     [SMulCommClass H K D] [Algebra.IsInvariant K D H]
     (hs : SwanSeminormal B) (hk : IsEmbedding (algebraMap A K))

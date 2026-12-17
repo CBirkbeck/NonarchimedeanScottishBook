@@ -8,7 +8,6 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Support
 public import Mathlib.RingTheory.Flat.TorsionFree
 
 @[expose] public section
-set_option maxHeartbeats 2000000
 noncomputable section
 
 namespace LocalPerfectoid.ScottishBook

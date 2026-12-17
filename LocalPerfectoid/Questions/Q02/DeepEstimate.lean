@@ -70,7 +70,6 @@ private theorem sign_error (hp : p.Prime) (y : R) :
   rw [(hp.odd_of_ne_two h).neg_pow,← sub_eq_add_neg,sub_self,norm_zero]
   exact mul_nonneg (norm_nonneg _) (norm_nonneg _)
 
-set_option maxHeartbeats 1200000 in
 theorem deep_tower (H : Radii p ‖(p:R)‖ α δ) {a : ℕ → R}
     (ha : ∀ n, ‖a n‖ ≤ 1) (hpow : ∀ n, a (n+1)^p = a n)
     (ha₁ : ‖a 1‖ ≤ ‖(p:R)‖ * α) (ha₂ : ‖a 2‖ ≤ α * δ) :

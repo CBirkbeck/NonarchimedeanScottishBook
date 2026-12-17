@@ -37,8 +37,6 @@ variable {p : ℕ} [Fact p.Prime] {A B P R ι G : Type} [CommRing A] [CommRing B
     [Fintype ι] [Group G] [Fintype G] [MulAction G ι] [MulSemiringAction G P]
     [CommRing R] [Algebra B R] [Algebra.IsIntegral B R] [IsReduced R]
 
-set_option maxHeartbeats 1400000 in
-set_option synthInstance.maxHeartbeats 150000 in
 /-- Sufficient data over a splitting cover for one element. The map e on
 the full product can land upstairs in an auxiliary integral extension.
 Only the invariant elements of the coefficient ring must evaluate in B. -/

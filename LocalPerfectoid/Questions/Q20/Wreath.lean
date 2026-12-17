@@ -18,7 +18,6 @@ local notation "W" => H ≀ᵣ G
 
 variable [Fintype G] [Fintype H] [Algebra.IsInvariant A E G] [Algebra.IsInvariant E D H]
 
-set_option maxHeartbeats 1200000 in
 /-- Simultaneously realize every scalar twist in a faithful integral
 extension. The algebra map from D is only required to respect A. -/
 theorem wreath [IsReduced E] (hA : SwanSeminormal A)

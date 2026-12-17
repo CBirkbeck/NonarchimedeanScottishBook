@@ -9,8 +9,6 @@ public section
 namespace ScottishTwentySeven.Pair
 open TauCeti.Huber
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 240000
 
 variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
     (d : K) [hd : Fact (0 < ‖d‖ ∧ ‖d‖ < 1)]

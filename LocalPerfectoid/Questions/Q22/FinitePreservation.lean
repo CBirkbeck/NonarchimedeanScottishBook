@@ -59,7 +59,6 @@ private theorem familyCoordinate {I : Type w} [IsTateRing (uniformTilt p B)]
     simp only [Pi.pow_apply, map_pow, coeff_pow_p]
     exact ih y hy
 
-set_option maxHeartbeats 1400000 in
 private theorem familyApprox [Nontrivial A] [Nontrivial B]
     [IsTateRing (uniformTilt p A)] [IsTateRing (uniformTilt p B)]
     [IsUniform (uniformTilt p A)]
@@ -188,7 +187,6 @@ variable {A : Type u} {B : Type v} [CommRing A] [CommRing B]
   [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B] [IsTateRing B]
   [CompleteSpace B] [T2Space B]
 
-set_option maxHeartbeats 1200000 in
 /-- Problem 22. A continuous morphism of perfectoid Tate rings is finite if and only if
 its tilt is finite. This includes the mixed-characteristic case. -/
 theorem problem22 (p : ℕ) [hp : Fact p.Prime]

@@ -14,8 +14,6 @@ open TauCeti CategoryTheory AlgebraicGeometry Opposite PreGaloisCategory
 open TauCeti.Huber FiniteEtaleScheme Matrix Affinoid
 open scoped FintypeCatDiscrete
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 300000
 
 variable {A Ω : Type} [CommRing A] [Field Ω] [IsSepClosed Ω]
     (x : Spec (.of Ω) ⟶ Spec (.of A))

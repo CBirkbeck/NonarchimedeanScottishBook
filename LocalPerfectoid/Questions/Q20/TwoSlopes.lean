@@ -16,7 +16,6 @@ namespace ScottishTwenty.Shell
 open TauCeti TauCeti.Huber TauCeti.Perfectoid Filter Topology
 open scoped Pointwise
 
-set_option maxHeartbeats 1100000
 
 variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A] [T2Space A]

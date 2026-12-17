@@ -23,7 +23,6 @@ local notation "D" => polys j x
 local notation "i" => incl j x
 
 include hu hf hg hx hx' hxu in
-set_option maxHeartbeats 900000 in
 theorem lower (w : O) (hw : IsPseudoUniformizer (w : A)) (hd : (w^2)^p ∣ (p:O))
     (a : D) (ha : (i w^2)^p ∣ a^p) : i w ∣ a := by
   obtain ⟨b,he⟩ := ha

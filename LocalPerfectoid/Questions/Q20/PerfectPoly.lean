@@ -11,8 +11,6 @@ namespace ScottishTwenty.Purity
 open TauCeti TauCeti.Perfectoid Function AddMonoidAlgebra
 open scoped nonZeroDivisors
 
-set_option maxHeartbeats 1700000
-set_option synthInstance.maxHeartbeats 260000
 
 variable {R : Type} [CommRing R]
 

@@ -24,8 +24,6 @@ theorem strict_reduced [IsReduced B] {I : Submodule ℚ ℝ}
 variable [NormedAlgebra K B] {n : ℕ} (r : Fin n → ℝ) [hr : ∀ i, Fact (0 < r i)]
     (q : Disc K r →ₐ[K] B) (hc : Continuous q) (hs : Function.Surjective q)
 
-set_option maxHeartbeats 1000000
-set_option synthInstance.maxHeartbeats 100000
 
 include hc hs in
 /-- Every reduced Banach quotient of a disc of arbitrary positive

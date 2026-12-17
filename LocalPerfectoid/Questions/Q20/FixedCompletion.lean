@@ -12,7 +12,6 @@ namespace ScottishTwenty.Solvable
 open Function TauCeti TauCeti.Huber TauCeti.Perfectoid Topology
 open LocalPerfectoid.ScottishBook.InvariantRoots
 
-set_option maxHeartbeats 1500000
 
 variable {p : ℕ} [hp : Fact p.Prime] {A D : Type}
     [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]

@@ -10,7 +10,6 @@ noncomputable section
 namespace ScottishTwenty.Shell
 open TauCeti TauCeti.Huber TensorProduct OpenTensor
 
-set_option maxHeartbeats 1200000
 
 section
 variable {A B S T : Type} [CommRing A] [TopologicalSpace A]

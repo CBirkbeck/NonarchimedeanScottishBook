@@ -291,7 +291,6 @@ end Surj
 variable {D : Type} [CommRing D] [UniformSpace D] [IsUniformAddGroup D]
     [IsTopologicalRing D] [IsTateRing D] [CompleteSpace D] [T0Space D] [IsStablyUniform D]
 
-set_option maxHeartbeats 2000000 in
 /-- The three actual rings of a Laurent cut satisfy the hypotheses for
 binary descent. On the overlap both bounds hold simultaneously. -/
 theorem exists_laurent (f : D) :

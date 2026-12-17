@@ -14,7 +14,6 @@ open ScottishBook.Question26 Model Local ScottishTwentyOne.Tilde
 
 variable {X Y Z : PreAdicSpace.{0}} {F : X ⟶ X}
 
-set_option maxHeartbeats 1200000
 
 /-- The source of maps to a tilde-limit can have a basis of uniform opens.
 No density or chosen tower on the source is required. -/

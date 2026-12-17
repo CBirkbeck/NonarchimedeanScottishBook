@@ -14,8 +14,6 @@ noncomputable section
 namespace ScottishTwenty.Ordinary
 open Function Polynomial Matrix
 
-set_option maxHeartbeats 1000000
-set_option synthInstance.maxHeartbeats 240000
 
 variable {O R : Type} [CommRing O] [CommRing R] [Algebra O R]
     {n : Type} [Fintype n] [DecidableEq n]

@@ -12,7 +12,6 @@ namespace ScottishTwentyFive.Eventual.Descent
 open TauCeti.Huber Filter Topology ScottishNine.Laurent
 open scoped Pointwise
 
-set_option maxHeartbeats 1400000
 
 private theorem uniform_pi {ι A : Type} [Finite ι] [TopologicalSpace A] [Zero A]
     {U : Set (ι → A)} (hU : U ∈ 𝓝 0) :

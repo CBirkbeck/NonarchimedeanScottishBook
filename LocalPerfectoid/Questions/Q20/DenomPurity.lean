@@ -10,8 +10,6 @@ namespace ScottishTwenty.Purity
 open TauCeti Function TensorProduct Shell.OpenTensor
 open scoped nonZeroDivisors
 
-set_option maxHeartbeats 1100000
-set_option synthInstance.maxHeartbeats 160000
 
 variable {R T C : Type} [CommRing R] [CommRing T] [CommRing C] [Algebra R T] [Algebra R C]
   {A S B : Type} [CommRing A] [CommRing S] [CommRing B] [Algebra A S] [Algebra A B]

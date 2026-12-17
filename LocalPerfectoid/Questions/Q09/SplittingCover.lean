@@ -16,7 +16,6 @@ variable {A B D ι : Type*} [Fintype ι] [CommRing A] [CommRing B] [CommRing D]
     [IsTateRing A] [IsTateRing B] [IsTateRing D]
 
 omit [IsTateRing A] [IsTopologicalRing A] in
-set_option maxHeartbeats 1000000 in
 /-- No continuity assumption on the splitting isomorphism is needed. In
 particular, no topology on the tensor product is used. -/
 theorem stablyUniform_of_splitting [Algebra A B] [Algebra A D]

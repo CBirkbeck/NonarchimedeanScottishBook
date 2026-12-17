@@ -55,7 +55,6 @@ private def baseKoszul (σ : A →+* D) (g : R) (f : Fin n → R) : Prop :=
 
 variable [Algebra.Etale A R] [CompleteSpace D] [T2Space D]
 
-set_option maxHeartbeats 1800000 in
 private theorem leaf (σ : A →+* D) {P : PairOfDefinition D}
     (hP : UniformCharts P) {s : A} (hs : IsPseudoUniformizer (σ s)) {m : ℕ}
     (g : R) (f : Fin n → R) (hf : (algebraMap A R s) ^ m ∈ Set.range f) :
@@ -86,7 +85,6 @@ variable [UniformSpace B] [UniformSpace C] [UniformSpace E]
     [IsHuberRing B] [IsHuberRing C] [IsHuberRing E]
     [T2Space B] [T2Space C] [T2Space E]
 
-set_option maxHeartbeats 3600000 in
 private theorem glue (σ : A →+* D) (g : R) (f : Fin n → R)
     {l : D →+* B} {r : D →+* C} {p : B →+* E} {q : C →+* E}
     (ha : Ideal.span {x : D | IsTopologicallyNilpotent x} = ⊤)
@@ -149,7 +147,6 @@ variable {A R : Type} [CommRing A] [CommRing R] [Algebra A R]
     [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A] [IsHuberRing A]
     [CompleteSpace A] [T2Space A]
 
-set_option maxHeartbeats 2600000 in
 private theorem graph_id {P : PairOfDefinition A} (hP : UniformCharts P)
     (S : Finset A) (hne : S.Nonempty) (hs : ∀ s ∈ S, IsTopologicallyNilpotent s)
     (h : Ideal.span (S : Set A) = ⊤)

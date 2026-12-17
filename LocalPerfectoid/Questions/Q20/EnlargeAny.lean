@@ -9,8 +9,9 @@ namespace ScottishTwenty.Solvable
 
 open Function TauCeti TauCeti.Huber TauCeti.Perfectoid
 
-set_option maxHeartbeats 1500000
-set_option synthInstance.maxHeartbeats 250000
+private theorem inj_of_kernel {D E : Type} [CommRing D] [CommRing E] (f : D →+* E)
+    (h : ∀ x, f x = 0 → x = 0) : Injective f :=
+  (injective_iff_map_eq_zero f).mpr h
 
 variable {A K B G : Type} [CommRing A] [CommRing K] [CommRing B]
     [Group G] [Algebra K B] [MulSemiringAction G B]
@@ -34,7 +35,7 @@ theorem swan_inertia (hK : SwanSeminormal K) (hk : Injective (algebraMap K B))
   have := reduced_of_swan hs
   have := reduced_of_swan hK
   have hi : Injective (algebraMap K E) := by
-    apply (injective_iff_map_eq_zero _).mpr
+    refine inj_of_kernel (D := K) (E := ↥E) (algebraMap K E) ?_
     intro a ha
     obtain ⟨n,hn⟩ := hj.support (algebraMap K B a) ((j.commutes a).trans ha)
     exact IsReduced.eq_zero a ⟨n,hk (by rw [map_pow,hn,map_zero])⟩
@@ -56,7 +57,7 @@ theorem enlarge_perfect_residue [IsReduced B]
   have : IsScalarTower K B E := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   let j : B →ₐ[K] E := IsScalarTower.toAlgHom K B E
   have hj : Injective j := by
-    apply (injective_iff_map_eq_zero _).mpr
+    refine inj_of_kernel (D := B) (E := ↥E) j.toRingHom ?_
     exact fun b hb ↦ IsReduced.eq_zero b ((SwanObject.subintegral B).support b hb)
   obtain ⟨act,hc,hI,he⟩ := swan_inertia H hK hk hf
   exact ⟨E,inferInstance,inferInstance,act,hc,hI,j,hj,SwanObject.swan B,he⟩

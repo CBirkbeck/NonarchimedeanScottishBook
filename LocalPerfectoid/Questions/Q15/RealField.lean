@@ -11,7 +11,6 @@ public import Mathlib.RingTheory.Ideal.Basic
 noncomputable section
 namespace ScottishFifteen
 
-set_option maxHeartbeats 1000000
 
 variable {V : Type} [CommRing V] [IsDomain V]
   {K Γ : Type} [Field K] [Algebra V K] [LinearOrderedCommGroupWithZero Γ]

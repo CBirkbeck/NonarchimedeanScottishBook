@@ -107,7 +107,6 @@ theorem plus_action (hi : Injective (algebraMap A B)) :
   exact ⟨act,⟨fun g a z ↦ map_smul (v g) a z⟩,this⟩
 
 include G in
-set_option maxHeartbeats 900000 in
 /-- The uniform completion question for an integral finite group extension
 is equivalent to preservation of the square-cube property in one reduced
 characteristic-p quotient. -/

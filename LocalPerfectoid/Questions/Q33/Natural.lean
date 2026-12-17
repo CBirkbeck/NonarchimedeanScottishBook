@@ -36,7 +36,6 @@ private theorem unique_on_fractions {D E F : Type}
     rw [pow_succ',← mul_assoc] at ha
     exact ht.mul_right_cancel (by rw [← h₁,← h₂];exact ih ha)
 
-set_option maxHeartbeats 1000000
 
 theorem push_res (ha : IsRingOfIntegralElements Ap) (hc : IsRingOfIntegralElements Cp)
     (c : Chart P Q e W Z)

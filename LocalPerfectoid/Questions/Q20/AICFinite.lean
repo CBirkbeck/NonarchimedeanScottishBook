@@ -50,7 +50,6 @@ private theorem unit_of_split {R S ι : Type} [CommRing R] [CommRing S] [Fintype
 variable {A B : Type} [CommRing A] [CommRing B] [Algebra A B]
     [IsAbsolutelyIntegrallyClosed A] [Module.Finite A B]
 
-set_option maxHeartbeats 800000 in
 /-- Each factor of `B` localized at a prime is finite over the corresponding
 localization of the absolutely integrally closed base. -/
 theorem finite_at_prime (p : Ideal A) [p.IsPrime] (q : Ideal B) [q.IsPrime]

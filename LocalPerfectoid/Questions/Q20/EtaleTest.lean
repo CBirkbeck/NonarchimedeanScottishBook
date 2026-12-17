@@ -9,7 +9,6 @@ noncomputable section
 namespace ScottishTwenty.Critical
 open Polynomial TauCeti TauCeti.Huber TauCeti.Perfectoid SwanObject
 
-set_option maxHeartbeats 1300000
 
 variable {R S : Type} [CommRing R] [CommRing S]
 

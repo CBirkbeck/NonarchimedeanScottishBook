@@ -10,7 +10,6 @@ open TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.Localization U
 open ScottishThirty.Patching ScottishNine.Laurent
 attribute [local instance] Classical.decEq
 
-set_option maxHeartbeats 1200000
 
 section
 variable {A B : Type} [CommRing A] [TopologicalSpace A] [CommRing B] [TopologicalSpace B]

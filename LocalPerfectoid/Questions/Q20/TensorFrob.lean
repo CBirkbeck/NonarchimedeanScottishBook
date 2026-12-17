@@ -9,8 +9,6 @@ noncomputable section
 namespace ScottishTwenty.Purity
 open TauCeti Function TensorProduct
 
-set_option maxHeartbeats 1800000
-set_option synthInstance.maxHeartbeats 260000
 
 variable {R T C : Type} [CommRing R] [CommRing T] [CommRing C]
     {p : ℕ} [hp : Fact p.Prime] {π : R} (hd : π^p ∣ (p:R))

@@ -88,7 +88,6 @@ private theorem enlarge_aux [Algebra.IsIntegral K R] [IsReduced R]
   exact ⟨E,_,_,act,hcomm,hInv,j,fun _ _ h ↦ hi (congrArg Subtype.val h),
     swan_translates i he hs,fun g x ↦ Subtype.ext (he g x)⟩
 
-set_option maxHeartbeats 800000 in
 /-- The ambient group may move the intermediate base. Intersecting all translates
 of the fibrewise envelope preserves the Swan property by uniqueness of roots. -/
 theorem enlarge [Algebra A B] [Algebra A K] [IsScalarTower A K B]

@@ -4,7 +4,6 @@ public import LocalPerfectoid.Questions.Q18.EighteenEtale
 public import TauCeti.RingTheory.Huber.Normed
 
 @[expose] public section
-set_option maxHeartbeats 2000000
 noncomputable section
 
 namespace ScottishEighteen

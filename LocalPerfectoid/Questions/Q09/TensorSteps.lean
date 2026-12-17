@@ -46,7 +46,6 @@ private theorem bc_right [Algebra A D] [Algebra A B] (l : D →ₐ[A] B) :
   change bc R l ((1 : D) ⊗ₜ[A] x) = (1 : B) ⊗ₜ[A] x
   rw [bc_tmul,map_one]
 
-set_option maxHeartbeats 2000000 in
 theorem BaseSteps.descend (σ : A →+* D) (g : R) (fs : List R)
     {l : D →+* B} {r : D →+* C} {p : B →+* E} {q : C →+* E}
     (H : StrictCut l r p q)

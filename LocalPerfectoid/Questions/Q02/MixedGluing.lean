@@ -18,7 +18,6 @@ open LocalPerfectoid.Sparse
 
 namespace LocalPerfectoid.ScottishBook
 
-set_option maxHeartbeats 1600000
 
 section Glue
 

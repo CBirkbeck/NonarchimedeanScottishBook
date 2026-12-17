@@ -82,7 +82,6 @@ def TestsIdeal (I : Sys) : Prop :=
 
 abbrev agree := agreement (c (J := proTopology p) p F) a b
 
-set_option maxHeartbeats 800000 in
 theorem TestsIdeal.bound {I : Sys} (hi : TestsIdeal p F a b I) (hI : SupportIdeal I)
     (h₀ : ∅ ∈ agree p F a b) (q : X ⟶ profinite p F K)
     (r : X ⟶ A) (s : X ⟶ B)

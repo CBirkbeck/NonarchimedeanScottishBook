@@ -11,7 +11,6 @@ namespace ScottishTwentyFive.Eventual.Rigid
 open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum TauCeti.Perfectoid
 open Function Topology TopologicalSpace CategoryTheory PreAdicSpace
 
-set_option maxHeartbeats 1800000
 
 /-- The divisibility needed to test Frobenius at the initial stage of
 any tower of affinoid inverse images. -/

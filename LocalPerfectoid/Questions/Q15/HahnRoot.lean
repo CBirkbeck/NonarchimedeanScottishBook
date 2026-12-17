@@ -9,7 +9,6 @@ noncomputable section
 namespace ScottishFifteen.Hahn
 open HahnSeries
 
-set_option maxHeartbeats 1000000
 
 variable {k : Type} [Field k]
 

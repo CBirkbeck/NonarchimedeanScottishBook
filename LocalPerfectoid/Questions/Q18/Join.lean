@@ -30,7 +30,6 @@ theorem laurent (A : Chart) [IsStablyUniform A.R] (a : A.R) :
 theorem sheafy (A : Chart) : isSheafy A.X :=
   (AdicSpace.ofPair A.pair A.sheaf).property.isSheafy
 
-set_option maxHeartbeats 1500000 in
 theorem join [IsStablyUniform A.R] {p : Hom B D} {q : Hom C D} (H : Square l r p q V W)
     (hV : V ∈ spaRationalFamily A.pair.plus) (hW : W ∈ spaRationalFamily A.pair.plus)
     {x : Hom B L} {y : Hom C R} {u : Hom L Z} {v : Hom R Z}

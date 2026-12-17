@@ -16,7 +16,6 @@ variable {R : Type} [CommRing R] [UniformSpace R] [IsTopologicalRing R]
 attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGroup
   Affinoid.topRing Affinoid.tate Affinoid.comp Affinoid.t2 Affinoid.stable
 
-set_option maxHeartbeats 1200000 in
 /-- The full frame functor at every level of a locally finite free system
 on the small analytic étale site is represented by a finite étale pair.
 The transitions are finite étale surjections. The trace criterion for

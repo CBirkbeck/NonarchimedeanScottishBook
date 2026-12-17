@@ -15,8 +15,6 @@ variable {p : ℕ} [Fact p.Prime] {A B P R ι G : Type} [CommRing A] [CommRing B
     [Fintype ι] [Group G] [Fintype G] [MulAction G ι] [MulSemiringAction G P]
     [CommRing R] [Algebra B R] [Algebra.IsIntegral B R] [IsReduced R]
 
-set_option maxHeartbeats 1400000 in
-set_option synthInstance.maxHeartbeats 150000 in
 theorem presentation_of_family (v : PseudoUniformizerRoots p A) (b : plus A B)
     (hs : SwanSeminormal B) (hf : ∀ (q : Ideal B) [q.IsPrime], PerfectField q.ResidueField)
     (s : powerBoundedSubring A →+* powerBoundedSubring P) (hint : s.IsIntegral)

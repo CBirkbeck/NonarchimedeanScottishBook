@@ -11,7 +11,6 @@ open scoped Classical
 universe v
 variable {B : Type v} [CommRing B] {R : Subring B} {π : R} {i : Model π}
 
-set_option maxHeartbeats 650000
 
 private theorem transport_sections (n : ℕ) (U V : Opens (Fibre i)) (e : U = V)
     (s : sections n U) (y : V) :

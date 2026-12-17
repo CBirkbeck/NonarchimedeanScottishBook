@@ -9,8 +9,6 @@ noncomputable section
 namespace ScottishTwenty.SwanObject
 open Function Polynomial TauCeti TauCeti.Huber TauCeti.Perfectoid
 
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 300000
 
 variable {A C D B E G : Type} [CommRing A] [CommRing C] [CommRing D] [CommRing B]
     [CommRing E] [Group G] [Algebra A C] [Algebra A D] [Algebra A B] [Algebra A E]

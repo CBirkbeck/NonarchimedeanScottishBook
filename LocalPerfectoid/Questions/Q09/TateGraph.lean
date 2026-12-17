@@ -11,7 +11,6 @@ noncomputable section
 namespace ScottishNine.Analytic
 open TauCeti TauCeti.Huber Topology Filter Laurent Branch TensorProduct
 
-set_option maxHeartbeats 1400000 in
 /-- One invertible base numerator suffices. No condition on the
 denominator or the remaining numerators is needed. -/
 theorem tate_graph (A R : Type) [CommRing A] [CommRing R]

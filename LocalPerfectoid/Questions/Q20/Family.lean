@@ -46,7 +46,6 @@ lemma family_integral (U : Set D) (hgen : Algebra.adjoin A U = ⊤)
     · exact IsIntegral.of_pow hm (by rw [hb];exact isIntegral_algebraMap)
   exact ⟨fun b ↦ hl (by rw [hgen];trivial)⟩
 
-set_option maxHeartbeats 1400000 in
 /-- The actual seminormalization. Integrality is a consequence of the equations. -/
 theorem family (hu : IsUnit (p:A)) (U : Set D) (hgen : Algebra.adjoin A U = ⊤)
     (hX : ∀ b ∈ U, (∃ F : A[X], F.Monic ∧ F.natDegree ≤ 4 ∧ aeval b F = 0) ∨

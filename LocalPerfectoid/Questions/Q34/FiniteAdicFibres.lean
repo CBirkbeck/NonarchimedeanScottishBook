@@ -22,7 +22,6 @@ namespace LocalPerfectoid.ScottishBook
 noncomputable section
 open TauCeti TauCeti.Huber TauCeti.Perfectoid TauCeti.ValuationSpectrum
   LocalPerfectoid.Fibres TensorProduct
-set_option maxHeartbeats 1000000
 
 section Algebra
 variable {A B H : Type*} [CommRing A] [CommRing B] [Field H] [Algebra A B] [Algebra A H]

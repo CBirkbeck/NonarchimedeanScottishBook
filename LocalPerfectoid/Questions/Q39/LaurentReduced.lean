@@ -49,8 +49,6 @@ theorem nilpotent_coeff_field {L : Type} [NormedField L] [IsUltrametricDist L]
     exact norm_eq_zero.mp (eq_zero_of_pow_eq_zero e.symm)
   rw [←coeff_extend hf,hz,map_zero]
 
-set_option maxHeartbeats 1000000
-set_option synthInstance.maxHeartbeats 100000
 
 private theorem field_zero {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K]
     [CompleteSpace K] {E : Type} [Field E] [Algebra K E] [FiniteDimensional K E]

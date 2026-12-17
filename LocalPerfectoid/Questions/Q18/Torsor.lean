@@ -141,7 +141,6 @@ theorem open_finite {x : Hom A B} (hx : x.IsFiniteEtale) : IsOpenMap (map x).bas
   rw [eq]
   exact A.point.symm.isOpenMap.comp (hx.isOpenMap_spaComap.comp B.point.isOpenMap)
 
-set_option maxHeartbeats 900000 in
 /-- A finite étale chart is dominated around any chosen point by an open
 in a single-orbit finite étale chart. Neither the base nor the given finite
 étale chart needs to be connected or of constant rank. -/

@@ -16,7 +16,6 @@ noncomputable section
 namespace LocalPerfectoid.ScottishBook.Taylor32
 open Desc32 TauCeti.Huber TauCeti.Huber.CompletedTensor Filter Topology
 
-set_option maxHeartbeats 1200000
 variable {I : Type} {l : Filter I} {T : Type} [CommRing T] {σ : I → T →+* T}
 
 theorem Tame.principal {D : Type} [CommRing D] [UniformSpace D] [IsUniformAddGroup D]

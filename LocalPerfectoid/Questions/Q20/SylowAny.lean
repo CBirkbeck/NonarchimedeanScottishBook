@@ -8,8 +8,6 @@ noncomputable section
 namespace ScottishTwenty.Solvable
 open Function TauCeti TauCeti.Huber TauCeti.Perfectoid Topology UniformSpace Polynomial
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 200000
 
 variable {p : ℕ} [hp : Fact p.Prime] {A B G : Type}
     [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]

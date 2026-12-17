@@ -16,7 +16,6 @@ noncomputable section
 namespace LocalPerfectoid.ScottishBook.Taylor32
 open Desc32 TauCeti.Huber TauCeti.Perfectoid TauCeti.Huber.CompletedTensor Filter Topology
 
-set_option maxHeartbeats 1800000
 local notation:max "Disc" n:max K:max =>
   _root_.MvPowerSeries.IsRestricted.subring (R := K) (fun _ : Fin n => 1)
 

@@ -105,7 +105,6 @@ theorem enumerate_over (hS : Subintegral (algebraMap D S))
     rw [← TauCeti.Algebra.trace_baseChange_tmul, hv]
     exact Finset.sum_congr rfl fun i _ ↦ (DFunLike.congr_fun (hu i) x).symm
 
-set_option maxHeartbeats 1200000
 
 omit [Module.Finite A D] [Module.Free A D] [IsScalarTower A D S] in
 /-- Trace descent from a single simultaneous collection of characters over

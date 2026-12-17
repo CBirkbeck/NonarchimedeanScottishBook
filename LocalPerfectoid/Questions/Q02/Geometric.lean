@@ -61,7 +61,6 @@ variable {K A : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CharZer
     [NormedCommRing A] [IsDomain A] [CharZero A] [IsUltrametricDist A]
     [CompleteSpace A] [IsTateRing A]
 
-set_option maxHeartbeats 1600000 in
 theorem geometric_of_cover (σ : K →+* A) (hσ : Isometry σ) (hp : ‖(p:K)‖ < 1)
     (hpseudo : IsPseudoUniformizer (p:A)) (hu : IsUniform A)
     (hs : IsStablyUniform A) (hn : ¬ IsPerfectoidTateRing p A)

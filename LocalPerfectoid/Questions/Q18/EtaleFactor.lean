@@ -10,8 +10,6 @@ noncomputable section
 namespace ScottishEighteen
 open TauCeti TauCeti.Huber TauCeti.Perfectoid ScottishTwenty.Shell TensorProduct
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 300000
 
 variable (p : ℕ) [Fact p.Prime] {A B C D : Type}
   [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A]

@@ -10,8 +10,6 @@ namespace ScottishTwenty.Shell.Regions
 open TauCeti TauCeti.Huber TauCeti.Perfectoid
 open scoped TauCeti.TopCommRingCat
 
-set_option maxHeartbeats 3800000
-set_option synthInstance.maxHeartbeats 320000
 
 variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
     [CompleteSpace A] [T2Space A] [IsTateRing A]

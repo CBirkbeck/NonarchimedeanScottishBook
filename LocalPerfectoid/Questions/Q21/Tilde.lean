@@ -83,7 +83,6 @@ def Descends : Prop :=
   ∀ U ∈ spaRationalFamily (powerBoundedSubring R),
     ∃ i, ∃ V ∈ spaRationalFamily (powerBoundedSubring (D i)), pull (ι i) (hi i).continuous ⁻¹' V = U
 
-set_option maxHeartbeats 1200000 in
 theorem comparison [Nonempty I] [IsDirectedOrder I]
     (hcomp : ∀ i j (h : i ≤ j), (ι j).comp (t i j h) = ι i)
     (hp : ∀ i a, IsPowerBounded (ι i a) ↔ IsPowerBounded a)

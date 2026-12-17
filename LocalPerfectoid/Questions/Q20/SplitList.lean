@@ -10,8 +10,6 @@ noncomputable section
 namespace ScottishTwenty.Purity
 open TauCeti TauCeti.Huber TauCeti.Perfectoid Function Polynomial Topology TensorProduct
 
-set_option maxHeartbeats 1800000
-set_option synthInstance.maxHeartbeats 260000
 
 
 variable {A B : Type} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsTateRing A]

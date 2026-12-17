@@ -63,7 +63,6 @@ lemma part_trace (x : ℕ → T) :
   rfl
 
 include hg hf hB hs hr hζ in
-set_option maxHeartbeats 1000000 in
 theorem correction [IsIntegralPerfectoid p S] (x : ℕ → T) :
     ∃ z : Fibre p T, σ (diff σ z) = diff σ z ∧
       ((diff σ z)^p)^(p^3) = (r₀^p)^(p^3) *

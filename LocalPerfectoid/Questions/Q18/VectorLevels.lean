@@ -23,7 +23,6 @@ variable {R : Type} [CommRing R] [UniformSpace R] [IsTopologicalRing R]
 attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGroup
   Affinoid.topRing Affinoid.tate Affinoid.comp Affinoid.t2 Affinoid.stable
 
-set_option maxHeartbeats 1400000
 
 /-- Represent the whole finite module, including the zero vector.
 The rank may vary on the base. -/

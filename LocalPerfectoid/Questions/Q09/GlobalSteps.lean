@@ -73,7 +73,6 @@ theorem over_cuts (g : R) (fs : List R) :
 
 variable [TopologicalSpace R] [IsTopologicalRing R] [IsTateRing R] [IsModuleTopology A R]
 
-set_option maxHeartbeats 1400000 in
 /-- Each point of the base admits a neighbourhood on which the graph
 is regular after every stably uniform base restriction. -/
 theorem local_over (P : PairOfDefinition A) {q : A} (hq : IsUnit q)

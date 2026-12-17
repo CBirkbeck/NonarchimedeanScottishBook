@@ -26,7 +26,6 @@ private theorem split_image_any {C' : Type} [CommRing C'] [Algebra A C']
   rw [← hg]
   exact hsplit.map g
 
-set_option maxHeartbeats 1200000 in
 /-- A single positive power in A gives a solvable splitting equation, even when
 the chosen root satisfies additional relations or the map to B has a kernel. -/
 theorem split_of_power_any (hs : SwanSeminormal B)

@@ -15,7 +15,6 @@ namespace ScottishTwenty.Purity
 open Polynomial Function
 open scoped nonZeroDivisors
 
-set_option maxHeartbeats 1100000
 
 variable {M K : Type} [CommRing M] [CommRing K] [Algebra M K]
 

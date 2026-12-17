@@ -89,7 +89,6 @@ theorem strict_upper [UniformSpace F] [IsUniformAddGroup F] [IsTopologicalRing F
     inferInstance, inferInstance, v, j, P.continuous_toCompletionLoc T 1 S hT,hj,he,
     hp F σ ht hc (hs F σ ht hc) P T 1 hT (.inl ⟨rfl,f,rfl⟩),hv⟩
 
-set_option maxHeartbeats 900000 in
 omit [IsStablyUniform D] [T0Space D] [CompleteSpace D] [IsUniformAddGroup D] in
 theorem strict_overlap [UniformSpace F] [IsUniformAddGroup F] [IsTopologicalRing F]
     [CompleteSpace F] [T0Space F] [IsTateRing F] [IsStablyUniform F]
@@ -141,7 +140,6 @@ theorem strict_overlap [UniformSpace F] [IsUniformAddGroup F] [IsTopologicalRing
     rw [hqr,hie]
   · rw [← RingHom.comp_assoc,hjv]
 
-set_option maxHeartbeats 2500000 in
 /-- Both Laurent charts and the overlap preserve the divisor conditions. -/
 theorem strict_laurent (hs : Splits z) (hp : Propagates z) (σ : A →+* D)
     (hc : Continuous σ) (ht : Strict z σ) (f : D) :

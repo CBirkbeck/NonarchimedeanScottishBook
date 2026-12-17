@@ -9,7 +9,6 @@ noncomputable section
 namespace ScottishTwenty.Shell
 open TauCeti TauCeti.Huber TauCeti.Perfectoid Filter Topology
 
-set_option maxHeartbeats 1400000
 
 section Scale
 variable {Z Y : Type} [NormedCommRing Z] [NormedCommRing Y] {c : ℝ}

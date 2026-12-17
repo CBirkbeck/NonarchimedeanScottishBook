@@ -8,7 +8,6 @@ public import LocalPerfectoid.Questions.Q35.ConcreteObstructionSchwarz
 public import LocalPerfectoid.Shared.MixedVanishing
 
 @[expose] public section
-set_option maxHeartbeats 2000000
 noncomputable section
 
 namespace LocalPerfectoid.ScottishBook

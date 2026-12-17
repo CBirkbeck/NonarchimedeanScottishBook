@@ -14,7 +14,6 @@ abbrev XSpace (T : Chart) := ofPair T.pair T.sheaf
 abbrev morphism {S T : Chart} (f : Hom S T) : T.XSpace ⟶ S.XSpace :=
   comapOfPair S.sheaf T.sheaf f
 
-set_option maxHeartbeats 900000 in
 /-- Base change along a finite étale pair over a stably uniform chart.
 The square is a pullback in the ambient category of adic spaces. -/
 theorem pull {S T U : Chart} [IsStablyUniform T.R] (r : Hom S T) (g : Hom S U)

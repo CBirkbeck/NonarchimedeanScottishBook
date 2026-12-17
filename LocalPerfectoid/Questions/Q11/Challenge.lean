@@ -33,7 +33,6 @@ that type here would create a cycle with the selected-map existence lemma.
 
 @[expose] public section
 noncomputable section
-set_option maxHeartbeats 2000000
 universe u
 
 open TauCeti ScottishEleven

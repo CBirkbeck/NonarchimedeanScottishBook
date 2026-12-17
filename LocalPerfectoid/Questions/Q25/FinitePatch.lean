@@ -8,7 +8,6 @@ public import TauCeti.RingTheory.Patching.FiniteProjective
 noncomputable section
 namespace ScottishTwentyFive.Eventual.Descent
 open TauCeti TauCeti.Huber Filter Topology ScottishNine.Laurent TensorProduct
-set_option maxHeartbeats 2200000
 
 private theorem generators (B X : Type) [CommRing B] [AddCommGroup X]
     [Module B X] [Module.Finite B X] :

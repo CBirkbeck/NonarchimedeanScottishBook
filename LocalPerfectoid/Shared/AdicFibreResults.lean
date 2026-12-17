@@ -20,7 +20,6 @@ namespace LocalPerfectoid.Fibres
 noncomputable section
 open TauCeti TauCeti.Huber TauCeti.Perfectoid TauCeti.ValuationSpectrum
   TauCeti.AdicSpace LocalPerfectoid.Sparse CategoryTheory
-set_option maxHeartbeats 2000000
 
 theorem problem34 (p : ℕ) (h : p.Prime) (hne : p ≠ 2) :
     letI : Fact p.Prime := ⟨h⟩

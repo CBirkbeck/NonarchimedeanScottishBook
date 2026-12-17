@@ -9,7 +9,6 @@ namespace ScottishTwenty.Purity.Tube
 open TauCeti TauCeti.Perfectoid TauCeti.Huber TauCeti.ValuationSpectrum Function Filter Topology
 open scoped nonZeroDivisors
 
-set_option maxHeartbeats 1800000
 variable {M K : Type} [CommRing M] [CommRing K] [Algebra M K]
     {p : ℕ} [hp : Fact p.Prime] {π : M} (hd : π^p ∣ (p:M))
     (L : Subalgebra M K) [hK : IsLocalization.Away π K]

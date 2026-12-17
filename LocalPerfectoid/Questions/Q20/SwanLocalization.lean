@@ -8,7 +8,6 @@ public import TauCeti.RingTheory.IntegralClosure.AbsolutelyIntegrallyClosed
 noncomputable section
 namespace ScottishTwenty.Ordinary
 open TauCeti
-set_option maxHeartbeats 1600000
 
 theorem aic_local (A : Type) [CommRing A] [IsAbsolutelyIntegrallyClosed A]
     (p : Ideal A) [p.IsPrime] : IsAbsolutelyIntegrallyClosed (Localization.AtPrime p) :=

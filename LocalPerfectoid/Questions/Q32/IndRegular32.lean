@@ -16,7 +16,6 @@ the input equation by the image of the variable in the quotient.
 noncomputable section
 namespace LocalPerfectoid.ScottishBook.Ind32
 open TauCeti.Huber TauCeti.Perfectoid Topology IndWeier32 Polynomial
-set_option maxHeartbeats 1500000
 
 private theorem shift_eval {S T E : Type} [CommRing S] [CommRing T] [CommRing E]
     (f : Polynomial S) (s : S →+* T) (q : T →+* E) (v a : T) :

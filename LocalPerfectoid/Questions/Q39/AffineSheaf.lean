@@ -20,7 +20,6 @@ universe v
 variable {B : Type v} [CommRing B] {R : Subring B} {π : R}
   {i : Model π}
 
-set_option maxHeartbeats 800000
 
 private theorem locEquiv {A S : Type v} [CommSemiring A] [CommSemiring S]
     (φ : A →+* S) (p : PrimeSpectrum A) (q : PrimeSpectrum S)
@@ -148,6 +147,17 @@ private theorem locMod {A S D T : Type v} [CommRing A] [CommRing S] [CommRing D]
   rw [← he]
   exact IsLocalization.of_surjective _ S s hs r hr hc hk
 
+private theorem locModSub {R L : Type v} [CommRing R] [CommRing L] [Algebra R L]
+    (A : Subalgebra R L) {S D T : Type v} [CommRing S] [CommRing D] [CommRing T]
+    (f : A →+* S) (g : D →+* T) (s : A →+* D) (r : S →+* T)
+    (hs : Function.Surjective s) (hr : Function.Surjective r)
+    (hc : r.comp f = g.comp s)
+    (hk : RingHom.ker r ≤ Ideal.map f (RingHom.ker s))
+    (p : PrimeSpectrum D)
+    (h : letI := f.toAlgebra; IsLocalization (PrimeSpectrum.comap s p).asIdeal.primeCompl S) :
+    letI := g.toAlgebra; IsLocalization p.asIdeal.primeCompl T :=
+  locMod (A := ↥A) f g s r hs hr hc hk p h
+
 abbrev modRing {A : Type v} [CommRing A] (a : A) (n : ℕ) := A ⧸ Ideal.span {a ^ n}
 
 /-- The genuine affine chart ring of the thickening. -/
@@ -170,16 +180,27 @@ def thickEval (n : ℕ) {x : Fibre i} {d : i.I} (hd : (x.coord d).isSome) :
       rw [Ideal.span_singleton_le_iff_mem, Ideal.mem_comap, map_pow, eval_base]
       exact Ideal.subset_span (Set.mem_singleton _))
 
+private theorem thickEval_ker (n : ℕ) {x : Fibre i} {d : i.I}
+    (hd : (x.coord d).isSome) :
+    RingHom.ker (quotient n x) ≤ Ideal.map (eval hd) (RingHom.ker (reduceChart n d)) := by
+  rw [show (quotient n x).ker = Ideal.span {x.scalar π ^ n} from Ideal.mk_ker,
+      show (reduceChart n d).ker = Ideal.span {algebraMap R (C d) π ^ n} from Ideal.mk_ker,
+      Ideal.map_span,Set.image_singleton,map_pow,eval_base]
+
+private theorem thickEval_comp (n : ℕ) {x : Fibre i} {d : i.I}
+    (hd : (x.coord d).isSome) :
+    (quotient n x).comp (eval hd) = (thickEval n hd).comp (reduceChart n d) :=
+  RingHom.ext fun _ ↦ rfl
+
 theorem thickEval_localization (n : ℕ) {x : Fibre i} {d : i.I} {p : PrimeSpectrum (Thick n d)}
     (hd : (x.coord d).isSome)
     (hp : x.coord d = some (PrimeSpectrum.comap (reduceChart n d) p)) :
     letI := (thickEval n hd).toAlgebra
     IsLocalization p.asIdeal.primeCompl (Residue n x) := by
-  refine locMod (A := ↥(C d)) (S := At x) (D := Thick n d) (T := Residue n x) (eval hd) (thickEval n hd) (reduceChart n d) (quotient n x)
-    (reduce_surj n d) (quotient_surjective n x) rfl ?_ p (eval_localization hd hp)
-  rw [show (quotient n x).ker = Ideal.span {x.scalar π ^ n} from Ideal.mk_ker,
-      show (reduceChart n d).ker = Ideal.span {algebraMap R (C d) π ^ n} from Ideal.mk_ker,
-      Ideal.map_span,Set.image_singleton,map_pow,eval_base]
+  exact locModSub (C d) (S := At x) (D := Thick n d) (T := Residue n x)
+    (eval hd) (thickEval n hd) (reduceChart n d) (quotient n x)
+    (reduce_surj n d) (quotient_surjective n x) (thickEval_comp n hd) (thickEval_ker n hd) p
+    (@eval_localization B _ R π i x d (PrimeSpectrum.comap (reduceChart n d) p) hd hp)
 
 variable [TopologicalSpace B] [IsTopologicalRing B] (hπ : IsPseudoUniformizer (π : B))
     (ho : IsOpen (R : Set B)) (d : i.I) {n : ℕ} (hn : n ≠ 0)

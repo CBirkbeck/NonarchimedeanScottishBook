@@ -23,7 +23,6 @@ variable (K A : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [Complet
     [IsPerfectoidTateRing p A]
 
 include p hA
-set_option maxHeartbeats 1500000
 
 /-- All iterated rational charts of the relative polydisc are flat over
 the coefficient Tate algebra, and all extended coefficient ideals are closed. -/

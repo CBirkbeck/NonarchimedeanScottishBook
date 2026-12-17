@@ -9,7 +9,6 @@ noncomputable section
 namespace ScottishTwentyFive.Eventual.Descent
 open TauCeti TauCeti.Huber Polynomial Topology
 
-set_option maxHeartbeats 1500000
 
 variable {A B : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [CompleteSpace A] [T0Space A] [IsTateRing A]

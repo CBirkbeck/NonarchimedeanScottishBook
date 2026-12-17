@@ -85,8 +85,6 @@ variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteS
     (q : Disc K r →ₐ[K] B) (hc : Continuous q) (hs : Function.Surjective q)
     [IsHuberRing B] (X : Pair B) (P : PairOfDefinition B) (hP : P.ringOfDefinition ≤ X.plus)
 
-set_option maxHeartbeats 1800000
-set_option synthInstance.maxHeartbeats 150000
 
 include hc hs in
 /-- A single refinement at exponent one works even over the generally

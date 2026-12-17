@@ -28,8 +28,9 @@ Twenty-six public definitions or simple helper definitions have been moved
 literally out of thirteen proof modules into corresponding `Definitions.lean`
 modules. The original proof modules import these definitions. This permits the
 new challenge targets to state the same predicates without importing their own
-final proof. All retained non-import source in the original proof modules,
-including proof bodies, is preserved.
+final proof. The relocation comparison removes the old heartbeat settings
+from the baseline after extracting the definitions. It checks the remaining
+non-import source, including the proof bodies, against the working tree.
 
 ## What a challenge means here
 
@@ -76,9 +77,10 @@ bash prepare.sh
 bash verify.sh
 ```
 
-The first command checks import existence and module-format compatibility,
-cycles, aggregate coverage, challenge
-dependency separation, targets and comparison names. It also compares the moved
+The first command checks imports, module-format compatibility, cycles,
+aggregate coverage, challenge dependency separation, targets and comparison
+names. It rejects heartbeat overrides in the main Lean project, the axiom
+audit and the Lake configuration. It also compares the moved
 source and extracted definitions with the original Git commit, and checks that
 the historical logs are unchanged. A full Git checkout of the original revision
 is required for this optional source-preservation mode. Without

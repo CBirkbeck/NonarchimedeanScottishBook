@@ -11,7 +11,6 @@ namespace ScottishFifteen.Hahn
 open HahnSeries Metric
 open scoped Hahn
 
-set_option maxHeartbeats 1200000
 
 variable (k : Type) [Field k]
 

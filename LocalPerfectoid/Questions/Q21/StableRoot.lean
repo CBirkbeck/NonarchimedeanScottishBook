@@ -83,7 +83,6 @@ variable {z : A} {d : ℕ} {t : R} (b : Module.Basis (Fin d) A R)
     (hdec : ∀ f : R, ∃ a b, f = algebraMap A R a + t*b)
     (hd : IsUnit (d : A)) (hd' : d ≠ 0)
 
-set_option maxHeartbeats 2200000 in
 include hb ht hdec hd hd' in
 omit [IsUniformAddGroup A] [CompleteSpace A] [T2Space A] in
 theorem strict_local (P : PairOfDefinition A) {q : A} (hq : IsUnit q)
@@ -173,7 +172,6 @@ variable {A : Type} [CommRing A] [UniformSpace A] [IsTopologicalRing A]
     [IsUniformAddGroup A] [IsTateRing A] [CompleteSpace A] [T2Space A]
     [Nontrivial A] [IsStablyUniform A] {z : A}
 
-set_option maxHeartbeats 1600000 in
 theorem stable_basis {R : Type} [CommRing R] [Algebra A R] [Module.Finite A R]
     [Module.Projective A R] [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R]
     [IsTateRing R] [IsModuleTopology A R] {d : ℕ} {t : R} (b : Module.Basis (Fin d) A R)

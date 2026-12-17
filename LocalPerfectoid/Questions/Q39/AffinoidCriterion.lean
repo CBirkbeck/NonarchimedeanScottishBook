@@ -22,8 +22,6 @@ variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteS
     {d : ℕ} (q : Tate K d →ₐ[K] B) (hq : Function.Surjective q)
     {ϖ : 𝒪[K]} (hϖ : IsPseudoUniformizer (ϖ : K))
 
-set_option maxHeartbeats 600000
-set_option synthInstance.maxHeartbeats 60000
 
 /-- The same proposed power occurs on both sides. -/
 theorem power_iff_equations (N j : ℕ) :

@@ -73,8 +73,9 @@ theorem product_ideal {j : Model π} (hh : ideal h = j.I) :
   rw [← hf,← hh]
   exact span_combine f h
 
-set_option synthInstance.maxHeartbeats 150000 in
-set_option maxHeartbeats 1000000 in
+private theorem addEquiv_zero {A D : Type*} [AddMonoid A] [AddMonoid D] (e : A ≃+ D) :
+    e 0 = 0 := map_zero e
+
 theorem dies_iff_pull {q : ℕ} (z : Thick.H f π n q) :
     Dies n (equiv hf hπ ho hn q z) ↔
       ∃ (β : Type) (_ : Fintype β) (_ : Nonempty β) (h : β → R), Admissible h π ∧
@@ -85,12 +86,12 @@ theorem dies_iff_pull {q : ℕ} (z : Thick.H f π n q) :
     obtain ⟨β,hβ,hne,h,hh⟩ := generators k
     have hg := product_ideal hf hh
     refine ⟨β,hβ,hne,h,by unfold Admissible; rw [hh]; exact k.adm,(equiv hg hπ ho hn q).injective ?_⟩
-    rw [equiv_pull hf hπ ho hn hg (Model.le_left i k),he,map_zero (equiv hg hπ ho hn q)]
+    rw [equiv_pull hf hπ ho hn hg (Model.le_left i k),he,addEquiv_zero (equiv hg hπ ho hn q)]
   rintro ⟨β,hβ,hne,h,hh,he⟩
   let k := model h hh
   have hg := product_ideal hf (j := k) (h := h) rfl
   refine ⟨i*k,Model.le_left i k,?_⟩
-  rw [← equiv_pull hf hπ ho hn hg (Model.le_left i k),he,map_zero (equiv hg hπ ho hn q)]
+  rw [← equiv_pull hf hπ ho hn hg (Model.le_left i k),he,addEquiv_zero (equiv hg hπ ho hn q)]
 
 end ScottishThirtyNine.Charts.Center.Fibre.Tuple
 end

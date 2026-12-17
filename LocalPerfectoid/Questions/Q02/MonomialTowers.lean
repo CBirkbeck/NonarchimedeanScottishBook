@@ -163,7 +163,6 @@ theorem small_lt (hs : ‖(p:K)‖ < 1) (i : circle p) (n : ℕ) : ‖small e i 
 
 variable [IsUltrametricDist F] [CompleteSpace F]
 
-set_option maxHeartbeats 800000 in
 theorem concrete_twists (hs : ‖(p:K)‖ < 1) :
     ∃ T : circle p → Twist p (D e p), ∀ i, (T i).w = torus e p (fresh i.val) ∧
       (T i).b = small e i := by

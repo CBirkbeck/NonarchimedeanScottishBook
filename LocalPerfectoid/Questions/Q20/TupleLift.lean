@@ -16,7 +16,6 @@ namespace ScottishTwenty.Ordinary
 
 open Function Polynomial
 
-set_option maxHeartbeats 1800000
 
 variable {A P Λ : Type} [CommRing A] [CommRing P] [Fintype Λ] [Algebra A P]
     (G : Type) [Group G] [Fintype G] [MulSemiringAction G P] [SMulCommClass G A P]

@@ -12,7 +12,6 @@ open ScottishBook.Question26 Model Local ScottishTwentyOne.Tilde
 
 variable {X Y Z : PreAdicSpace.{0}} {F : X ⟶ X}
 
-set_option maxHeartbeats 1600000
 
 /-- A prescribed path assignment gives the range inclusions used to lift sections. -/
 theorem level_subset (T : PathCone F Y) {D : PreAdicSpace.{0}} (w : D ⟶ Y)

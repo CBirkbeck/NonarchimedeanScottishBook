@@ -14,7 +14,6 @@ open Polynomial
 variable {A B D R : Type} [CommRing A] [CommRing B] [CommRing D] [CommRing R]
     [Algebra A B] [Algebra A D] [Algebra A R]
 
-set_option maxHeartbeats 800000 in
 /-- A map to a reduced solvable invariant algebra killing only nilpotents suffices
 to split every element of the seminormalization. -/
 theorem split_of_nil_kernel_any (G : Type) [Group G] [Fintype G] [Group.IsSolvable G]

@@ -55,7 +55,6 @@ end
 variable {p : ℕ} [hp : Fact p.Prime] [IsPerfectoidTateRing p A]
     [UniformSpace D] [IsUniformAddGroup D] [IsTopologicalRing D] [CompleteSpace D] [T2Space D]
 
-set_option maxHeartbeats 800000 in
 theorem extend_base [Algebra.IsIntegral A C] [UniformSpace B] [IsUniformAddGroup B]
     [IsTopologicalRing B] (hw : IsPseudoUniformizer (w:A))
     (hb : (𝓝 (0:B)).HasBasis (fun _ : ℕ ↦ True)

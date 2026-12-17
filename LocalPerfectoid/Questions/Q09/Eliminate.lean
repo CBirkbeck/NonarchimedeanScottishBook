@@ -10,7 +10,6 @@ open TauCeti TauCeti.Huber Topology Filter Laurent Branch
 variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A] [T2Space A] {n : ℕ}
 
-set_option maxHeartbeats 1000000 in
 theorem eliminate {R : Type} [CommRing R] (φ : R →+* A) (g : R) (f : Fin (n+1) → R)
     (i : Fin (n+1))
     (h : IsClosedEmbedding (fun x => equation φ g (f i) * x)) :

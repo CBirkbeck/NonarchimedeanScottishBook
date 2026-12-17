@@ -69,8 +69,6 @@ variable {p : ℕ} [Fact p.Prime] {A B P ι : Type} [CommRing A] [CommRing B]
     (h : IsEmbedding (algebraMap A P)) [Fintype ι]
 
 include G h in
-set_option maxHeartbeats 1400000 in
-set_option synthInstance.maxHeartbeats 150000 in
 theorem presentation_of_evaluation (v : PseudoUniformizerRoots p A) (b : plus A B)
     (hs : SwanSeminormal B) (x : ι → P) (hbd : ∀ i, x i ∈ powerBoundedSubring P)
     {R : Type} [CommRing R] [Algebra B R] [Algebra.IsIntegral B R] [IsReduced R]

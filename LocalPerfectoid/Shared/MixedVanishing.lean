@@ -33,7 +33,6 @@ def StrictVanishingOver (p : ℕ) (K : Type) [NontriviallyNormedField K] : Prop 
           Nontrivial (ratLoc P T s h) ∧ algebraMap B (ratLoc P T s h) z = 0 ∧
           ¬ Module.Flat B (ratLoc P T s h)
 
-set_option maxHeartbeats 1800000 in
 theorem strictVanishingOfOuter {p : ℕ} [Fact p.Prime]
     {K F : Type} [NontriviallyNormedField K] [NontriviallyNormedField F]
     [IsUltrametricDist F] [CompleteSpace F] [CharZero F] {A : Coords F p}

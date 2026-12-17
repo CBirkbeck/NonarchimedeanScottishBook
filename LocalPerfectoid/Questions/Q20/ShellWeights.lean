@@ -8,7 +8,6 @@ import Mathlib.Analysis.Normed.Ring.Units
 noncomputable section
 namespace ScottishTwenty.Shell
 open TauCeti TauCeti.Perfectoid IsUltrametricDist
-set_option maxHeartbeats 1600000
 
 section Unit
 variable {R : Type} [NormedCommRing R] [IsUltrametricDist R]

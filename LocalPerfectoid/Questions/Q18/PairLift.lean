@@ -47,7 +47,6 @@ variable (S : ∀ i, Pair (A i))
     (hs : ∀ i j (h : i ≤ j), ∀ x ∈ (S i).plus, σ i j h x ∈ (S j).plus)
     [IsUniformAddGroup B] [CompleteSpace B] [T2Space B] (D : Pair B)
 
-set_option maxHeartbeats 1200000 in
 /-- Compatible morphisms from every stage to a complete Hausdorff uniform
 Huber pair extend uniquely to the completed tower, for any compatible
 choice of the finite-level plus rings. -/

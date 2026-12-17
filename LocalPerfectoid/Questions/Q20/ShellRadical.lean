@@ -10,8 +10,6 @@ namespace ScottishTwenty.Shell.Regions
 open TauCeti TauCeti.Huber TauCeti.Perfectoid Filter Topology
 open scoped TauCeti.TopCommRingCat
 
-set_option maxHeartbeats 4800000
-set_option synthInstance.maxHeartbeats 440000
 
 private lemma shell_rate {c B : ℝ} (hc : 0 < c) (C i : ℕ) :
     (c^(C*(i+1)))⁻¹ * (B*c^i)^(C+1) = ((c^C)⁻¹ * B^(C+1)) * c^i := by

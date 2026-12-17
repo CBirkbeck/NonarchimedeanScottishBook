@@ -12,7 +12,6 @@ open ScottishBook.Question26 Model Local ScottishTwentyOne.Tilde
 
 variable {X Y Z : PreAdicSpace.{0}} {F : X ⟶ X} (T : PathCone F Y)
 
-set_option maxHeartbeats 1400000
 
 /-- A uniform dense basis on the target is enough for the universal property
 against sheafy test spaces admitting any basis of uniform affinoids. -/

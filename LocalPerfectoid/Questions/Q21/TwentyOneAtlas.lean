@@ -15,7 +15,6 @@ open TauCeti TauCeti.Huber TauCeti.Perfectoid TauCeti.ValuationSpectrum TauCeti.
   TauCeti.Huber.PairOfDefinition LocalPerfectoid.Fibres TopologicalSpace CategoryTheory Opposite
   UniformSpace
 
-set_option maxHeartbeats 1500000
 variable {R : Type} [CommRing R] [UniformSpace R] [IsUniformAddGroup R]
   [IsTopologicalRing R] [IsTateRing R] [CompleteSpace R] [T2Space R]
 

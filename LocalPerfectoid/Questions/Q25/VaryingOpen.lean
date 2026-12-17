@@ -9,7 +9,6 @@ namespace ScottishTwentyFive.Eventual.Varying
 open TauCeti TauCeti.Huber TauCeti.Perfectoid TauCeti.ValuationSpectrum Topology Filter UniformSpace
 open Rigid
 
-set_option maxHeartbeats 1800000
 
 variable {A : ℕ → Type} [∀ i, CommRing (A i)] [∀ i, TopologicalSpace (A i)]
     [∀ i, IsTopologicalRing (A i)] [∀ i, IsTateRing (A i)]

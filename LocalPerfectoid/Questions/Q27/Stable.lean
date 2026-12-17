@@ -11,8 +11,6 @@ noncomputable section
 namespace ScottishTwentySeven
 open TauCeti TauCeti.Huber TauCeti.Localization Topology Pointwise UniformSpace
 
-set_option maxHeartbeats 2400000
-set_option synthInstance.maxHeartbeats 300000
 
 variable (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   (E : ℕ → Type) [∀ i, NormedCommRing (E i)] [∀ i, NormOneClass (E i)]

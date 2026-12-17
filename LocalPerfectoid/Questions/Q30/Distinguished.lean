@@ -170,7 +170,6 @@ theorem finite_basis [Algebra A B] (h : PowerBasis A B) :
 
 end Transport
 
-set_option maxHeartbeats 900000 in
 /-- The one-variable Weierstrass quotient, in Tau Ceti's Huber model. -/
 theorem noetherian_one [IsNoetherianRing R]
     {f : Huber.restrictedMvPowerSeriesSubring 1 R} {s : ℕ}

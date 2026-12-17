@@ -50,7 +50,6 @@ lemma power_error {R : Type} [CommRing R] [TopologicalSpace R] [IsTopologicalRin
 
 omit [IsTateRing E] in
 include H in
-set_option maxHeartbeats 800000 in
 theorem glue (a b : A) (ha : IsPowerBounded a) (he : a^3=b^2)
     (d e : Aˣ) (hd : IsPowerBounded (d:A)) (he' : IsPowerBounded (e:A))
     (hl : IsPowerBounded (l (a * (↑(d*e)⁻¹:A)^2))) (hr : IsUnit (r a))

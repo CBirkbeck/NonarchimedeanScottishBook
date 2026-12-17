@@ -11,7 +11,6 @@ noncomputable section
 namespace ScottishTwenty.Ordinary
 open TauCeti TauCeti.Huber TauCeti.Perfectoid
 
-set_option maxHeartbeats 1000000
 
 private theorem field_perfectoid (p : ℕ) [hp : Fact p.Prime] (K : Type)
     [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] [IsAlgClosed K]

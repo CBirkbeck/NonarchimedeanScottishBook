@@ -12,7 +12,6 @@ open TauCeti TauCeti.Huber ScottishTwenty.Laurent
 variable {B C E : Type} [NormedCommRing B] [NormedCommRing C] [NormedCommRing E]
     [IsTateRing B] [IsTateRing C] [IsTateRing E]
 
-set_option maxHeartbeats 1200000
 
 omit [IsTateRing E] in
 /-- One power in the integral estimate and one power for rounding

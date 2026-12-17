@@ -20,7 +20,6 @@ variable {A R B C : Type} [CommRing R] [UniformSpace R] [IsTopologicalRing R] [I
     (HB : (𝓝 (0:B)).HasBasis (fun _ : ℕ ↦ True)
       fun n ↦ (awayNhd (parameter B w) B n : Set B))
 
-set_option maxHeartbeats 900000
 
 omit [IsUniformAddGroup B] in
 include hf hg hw hv HB in

@@ -7,8 +7,6 @@ public import LocalPerfectoid.Questions.Q20.SumAny
 @[expose] public section
 noncomputable section
 namespace ScottishTwenty
-set_option maxHeartbeats 1800000
-set_option synthInstance.maxHeartbeats 250000
 open Function TauCeti TauCeti.Huber TauCeti.Perfectoid Polynomial
 
 variable {A B : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
@@ -55,25 +53,17 @@ namespace SwanObject
 theorem perfectoid_tame_any (hm : 0 < m) (hc : m.Coprime p) (a : A)
     (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
     let R := AdjoinRoot (X^m-C a)
-    let S := ring R
-    let : Algebra A S := ((algebraMap R S).comp (algebraMap A R)).toAlgebra
-    let : IsScalarTower A R S := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
-    let : Module.Finite A R := (monic_X_pow_sub_C a hm.ne').finite_adjoinRoot
-    let : Algebra.IsIntegral A S := Algebra.IsIntegral.trans R
-    PerfectoidCompletion S w p hw := by
-  intro R S alg tower fin inte
+    SwanObject.PerfectoidCompletionOver R ((monic_X_pow_sub_C a hm.ne').finite_adjoinRoot) w p hw := by
+  intro R
+  unfold SwanObject.PerfectoidCompletionOver
+  intro S alg tower fin inte
   exact perfectoid_subintegral_tame_any (B := ↥S) (swan R) hm hc (j := IsScalarTower.toAlgHom A R S)
     (subintegral R) w hw
 
 theorem perfectoid_tame (_hu : IsUnit (p:A)) (hm : 0 < m) (hc : m.Coprime p) (a : A)
     (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
     let R := AdjoinRoot (X^m-C a)
-    let S := ring R
-    let : Algebra A S := ((algebraMap R S).comp (algebraMap A R)).toAlgebra
-    let : IsScalarTower A R S := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
-    let : Module.Finite A R := (monic_X_pow_sub_C a hm.ne').finite_adjoinRoot
-    let : Algebra.IsIntegral A S := Algebra.IsIntegral.trans R
-    PerfectoidCompletion S w p hw := by
+    SwanObject.PerfectoidCompletionOver R ((monic_X_pow_sub_C a hm.ne').finite_adjoinRoot) w p hw := by
   exact perfectoid_tame_any hm hc a w hw
 
 end SwanObject

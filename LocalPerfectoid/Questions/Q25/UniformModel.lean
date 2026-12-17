@@ -13,7 +13,6 @@ open ScottishBook.Question26 Model Local ScottishTwentyOne.Tilde
 
 variable {X Y Z : PreAdicSpace.{0}} {F : X ⟶ X} (T : PathCone F Y)
 
-set_option maxHeartbeats 1400000
 
 theorem StableCover.unique (V : PathCone F Z) (hX : isSheafy X) (ha : HasAffineCharts X)
     (hY : isSheafy Y) (hZ : isSheafy Z) (ht : StableCover T) (hv : StableCover V) :

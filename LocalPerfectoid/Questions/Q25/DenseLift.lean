@@ -13,7 +13,6 @@ open Function Topology TopologicalSpace CategoryTheory PreAdicSpace UniformSpace
 open ScottishBook.Question26 LocalPerfectoid.Sparse LocalPerfectoid.ScottishBook.Step
 open Huber.PairOfDefinition Model Local Opposite
 
-set_option maxHeartbeats 1800000
 
 variable {C : Type} [CommRing C] [UniformSpace C] [IsUniformAddGroup C]
     [IsTopologicalRing C] [IsTateRing C] [CompleteSpace C] [T2Space C]

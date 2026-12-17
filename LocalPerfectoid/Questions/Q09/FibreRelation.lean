@@ -187,7 +187,6 @@ theorem fraction_relation (g z : B) {w : A} (hw : w ∉ p) (hz : g * z = algebra
 
 open TauCeti.Huber
 
-set_option maxHeartbeats 1000000 in
 /-- Spread the whole perturbed system out of the fibre. The first
 index encodes q/g', and the others encode fᵢ/g' + u. All numerators,
 scalar denominators, polynomial relations and witnesses are in the

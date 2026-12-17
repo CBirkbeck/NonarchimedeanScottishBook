@@ -34,7 +34,6 @@ variable (A B D : Type*) [CommRing A] [CommRing B] [CommRing D]
   [CompleteSpace D] [T2Space D] [Algebra A B] [Algebra A D]
   [IsModuleTopology A B] [Module.Finite A B] [Algebra.Etale A B]
 
-set_option maxHeartbeats 1600000 in
 /-- No finiteness, flatness or étaleness of D over A is needed. In
 particular, B need not become a product of copies of D. -/
 theorem problem9_perfect_retract (p : ℕ) [Fact p.Prime] [CharP D p] [PerfectRing D p]

@@ -20,7 +20,6 @@ variable {K L : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [Complet
     [NontriviallyNormedField L] [IsUltrametricDist L] [CompleteSpace L] [NormedAlgebra K L]
     {A : Aff K} {B : Aff L} {d : ℕ} (C : ℕ → Chart K d)
 
-set_option maxHeartbeats 1000000
 
 variable (L) in
 abbrev moved := fun i ↦ (C i).baseChange L

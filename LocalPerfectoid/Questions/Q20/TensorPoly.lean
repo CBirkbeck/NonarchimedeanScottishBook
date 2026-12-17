@@ -10,8 +10,6 @@ noncomputable section
 namespace ScottishTwenty.Purity
 open TensorProduct AddMonoidAlgebra
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 260000
 
 variable {R : Type} [CommRing R] (π : R) (D : Type)
    [CommRing D] [Algebra R D] (hd : IsNilpotent (algebraMap R D π))

@@ -20,8 +20,6 @@ namespace ScottishThirtyNine.Charts.Center.Fibre.Tuple
 open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum CategoryTheory CategoryTheory.Limits
   TopologicalSpace Opposite Inverse
 
-set_option maxHeartbeats 700000
-set_option synthInstance.maxHeartbeats 50000
 
 variable {B : Type} [CommRing B] {R : Subring B} {π : R} {i : Model π}
     {α : Type} [Fintype α] {f : α → R} (hfg : ideal f = i.I)

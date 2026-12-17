@@ -47,7 +47,6 @@ variable {S : Type} [CommRing S] [Algebra A S] [IsLocalization.Away (1*u) S]
     (hd : (w^2)^p ∣ (p:powerBoundedSubring A))
 local notation "V" => ({u*u,u,1} : Finset A)
 include H hl hv hb hu he hf hg hw hd hden in
-set_option maxHeartbeats 1000000 in
 theorem lift :
     letI := P.locUniformSpace V (1*u) S hden
     letI := P.isUniformAddGroup_locUniformSpace V (1*u) S hden

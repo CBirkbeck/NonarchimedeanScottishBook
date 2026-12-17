@@ -32,7 +32,6 @@ lemma from_subintegral {R S : Type} [CommRing R] [CommRing S]
 
 omit [Algebra.IsIntegral A B] in
 include hs in
-set_option maxHeartbeats 1400000 in
 theorem from_equation {F : A[X]} (hF : F.Monic) (b : B) (hb : aeval b F = 0)
     {P : Type} [CommRing P] [UniformSpace P] [IsUniformAddGroup P] [IsTopologicalRing P]
     [IsTateRing P] [CompleteSpace P] [T2Space P] [IsPerfectoidTateRing p P]

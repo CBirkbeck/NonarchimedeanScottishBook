@@ -24,7 +24,6 @@ def Equation (p : ℕ) [Fact p.Prime] (F : A[X]) : Prop :=
     ∀ (K : Type) [Field K] (g : D.R →+* K) (x : K),
       eval₂ (g.comp (algebraMap A D.R)) x F=0 → ∃ i, x=g (y i)
 
-set_option maxHeartbeats 1500000 in
 theorem equation (F : A[X]) (hF : (F.Monic ∧ F.natDegree ≤ 4) ∨
     ∃ (m : ℕ) (a : A), 0<m ∧ F=X^m-C a) : Equation p F := by
   let R := AdjoinRoot F

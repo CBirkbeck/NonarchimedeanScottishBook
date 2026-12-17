@@ -8,7 +8,6 @@ public import LocalPerfectoid.Questions.Q26.TwentySixSheaf
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Spectral
 
 @[expose] public section
-set_option maxHeartbeats 2000000
 noncomputable section
 
 open CategoryTheory TopologicalSpace TauCeti

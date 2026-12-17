@@ -9,8 +9,6 @@ public import LocalPerfectoid.Questions.Q20.FiniteQuestion
 noncomputable section
 namespace ScottishTwenty.Critical.Data
 open Polynomial Function TauCeti TauCeti.Huber TauCeti.Perfectoid
-set_option maxHeartbeats 1500000
-set_option synthInstance.maxHeartbeats 300000
 variable {A B ι : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A] [T2Space A]
     {p : ℕ} [hp : Fact p.Prime] [IsPerfectoidTateRing p A]

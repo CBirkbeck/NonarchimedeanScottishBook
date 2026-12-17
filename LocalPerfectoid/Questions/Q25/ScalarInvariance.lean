@@ -21,7 +21,6 @@ local notation "B" => L ⊗[K] A
 
 attribute [local instance] action
 
-set_option maxHeartbeats 1200000 in
 include hf in
 /-- Finite Galois scalar extension preserves and reflects perfectoid
 affinoid limits, without hypotheses on the canonical reductions. -/

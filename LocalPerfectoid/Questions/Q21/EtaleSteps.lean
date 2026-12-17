@@ -30,7 +30,6 @@ theorem steps_of_bijective (φ : R →+* D) (hc : Continuous φ) (hb : Function.
   have H := strict_of_complete cut hc hc continuous_id continuous_id
   exact Steps.descend g fs H (RingHom.id R) φ φ φ rfl rfl rfl rfl h h h
 
-set_option maxHeartbeats 1000000 in
 theorem etale_steps [Algebra D R] [Module.Finite D R] [Algebra.Etale D R]
     [IsStablyUniform D] [IsModuleTopology D R] {q : D} (hq : IsUnit q)
     (g : R) (fs : List R) :

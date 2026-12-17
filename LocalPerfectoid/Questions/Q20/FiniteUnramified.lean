@@ -13,7 +13,6 @@ noncomputable section
 namespace ScottishTwenty.Ordinary
 open Function Filter Topology TauCeti TauCeti.Huber TauCeti.Perfectoid UniformSpace
 open TensorProduct
-set_option maxHeartbeats 2000000
 
 variable (p : ℕ) [Fact p.Prime] (A B : Type)
     [CommRing A] [UniformSpace A] [IsUniformAddGroup A]

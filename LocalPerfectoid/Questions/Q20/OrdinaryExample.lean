@@ -10,7 +10,6 @@ noncomputable section
 namespace ScottishTwenty.Ordinary
 open TauCeti TauCeti.Huber TauCeti.Perfectoid
 
-set_option maxHeartbeats 1800000
 
 /-- The algebra is reduced, finite free of rank two and has a Swan
 seminormalization with non-Huber ordinary completion but perfectoid

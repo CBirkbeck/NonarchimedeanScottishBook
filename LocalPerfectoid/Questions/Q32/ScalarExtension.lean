@@ -106,7 +106,6 @@ abbrev over (h : Disjoint (valueSpace K) I) (A : Type) [NormedCommRing A]
   { norm_smul_le := action_bound }
 
 variable [NormOneClass A] [IsTateRing A]
-set_option maxHeartbeats 1200000 in
 theorem perfect (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
     [NormedAlgebra K A] (p : ℕ) [hp : Fact p.Prime] [IsPerfectoidField p K]
     [IsPerfectoidTateRing p A] (ha : IsPowMul (‖·‖ : A → ℝ)) (I : Submodule ℚ ℝ) :

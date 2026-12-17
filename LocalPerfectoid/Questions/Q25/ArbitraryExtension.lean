@@ -27,7 +27,6 @@ local notation "B" => M ⊗[K] A
 local notation "D" => L ⊗[K] A
 
 omit [IsUltrametricDist A] [CompleteSpace A] in
-set_option maxHeartbeats 1200000 in
 include hf in
 /-- For a tower K ⊆ M ⊆ L with L/M Galois, compare the limits on
 the two larger scalar extensions using only the norm over K. -/

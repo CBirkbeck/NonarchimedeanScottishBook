@@ -16,7 +16,6 @@ in mixed characteristic, and allows any number of variables.
 namespace LocalPerfectoid.PerfectPoly
 noncomputable section
 open TauCeti TauCeti.Huber TauCeti.Perfectoid Filter Topology AddMonoidAlgebra UniformSpace
-set_option maxHeartbeats 1400000
 
 section Completion
 

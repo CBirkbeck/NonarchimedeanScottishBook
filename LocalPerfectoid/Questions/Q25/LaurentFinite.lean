@@ -13,7 +13,6 @@ namespace ScottishTwentyFive.Eventual.Descent
 open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum ScottishThirty.Patching
 open ScottishNine.Laurent UniformSpace TauCeti.Huber.PairOfDefinition
 attribute [local instance] Classical.decEq
-set_option maxHeartbeats 2200000
 
 section
 variable {A B C D : Type} [CommRing A] [CommRing B] [CommRing C] [CommRing D]

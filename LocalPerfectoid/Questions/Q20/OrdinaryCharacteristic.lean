@@ -12,7 +12,6 @@ noncomputable section
 namespace ScottishTwenty.Ordinary
 open Function TauCeti TauCeti.Huber TauCeti.Perfectoid UniformSpace Topology
 
-set_option maxHeartbeats 1000000
 
 /-- In characteristic p the inverse Frobenius is continuous already
 on the possibly non-Hausdorff algebra, by the module topology. -/

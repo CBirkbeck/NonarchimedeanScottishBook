@@ -10,8 +10,6 @@ namespace ScottishSixteen.Support.Perf.Space
 open CategoryTheory Limits TauCeti TauCeti.Perfectoid ScottishSixteen.Twisted
 open Orbit
 
-set_option maxHeartbeats 1500000
-set_option synthInstance.maxHeartbeats 220000
 
 variable {p : ℕ} [Fact p.Prime] {J : GrothendieckTopology (Aff p)}
 

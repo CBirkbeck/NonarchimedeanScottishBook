@@ -140,7 +140,6 @@ theorem bounded_quotient {p : ℕ} [Fact p.Prime] {F : Type}
     simp only [t, Coords.value, Coords.coeff, Powers.zero, one_mul, mul_one]
     rw [← hp, ← mul_assoc, ← A.P.add hn hn.neg, add_neg_cancel, A.P.zero, one_mul]
 
-set_option maxHeartbeats 1800000 in
 /-- For every prime the perfectoid case of Problem 28 holds, with
 multiplication an isometry and a nonflat localisation as in Problem 24. -/
 theorem problem28 (p : ℕ) (hp : p.Prime) : StrictVanishing p := by

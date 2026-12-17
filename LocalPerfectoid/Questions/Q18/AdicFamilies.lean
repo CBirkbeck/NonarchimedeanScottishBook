@@ -13,7 +13,6 @@ namespace ScottishEighteen.Affinoid
 open CategoryTheory TauCeti TauCeti.Huber TauCeti.AdicSpace
 open Site Successive
 
-set_option maxHeartbeats 1200000
 
 variable {R : Type} [CommRing R] [UniformSpace R] [IsUniformAddGroup R]
     [IsTopologicalRing R] [IsTateRing R] [CompleteSpace R] [T2Space R] [IsStablyUniform R]

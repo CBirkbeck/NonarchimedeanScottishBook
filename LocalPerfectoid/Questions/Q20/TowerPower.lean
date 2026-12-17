@@ -18,7 +18,6 @@ variable {p : ℕ} [hp : Fact p.Prime] {A : Type} [CommRing A]
 variable {B : Type} [CommRing B] [Algebra A B]
 variable [IsReduced B]
 
-set_option maxHeartbeats 1600000 in
 /-- The equation may depend on the geometric point, from a fixed finite
 family defined over a single lower cover. -/
 theorem split_equations (D : TowerCover p A) {I : Type} [Fintype I] (x : B)

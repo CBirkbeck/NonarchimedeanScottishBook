@@ -101,7 +101,6 @@ variable [IsUniformAddGroup C₀] [CompleteSpace C₀] [T2Space C₀] [IsStablyU
     [IsUniformAddGroup D] [CompleteSpace D] [T2Space D]
 
 omit [T2Space D] in
-set_option maxHeartbeats 800000 in
 theorem Descended.closed (h : IdealCondition J t₀) (hD : Descended J t₀ D) :
     AllLaurentClosed D := by
   obtain ⟨C,_,_,_,_,t,q,ht,hq,hk⟩ := hD

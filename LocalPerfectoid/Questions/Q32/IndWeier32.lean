@@ -25,7 +25,6 @@ variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteS
 
 local notation "S" => Disc σ K
 local notation "T" => Disc (Option σ) K
-set_option maxHeartbeats 2800000
 
 lemma distinguished (I : Ideal T) {g : T} (hg : g ∈ I) {s : ℕ}
     (hd : TauCeti.PowerSeries.IsMulDistinguished 1 s (restrictedOptionEquiv g).val) :

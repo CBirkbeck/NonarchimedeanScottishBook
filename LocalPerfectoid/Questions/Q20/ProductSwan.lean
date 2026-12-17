@@ -34,8 +34,6 @@ private lemma relative_mul (s t : G) (x : R) :
 
 variable [Fintype G] [Algebra.IsInvariant A B G] [Fintype H] [Algebra.IsInvariant A E H]
 
-set_option maxHeartbeats 1800000 in
-set_option synthInstance.maxHeartbeats 250000 in
 /-- Pass to an auxiliary faithful invariant algebra, then take the
 seminormalization of the tensor product. Both group actions have the
 expected fixed rings even in positive or mixed characteristic. -/

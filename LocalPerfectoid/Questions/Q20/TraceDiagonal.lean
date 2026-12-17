@@ -8,7 +8,6 @@ noncomputable section
 namespace ScottishTwenty.Ordinary
 open Function Filter Topology TauCeti TauCeti.Huber TauCeti.Perfectoid UniformSpace
 open scoped Uniformity
-set_option maxHeartbeats 1600000
 
 open TensorProduct
 variable {A D : Type} [CommRing A] [CommRing D] [Algebra A D]

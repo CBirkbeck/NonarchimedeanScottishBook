@@ -10,8 +10,6 @@ noncomputable section
 namespace ScottishTwenty.Purity
 open TensorProduct AddMonoidAlgebra Polynomial
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 260000
 
 variable {D : Type} [CommRing D] {F : D[X]}
 

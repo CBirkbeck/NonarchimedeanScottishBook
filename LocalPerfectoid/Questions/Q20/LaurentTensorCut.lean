@@ -9,8 +9,6 @@ noncomputable section
 namespace ScottishTwenty.Shell
 open TauCeti TauCeti.Huber TensorProduct OpenTensor ScottishNine.Laurent
 
-set_option maxHeartbeats 1800000
-set_option synthInstance.maxHeartbeats 240000
 
 variable {A : Type} (B : Type) [CommRing A] [CommRing B] [Algebra A B]
     {D S T O : Type} [CommRing D] [CommRing S] [CommRing T] [CommRing O]

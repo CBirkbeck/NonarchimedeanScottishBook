@@ -7,7 +7,6 @@ public import LocalPerfectoid.Questions.Q39.ReduceLists
 noncomputable section
 namespace ScottishThirtyNine.Charts.Reduction
 open TauCeti TauCeti.Huber
-set_option maxHeartbeats 1600000
 
 variable {B C : Type} [CommRing B] [CommRing C] {R : Subring B} {S : Subring C}
     (π : B →+* C) (hp : Function.Surjective π)

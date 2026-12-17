@@ -12,7 +12,6 @@ open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum TauCeti.Perfectoid
 open Function Topology TopologicalSpace CategoryTheory PreAdicSpace
 open ScottishNine.LaurentTree
 
-set_option maxHeartbeats 1400000
 
 section
 variable {X Y : AdicSpace.{0}}

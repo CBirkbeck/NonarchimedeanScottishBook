@@ -20,7 +20,6 @@ variable {A B : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
 local notation "G" => Multiplicative (ZMod p)
 
 include hu in
-set_option maxHeartbeats 1200000 in
 theorem cover (hi : Injective (algebraMap A B))
     (g : B →ₐ[A] B) (hg : ∀ z, g^[p] z=z)
     (hf : ∀ z, g z=z → ∃ a, z=algebraMap A B a) :

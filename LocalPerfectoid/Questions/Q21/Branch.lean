@@ -160,7 +160,6 @@ theorem perturb_denom (x : spa (powerBoundedSubring A)) (a : A) {q : A} (hq : Is
     exact h
   · exact ⟨0,IsTopologicallyNilpotent.zero,by simpa using ha⟩
 
-set_option maxHeartbeats 1400000 in
 /-- Every point of the branch locus has a common neighbourhood for all
 realizations of a finite list of graph equations. -/
 theorem branch_steps (hA : Continuous (algebraMap A R)) (hd : d ≠ 0)

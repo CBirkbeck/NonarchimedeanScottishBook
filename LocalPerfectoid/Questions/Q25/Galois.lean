@@ -17,7 +17,6 @@ variable {K A : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [Complet
     (n : ℕ) {L : Type} [NontriviallyNormedField L] [NormedAlgebra K L]
     [FiniteDimensional K L]
 
-set_option maxHeartbeats 1200000 in
 include hf in
 /-- On the reduced image of a chosen iterate after a finite
 extension, assume only a Tate presentation surjective on integral

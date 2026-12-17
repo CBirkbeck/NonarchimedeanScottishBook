@@ -13,7 +13,6 @@ open ScottishBook.Question26 Model Local ScottishTwentyOne.Tilde
 
 variable {X Y Z : PreAdicSpace.{0}} {F : X ⟶ X} (p : ℕ) [Fact p.Prime]
 
-set_option maxHeartbeats 1800000
 
 /-- A perfectoid tilde-limit of an analytic adic dynamical system represents
 the functor of compatible maps on all perfectoid test spaces. -/

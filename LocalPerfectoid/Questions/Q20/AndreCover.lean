@@ -12,8 +12,6 @@ namespace ScottishTwenty.Purity
 open Polynomial Function TauCeti Tube
 open scoped nonZeroDivisors
 
-set_option maxHeartbeats 4800000
-set_option synthInstance.maxHeartbeats 480000
 set_option maxRecDepth 6000
 
 variable (p : ℕ) [hp : Fact p.Prime]

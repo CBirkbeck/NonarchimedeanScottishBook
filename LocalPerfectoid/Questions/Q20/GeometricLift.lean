@@ -9,7 +9,6 @@ noncomputable section
 namespace ScottishTwenty.Ordinary
 
 open Function
-set_option maxHeartbeats 1400000
 
 /-- Going through the image avoids an injectivity hypothesis on the map
 being tested. The source may have nilpotents. -/

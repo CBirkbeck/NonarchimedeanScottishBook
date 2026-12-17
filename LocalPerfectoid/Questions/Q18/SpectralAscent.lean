@@ -18,8 +18,6 @@ variable [UniformSpace R] [IsTopologicalRing R] [IsTateRing R] (S : Pair R)
 attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGroup
   Affinoid.topRing Affinoid.tate
 
-set_option maxHeartbeats 1400000
-set_option synthInstance.maxHeartbeats 300000
 
 variable {C : ℕ → CommAlgCat.FiniteEtale.{0} R} (t : ∀ n, C n ⟶ C (n+1))
     (et : ∀ n, Epi (t n).op)

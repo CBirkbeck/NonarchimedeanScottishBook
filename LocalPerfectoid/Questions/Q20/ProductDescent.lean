@@ -47,7 +47,6 @@ theorem descent (G H : Type) [Group G] [Fintype G] [Group H] [Fintype H]
 variable [UniformSpace E] [IsUniformAddGroup E] [IsTopologicalRing E] [IsTateRing E]
     [CompleteSpace E] [T2Space E] [IsPerfectoidTateRing p E]
 
-set_option maxHeartbeats 1500000 in
 /-- One may pass to a faithful perfectoid invariant extension of the base.
 Its group need not have invertible order and it need not be flat. -/
 theorem change_base (G H : Type) [Group G] [Fintype G] [Group H] [Fintype H]

@@ -33,7 +33,6 @@ theorem perfectoid_family_any (hs : SwanSeminormal B)
 
 namespace SwanObject
 
-set_option maxHeartbeats 1400000 in
 /-- The actual seminormalization. Integrality is a consequence of the equations. -/
 theorem family_any (U : Set D) (hgen : Algebra.adjoin A U = ⊤)
     (hX : ∀ b ∈ U, (∃ F : A[X], F.Monic ∧ F.natDegree ≤ 4 ∧ aeval b F = 0) ∨

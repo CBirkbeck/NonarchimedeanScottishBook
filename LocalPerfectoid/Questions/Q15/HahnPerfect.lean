@@ -13,7 +13,6 @@ namespace ScottishFifteen
 open HahnSeries TauCeti
 open scoped Hahn
 
-set_option maxHeartbeats 1300000
 
 variable (p : ℕ) [hp : Fact p.Prime]
 

@@ -53,7 +53,6 @@ variable {K A : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [Complet
 
 local notation "ℭ" => CompletedAlgClosure K
 
-set_option maxHeartbeats 350000 in
 include hf in
 /-- Sufficiency for every strict affinoid over the given perfectoid
 field reduces to the classical distinguished-presentation theorem over

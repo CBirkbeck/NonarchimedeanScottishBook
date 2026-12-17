@@ -13,7 +13,6 @@ namespace ScottishFifteen
 
 open TauCeti Metric UniformSpace IsUltrametricDist Filter Topology
 
-set_option maxHeartbeats 1000000
 
 variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K]
 

@@ -48,7 +48,6 @@ local notation "R" => algebra G H x
 
 include hx in
 omit [SMulCommClass G A E] in
-set_option maxHeartbeats 1300000 in
 theorem invariant [IsReduced L] (hi : Injective i) (hk : Injective (algebraMap A E))
     (hA : SwanSeminormal A) (hf : ∀ (q : Ideal A) [q.IsPrime], PerfectField q.ResidueField) :
     Injective (algebraMap A (R)) ∧ ∃ (_ : MulSemiringAction W (R)),

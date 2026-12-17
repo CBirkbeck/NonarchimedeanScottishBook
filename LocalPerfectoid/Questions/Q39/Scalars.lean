@@ -84,7 +84,6 @@ theorem integralClass_surjective (hic : ∀ b : B, IsIntegral R b → b ∈ R) :
     Subsingleton.elim _ _
   erw [he,CategoryTheory.Functor.map_id,CommRingCat.id_apply]
 
-set_option maxHeartbeats 750000 in
 theorem whole_constant (i : Model π) (r : R) :
     whole _ (analyticMap hR hP hs hπ n i) 0 (constantClass n i r) =
       Sheaf.H.map (reduce hR hP hs (π^n)) 0 (integralClass hR hP hs r) := by

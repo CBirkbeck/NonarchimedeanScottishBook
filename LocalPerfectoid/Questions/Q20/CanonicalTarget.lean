@@ -11,8 +11,6 @@ open scoped TauCeti.TopCommRingCat
 open Filter OpenTensor
 open TensorProduct Solvable SwanObject Function TauCeti TauCeti.Huber TauCeti.Perfectoid Topology UniformSpace Polynomial
 
-set_option maxHeartbeats 6800000
-set_option synthInstance.maxHeartbeats 620000
 
 
 variable (p : ℕ) [hp : Fact p.Prime] {A B : Type} [CommRing A] [UniformSpace A]

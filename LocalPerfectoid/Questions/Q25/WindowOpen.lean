@@ -11,7 +11,6 @@ open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum TauCeti.Perfectoid
 open Function Topology TopologicalSpace CategoryTheory PreAdicSpace UniformSpace
 open Huber.PairOfDefinition ScottishBook.Question26 Model Local ScottishTwentyOne.Tilde
 
-set_option maxHeartbeats 1600000
 
 /-- Realize a prescribed rational subdomain as an ambient affinoid open.
 Sheafiness passes to the restriction, with no uniformity assumption. -/

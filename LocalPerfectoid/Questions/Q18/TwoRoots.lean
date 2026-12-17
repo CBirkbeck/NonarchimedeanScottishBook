@@ -8,7 +8,6 @@ public import LocalPerfectoid.Questions.Q18.AnyPrime
 namespace ScottishEighteen
 open TauCeti TauCeti.Huber TauCeti.Perfectoid Topology Filter
 
-set_option maxHeartbeats 1400000
 
 /-- The finite-level trace condition relative to chosen rings of integral
 elements. Taking the maximal plus rings recovers `TraceCriterion`. -/

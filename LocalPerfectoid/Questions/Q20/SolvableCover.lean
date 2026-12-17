@@ -24,7 +24,6 @@ def HasTarget (p : ℕ) [Fact p.Prime] (G : Type) [Group G]
     (_ : ContinuousConstSMul G P) (_ : SMulCommClass G A P) (_ : Algebra.IsInvariant A P G),
     IsEmbedding (algebraMap A P) ∧ Nonempty (B →ₐ[A] P)
 
-set_option maxHeartbeats 800000 in
 omit [Algebra.IsIntegral A B] in
 private theorem of_reduced (G : Type) [Group G] [Fintype G] [Group.IsSolvable G]
     [MulSemiringAction G D] [SMulCommClass G A D] [Algebra.IsInvariant A D G] [IsReduced D]
@@ -50,7 +49,6 @@ private theorem of_reduced (G : Type) [Group G] [Fintype G] [Group.IsSolvable G]
   exact ⟨P,_,_,inferInstance,inferInstance,inferInstance,inferInstance,
     inferInstance,ht,_,act,hc,hcomm,hInv,he,⟨ρ.comp (i.comp j)⟩⟩
 
-set_option maxHeartbeats 900000 in
 /-- No Swan condition on the source. The target receives an algebra map,
 with injectivity required only on the base. -/
 theorem target_order (G : Type) [Group G] [Fintype G] [Group.IsSolvable G]

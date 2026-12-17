@@ -53,8 +53,6 @@ theorem descent (G : Type) [Group G] [Fintype G]
   simpa only [Polynomial.map_prod, Polynomial.map_sub, map_X, map_C,
     AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom] using h
 
-set_option maxHeartbeats 1200000 in
-set_option synthInstance.maxHeartbeats 160000 in
 theorem reduce_to_subgroup (H : Subgroup G) [Fintype H] [IsReduced D]
     [SMulCommClass H K D] [Algebra.IsInvariant K D H]
     (hu : IsUnit (Nat.card G:A)) (hs : SwanSeminormal B) (hk : IsEmbedding (algebraMap A K))

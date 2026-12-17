@@ -16,7 +16,6 @@ variable {S T B : Type} [CommRing S] [CommRing T] [CommRing B] [Algebra S T]
 local notation "j" => algebraMap S T
 
 include hg hf hB hs in
-set_option maxHeartbeats 800000 in
 theorem branch [IsIntegralPerfectoid p S] (n : ℕ) (ζ r : S) (hζ : ζ^p = 1)
     (hr : ζ-1 = scale D.t n*r) (F : T) (hF : j ζ*g F = F) :
     ∃ y d h : T, g y-y = j r*d ∧ g d = j ζ*d ∧

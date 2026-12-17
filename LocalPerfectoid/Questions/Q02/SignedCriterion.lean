@@ -25,7 +25,6 @@ variable {K : Type*} [NontriviallyNormedField K] [IsAlgClosed K] [IsUltrametricD
   [NormedAlgebra K B] [NormedAlgebra K C] [NormedAlgebra K D]
   {p : ℕ} [Fact p.Prime] {ι ιB ιC : Type*}
 
-set_option maxHeartbeats 1000000 in
 /-- The common hypotheses for the signed example at any odd prime.
 The subscripts 1 on the coordinates in the note denote first roots. -/
 theorem signed_criterion (hp3 : 3 ≤ p) (hn : 0 < ‖(p:K)‖) (hs : ‖(p:K)‖ < 1)

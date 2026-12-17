@@ -16,7 +16,6 @@ variable {p : ℕ} [hp : Fact p.Prime] {A B D : Type}
     [CommRing B] [Algebra A B] [Algebra.IsIntegral A B]
     [CommRing D] [Algebra A D]
 
-set_option maxHeartbeats 800000 in
 omit [Algebra.IsIntegral A B] in
 private theorem of_reduced_any (G : Type) [Group G] [Fintype G] [Group.IsSolvable G]
     [MulSemiringAction G D] [SMulCommClass G A D] [Algebra.IsInvariant A D G] [IsReduced D]
@@ -42,7 +41,6 @@ private theorem of_reduced_any (G : Type) [Group G] [Fintype G] [Group.IsSolvabl
   exact ⟨P,_,_,inferInstance,inferInstance,inferInstance,inferInstance,
     inferInstance,ht,_,act,hc,hcomm,hInv,he,⟨ρ.comp (i.comp j)⟩⟩
 
-set_option maxHeartbeats 900000 in
 /-- No Swan condition on the source. The target receives an algebra map,
 with injectivity required only on the base. -/
 theorem target_any (G : Type) [Group G] [Fintype G] [Group.IsSolvable G]

@@ -62,7 +62,6 @@ def HasSquare (S : Pair A) (V V' : Set (spa S.plus)) : Prop :=
     (l : S.Hom T) (r : S.Hom U) (p : T.Hom W) (q : U.Hom W),
     Square l r p q V V'
 
-set_option maxHeartbeats 2600000 in
 /-- Every Laurent cut on a complete Hausdorff stably uniform Tate pair gives
 a square for effective finite étale descent. -/
 theorem laurent_square (S : Pair A) (P : PairOfDefinition A) (hP : P.ringOfDefinition ≤ S.plus)

@@ -18,7 +18,6 @@ valuation ring of coefficients, namely the power series ring over the rationals.
 namespace LocalPerfectoid.Maximal
 noncomputable section
 open TauCeti.Huber
-set_option maxHeartbeats 900000
 
 variable {C : Type} [CommRing C] [IsDomain C]
 

@@ -14,7 +14,6 @@ open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum TauCeti.Perfectoid
 open Function Topology TopologicalSpace CategoryTheory PreAdicSpace UniformSpace
 open Huber.PairOfDefinition CompleteAffinoidOpen Descent
 
-set_option maxHeartbeats 3300000
 
 variable {X Y : PreAdicSpace.{0}}
 

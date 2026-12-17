@@ -16,8 +16,6 @@ noncomputable section
 namespace ScottishTwenty.Ordinary
 open Function TauCeti TauCeti.Huber TauCeti.Perfectoid Polynomial
 
-set_option maxHeartbeats 2100000
-set_option synthInstance.maxHeartbeats 260000
 
 variable {A : Type} [CommRing A]
 

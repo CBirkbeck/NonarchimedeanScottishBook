@@ -68,7 +68,6 @@ theorem imperfect_after_sheafification :
   obtain ⟨x,hx⟩ := missing_root p c
   exact ⟨x,fun P ↦ (hx P).sheafify⟩
 
-set_option maxHeartbeats 900000 in
 /-- No neighbourhood of this point, for any choice of pair of definition,
 has sheafified sections isomorphic to a perfectoid Tate ring at any prime. -/
 theorem no_model_after_sheafification :

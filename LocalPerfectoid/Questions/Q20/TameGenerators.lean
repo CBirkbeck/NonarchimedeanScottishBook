@@ -15,7 +15,6 @@ variable {A B D : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     {p : ℕ} [hp : Fact p.Prime] [IsPerfectoidTateRing p A]
 
 omit [Algebra.IsIntegral A B] in
-set_option maxHeartbeats 1600000 in
 theorem Image.from_tame (hs : SwanSeminormal B) (b : B)
     {m : ℕ} (hm : 0 < m) (hc : m.Coprime p) {a : A} (hb : b^m = algebraMap A B a)
     (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
@@ -59,7 +58,6 @@ lemma tame_integral (U : Set D) (hgen : Algebra.adjoin A U = ⊤)
   obtain ⟨m,a,hm,_,he⟩ := hX b hb
   exact Or.inr ⟨m,a,hm,he⟩
 
-set_option maxHeartbeats 1400000 in
 /-- The actual seminormalization. Integrality is a consequence of the equations. -/
 theorem tame_family (U : Set D) (hgen : Algebra.adjoin A U = ⊤)
     (hX : ∀ b ∈ U, ∃ (m : ℕ) (a : A), 0 < m ∧ m.Coprime p ∧ b^m = algebraMap A D a)

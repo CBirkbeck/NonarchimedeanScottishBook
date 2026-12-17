@@ -13,7 +13,6 @@ namespace ScottishFifteen.Hahn
 
 open HahnSeries Metric TauCeti
 
-set_option maxHeartbeats 1000000
 
 variable {k : Type} [Field k]
 

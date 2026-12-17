@@ -59,7 +59,6 @@ theorem descends :
 
 variable [IsPerfectoidField p L]
 
-set_option maxHeartbeats 1200000 in
 include hA hf in
 /-- Tests on the original and the extended canonical reductions give
 the same answer, even for noninjective finite maps. -/

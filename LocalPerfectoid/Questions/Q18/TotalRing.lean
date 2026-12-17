@@ -36,7 +36,6 @@ variable {A : ℕ → Type} [∀ i, CommRing (A i)] [∀ i, TopologicalSpace (A 
     (ht : ∀ z : CompatibleFamily (transitions S σ hc hp), ∀ i,
       z.val i ∈ Set.range (u i).spaComap)
 
-set_option maxHeartbeats 1200000
 
 /-- Integrality of a finite representative in the canonical completion
 already holds in the lattice of the uncompleted colimit. -/

@@ -11,7 +11,6 @@ namespace ScottishTwenty.Solvable
 
 open Function TauCeti TauCeti.Huber TauCeti.Perfectoid
 
-set_option maxHeartbeats 1200000
 
 variable {K B E G : Type} [CommRing K] [CommRing B] [CommRing E]
     [Group G] [MulSemiringAction G B]

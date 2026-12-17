@@ -21,8 +21,6 @@ local notation "O" => powerBoundedSubring A
 open scoped ScottishThirtyNine.Charts.Integral
 variable [IsStablyUniform A]
 
-set_option maxHeartbeats 4000000
-set_option synthInstance.maxHeartbeats 500000
 
 /-- The obstruction tests a congruence in the original algebra. -/
 theorem approximation (y z : A) (d : Aˣ) (hy : y ∈ O) (hd : (d:A) ∈ O)

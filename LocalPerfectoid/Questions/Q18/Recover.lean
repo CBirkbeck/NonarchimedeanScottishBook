@@ -35,7 +35,6 @@ theorem Represents.preimage {V : Set (spa S.plus)} (hr : Represents r V)
     change k'.comp s = b at h
     rw [Pair.Hom.comp_assoc,H.condition,← Pair.Hom.comp_assoc,h]
 
-set_option maxHeartbeats 1200000 in
 /-- Over a finite étale algebra, the algebraic tensor universal property
 already gives completed base change with the original integral subrings. -/
 theorem recover [Algebra A B] [Algebra A C] [Algebra B D]

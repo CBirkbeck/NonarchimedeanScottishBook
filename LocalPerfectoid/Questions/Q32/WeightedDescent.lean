@@ -23,7 +23,6 @@ variable {K A L D R : Type}
     [CommRing R] [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R]
     [IsTateRing R] [CompleteSpace R] [T2Space R]
 
-set_option maxHeartbeats 1000000 in
 /-- No perfectoidness assumption on the upstairs field or algebra. The same
 p-divisible family of monomials gives expansions in the field and algebra. -/
 theorem problem32_weighted (p : ℕ) [Fact p.Prime] [IsPerfectoidField p K]
@@ -52,7 +51,6 @@ theorem problem32_weighted (p : ℕ) [Fact p.Prime] [IsPerfectoidField p K]
     exact ⟨a,ha,fun i ↦ by rw [norm_algebraMap']; exact h i⟩)
   exact problem32_split_descent L D (continuous_algebraMap L D) p R hB hs
 
-set_option maxHeartbeats 1000000 in
 /-- With ordered p-divisible exponents, contractive coefficient projections
 and isometric monomials, the norm and perfectoidness assertions upstairs
 are consequences. A constant-term estimate on finite sums gives the splitting. -/

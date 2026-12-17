@@ -39,7 +39,6 @@ theorem swan_fixed (A B G : Type) [CommRing A] [CommRing B] [Group G] [Algebra A
 
 local instance (q : Primes B) : q.val.IsPrime := q.property
 
-set_option maxHeartbeats 800000 in
 /-- An equivariant embedding into a Swan-seminormal integral extension. -/
 theorem ambient (A B G : Type) [CommRing A] [CommRing B] [Group G] [Algebra A B]
     [MulSemiringAction G B] [SMulCommClass G A B] [Algebra.IsIntegral A B] [IsReduced B] :

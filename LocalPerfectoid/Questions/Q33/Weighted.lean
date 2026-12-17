@@ -16,7 +16,6 @@ variable (p : ℕ) [Fact p.Prime] {S : Type} [CommRing S] [CharP S p] [PerfectRi
 local notation "W" => WittVector p S
 local notation "D" => Roots.D0 p W
 
-set_option maxHeartbeats 1500000
 
 /-- The normed Witt presentation inherits sheafiness from a complete
 perfectoid Laurent extension by the coefficient of integral p-degree

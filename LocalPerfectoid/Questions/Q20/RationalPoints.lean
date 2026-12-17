@@ -13,8 +13,6 @@ namespace ScottishTwenty.Shell.Regions
 open TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.ValuationSpectrum
 open CategoryTheory UniformSpace Topology ScottishNine.LaurentTree
 
-set_option maxHeartbeats 1800000
-set_option synthInstance.maxHeartbeats 260000
 
 variable {A : Type} [CommRing A]
 

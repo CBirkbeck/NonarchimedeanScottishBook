@@ -10,8 +10,6 @@ noncomputable section
 namespace ScottishTwenty.Purity
 open TauCeti TauCeti.Huber TauCeti.Perfectoid Function Polynomial Topology TensorProduct
 
-set_option maxHeartbeats 1800000
-set_option synthInstance.maxHeartbeats 260000
 
 lemma enumerate {A : Type} [CommRing A] {f : A[X]} (hf : f.Monic) (hs : f.Splits) :
     ∃ (n : ℕ) (x : Fin n → A), f = ∏ i, (X - C (x i)) := by

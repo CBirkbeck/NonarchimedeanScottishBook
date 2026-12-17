@@ -9,8 +9,6 @@ noncomputable section
 namespace ScottishTwenty.Shell
 open TauCeti TauCeti.Huber ScottishBook.Question02.Graph
 
-set_option maxHeartbeats 1400000
-set_option synthInstance.maxHeartbeats 270000
 
 variable {A : Type} [CommRing A] [UniformSpace A] [IsTopologicalRing A]
     [IsTateRing A] [IsUniform A] {π : A} (hπ : IsPseudoUniformizer π)

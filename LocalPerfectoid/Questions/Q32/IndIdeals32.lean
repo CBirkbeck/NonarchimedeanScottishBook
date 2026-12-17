@@ -24,7 +24,6 @@ variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteS
     [IsTateRing U] [CompleteSpace U] [T2Space U] [IsStablyUniform U]
     {σ : Type}
 
-set_option maxHeartbeats 2800000
 
 omit [IsStablyUniform U] in
 private theorem base [IsEmpty σ] (b : Disc K σ →+* U) (J : Ideal (Disc K σ)) :

@@ -39,7 +39,6 @@ theorem not_perfectoid_space (p : ℕ) [hp : Fact p.Prime] [CharP K p] [PerfectR
     (isRingOfIntegralElements_powerBoundedSubring _) P.le_powerBoundedSubring
     (sheafy_limit p c s hs he).1,no_space p P x (hx P)⟩
 
-set_option maxHeartbeats 1400000 in
 /-- The canonical inverse-limit comparison and the geometric obstruction
 hold simultaneously for this tower over any characteristic-p perfectoid field. -/
 theorem sheafy_tower (p : ℕ) [hp : Fact p.Prime] (K : Type)

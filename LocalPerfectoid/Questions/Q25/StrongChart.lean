@@ -13,7 +13,6 @@ open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum TauCeti.Perfectoid
 open Function Topology TopologicalSpace CategoryTheory PreAdicSpace UniformSpace
 open Huber.PairOfDefinition ScottishBook.Question26 Model Local Descent
 attribute [local instance] Classical.decEq
-set_option maxHeartbeats 2300000
 
 namespace AffineOpen
 variable {X : PreAdicSpace.{0}} (a : AffineOpen X)

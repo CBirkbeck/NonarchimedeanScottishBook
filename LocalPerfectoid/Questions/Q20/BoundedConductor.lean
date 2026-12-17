@@ -12,8 +12,6 @@ namespace ScottishTwenty.Ordinary
 open Function TauCeti TauCeti.Huber TauCeti.Perfectoid Topology Filter
 open scoped Pointwise
 
-set_option maxHeartbeats 1700000
-set_option synthInstance.maxHeartbeats 250000
 
 theorem fg_bounded {R C : Type} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
     [IsTateRing R] [IsUniform R] [CommRing C] [TopologicalSpace C]

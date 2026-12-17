@@ -21,7 +21,6 @@ noncomputable section
 open TauCeti TauCeti.Huber TauCeti.Perfectoid TauCeti.ValuationSpectrum
   TauCeti.AdicSpace LocalPerfectoid.Sparse LocalPerfectoid.Fibres CategoryTheory
 
-set_option maxHeartbeats 2000000
 
 theorem no_density_of_eq {K F : Type} [NontriviallyNormedField K] [NontriviallyNormedField F]
     (g : GaussMap K ℚ F) {p : ℕ} [Fact p.Prime] [CharP K p] [PerfectRing K p]

@@ -17,7 +17,6 @@ variable {K A : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [Complet
     [Nontrivial A] (hA : IsAffinoidAlgebra K A)
     (f : A →ₐ[K] A) (hf : f.Finite) (p : ℕ) [Fact p.Prime] [IsPerfectoidField p K]
 
-set_option maxHeartbeats 350000 in
 include hf in
 /-- A statement only about the generic ranks of finite maps of domains
 over the completed algebraic closure suffices for all finite endomorphisms,

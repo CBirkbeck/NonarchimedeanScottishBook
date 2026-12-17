@@ -4,7 +4,6 @@ public import LocalPerfectoid.Questions.Q16.SixteenArrow
 public import LocalPerfectoid.Questions.Q16.SixteenGluing
 
 @[expose] public section
-set_option maxHeartbeats 2000000
 noncomputable section
 
 open Set Topology OnePoint

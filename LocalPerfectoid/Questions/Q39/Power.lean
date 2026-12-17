@@ -18,7 +18,6 @@ open scoped Classical
 universe v
 variable {B : Type v} [CommRing B] {R : Subring B} {π : R} {i : Model π}
 
-set_option maxHeartbeats 700000
 
 namespace Model
 

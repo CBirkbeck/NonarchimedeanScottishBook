@@ -10,7 +10,6 @@ namespace ScottishTwentyFive.Eventual.Descent
 open TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.Localization
 open Topology UniformSpace
 
-set_option maxHeartbeats 2500000
 
 variable {A B : Type} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
     [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]

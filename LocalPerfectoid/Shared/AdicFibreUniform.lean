@@ -17,7 +17,6 @@ namespace LocalPerfectoid.Fibres
 noncomputable section
 open TauCeti TauCeti.Huber TauCeti.Perfectoid TauCeti.ValuationSpectrum
   TauCeti.AdicSpace CategoryTheory TopologicalSpace Opposite Filter Topology Pointwise
-set_option maxHeartbeats 1500000
 
 theorem uniform_of_inducing {R ι : Type} [CommRing R] [TopologicalSpace R]
     {E : ι → Type} [∀ i, CommRing (E i)] [∀ i, TopologicalSpace (E i)]

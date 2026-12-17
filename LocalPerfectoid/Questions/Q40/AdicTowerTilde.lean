@@ -19,7 +19,6 @@ noncomputable section
 open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum TauCeti.AdicSpace
   LocalPerfectoid.Fibres CategoryTheory TopologicalSpace Opposite
 
-set_option maxHeartbeats 1500000
 
 /-- The space of compatible sequences with its subspace topology. -/
 abbrev limitPoints (X : Type) [TopologicalSpace X] := {s : ℕ → X // ∀ n, s (n+1) = s n}

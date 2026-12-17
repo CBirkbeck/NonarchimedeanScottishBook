@@ -324,8 +324,6 @@ theorem regular_pair {U : Opens (Fibre i)} {z w : ∀ y : U, Residue n y.val}
   · exact hz.restrict n (show V ⊓ W ≤ V from inf_le_left)
   exact ht.restrict n (show V ⊓ W ≤ W from inf_le_right)
 
-set_option maxHeartbeats 500000
-set_option synthInstance.maxHeartbeats 35000
 
 def sections (U : Opens (Fibre i)) : Subring (∀ y : U, Residue n y.val) where
   carrier := {z | (regular n i).pred z}
@@ -383,7 +381,7 @@ def additiveSheaf (i : Model π) : TopCat.Sheaf AddCommGrpCat.{v} (TopCat.of (Fi
 
 /-- A global numerator vanishing at the center modulo πⁿ vanishes
 on some principal neighbourhood. -/
-private theorem away_zero {A S : Type*} [CommRing A] [CommRing S] [Algebra A S]
+private theorem away_zero {A S : Type*} [CommSemiring A] [CommSemiring S] [Algebra A S]
     (M : Submonoid A) [IsLocalization M S] (a w : A)
     (h : algebraMap A S w ∣ algebraMap A S a) :
     ∃ c : M, w ∣ c.val * a := by
@@ -402,7 +400,17 @@ theorem scalar_zero (x : Fibre i) :
     quotient n x (x.scalar π ^ n) = 0 :=
   Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_singleton _))
 
-set_option maxHeartbeats 950000 in
+private theorem principal_zero {d : i.I} {c a : C d}
+    (h : algebraMap R (C d) π ^ n ∣ c * a)
+    (y : Fibre i) (hy : y ∈ principal d c) : atMod n (active hy) a = 0 := by
+  obtain ⟨b,hb⟩ := h
+  let f := atMod n (active hy)
+  have he := congrArg f hb
+  unfold f at he
+  rw [atMod_mul,atMod_mul,map_pow] at he
+  rw [atMod_base,← map_pow,scalar_zero,zero_mul] at he
+  exact (unit_atMod n hy).mul_left_cancel (he.trans (mul_zero _).symm)
+
 theorem pivot_zero (x : Fibre i) (hx : (x.coord x.pivot).isSome)
     (a : C x.pivot) (h : atMod n hx a = 0) :
     ∃ c : C x.pivot, x ∈ principal x.pivot c ∧
@@ -414,14 +422,8 @@ theorem pivot_zero (x : Fibre i) (hx : (x.coord x.pivot).isSome)
       algebraMap (C x.pivot) (At x) a := by
     rw [map_pow]
     exact Ideal.mem_span_singleton.mp (Ideal.Quotient.eq_zero_iff_mem.mp h)
-  obtain ⟨c,b,hb⟩ := away_zero (A := ↥(C x.pivot)) (S := At x) x.prime.asIdeal.primeCompl a _ hw
-  refine ⟨c,⟨x.prime,x.coord_pivot,c.property⟩,fun y hy ↦ ?_⟩
-  let f := atMod n (active hy)
-  have he := congrArg f hb
-  unfold f at he
-  rw [atMod_mul,atMod_mul,map_pow] at he
-  rw [atMod_base,← map_pow,scalar_zero,zero_mul] at he
-  exact (unit_atMod n hy).mul_left_cancel (he.trans (mul_zero _).symm)
+  refine (away_zero (A := ↥(C x.pivot)) (S := At x) x.prime.asIdeal.primeCompl a _ hw).elim ?_
+  exact fun c hc ↦ ⟨c,⟨x.prime,x.coord_pivot,c.property⟩,principal_zero n hc⟩
 
 def fraction (d : i.I) (a b : C d) : sections n (chartOpen d b) := by
   let z : ∀ y : chartOpen d b, Residue n y.val := fun y ↦

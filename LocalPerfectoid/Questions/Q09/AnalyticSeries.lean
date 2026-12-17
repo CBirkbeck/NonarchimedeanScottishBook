@@ -64,7 +64,6 @@ theorem strict_series (hA : Ideal.span {x : A | IsTopologicallyNilpotent x} = ‚ä
   strict_of_complete (span_series hA n) (H.series_cut n) (res_cont n H.cl)
     (res_cont n H.cr) (res_cont n H.cp) (res_cont n H.cq)
 
-set_option maxHeartbeats 1800000 in
 /-- A binary cut descends simultaneous graph equations once first Koszul
 exactness and closedness are known on the overlap. -/
 theorem graph_good.descend (hA : Ideal.span {x : A | IsTopologicallyNilpotent x} = ‚ä§)

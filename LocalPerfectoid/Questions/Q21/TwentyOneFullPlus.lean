@@ -15,7 +15,6 @@ variable. The power-basis coefficient bound handles the ramified pullback.
 noncomputable section
 namespace ScottishTwentyOne.Gauss
 open TauCeti TauCeti.Huber Polynomial
-set_option maxHeartbeats 600000
 
 variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K]
     (p : ℕ) (c : K) [hp : Fact p.Prime] [hc : Fact (‖c‖ < 1)] (i : ℕ)

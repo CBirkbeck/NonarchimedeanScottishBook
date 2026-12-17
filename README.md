@@ -178,6 +178,8 @@ open LocalPerfectoid.ScottishBook
 
 ## Reproduce the build
 
+The main project and its axiom audit use Lean’s default heartbeat limits, including for instance synthesis. Keep those defaults when adding proofs. If a proof times out, split it into smaller lemmas or supply the arguments Lean is spending time inferring.
+
 Use Git, Python 3, and Lean via elan. Run these commands in the extracted project directory.
 
 ```bash

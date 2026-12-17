@@ -8,7 +8,6 @@ import TauCeti.RingTheory.Huber.Pair.Finite.MonicRelation
 noncomputable section
 namespace ScottishTwentyFive.Eventual.Descent
 open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum Topology TensorProduct
-set_option maxHeartbeats 2600000
 
 section
 variable {A B U V : Type}

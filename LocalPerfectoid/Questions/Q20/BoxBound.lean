@@ -10,7 +10,6 @@ noncomputable section
 namespace ScottishTwenty.Shell
 open Polynomial
 
-set_option maxHeartbeats 800000
 
 variable {A : Type} [NormedCommRing A]
 

@@ -14,7 +14,6 @@ variable {A B C D E : Chart} {Y : PreAdicSpace.{0}} {f : Y ⟶ A.X}
     {U V W : Set A.Val} {t : Hom A B} {l : Hom B C} {r : Hom B D}
     {p : Hom C E} {q : Hom D E}
 
-set_option maxHeartbeats 1600000 in
 /-- Finite étale affinoid presentation is local on the base for one Laurent
 cut. The gluing takes place in the category of pre-adic spaces, with the
 full preimage of the target chart as its range. -/

@@ -8,8 +8,6 @@ noncomputable section
 namespace ScottishTwenty.Shell
 open TensorProduct Solvable SwanObject Function TauCeti TauCeti.Huber TauCeti.Perfectoid Topology UniformSpace Polynomial
 
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 260000
 
 
 variable {H J : ℕ → Type} [∀ i, NormedCommRing (H i)] [∀ i, NormedCommRing (J i)]

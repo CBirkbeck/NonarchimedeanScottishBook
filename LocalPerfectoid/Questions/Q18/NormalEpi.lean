@@ -26,7 +26,6 @@ variable {L K : AbSheaf (S := S)}
 namespace Quot
 variable (f : L ⟶ K)
 
-set_option maxHeartbeats 1200000 in
 /-- The kernel of the large quotient map is a small-valued sheaf:
 it embeds sectionwise in the enlarged target. -/
 theorem small_kernel : (enlarge S).essImage (Limits.kernel (bigMap f)) := by
@@ -48,7 +47,6 @@ theorem small_kernel : (enlarge S).essImage (Limits.kernel (bigMap f)) := by
       ((Presheaf.isSheaf_of_iso_iff e).mpr M.property)
   exact ⟨⟨P,hp⟩,⟨ObjectProperty.isoMk _ e⟩⟩
 
-set_option maxHeartbeats 1500000 in
 theorem factor_kernel :
     ∃ (D : AbSheaf (S := S)) (i : D ⟶ K) (_ : Mono i) (a : L ⟶ D),
       a ≫ i = f ∧ (enlarge S).map i ≫ bigMap f = 0 := by

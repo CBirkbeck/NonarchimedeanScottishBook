@@ -11,7 +11,6 @@ namespace ScottishTwentyFive.Eventual.Rigid
 open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum TauCeti.Perfectoid
 open Function Topology TopologicalSpace CategoryTheory PreAdicSpace
 
-set_option maxHeartbeats 1400000
 
 theorem AffineOpen.of_tate {X : AdicSpace.{0}} {V : Opens X.obj}
     (h : V ∈ X.obj.tateAffinoidOpens) :

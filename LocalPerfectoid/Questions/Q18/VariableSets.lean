@@ -22,7 +22,6 @@ variable [IsUniformAddGroup R] [CompleteSpace R] [T2Space R]
 attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGroup
   Affinoid.topRing Affinoid.tate Affinoid.comp Affinoid.t2 Affinoid.stable
 
-set_option maxHeartbeats 1200000 in
 /-- Descent proceeds by ordinary opens, then finite étale surjections, then
 rational opens. No choice of common geometric point enters. -/
 theorem set_model_vary (hp : Presieve.IsSheaf (etaleSite S) P)

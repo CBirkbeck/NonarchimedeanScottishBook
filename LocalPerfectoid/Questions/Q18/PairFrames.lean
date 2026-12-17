@@ -83,7 +83,6 @@ theorem maps_pre (n : ℕ) {U V : Objects A} (f : V ⟶ U) (a : U ⟶ stage x ρ
 variable [UniformSpace A] [IsTopologicalRing A] [IsUniformAddGroup A]
     [IsTateRing A] [CompleteSpace A] [T2Space A]
 
-set_option maxHeartbeats 1000000
 
 /-- Finite free fibres and epimorphic transitions suffice. The frames
 are represented on the finite étale pair site. Both completions can be

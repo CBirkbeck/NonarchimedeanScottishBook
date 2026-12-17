@@ -17,7 +17,6 @@ open TauCeti TauCeti.Huber TauCeti.Perfectoid Topology
 variable {A D : Type} [NormedCommRing A] [CompleteSpace A] [IsHuberRing A]
     [NormedCommRing D] [IsUltrametricDist D] [NormOneClass D]
 
-set_option maxHeartbeats 1600000
 
 theorem sheafy (p : ℕ) [Fact p.Prime] (h : ∀ a : D, ‖a^p‖ = ‖a‖^p)
     (hp : ‖(p:D)‖ ≤ Real.exp (-1))

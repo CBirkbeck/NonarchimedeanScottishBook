@@ -14,7 +14,6 @@ namespace ScottishTwenty.Shell
 open TauCeti TauCeti.Huber TauCeti.Perfectoid IsUltrametricDist
 open scoped NNReal
 
-set_option maxHeartbeats 1800000
 
 private theorem attain {R : Type} [NormedCommRing R] [IsUltrametricDist R]
     [Nontrivial R] (hR : IsPowMul (‖·‖ : R → ℝ)) (a : R) :

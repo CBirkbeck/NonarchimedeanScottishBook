@@ -27,7 +27,6 @@ local notation "P" => ‖(p:F)‖
 local notation "H" => pureField p φ
 local notation "J" => σ → Fin p
 
-set_option maxHeartbeats 800000 in
 /-- The projected Kummer equation over a finite orthonormal extension.
 Both the approximation and the norm bounds are simultaneous in all coordinates. -/
 theorem Gauss.solve_coords [IsAlgClosed C] (G : Gauss φ) (hp0 : 0 < P) (hp1 : P < 1)

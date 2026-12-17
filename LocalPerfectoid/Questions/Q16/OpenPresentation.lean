@@ -68,7 +68,6 @@ theorem space_point_eq {Z : AdicSpace.{0}} (a b : X.space ⟶ Z)
     congrArg ULift.down (hf i)
   exact congrArg (fun g ↦ g.hom.base y) h'
 
-set_option maxHeartbeats 650000 in
 theorem space_eq_in_open {Z : AdicSpace.{0}} (i : Y.space ⟶ Z)
     [PreAdicSpace.IsOpenImmersion i.hom] (a : X ⟶ Y) (b : X.space ⟶ Z)
     (h : (space p).map ((Perf.forget p).map a ≫ i) = (space p).map b) :

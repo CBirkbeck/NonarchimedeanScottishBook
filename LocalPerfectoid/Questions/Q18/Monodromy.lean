@@ -23,8 +23,6 @@ variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopol
     [ConnectedSpace (Spec (.of A))]
     {p d : ℕ} [Fact p.Prime]
 
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 350000
 
 /-- The completed union for the connected covers defined by the kernels
 of the successive reductions of the adic monodromy representation. -/

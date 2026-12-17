@@ -11,7 +11,6 @@ open TauCeti TauCeti.Huber
 variable {B C α β : Type} [CommRing B] [CommRing C] {R : Subring B} {S : Subring C}
     {k : ℕ}
 
-set_option maxHeartbeats 1200000
 
 theorem carry_diff (φ : B →+* C) (g : α → B) (x : Cochains B α k) :
     φ ∘ differential g _ x = differential (φ ∘ g) _ (φ ∘ x) := by

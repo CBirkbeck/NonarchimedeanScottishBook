@@ -28,7 +28,6 @@ theorem twice_pow {R : Type*} [Monoid R] {v : ℕ → Rˣ}
   rw [← Units.val_pow_eq_pow_val,show v 2^p = v 1 from hp 1,
     ← Units.val_pow_eq_pow_val,show v 1^p = v 0 from hp 0]
 
-set_option maxHeartbeats 1600000 in
 theorem deep_obstruction [Fact p.Prime]
     (H : Radii p ‖(p:D)‖ α δ) (f : B →ₐ[K] D) (g : C →ₐ[K] D)
     [IsTateRing (equaliser f.toRingHom g.toRingHom)]

@@ -56,7 +56,6 @@ theorem real_powers (h : IsCompl (valueSpace K) I) {r : ℝ} (hr : 0 < r) :
   exact ⟨n,hn,Units.mk0 _ (norm_pos_iff.mp (ha ▸ pow_pos hr n : 0 < ‖term i a‖)),ha⟩
 
 variable {n : ℕ} (r : Fin n → ℝ) [hr : ∀ i, Fact (0 < r i)]
-set_option maxHeartbeats 1800000 in
 theorem strict_disc (h : IsCompl (valueSpace K) I) :
     letI := field h.disjoint
     letI := over h.disjoint (Disc K r)

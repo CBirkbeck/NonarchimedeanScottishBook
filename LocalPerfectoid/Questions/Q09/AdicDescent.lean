@@ -141,7 +141,6 @@ theorem uniform_of_adic_inducing (e : A →+* D) (h : IsAdicHom e) (hi : IsInduc
   rw [Set.mem_preimage,map_mul]
   exact hV' (Set.mul_mem_mul ha (h.isPowerBounded_map hb))
 
-set_option maxHeartbeats 1000000 in
 /-- Stable uniformity descends along an adic ring homomorphism admitting a
 continuous linear retraction. The two rings may be nonanalytic. -/
 theorem stablyUniform_of_adic_splitting (e : A →+* D) (h : IsAdicHom e)

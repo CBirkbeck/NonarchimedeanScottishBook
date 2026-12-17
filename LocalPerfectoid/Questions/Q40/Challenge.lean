@@ -28,7 +28,6 @@ No project construction or obstruction proof is imported.
 
 @[expose] public section
 noncomputable section
-set_option maxHeartbeats 2000000
 universe u v
 
 open CategoryTheory TopologicalSpace Opposite TauCeti TauCeti.Huber TauCeti.Huber.PairOfDefinition TauCeti.Perfectoid TauCeti.ValuationSpectrum TauCeti.AdicSpace

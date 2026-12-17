@@ -16,7 +16,6 @@ open TauCeti TauCeti.Huber TauCeti.Perfectoid
 variable {C : Type} [NontriviallyNormedField C] [IsUltrametricDist C] [CharZero C]
     [IsAlgClosed C] (p : ℕ) [hp : Fact p.Prime]
 
-set_option synthInstance.maxHeartbeats 100000 in
 /-- Finite extensions of each unit-radius Gauss fraction field admit
 orthonormal bases for the spectral norm. The Gauss field can be incomplete. -/
 theorem gauss_stable (hlt : ‖(p:C)‖ < 1) : GaussStable C := by

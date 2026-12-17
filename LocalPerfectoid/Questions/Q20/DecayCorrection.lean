@@ -11,7 +11,6 @@ noncomputable section
 namespace ScottishTwenty.Shell
 open Filter Topology IsUltrametricDist
 
-set_option maxHeartbeats 800000
 
 /-- Propagation of an error with a new input at each stage. -/
 theorem decay {B q : ℝ} (hq : 0 ≤ q) (hq' : q < 1) {x y : ℕ → ℝ}

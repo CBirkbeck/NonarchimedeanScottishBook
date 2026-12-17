@@ -17,8 +17,6 @@ variable {m p : ℕ} [hp : Fact p.Prime] {A B : Type}
     [IsTateRing A] [CompleteSpace A] [T2Space A] [IsPerfectoidTateRing p A]
     [CommRing B] [Algebra A B] {a : A} {j : AdjoinRoot (X^m-C a) →ₐ[A] B}
 
-set_option maxHeartbeats 1800000 in
-set_option synthInstance.maxHeartbeats 220000 in
 /-- The splitting algebra may be ramified, and no primitive root is assumed in A. -/
 theorem split (hu : IsUnit (p:A)) (hm : 0 < m) (hs : SwanSeminormal B)
     (h : Subintegral j.toRingHom) (b : B) : Split (A := A) b := by

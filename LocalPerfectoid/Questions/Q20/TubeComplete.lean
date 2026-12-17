@@ -13,7 +13,6 @@ namespace ScottishTwenty.Purity.Tube
 open Polynomial Function TauCeti
 open scoped nonZeroDivisors
 
-set_option maxHeartbeats 1300000
 
 
 variable {R D : Type} [CommRing R] [CommRing D] [Algebra R D]

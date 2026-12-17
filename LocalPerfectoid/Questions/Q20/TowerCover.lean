@@ -49,7 +49,6 @@ theorem receive (G : Type) [Group G] [Fintype G] [Group.IsSolvable G]
   obtain ⟨P,_,_,_,_,_,_,_,_,_,_,_,_,_,he,h⟩ := target_any (p := p) G hi
   exact ⟨{ R := P, G := G, inj := he.injective }, h⟩
 
-set_option maxHeartbeats 1500000 in
 theorem pair (C D : TowerCover p A) :
     ∃ E : TowerCover p A, Nonempty (C.R →ₐ[A] E.R) ∧ Nonempty (D.R →ₐ[A] E.R) := by
   obtain ⟨S,_,_,_,_,_,_,_,_,_,_,_,_,hi,_,_,⟨i⟩⟩ :=

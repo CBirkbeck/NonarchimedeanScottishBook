@@ -10,7 +10,6 @@ noncomputable section
 namespace ScottishTwenty.Shell
 open Matrix
 
-set_option maxHeartbeats 1500000
 
 variable {A B ι : Type} [CommRing A] [CommRing B] [Algebra A B]
     (t : B →ₗ[A] A) (b : ι → B) {r : ℕ}

@@ -36,7 +36,6 @@ theorem eval_exists {R D : Type} [CommRing R] [TopologicalSpace R] [Nonarchimede
   exact ⟨weightedEvalHom _ h.continuousAt hb, continuous_weightedEvalHom _ _ _,
     weightedEvalHom_weightedC _ _ _, weightedEvalHom_weightedX _ _ _⟩
 
-set_option maxHeartbeats 900000 in
 /-- In the iterated series ring the distinguished variable i becomes the
 coefficient disc variable. The others keep their order. -/
 theorem split_variable (i : Fin (n+1)) :

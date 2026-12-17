@@ -9,8 +9,6 @@ noncomputable section
 namespace ScottishTwenty.Ordinary
 open Function Polynomial TauCeti.Huber
 
-set_option maxHeartbeats 750000
-set_option synthInstance.maxHeartbeats 220000
 
 variable {R S : Type} [CommRing R] [CommRing S] [Algebra R S] {d : R}
 

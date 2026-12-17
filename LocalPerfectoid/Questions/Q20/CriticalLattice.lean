@@ -8,8 +8,6 @@ public import LocalPerfectoid.Questions.Q20.CriticalCover
 noncomputable section
 namespace ScottishTwenty.Critical
 open Polynomial Function TauCeti TauCeti.Huber TauCeti.Perfectoid Topology
-set_option maxHeartbeats 1400000
-set_option synthInstance.maxHeartbeats 300000
 
 variable (p : ℕ) [hp : Fact p.Prime] {A I : Type} [CommRing A] [UniformSpace A]
     [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A]

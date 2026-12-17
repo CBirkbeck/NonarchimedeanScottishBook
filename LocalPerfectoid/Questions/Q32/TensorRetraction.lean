@@ -21,7 +21,6 @@ variable [CompleteSpace K] [CompleteSpace A] [CompleteSpace B] [NormedAlgebra K 
   [NormedAlgebra K B]
   [IsAdicHom (algebraMap K A)] [IsAdicHom (algebraMap K B)]
 
-set_option maxHeartbeats 3200000 in
 set_option maxRecDepth 3500 in
 theorem retract (h : Disjoint (valueSpace K) I) :
     letI := field h

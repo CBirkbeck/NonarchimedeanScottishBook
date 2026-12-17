@@ -9,8 +9,6 @@ noncomputable section
 namespace ScottishTwenty.Shell
 open SwanObject Function TauCeti TauCeti.Huber TauCeti.Perfectoid Topology UniformSpace Polynomial
 
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 260000
 
 
 open Filter Solvable glued

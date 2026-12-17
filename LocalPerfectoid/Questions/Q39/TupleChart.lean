@@ -79,7 +79,6 @@ theorem power_eval (t : Fin (k+1) → α) (y : pullOpenSet hπ ho (i.power_le k)
   exact ((active_regular hy).pow m).left (h₁.trans h₂.symm)
 
 include hπ ho hn in
-set_option maxHeartbeats 600000 in
 theorem tuple_bijective (t : Fin (k+1) → α) : Function.Bijective (component hf t n) := by
   rcases i with ⟨I,hg,ha⟩
   change ideal f = I at hf

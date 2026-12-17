@@ -12,7 +12,6 @@ open Polynomial TauCeti TauCeti.Huber TauCeti.Perfectoid
 
 variable {A R : Type} [CommRing A] [CommRing R]
 
-set_option maxHeartbeats 900000
 
 /-- The degree is a unit. Critical points can therefore be tested in
 a finite algebra, even when the derivative has multiple roots. -/

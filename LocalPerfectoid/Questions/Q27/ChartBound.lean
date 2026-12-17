@@ -9,7 +9,6 @@ noncomputable section
 namespace ScottishTwentySeven
 open TauCeti TauCeti.Huber TauCeti.Localization Topology Pointwise UniformSpace Filter
 
-set_option maxHeartbeats 1500000
 
 variable {A : Type} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [IsTateRing A] [IsUniform A]

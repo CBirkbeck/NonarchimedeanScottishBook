@@ -145,7 +145,6 @@ theorem patchable (H : StrictCut l r p q) (hd : DenseRange q)
 
 end Square
 
-set_option maxHeartbeats 2000000 in
 /-- The actual completed localizations in a Laurent cover of a complete
 stably uniform Tate ring form a patching square. -/
 theorem laurent [IsStablyUniform A] (P : PairOfDefinition A) (f : A) :

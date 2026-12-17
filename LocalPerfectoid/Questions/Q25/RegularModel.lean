@@ -152,7 +152,6 @@ theorem regular_test (q : T →ₐ[K] R) (hq : Surjective q)
 variable (n : ℕ) {L : Type} [NontriviallyNormedField L] [NormedAlgebra K L]
     [FiniteDimensional K L]
 
-set_option maxHeartbeats 1200000 in
 include hf in
 /-- The same explicit hypothesis suffices after arbitrary finite
 extension of scalars on the reduced image of an iterate. -/

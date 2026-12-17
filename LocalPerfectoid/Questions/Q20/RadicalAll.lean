@@ -31,7 +31,6 @@ private theorem split_image {C' : Type} [CommRing C'] [Algebra A C']
   rw [← hg]
   exact hsplit.map g
 
-set_option maxHeartbeats 1200000 in
 /-- A single positive power in A gives a solvable splitting equation, even when
 the chosen root satisfies additional relations or the map to B has a kernel. -/
 theorem split_of_power (hu : IsUnit (p:A)) (hs : SwanSeminormal B)
@@ -53,8 +52,6 @@ end ScottishTwenty.Solvable
 
 namespace ScottishTwenty
 open Function TauCeti TauCeti.Huber TauCeti.Perfectoid Polynomial
-set_option maxHeartbeats 1500000
-set_option synthInstance.maxHeartbeats 180000
 
 variable {m p : ℕ} [hp : Fact p.Prime] {A B : Type} [CommRing A] [UniformSpace A]
     [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A] [T2Space A]
@@ -71,13 +68,10 @@ namespace SwanObject
 theorem perfectoid_power (hu : IsUnit (p:A)) (hm : 0 < m) (a : A)
     (w : powerBoundedSubring A) (hw : IsPseudoUniformizer (w:A)) :
     let R := AdjoinRoot (X^m-C a)
-    let S := ring R
-    let : Algebra A S := ((algebraMap R S).comp (algebraMap A R)).toAlgebra
-    let : IsScalarTower A R S := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
-    let : Module.Finite A R := (monic_X_pow_sub_C a hm.ne').finite_adjoinRoot
-    let : Algebra.IsIntegral A S := Algebra.IsIntegral.trans R
-    PerfectoidCompletion S w p hw := by
-  intro R S alg tower fin inte
+    SwanObject.PerfectoidCompletionOver R ((monic_X_pow_sub_C a hm.ne').finite_adjoinRoot) w p hw := by
+  intro R
+  unfold SwanObject.PerfectoidCompletionOver
+  intro S alg tower fin inte
   exact perfectoid_subintegral_power (B := ↥S) hu (swan R) hm (j := IsScalarTower.toAlgHom A R S)
     (subintegral R) w hw
 

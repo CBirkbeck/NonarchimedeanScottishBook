@@ -66,7 +66,6 @@ private theorem prod_lt_bound {n : ℕ} (x : Fin n → B) {r : ℝ}
   exact (mul_le_mul_of_nonneg_left hb (norm_nonneg _)).trans_lt
     (mul_lt_mul_of_pos_right hj (prod_pos (fun _ _ ↦ hr)))
 
-set_option maxHeartbeats 800000 in
 theorem Grading.pow_finset (s : Finset I) (x : I → B) (hx : ∀ i, x i ∈ G.part i)
     (n : ℕ) (hn : 0 < n) : ‖(∑ i ∈ s, x i)^n‖ = ‖∑ i ∈ s, x i‖^n := by
   classical

@@ -56,7 +56,6 @@ theorem geometric_point {D : Type} [CommRing D] [Algebra K D] [Algebra L D]
   exact NormedAlgebra.norm_eq_spectralNorm K (Ideal.Quotient.mk m.asIdeal u)
 
 include hA hB in
-set_option maxHeartbeats 900000 in
 /-- It suffices to extend contractive geometric characters. -/
 theorem stage_le
     (h : ∀ x : A →ₐ[K] C, (∀ a, ‖x a‖ ≤ supSeminorm K a) →

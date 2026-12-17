@@ -15,7 +15,6 @@ variable
     {A B C : Chart}
 open Chart (Sheets sheet_open)
 
-set_option maxHeartbeats 900000 in
 theorem sheets_pull [IsStablyUniform A.R] [Algebra B.R A.R] [Algebra B.R C.R]
     {g : Hom B C} {l : Hom B A} (hg : g.IsFiniteEtale)
     (hg' : g.toRingHom = algebraMap B.R C.R) (hl' : l.toRingHom = algebraMap B.R A.R)

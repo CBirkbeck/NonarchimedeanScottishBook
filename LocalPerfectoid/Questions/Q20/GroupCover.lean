@@ -17,7 +17,6 @@ variable {A B : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     (G : Type) [Group G] [Fintype G] [MulSemiringAction G B] [SMulCommClass G A B]
     [Algebra.IsInvariant A B G]
 
-set_option maxHeartbeats 1200000 in
 theorem cover (hi : Injective (algebraMap A B)) {w : powerBoundedSubring A}
     {hw : IsPseudoUniformizer (w:A)} (H : PerfectoidCompletion B w p hw) :
     ∃ (P : Type) (_ : CommRing P) (_ : UniformSpace P) (_ : IsUniformAddGroup P)

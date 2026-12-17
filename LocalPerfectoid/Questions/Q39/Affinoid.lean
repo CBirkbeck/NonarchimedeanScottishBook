@@ -30,8 +30,6 @@ open scoped _root_.NormedField Valued
 variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
     {B : Type} [NormedCommRing B] [NormedAlgebra K B] [IsUltrametricDist B] [CompleteSpace B]
 
-set_option maxHeartbeats 550000
-set_option synthInstance.maxHeartbeats 55000
 
 /-- The valuation ring of any complete nontrivially normed ultrametric
 field satisfies the hypotheses of the finite presentation theorem. -/

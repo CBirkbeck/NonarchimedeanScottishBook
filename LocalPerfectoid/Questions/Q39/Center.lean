@@ -221,29 +221,59 @@ theorem regular_pi (I : Ideal R) (d : R) (hπ : IsUnit (π : B)) :
     (IsLocalization.nonZeroDivisors_le_comap (Submonoid.powers d) (Localization.Away d)
       (mem_nonZeroDivisors_of_injective (f := R.subtype) Subtype.val_injective hπ.mem_nonZeroDivisors))
 
-set_option maxHeartbeats 2000000 in
-/-- Every special-fibre prime of the blowup chart occurs as a center,
-including when its denominator is a zero divisor in the base. -/
-theorem point_surjective (hd : d ∈ I) (hR : IsOpen (R : Set B))
-    (hπ : IsPseudoUniformizer (π : B)) (hI : ∃ n : ℕ, π ^ n ∈ I)
-    (p : PrimeSpectrum (Ring I d)) (hp : algebraMap R (Ring I d) π ∈ p.asIdeal) :
-    ∃ x : domain I d, point hd x = p := by
-  have hn := regular_pi (π := π) I d hπ.isUnit
-  obtain ⟨x,hx⟩ := realize_prime (C := ↥(Ring I d)) hR hπ hn p hp
+omit [IsTopologicalRing B] in
+private theorem point_of_comparisons (hd : d ∈ I) (x : domain I d)
+    (p : PrimeSpectrum (Ring I d))
+    (hx : ∀ a b : R, ∀ z : Ring I d, algebraMap R (Ring I d) b * z = algebraMap R (Ring I d) a →
+      x.val.val.valuation b ≠ 0 → (x.val.val.valuation a < x.val.val.valuation b ↔ z ∈ p.asIdeal)) :
+    point hd x = p := by
+  apply PrimeSpectrum.ext
+  apply Ideal.ext
+  intro z
+  obtain ⟨n,a,_,e⟩ := (Ideal.mem_affineBlowup_iff hd).mp z.property
+  rw [mem_point_iff hd x z e]
+  have h := hx a (d^n) z (by rw [map_pow]; exact Subtype.ext e)
+    (by rw [Subring.coe_pow,map_pow]; exact pow_ne_zero _ x.property.1)
+  simpa only [Subring.coe_pow,map_pow] using h
+
+omit [IsTopologicalRing B] in
+private theorem point_of_realization (hd : d ∈ I) (hπ : IsUnit (π : B))
+    (hI : ∃ n : ℕ, π ^ n ∈ I)
+    (p : PrimeSpectrum (Ring I d)) (x : spa R)
+    (hx : ∀ a b : R, ∀ z : Ring I d, algebraMap R (Ring I d) b * z = algebraMap R (Ring I d) a →
+      x.val.valuation a ≤ x.val.valuation b ∧
+        (x.val.valuation b ≠ 0 → (x.val.valuation a < x.val.valuation b ↔ z ∈ p.asIdeal))) :
+    ∃ y : domain I d, point hd y = p := by
   have hle (a : R) (ha : a ∈ I) : x.val.valuation a ≤ x.val.valuation d := by
     obtain ⟨z,hz⟩ := divides hd ha
     exact (hx a d z hz.symm).1
   have h0 : x.val.valuation d ≠ 0 := by
     obtain ⟨n,hn⟩ := hI
-    exact ne_of_gt ((pos_iff_ne_zero.mpr (((hπ.isUnit.pow n).map x.val.valuation).ne_zero)).trans_le
+    exact ne_of_gt ((pos_iff_ne_zero.mpr (((hπ.pow n).map x.val.valuation).ne_zero)).trans_le
       (by simpa only [Subring.coe_pow] using hle _ hn))
-  refine ⟨⟨x,h0,hle⟩,PrimeSpectrum.ext ?_⟩
-  ext z
-  obtain ⟨n,a,_,e⟩ := (Ideal.mem_affineBlowup_iff hd).mp z.property
-  rw [mem_point_iff hd _ z e]
-  have h := (hx a (d^n) z (by rw [map_pow]; exact Subtype.ext e)).2
-    (by rw [Subring.coe_pow,map_pow]; exact pow_ne_zero _ h0)
-  simpa only [Subring.coe_pow,map_pow] using h
+  refine ⟨⟨x,h0,hle⟩,point_of_comparisons hd ⟨x,h0,hle⟩ p ?_⟩
+  exact fun a b z e ↦ (hx a b z e).2
+
+/-- Specializing the prime realization to a subalgebra of an arbitrary ambient ring
+keeps its intrinsic semiring and module structures in the comparison formulas. -/
+private theorem realize_subalgebra (hR : IsOpen (R : Set B))
+    (hπ : IsPseudoUniformizer (π : B)) {L : Type*} [CommRing L] [Algebra R L]
+    (C : Subalgebra R L) (hn : algebraMap R C π ∈ C⁰)
+    (p : PrimeSpectrum C) (hp : algebraMap R C π ∈ p.asIdeal) :
+    ∃ x : spa R, ∀ a b : R, ∀ z : C, algebraMap R C b * z = algebraMap R C a →
+      x.val.valuation a ≤ x.val.valuation b ∧
+        (x.val.valuation b ≠ 0 → (x.val.valuation a < x.val.valuation b ↔ z ∈ p.asIdeal)) :=
+  realize_prime (C := ↥C) hR hπ hn p hp
+
+/-- Every special-fibre prime of the blowup chart occurs as a center,
+including when its denominator is a zero divisor in the base. -/
+theorem point_surjective (hd : d ∈ I) (hR : IsOpen (R : Set B))
+    (hπ : IsPseudoUniformizer (π : B)) (hI : ∃ n : ℕ, π ^ n ∈ I)
+    (p : PrimeSpectrum (Ring I d)) (hp : algebraMap R (Ring I d) π ∈ p.asIdeal) :
+    ∃ x : domain I d, point hd x = p :=
+  (realize_subalgebra hR hπ (Ring I d)
+    (regular_pi (π := π) I d hπ.isUnit) p hp).elim
+    (point_of_realization hd hπ.isUnit hI p)
 
 theorem range_point (hd : d ∈ I) (hR : IsOpen (R : Set B))
     (hπ : IsPseudoUniformizer (π : B)) (hI : ∃ n : ℕ, π ^ n ∈ I) :

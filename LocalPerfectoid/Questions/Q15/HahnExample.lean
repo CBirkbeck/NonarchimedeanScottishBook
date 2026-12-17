@@ -11,7 +11,6 @@ namespace ScottishFifteen
 open TauCeti UniformSpace
 open scoped NormedField Valued
 
-set_option maxHeartbeats 1200000
 
 variable (p : ℕ) [hp : Fact p.Prime]
 

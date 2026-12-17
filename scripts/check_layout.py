@@ -48,6 +48,15 @@ def imports(text: str) -> list[str]:
 def no_imports(text: str) -> str:
     return re.sub(r'^(?:public\s+)?import[^\n]*(?:\n|$)', '', text, flags=re.M)
 
+def check_heartbeat_defaults(label: str, text: str) -> None:
+    """Keep Lean's defaults for elaboration and instance synthesis."""
+    if 'maxHeartbeats' not in text:
+        return
+    code = without_comments(text)
+    for match in re.finditer(r'\bset_option\s+(?:\w+\.)*maxHeartbeats\b', code):
+        line = code.count('\n', 0, match.start()) + 1
+        errors.append(f'{label}:{line}: remove the heartbeat override and simplify the proof')
+
 def namespace_before(text: str, name: str) -> str:
     code = without_comments(text)
     decl = re.search(r'^(?:noncomputable\s+)?(?:def|abbrev)\s+' + re.escape(name) + r'(?=\s|:|\()', code, re.M)
@@ -109,6 +118,10 @@ def structural_checks() -> tuple[int, int]:
     files = [ROOT / 'LocalPerfectoid.lean'] + sorted((ROOT / 'LocalPerfectoid').rglob('*.lean'))
     files = [p for p in files if not str(p.relative_to(ROOT)).startswith(excluded)]
     texts = {module(str(p.relative_to(ROOT))): p.read_text() for p in files}
+    for name, text in texts.items():
+        check_heartbeat_defaults(name, text)
+    check(not re.search(r'\bmaxHeartbeats\b', (ROOT / 'lakefile.toml').read_text()),
+          'lakefile.toml: keep Lean heartbeat defaults')
     project_predicates = set().union(*(proposition_names(s) for m, s in texts.items()
                                       if not m.endswith(('.Challenge', '.Solution'))))
     graph = {m: [i for i in imports(s) if i.startswith('LocalPerfectoid')] for m, s in texts.items()}
@@ -152,6 +165,7 @@ def structural_checks() -> tuple[int, int]:
         check((ROOT / e['new_path']).is_file(), f'Missing relocated source {e["new_path"]}')
         check(not (ROOT / e['old_path']).exists(), f'Stale duplicate source {e["old_path"]}')
     audit = (ROOT / 'Audit.lean').read_text()
+    check_heartbeat_defaults('Audit.lean', audit)
     check('import LocalPerfectoid' in audit and '(`LocalPerfectoid).isPrefixOf mn' in audit,
           'Audit must import the aggregate and audit declarations by LocalPerfectoid module origin')
     q7 = MANIFEST['questions']['7']; pin = (ROOT / 'LocalPerfectoid/Questions/Q07/REVISION').read_text().strip()
@@ -173,6 +187,10 @@ def relocation_checks(baseline: str) -> None:
             check(namespace_before(original, x['declaration']) == namespace_before(extracted, x['declaration']),
                   f'Changed namespace for {x["declaration"]}')
             retained = retained[:x['start']] + retained[x['end']:]
+        # Strip only the old standalone option lines, after using the original
+        # byte positions for extraction. Never strip settings from today's code.
+        retained = re.sub(r'^set_option (?:synthInstance\.)?maxHeartbeats [0-9]+(?: in)?\n',
+                          '', retained, flags=re.M)
         actual = (ROOT / e['new_path']).read_text()
         check(no_imports(retained) == no_imports(actual), f'Original non-import source changed: {e["old_path"]}')
     for path in MANIFEST['historical_log_paths']:
@@ -193,7 +211,7 @@ def main() -> int:
         return 1
     print(f'Layout OK: {modules} main-project modules; {questions} question Solution modules; Q07 is separate.')
     if args.check_relocation:
-        print(f'Relocation OK: {len(MANIFEST["original_modules"])} original modules retain their non-import source, with {len(MANIFEST["extracted_declarations"])} literal definition moves; historical logs unchanged.')
+        print(f'Relocation OK: {len(MANIFEST["original_modules"])} original modules checked after import moves and heartbeat removal, {len(MANIFEST["extracted_declarations"])} literal definition moves, historical logs unchanged.')
     return 0
 
 if __name__ == '__main__':

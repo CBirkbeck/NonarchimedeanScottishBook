@@ -12,7 +12,6 @@ namespace ScottishTwentyFive.Eventual.Varying
 open TauCeti TauCeti.Huber TauCeti.Perfectoid TauCeti.ValuationSpectrum Topology TopologicalSpace
 open Rigid CategoryTheory PreAdicSpace
 
-set_option maxHeartbeats 1800000
 
 /-- An open containing the entire nth projection of a path cylinder
 already contains the projection of a finite stage, without surjectivity

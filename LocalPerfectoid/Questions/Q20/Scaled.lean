@@ -55,7 +55,6 @@ theorem perfectoid_of_scaled (v : PseudoUniformizerRoots p A)
   exact congrArg (algebraMap (plus A B) B) hr
 
 include G h in
-set_option maxHeartbeats 1200000 in
 theorem scaled_of_evaluation (v : PseudoUniformizerRoots p A) (b : plus A B)
     (hs : SwanSeminormal B) (x : ι → P)
     {R : Type} [CommRing R] [Algebra B R] [Algebra.IsIntegral B R] [IsReduced R]

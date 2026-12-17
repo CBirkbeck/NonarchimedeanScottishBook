@@ -13,8 +13,6 @@ variable {A : Type} [CommRing A] (hs : SwanSeminormal A)
     (hf : ∀ (q : Ideal A) [q.IsPrime], PerfectField q.ResidueField)
 
 include hs hf in
-set_option maxHeartbeats 1500000 in
-set_option synthInstance.maxHeartbeats 250000 in
 /-- A single seminormal algebra splits the equation, with symmetric
 group acting on the labels and fixed ring exactly the given base. -/
 theorem symmetric {F : A[X]} (hF : F.Monic) :

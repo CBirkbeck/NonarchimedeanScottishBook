@@ -3,7 +3,6 @@ import LocalPerfectoid.Shared.AdicFibreResidue
 import LocalPerfectoid.Shared.StableDescent
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Support
 
-set_option maxHeartbeats 2000000
 noncomputable section
 
 namespace LocalPerfectoid.ScottishBook

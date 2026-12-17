@@ -12,7 +12,6 @@ noncomputable section
 namespace ScottishTwenty.Ordinary.Double
 open Function Topology Filter UniformSpace
 
-set_option maxHeartbeats 1000000
 
 variable {A K : Type} [NormedCommRing A] [NormedField K]
 

@@ -34,7 +34,6 @@ def matching (p : X →+* Z) (q : Y →+* Z) : Subring (X × Y) where
     change p (-x) = q (-y)
     rw [map_neg,h,map_neg]
 
-set_option maxHeartbeats 1000000 in
 /-- Effective descent of finite étale algebras, with the two comparison maps
 and the equalizer property of their common source. -/
 theorem glue (H : ExactSquare A B C D) (hp : UniversalPatching A B C D)

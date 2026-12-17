@@ -11,8 +11,6 @@ namespace ScottishTwenty.Critical
 
 open TauCeti TauCeti.Huber TauCeti.Perfectoid Polynomial SwanObject
 
-set_option maxHeartbeats 1500000
-set_option synthInstance.maxHeartbeats 160000
 
 variable {A B : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A] [T2Space A]

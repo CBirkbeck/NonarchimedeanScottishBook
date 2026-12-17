@@ -60,7 +60,6 @@ theorem frame_surjective (h : FiniteLocal L (Vectors p d n))
   exact (PreAdicSpace.comp_base_apply _ _ _).symm.trans
     (congrArg (fun f ↦ f.hom.base y) (Over.w b.hom))
 
-set_option maxHeartbeats 900000 in
 theorem frame_arrow (h : FiniteLocal L (Vectors p d (n+1))) (h' : FiniteLocal K (Vectors p d n))
     (f : L ⟶ K) (hf : HasLocalLifts f)
     (w : FullFrame L p d (n+1) (obj (standard S C)))

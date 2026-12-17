@@ -8,8 +8,6 @@ noncomputable section
 namespace ScottishTwenty.Critical
 open Function TauCeti TauCeti.Huber TauCeti.Perfectoid Topology UniformSpace Polynomial
 
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 260000
 
 
 

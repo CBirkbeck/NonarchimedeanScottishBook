@@ -158,7 +158,6 @@ section Comparison
 variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [IsHuberRing A] [CompleteSpace A] {n : ℕ}
 
-set_option maxHeartbeats 1200000 in
 /-- The algebraic graph quotient with closed ideal, even after adding
 redundant numerators, represents the original completed localization. -/
 theorem graph_comparison

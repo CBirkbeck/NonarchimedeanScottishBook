@@ -17,7 +17,6 @@ namespace LocalPerfectoid.PerfectPoly
 noncomputable section
 open TauCeti TauCeti.Huber TauCeti.Perfectoid Filter Topology AddMonoidAlgebra
 open scoped Pointwise
-set_option maxHeartbeats 950000
 
 variable (A M : Type*) [CommRing A] [AddCommMonoid M]
 

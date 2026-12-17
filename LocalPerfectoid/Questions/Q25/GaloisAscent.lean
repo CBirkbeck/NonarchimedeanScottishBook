@@ -77,7 +77,6 @@ theorem scalar_separation [IsTateRing B] (v : powerBoundedSubring K)
   rw [ht, AlgHom.coe_powerBoundedMap, AlgHom.coe_powerBoundedMap, Algebra.ofId_apply,
     C.commutes]
 
-set_option maxHeartbeats 1200000 in
 include hA hB hC in
 /-- The scalar field action gives ascent even if the group order
 is not invertible, and without any presentation of the integral ring. -/

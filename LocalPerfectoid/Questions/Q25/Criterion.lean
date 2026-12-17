@@ -53,7 +53,6 @@ variable {L : Type} [NontriviallyNormedField L] [IsUltrametricDist L] [CompleteS
     [NormedAlgebra K L] [FiniteDimensional K L] [IsGalois K L]
     [IsPerfectoidField p L]
 
-set_option maxHeartbeats 1200000 in
 include hf in
 /-- A presentation is only needed on a reduced iterate image after finite
 Galois extension. It plays no role in the statement of the test itself. -/

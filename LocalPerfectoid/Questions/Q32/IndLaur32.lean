@@ -220,7 +220,6 @@ section Cover
 variable [IsUltrametricDist K] {E : Type} [CommRing E] [UniformSpace E] [IsTopologicalRing E]
     [IsTateRing E] [IsUniformAddGroup E] [CompleteSpace E] [T2Space E]
 
-set_option maxHeartbeats 1100000 in
 /-- Laurent induction on a monic polynomial. At each branch where coefficient
 number n admits a lower bound a, test the lower coefficients against a
 common small threshold b. A negative chart gives a lower bound at a strictly

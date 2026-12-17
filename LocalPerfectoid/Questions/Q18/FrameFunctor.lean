@@ -13,8 +13,6 @@ open Site Successive
 variable {R : Type} [CommRing R] [UniformSpace R] [IsTopologicalRing R]
     [IsTateRing R] [IsStablyUniform R] {S : Pair R}
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 240000
 
 /-- All compatible frames as a presheaf of sets. -/
 def FrameFamily.presheaf (L : ℕ → AbSheaf (S := S)) (f : ∀ n, L (n+1) ⟶ L n) (p : ℕ) :

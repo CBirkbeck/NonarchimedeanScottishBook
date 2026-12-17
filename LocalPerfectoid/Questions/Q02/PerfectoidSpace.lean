@@ -43,7 +43,6 @@ def PerfectoidSpaceCounterexample (p : ℕ) [Fact p.Prime]
           (isRingOfIntegralElements_powerBoundedSubring A).isPowerBounded_of_mem
           P.le_powerBoundedSubring)
 
-set_option maxHeartbeats 1400000 in
 theorem SheafyCounterexampleOver.perfectoidSpace (h : SheafyCounterexampleOver p K) :
     PerfectoidSpaceCounterexample p K := by
   obtain ⟨A,r,d,ch,u,c,t,σ,hσ,hp,hu,hs,hsh,hplus,hn,hne,hcov⟩ := h

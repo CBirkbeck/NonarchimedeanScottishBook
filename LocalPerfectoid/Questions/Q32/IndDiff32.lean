@@ -17,7 +17,6 @@ noncomputable section
 namespace LocalPerfectoid.ScottishBook.IndDiff32
 open TauCeti.Huber Topology Filter
 open scoped Pointwise
-set_option maxHeartbeats 800000
 
 variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K]
     {E : Type} [CommRing E] [TopologicalSpace E]

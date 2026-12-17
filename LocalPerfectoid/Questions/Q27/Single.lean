@@ -9,8 +9,6 @@ noncomputable section
 namespace ScottishTwentySeven
 open ScottishTwenty.Shell Filter Topology
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 240000
 
 variable (K : Type) [NontriviallyNormedField K]
   (E : ℕ → Type) [∀ i, NormedCommRing (E i)] [∀ i, NormOneClass (E i)]

@@ -16,7 +16,6 @@ u and Yu are topologically nilpotent. Their products with
 namespace LocalPerfectoid.NonTate
 noncomputable section
 open HahnSeries LocalPerfectoid.Maximal TauCeti.Huber TauCeti.ValuationSpectrum
-set_option maxHeartbeats 900000
 
 def x : A := ⟨single 1 1,mem_single (by
   rw [map_one,mul_one]

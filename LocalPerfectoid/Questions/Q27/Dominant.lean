@@ -10,8 +10,6 @@ noncomputable section
 namespace ScottishTwentySeven
 open Filter Topology IsUltrametricDist TauCeti TauCeti.Huber
 
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 240000
 
 variable (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   (E : ℕ → Type) [∀ i, NormedCommRing (E i)] [∀ i, NormOneClass (E i)]

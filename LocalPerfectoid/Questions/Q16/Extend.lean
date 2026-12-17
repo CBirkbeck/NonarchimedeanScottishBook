@@ -75,7 +75,6 @@ variable (p) (F : Type) [NontriviallyNormedField F] [IsUltrametricDist F] [Compl
     [CharP F p] [IsPerfectoidField p F] (q : X ⟶ profinite p F K)
     {I : Sys} {T : Set ℕ}
 
-set_option maxHeartbeats 800000 in
 theorem extend_pair (hI : SupportIdeal I) (hT : T ∈ orth (orth I))
     (hq : ∀ x, coord p F q x ∈ piece T)
     (r : X ⟶ A) (s : X ⟶ B) (f : Z ⟶ A) (g : Z ⟶ B)

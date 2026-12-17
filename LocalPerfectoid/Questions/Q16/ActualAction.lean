@@ -17,8 +17,6 @@ namespace ScottishSixteen.Support.Perf.Space
 open CategoryTheory Limits TauCeti TauCeti.Perfectoid ScottishSixteen.Twisted
 open Orbit
 
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 300000
 
 local notation "G" => Multiplicative (ZMod 2)
 variable (p : ℕ) [Fact p.Prime]

@@ -10,8 +10,6 @@ noncomputable section
 namespace ScottishTwentySeven
 open TauCeti TauCeti.Huber Topology Filter
 open scoped ScottishThirtyNine.Charts.Integral
-set_option maxHeartbeats 1800000
-set_option synthInstance.maxHeartbeats 500000
 
 variable (K A : Type) [NontriviallyNormedField K] [NormedCommRing A]
   [IsUltrametricDist A] [CompleteSpace A] [NormedAlgebra K A] [IsTateRing A]

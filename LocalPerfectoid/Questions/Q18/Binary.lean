@@ -56,7 +56,6 @@ theorem binary_ext (hx : isSheafy X) [IsOpenImmersion a] [IsOpenImmersion b]
     · exact hr
     · exact hl
 
-set_option maxHeartbeats 1000000 in
 theorem Overlap.glue (hx : isSheafy X) [IsOpenImmersion a] [IsOpenImmersion b]
     [IsOpenImmersion u] (H : Overlap a b u v)
     (hcov : Set.range a.base ∪ Set.range b.base = Set.univ)
@@ -128,7 +127,6 @@ theorem range_factor {Z : PreAdicSpace.{0}} (f : X ⟶ Y) (g : Y ⟶ Z)
     Set.range f.base = g.base ⁻¹' Set.range (f ≫ g).base := by
   rw [range_comp,Set.preimage_image_eq _ g.isOpenEmbedding.injective]
 
-set_option maxHeartbeats 1000000 in
 theorem Overlap.open_map (hx : isSheafy X) (hy : isSheafy Y)
     [IsOpenImmersion a] [IsOpenImmersion b] [IsOpenImmersion c] [IsOpenImmersion d]
     [IsOpenImmersion u] (H : Overlap a b u v) (G : Overlap c d u v)

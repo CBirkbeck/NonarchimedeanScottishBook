@@ -36,7 +36,6 @@ theorem problem32_polyradius {B : Type} [NormedCommRing B] [NormedAlgebra K B]
 variable (R : Type) [CommRing R] [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R]
   [IsTateRing R] [CompleteSpace R] [T2Space R]
 
-set_option maxHeartbeats 1000000 in
 /-- The strictification criterion. A single continuous linear splitting
 into a strict tensor product gives sheafiness on every rational chart
 downstairs. There need be no map from the upstairs field K to R. -/

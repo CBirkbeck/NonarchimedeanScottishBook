@@ -43,7 +43,6 @@ theorem y_reduced : IsReduced (Y π) := by
   exact ⟨m*d,by rw [pow_mul,hd]⟩
 
 include hπ hf in
-set_option maxHeartbeats 1400000 in
 /-- For any strict presentation the two criteria transfer to the same
 endomorphism on the reduced geometric fibre. They differ only by the
 uniformity of the error bound. -/

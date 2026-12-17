@@ -39,9 +39,10 @@ variable {B : Type} [CommRing B] {R : Subring B} {π : R} {i : Model π}
     [TopologicalSpace B] [IsTopologicalRing B] [IsTateRing B]
     (hπ : IsPseudoUniformizer (π : B)) (ho : IsOpen (R : Set B))
 
+private theorem addEquiv_sub {A D : Type*} [AddGroup A] [AddGroup D]
+    (e : A ≃+ D) (x y : A) : e (x - y) = e x - e y := map_sub e x y
+
 include hπ ho in
-set_option synthInstance.maxHeartbeats 150000 in
-set_option maxHeartbeats 1000000 in
 theorem test_iff_arrays (N j : ℕ) :
     Test π N j ↔ Thick.ArrayTest π N j := by
   have hn : N+1 ≠ 0 := Nat.succ_ne_zero _
@@ -53,7 +54,7 @@ theorem test_iff_arrays (N j : ℕ) :
     · intro z
       obtain ⟨r,hr⟩ := hz i (equiv hf hπ ho hn 0 z)
       refine ⟨r,(dies_iff_pull hf hπ ho hn _).mp ?_⟩
-      rw [map_sub (equiv hf hπ ho hn 0),equiv_smul,equiv_constant]
+      rw [addEquiv_sub (equiv hf hπ ho hn 0),equiv_smul,equiv_constant]
       exact hr
     intro k z
     refine (dies_iff_pull hf hπ ho hn _).mp ?_
@@ -66,7 +67,7 @@ theorem test_iff_arrays (N j : ℕ) :
     obtain ⟨x,rfl⟩ := (equiv hf hπ ho hn 0).surjective z
     obtain ⟨r,hr⟩ := (h f (by unfold Admissible; rw [hf]; exact i.adm)).1 x
     refine ⟨r,?_⟩
-    rw [← equiv_smul,← equiv_constant hf hπ ho hn,← map_sub (equiv hf hπ ho hn 0)]
+    rw [← equiv_smul,← equiv_constant hf hπ ho hn,← addEquiv_sub (equiv hf hπ ho hn 0)]
     exact (dies_iff_pull hf hπ ho hn _).mpr hr
   intro k i z
   obtain ⟨α,ha,he,f,hf⟩ := generators i

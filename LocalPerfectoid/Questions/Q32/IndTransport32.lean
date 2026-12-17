@@ -31,7 +31,6 @@ theorem Desc32.Tower.cont {b : T →+* U} {t : T →+* D} [TopologicalSpace T]
 
 namespace Ind32
 
-set_option maxHeartbeats 1200000
 omit [UniformSpace D] [IsTopologicalRing D] [IsTateRing D] in
 theorem reindex_inj (e : S ≃+* T) (t : T →+* D) (J : Ideal T)
     (h : letI := (t.comp e.toRingHom).toAlgebra

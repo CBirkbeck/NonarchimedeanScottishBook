@@ -9,7 +9,6 @@ namespace ScottishTwenty.Shell
 open TauCeti TauCeti.Huber TauCeti.Perfectoid
 open ScottishNine.Laurent Topology
 
-set_option maxHeartbeats 1200000
 
 variable {A : Type} [NormedCommRing A] [CompleteSpace A] [IsTateRing A]
     (p : ℕ) [Fact p.Prime] [IsPerfectoidTateRing p A]

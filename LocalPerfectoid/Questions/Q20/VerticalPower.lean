@@ -18,8 +18,6 @@ noncomputable section
 namespace ScottishTwenty.Ordinary
 open TauCeti TauCeti.Huber TauCeti.Perfectoid
 
-set_option maxHeartbeats 1500000
-set_option synthInstance.maxHeartbeats 300000
 
 variable (p : ℕ) [hp : Fact p.Prime] {A : Type} [CommRing A] [UniformSpace A]
     [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A]

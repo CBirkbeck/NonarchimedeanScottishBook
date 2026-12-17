@@ -26,8 +26,6 @@ attribute [local instance] Affinoid.topology Affinoid.module Affinoid.uniformGro
 
 local instance (i : ℕ) : IsUniform (B i).obj := IsStablyUniform.isUniform
 
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 350000
 
 variable {A : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [IsHuberRing A] [IsUniform A] [CompleteSpace A] [T2Space A]

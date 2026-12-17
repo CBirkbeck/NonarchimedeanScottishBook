@@ -24,8 +24,6 @@ open scoped nonZeroDivisors
 
 variable {K A : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   [CommRing A] [Algebra K A] (hA : IsAffinoidAlgebra K A)
-set_option maxHeartbeats 1400000
-set_option synthInstance.maxHeartbeats 120000
 
 include hA in
 theorem domain_spectrum [IsDomain A] :

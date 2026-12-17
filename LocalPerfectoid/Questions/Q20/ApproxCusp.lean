@@ -13,7 +13,6 @@ noncomputable section
 namespace ScottishTwenty.Shell
 open TauCeti TauCeti.Huber TauCeti.Perfectoid IsUltrametricDist
 
-set_option maxHeartbeats 1700000
 
 private lemma square_change {R : Type} [NormedCommRing R] [IsUltrametricDist R]
     {x y a : R} {r D : ℝ} (hr : r ≤ 1) (hD : 1 ≤ D)

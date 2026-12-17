@@ -166,7 +166,6 @@ theorem descend_frobenius (R : Type) [CommRing R] [IsIntegralPerfectoid p R]
       (by rw [pow_one];exact (dvd_pow_self v hp.out.ne_zero).trans hd) (hm y y.property)
     exact ⟨c,t*b,hi (by rw [map_sub,map_pow,hc]; exact eq.symm)⟩
 
-set_option maxHeartbeats 1600000 in
 private theorem generic_fibre (R : Type) [CommRing R] [IsIntegralPerfectoid p R]
     [Algebra R S] [Algebra.IsIntegral R S] (hs : SwanSeminormal S)
     {π ρ : R} (hd : π^p ∣ (p:R)) (hw : ρ^p = π) (hpπ : (p:R) ∣ π^p)

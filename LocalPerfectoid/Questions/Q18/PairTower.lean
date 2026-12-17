@@ -18,7 +18,6 @@ variable {A : Type} [CommRing A] [UniformSpace A] [IsTopologicalRing A] [IsUnifo
     (ρ : Aut (geometricFibre x) →* GL (Fin d) ℤ_[p])
     (hc : ∀ i j, Continuous (fun g ↦ ρ g i j))
 
-set_option maxHeartbeats 1400000
 
 theorem onto_base (i : ℕ) :
     Function.Surjective ((realize S hS).obj (stage x ρ hc i)).hom.hom.base := by

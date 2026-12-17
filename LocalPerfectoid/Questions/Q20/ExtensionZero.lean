@@ -115,8 +115,6 @@ end Glue
 
 section Laurent
 
-set_option maxHeartbeats 5200000
-set_option synthInstance.maxHeartbeats 360000
 
 variable (p : ℕ) [Fact p.Prime] {A : Type} [CommRing A] [UniformSpace A]
     [IsUniformAddGroup A] [IsTopologicalRing A] [CompleteSpace A] [T2Space A]

@@ -14,7 +14,6 @@ noncomputable section
 namespace ScottishFifteen
 open TauCeti Metric UniformSpace IsUltrametricDist Filter Topology
 open scoped NormedField Valued
-set_option maxHeartbeats 1200000
 
 variable {K V : Type} [NontriviallyNormedField K]
     [CommRing V] (ι : V →+* K) (a : ℕ → V)

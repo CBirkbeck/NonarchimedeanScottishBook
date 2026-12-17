@@ -10,8 +10,6 @@ namespace ScottishTwenty.Purity
 open TauCeti TauCeti.Huber TauCeti.Perfectoid Function TensorProduct Shell.OpenTensor Topology
 open scoped nonZeroDivisors
 
-set_option maxHeartbeats 2000000
-set_option synthInstance.maxHeartbeats 240000
 
 variable {p : ℕ} [hp : Fact p.Prime]
     {A B S : Type} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]

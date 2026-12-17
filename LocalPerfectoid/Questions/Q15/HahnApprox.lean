@@ -13,7 +13,6 @@ namespace ScottishFifteen.Hahn
 
 open Metric TauCeti IsUltrametricDist
 
-set_option maxHeartbeats 1000000
 
 theorem perfect_of_approx (p : ℕ) [hp : Fact p.Prime]
     (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CharP K p]

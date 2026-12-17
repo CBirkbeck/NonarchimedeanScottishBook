@@ -12,7 +12,6 @@ module. Modules are selected by origin, independently of declaration names.
 
 open Lean Elab Command
 
-set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]

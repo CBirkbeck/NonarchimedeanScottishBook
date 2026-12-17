@@ -54,7 +54,6 @@ theorem Overlap.transfer (h : Overlap f j) {i : A →+* T} (h' : Overlap f i) :
   have ex : l (k x) = x := DFunLike.congr_fun e₂ x
   exact ex ▸ hx.map_of_isTateRing hl.continuousAt
 
-set_option maxHeartbeats 1200000 in
 theorem canonical_overlap [IsTopologicalRing A] (f : A) (P : PairOfDefinition A)
     (S : Type) [CommRing S] [Algebra A S] [IsLocalization.Away (1*f) S]
     (hden : P.HasDenominatorPower ({f*f,f,1}:Finset A) (1*f) S) :

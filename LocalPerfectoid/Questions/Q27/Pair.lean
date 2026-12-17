@@ -14,8 +14,6 @@ namespace ScottishTwentySeven.Pair
 open TauCeti TauCeti.Huber MvPowerSeries ScottishTwenty ScottishTwenty.Ordinary
 open IsUltrametricDist
 
-set_option maxHeartbeats 1000000
-set_option synthInstance.maxHeartbeats 240000
 
 variable (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K]
 

@@ -11,8 +11,6 @@ noncomputable section
 namespace ScottishTwenty.Shell
 open SwanObject Function TauCeti TauCeti.Huber TauCeti.Perfectoid Topology UniformSpace Polynomial
 
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 260000
 
 variable (p : ℕ) [hp : Fact p.Prime] {A : Type} [CommRing A] [UniformSpace A]
     [IsUniformAddGroup A] [IsTopologicalRing A] [IsTateRing A]
@@ -46,7 +44,7 @@ theorem in_char_p (h : (p:A) = 0) (B : Type) [CommRing B] [Algebra A B] [Algebra
   cases subsingleton_or_nontrivial A with
   | inl hA =>
     have h0 : (0:D) = 1 := by
-      simpa using congrArg (algebraMap A D) (Subsingleton.elim 0 1)
+      simpa only [map_zero, map_one] using congrArg (algebraMap A D) (Subsingleton.elim 0 1)
     have := subsingleton_of_zero_eq_one h0
     obtain ⟨v,hv,hd,_⟩ := IsPerfectoidTateRing.exists_pseudoUniformizer (R := A) (p := p)
     apply completion_of_surjective D w hw v hv hd

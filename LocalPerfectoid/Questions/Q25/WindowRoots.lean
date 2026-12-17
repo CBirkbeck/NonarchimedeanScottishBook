@@ -15,7 +15,6 @@ open Function Topology TopologicalSpace CategoryTheory PreAdicSpace UniformSpace
 open ScottishBook.Question26 LocalPerfectoid.Sparse LocalPerfectoid.ScottishBook.Step
 open Huber.PairOfDefinition Model Local Opposite Varying
 
-set_option maxHeartbeats 1800000
 
 variable {X : PreAdicSpace.{0}} {F : X ⟶ X} {p : ℕ}
 

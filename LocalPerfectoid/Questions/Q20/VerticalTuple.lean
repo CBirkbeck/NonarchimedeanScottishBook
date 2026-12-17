@@ -54,10 +54,17 @@ def fixedToTuple (A : Type) [CommRing A] [Algebra A P] [SMulCommClass G A P]
     map_one' := rfl
     map_zero' := rfl }
 
+private theorem map_congruence {D E : Type} [CommRing D] [CommRing E]
+    (φ : D →+* E) (p : ℕ) (z u : D)
+    (h : z-u^p ∈ (Ideal.span {(p : D)}).radical) :
+    φ z - (φ u)^p ∈ (Ideal.span {(p : E)}).radical := by
+  obtain ⟨m,hm⟩ := h
+  have heq := map_dvd φ (Ideal.mem_span_singleton.mp hm)
+  rw [map_natCast,map_pow,map_sub,map_pow] at heq
+  exact ⟨m,Ideal.mem_span_singleton.mpr heq⟩
+
 variable (p : ℕ) [hp : Fact p.Prime] [Fintype Λ]
 
-set_option maxHeartbeats 800000 in
-set_option synthInstance.maxHeartbeats 180000 in
 theorem vertical_of_roots
     (hroot : ∀ b : P, ∃ y : P, (p:P) ∣ b-y^p)
     (hS : ∀ J : Ideal P, J.IsRadical → SwanSeminormal (P ⧸ J))
@@ -69,11 +76,7 @@ theorem vertical_of_roots
   obtain ⟨b,hb,he⟩ := orbit_root G p (collision_root p hroot hS t) z.val z.property
   let u : U := ⟨b,hb⟩
   let φ : U →+* tuples A G t := fixedToTuple A ht
-  have h := fixed_radical G p (z-u^p) he
-  obtain ⟨m,hm⟩ := h
-  have heq := map_dvd φ (Ideal.mem_span_singleton.mp hm)
-  rw [map_natCast,map_pow,map_sub,map_pow] at heq
-  exact ⟨φ u,m,Ideal.mem_span_singleton.mpr heq⟩
+  exact ⟨φ u,map_congruence φ p z u (fixed_radical G p (z-u^p) he)⟩
 
 variable [UniformSpace P] [IsUniformAddGroup P] [IsTopologicalRing P]
     [IsTateRing P] [CompleteSpace P] [T2Space P] [IsPerfectoidTateRing p P]

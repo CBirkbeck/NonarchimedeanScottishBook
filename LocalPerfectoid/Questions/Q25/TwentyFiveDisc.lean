@@ -15,7 +15,6 @@ transition z ↦ z^p - c z arising in Problem 21.
 
 @[expose] public section
 noncomputable section
-set_option maxHeartbeats 200000
 namespace ScottishTwentyFive.Disc
 open TauCeti.Huber TauCeti.Perfectoid TauCeti.MvPowerSeries
 open _root_.MvPowerSeries

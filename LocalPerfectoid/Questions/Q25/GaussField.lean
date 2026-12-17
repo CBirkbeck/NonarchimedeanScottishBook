@@ -36,7 +36,6 @@ theorem gauss_scalar (x : F) : ∃ a : C, ‖a‖ = ‖x‖ := by
   rw [H,← he,norm_div,norm_div,hi,hj,norm_algebraMap_gaussFractionField,
     norm_algebraMap_gaussFractionField]
 
-set_option synthInstance.maxHeartbeats 80000 in
 /-- Rational functions are dense, with polynomial denominators of norm exactly one. -/
 theorem gauss_field :
     ∃ φ : MvPolynomial (Fin n) C →+* F, (∀ f d, ‖f.coeff d‖ ≤ ‖φ f‖) ∧
@@ -81,7 +80,7 @@ theorem gauss_field :
   refine ⟨d,v,(hφ _).trans hn,?_⟩
   have H : φ d * x - φ v = g (u*b) * (x - (y : F)) +
       (g (u*a - j v) - g (u*b - j d) * x) := by
-    rw [mul_sub,he',map_sub g (u*a) (j v),map_sub g (u*b) (j d)]
+    rw [mul_sub,he',g.map_sub (u*a) (j v),g.map_sub (u*b) (j d)]
     change g (j d) * x - g (j v) = _
     ring
   rw [H,sub_eq_add_neg (g (u*a - j v))]

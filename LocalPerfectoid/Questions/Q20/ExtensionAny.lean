@@ -21,8 +21,6 @@ variable {p : ℕ} [hp : Fact p.Prime] {A B D G : Type}
     {w : powerBoundedSubring A}
 local notation "C" => FixedPoints.subalgebra A B H
 
-set_option maxHeartbeats 1400000 in
-set_option synthInstance.maxHeartbeats 180000 in
 theorem reduce_any [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B]
     [Algebra.IsInvariant A B G]
     (hi : Injective (algebraMap A B)) (hs : SwanSeminormal B)
@@ -57,8 +55,6 @@ theorem reduce_any [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B]
   exact reduce_to_subgroup_any H hs hk (integral_intermediate G he (K := K) hke.isEmbedding)
     hke.injective f hH w hw
 
-set_option maxHeartbeats 1400000 in
-set_option synthInstance.maxHeartbeats 180000 in
 /-- Perfectoid completion for invariants under a finite extension of groups follows
 from the assertions for its normal subgroup and quotient. -/
 theorem extension_any [H.Normal] (hH : SolvedAny p H) (hQ : SolvedAny p (G ⧸ H)) : SolvedAny p G := by

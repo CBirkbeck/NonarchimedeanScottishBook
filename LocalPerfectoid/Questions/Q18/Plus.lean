@@ -100,7 +100,6 @@ abbrev SpaceLimit :=
   {w : ∀ i, spa (S i).plus | ∀ i j (h : i ≤ j),
     spaComap (σ i j h) (hi i j h).continuous _ _ (hs i j h) (w j) = w i}
 
-set_option maxHeartbeats 1000000 in
 /-- Arbitrary compatible plus rings, including integral closures of a
 chosen base plus ring. The homeomorphism identifies rational opens
 with pullbacks of finite-level rational opens. -/

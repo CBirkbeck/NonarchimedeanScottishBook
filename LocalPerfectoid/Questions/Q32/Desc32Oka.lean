@@ -29,7 +29,6 @@ private theorem mem_map_iff (J : Ideal T) (y : C) :
   rw [Ideal.subtype_rTensor_range, Ideal.smul_top_eq_map]
   rfl
 
-set_option maxHeartbeats 800000 in
 theorem tensor_colon (J : Ideal T) (a : T)
     (hs : Function.Injective ((J ⊔ Ideal.span {a}).subtype.rTensor C))
     (hc : Function.Injective ((J.colon (Ideal.span {a})).subtype.rTensor C)) :

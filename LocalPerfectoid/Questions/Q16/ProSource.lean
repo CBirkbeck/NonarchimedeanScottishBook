@@ -12,7 +12,6 @@ open TauCeti CategoryTheory Limits Site ScottishSixteen.Twisted ScottishSixteen.
 
 variable {p : ℕ} [Fact p.Prime] {X : Aff p}
 
-set_option maxHeartbeats 500000 in
 theorem open_iff {Z : AdicSpace.{0}} (i j : X.space ⟶ Z)
     (hi : PreAdicSpace.IsOpenImmersion i.hom) (T : Aff p) (a b : T ⟶ X) :
     pMap p a ≫ (pSpace p).map i = pMap p b ≫ (pSpace p).map j ↔

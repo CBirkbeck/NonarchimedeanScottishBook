@@ -38,7 +38,6 @@ abbrev inclusion : Objects A ⥤ Etale (base S hS) :=
   (etaleObjects _).lift (realize S hS)
     (fun U ↦ IsEtaleLocalDescription.of_isFiniteEtale (finite S hS U))
 
-set_option maxHeartbeats 900000
 
 theorem over_square {X Y Z : Objects A} (f : X ⟶ Z) (g : Y ⟶ Z)
     {U : Etale (base S hS)} (a : U ⟶ (inclusion S hS).obj X) (b : U ⟶ (inclusion S hS).obj Y)

@@ -30,7 +30,6 @@ def RingLift {S T U W : Chart} (r : Hom S T) (g : Hom S U) (i : Hom T W)
     a.comp r.toRingHom = b.comp g.toRingHom → ∃ l : W.R →+* E,
       l.comp i.toRingHom = a ∧ l.comp j.toRingHom = b
 
-set_option maxHeartbeats 900000 in
 /-- Base change along a finite étale pair over a stably uniform chart.
 The square is a pullback in the ambient category of adic spaces. -/
 theorem pull_full {S T U : Chart} [IsStablyUniform T.R] (r : Hom S T) (g : Hom S U)

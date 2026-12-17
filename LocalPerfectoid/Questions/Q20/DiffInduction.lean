@@ -66,7 +66,6 @@ private theorem cutoff_square [DecidableEq G] (y : G → T) (U : Finset G) (ho :
   exact (K).add_mem (h t ht _ (piece _ _)) (h s hs _ (piece _ _))
 
 include D hn in
-set_option maxHeartbeats 750000 in
 /-- The test uses one ideal for each element of the group. No freeness,
 finiteness of the module, or solvability hypothesis is needed. -/
 theorem roots_iff : (∀ x : T, Good p (p:T) x) ↔ Saturated p G T := by
