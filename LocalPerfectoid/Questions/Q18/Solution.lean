@@ -21,6 +21,7 @@ public import LocalPerfectoid.Questions.Q18.Arbitrary
 public import LocalPerfectoid.Questions.Q18.QuotientReduction
 public import LocalPerfectoid.Questions.Q18.Varying
 public import LocalPerfectoid.Questions.Q18.CofinalQuotient
+public import LocalPerfectoid.Questions.Q18.CompletedFrames
 public import LocalPerfectoid.Questions.Q18.AnyPrime
 public import LocalPerfectoid.Questions.Q18.EighteenTower
 public import LocalPerfectoid.Questions.Q18.EighteenMain

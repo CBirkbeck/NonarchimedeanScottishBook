@@ -592,6 +592,21 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishEighteen.Affinoid.Site.Quot.cokernel_surjective
 #print axioms ScottishEighteen.Affinoid.variable_reduction_of_quotient
 #print axioms ScottishEighteen.Affinoid.cofinal_quotient_frame_tower
+#print axioms ScottishEighteen.Affinoid.frameFamilies
+#print axioms ScottishEighteen.Affinoid.frameFamilies_natural
+#print axioms ScottishEighteen.Affinoid.FrameFamily.isSheaf
+#print axioms ScottishEighteen.Affinoid.frameFamiliesSheafIso
+#print axioms ScottishEighteen.Affinoid.Successive.unique_total
+#print axioms ScottishEighteen.Affinoid.Successive.totalEquiv
+#print axioms ScottishEighteen.Affinoid.Successive.cone_adic
+#print axioms ScottishEighteen.Affinoid.Successive.cone_ext
+#print axioms ScottishEighteen.Affinoid.Successive.perfectoid_lift
+#print axioms ScottishEighteen.Affinoid.Successive.etale_lift
+#print axioms ScottishEighteen.Affinoid.adicAll
+#print axioms ScottishEighteen.Affinoid.adicAll_natural
+#print axioms ScottishEighteen.Affinoid.adicAllIso
+#print axioms ScottishEighteen.Affinoid.perfectoid_total
+#print axioms ScottishEighteen.Affinoid.completed_frames
 #print axioms ScottishTwenty.Collision.AlgebraicApproximation.fixed
 #print axioms ScottishTwenty.Kummer.data_of_integral
 #print axioms ScottishTwenty.Kummer.data_of_perfectoid
@@ -2056,3 +2071,6 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishTwentySeven.unbounded_integral
 #print axioms LocalPerfectoid.ScottishBook.problem27
 #print axioms ScottishBook.Question27.solution
+
+#print axioms ScottishEighteen.Analytic.continuous_of_levels
+#print axioms ScottishEighteen.Analytic.limitPair_lift

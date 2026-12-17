@@ -218,6 +218,8 @@ The [sharp principal-ideal estimate](notes/Problem20Tame.md) gives $h^q\equiv t_
 
 ## 18. Traces in a tower
 
+[The completed frame theorem](LocalPerfectoid/Questions/Q18/CompletedFrames.lean) identifies maps over the base into the completed adic tower with compatible full frames, naturally on every small analytic étale test, when the completed pair is sheafy. The trace test supplies this sheafiness and a perfectoid coordinate ring. [The universal property](LocalPerfectoid/Questions/Q18/Universal.lean) also holds for compatible maps from any perfectoid space. See the [proof](notes/Problem18Adic.md#representing-compatible-frames-on-the-entire-analytic-étale-site).
+
 [The varying-rank frame theorem](LocalPerfectoid/Questions/Q18/CofinalQuotient.lean) constructs the finite étale frame tower, its natural equivalences on all tests and the trace test on the completed union. It starts with the sheaf cokernel conditions and finite free local trivializations at arbitrarily high levels through each point. Neither the ranks nor the chosen levels have to be constant. The total space convention here is the tower of full frames.
 
 [The sheaf quotient theorem](LocalPerfectoid/Questions/Q18/QuotientReduction.lean) starts with locally constant finite free levels of fixed rank and the actual cokernel of $p^{n+1}$ on level $n+1$ as level $n$. [The transition theorem](LocalPerfectoid/Questions/Q18/TransitionTest.lean) proves equivalence with epimorphic transitions and with simultaneous local trivializations in which the maps are coefficient reduction.

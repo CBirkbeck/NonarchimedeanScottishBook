@@ -164,3 +164,29 @@ The presheaf `RankFrame` uses a sequence of sections. On any rank d test the fir
 The key preliminary lemma `Site.Quot.cokernel_surjective` proves local surjectivity of any sheaf cokernel in this small-valued category, with no local finiteness assumed on either object. Sheafifying the section quotient gives a larger universe of coefficients. The **kernel of the quotient map** embeds sectionwise into the enlarged target, so this kernel descends to the small category. The given normal epimorphism factors through that small subobject, which must then be the whole target. The quotient map vanishes, proving local surjectivity.
 
 Write the transition as f from L to K, with modulus m = p^(n+1). The next transition ensures pm kills L. Thus multiplication by p on L factors through f by its cokernel universal property. In particular ker(f) is killed by p. In any free trivialization of L the p-torsion consists of multiples of m, hence the actual kernel on sections coincides with the kernel of ordinary coefficient reduction. This holds on every further test. To see that f is surjective on sections of the trivializing chart, take local lifts, reduce their coordinates and lift the reduced coordinates by a fixed set-theoretic section. The normalized lifts agree on overlaps and therefore glue. This identifies sections of K over the whole chart with the expected locally constant functions. It gives compatible trivializations on that chart and realizes f as the standard reduction. Descending finitely many levels from a cofinal trivialization completes the argument. Theorem `variable_reduction_of_quotient` supplies the sole hypothesis of `variable_frame_tower`.
+
+## Representing compatible frames on the entire analytic étale site
+
+For a complete Hausdorff stably uniform Tate pair $S$ and prime $p$, use the full frames of the finite levels of the local system. The ranks may vary locally. The input to [completed_frames](../LocalPerfectoid/Questions/Q18/CompletedFrames.lean) consists of the coefficient sheaves, their reduction maps with the sheaf cokernel condition, and finite free trivializations at cofinally many levels through each point. The finite-level theorem already constructs a tower $X_i$ of finite étale covers and the completed pair $T$. Write $X=\operatorname{Spa}(S)$ and $Y=\operatorname{Spa}(T)$.
+
+For every object $U$ of the small analytic étale site, let $\mathcal F(U)$ be the set of sequences of frames on $U$ compatible under coefficient reduction. Let $\mathcal C(U)$ be the set of compatible maps $U\to X_i$ over $X$. The sheaf $\mathcal F$ is obtained by gluing each frame separately and using separatedness to descend the equations. Naturality and transition compatibility of the finite-level equivalences give an [isomorphism of sheaves](../LocalPerfectoid/Questions/Q18/FrameFunctor.lean) $\mathcal C\simeq\mathcal F$. Induction on the upper index shows that the equations for successive arrows imply those for every transition.
+
+Whenever $T$ is sheafy, the canonical projections induce a natural bijection
+$$
+\operatorname{Hom}_X(U,Y)\ \simeq\ \mathcal C(U).
+$$
+In particular the trace criterion supplies such a target, with a perfectoid coordinate ring. The representing adic space need not itself be an object of the small site.
+
+### The completed pair
+
+A compatible system of maps from the finite pairs to a complete Hausdorff uniform Huber pair $D$ extends uniquely to $T$. On the algebraic direct limit the maps send the union of the power-bounded lattices into $D^\circ$. Uniformity of $D$ gives a common bound. The image of a pseudo-uniformizer at the initial level is topologically nilpotent, so its powers carry the common bound into any prescribed neighbourhood of zero. This proves continuity for the actual direct-limit topology. Elements of the plus ring of the algebraic union come from finite plus rings. Tau Ceti's [completion property for pairs](../LocalPerfectoid/Questions/Q18/PairLift.lean) now applies. The [relative equivalence](../LocalPerfectoid/Questions/Q18/TotalEquiv.lean) imposes the triangle over $S$ by testing at the zeroth stage. None of these assertions requires sheafiness of $T$.
+
+### Global adic morphisms
+
+Assume $T$ is sheafy. On a complete uniform sheafy affinoid test, Huber's bijection translates the result for pairs into the [adic lifting property](../LocalPerfectoid/Questions/Q18/ConeAdic.lean). Two maps from **any sheafy pre-adic space** into $Y$ which agree after every projection agree globally. Indeed, composition on global sections restricts the two continuous homomorphisms from the coordinate ring of $Y$ to the same map at each finite level. The union of the finite levels is dense. The global-sections injectivity theorem for maps to an affinoid gives [uniqueness](../LocalPerfectoid/Questions/Q18/ConeExt.lean). Consequently local lifts agree on overlaps and glue.
+
+The [étale test argument](../LocalPerfectoid/Questions/Q18/EtaleLift.lean) uses the local description of an étale morphism, rational refinement on the base and finite étale ascent of stable uniformity. These give open charts by stably uniform affinoids through every point of $U$. Gluing gives the desired lift on $U$. The triangle over $X$ follows from the zeroth projection. Each finite component is composition with the canonical projection, giving [naturality for all arrows](../LocalPerfectoid/Questions/Q18/AdicAll.lean).
+
+The [same gluing argument](../LocalPerfectoid/Questions/Q18/Universal.lean) applies to **every perfectoid test space** $Z$ using its perfectoid affinoid charts. In this case maps $Z\to Y$ correspond to compatible maps $Z\to X_i$ with no étale assumption on $Z$. This latter assertion uses cones of adic morphisms, so it does not evaluate a small-site sheaf on an object outside its site.
+
+All these results use the tower of full frames. No choice of a connected component or of a geometric base point enters the construction.
