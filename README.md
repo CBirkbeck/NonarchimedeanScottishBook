@@ -1,5 +1,11 @@
 # The Nonarchimedean Scottish Book in Lean
 
+## [Read the paper](https://cbirkbeck.github.io/NonarchimedeanScottishBook/)
+
+The interactive Paper Forge edition explains the results and shows the Lean statement beside each theorem.
+
+## About
+
 Solutions and partial results for problems from [Kedlaya’s Nonarchimedean Scottish Book](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book), proved in Lean 4 with [Tau Ceti](https://github.com/TauCetiProject/TauCeti) and Mathlib.
 
 ## Browse by question
@@ -37,7 +43,6 @@ We contribute to **26 questions** left open in the [Book’s November 2023 revis
 
 ## More
 
-- [Read the paper](https://cbirkbeck.github.io/NonarchimedeanScottishBook/), in the interactive Paper Forge edition.
 - [All forty questions](LocalPerfectoid/Questions/README.md), including those settled by earlier work.
 - [Statement review](STATEMENTS.md): the hypotheses and scope of each theorem, compared with the Book.
 - [Theorem catalogue](CATALOGUE.md): further results, alternative proofs and verification records.
