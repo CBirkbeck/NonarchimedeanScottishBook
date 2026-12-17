@@ -1,6 +1,6 @@
-# Problem 40. Good reduction and split torus quotients
+# Problem 40. Good reduction, torus extensions and descent
 
-The [identity tower](../LocalPerfectoid/Questions/Q40/AdicTowerResults.lean) gives a negative answer to the unrestricted question. What extra structure makes the multiplication-by-$p$ tower work? For good reduction we use a factorization on the entire special fibre. For a split torus quotient we use bounded Laurent monomials on each component. Both arguments give simultaneous approximations across the base.
+The [identity tower](../LocalPerfectoid/Questions/Q40/AdicTowerResults.lean) gives a negative answer to the unrestricted question. What extra structure makes the multiplication-by-$p$ tower work? For good reduction we use a factorization on the entire special fibre. For a split torus quotient we use bounded Laurent monomials on each component. For a mixed torus extension, dual frames replace the global Laurent coordinates. All three arguments give simultaneous approximations across the base.
 
 ## The affine theorem in Lean
 
@@ -209,4 +209,162 @@ Use the completed plus ring of the directed union of the actual finite plus ring
 
 On overlaps restrict the limits to the preimage of the common level-zero open. Both restrictions are perfectoid tilde-limits of the same tower. The canonical identification respects the projections and satisfies the cocycle by uniqueness. See [Blakestad et al., Propositions 2.3–2.5 and Corollary 2.6](https://arxiv.org/pdf/1804.04455#page=4) for the affinoid construction, restriction and uniqueness. The construction requires no constant-radius description of the translated intersections. Gluing gives the desired global tilde-limit, since the topology and density conditions hold on the resulting open cover.
 
-The analytic construction from the period matrix and the gluing are arguments for review. The checked criterion supplies the perfectoidness step once the norm and density calculations have been made. Families with both toric and good reduction parts, or with no given split uniformization, still require further work.
+The analytic construction from the period matrix and the gluing are arguments for review. The checked criterion supplies the perfectoidness step once the norm and density calculations have been made. The next section treats a torus torsor over an abelian scheme with a specified relative lattice.
+
+## A mixed Raynaud extension with a relative lattice
+
+The torus need not be a product factor. Over a positive-dimensional good reduction part the Laurent coefficients live in invertible modules, and no compatible choices of generators on the tower are necessary. The following argument also permits the periods to translate the good reduction part. Compare the construction over a field in [Blakestad et al., §§3–4](https://arxiv.org/pdf/1804.04455#page=8).
+
+### The graded calculation in Lean
+
+Let $B$ be a complete Hausdorff uniform Tate ring with $p$ a pseudouniformizer. In the [mixed tower theorem](../LocalPerfectoid/Questions/Q40/MixedTower.lean), take a smooth system $D_n$ satisfying the affine special-fibre condition above and compatible maps $\phi_n:D_n\to B^\circ$. Suppose that commutative rings $A_n$ graded by an abelian group $\Gamma$ map to $B$ by $f_n$, with dense union of images. Write $A_{n,d}$ for the part of weight $d$. Assume the following finite-stage properties.
+
+1. For $x\in A_{n,0}$ some $p^k f_n(x)$ belongs to $\phi_n(D_n)$.
+2. Whenever $f_n(x)$ is power-bounded so are the images of all homogeneous components of $x$.
+3. Each weight $d$ term at level $n$ has the same image in $B$ as a weight $pd$ term at level $n+1$.
+4. For each $n,d$ there are finitely many $u_j,v_j\in A_n$ with $v_j$ of weight $-d$, $\sum_j u_jv_j=1$ and each $f_n(u_jv_j)$ power-bounded.
+
+Then $B$ is perfectoid. The statement allows maps with kernels. It applies even when an individual homogeneous summand is a nonfree invertible module.
+
+Here is the proof. The completed generic fibre $P$ of the direct limit of the $D_n$ is perfectoid by the smooth tower theorem. The [coefficient map](../LocalPerfectoid/Questions/Q40/SmoothCoefficients.lean) $\rho:P\to B$ exists since all integral coefficients map into the bounded set $B^\circ$ and $p$ is a pseudouniformizer. Its image contains all the degree-zero images.
+
+For the [weighted lifting lemma](../LocalPerfectoid/Questions/Q40/WeightSections.lean) allow $u\in B$ to vanish. Suppose $\rho(a)u^p$ is power-bounded. Take compatible roots of $\pi$ in $P$ as in the Laurent criterion and choose $k$ with $\rho(\pi^k)u^p$ power-bounded. Apply relative sharp approximation to $a$ once, obtaining $y$. On every rational annulus where $u^p$ is invertible, apply the resulting estimate with denominator $(u^p)^{-1}$. It bounds
+$$
+ \rho((a-y)/\pi)u^p .
+$$
+The same element is zero modulo the closure of the radical of $(u^p)$. The [shell argument](../LocalPerfectoid/Questions/Q20/ShellPB.lean) therefore gives power-boundedness in $B$. The uniformity of $B$ is used here. The argument works for all ranks and uses no sheaf property of $B$. Removing the integral unit in the sharp approximation now gives a $p$-th root of $\rho(a)u^p$ modulo $\rho(\pi)B^\circ$.
+
+For a power-bounded homogeneous term $x$, pass to the next level, where its weight is $pd$. View the dual sections of weight $-d$ and their partners in $B$. Then $xv_j^p$ has weight zero and so belongs to $\rho(P)$. The terms
+$$
+ (xv_j^p)u_j^p = x(u_jv_j)^p
+$$
+are individually power-bounded, and their sum equals $x$ modulo $pB^\circ$. The [dual frame lemma](../LocalPerfectoid/Questions/Q40/DualFrames.lean) now gives the required root. The [graded theorem](../LocalPerfectoid/Questions/Q40/GradedTower.lean) uses the finite support of the homogeneous decomposition and openness of $B^\circ$ to pass to all integral elements. It only needs the hypotheses on the dense algebraic stages.
+
+### Geometric statement for review
+
+Take an affinoid perfectoid $S=\operatorname{Spa}(R[1/p],R)$ over a mixed-characteristic perfectoid field $K$, with $R$ a $p$-torsion-free integral perfectoid ring. Suppose we have a commutative extension over $R$
+$$
+ 1\longrightarrow \mathbf G_m^g\longrightarrow\mathcal E
+ \xrightarrow{b}\mathcal C\longrightarrow 0
+$$
+with $\mathcal C$ an abelian scheme. Let $C$ be the generic fibre of the formal completion of $\mathcal C$, and take the **full** analytic torus torsor $E$ over $C$ associated to the $g$ invertible sheaves of this extension. In each integral trivialization we allow arbitrary invertible torus coordinates. Completing $\mathcal E$ itself would only give the unit-radius subgroup.
+
+Take $q_1,\ldots,q_r\in\mathcal E(R[1/p])$ whose projections $\beta_j$ extend to $\mathcal C(R)$. Measure torus coordinates in the integral frames of the $g$ invertible sheaves. Write $\lambda_i(q_j,x)$ for their absolute values at a normalized rank-one point $x$ of $S$. Suppose the real matrix $(\log\lambda_i(q_j,x))_{i,j}$ has column rank $r$ for each such $x$.
+
+**Claim.** The analytic quotient $X=E/q^{\mathbf Z^r}$ exists and the multiplication-by-$p$ tower on $X$ admits a perfectoid tilde-limit. This includes nontrivial extensions and periods with nonzero projection to $\mathcal C$. The claim concerns families supplied with this uniformization. We do not assert that every relative abelian variety admits such data.
+
+### Coordinates and finite preimages
+
+Integral changes of frame are units of absolute value one, also at higher rank. The group law identifies the fibrewise tensor products of the line torsors with the corresponding torsors at the sum. These identifications are defined over $R$ because the group extension is. Consequently the coordinate absolute values multiply under the group law. For a period, the norm is continuous on the compact rank-one spectrum. Indeed the pullback of the line along $\beta_j$ is an invertible $R$-module, and the norm of a vector is the maximum of the absolute values of its evaluations against any finite generating family in its integral dual. This follows by reducing at a valuation ring, where some generator generates the dual.
+
+The same uniform lower bound $\eta$ as for the split torus follows. Choose an affine open $U$ of $\mathcal C$ trivializing every line and a box of widths less than $\eta$ over the formal generic fibre of $U$. These boxes cover $E$. The displacement estimate gives disjoint translates of each box, and local finiteness for the translations between any two boxes. Thus the previous gluing argument constructs $X$.
+
+More precisely the affinoid charts used here exist as follows. The completed affine coefficient algebra of $U$ after inversion of $p$ is a continuous module summand of a perfectoid algebra, by the smooth tower of preimages of $U$ under multiplication by $p$. Passing to a polydisc preserves this retraction. Apply both maps coefficientwise to null families. Linearity over the smaller polydisc follows first on polynomials and then by continuity. The [polydisc theorem](../LocalPerfectoid/Questions/Q32/AnalyticTranslationMixed.lean) and [descent to summands](../LocalPerfectoid/Questions/Q32/AnalyticTranslationSummand.lean) give stable uniformity. Rational localization therefore supplies the closed boxes. Integral changes of frame and restriction on formal affine overlaps give the torsor charts, with principal opens tested by the centre as above.
+
+At level $n$ put $m=p^n$ and use labels $a\in\{0,\ldots,m-1\}^r$. Write $\beta^a=\sum_j a_j\beta_j$ and
+$$
+ U_{n,a}=([m]-\beta^a)^{-1}U,\qquad
+ w=[m]z\cdot q^{-a}.
+$$
+The expression for $w$ uses the group law of $\mathcal E$. The preimage of our box has one component for each label, over the formal generic fibre of $U_{n,a}$, with $w$ in the original box. As in the torus case the representatives are unique up to shifts by $m\mathbf Z^r$ before choosing the label. The transition from $a+md$ to $a$ sends $z$ to $[p]z\cdot q^{-d}$ and on the abelian parts sends $c$ to $[p]c-\beta^d$. The latter arrow is defined integrally and is the restriction of a finite locally free surjection to the full preimage of $U_{n,a}$. All $U_{n,a}$ are therefore affine and smooth over $R$.
+
+Let $D_n=\prod_a\Gamma(U_{n,a},\mathcal O)$. These finite disjoint unions are smooth, and their transitions are finite locally free and faithfully flat. Translation **after** multiplication preserves the special-fibre factorization through relative Frobenius. Thus the smooth theorem applies with one transition. In particular the completed generic fibre at each level is stably uniform. The projections onto single labels are direct factors.
+
+### The finite chart norms
+
+For each label let $A_{n,a}$ be the algebra of the algebraic torus torsor over $U_{n,a}[1/p]$. Thus it is the direct sum, indexed by $k\in\mathbf Z^g$, of the modules of sections of the character lines $L_k[1/p]$. We use the sign convention that $L_k$ gives functions of weight $k$. Over $U_{n,a}$ the integral lines satisfy $L_k\otimes L_l=L_{k+l}$ by multiplication. Let $A_n$ be the finite product of these graded rings. All the arrows are algebraic before completion.
+
+The components over the original box are affinoid. Algebraically $w$ gives a finite étale map after inversion of $p$. Indeed the map on abelian parts is finite étale there, and after its base change the map of torus torsors is locally a product of $m$-power maps followed by multiplication by units. The preimage of the formal base open is exactly the indicated completed base open by functoriality of centres. The affinoid preimage is obtained by tensoring the finite projective algebra with the box ring in the finite module topology. To check this description one can work on integral trivializations over $U_{n,a}$. The covering equations there are $z_i^m=c_i w_i$ with $c_i$ invertible. On each trivializing affinoid both $c_i$ and its inverse are bounded. Thus the two bounds on $w_i$ force upper and lower bounds on $z_i$. Conversely the equations recover the pulled-back inequalities at every valuation. Integral closure of the plus ring adds no inequalities since valuation rings are integrally closed. The resulting finite charts glue by the changes of frame. The plus ring is the integral closure of the pulled-back plus ring. The [finite étale ascent theorem](../LocalPerfectoid/Questions/Q09/AnalyticAscent.lean) gives stable uniformity of the completed charts.
+
+For $y$ ranging over the normalized rank-one spectrum of the completed generic fibre of $U_{n,a}$, write $x$ for its image on $S$. For a vector $b_k$ of the character line write $|b_k(y)|$ for its size in the integral metric. Put $Q_i(x)=\lambda_i(q^a,x)$. With the bounds $|\ell_i|\le |w_i|\le |h_i|$ of the original box, define
+$$
+ N_{n,a}\left(\sum_k b_k\right)
+  =\sup_{y,s}\max_k |b_k(y)|\prod_i (Q_i(x)s_i)^{k_i/m},
+ \qquad s_i\in\{|\ell_i|,|h_i|\}.
+$$
+After trivialization at $y$ the inner norm is a multiplicative Laurent Gauss norm. Taking the supremum gives a power-multiplicative seminorm dominating each term. We take separated completions throughout.
+
+Here is the comparison with the affinoid topology. Write $k=md+j$ with $0\le j_i<m$. Divide the term by $w^d$, which makes its weight $j$, and call the coefficient $c_{d,j}$. Its weighted norm is
+$$
+ \sup_{y,s}|c_{d,j}(y)|\prod_i (Q_i(x)s_i)^{j_i/m}s_i^{d_i}.
+$$
+For this fixed $n,a$ the factors involving $j$ are bounded above and away from zero, independently of $d$. Thus we get the maximum, up to two constant factors, of the ordinary box norms with coefficients in the finitely many modules $L_j[1/p]$. Indeed the spectral norm on the completed base gives its topology by uniformity. The supremum of the fibre norms on an invertible module gives the corresponding finite projective topology, by embedding it as a summand of a finite free module using integral generators and a splitting. Both arrows have integral coefficients in local integral frames. The completed base itself is finite projective over the original completed base, since the integral finite projective presentation commutes with completion. Consequently these finitely many box modules have exactly the topology of the finite algebra above. This argument also proves density of the algebraic graded rings on the boxes.
+
+The transition to each child preserves this norm. Each $y$ lifts to the next base since the map is finite faithfully flat and stays so after completion and inversion. At rank one one may simply take a finite residue field extension of a point of the nonzero finite fibre algebra and extend the absolute value. Such an extension respects the integral inequalities by integrality. The weight $k$ becomes $pk$. The change of size is given by the same identity as in the torus calculation, since the integral extension law is isometric and translation contributes the factor $\lambda_i(q^{-d},x)$ in the $i$-th coordinate. Distinct weights stay distinct. Taking maxima over the labels gives isometric transitions.
+
+### Applying the graded theorem
+
+Take $B$ to be the completed union for those norms. It is uniform since its norm is power-multiplicative. The integral functions in $D_n$ map to $B^\circ$. Weight zero is exactly $D_n[1/p]$, and the formula for the norms supplies the homogeneous bounds. For each weight take a finite generating family $v_j$ of $L_{-k}$ over the integral affine base. A splitting of the resulting surjection onto this projective module gives dual sections $u_j$ with $\sum_j u_jv_j=1$. To see the equality evaluate the splitting in any local basis of the line. Each product lies in $D_n$. This verifies all four conditions of the graded calculation. Hence $B$ is perfectoid.
+
+With the completed plus ring from the union of the finite-level plus rings, the spectrum has the inverse limit topology and the projections have dense pullbacks, as in the split torus case. In particular the seminorms were used to compute the topology of the rings, while the plus rings retain the higher-rank points. Restriction to overlaps and uniqueness of perfectoid tilde-limits give the gluing over $X$.
+
+For the mixed extension the formal proof gives the graded calculation. The identification of the geometric charts, their norms, their transition maps and the gluing in this section are mathematical arguments for review.
+
+## Descent after a finite étale splitting
+
+A split torus description over the original base can be restrictive. In mixed characteristic a projective family can also be treated after a finite étale Galois cover of the base. The needed affine descent calculation is independent of the description by a torus torsor.
+
+### Invariant limits in Lean
+
+Let a finite group $G$ act continuously on a tower of Tate pairs and on an affinoid perfectoid cone, preserving all the plus rings. Assume the maps are equivariant, the ring images from the finite stages have dense union and the maps of adic spectra give the inverse limit homeomorphism. If $|G|$ is invertible in the limit ring, [invariant_limit](../LocalPerfectoid/Questions/Q40/InvariantLimit.lean) proves all three conclusions for the invariant pairs. These are perfectoidness at infinity, density of pullbacks, and the inverse limit homeomorphism given by the descended maps. The statement applies when the residue characteristic divides $|G|$ as long as the order is invertible in the Tate ring.
+
+* Perfectoidness follows from the [fixed ring theorem](../LocalPerfectoid/Questions/Q03/InvariantFixed.lean).
+* [Density](../LocalPerfectoid/Questions/Q40/InvariantDensity.lean) needs only a trace-one element $b$ at infinity. Approximate $bx$ for $x$ fixed and take the sum of the translates of the approximant. This works even if the maps have kernels.
+* By Tau Ceti's [invariant spectrum theorem](https://github.com/TauCetiProject/TauCeti/blob/f2e4a00f16f2b6a94d1826ce71989c0f62a7f8a5/TauCeti/AlgebraicGeometry/AdicSpace/Spa/Invariant/Quotient.lean) the maps to the spectra of invariants are open quotient maps with orbits as fibres. The [topological argument](../LocalPerfectoid/Questions/Q40/OrbitPaths.lean) works without separation hypotheses. Lift a path of orbits successively, translating each new lift to agree with the preceding one. For two lifts, the sets of group elements matching them through level $n$ are decreasing, nonempty and finite. Hence one element matches them at every level. For openness, a neighbourhood of a path contains the inverse image of a neighbourhood at a single stage. Its saturation contains the inverse image of the corresponding open neighbourhood in the orbit space, since a translate matching the required coordinate suffices.
+
+### Projective families for review
+
+Suppose $X$ is a projective abelian family over an affinoid perfectoid $S$ over $K$, with a closed immersion in $\mathbf P^N_S$. We use the analytic family, with affinoid standard projective charts and finite étale multiplication by $p$. Let $S'\to S$ be a finite étale $G$-torsor. Suppose $X'=X\times_S S'$ as a group over $S'$ has the mixed presentation just proved, with projective good reduction part $\mathcal C$ over the integral base. Then the multiplication-by-$p$ tower of $X$ admits a perfectoid tilde-limit. No action on the Raynaud data is assumed.
+
+The key is to find open affinoids $W$ downstairs for which the **entire** inverse image $W'$ is a finite disjoint union of rational restrictions of our boxes. The proof keeps points of higher rank. Fix $x\in X$ and let $F$ be its finite preimage in $X'$. Partition $F$ according to the maximal rank-one generalization in $X'$.
+
+For any one part, lift the points in it to the torus torsor. Their maximal generalizations lift the same point, so translating by lattice elements gives lifts with a common maximal generalization. Here each quotient chart is an open immersion from the torsor, and hence preserves generalizations. The finitely many centres in $\mathcal C$ lie in a single affine open by [the ample line bundle lemma](https://stacks.math.columbia.edu/tag/01ZY). Shrink it so all the character lines of a basis are free, retaining the centres. Indeed one can choose bases over the semilocalization at the finite set and then invert a single element avoiding those primes. As in the split torus argument, strict bounds at the common rank-one point give one small box containing all the lifts of this part.
+
+We can arrange that the boxes for distinct parts become disjoint after rational restriction. First put each part in a single standard chart of the projective embedding of $X'$ by choosing the same largest coordinate at $x$ and pulling it back. To restrict a box to this chart, write the pulled-back coordinate sections as $s_0,\ldots,s_N$ with $s_0$ largest at the designated points. The dual line bundle on the box is generated by finitely many global sections by [Kedlaya–Liu descent for vector bundles, Corollary 15.2.9](https://kskedlaya.org/condensed/sec_huber_qcoh2.html). Choose a global dual section $t$ nonzero at the common rank-one point. It stays nonzero at the designated points because their supports are unchanged. For large $M$ the rational inequalities
+$$
+ |p^M|\le |ts_0|,\qquad |ts_i|\le |ts_0|
+$$
+retain all these points and land inside the standard chart. The finite cover of the chosen standard chart is affinoid. Distinct normalized rank-one valuations on this affinoid can be separated by strict thresholds on a function, with bounds from $K^\times$. Using two distinct thresholds for each pair gives pairwise disjoint rational neighbourhoods retaining the designated specializations. Pull these back to the restricted boxes. All restrictions used here are rational, so on each restricted box the preimages at all levels remain affinoid and on its limit remain affinoid perfectoid.
+
+Let $V'$ be the resulting disjoint union. Intersect its finitely many $G$-translates. The intersection contains $F$ and is a saturated open. Its image is open in the chosen affine chart by the open orbit map. Choose a rational open $W$ of that chart containing $x$ inside the image. Now $W'\subset V'$. On each part of $V'$ it is defined by the rational inequalities of $W$, so indeed it gives the desired finite disjoint union. We did not need any assertion about affinoidness of an arbitrary intersection of translates.
+
+Take the full preimages $W_n$ of $W$ at each level. They are affinoid, and $W'_n=W_n\times_S S'$ is their finite étale $G$-torsor. Its invariant Huber pair is the pair of $W_n$ by finite faithfully flat descent on rings, the module topology, and integral closedness of the plus ring. For the rational restrictions used to obtain $W'$, density on the limit charts persists. In fact the completed rational localization receives a dense algebra generated by the original dense union and finitely many fractions already defined at the initial level. The denominators are units on the chart and the rational topology is the completion topology for those fractions. Finite disjoint unions preserve this property.
+
+By uniqueness of the perfectoid tilde-limit the action on the $W'_n$ acts on the affinoid perfectoid limit. Apply invariant descent to obtain the affinoid perfectoid limit of the $W_n$. Gluing over $W$ as above proves the claim. The construction of the saturated charts and the identification with the geometric family in this subsection are for review. The result does not provide a splitting cover when no uniformization is given.
+
+### Making the period projections integral locally
+
+If $\mathcal C$ is projective over $R$, the requirement that the projections $\beta_j$ extend over $R$ can be dropped in these geometric statements. The metric at a rank-one point still makes sense by properness over its valuation ring. The following refinement also works for any finite set of points of $S$ with a common maximal generalization. This is needed in the splitting argument, where separate open covers at each lift would not suffice.
+
+Fix a projective embedding of $\mathcal C$. For one projection $\beta$ write $s_0,\ldots,s_N$ for its homogeneous coordinates in an invertible module $L$ over $R[1/p]$. Extend $\beta$ over the valuation ring of each designated point by properness and take the images of their centres in $\mathbf P^N_R$. Choose a homogeneous polynomial $H$ of positive degree $d$ over $R$ whose principal open contains these finitely many centres. For instance discard redundant generalizations among the homogeneous primes. For each remaining prime take a product of positive-degree forms vanishing at all the others and not at that one. Raise these products to a common positive degree and sum, using a single nonvanishing coordinate in the one-prime case. At each designated point $H(s)$ thus has the maximum absolute value among the monomials of degree $d$, measured in any frame. Select $t\in (L^{\otimes d})^\vee$ nonzero at the common maximal generalization. For sufficiently large $M$ the rational open
+$$
+ |p^M|\le |tH(s)|,\qquad |t s^I|\le |tH(s)|\quad (|I|=d)
+$$
+contains every designated point. In its plus ring the fractions $s^I/H(s)$ define an integral map to the affine chart $D_+(H)$. The degree-$d$ monomials divided by $H$ generate the degree-zero localization and the closed equations for $\mathcal C$ hold because they hold after inversion of $p$. Intersect these finitely many rational opens for the different projections.
+
+The new plus ring is again $p$-torsion-free integral perfectoid. It is open, bounded and integrally closed in the complete perfectoid Tate algebra of the rational open. This gives $p$-adic completeness and injectivity of the relative Frobenius test by integral closedness. Surjectivity holds for [every plus ring of a perfectoid Tate algebra](https://github.com/TauCetiProject/TauCeti/blob/f2e4a00f16f2b6a94d1826ce71989c0f62a7f8a5/TauCeti/RingTheory/Perfectoid/Plus.lean), and the parameter whose $p$-th power is associated to $p$ comes from the original integral base. We may therefore use the mixed argument on this rational base. In the finite étale case do so separately for the images on $S'$ of each part of $F$ before choosing the common box. In the absence of a splitting cover glue the local tilde-limits directly over the rational cover of $S$.
+
+## A family where the reduction type changes
+
+There is a concrete obstruction to extending the preceding proof by simply finding a local presentation of constant torus rank. It occurs in relative dimension one for **every** prime, including two. This is an obstruction to the method. Whether the multiplication tower has a perfectoid tilde-limit in this example is a separate question.
+
+Over an algebraically closed mixed-characteristic perfectoid field $K$ start with the perfectoid disc with coordinate $t$ and all its $p$-power roots. Use its power-bounded plus ring. Restrict to the rational domain
+$$
+              |p|\le |t|,\qquad |1+432t|=1 .
+$$
+The projective Weierstrass family with affine equation
+$$
+                       y^2+xy=x^3+t
+$$
+is an elliptic scheme on this analytic base. Indeed $b_2=1$, $b_4=0$, $b_6=4t$ and $b_8=t$, so
+$$
+        c_4=1,\qquad \Delta=-t(1+432t),\qquad j=\Delta^{-1}.
+$$
+At the rank-one Gauss point $v$ of radius one, $|j(v)|=1$. Refine its valuation by the $t$-adic valuation of the residue field $\widetilde K(t^{1/p^\infty})$ to obtain $w$. This valuation is continuous since powers of $p$ are cofinal towards zero. It is bounded on the original plus ring since a norm-one element reduces to a polynomial in some $t^{1/p^n}$. Both points belong to the rational domain, and
+$$
+                 |p(w)|<|t(w)|^n<1 \quad(n>0),\qquad |j(w)|>1.
+$$
+
+Every neighbourhood of $w$ contains $v$. Likewise a lift of $w$ to any finite étale cover has a maximal generalization over $v$, since the rank-one coarsening restricts to the original rank-one coarsening. A rank-zero presentation over the plus ring would make $j$ integral at the lift of $w$. A rank-one presentation with full period lattice at rank-one points would give a Tate elliptic curve at its generalization. The [Tate expansion of the invariant](https://math.bu.edu/people/yangzhe/Tian_RigidGeometry.pdf#page=107) then gives $|j|=|q|^{-1}>1$ for the period $q$ there. Both conclusions contradict the displayed values.
+
+Even a model over the power-bounded ring of a neighbourhood cannot give good reduction throughout that neighbourhood. Rank-one Gauss points of radii $|p|^\eta$ for positive rational $\eta$ tending to zero converge to $w$ in the adic topology. Indeed for any finite set of nonzero functions in rational inequalities around $w$, first select the terms of maximal coefficient norm and then the least exponent among them. The tails are uniformly smaller in coefficient norm, so these choices compute all the comparisons for sufficiently small $\eta$, including ties. At those rank-one points $|j|=|p|^{-\eta}>1$. Finite étale maps are open, so the same obstruction persists after passing to a neighbourhood of any lift. A general proof for abelian families must accommodate this change of reduction type.

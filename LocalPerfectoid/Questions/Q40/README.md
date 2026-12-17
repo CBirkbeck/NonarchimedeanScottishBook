@@ -12,7 +12,15 @@ The [good reduction argument](../../../notes/Problem40GoodReduction.md) applies 
 
 [`ScottishForty.Monomial.perfectoid_of_supported`](Supported.lean) proves perfectoidness for a complete Hausdorff uniform Tate algebra $B$ over a perfectoid Tate ring $R$ when sums of individually bounded terms $e\,a u^p$ are dense in $B^\circ$. Here $e$ is an idempotent of $B$, $a$ comes from $R$ and $u$ is a unit of $B$. The coefficient and unit can each be unbounded.
 
-The [geometric argument for review](../../../notes/Problem40GoodReduction.md#split-torus-quotients-with-varying-periods) constructs the quotient and the perfectoid tilde-limit when the log absolute values of the periods have full column rank everywhere on the rank-one base. This includes families of Tate curves. The general relative abelian case remains open here.
+The [geometric argument for review](../../../notes/Problem40GoodReduction.md#split-torus-quotients-with-varying-periods) constructs the quotient and the perfectoid tilde-limit when the log absolute values of the periods have full column rank everywhere on the rank-one base. This includes families of Tate curves.
+
+## Mixed torus extensions
+
+[`ScottishForty.GradedTower.smooth_graded`](MixedTower.lean) proves perfectoidness from smooth integral coefficient stages and dense graded rings whose maps multiply weights by $p$. It assumes degreewise power bounds and integral pairings of dual sections. Individual sections can vanish. The [geometric application for review](../../../notes/Problem40GoodReduction.md#a-mixed-raynaud-extension-with-a-relative-lattice) treats a split torus torsor over an abelian scheme, including nontrivial extensions and periods translating the abelian part. A general relative abelian family need not be supplied with such a uniformization.
+
+## Finite group descent
+
+[`ScottishForty.Orbits.invariant_limit`](InvariantLimit.lean) passes perfectoidness, density and the inverse limit homeomorphism to invariant affinoid pairs when the finite group order is invertible in the limit. This includes wild actions over mixed-characteristic fields. The [geometric application for review](../../../notes/Problem40GoodReduction.md#descent-after-a-finite-étale-splitting) allows a projective abelian family to acquire the mixed presentation after a finite étale Galois cover. The [elliptic example](../../../notes/Problem40GoodReduction.md#a-family-where-the-reduction-type-changes) shows why this hypothesis can fail even locally at a rank-two point. The general relative abelian case remains open here.
 
 ## Challenge and solution
 
@@ -28,6 +36,8 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 - [AdicTowerResults.lean](AdicTowerResults.lean)
 - [AdicTowerRingImage.lean](AdicTowerRingImage.lean)
 - [Approximation of one monomial](Monomial.lean) and [removal of idempotent supports](Components.lean) give the [Laurent criterion](Supported.lean).
+- [Weights with zeros](WeightSections.lean), [dual sections](DualFrames.lean), [graded towers](GradedTower.lean) and the [coefficient map](SmoothCoefficients.lean) prove the [mixed criterion](MixedTower.lean).
+- [Orbits of paths](OrbitPaths.lean) and [density of the invariant images](InvariantDensity.lean) give [descent for invariant pairs](InvariantLimit.lean).
 - [Polynomial](Polynomial.lean) and [étale](Relative.lean) base change prove the [smooth divisibility test](Smooth.lean).
 - [Integral colimit](GoodReduction.lean) and [perfectoid generic fibre](SmoothTower.lean) allow arbitrary transition maps.
 - [Stage retractions](StageSplit.lean), [completed splittings](CompletedSplit.lean) and [descent](SmoothStages.lean) prove sheafiness for projective faithfully flat transitions.

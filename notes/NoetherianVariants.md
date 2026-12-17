@@ -387,12 +387,18 @@ type $B$-algebras. Regularity of $A\to C$ alone does not supply them.
 
 ## Finite Frobenius in Problem 37
 
-**Proposition for review.** Let $A$ be any complete Hausdorff Tate ring
+**Proposition checked in Lean.** Let $A$ be any complete Hausdorff Tate ring
 of characteristic $p>0$, with $p$ prime. For every finite tuple
 $T=(T_1,\ldots,T_n)$ the following are equivalent.
 
 1. $A$ is $F$-finite.
 2. $A\langle T\rangle$ is $F$-finite.
+
+The [equivalence](../LocalPerfectoid/Questions/Q37/FiniteFrobenius.lean)
+is `ScottishThirtySeven.finite_frobenius_iff`. The proof uses Tau Ceti’s
+open mapping theorem over a Tate ring. We give the coefficient estimate
+below as well. The application of Kunz’s theorem and the generic-point
+argument are mathematical consequences for review.
 
 Here $F$-finite means that Frobenius is a finite ring map. Equivalently,
 the ring is a finite module over its subring of $p$-th powers. This
@@ -535,3 +541,152 @@ of a finite sum of copies of $F_*A_{\mathrm{red}}$. The finite
 filtration by powers of $I$ and exactness of $F_*$ now give finiteness
 of $F_*A$. This proves the positive case of Problem 37 under the stated
 condition on the generic points, including for nonreduced bases.
+
+## Horizontal primes in Problem 37
+
+**Theorem for review.** Suppose the complete Hausdorff Tate ring $A$ is
+excellent and admits a noetherian ring of definition $R$. If $A$ has
+dimension at most one and its minimal primes have residue fields of
+characteristic zero, then $B=A\langle T\rangle$ is excellent. This
+allows mixed characteristic and nilpotents.
+
+More generally, the conclusion holds if each minimal component
+$A/\mathfrak a$ satisfies at least one of the following conditions.
+
+1. It is a field.
+2. It has dimension at most one and fraction field of characteristic zero.
+3. Its fraction field has prime characteristic and is $F$-finite.
+
+We prove the theorem one prime at a time. The ingredients checked
+in Lean are the derivative test below and [finite
+Frobenius](#finite-frobenius-in-problem-37). The formal fibre argument,
+dimension bound and applications of excellence criteria are for review.
+
+### The derivative test
+
+For this step $A$ can be **any** complete Hausdorff strongly noetherian
+Tate ring. For $P\in\operatorname{Spec} B$ write $q=P\cap A$. Assume
+that $\kappa(P)$ has characteristic zero. If $P\ne qB$, there is
+$f\in P$ with $f'\notin P$. See the [Lean
+proof](../LocalPerfectoid/Questions/Q37/Horizontal.lean).
+
+Suppose instead that $P$ is stable under $D=d/dT$. For
+$f=\sum_{i\geq 0} a_i T^i\in P$ put
+
+$$
+ E_N(f)=a_0+(-1)^N\sum_{i\geq 1}\binom{i-1}{N}a_iT^i .
+$$
+
+Every open additive subgroup of $A$ is stable under integer multiples,
+so each series is restricted and $E_N(f)\to a_0$ in $B$. Indeed all
+terms in degrees $1$ through $N$ vanish and the remaining tail is
+uniformly small. Coefficient comparison gives $E_0(f)=f$ and
+
+$$
+ (N+1) E_{N+1}(f)=(N+1)E_N(f)-T D(E_N(f)).
+$$
+
+Since $N+1\notin P$, every $E_N(f)$ belongs to $P$. This argument works
+without inverting any integer in $A$. Ideals of $B$ are closed, so
+$a_0\in P$. Applying the same conclusion to successive derivatives gives
+$i!a_i\in P$, hence $a_i\in q$ for all $i$. The closed finitely generated
+ideal $q$ extends to precisely the series with coefficients in $q$ by
+the open mapping theorem on a finite free module surjecting onto $q$.
+This proves $P=qB$, a contradiction.
+
+### Formal fibres in relative heights zero and one
+
+Return to the excellent base with a noetherian ring of definition. Put
+$A'=A/q$, $B'=B/qB=A'\langle T\rangle$, and $P'=P/qB$. Here $B'$ is a
+domain by coefficientwise inclusion into $A'[[T]]$. We show the following
+for any $P$ with $\operatorname{char}\kappa(P)=0$ and
+$\operatorname{ht} P'\leq 1$, without a bound on $\dim A$.
+
+* For every maximal $M\supseteq P$ the formal fibre
+  $\widehat{B_M}\otimes_B\kappa(P)$ is geometrically regular.
+* The domain $B/P$ has a nonempty regular open subset.
+
+Write $C=\widehat{B_M}$ and $C'=C/qC$. By the [completed local ring
+argument](#completed-local-rings-over-the-base), $A\to C$ is regular.
+In particular $C'\otimes_{A'}\operatorname{Frac}(A')$ is regular.
+For any $H\in\operatorname{Spec} C'$ over $P'$, the local ring $C'_H$
+is regular since $P'\cap A'=0$. If $P'=0$ this already proves regularity
+of the formal fibre.
+
+Now suppose $\operatorname{ht} P'=1$. The map $A'\to B'$ is regular by
+the [polynomial chart argument](#polynomial-charts) and base change.
+Thus $B'_{P'}$ is regular of dimension one. Choose $f$ by the derivative
+test, and write $g$ for its image in $B'$. Formal differentiation
+descends to $B'$ and extends to its localizations. It sends the square
+of the maximal ideal of $B'_{P'}$ into that maximal ideal. Consequently
+$g$ generates $P'B'_{P'}$ since $D(g)\notin P'$.
+
+We also need differentiation **on the completed local ring**.
+The derivation on $B'_{M/qB}$ sends the $r$-th power of the maximal
+ideal into its $(r-1)$-st power for every $r\geq1$, by Leibniz.
+It therefore extends by continuity to its completion $C'$ and then
+by the quotient rule to $C'_H$. The derivative of $g$ is a unit there.
+Hence $g\notin (HC'_H)^2$, and $P'C'_H=gC'_H$. Quotienting the regular
+local ring $C'_H$ by this parameter proves regularity of the formal
+fibre at $H$. In both cases the base field $\kappa(P)$ has characteristic
+zero, so regularity gives geometric regularity.
+
+For the second assertion choose a nonempty regular principal open of
+$\operatorname{Spec} A'$ by excellence. Its preimage in
+$\operatorname{Spec} B'$ contains $P'$ and is regular because the map
+is regular. This suffices when $P'=0$. In height one shrink the open
+around $P'$ so that $D(g)$ is invertible and $P'$ is generated by $g$.
+The latter is possible by finite generation and the calculation at
+$P'$. At every point of $V(P')$ in this open the same derivative
+calculation shows that $g$ is a regular parameter. This gives the
+required regular open of $\operatorname{Spec}(B/P)$.
+
+### Dimension bound and conclusion
+
+For any quotient domain $A'=A/q$ of dimension at most one put
+$R'=R/(q\cap R)$, a noetherian ring complete for $(\pi)$ with
+$A'=R'[1/\pi]$. Then $\dim R'\leq 2$. Indeed, if there were a chain
+$0\subsetneq p_1\subsetneq p_2\subsetneq p_3$, choose a height-one
+prime $r\subset p_2$ avoiding $\pi$. Such a prime exists by picking
+an element in $p_2$ outside the finitely many height-one primes over
+$\pi$ and outside zero, and taking a minimal prime of this element
+inside $p_2$. Repeating in $R'/r$ below $p_3/r$ gives a length-two
+chain avoiding $\pi$, impossible in $A'$.
+
+It follows that $R'\langle T\rangle$ has dimension at most three.
+Each of its maximal ideals contains $\pi$ and the completed local ring
+there equals the corresponding completed local ring of $R'[T]$, whose
+dimension is at most three. Inverting $\pi$ drops this upper bound
+to two since every prime avoiding $\pi$ is strictly contained in a
+maximal ideal. Thus for $P$ nonmaximal, $P'$ has height at most one.
+
+If $A'$ is a field, $R'$ is complete local of dimension one by the
+[argument for maximal ideals](#completed-local-rings-over-the-base).
+Thus $R'[T]$ is excellent and its $(\pi)$-adic completion is
+quasi-excellent by the [completion theorem of Gabber, as proved by
+Kurano and Shimomoto](https://arxiv.org/abs/1609.09246). Consequently
+$B'$ is quasi-excellent. If $A'$ is a quotient of a component as in
+case 3, finite Frobenius on that component passes to $A'$, then to
+$B'$ by the series theorem. Kunz gives excellence of $B'$.
+
+For each $P$ with $B'$ quasi-excellent we get geometrically regular
+formal fibres at $P$ from $B'$ since completion commutes with the
+quotient by $qB$. Every finite domain over $B/P$ also has a nonempty
+regular open by J-2 for $B'$. For $P$ maximal both requirements are
+automatic since $B/P$ is a field. Every remaining $P$ has a
+characteristic-zero residue field and relative height at most one,
+as $q$ must then be minimal on a component as in case 2. The previous
+section settles these primes. In characteristic zero the only finite
+purely inseparable extension of $\kappa(P)$ is the trivial one.
+
+The [G-ring criterion](https://stacks.math.columbia.edu/tag/07GG)
+and the [J-2 criterion via finite purely inseparable
+extensions](https://stacks.math.columbia.edu/tag/07P6) now give
+quasi-excellence. [Universal catenarity](#universal-catenarity-in-problem-37)
+proves excellence.
+
+The argument leaves two obstacles in higher generality. Over
+characteristic-zero residue fields it supplies a single transversal
+equation, which can be insufficient in relative height greater than one.
+In positive characteristic with infinite $p$-rank, geometric regularity
+also requires controlling purely inseparable residue extensions.
