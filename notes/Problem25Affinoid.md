@@ -1202,3 +1202,24 @@ The two tests may use different $m,v$. In each test they are fixed before $i,a$,
 [LateCompact](../LocalPerfectoid/Questions/Q25/LateCompact.lean) reduces this to a finite cover of $X$ when $X$ is quasicompact. Let $U$ be the union of the good opens. Pullback shifts the cylinder by one, so $F^{-1}U\subseteq U$. The opens $x_n\in U$ therefore form an increasing cover of the compact path space, and a single level works. The shift is invertible on paths, so level zero works too. For a finite affinoid cover of $X$, apply cofinality on each tower of full preimages to see that $F^N(X)\subseteq U$ for one $N$. Backward stability gives $X=U$, even at points without infinite prehistories. Take a finite subcover.
 
 [IntrinsicDynamics](../LocalPerfectoid/Questions/Q25/IntrinsicDynamics.lean) uses the colimit over affinoid factorizations. Either test, applied along every path, is equivalent to existence of a perfectoid tilde-limit. The perfectoid model represents compatible maps from all sheafy spaces with a basis of uniform affinoids, including perfectoid spaces. A specified tilde-limit is perfectoid exactly when it passes the test, is sheafy and has a stably uniform affinoid cover. Necessity of the latter two conditions follows by taking perfectoid charts. For sufficiency, the comparison theorem identifies the model with the perfectoid one over the tower. The two tests allow $j$ to depend on the element. The bounded iteration result for strict affinoids uses extra hypotheses.
+
+## Fibre and rational cover tests
+
+Call an open good if it is affinoid, its full inverse images under the iterates are affinoid and its tower passes either of the two equivalent tests above. In each case the parameter may first appear at a later level. As above let $F$ be a finite endomorphism of a locally noetherian analytic adic space $X$. The following are equivalent.
+
+1. The tower admits a perfectoid tilde-limit at $p$.
+2. For every point $y$ there is an integer $n\ge 0$ such that every point of $F^{-n}(y)$ has a good neighbourhood.
+3. For every quasicompact subset $K$ of $X$ there exists $N$ such that, for every $n\ge N$, finitely many good opens cover $F^{-n}(K)$.
+4. Fix any open cover of $X$ by strongly noetherian affinoids. For each member $V$ there is an $N$ such that, for every $n\ge N$, the affinoid $F^{-n}(V)$ has a finite rational cover by good opens.
+
+In (4) the assertion holds for every choice of complete affinoid presentations of these inverse images. To prove sufficiency it is enough to exhibit one such cover at one level for each member, in one presentation. Indeed, given a path starting in $V$, its point at that level lies in one of the good opens. Similarly (2) implies the path criterion, and (3) applied to a singleton implies (2). These implications use all adic points, including higher ranks.
+
+For necessity fix a full tower of affinoid preimages of $V$. Its cylinder of paths with $x_0\in V$ is quasicompact. At level $n$ let $D_n$ be the union of the good rational subdomains of $F^{-n}(V)$. Pullback of a rational subdomain is rational, and pullback of a good open shifts its cylinder by one stage. Hence $F^{-1}D_n\subseteq D_{n+1}$. The perfectoid chart refinement theorem gives a good rational neighbourhood of $x_n$ at some stage for each path in the cylinder. The resulting increasing open cover of the cylinder therefore works at a single $n$.
+
+By [affine cofinality](../LocalPerfectoid/Questions/Q25/AffineCofinal.lean) some $k$ satisfies
+$$
+ F^{-n-k}(V)\subseteq F^{-k}D_n \subseteq D_{n+k}.
+$$
+The same inclusion in the corresponding good locus holds at every later level. Take a finite subcover at each such level. This proves (4) even when some of the points have no infinite prehistory. A finite subcover of $K$ by the initial affinoids and the maximum of their thresholds give (3). The Lean proofs are in [EventualCover](../LocalPerfectoid/Questions/Q25/EventualCover.lean) and [RationalEventual](../LocalPerfectoid/Questions/Q25/RationalEventual.lean).
+
+The threshold can depend on the initial affinoid. The level witnessing the power congruence or trace equation can depend on the element. These equivalent tests therefore make no assertion about a finite running time.

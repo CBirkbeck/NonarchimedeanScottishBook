@@ -252,6 +252,8 @@ The [global presentation theorem](notes/Problem18Patching.md) constructs a singl
 
 ## 25. Perfectoid dynamical towers and finite-stage congruences
 
+[The fibre criterion](LocalPerfectoid/Questions/Q25/EventualCover.lean) eliminates the quantifier over infinite orbits. For every point $y$ there must be some $n$ such that every point of $F^{-n}(y)$ has an affinoid neighbourhood passing the power test below, or equivalently the trace test. An alternative [rational cover criterion](LocalPerfectoid/Questions/Q25/RationalEventual.lean) works on any chosen cover by strongly noetherian affinoids. For each member $U$, all sufficiently late $F^{-n}(U)$ must have finite rational covers passing the test. Both are equivalences, including on nonquasicompact spaces. See [the proof](notes/Problem25Affinoid.md#fibre-and-rational-cover-tests).
+
 [The intrinsic criterion](LocalPerfectoid/Questions/Q25/IntrinsicDynamics.lean) works at any prime $p$ for a finite endomorphism $F$ of any locally noetherian analytic adic space. Along each backward orbit choose a level and an affinoid neighbourhood $V$ there. Write $(A_i,A_i^+)$ for the complete pairs on $F^{-i}V$ and $\sigma_{ij}$ for pullback. At some finite stage $m$ choose a pseudo-uniformizer $v$ with $p\in v^p A_m^+$. For each $i\ge m$ and $a\in A_i^+$ require a $j\ge i$ and $b\in A_j^+$ with
 $$
 \sigma_{ij}(a)-b^p\in\sigma_{mj}(v)^p A_j^+ .

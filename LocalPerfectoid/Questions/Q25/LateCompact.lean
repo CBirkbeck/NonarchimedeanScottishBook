@@ -27,9 +27,8 @@ theorem mem_lateLocus (x : X) :
   exact ⟨fun ⟨V,h⟩ ↦ ⟨V.val,h,V.property⟩,fun ⟨V,h,hV⟩ ↦ ⟨⟨V,hV⟩,h⟩⟩
 
 /-- Pulling back a chart shifts its cylinder by one level. -/
-theorem late_back (x : X)
-    (hx : F.base x ∈ lateLocus F p) : x ∈ lateLocus F p := by
-  obtain ⟨V,hx,hV⟩ := (mem_lateLocus F p _).mp hx
+theorem LateWindow.pull (V : Opens X) (hV : LateWindow F p V) :
+    LateWindow F p ((Opens.map F.base).obj V) := by
   obtain ⟨a,ha⟩ := (affine_preimages_iff F V).mp hV.affine
   let W := (Opens.map F.base).obj V
   have hW : AffinePreimages F W := by
@@ -38,13 +37,17 @@ theorem late_back (x : X)
     rw [ha]
     ext y
     exact iff_of_eq (congrArg (· ∈ V) (Function.iterate_succ_apply' F.base i y))
-  apply (mem_lateLocus F p x).mpr
-  refine ⟨W,hx,late_of_chart p hW 1 ?_⟩
+  apply late_of_chart p hW 1
   obtain ⟨c,hc⟩ := hV.chart p 0
   refine ⟨c,hc.trans ?_⟩
   ext z
   change z.val 0 ∈ V ↔ F.base (z.val 1) ∈ V
   rw [z.property 0]
+
+theorem late_back (x : X)
+    (hx : F.base x ∈ lateLocus F p) : x ∈ lateLocus F p := by
+  obtain ⟨V,hx,hV⟩ := (mem_lateLocus F p _).mp hx
+  exact (mem_lateLocus F p x).mpr ⟨_,hx,LateWindow.pull F p V hV⟩
 
 theorem late_back_iterate (x : X) (k : ℕ)
     (hx : F.base^[k] x ∈ lateLocus F p) : x ∈ lateLocus F p := by

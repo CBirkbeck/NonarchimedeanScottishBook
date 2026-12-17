@@ -43,6 +43,7 @@ public import LocalPerfectoid.Questions.Q25.NestedFinite
 public import LocalPerfectoid.Questions.Q25.FiniteDynamics
 public import LocalPerfectoid.Questions.Q25.StrongDensity
 public import LocalPerfectoid.Questions.Q25.IntrinsicDynamics
+public import LocalPerfectoid.Questions.Q25.RationalEventual
 public import LocalPerfectoid.Questions.Q25.TwentyFivePoint
 public import LocalPerfectoid.Questions.Q25.TwentyFiveComponents
 public import LocalPerfectoid.Questions.Q25.TwentyFiveConductor

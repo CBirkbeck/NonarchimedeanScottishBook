@@ -26,21 +26,20 @@ theorem AffineOpen.comap_rational (a : AffineOpen X) (b : AffineOpen Y) (g : a.A
   rw [e]
   exact rational_preimage b.S a.S φ.toRingHom φ.continuous_toRingHom φ.map_mem_plus hU
 
-/-- Once the full preimage of one affinoid open is affinoid, so is
-the full preimage of every rational subdomain of that open. -/
-theorem AffineOpen.rational_inverse (f : X ⟶ Y) (a : AffineOpen X) (b : AffineOpen Y)
-    (h : Set.range a.j.base = f.base ⁻¹' Set.range b.j.base)
+/-- Rational subdomains are pulled back inside the chosen presentation. -/
+theorem AffineOpen.rational_image_pull (F : X ⟶ Y) (a : AffineOpen X) (b : AffineOpen Y)
+    (h : Set.range a.j.base = F.base ⁻¹' Set.range b.j.base)
     (U : Opens (spa b.S.plus)) (hU : U ∈ spaRationalOpens b.S.plus) :
-    ∃ d : AffineOpen X, Set.range d.j.base = f.base ⁻¹' (b.j.base '' (U : Set (spa b.S.plus))) := by
-  have hr : Set.range (a.j ≫ f).base ⊆ Set.range b.j.base := by
+    ∃ D ∈ spaRationalOpens a.S.plus, a.j.base '' (D : Set (spa a.S.plus)) =
+      F.base ⁻¹' (b.j.base '' (U : Set (spa b.S.plus))) := by
+  have hr : Set.range (a.j ≫ F).base ⊆ Set.range b.j.base := by
     rintro _ ⟨x,rfl⟩
-    exact show a.j.base x ∈ f.base ⁻¹' Set.range b.j.base by rw [←h]; exact Set.mem_range_self x
-  let g := IsOpenImmersion.lift b.j (a.j ≫ f) hr
-  have he : g ≫ b.j = a.j ≫ f := IsOpenImmersion.lift_fac _ _ _
-  have e (x : a.A) : b.j.base (g.base x) = f.base (a.j.base x) :=
+    exact show a.j.base x ∈ F.base ⁻¹' Set.range b.j.base by rw [←h]; exact Set.mem_range_self x
+  let g := IsOpenImmersion.lift b.j (a.j ≫ F) hr
+  have he : g ≫ b.j = a.j ≫ F := IsOpenImmersion.lift_fac _ _ _
+  have e (x : a.A) : b.j.base (g.base x) = F.base (a.j.base x) :=
     congrArg (fun k ↦ k.base x) he
-  obtain ⟨d,hd⟩ := a.restrict_rational _ (a.comap_rational b g U hU)
-  refine ⟨d,hd.trans ?_⟩
+  refine ⟨_,a.comap_rational b g U hU,?_⟩
   ext x
   constructor
   · rintro ⟨y,hy,rfl⟩
@@ -50,6 +49,16 @@ theorem AffineOpen.rational_inverse (f : X ⟶ Y) (a : AffineOpen X) (b : Affine
     obtain ⟨y,rfl⟩ := hx
     have hzy : z = g.base y := b.j.isOpenEmbedding.injective (hz'.trans (e y).symm)
     exact ⟨y,show g.base y ∈ U from hzy ▸ hz,rfl⟩
+
+/-- Once the full preimage of one affinoid open is affinoid, so is
+the full preimage of every rational subdomain of that open. -/
+theorem AffineOpen.rational_inverse (f : X ⟶ Y) (a : AffineOpen X) (b : AffineOpen Y)
+    (h : Set.range a.j.base = f.base ⁻¹' Set.range b.j.base)
+    (U : Opens (spa b.S.plus)) (hU : U ∈ spaRationalOpens b.S.plus) :
+    ∃ d : AffineOpen X, Set.range d.j.base = f.base ⁻¹' (b.j.base '' (U : Set (spa b.S.plus))) := by
+  obtain ⟨D,hD,hD'⟩ := AffineOpen.rational_image_pull f a b h U hU
+  obtain ⟨d,hd⟩ := a.restrict_rational D hD
+  exact ⟨d,hd.trans hD'⟩
 
 /-- A rational cylinder at any stage of a full affine inverse-image tower
 starts another such tower. No condition on other affinoids is needed. -/
