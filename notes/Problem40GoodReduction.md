@@ -1,6 +1,6 @@
-# Problem 40. Perfectoid towers with good reduction
+# Problem 40. Good reduction and split torus quotients
 
-The [identity tower](../LocalPerfectoid/Questions/Q40/AdicTowerResults.lean) gives a negative answer to the unrestricted question. What extra structure makes the multiplication-by-$p$ tower work? The useful input is a factorization on the entire special fibre. It supplies simultaneous approximations across the base.
+The [identity tower](../LocalPerfectoid/Questions/Q40/AdicTowerResults.lean) gives a negative answer to the unrestricted question. What extra structure makes the multiplication-by-$p$ tower work? For good reduction we use a factorization on the entire special fibre. For a split torus quotient we use bounded Laurent monomials on each component. Both arguments give simultaneous approximations across the base.
 
 ## The affine theorem in Lean
 
@@ -90,3 +90,123 @@ For a principal restriction of $U$ the integral colimit is $L[1/f]$ because loca
 Glue the perfectoid charts by these isomorphisms. Each chart maps homeomorphically to the subset of compatible families whose zeroth coordinate belongs to the corresponding open. These subsets form an open cover of the inverse limit. This gives the global homeomorphism. The whole tower of affine preimages of that open contributes to the density condition on its limit chart, so the already proved density suffices in [the definition of a tilde-limit](https://arxiv.org/pdf/1804.04455#page=4). The projections agree on the overlaps by their construction from compatible ring maps.
 
 The application of the affine theorem to the abelian scheme, the interpretation of the opens on the formal generic fibre and the gluing above are outside the Lean proof. A general relative abelian tower need not have the good reduction model used here.
+
+## Split torus quotients with varying periods
+
+**Theorem for review.** Let $S=\operatorname{Spa}(R,R^+)$ be affinoid perfectoid over a perfectoid field $K$ of mixed characteristic. In the split analytic torus $T=\mathbf G_{m,S}^g$ take sections $q_1,\ldots,q_r$ with coordinates $q_{ij}\in R^\times$. Suppose
+
+$$
+ M(x)=(\log |q_{ij}(x)|)_{i,j}
+ \quad\text{has real column rank }r
+$$
+
+at every normalized rank-one point $x$ of $S$. Then the analytic quotient $X=T/q^{\mathbf Z^r}$ exists and its tower under $[p]$ has a perfectoid tilde-limit. Here $q^a$ denotes $\prod_j q_j^{a_j}$ coordinatewise. In particular this works for a family of Tate curves with a varying topologically nilpotent period $q\in R^\times$. We never choose roots of the periods. The conclusion concerns the analytic quotient. We make no claim about a polarization or algebraization.
+
+### Small boxes and the quotient
+
+The normalized multiplicative seminorms on $R$ form a compact space. Indeed they form a closed subset of the product of the intervals $[0,\|b\|_{\rm sp}]$ over $b\in R$, with fixed values on $K$. All entries of $M$ are continuous since the periods are units. Minimizing on this space times the real unit sphere gives a single $\eta>0$ such that
+
+$$
+ \|M(x)c\|_\infty\ge\eta\|c\|_\infty .
+$$
+
+For the trivial lattice take any $\eta>0$. We may discard an empty base. Take closed polyannuli $U$ with $\ell_i,h_i\in K^\times$ and
+
+$$
+ |\ell_i|\le |w_i|\le |h_i|,\qquad
+ 0<\log |h_i/\ell_i|<\eta .
+$$
+
+They are open adic charts. The value group of $K$ is dense, so the bounds can be chosen strict at any given rank-one point. Applied to the maximal rank-one generalization of an arbitrary point, the strict inequalities imply the required inequalities at that point too. Thus these charts cover the torus.
+
+No chart meets a nonidentity translate of itself. Such an intersection would persist at rank one and contradict the displacement bound. For any two charts only finitely many translates can meet, by the same bound and boundedness of the two boxes of logarithmic radii. Glue the charts along the unions of their intersections with translates of one another. The pieces of each union are disjoint and translations give the identifications. The cocycle follows from addition of the translation indices. This constructs $X$ with the inverse image of each chart the disjoint union of its translates. Taking $p$-th powers sends translation by $c$ to translation by $pc$, hence descends to $X$.
+
+### Finite preimages
+
+Fix the chart $U$ at level zero. For $m=p^n$, its inverse image at level $n$ is the disjoint union, indexed by $a\in\{0,\ldots,m-1\}^r$, of the domains
+
+$$
+ w=z_n^m/q^a\in U.
+$$
+
+Indeed a lift of a point has $m$-th power in a unique translate of $U$. Changing the lift shifts the translation index by $m$ times a lattice vector, so precisely one lift gives a representative in the specified range. This identifies the open spaces since the quotient map is locally an isomorphism. A child labelled $a'=a+md$, with $0\le d_j<p$, maps to its parent by
+
+$$
+ z_n=q^{-d}z_{n+1}^p .
+$$
+
+All these preimages are affinoid. To see this, set $Q=q^a$ and suppress $n$. Choose $c_i\in K^\times$ so large that $Q_i h_i/c_i^m$ is topologically nilpotent. Then $|z_i|\le |c_i|$ follows at every rank from the upper inequality. Inside the closed polydisc in $z_i/c_i$, impose the rational inequalities on $w_i/h_i$ and $\ell_i/w_i$. The [polydisc theorem](../LocalPerfectoid/Questions/Q32/AnalyticTranslationMixed.lean) gives stable uniformity, hence sheafiness, also on these rational domains. The same argument with $n=1$ on each box gives quasi-compact, quasi-separated transition maps. Indeed the preimages of rational subopens are rational in the affinoid preimage.
+
+### A norm that sees the moving radii
+
+Use on Laurent polynomials the norm
+
+$$
+ N\left(\sum_k b_k z^k\right)
+ =\sup_{x,s}\max_k |b_k(x)|\prod_i (|Q_i(x)|s_i)^{k_i/m},
+ \qquad s_i\in\{|\ell_i|,|h_i|\}.
+$$
+
+Here $x$ ranges over all normalized rank-one base points. Each Gauss seminorm over the corresponding residue field is multiplicative. The supremum is therefore power-multiplicative. It detects each coefficient by [rank-one norm detection](../LocalPerfectoid/Questions/Q20/ScalePoint.lean).
+
+To identify the topology write the polynomial uniquely as $\sum b_{d,j}w^d z^j$ with $d\in\mathbf Z^g$ and $0\le j_i<m$. The exponents $md+j$ are distinct. At this fixed level the finitely many weights of $z^j$ are bounded above and bounded away from zero, since each $Q_i$ is a unit. Thus $N$ is equivalent to
+
+$$
+ \max_{d,j}\|b_{d,j}\|_{\rm sp}
+   \prod_i\max(|\ell_i|^{d_i},|h_i|^{d_i}).
+$$
+
+Dividing each $w^d$ by the corresponding product of endpoint scalars makes it a product of nonnegative powers of the finitely many bounded rational fractions. All such products form a bounded set. This gives continuity from the $N$-topology to the rational algebra, using boundedness of $R^\circ$ and the nonarchimedean triangle inequality. Conversely the $N$-completion makes $w_i$ invertible and $z_i/c_i,w_i/h_i,\ell_i/w_i$ power-bounded. It receives the continuous homomorphism from the rational algebra by the localization property. The maps are inverse by density of Laurent polynomials on both sides.
+
+The transition maps preserve the norm exactly. Substitution sends distinct exponents to distinct exponents and
+
+$$
+ |q_i^{-d}(x)|\bigl(|(q^{a+md})_i(x)|s_i\bigr)^{1/(pm)}
+   =\bigl(|(q^a)_i(x)|s_i\bigr)^{1/m},
+$$
+
+where $q_i^{-d}=(q^{-d})_i$. Use the maximum norm over the finite components. The completed union $B$ is uniform because the extended norm is power-multiplicative. Its unit ball is precisely $B^\circ$.
+
+### Why the limit is perfectoid
+
+Here is the part proved in Lean. For a continuous map $\rho:R\to B$ from a perfectoid Tate ring to a complete Hausdorff uniform Tate ring, it suffices that sums of individually power-bounded terms
+
+$$
+ e\,\rho(a)u^p,\qquad e^2=e,\quad a\in R,\quad u\in B^\times,
+$$
+
+are dense in $B^\circ$. The [criterion](../LocalPerfectoid/Questions/Q40/Supported.lean) permits different idempotents in each summand. Neither factor $\rho(a)$ nor $u$ needs a bound by itself.
+
+First [remove the support](../LocalPerfectoid/Questions/Q40/Components.lean). Choose a pseudouniformizer $t$ in $R$ and $N$ so large that $at^{Np}$ is power-bounded. Put $f=\rho(t)$ and $b=a/(1-t^p)$. Then
+
+$$
+ e\,\rho(a)u^p
+ = \rho(b)\big(eu+(1-e)f^N\big)^p
+ - \rho(b)\big(efu+(1-e)f^N\big)^p .
+$$
+
+Both parentheses are units. Each term is power-bounded on both components, since $(1-t^p)^{-1}$ is power-bounded by the geometric series. This identity works also for $p=2$.
+
+Next consider a [single bounded term](../LocalPerfectoid/Questions/Q40/Monomial.lean) $\rho(a)u^p$. Take a pseudouniformizer $\pi$ with compatible roots and $\pi\mid p$ in $R^\circ$. Choose $k$ so that $\rho(\pi^k)u^p$ is power-bounded. Apply [relative sharp approximation](../LocalPerfectoid/Shared/SharpApproximation.lean) to $a$ with target denominator $u^{-p}$. It gives $y$ with
+
+$$
+ \rho(a-y)u^p\in \rho(\pi)B^\circ,\qquad yc=v^p
+$$
+
+for $v\in R$ and $c\in (R^\circ)^\times$. Thus $\rho(v)u$ is power-bounded by its $p$-th power. Lift $c^{-1}$ modulo $p$ to a $p$-th power in $R^\circ$ and multiply the root by $\rho(v)u$, mapping the scalar to $B$. This gives the required root modulo $\rho(\pi)$. Additivity of Frobenius and openness of $\rho(\pi)B^\circ$ extend the assertion to all of $B^\circ$. The perfectoid criterion uses $\rho(\pi^{1/p})$ as pseudouniformizer.
+
+For the geometric application, the finite Laurent polynomials in the unit ball are dense in $B^\circ$, by isometry and the ultrametric inequality. The formula for $N$ bounds every separate monomial by one. After passage to the next stage, a monomial $b_k z_n^k$ on a parent restricts on each child to
+
+$$
+ b_k(q^{-d})^k (z_{n+1}^k)^p.
+$$
+
+Use the idempotent of that child and extend its Laurent unit by one on the other components. The period factor belongs to the base, and isometry gives precisely the bound on the supported term. This proves the density hypothesis of the criterion.
+
+### The adic limit and overlaps
+
+Use the completed plus ring of the directed union of the actual finite plus rings. The union lies in the norm unit ball and contains its multiple by any fixed topologically nilpotent scalar in $K^\times$, since strictly contracting elements lie in every plus ring. Thus the resulting lattice topology agrees with the norm topology. Retaining the plus rings records the inequalities on higher-rank valuations. The [direct limit comparison](../LocalPerfectoid/Questions/Q25/VaryingCompletion.lean) gives the inverse limit homeomorphism. Density holds by construction.
+
+On overlaps restrict the limits to the preimage of the common level-zero open. Both restrictions are perfectoid tilde-limits of the same tower. The canonical identification respects the projections and satisfies the cocycle by uniqueness. See [Blakestad et al., Propositions 2.3–2.5 and Corollary 2.6](https://arxiv.org/pdf/1804.04455#page=4) for the affinoid construction, restriction and uniqueness. The construction requires no constant-radius description of the translated intersections. Gluing gives the desired global tilde-limit, since the topology and density conditions hold on the resulting open cover.
+
+The analytic construction from the period matrix and the gluing are arguments for review. The checked criterion supplies the perfectoidness step once the norm and density calculations have been made. Families with both toric and good reduction parts, or with no given split uniformization, still require further work.

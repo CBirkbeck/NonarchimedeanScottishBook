@@ -2253,3 +2253,8 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishForty.GoodReduction.coneHomeomorph_apply
 #print axioms ScottishForty.GoodReduction.top_atlas
 #print axioms ScottishForty.GoodReduction.smooth_limit
+#print axioms ScottishForty.Monomial.supported
+#print axioms ScottishForty.Monomial.root
+#print axioms ScottishForty.Monomial.sum_root
+#print axioms ScottishForty.Monomial.perfectoid
+#print axioms ScottishForty.Monomial.perfectoid_of_supported

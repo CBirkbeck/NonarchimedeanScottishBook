@@ -96,15 +96,15 @@ a diagonal choice of exponents and an estimate from the coefficient of
 order $p$. We work entirely inside $K$. Put $s=|t|$ and enumerate all
 elements algebraic over $\mathbf F_p(t)$ as $a_0,a_1,\ldots$.
 Set $b_0=0$, $P_0=X$ and $x_0=t$. Choose
-\[
+$$
  b_{n+1}\in\{p b_n+n+2,\ p b_n+n+3\},\qquad
  d_n=p^2 b_n+1,\qquad P_{n+1}=P_n^p+X^{d_{n+1}}.
-\]
+$$
 We maintain
-\[
+$$
  |P_n(t)-a_i^{p^n}|\ge s^{d_n}\quad(i<n),\qquad
  |x_n|=s,\quad P_n(x_n)=t^{p^n}.
-\]
+$$
 To exclude $a_n$, choose the exponent so that
 $s^{d_{n+1}}\ne |P_n(t)-a_n^{p^n}|^p$. At most one choice is
 forbidden. The ultrametric equality for summands of distinct norms
@@ -118,9 +118,9 @@ $(X+x)^{d_{n+1}}=(X+x)((X+x)^{b_{n+1}})^{p^2}$.
 Thus in the expansion of $P_{n+1}-t^{p^{n+1}}$ around $x_n$, the
 coefficient of order $p$ is $P_n'(x_n)^p$, whereas the constant term
 has norm $s^{d_{n+1}}$. The strict inequality
-\[
+$$
               d_{n+1}> p^2 b_n p+(n+2)p
-\]
+$$
 and the Taylor root test give a root $x_{n+1}$ within $s^{n+2}$ of
 $x_n$. In particular $|x_{n+1}|=s$. This proves convergence to a
 parameter $u$ of the same norm. See [Perturb.lean](../LocalPerfectoid/Questions/Q36/Perturb.lean),
@@ -130,9 +130,9 @@ parameter $u$ of the same norm. See [Perturb.lean](../LocalPerfectoid/Questions/
 Each $x_n$ is algebraic over $\mathbf F_p(t)$, so there is an isometric
 automorphism $e_n$ with $e_n(t)=x_n$. For $y_n=e_n^{-1}(t)$ we have
 $y_n^{p^n}=P_n(t)$, hence
-\[
+$$
                  |y_n-a_i|\ge s^{4p^2+1}\quad(n>i).
-\]
+$$
 Put $r=s^{4p^2+1}$. If a finite test at $u$ succeeded at radius $r$,
 the same row would succeed at all sufficiently late $x_n$ by openness.
 Pulling back by $e_n$ would give one fixed nonzero additive polynomial

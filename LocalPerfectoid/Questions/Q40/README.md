@@ -8,6 +8,12 @@ The [identity tower](AdicTowerResults.lean) has perfectoid tilde-limits on all c
 
 The [good reduction argument](../../../notes/Problem40GoodReduction.md) applies this to multiplication by $p$ on abelian schemes. The geometry of Verschiebung and the gluing of formal charts are arguments for review.
 
+## Split torus quotients
+
+[`ScottishForty.Monomial.perfectoid_of_supported`](Supported.lean) proves perfectoidness for a complete Hausdorff uniform Tate algebra $B$ over a perfectoid Tate ring $R$ when sums of individually bounded terms $e\,a u^p$ are dense in $B^\circ$. Here $e$ is an idempotent of $B$, $a$ comes from $R$ and $u$ is a unit of $B$. The coefficient and unit can each be unbounded.
+
+The [geometric argument for review](../../../notes/Problem40GoodReduction.md#split-torus-quotients-with-varying-periods) constructs the quotient and the perfectoid tilde-limit when the log absolute values of the periods have full column rank everywhere on the rank-one base. This includes families of Tate curves. The general relative abelian case remains open here.
+
 ## Challenge and solution
 
 - [Challenge.lean](Challenge.lean) states the exact target as a proposition, without importing this question's final proof module.
@@ -21,6 +27,7 @@ The challenge may use shared definitions and supporting lemmas. It is an explici
 
 - [AdicTowerResults.lean](AdicTowerResults.lean)
 - [AdicTowerRingImage.lean](AdicTowerRingImage.lean)
+- [Approximation of one monomial](Monomial.lean) and [removal of idempotent supports](Components.lean) give the [Laurent criterion](Supported.lean).
 - [Polynomial](Polynomial.lean) and [étale](Relative.lean) base change prove the [smooth divisibility test](Smooth.lean).
 - [Integral colimit](GoodReduction.lean) and [perfectoid generic fibre](SmoothTower.lean) allow arbitrary transition maps.
 - [Stage retractions](StageSplit.lean), [completed splittings](CompletedSplit.lean) and [descent](SmoothStages.lean) prove sheafiness for projective faithfully flat transitions.

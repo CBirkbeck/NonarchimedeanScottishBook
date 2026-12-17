@@ -1,5 +1,6 @@
 module
 
+public import LocalPerfectoid.Questions.Q40.Supported
 public import LocalPerfectoid.Questions.Q40.SmoothLimit
 public import LocalPerfectoid.Questions.Q40.Challenge
 public import LocalPerfectoid.Questions.Q40.AdicTowerResults

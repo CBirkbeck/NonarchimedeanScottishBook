@@ -55,7 +55,7 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [37](Q37/README.md) | Excellence of a one-variable Tate algebra | New/scoped result | [Challenge](Q37/Challenge.lean) · [Solution](Q37/Solution.lean) |
 | [38](Q38/README.md) | Lifting perfectoid subfields from the tilt | No, by prior work | [Sources](Q38/README.md) |
 | [39](Q39/README.md) | Bounded integral cohomology | Intrinsic simultaneous equations at arbitrary radii | [Challenge](Q39/Challenge.lean) · [Solution](Q39/Solution.lean) |
-| [40](Q40/README.md) | Fibrewise perfectoid tilde-limits | General counterexample and smooth towers | [Challenge](Q40/Challenge.lean) · [Solution](Q40/Solution.lean) |
+| [40](Q40/README.md) | Fibrewise perfectoid tilde-limits | Counterexample, smooth towers and Laurent criterion | [Challenge](Q40/Challenge.lean) · [Solution](Q40/Solution.lean) |
 
 ## Verification
 

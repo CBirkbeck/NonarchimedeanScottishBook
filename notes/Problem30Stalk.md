@@ -348,7 +348,7 @@ why the topology cannot be replaced by the supremum norm in this example.
 
 ## 8. Verification and patching details
 
-The Lean modules below are in [Q30](../LocalPerfectoid/Questions/Q30/).
+The Lean modules below are in [Q30](../LocalPerfectoid/Questions/Q30/README.md).
 All use the same two integral exponents $(d,m)$ for $\pi^dT^m$.
 
 * `Radii` proves irrationality, summability and the simultaneous choice of shifts.
