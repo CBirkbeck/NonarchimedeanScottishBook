@@ -22,7 +22,7 @@ the namespace ScottishTwenty.Ordinary.
 Here finite means module-finite. The first statement has no topology
 on B. For a Swan seminormalization which is only known to be integral,
 the general [uniform completion theorem](review/Problem20.md#43-the-unconditional-lean-theorem)
-still applies. The two completions are distinguished throughout.
+still applies. They can differ even when the input before seminormalization is [finite free of rank two](Problem20Double.md).
 
 ## The splitting construction
 

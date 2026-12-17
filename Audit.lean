@@ -1213,6 +1213,17 @@ example (p : ℕ) [Fact p.Prime] (A : ℕ → Type)
 #print axioms ScottishTwenty.Ordinary.finite_swan_quotient
 #print axioms ScottishTwenty.Ordinary.finite_swan_completion
 #print axioms ScottishTwenty.Ordinary.finite_reduced_completion_iff
+#print axioms ScottishTwenty.Ordinary.Double.rank_two
+#print axioms ScottishTwenty.Ordinary.Double.subintegral
+#print axioms ScottishTwenty.Ordinary.Double.swanObject_equiv
+#print axioms ScottishTwenty.Ordinary.Double.module_ring
+#print axioms ScottishTwenty.Ordinary.sequence_base
+#print axioms ScottishTwenty.Ordinary.Double.multiplier
+#print axioms ScottishTwenty.Ordinary.Double.not_first_countable
+#print axioms ScottishTwenty.Ordinary.Double.failure
+#print axioms ScottishTwenty.Ordinary.rank_two_example
+#print axioms ScottishTwenty.Ordinary.module_failure_charP
+#print axioms ScottishTwenty.Ordinary.module_failure_charZero
 #print axioms LocalPerfectoid.ScottishBook.problem20
 #print axioms ScottishBook.Question20.general
 #print axioms LocalPerfectoid.ScottishBook.problem21_etale_exists

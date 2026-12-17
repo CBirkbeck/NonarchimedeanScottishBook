@@ -35,7 +35,7 @@ Question-specific proof modules live in the corresponding question folder. Modul
 | [17](Q17/README.md) | Maximal ideals under rational localization | Known answer or strengthened example | [Challenge](Q17/Challenge.lean) · [Solution](Q17/Solution.lean) |
 | [18](Q18/README.md) | The trace test on a completed tower | New/scoped criterion | [Challenge](Q18/Challenge.lean) · [Solution](Q18/Solution.lean) |
 | [19](Q19/README.md) | Problem 19 | Not formalized here | [Status](Q19/README.md) |
-| [20](Q20/README.md) | Seminormal integral extensions | Affirmative for uniform completion and ordinary finite completion | [Challenge](Q20/Challenge.lean) · [Solution](Q20/Solution.lean) |
+| [20](Q20/README.md) | Seminormal integral extensions | Uniform completion always works. Ordinary module completion works for finite Swan algebras and can fail for the seminormalization of a rank-two algebra. | [Challenge](Q20/Challenge.lean) · [Solution](Q20/Solution.lean) |
 | [21](Q21/README.md) | Residue fields in a finite étale tower | New counterexample | [Challenge](Q21/Challenge.lean) · [Solution](Q21/Solution.lean) |
 | [22](Q22/README.md) | Finiteness under tilting | New/scoped result | [Challenge](Q22/Challenge.lean) · [Solution](Q22/Solution.lean) |
 | [23](Q23/README.md) | An automorphism escaping the completed tame field | New/scoped result | [Challenge](Q23/Challenge.lean) · [Solution](Q23/Solution.lean) |

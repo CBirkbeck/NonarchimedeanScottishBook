@@ -2432,3 +2432,7 @@ For a perfectoid base which is a bounded product of normed fields with elements 
 ## 48. Arbitrary integral fibres and ordinary finite completions
 
 The [fibre theorem](../Problem20Fibres.md) applies to every integral Swan algebra. All its field-valued fibres are reduced. In the finite case this proves unramifiedness, hence perfectoidness for the ordinary separated completion, with no separation or finite presentation assumption. Conversely every reduced finite unramified algebra is Swan-seminormal by its perfectoid presentation and the [theorem on all reduced quotients](../Problem20Radical.md#swan-seminormality-of-every-reduced-quotient).
+
+## The topology on an infinite seminormalization
+
+The [rank-two example](../Problem20Double.md) shows why finiteness of the Swan algebra matters. For a reduced finite free algebra of rank two the Swan seminormalization can have Hausdorff module topology with no countable neighbourhood basis. Its ordinary separated completion is then not a Huber ring, whereas its uniform completion is perfectoid. Lean proves this for every prime in both characteristics. The choice of ordinary topology here is Mathlib's `moduleTopology` over the original base.
