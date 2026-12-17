@@ -2422,3 +2422,9 @@ The [unramified criterion](../Problem20Unramified.md) covers arbitrary finite al
 ## 46. Absolutely integrally closed bases
 
 [Algebraic unramifiedness](../Problem20Unramified.md#absolutely-integrally-closed-bases) holds for finite Swan-seminormal algebras over arbitrary absolutely integrally closed commutative rings. In particular it resolves the ordinary completion question for finite Swan algebras over absolutely integrally closed perfectoid Tate rings even without separatedness.
+
+## 47. Automatic projectivity
+
+For a finite algebra of finite presentation over a complete Hausdorff perfectoid Tate ring, [Swan seminormality is equivalent to étaleness](../../LocalPerfectoid/Questions/Q20/FiniteSwan.lean). The [proof](../Problem20FinitePresentation.md) establishes automatic separatedness for reduced targets, then obtains projectivity by approximating relations by products of relations. No topology on the target or flatness hypothesis is needed. In particular every finitely generated radical ideal of the base is idempotent.
+
+For a perfectoid base which is a bounded product of normed fields with elements $u_i$ satisfying $1<\lVert u_i\rVert\le C$ uniformly, [ordinary completion](../../LocalPerfectoid/Questions/Q20/FiniteSwan.lean) works for every finite Swan algebra. This uses divisibility at all primes and allows infinitely many relations. The [DVR test](../../LocalPerfectoid/Questions/Q20/ArcDVR.lean) gives a conditional obstruction over general bases. It does not supply a map to a DVR.

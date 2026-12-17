@@ -355,5 +355,9 @@ also gives an algebraic equivalence on finite $A$-algebras $B$ with
 Hausdorff module topology. Such a $B$ is Swan-seminormal if and only if
 it is reduced and unramified over $A$. This follows by combining the
 ordinary completion criterion with the closed conductor theorem.
+The [finite presentation theorem](Problem20FinitePresentation.md)
+now upgrades this conclusion to étaleness whenever the finite algebra is
+finitely presented. The same note proves the ordinary completion theorem
+over bounded products of fields with the indicated norm bounds.
 For finite Swan algebras over a general perfectoid Tate base with
 non-Hausdorff module topology, automatic unramifiedness remains open.

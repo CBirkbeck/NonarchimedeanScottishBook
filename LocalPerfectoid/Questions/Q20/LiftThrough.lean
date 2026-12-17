@@ -1,4 +1,5 @@
 module
+public import LocalPerfectoid.Questions.Q20.TransferSquare
 public import LocalPerfectoid.Questions.Q20.Interpolate
 
 /-! # Passing a trace identity to the completion before taking a quotient -/
@@ -17,12 +18,12 @@ variable {D B S : Type} [CommRing D] [UniformSpace D] [IsUniformAddGroup D]
 
 /-- Extend into the complete Hausdorff algebra D. The final target B
 can be non-Hausdorff, so multiplicativity must be checked in D first. -/
-theorem lift_through (q : D →+* B) (hq : IsOpenQuotientMap q)
+theorem interpolate_through (q : D →+* B) (hq : IsOpenQuotientMap q)
     (j : D →+* S) (hj : Continuous j)
     (L : S →+ D) (hL : Continuous L)
     (h₁ : q (L 1) = 1) (hr : ∀ d, L (j d) = d * L 1)
     (hm : ∀ x y, L x * L y = L 1 * L (x*y)) :
-    ∃ g : Completion S →+* B, IsOpenQuotientMap g := by
+    ∃ g : Completion S →+* B, IsOpenQuotientMap g ∧ Interpolated q g := by
   let T : Completion S → D := Completion.extension L
   have hc : Continuous T := Completion.continuous_extension
   have ht (x : S) : T ↑x = L x :=
@@ -50,7 +51,15 @@ theorem lift_through (q : D →+* B) (hq : IsOpenQuotientMap q)
   have hg (d : D) : g (i d) = q d := by
     change q (T (↑(j d) : Completion S)) = _
     rw [ht,hr,map_mul,h₁,mul_one]
-  refine ⟨g,⟨?_,hq.continuous.comp hc,?_⟩⟩
+  have hint : Interpolated q g := by
+    let t : Completion S →+ D :=
+      { toFun := T
+        map_zero' := by rw [←Completion.coe_zero, ht, map_zero]
+        map_add' := ha }
+    refine ⟨L 1, i, t, hc, h₁, fun _ => rfl, ?_, hp⟩
+    intro d
+    exact (ht (j d)).trans (hr d)
+  refine ⟨g,⟨?_,hq.continuous.comp hc,?_⟩,hint⟩
   · intro b
     obtain ⟨d,rfl⟩ := hq.surjective b
     exact ⟨i d,hg d⟩
@@ -60,6 +69,15 @@ theorem lift_through (q : D →+* B) (hq : IsOpenQuotientMap q)
     rw [←he,←Filter.map_map] at ho
     exact ho.trans (Filter.map_mono (show Filter.map i (𝓝 0) ≤ 𝓝 0 from
       (map_zero i) ▸ hi.tendsto 0))
+
+theorem lift_through (q : D →+* B) (hq : IsOpenQuotientMap q)
+    (j : D →+* S) (hj : Continuous j)
+    (L : S →+ D) (hL : Continuous L)
+    (h₁ : q (L 1) = 1) (hr : ∀ d, L (j d) = d * L 1)
+    (hm : ∀ x y, L x * L y = L 1 * L (x*y)) :
+    ∃ g : Completion S →+* B, IsOpenQuotientMap g := by
+  obtain ⟨g,hg,_⟩ := interpolate_through q hq j hj L hL h₁ hr hm
+  exact ⟨g,hg⟩
 
 end ScottishTwenty.Ordinary
 end

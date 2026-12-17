@@ -1,6 +1,7 @@
 module
 public import LocalPerfectoid.Questions.Q20.OpenQuotient
 public import LocalPerfectoid.Questions.Q20.LiftThrough
+public import LocalPerfectoid.Questions.Q20.Interpolate
 public import LocalPerfectoid.Questions.Q20.TraceLift
 public import LocalPerfectoid.Questions.Q20.InterpContinuous
 public import LocalPerfectoid.Questions.Q20.MonicBasis
@@ -31,14 +32,24 @@ def Presented (p : ℕ) [Fact p.Prime] (B : Type) [CommRing B] [TopologicalSpace
     (_ : IsTopologicalRing P) (_ : IsTateRing P) (_ : CompleteSpace P)
     (_ : T2Space P) (_ : IsPerfectoidTateRing p P) (q : P →+* B), IsOpenQuotientMap q
 
+/-- A perfectoid presentation with a trace operator taking values in the
+given finite free cover. -/
+def PresentedOver (p : ℕ) [Fact p.Prime] {B D : Type} [CommRing B] [CommRing D]
+    [TopologicalSpace B] [TopologicalSpace D] (r : D →+* B) : Prop :=
+  ∃ (P : Type) (_ : CommRing P) (_ : UniformSpace P) (_ : IsUniformAddGroup P)
+    (_ : IsTopologicalRing P) (_ : IsTateRing P) (_ : CompleteSpace P)
+    (_ : T2Space P) (_ : IsPerfectoidTateRing p P) (q : P →+* B), IsOpenQuotientMap q ∧
+      Interpolated r q
+
 section
 variable {S : Type} [CommRing S] [Algebra A S] [Algebra D S] [IsScalarTower A D S]
     (hS : Subintegral (algebraMap D S)) (hs : SwanSeminormal S)
 
 include hS hs in
-theorem present (q : D →ₐ[A] B) (hq : Surjective q)
+theorem present_over (q : D →ₐ[A] B) (hq : Surjective q)
     (s : Finset (D × D)) (h : Balanced A s) (h₁ : q (∑ a ∈ s, a.1*a.2) = 1) :
-    Presented p B := by
+    letI := moduleTopology A D
+    PresentedOver p q.toRingHom := by
   have : Algebra.IsIntegral D S := ⟨hS.integral⟩
   have : Algebra.IsIntegral A S := Algebra.IsIntegral.trans D
   have := reduced_of_swan hs
@@ -72,7 +83,7 @@ theorem present (q : D →ₐ[A] B) (hq : Surjective q)
     exact ((continuous_algebraMap A D).comp
       (ht'.comp (continuous_const.mul continuous_id'))).mul continuous_const
   refine ⟨Completion S,_,_,_,_,_,_,_,hp.2,?_⟩
-  apply lift_through q.toRingHom
+  apply interpolate_through q.toRingHom
     (IsModuleTopology.isOpenQuotientMap_of_surjective (φ := q.toLinearMap) hq)
     (algebraMap D S) (interp_tower hw H D) (interpolate s τ).toAddMonoidHom hL
   · change q (interpolate s τ 1) = 1
@@ -83,7 +94,27 @@ theorem present (q : D →ₐ[A] B) (hq : Surjective q)
     exact hr
   · exact interp_product s τ hS he h
 
+include hS hs in
+theorem present (q : D →ₐ[A] B) (hq : Surjective q)
+    (s : Finset (D × D)) (h : Balanced A s) (h₁ : q (∑ a ∈ s, a.1*a.2) = 1) :
+    Presented p B := by
+  obtain ⟨P,_,_,_,_,_,_,_,_,g,hg,_⟩ := present_over p hS hs q hq s h h₁
+  exact ⟨P,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
+    inferInstance,inferInstance,inferInstance,g,hg⟩
+
 end
+
+theorem present_diagonal_over (q : D →ₐ[A] B) (hq : Surjective q) (e : D ⊗[A] D)
+    (he : ∀ x : D, (x ⊗ₜ[A] 1)*e = (1 ⊗ₜ[A] x)*e)
+    (he' : q (LinearMap.mul' A D e) = 1) :
+    letI := moduleTopology A D
+    PresentedOver p q.toRingHom := by
+  obtain ⟨s,h,hs⟩ := balanced_sum e he
+  let S := SwanObject.ring D
+  let : Algebra A S := ((algebraMap D S).comp (algebraMap A D)).toAlgebra
+  have : IsScalarTower A D S := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
+  exact present_over p (S := ↥S) (SwanObject.subintegral D) (SwanObject.swan D)
+    q hq s h (by rw [hs];exact he')
 
 theorem present_diagonal (q : D →ₐ[A] B) (hq : Surjective q) (e : D ⊗[A] D)
     (he : ∀ x : D, (x ⊗ₜ[A] 1)*e = (1 ⊗ₜ[A] x)*e)
