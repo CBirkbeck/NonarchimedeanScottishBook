@@ -270,3 +270,105 @@ For the [spectrum comparison](../LocalPerfectoid/Questions/Q18/Plus.lean) we con
 For finite étale sequences over a Tate ring $R$, suppose that the opposite of each transition is epic in the Galois category. These transitions are faithfully flat. A continuous splitting of the underlying finite projective module gives the [required embedding](../LocalPerfectoid/Questions/Q18/SpectralTotal.lean). A compatible map to another such sequence gives a [map of completed pairs](../LocalPerfectoid/Questions/Q18/SpectralAscent.lean). If the source completion is perfectoid, tensoring each original target algebra with it over $R$ gives the dense family of perfectoid images used above. This proves ascent without assuming that the maps on the uniformized levels are themselves finite étale.
 
 For any continuous representation of the algebraic fundamental group of a connected affine Tate base, the [kernel and frame comparison](../LocalPerfectoid/Questions/Q18/KernelTotal.lean) follows from the same two maps. This extension starts from a representation or a tower. The construction starting from arbitrary small analytic étale sheaves above uses a complete Hausdorff stably uniform base.
+
+## Tests on the original stages of arbitrary towers
+
+Let $(A_i,A_i^+)$ be a sequence of complete Hausdorff Tate pairs with continuous transition maps $\sigma_{ij}$ preserving the plus rings. Let $B$ be the separated completion of the algebraic colimit in the lattice topology defined below. There is no finiteness, uniformity, reducedness or injectivity assumption on the stages or maps.
+
+For every prime $p$, [perfectoid_iff_plus_trace and perfectoid_iff_powerTest](../LocalPerfectoid/Questions/Q18/PlusTrace.lean) identify perfectoidness of $B$ with each of the following two conditions. In each test choose a level $n$ and a pseudo-uniformizer $v\in A_n$. Write $v_j=\sigma_{nj}(v)$.
+
+* **Power test.** Require $p\in v^p A_n^+$. For each $i\ge n$ and $a\in A_i^+$ some $j\ge i$ admits $b,c\in A_j^+$ with
+  $$
+  \sigma_{ij}(a)-b^p=v_j^p c.
+  $$
+* **Trace test.** Require $p\in v^{2p+2} A_n^+$. For each $i\ge n$ and $a\in A_i^+$ some $j\ge i$ admits an element integral over $A_j^+$ with trace $v_j$ in
+  $$
+  A_j[Z]/(Z^p-v_j^{2p}Z-\sigma_{ij}(a)).
+  $$
+
+The parameter choices in these two tests may differ. With maximal plus rings the trace test is the original problem statement's predicate. The [comparison with the frame and kernel towers](../LocalPerfectoid/Questions/Q18/OriginalTrace.lean) uses the original finite étale algebras even for a nonreduced complete Hausdorff connected Tate base.
+
+### Small test parameters for arbitrary towers
+
+Consider a tower of complete Hausdorff Tate pairs with continuous
+transition maps preserving the plus rings. No uniformity, reducedness or
+injectivity is needed at the stages. Let $L$ be the algebraic colimit,
+$L^+$ the union of the images of the plus rings and $\pi$ the image of
+a pseudouniformizer of the initial stage. Use the topology on $L$ with
+basis $\pi^n L^+$ at zero.
+
+If the image of a finite-stage element $x$ is topologically nilpotent
+in the separated completion, then it is topologically nilpotent in $L$,
+since the completion map induces the topology. In particular some positive
+power of $x$ lies in $\pi L^+$. Represent its quotient by an element $c$
+of a finite-stage plus ring. The identity $x^k=\pi c$ in the algebraic
+colimit holds at a common later stage. There $c$ is power-bounded, so
+$x$ is topologically nilpotent. Likewise, if the image of $a$ is a unit
+in the completion, approximate its inverse by a finite-stage element $b$
+so that $1-ab$ is topologically nilpotent there. At a later original
+stage the same holds, and the geometric series shows that $a$ is a unit.
+
+Suppose the completion is perfectoid at $p$. Take the second compatible
+root $w$ of a perfectoid pseudouniformizer. Its $p^3$-rd power divides
+$p$ in the power-bounded subring. Since $p^3\geq 2p+3$ even for $p=2$,
+approximation modulo $w^2$ by an element $a$ of a finite stage gives
+$p=a^{2p+3} z$ in the completion with $z$ power-bounded. Indeed
+$a=w(1+w t)$ and $1+w t$ is a unit of the power-bounded subring.
+
+Write $v$ for the image of $a$ at a stage where it becomes invertible.
+Then $e=pv^{-(2p+2)}$ is defined in the original ring. Its image in the
+completion equals $a z$, hence is topologically nilpotent. At a common
+later stage $v$ and $e$ are topologically nilpotent, so $v$ is a
+pseudouniformizer, $e$ belongs to the prescribed plus ring, and the
+identity $p=v^{2p+2}e$ holds there.
+
+### A congruence in the colimit
+
+For any $k$ such that $p\in v^k A_n^+$, perfectoidness gives roots modulo $v^k$ in the integral subring $L^+$ of the algebraic colimit. This is [reflection of Frobenius from completion](../LocalPerfectoid/Questions/Q20/Reverse.lean). Represent a root and its error coefficient at one common stage. An equality in the colimit holds at some further stage, including when the transition maps have kernels. Conversely the finite-stage equations imply the equations in $L^+$ because each element has a representative after $n$. For $k=p$ this gives perfectoidness of the completion by integral closedness and the [completion theorem](../LocalPerfectoid/Shared/PerfectPolyCompletion.lean). See [LateRoots.lean](../LocalPerfectoid/Questions/Q18/LateRoots.lean).
+
+For $k=2p+2$ use the root equations twice. Move both to a common later stage. The plus ring is open and closed in the original complete Tate ring. Hence $1+v_j r$ is invertible in it for $r\in A_j^+$ by the geometric series. The [two-root calculation](../LocalPerfectoid/Questions/Q18/TwoRoots.lean) now gives the integral trace witness. In the other direction the calculation below implies the power test directly at the stage of each trace witness. This [sufficiency argument](../LocalPerfectoid/Questions/Q18/FiniteTest.lean) even allows incomplete stages.
+
+### Scalar extension and nilpotents
+
+An [arbitrary homomorphism](../LocalPerfectoid/Questions/Q18/TraceMap.lean) carrying the chosen integral subring into the new
+one transports a trace witness. The auxiliary algebra after scalar extension
+is the quotient by the transported polynomial. The tensor image of the
+witness stays integral, and the trace of multiplication commutes with scalar
+extension of the finite free algebra. This applies even to a noninjective
+homomorphism. The formal theorem `HasTrace.map` allows all natural numbers
+as exponents. If no finite basis exists, Mathlib's trace is zero and the
+parameter must therefore be zero, so zero itself gives a new witness.
+
+For prime $p$, [trace_to_root_general](../LocalPerfectoid/Questions/Q18/TraceGeneral.lean) removes reducedness from
+`trace_to_root_mod`. Integral dependence over a subring can be tested
+modulo the nilradical. Lift a monic annihilator over the image subring
+to a monic polynomial over the original subring. Its value upstairs is
+nilpotent, so a power of the polynomial annihilates the original element.
+Consequently the image of a relatively integrally closed subring in the
+reduction is relatively integrally closed. Transport the witness there
+and lift the resulting approximate root b to the subring. Since π is
+invertible upstairs, write a − bᵖ = πᵖc there. The reduction of c is the
+prescribed integral coefficient by cancellation, hence c belongs to
+the original subring as well.
+
+### Independence of integral subrings
+
+Use arbitrary compatible integral subrings and any pseudouniformizer on
+the initial level to define the lattice topology. In a uniform Huber target
+a compatible family of continuous maps takes this entire lattice into a
+single bounded set, the power-bounded subring. Indeed every element of the
+lattice has an integral representative at some level, and a continuous
+map out of a Tate ring preserves power-boundedness. The image of the initial
+parameter is topologically nilpotent. Thus a sufficiently high power of
+that image times the bounded set lies inside any given neighborhood of
+zero. This proves continuity of the induced map on the algebraic direct
+limit. If the target is complete Hausdorff, the map extends uniquely over
+the separated completion.
+
+[Apply continuity](../LocalPerfectoid/Questions/Q18/ChangePlus.lean) in each direction to the identity of the algebraic direct
+limit with the two choices of topology. Its completion is a topological
+ring isomorphism preserving the image of every finite level. In particular
+perfectoidness is independent of both choices, even for noninjective
+transitions and nonuniform stages. The comparison concerns the topological
+rings. The corresponding integral subrings and spectra may depend on the
+choice of integral subrings at finite levels.

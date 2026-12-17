@@ -25,6 +25,7 @@ public import LocalPerfectoid.Questions.Q18.CompletedFrames
 public import LocalPerfectoid.Questions.Q18.Monodromy
 public import LocalPerfectoid.Questions.Q18.UniformTrace
 public import LocalPerfectoid.Questions.Q18.KernelTotal
+public import LocalPerfectoid.Questions.Q18.OriginalTrace
 public import LocalPerfectoid.Questions.Q18.AnyPrime
 public import LocalPerfectoid.Questions.Q18.EighteenTower
 public import LocalPerfectoid.Questions.Q18.EighteenMain
