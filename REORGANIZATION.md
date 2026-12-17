@@ -42,7 +42,8 @@ original proofs, then proves a named comparison in `ScottishBook.QuestionNN`.
 
 The original targets keep their source hypotheses. Additional targets record extensions. For instance, Question 20 retains the characteristic-$p$ and split-equation statements alongside the general uniform completion theorem. Question 30 includes both the derivation criterion and an unconditional strongly noetherian example. The [statement review](STATEMENTS.md) explains the precise scope of each comparison.
 
-Twenty-seven main challenges import only Mathlib and Tau Ceti. Question 11
+Thirty main challenges import only Mathlib and Tau Ceti. Question 25 imports
+its point-field construction. Question 11
 retains the existing nominal chart type and its selected scalar-extension map;
 the chart's fields are reproduced visibly, and all of its mathematical
 predicates are defined in the challenge. Standard upstream notions such as

@@ -92,6 +92,7 @@ Mathlib.Algebra.CharP.Reduced
 Mathlib.Algebra.CharP.Subring
 Mathlib.Algebra.CharP.Two
 Mathlib.Algebra.CharZero.Defs
+Mathlib.Algebra.Colimit.DirectLimit
 Mathlib.Algebra.Colimit.Module
 Mathlib.Algebra.DirectSum.Decomposition
 Mathlib.Algebra.DirectSum.Finsupp

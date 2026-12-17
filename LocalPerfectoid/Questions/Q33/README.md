@@ -1,11 +1,40 @@
 # Problem 33 — Sheafiness of Witt vectors
 
-Sheafiness descends to a complete adic ring from a sheafy Tate ring admitting a module retraction with a bounded shift in the defining filtrations. The proof allows extra numerators and higher-rank valuations. The Witt ring in Problem 33 is complete and separated in its specified topology. The construction of the auxiliary perfectoid ring is in progress.
+For a perfect ring S of characteristic p complete and separated for the ideal (x), the Witt ring W(S) with the (p,[x])-adic topology is sheafy. This includes every plus ring of a characteristic-p perfectoid Huber pair and every topologically nilpotent x. The conclusion holds on the full adic spectrum, including the nonanalytic locus.
 
-[Challenge.lean](Challenge.lean) and [Solution.lean](Solution.lean) record the general descent theorem and the Witt completeness theorem. [The mathematical proof](../../../notes/Problem33.md) explains how they apply to the book.
+[Challenge.lean](Challenge.lean) and [Solution.lean](Solution.lean) include the full Huber-ring assertion as `ScottishBook.Question33.sheafiness` and the principal-ideal version as `ScottishBook.Question33.general`. The proofs conclude in [WittSheaf.lean](WittSheaf.lean). [The mathematical proof](../../../notes/Problem33.md) also explains the descent and the choice of topology.
 
 ## Proof code
 
+- [WittSheaf.lean](WittSheaf.lean)
+- [Weighted.lean](Weighted.lean)
+- [RootWitt.lean](RootWitt.lean)
+- [RootApprox.lean](RootApprox.lean)
+- [RootPower.lean](RootPower.lean)
+- [RootDiagonal.lean](RootDiagonal.lean)
+- [RootDigits.lean](RootDigits.lean)
+- [RootNorm.lean](RootNorm.lean)
+- [RootGauss.lean](RootGauss.lean)
+- [RootMul.lean](RootMul.lean)
+- [RootBasis.lean](RootBasis.lean)
+- [RootIndex.lean](RootIndex.lean)
+- [RootsCoeff.lean](RootsCoeff.lean)
+- [Roots.lean](Roots.lean)
+- [Mixed.lean](Mixed.lean)
+- [WittPrime.lean](WittPrime.lean)
+- [WittSlots.lean](WittSlots.lean)
+- [WittWeight.lean](WittWeight.lean)
+- [Weight.lean](Weight.lean)
+- [Bridge.lean](Bridge.lean)
+- [Pair.lean](Pair.lean)
+- [Tate.lean](Tate.lean)
+- [Variable.lean](Variable.lean)
+- [Laurent.lean](Laurent.lean)
+- [Approx.lean](Approx.lean)
+- [Power.lean](Power.lean)
+- [Projection.lean](Projection.lean)
+- [WittSheafy.lean](WittSheafy.lean)
+- [WittTopology.lean](WittTopology.lean)
 - [Descent.lean](Descent.lean)
 - [Natural.lean](Natural.lean)
 - [Local.lean](Local.lean)

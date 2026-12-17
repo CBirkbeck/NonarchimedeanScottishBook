@@ -2744,11 +2744,40 @@
     "33": {
       "number": 33,
       "title": "Sheafiness of Witt vectors",
-      "status": "partial",
-      "scope": "Sheafiness descends to a complete adic ring from a sheafy Tate ring admitting a module retraction with a bounded shift in the defining filtrations. The proof allows extra numerators and higher-rank valuations. The Witt ring in Problem 33 is complete and separated in its specified topology. The construction of the auxiliary perfectoid ring is in progress.",
+      "status": "affirmative",
+      "scope": "For a perfect ring S of characteristic p complete and separated for the ideal (x), the Witt ring W(S) with the (p,[x])-adic topology is sheafy. This includes every plus ring of a characteristic-p perfectoid Huber pair and every topologically nilpotent x. The conclusion holds on the full adic spectrum, including the nonanalytic locus.",
       "challenge": "LocalPerfectoid/Questions/Q33/Challenge.lean",
       "solution": "LocalPerfectoid/Questions/Q33/Solution.lean",
       "proof_modules": [
+        "LocalPerfectoid/Questions/Q33/WittSheaf.lean",
+        "LocalPerfectoid/Questions/Q33/Weighted.lean",
+        "LocalPerfectoid/Questions/Q33/RootWitt.lean",
+        "LocalPerfectoid/Questions/Q33/RootApprox.lean",
+        "LocalPerfectoid/Questions/Q33/RootPower.lean",
+        "LocalPerfectoid/Questions/Q33/RootDiagonal.lean",
+        "LocalPerfectoid/Questions/Q33/RootDigits.lean",
+        "LocalPerfectoid/Questions/Q33/RootNorm.lean",
+        "LocalPerfectoid/Questions/Q33/RootGauss.lean",
+        "LocalPerfectoid/Questions/Q33/RootMul.lean",
+        "LocalPerfectoid/Questions/Q33/RootBasis.lean",
+        "LocalPerfectoid/Questions/Q33/RootIndex.lean",
+        "LocalPerfectoid/Questions/Q33/RootsCoeff.lean",
+        "LocalPerfectoid/Questions/Q33/Roots.lean",
+        "LocalPerfectoid/Questions/Q33/Mixed.lean",
+        "LocalPerfectoid/Questions/Q33/WittPrime.lean",
+        "LocalPerfectoid/Questions/Q33/WittSlots.lean",
+        "LocalPerfectoid/Questions/Q33/WittWeight.lean",
+        "LocalPerfectoid/Questions/Q33/Weight.lean",
+        "LocalPerfectoid/Questions/Q33/Bridge.lean",
+        "LocalPerfectoid/Questions/Q33/Pair.lean",
+        "LocalPerfectoid/Questions/Q33/Tate.lean",
+        "LocalPerfectoid/Questions/Q33/Variable.lean",
+        "LocalPerfectoid/Questions/Q33/Laurent.lean",
+        "LocalPerfectoid/Questions/Q33/Approx.lean",
+        "LocalPerfectoid/Questions/Q33/Power.lean",
+        "LocalPerfectoid/Questions/Q33/Projection.lean",
+        "LocalPerfectoid/Questions/Q33/WittSheafy.lean",
+        "LocalPerfectoid/Questions/Q33/WittTopology.lean",
         "LocalPerfectoid/Questions/Q33/Descent.lean",
         "LocalPerfectoid/Questions/Q33/Natural.lean",
         "LocalPerfectoid/Questions/Q33/Local.lean",
@@ -2766,11 +2795,15 @@
       ],
       "solution_declarations": [
         "ScottishBook.Question33.solution",
-        "ScottishBook.Question33.completeness"
+        "ScottishBook.Question33.completeness",
+        "ScottishBook.Question33.sheafiness",
+        "ScottishBook.Question33.general"
       ],
       "targets": [
         "Statement",
-        "Completeness"
+        "Completeness",
+        "Sheafiness",
+        "General"
       ]
     },
     "34": {

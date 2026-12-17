@@ -1,6 +1,8 @@
 # Problem 33. Sheafiness by an auxiliary perfectoid Tate ring
 
-This mathematical proof is for review. Lean verifies the descent theorem of §1, including the topology on sections, and the adic completeness input of §2. The construction of the auxiliary perfectoid ring remains to be verified. The answer proposed here to [Problem 33](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book#Problem_33) is **yes**, including the nonanalytic points. It works more generally for $W(S)$ with the $(p,[x])$-adic topology, where $S$ is any perfect $\mathbf F_p$-algebra separated and complete for the $x$-adic topology. The proof does not need $S$ to be a domain.
+The Lean-verified answer to [Problem 33](https://scripts.mit.edu/~kedlaya/wiki/index.php?title=The_Nonarchimedean_Scottish_Book#Problem_33) is **yes**, including the nonanalytic points. It works more generally for $W(S)$ with the $(p,[x])$-adic topology, where $S$ is any perfect $\mathbf F_p$-algebra separated and complete for the $x$-adic topology. Zero divisors are allowed.
+
+[WittSheaf.lean](../LocalPerfectoid/Questions/Q33/WittSheaf.lean) proves `LocalPerfectoid.ScottishBook.problem33_general` for perfect rings of characteristic $p$ and `problem33` for perfectoid pairs. [Solution.lean](../LocalPerfectoid/Questions/Q33/Solution.lean) supplies the element of the plus ring starting from an element of the Tate ring. Both statements use Tau Ceti's `IsSheafyRing`. Lean checks the equalizer and its topology on arbitrary rational covers. The higher cohomology observation and the check in §4 are mathematical arguments for review.
 
 Give $p$ and an auxiliary Laurent variable $t$ weight one and $[x]$ weight at least one, adjoin compatible $p$-power roots of $p$ and $t$, and complete. The new ring is perfectoid Tate, with $t$ invertible. The ordinary pullback of a rational domain downstairs can have a denominator with no uniform lower bound upstairs. We impose an extra inequality $|t^N|\le |g|$ upstairs. Projection onto integral $p$-exponents and $t$-exponent zero is still a continuous retraction on these charts because a power of the ideal of definition belongs to the ideal of the rational datum. Quasi-compactness allows a common finite cutoff in each covering.
 
@@ -80,11 +82,57 @@ C^\circ/\varpi\longrightarrow C^\circ/t
 $$
 is an isomorphism. Injectivity follows from the $p$-power identity. For surjectivity approximate any element of the unit ball modulo $t$ by a finite digit sum in the ball. Each term has nonnegative weight. Dividing both exponents by $p$ and taking the unique $p$th root in $S$ gives terms of nonnegative weight whose sum has the required $p$th power modulo $t$. Thus $C$ is perfectoid by [Scholze, *Étale cohomology of diamonds*, Definition 3.1](https://arxiv.org/pdf/1709.07343#page=14) and sheafy by [Theorem 3.18](https://arxiv.org/pdf/1709.07343#page=18). It is essential here to use the theorem for perfectoid **Tate rings**, as $p$ is not required to be a unit.
 
+### Implementation of the weighted algebra
+
+[RootBasis.lean](../LocalPerfectoid/Questions/Q33/RootBasis.lean) first constructs the algebraic tower $D_0$ of roots of $p$ without $t$. Its power basis is indexed by $r\in\Gamma\cap[0,1)$. Multiplying basis elements at $r$ and $s$ contributes a factor $p^{\lfloor r+s\rfloor}$ at the fractional part of $r+s$. When raising an element of level $m+1$ to the $p$th power, the pure terms with indices $j+p^m i$ for $i<p$ and fixed $j<p^m$ now contribute to the same basis element at level $m$. Their combined coefficient is $\sum_{i<p}p^i a_{j+p^m i}^p$. The separation estimate below controls exactly this step, including at $p=2$.
+
+[Laurent.lean](../LocalPerfectoid/Questions/Q33/Laurent.lean) then uses all **real** exponents of $t$, by applying Problem 32's construction at index $-s$ to assign $t^s$ the norm $e^{-s}$. Each polynomial still has finite support in these exponents and division of an exponent by $p$ stays in the group. Each individual digit in $D_0$ has an exact $p$th root there. Truncation and the mixed-term bound give $\|a-b^p\|\le e^{-1}\|a\|$ for a suitable $b$ for every $a\in D_0$. The relative bound permits taking approximations at every Laurent exponent, including those with negative weight. [Tate.lean](../LocalPerfectoid/Questions/Q33/Tate.lean) deduces perfectoidness after completion.
+
+### The norm calculation in Lean
+
+For perfect characteristic-`p` coefficients `S` and `x ∈ S`, the quantity
+`Weight.norm p x a` is the infimum of `exp(-m/p^n)` over all natural `m,n`
+with `x^m ∣ a^(p^n)`. The inequalities for sums and products follow after
+raising both tests to a common Frobenius power. Shifting the two indices
+gives the exact `p`th power identity. By perfection, a strict inequality
+with one of these test radii implies the associated divisibility. Thus
+separatedness for the principal ideal suffices for definiteness, even if
+`x` is a zero divisor. For any finite family whose norms are strictly below
+`r > 0`, choose witnessing radii and retain the largest. The associated
+root of a power of `x` divides every member of the family and has norm
+strictly below `r`.
+
+In `WittWeight` the norm is the supremum of the digit norms times
+`exp(-i)`. A Witt vector has its first `n+1` Teichmüller digits divisible
+by `c` exactly when it is in the ideal `([c],p^(n+1))`. Applying this to
+a common small divisor proves the ultrametric inequality. Multiplication
+by a single digit is estimated directly, followed by truncation modulo
+`p^(n+1)` to bound each digit of a product. In `WittPrime` the stronger
+separation inequality holds for all families `a : Fin p → W(S)`:
+
+$$
+e^{-i}\|a_i\|^p\leq\left\|\sum_{j=0}^{p-1}p^j a_j^p\right\|.
+$$
+
+The individual digit powers land in distinct slots `i+np`. Truncating
+the inputs through the slot being tested leaves its digit unchanged.
+The mixed terms have norm at most `exp(-1)` times the largest left side,
+uniformly in the truncation. The largest left side therefore cannot
+exceed the right side. Taking a single nonzero input at `i=0` gives
+exact preservation of the `p`th power of the norm.
+
+In `WittTopology`, the norm ball of strict radius `exp(-n)` is contained
+in the `n`th power of `I=(p,[x])`, and that ideal power is contained in
+the corresponding closed ball. Thus the norm gives the usual adic topology.
+Tau Ceti supplies adic completeness of `W(S)` for `x`-adically complete
+`S`. For every characteristic-`p` perfectoid Huber pair, the hypotheses
+on `S=R⁺` hold for every topologically nilpotent `x` in `R`.
+
 ## 3. Projection and application
 
 The basis coefficient of $p^0 t^0$ defines an $A$-linear retraction $D\to A$. In digit terms it retains exactly $s=0$ and $\alpha\in\mathbf N$, including all integral $p$-digits. If $w(z)\ge m+1$ then the retained digit with $\alpha=n<m$ has $v(a_{n,0})\ge m+1-n$, so it is divisible by $x^{m-n}$. The retained tail is divisible by $p^m$. Hence the projection lands in $I^m$. It extends to $\lambda:C\to A$ with the estimate of §1 for $b=1$, since $I^m$ is open and closed. Conversely $A\subset C^\circ$ and $I\subset t C^\circ$. This proves the hypotheses of §1.
 
-In the book take $S=R^+$. Both $R$ and $R^+$ are perfect, the latter by integral closedness. The element $x$ lies in $R^+$ since a power belongs to this open subring. The subring is closed and bounded in $R$ by uniformity, so the ideals $x^mR^+$ give its original complete separated topology. Thus §1 applies, including to the canonical plus ring $A$ itself. Acyclicity follows as well, for instance by [Kedlaya, *Notes on condensed mathematics*, Corollary 13.3.3](https://www.kskedlaya.org/condensed/sec_huber_local.html) applied to the perfectoid upstairs rational rings and the Čech argument of §1.
+In the book take $S=R^+$. Both $R$ and $R^+$ are perfect, the latter by integral closedness. The element $x$ lies in $R^+$ since a power belongs to this open subring. The subring is closed and bounded in $R$ by uniformity, so the ideals $x^mR^+$ give its original complete separated topology. Thus §1 applies, including to the canonical plus ring $A$ itself. For a topologically nilpotent nonunit the principal-ideal topology may differ from the original topology. Here [Complete.lean](../LocalPerfectoid/Questions/Q33/Complete.lean) instead uses completeness of the plus ring for the principal ideal directly, giving the same conclusion for the specified Witt topology. Acyclicity follows as well, for instance by [Kedlaya, *Notes on condensed mathematics*, Corollary 13.3.3](https://www.kskedlaya.org/condensed/sec_huber_local.html) applied to the perfectoid upstairs rational rings and the Čech argument of §1.
 
 ## 4. Check on the prior proof
 
