@@ -156,8 +156,7 @@ of finite presentation is étale.
 
 ## Ordinary completion beyond finite presentation
 
-The results below concern the stronger question about the ordinary
-module topology. The [uniform completion theorem](../LocalPerfectoid/Questions/Q20/SwanGeneral.lean)
+The results below give special cases and tests for the ordinary module topology. The [full finite Swan theorem](Problem20Fibres.md) now covers all these cases. The [uniform completion theorem](../LocalPerfectoid/Questions/Q20/SwanGeneral.lean)
 already applies to all integral Swan extensions.
 
 ## A test using a single radical ideal

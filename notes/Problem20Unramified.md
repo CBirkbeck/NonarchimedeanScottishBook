@@ -17,8 +17,8 @@ reducedness of every fibre $B\otimes_A\kappa(\mathfrak p)$, over
 reduced algebra over a perfect field is étale, and vanishing of the
 finite module of differentials can be tested on the fibres.
 
-For a Swan-seminormal $B$ which is finite over $A$, this leaves only
-the unramifiedness question. For a Hausdorff module topology the
+For a Swan-seminormal $B$ which is finite over $A$, [the fibre theorem](Problem20Fibres.md)
+now proves unramifiedness without further assumptions. For a Hausdorff module topology the
 [closed conductor theorem](Problem20Ordinary.md) implies the answer is
 affirmative. The [general uniform completion theorem](../LocalPerfectoid/Questions/Q20/SwanGeneral.lean)
 continues to apply even if the Swan algebra is infinite over $A$.
@@ -359,5 +359,6 @@ The [finite presentation theorem](Problem20FinitePresentation.md)
 now upgrades this conclusion to étaleness whenever the finite algebra is
 finitely presented. The same note proves the ordinary completion theorem
 over bounded products of fields with the indicated norm bounds.
-For finite Swan algebras over a general perfectoid Tate base with
-non-Hausdorff module topology, automatic unramifiedness remains open.
+The [general fibre argument](Problem20Fibres.md) proves automatic
+unramifiedness and the converse for reduced finite algebras even when
+the module topology is non-Hausdorff.

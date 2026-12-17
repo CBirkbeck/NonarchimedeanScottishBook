@@ -53,7 +53,7 @@ variable [CommRing B] [Algebra A B]
 
 local notation "j" => algebraMap A B
 
-private lemma divide_tate (hs : SwanSeminormal B) (q : Ideal A) [hq : q.IsPrime]
+lemma divide_tate (hs : SwanSeminormal B) (q : Ideal A) [hq : q.IsPrime]
     (hpq : (p:A) ∈ q) {x : B} {n : ℕ} (hn : 0 < n) (hx : (p:B) ∣ x^n) :
     ∃ t ∈ q, ∃ y : B, j t * y = x := by
   have : IsReduced B := reduced_of_swan hs

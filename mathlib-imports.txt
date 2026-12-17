@@ -1281,6 +1281,7 @@ Mathlib.RingTheory.MvPowerSeries.Trunc
 Mathlib.RingTheory.Nakayama
 Mathlib.RingTheory.Nilpotent.Basic
 Mathlib.RingTheory.Nilpotent.Defs
+Mathlib.RingTheory.Nilpotent.GeometricallyReduced
 Mathlib.RingTheory.Nilpotent.Lemmas
 Mathlib.RingTheory.NoetherNormalization
 Mathlib.RingTheory.Noetherian.Basic

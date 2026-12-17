@@ -1,5 +1,7 @@
 # Problem 20 and the ordinary module topology
 
+The [general result](Problem20Fibres.md) gives perfectoidness of the ordinary separated completion even for a non-Hausdorff finite Swan algebra. The Hausdorff case below also identifies the topology on the algebra itself.
+
 Let $A$ be a complete Hausdorff perfectoid Tate ring at $p$, and let $B$
 be a finite $A$-algebra with Hausdorff module topology. Then
 
@@ -235,4 +237,4 @@ persist on the separated completion by density, which makes that
 completion perfect and hence perfectoid. This is
 `Ordinary.perfectoid_completion_charP`.
 
-See [OrdinaryCharacteristic](../LocalPerfectoid/Questions/Q20/OrdinaryCharacteristic.lean). For finite algebras the [ordinary completion criterion](Problem20Unramified.md) now reduces the remaining Swan case to unramifiedness without a Hausdorff hypothesis.
+See [OrdinaryCharacteristic](../LocalPerfectoid/Questions/Q20/OrdinaryCharacteristic.lean). For finite algebras the [ordinary completion criterion](Problem20Unramified.md) combines with [unramifiedness](Problem20Fibres.md) to give the result in all characteristics.
