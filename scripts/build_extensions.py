@@ -1,4 +1,4 @@
-"""Emit LaTeX for the linked question index and research notes. Requires Pandoc 3.
+"""Emit LaTeX for the linked contribution index and research notes. Requires Pandoc 3.
 
 From the repository root:
     python3 scripts/build_extensions.py > extensions.tex
@@ -45,7 +45,7 @@ print(r"""
 \definecolor{ink}{HTML}{16344A}
 \definecolor{sea}{HTML}{086966}
 \hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,
-pdftitle={Nonarchimedean Scottish Book - Question index and research notes}}
+pdftitle={Nonarchimedean Scottish Book - Contributions and research notes}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4.5pt plus 1pt minus 1pt}
 \setlength{\emergencystretch}{3em}
@@ -67,20 +67,35 @@ if standalone:
     items = items[:1]
 print(r"\begin{document}")
 if not standalone:
+    # Reuse the public table so the PDF and the repository give the same answers.
+    repo = urljoin(base, "../")
+    rows = []
+    index = (notes.parent / "README.md").read_text().split("## Reading the proofs")[0]
+    for line in index.splitlines():
+        if not re.match(r"^\| \[\d+\]\(", line):
+            continue
+        _, ident, problem, result, refs, _ = (cell.strip() for cell in line.split("|"))
+        number, guide = re.fullmatch(r"\[(\d+)\]\(([^)]+)\)", ident).groups()
+        links = re.findall(r"\[([^\]]+)\]\(([^)]+)\)", refs)
+        assert links and all(url.endswith(".lean") for _, url in links)
+        assert 1 <= int(number) <= 40 and (not rows or int(rows[-1][0]) < int(number))
+        rows.append((number, guide, problem, result, links))
+    assert rows and f"**{len(rows)} questions**" in index
+    pages = [rows[i:i+9] for i in range(0, len(rows), 9)]
     print(r"""
 \hypertarget{guide}{}\pdfbookmark[0]{Guide to the research notes}{guide}
 {\color{sea}\bfseries\sffamily RESEARCH NOTES \quad / \quad 17 DECEMBER 2026}\par
 \vspace{4mm}
 {\fontsize{25}{30}\selectfont\bfseries\color{ink}The Nonarchimedean Scottish Book\par}
 \vspace{2mm}
-{\large\sffamily\color{sea}Questions, results and Lean proofs\par}
+{\large\sffamily\color{sea}Contributions and Lean proofs\par}
 \vspace{4mm}
-\hyperlink{index1}{\textbf{All forty questions}}\hfill pp.\,\pageref{index1}--\pageref{index31}\par
-The index links to Lean results for 34 questions and to sources for the other six.
-The chapters below explain selected proofs and identify the steps that still rely
-on mathematical arguments outside Lean.\par
+\hyperlink{index1}{\textbf{Our contributions to %d questions}}\hfill pp.\,\pageref{index1}--\pageref{index%d}\par
+The index covers problems and follow-ups left open in the Scottish Book.
+Each entry links to the proof guide and Lean code. The chapters below
+distinguish checked results from mathematical arguments for review.\par
 \setlength{\parskip}{1pt}\vspace{1mm}
-""")
+""" % (len(rows), len(pages)))
     for key, title, subtitle in items:
         number = re.match(r"\d+", key)[0]
         label = "7, 37" if key == "7-37" else number
@@ -90,28 +105,16 @@ on mathematical arguments outside Lean.\par
         print(r"\vspace{-3pt}\hspace*{17mm}{\small " + subtitle + r"}\par")
 
     print(r"\clearpage\setlength{\parskip}{3pt}")
-    # Reuse the public table so the PDF and the repository give the same answers.
-    repo = urljoin(base, "../")
-    rows = []
-    for line in (notes.parent / "README.md").read_text().split("## Reading the proofs")[0].splitlines():
-        if not re.match(r"^\| \[\d+\]\(", line):
-            continue
-        _, ident, problem, result, refs, _ = (cell.strip() for cell in line.split("|"))
-        number, guide = re.fullmatch(r"\[(\d+)\]\(([^)]+)\)", ident).groups()
-        links = re.findall(r"\[([^\]]+)\]\(([^)]+)\)", refs)
-        assert links and int(number) == len(rows) + 1
-        rows.append((number, guide, problem, result, links))
-    assert len(rows) == 40
-    for start in range(0, len(rows), 10):
-        heading = "Questions %d--%d" % (start + 1, start + 10)
-        print(r"\clearpage\fancyhead[R]{\small\sffamily\color{sea}QUESTION INDEX}")
-        print(r"\hypertarget{index%d}{}\phantomsection\label{index%d}" % (start+1, start+1))
-        print(r"\pdfbookmark[0]{%s}{list%d}" % (heading, start+1))
+    for page, group in enumerate(pages, start=1):
+        heading = "Contributions %s--%s" % (group[0][0], group[-1][0])
+        print(r"\clearpage\fancyhead[R]{\small\sffamily\color{sea}CONTRIBUTIONS}")
+        print(r"\hypertarget{index%d}{}\phantomsection\label{index%d}" % (page, page))
+        print(r"\pdfbookmark[0]{%s}{list%d}" % (heading, page))
         print(r"{\LARGE\bfseries\color{ink}%s}\hfill\hyperlink{guide}{\small Research notes}\par" % heading)
-        print(r"\small Select a number for its proof guide or a link below the question for code or sources.\par")
-        for number, guide, problem, result, links in rows[start:start+10]:
+        print(r"\small Select a number for its proof guide or a link below the question for Lean code.\par")
+        for number, guide, problem, result, links in group:
             print(r"\noindent\textcolor{sea}{\rule{\linewidth}{0.4pt}}\par")
-            print(r"\noindent\parbox[t][14.5mm][t]{10mm}{\vspace{0pt}\large\bfseries\sffamily\href{%s}{%s}}%%" %
+            print(r"\noindent\parbox[t][16.5mm][t]{10mm}{\vspace{0pt}\large\bfseries\sffamily\href{%s}{%s}}%%" %
                   (urljoin(repo, guide), number))
             print(r"\parbox[t]{66mm}{\vspace{0pt}\raggedright\small\bfseries\color{ink}" + problem +
                   r"\\[1.5pt]{\normalfont\footnotesize\sffamily " +
